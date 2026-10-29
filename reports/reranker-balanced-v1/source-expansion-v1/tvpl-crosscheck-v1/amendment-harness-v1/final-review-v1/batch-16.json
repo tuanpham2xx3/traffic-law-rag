@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "response": [
+    {
+      "id": "ndrel_18ab6cf1f7e07374c5a45567",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "comparison_text contains a typographical/OCR error replacing 'chi' with 'chỉ' in 'số tiền chỉ bồi thường'.",
+      "next_check": "Verify against the official gazette text of Decree 67/2023/ND-CP at point a clause 1 Article 45.",
+      "exact_quote": "số tiền chỉ bồi thường bảo hiểm gốc"
+    },
+    {
+      "id": "ndrel_3ec1fa8c970c696988c38814",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "comparison_text misspells 'chi phí' as 'chỉ phí' in multiple places.",
+      "next_check": "Cross-check with the official gazette publication of Decree 67/2023/ND-CP at Article 58.",
+      "exact_quote": "tài sản và chỉ phí pháp lý có liên quan"
+    },
+    {
+      "id": "ndrel_968891c27843214245557046",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "comparison_text contains typographical/OCR error writing 'chỉ phí' instead of 'chi phí'.",
+      "next_check": "Compare with the authoritative text of Decree 67/2023/ND-CP at clause 1 Article 46.",
+      "exact_quote": "người thứ ba và các chỉ phí có liên quan"
+    },
+    {
+      "id": "ndrel_f863bcff45e7956a378f4060",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "comparison_text contains a likely OCR error ('chỉ phí' instead of 'chi phí').",
+      "next_check": "Confirm correct wording against official print of Decree 67/2023/ND-CP at clause 1 Article 56.",
+      "exact_quote": "và chỉ phí pháp lý có liên quan"
+    },
+    {
+      "id": "ndrel_4a6bb26a170d0788dfb7522e",
+      "risk": "low",
+      "category": "cosmetic_difference",
+      "reason": "Minor preposition discrepancy where comparison_text includes 'đối với người thứ ba' while source_text has 'đối người thứ ba'.",
+      "next_check": "Verify whether the official gazette version of Decree 67/2023/ND-CP includes the word 'với' in Article 57.",
+      "exact_quote": "trách nhiệm dân sự đối người thứ ba"
+    },
+    {
+      "id": "ndrel_9a6b4f5d1ab6486e0d65d485",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "comparison_text contains an OCR defect substituting 'chi phí' with 'chỉ phí'.",
+      "next_check": "Verify against the official promulgated text of Decree 67/2023/ND-CP at clause 1 Article 58.",
+      "exact_quote": "và chỉ phí pháp lý có liên quan"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9303,
+    "completion_tokens": 763,
+    "total_tokens": 10066,
+    "completion_tokens_details": {
+      "reasoning_tokens": 775
+    }
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 16.14
+}

@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "response": [
+    {
+      "id": "rel_854c751b346cc57bb9b83d90",
+      "risk": "high",
+      "category": "structural_mismatch",
+      "reason": "The source text contains an amendatory directive clause replacing Appendix XV rather than the substantive payload content of Phụ lục V, while the comparison text contains an OCR-extracted draft form. A directive clause cannot serve as appendix payload, and partial draft context cannot certify table fidelity.",
+      "next_check": "Verify full text of Phụ lục V against the official signed gazette PDF (17-bxd-kem.pdf, physical page candidate 31).",
+      "exact_quote": "c) Thay thế Phụ lục XV quy định tại Thông tư số 14/2025/TT-BXD bằng Phụ\n\nlục V ban hành kèm theo Thông tư này;"
+    },
+    {
+      "id": "rel_398239382cb23d55228ab85e",
+      "risk": "high",
+      "category": "structural_mismatch",
+      "reason": "The source text captures an amendatory directive instruction rather than the actual appendix payload for Phụ lục VI, and the OCR comparison text is incomplete and cannot certify form structure.",
+      "next_check": "Check the authoritative appendix payload of Phụ lục VI in the original signed annex (17-bxd-kem.pdf, physical page candidate 35).",
+      "exact_quote": "d) Thay thế Phụ lục XVI quy định tại Thông tư số 14/2025/TT-BXD bằng Phụ\n\nlục VI ban hành kèm theo Thông tư này;"
+    },
+    {
+      "id": "rel_92d92e7aa432e63f31fbc207",
+      "risk": "high",
+      "category": "structural_mismatch",
+      "reason": "The source text is an amendatory clause referencing Phụ lục VII rather than the content of Phụ lục VII itself. Directive clauses must not be treated as payload content.",
+      "next_check": "Inspect Phụ lục VII in the primary annex file 17-bxd-kem.pdf at physical page candidate 36.",
+      "exact_quote": "đ) Thay thế Phụ lục XIX quy định tại Thông tư số 14/2025/TT-BXD bằng Phụ\n\nlục VII ban hành kèm theo Thông tư này;"
+    },
+    {
+      "id": "rel_427f17412f857af66bb6d650",
+      "risk": "high",
+      "category": "structural_mismatch",
+      "reason": "The source text provides the directive text specifying the replacement of Mẫu số 2 Phụ lục XXII rather than the actual data table structure of Phụ lục VIII. The comparison draft has truncated tabular data requiring full verification.",
+      "next_check": "Review the full DAT data transmission specification table in 17-bxd-kem.pdf starting from page 37.",
+      "exact_quote": "e) Thay thế Mẫu số 2 Phụ lục XXII quy định tại\n\nThông tư số 14/2025/TT- BXD bằng Phụ lục VIII ban hành kèm theo Thông tư này;"
+    },
+    {
+      "id": "rel_a501b08b88732a46297977d6",
+      "risk": "high",
+      "category": "structural_mismatch",
+      "reason": "The provision source text is an amending directive sentence rather than the Phụ lục IX body. In addition, the comparison OCR text shows potential repetition across page boundaries.",
+      "next_check": "Verify structure and numbering of Section III and IV of Phụ lục IX directly against original PDF 17-bxd-kem.pdf at page 71-72.",
+      "exact_quote": "g) Thay thế Phụ lục XXVII quy định tại Thông tư số 14/2025/TT-BXD bằng Phụ\n\nlục IX ban hành kèm theo Thông tư này."
+    },
+    {
+      "id": "rel_29a27530d7ce5da7ee5befd6",
+      "risk": "high",
+      "category": "structural_mismatch",
+      "reason": "The source text consists of an amendatory directive line replacing Phụ lục I rather than the form payload of Phụ lục số 01. The draft comparison context contains OCR tables that cannot be certified without verifying against the signed master copy.",
+      "next_check": "Verify the application form template of Phụ lục số 01 against the signed PDF 19-bxd.signed.pdf at page candidate 7.",
+      "exact_quote": "1. Thay thế Phụ lục I quy định tại Thông tư số 12/2025/TT-BXD bằng Phụ\n\nlục số 01 kèm theo Thông tư này."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 25643,
+    "completion_tokens": 1179,
+    "total_tokens": 26822,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2482
+    }
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 29.5
+}

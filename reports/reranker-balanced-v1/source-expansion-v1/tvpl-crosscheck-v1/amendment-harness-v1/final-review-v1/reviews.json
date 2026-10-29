@@ -1,0 +1,1162 @@
+[
+  {
+    "id": "bca_bd8b2b12ce20975229870162",
+    "risk": "low",
+    "category": "typographical_punctuation",
+    "reason": "Semicolon used instead of a colon after 'sau đây' in sibling point b; target point a text is otherwise consistent across editions.",
+    "next_check": "Verify official gazette formatting for paragraph punctuation.",
+    "exact_quote": "sau đây;"
+  },
+  {
+    "id": "bca_468a449b8d625e77b5a1e5e9",
+    "risk": "low",
+    "category": "typographical_punctuation",
+    "reason": "Source text contains a semicolon instead of a colon after 'sau đây', representing a minor typographical variation without substantive legal impact.",
+    "next_check": "Check official gazette text for intended punctuation marks.",
+    "exact_quote": "sau đây;"
+  },
+  {
+    "id": "bca_d47f95153c0ae5d417cedada",
+    "risk": "low",
+    "category": "ocr_defect",
+    "reason": "Extraneous number '13' preceding point đ in the comparison text appears to be an OCR page numbering artifact; substantive text of point b matches.",
+    "next_check": "Clean extraneous pagination characters from comparison database.",
+    "exact_quote": "13 đ)"
+  },
+  {
+    "id": "bca_faa828dc84e156bd188a30f7",
+    "risk": "low",
+    "category": "hyphenation_artifact",
+    "reason": "Word 'chấp- hành' contains an artifactual line-break hyphen in the source text title.",
+    "next_check": "Normalize soft and line-break hyphens during text ingestion.",
+    "exact_quote": "chấp- hành"
+  },
+  {
+    "id": "bca_cb47c575effbdc7fb8c3605e",
+    "risk": "low",
+    "category": "typographical_punctuation",
+    "reason": "Extraneous semicolon appears in point đ ('đèn; nhấp nháy') in source text, while target point b remains identical.",
+    "next_check": "Verify punctuation against the official published decree.",
+    "exact_quote": "đèn; nhấp nháy"
+  },
+  {
+    "id": "bca_fbb18f41f28469f8f2909408",
+    "risk": "low",
+    "category": "typographical_punctuation",
+    "reason": "Minor punctuation differences between editions in point b (semicolon vs. comma, trailing punctuation variation), with no legal scope modification.",
+    "next_check": "Confirm canonical punctuation from the signed decree text.",
+    "exact_quote": "(trừ xe quân sự, xe công an);"
+  },
+  {
+    "id": "bca_c5c271c01943ee5bdab08833",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Divergence between 'thanh chống đổ' in source_text and 'thanh chống đỗ' in comparison_text indicates a likely OCR diacritic error (dấu hỏi vs dấu ngã) affecting vehicle component terminology.",
+    "next_check": "Compare against the authoritative signed PDF gazette of Nghị định 151/2024/NĐ-CP to verify whether 'thanh chống đổ' or 'thanh chống đỗ' is the authentic wording.",
+    "exact_quote": "thanh chống đỗ"
+  },
+  {
+    "id": "bca_afaca5ac56c34e2070194261",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Comparison text contains obvious OCR/typographical errors such as 'địch vụ' (for 'dịch vụ') and 'để nghị' (for 'đề nghị').",
+    "next_check": "Verify against the official gazette/PDF source to correct OCR character recognition errors.",
+    "exact_quote": "địch vụ"
+  },
+  {
+    "id": "bca_eedf8f6d2525a035ba51d40f",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Comparison text contains OCR/typographical errors including 'địch vụ' instead of 'dịch vụ' and 'để nghị' instead of 'đề nghị'.",
+    "next_check": "Verify against the official gazette/PDF source to correct OCR recognition errors.",
+    "exact_quote": "địch vụ"
+  },
+  {
+    "id": "bca_d2e2b680d6d22e3e634e6044",
+    "risk": "low",
+    "category": "cosmetic_difference",
+    "reason": "Point a content is identical; structural differences represent full-article sibling scope or minor punctuation divergence (semicolon vs colon in point b).",
+    "next_check": "No action needed unless strict punctuation uniformity across provisions is required.",
+    "exact_quote": "sau đây;"
+  },
+  {
+    "id": "bca_f1e20b635fa61e05acd49641",
+    "risk": "low",
+    "category": "cosmetic_difference",
+    "reason": "Punctuation divergence where source text uses a semicolon ('sau đây;') while comparison text uses a colon ('sau đây:'), which is purely cosmetic.",
+    "next_check": "Align punctuation mark with official published text if standardizing formatting.",
+    "exact_quote": "sau đây;"
+  },
+  {
+    "id": "bca_288ae78e79a2382c7985f15b",
+    "risk": "low",
+    "category": "cosmetic_difference",
+    "reason": "Point c text matches completely; divergence is limited to cosmetic punctuation in point b and sibling clause scope handled by scope warning.",
+    "next_check": "No action required.",
+    "exact_quote": "sau đây;"
+  },
+  {
+    "id": "bca_bee2d3304be03601851c3061",
+    "risk": "low",
+    "category": "punctuation_mark",
+    "reason": "Minor punctuation variation after an introductory phrase (semicolon versus colon in point b) with no substantive change to legal meaning.",
+    "next_check": "Verify against the official gazette version if strict typographical consistency is required.",
+    "exact_quote": "Bộ Giao thông vận tải có trách nhiệm xây dựng, quản lý cơ sở dữ liệu sau đây;"
+  },
+  {
+    "id": "bca_cda506f09e3fefbd2efbd915",
+    "risk": "low",
+    "category": "punctuation_mark",
+    "reason": "Cosmetic punctuation difference separating clinical and paraclinical examination items (semicolon versus comma) without altering legal effect.",
+    "next_check": "Verify typographical formatting against the original promulgation text.",
+    "exact_quote": "kết quả khám lâm sàng; kết quả khám cận lâm sàng;"
+  },
+  {
+    "id": "bca_45b5e31d66d1a6788f3f14d0",
+    "risk": "high",
+    "category": "scope_mismatch",
+    "reason": "Legal scope mismatch: provision identifier specifies Điều 11/khoản 14, but Điều 11 only contains 13 clauses.",
+    "next_check": "Verify structure of Điều 11 against the official decree to correct provision indexing.",
+    "exact_quote": "13. Thông tin về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng:"
+  },
+  {
+    "id": "bca_bb6e553d3c2a3f882dab567b",
+    "risk": "high",
+    "category": "scope_mismatch",
+    "reason": "Legal scope mismatch: provision identifier specifies Điều 11/khoản 15, but Điều 11 concludes at clause 13.",
+    "next_check": "Verify decree structure against official source to correct non-existent clause target.",
+    "exact_quote": "13. Thông tin về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng:"
+  },
+  {
+    "id": "bca_ce4049525d9e22ad39d67c47",
+    "risk": "high",
+    "category": "scope_mismatch",
+    "reason": "Legal scope mismatch: provision identifier specifies Điều 11/khoản 16, which does not exist in Điều 11 (article has only 13 clauses).",
+    "next_check": "Review provision metadata against the official published decree.",
+    "exact_quote": "13. Thông tin về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng:"
+  },
+  {
+    "id": "bca_30b14cf5455f254fa1e334b2",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Extraneous number '13' inserted between point d and point đ in the comparison text, indicating an OCR page-number artifact.",
+    "next_check": "Cross-check with original gazette PDF to eliminate stray page number.",
+    "exact_quote": "13 đ) Cơ sở dữ liệu khác có liên quan đến trật tự, an toàn giao thông đường bộ."
+  },
+  {
+    "id": "rel_8e897ec30533ade72fe7d5be",
+    "risk": "low",
+    "category": "formatting",
+    "reason": "The source text contains the minimum training program hours in plain text format, matching the tabular data in the comparison text; formatting differences do not affect legal substance.",
+    "next_check": "Verify layout consistency across publication channels.",
+    "exact_quote": "1. Khối lượng chương trình và phân bổ thời gian đào tạo tối thiểu:"
+  },
+  {
+    "id": "rel_922e03458af421a1a31a5aba",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Typographical or OCR defect in source text where 'đào tạo lái xe' appears as 'đào tại lái xe'.",
+    "next_check": "Compare against official gazette or signed master copy of TT-14-2025-BXD.",
+    "exact_quote": "Đối với đào tại lái xe hạng A1, A:"
+  },
+  {
+    "id": "rel_110f0f744ce9e806a3b05484",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Comparison text displays OCR/parsing artifacts including an extraneous row number '6' in the theoretical training header and merged table cells.",
+    "next_check": "Compare comparison text table markup with official published PDF.",
+    "exact_quote": "| 6 | I. Đào tạo lý thuyết | giờ | 136 | 152 | 152 |"
+  },
+  {
+    "id": "rel_e6cc4fed4e590ddfe72532b8",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Source text contains an OCR spacing defect in point b with spaced characters 'g ồ m' instead of 'gồm'.",
+    "next_check": "Verify against original printed circular text to eliminate character spacing artifact.",
+    "exact_quote": "g ồ m các bài liên hoàn"
+  },
+  {
+    "id": "rel_769cfb0ac6918d2009f23efd",
+    "risk": "low",
+    "category": "formatting",
+    "reason": "The table contents for training hours and distances align between the plain text source and markdown table comparison text; minor differences are formatting and presentation only.",
+    "next_check": "Verify presentation format against official published gazette.",
+    "exact_quote": "c) Bảng số 3:"
+  },
+  {
+    "id": "rel_8d65aa8534f94333ac066cbc",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Comparison text includes an OCR page numbering artifact '14' inserted between point b and point c.",
+    "next_check": "Cross-check comparison text with original PDF to clean pagination artifacts.",
+    "exact_quote": "14 c) Các xe bánh xích tự di chuyển trên đường bộ:"
+  },
+  {
+    "id": "rel_02c1b3b47641037dbf1bef4e",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Comparison text contains an OCR/pagination defect where page number '15' is embedded into the word 'đầy đủ' ('đầy 15 đủ').",
+    "next_check": "Verify against the official gazette print edition to remove page number artifacts.",
+    "exact_quote": "đầy 15 đủ"
+  },
+  {
+    "id": "ndrel_ba366f6feeeeb74c3b856daa",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Comparison text has a stray page number '11' inserted right before clause 10 ('11 10. Định kỳ') and an OCR diacritic error ('chỉ nhánh' instead of 'chi nhánh').",
+    "next_check": "Compare against the authoritative publication to remove page number artifacts and correct spelling.",
+    "exact_quote": "trụ sở chỉ nhánh"
+  },
+  {
+    "id": "ndrel_bd474919ea83326498963ef5",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Comparison text includes page break artifact '11' prior to clause 10 ('11 10. Định kỳ') and misrecognizes 'chi nhánh' as 'chỉ nhánh'.",
+    "next_check": "Verify against official gazette copy of ND-158-2024 to clean up OCR artifacts.",
+    "exact_quote": "11 10. Định kỳ"
+  },
+  {
+    "id": "ndrel_d7161c5af5f811908126679c",
+    "risk": "low",
+    "category": "cosmetic",
+    "reason": "Source text contains a duplicated word 'với với' in point a clause 6, whereas comparison text uses the standard single 'với'.",
+    "next_check": "Confirm clerical typo status in official gazette.",
+    "exact_quote": "phối hợp với với các đơn vị"
+  },
+  {
+    "id": "ndrel_91682221d7922b63dcb5382d",
+    "risk": "low",
+    "category": "cosmetic",
+    "reason": "Minor punctuation difference in point b clause 7 where source text uses a semicolon while comparison text uses a colon.",
+    "next_check": "Check original punctuation in the signed decree.",
+    "exact_quote": "Hình thức kiểm tra tập trung;"
+  },
+  {
+    "id": "ndrel_f6da5c71cf04ea195c60e6b9",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Source text contains an OCR diacritic error 'không kề chỗ' instead of 'không kể chỗ' (grave accent instead of hook above), which alters the word's literal meaning.",
+    "next_check": "Check against official gazette text to confirm correct diacritic 'kể'.",
+    "exact_quote": "không kề chỗ của người lái xe"
+  },
+  {
+    "id": "ndrel_13a600f65e0f9ce8cfd7e009",
+    "risk": "medium",
+    "category": "typographical_error",
+    "reason": "The comparison text contains a likely OCR or typographical error ('số gốc' instead of 'sổ gốc') in point c of clause 1.",
+    "next_check": "Verify against the official gazette publication for point c clause 1 Article 20.",
+    "exact_quote": "từ số gốc"
+  },
+  {
+    "id": "ndrel_5c5896b65ebd493d4b38a90a",
+    "risk": "low",
+    "category": "punctuation_difference",
+    "reason": "Minor cosmetic punctuation difference consisting of an extraneous comma after 'chứng minh' in the source text.",
+    "next_check": "Check official gazette text for comma placement in point b clause 2 Article 20.",
+    "exact_quote": "Tài liệu chứng minh, sự thay đổi"
+  },
+  {
+    "id": "ndrel_acce0f8f5c7f8ab237441502",
+    "risk": "low",
+    "category": "capitalization_difference",
+    "reason": "Minor cosmetic variation in capitalization ('cổng thông tin doanh nghiệp' vs 'Cổng thông tin doanh nghiệp').",
+    "next_check": "Confirm standard capitalization in official publication of clause 4 Article 21.",
+    "exact_quote": "cổng thông tin doanh nghiệp"
+  },
+  {
+    "id": "ndrel_2aa6985cdbc2cf5eea67be86",
+    "risk": "high",
+    "category": "scope_mismatch",
+    "reason": "The citation references 'điểm i khoản 6 Điều 21', but clause 6 terminates at point h in both the source and comparison texts.",
+    "next_check": "Verify the authentic structure of Article 21 clause 6 to determine whether point i exists or is a citation error.",
+    "exact_quote": "h) Không đăng ký thuế, không khai thuế theo quy định của pháp luật thuế."
+  },
+  {
+    "id": "ndrel_3d7dbce36cb6ab07cd018e43",
+    "risk": "high",
+    "category": "scope_mismatch",
+    "reason": "The citation targets 'khoản 9 Điều 21', but Article 21 in both texts contains only clauses 1 through 8.",
+    "next_check": "Verify the authentic enacted text of Article 21 to confirm total clause count.",
+    "exact_quote": "8. Sở Giao thông vận tải"
+  },
+  {
+    "id": "ndrel_7361c5a4ce0ab5ce25a829ba",
+    "risk": "medium",
+    "category": "typographical_error",
+    "reason": "The source text contains an apparent OCR or typographical defect ('trao đối với' instead of 'trao đổi với') in point a of clause 2.",
+    "next_check": "Verify against official gazette text of point a clause 2 Article 22.",
+    "exact_quote": "trao đối với"
+  },
+  {
+    "id": "ndrel_4bb32dd4c82198de55e20a1f",
+    "risk": "medium",
+    "category": "typographical_error",
+    "reason": "Typo in source_text: 'trao đối với bến xe' instead of 'trao đổi với bến xe' in comparison_text (khoản 2 điểm a Điều 22).",
+    "next_check": "Verify against the official gazette (Công báo) text of Nghị định 158/2024/NĐ-CP Điều 22 khoản 2 điểm a.",
+    "exact_quote": "trao đối với bến xe"
+  },
+  {
+    "id": "ndrel_07e9c6f9ee8cc12bba0d723b",
+    "risk": "medium",
+    "category": "omission",
+    "reason": "Missing word 'bản' in source_text: 'trả lời bằng văn trên Hệ thống' vs comparison_text 'trả lời bằng văn bản trên Hệ thống'.",
+    "next_check": "Verify against official gazette text of Nghị định 158/2024/NĐ-CP Điều 22 khoản 4 điểm c.",
+    "exact_quote": "trả lời bằng văn trên Hệ thống"
+  },
+  {
+    "id": "ndrel_2f5996192172b923a852feee",
+    "risk": "low",
+    "category": "scope_difference",
+    "reason": "The source_text provides specifically clause 6 of Article 22, matching comparison_text clause 6 exactly with no substantive errors.",
+    "next_check": "None needed; text matches clause 6 of comparison_text.",
+    "exact_quote": "6. Đơn vị kinh doanh vận tải được ngừng khai thác tuyến hoặc ngừng khai thác một hoặc một số chuyến xe trên tuyến."
+  },
+  {
+    "id": "ndrel_435f5f5284f72cb38cf9dc1c",
+    "risk": "low",
+    "category": "scope_difference",
+    "reason": "The source_text covers clause 6 of Article 22, which matches comparison_text clause 6. Minor typo 'kế từ' appears in comparison_text while source has 'kể từ', otherwise contents align.",
+    "next_check": "None needed.",
+    "exact_quote": "Trong thời gian 02 ngày làm việc kể từ ngày đơn vị ngừng khai thác tuyến"
+  },
+  {
+    "id": "ndrel_b86f2be36157ddad7098f71b",
+    "risk": "medium",
+    "category": "typographical_error",
+    "reason": "Typo in source_text điểm d khoản 10: 'dữ liệu cần kiểm soát tải trọng xe' instead of 'dữ liệu cân kiểm soát tải trọng xe'.",
+    "next_check": "Verify against official gazette text of Nghị định 158/2024/NĐ-CP Điều 23 khoản 10 điểm d.",
+    "exact_quote": "khai thác dữ liệu cần kiểm soát tải trọng xe"
+  },
+  {
+    "id": "ndrel_1c3b9d74d9b9374e46f04d2e",
+    "risk": "low",
+    "category": "punctuation_difference",
+    "reason": "Minor missing comma in source_text at paragraph 3 of điểm c ('Trường hợp quá thời hạn trên đơn vị' vs 'Trường hợp quá thời hạn trên, đơn vị').",
+    "next_check": "Check official gazette text for comma placement.",
+    "exact_quote": "Trường hợp quá thời hạn trên đơn vị kinh doanh vận tải không nộp"
+  },
+  {
+    "id": "ndrel_880a30f6d436a9fabcd6d8eb",
+    "risk": "low",
+    "category": "formatting",
+    "reason": "Sự khác biệt chủ yếu về phạm vi trích xuất (khoản trích đoạn so với toàn bộ điều khoản theo cảnh báo scope_warning) và định dạng dấu câu ở tiêu đề mục kế tiếp.",
+    "next_check": "Đối chiếu cách trình bày cấu trúc văn bản tổng thể nếu cần đồng bộ hóa tiêu mục.",
+    "exact_quote": "Mục 5. QUY ĐỊNH VỀ QUẢN LÝ HOẠT ĐỘNG VẬN TẢI NỘI BỘ"
+  },
+  {
+    "id": "ndrel_8194a072265c9eef67a5913c",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Văn bản so sánh xuất hiện lỗi chính tả/gõ dấu 'số gốc' thay vì 'sổ gốc' (bản sao điện tử từ sổ gốc).",
+    "next_check": "Kiểm tra bản công báo hoặc bản PDF gốc của Nghị định 158/2024/NĐ-CP đối với thuật ngữ 'sổ gốc'.",
+    "exact_quote": "bản sao điện tử từ số gốc"
+  },
+  {
+    "id": "ndrel_964de2b3f43868be36d7eaec",
+    "risk": "low",
+    "category": "formatting",
+    "reason": "Nội dung quy định tại điểm b khoản 4 Điều 34 hoàn toàn thống nhất về mặt pháp lý giữa hai nguồn; khác biệt chỉ ở dấu chấm tiêu đề mục đi liền sau.",
+    "next_check": "Không cần kiểm tra thêm.",
+    "exact_quote": "Trong thời hạn 02 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành cho phương tiện của các nước thực hiện các Hiệp định khung ASEAN về vận tải đường bộ qua biên giới."
+  },
+  {
+    "id": "ndrel_ab22b87f723ddbc8787d54d2",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "Phạm vi điều khoản yêu cầu định danh là 'điểm c khoản 4 Điều 34', tuy nhiên khoản 4 Điều 34 chỉ có điểm a và điểm b, không tồn tại điểm c.",
+    "next_check": "Hiệu chỉnh lại định danh điều khoản viện dẫn hoặc kiểm tra xem quy định đang trỏ đến nội dung nào khác.",
+    "exact_quote": "Trường hợp không gia hạn, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do."
+  },
+  {
+    "id": "ndrel_8b9f38614d426450a84a37d2",
+    "risk": "low",
+    "category": "punctuation",
+    "reason": "Nguồn trích đoạn có dấu phẩy thừa ('cơ quan, có thẩm quyền') so với văn bản đối chiếu, không làm sai lệch ý nghĩa pháp lý cốt lõi.",
+    "next_check": "Làm sạch ký tự dấu phẩy thừa trong văn bản nguồn.",
+    "exact_quote": "cơ quan, có thẩm quyền"
+  },
+  {
+    "id": "ndrel_420c1eae2a24e0136d7cd7a0",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Văn bản so sánh mắc lỗi dấu từ ngữ 'từ số gốc' thay vì 'từ sổ gốc' trong cụm 'bản sao điện tử từ sổ gốc'.",
+    "next_check": "Đối chiếu bản gốc của Nghị định 158/2024/NĐ-CP để đính chính lỗi đánh máy trong cơ sở dữ liệu đối sánh.",
+    "exact_quote": "bản sao điện tử từ số gốc"
+  },
+  {
+    "id": "ndrel_4e1973b5c612b782911d46ee",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "The comparison text contains a likely OCR typo 'số TAD' instead of 'sổ TAD' (TAD booklet).",
+    "next_check": "Verify against the official gazette print of Decree 158/2024/ND-CP to confirm 'sổ TAD'.",
+    "exact_quote": "số TAD (bản chính)"
+  },
+  {
+    "id": "ndrel_6b562293d5ab7e3121146d6c",
+    "risk": "low",
+    "category": "formatting",
+    "reason": "The substantive text of điểm b khoản 4 matches accurately; differences are limited to sibling clause presence and minor punctuation in the heading.",
+    "next_check": "None required.",
+    "exact_quote": "Mục 4. TRÌNH TỰ, THỦ TỤC CẤP, CẤP LẠI, THU HỒI GIẤY PHÉP LIÊN VẬN GIỮA VIỆT NAM, LÀO VÀ CAMPUCHIA"
+  },
+  {
+    "id": "ndrel_c7de4b1efbd95005135faad9",
+    "risk": "high",
+    "category": "scope_mismatch",
+    "reason": "The target provision is listed as điểm c khoản 4 Điều 39, but khoản 4 of Điều 39 only contains points a and b.",
+    "next_check": "Correct the provision identifier to reflect existing clauses in Điều 39.",
+    "exact_quote": "4. Trình tự, thủ tục"
+  },
+  {
+    "id": "ndrel_153d3b01538b0d05d0796957",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "The comparison text displays a typographical/OCR defect: 'băng văn bản' instead of 'bằng văn bản'.",
+    "next_check": "Verify with the official gazette version of Decree 158/2024/ND-CP.",
+    "exact_quote": "băng văn bản"
+  },
+  {
+    "id": "ndrel_99e36ca44141a71dde62f3dc",
+    "risk": "high",
+    "category": "scope_mismatch",
+    "reason": "The target provision is identified as điểm c khoản 4 Điều 42, but khoản 4 of Điều 42 contains only điểm a and điểm b.",
+    "next_check": "Update the citation target to match the actual structure of Điều 42.",
+    "exact_quote": "4. Trình tự, thủ tục"
+  },
+  {
+    "id": "ndrel_6dc47d9c3424ffbf5a63b622",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "The comparison text misspells 'sổ gốc' as 'số gốc' in điểm b and điểm d of khoản 2 Điều 43.",
+    "next_check": "Cross-check with the published official gazette text of Decree 158/2024/ND-CP to confirm 'sổ gốc'.",
+    "exact_quote": "từ số gốc"
+  },
+  {
+    "id": "ndrel_979b8f15eafad5610dd83978",
+    "risk": "low",
+    "category": "scope_difference",
+    "reason": "The source text matches clause 2 of Article 50 in the comparison text; the comparison text contains the full article pursuant to the scope warning.",
+    "next_check": "No action needed; content of clause 2 is consistent.",
+    "exact_quote": "2. Thành phần hồ sơ đề nghị đăng ký khai thác tuyến vận tải hành khách định kỳ giữa Việt Nam và Trung Quốc"
+  },
+  {
+    "id": "ndrel_f12f02b47ed2028208270254",
+    "risk": "low",
+    "category": "scope_difference",
+    "reason": "Clause 2 of Article 53 in source text is identical in substantive wording to clause 2 within the full comparison text.",
+    "next_check": "No action needed.",
+    "exact_quote": "2. Thành phần hồ sơ đề nghị cấp, cấp lại giấy phép đối với phương tiện thương mại gồm:"
+  },
+  {
+    "id": "ndrel_bb328cd1905b43f7deb8c440",
+    "risk": "low",
+    "category": "scope_difference",
+    "reason": "The source text contains clause 3 while the reference specifies point b; text of point b is fully identical with comparison text.",
+    "next_check": "No action needed.",
+    "exact_quote": "Trường hợp phương tiện không thuộc quyền sở hữu của tổ chức, phải xuất trình thêm bản sao hoặc bản sao có chứng thực hoặc bản sao điện tử được chứng thực từ bản chính hoặc bản sao điện tử từ sổ gốc hợp đồng thuê phương tiện;"
+  },
+  {
+    "id": "ndrel_72dc7e9674c5e05752ae7a18",
+    "risk": "low",
+    "category": "scope_difference",
+    "reason": "Point c of clause 3 Article 53 matches identically between source text and comparison text.",
+    "next_check": "No action needed.",
+    "exact_quote": "c) Bản sao hoặc bản sao có chứng thực hoặc bản sao điện tử được chứng thực từ bản chính hoặc bản sao điện tử từ sổ gốc quyết định cử đi công tác của cơ quan có thẩm quyền"
+  },
+  {
+    "id": "ndrel_70a90beeea52f77ce26d5c0c",
+    "risk": "low",
+    "category": "formatting",
+    "reason": "The substantive text of point d clause 3 matches completely; the page number '71' appears as a harmless pagination artifact in the comparison text.",
+    "next_check": "No action needed.",
+    "exact_quote": "bản dịch Hợp đồng ra tiếng Việt được chứng thực hoặc chứng nhận bởi cơ quan Công chứng đối với trường hợp hợp đồng bằng tiếng nước ngoài."
+  },
+  {
+    "id": "ndrel_8ea41574e6798d756cff8af4",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Comparison text contains an apparent OCR typographical defect ('kế từ' instead of 'kể từ').",
+    "next_check": "Verify against the official gazette print edition to confirm correct diacritics.",
+    "exact_quote": "kế từ khi nhận đủ hồ sơ hợp lệ theo quy định"
+  },
+  {
+    "id": "ndrel_d27cc487d8072a1093ee9fe9",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "The provision metadata targets 'điểm c khoản 4 Điều 61', but khoản 4 Điều 61 only contains points a and b in the enacted decree text.",
+    "next_check": "Verify provision indexing against official gazette text to correct or remove the nonexistent point c reference.",
+    "exact_quote": "4. Trình tự, thủ tục"
+  },
+  {
+    "id": "ndrel_8d2b14a503d0f442b6bd389d",
+    "risk": "low",
+    "category": "cosmetic_difference",
+    "reason": "Khoản 2 text matches comparison text verbatim; sibling clauses differences are covered by scope warning.",
+    "next_check": "None needed.",
+    "exact_quote": "2. Hồ sơ đề nghị đăng ký khai thác tuyến vận tải hành khách cố định giữa Việt Nam và Campuchia"
+  },
+  {
+    "id": "ndrel_cb2b250d0e1c41a1103768ab",
+    "risk": "low",
+    "category": "cosmetic_difference",
+    "reason": "Khoản 2 matches comparison text verbatim; trailing chapter header is non-substantive structural formatting.",
+    "next_check": "None needed.",
+    "exact_quote": "2. Sở Giao thông vận tải"
+  },
+  {
+    "id": "ndrel_d75ab29b01174e31c773ac90",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Source text contains OCR character substitution error where digit '0' replaces letter 'ô' in 'xe 0 tô'.",
+    "next_check": "Correct 'xe 0 tô' to 'xe ô tô' based on official gazette text.",
+    "exact_quote": "xe 0 tô"
+  },
+  {
+    "id": "ndrel_67b3bdf7c3873b5aecbc1c34",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Source text contains diacritical OCR error 'trao đối với' instead of 'trao đổi với'.",
+    "next_check": "Verify and correct tone mark from 'trao đối' to 'trao đổi'.",
+    "exact_quote": "trao đối với"
+  },
+  {
+    "id": "ndrel_b08b2a14d3972ba29ed485b8",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Source text contains diacritical OCR error 'trao đối với' instead of 'trao đổi với' within the provided clause segment.",
+    "next_check": "Verify and correct tone mark from 'trao đối' to 'trao đổi'.",
+    "exact_quote": "trao đối với"
+  },
+  {
+    "id": "ndrel_6e14b9e0ee72d1def280e65f",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Text in source_text point c contains a missing word ('bằng văn' instead of 'bằng văn bản').",
+    "next_check": "Verify against the official gazette copy of Decree 158/2024/ND-CP Điều 22 khoản 4 điểm c.",
+    "exact_quote": "trả lời bằng văn trên Hệ thống dịch vụ công trực tuyến"
+  },
+  {
+    "id": "ndrel_4997e7f80890d696b352b327",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "The source_text omits the word 'bản' in point c, reading 'bằng văn' instead of 'bằng văn bản'.",
+    "next_check": "Compare with official gazette text for Decree 158/2024/ND-CP Điều 22 khoản 4 điểm c.",
+    "exact_quote": "trả lời bằng văn trên Hệ thống dịch vụ công trực tuyến"
+  },
+  {
+    "id": "ndrel_ddef50e6553a2f45549d4a49",
+    "risk": "low",
+    "category": "typographical_variance",
+    "reason": "Minor typographical/tonal variation between comparison text ('đề đầu tư' with stray page header number '87') and source text ('để đầu tư'). Source text is well-formed.",
+    "next_check": "Confirm correct tone mark in official publication of Điều 70 khoản 3.",
+    "exact_quote": "đề đầu tư xây dựng"
+  },
+  {
+    "id": "ndrel_969a6213b80d581a30d6829c",
+    "risk": "low",
+    "category": "typographical_variance",
+    "reason": "Comparison text has minor OCR artifact 'chỉ nhánh' and stray page header '11', while source text correctly reads 'chi nhánh'.",
+    "next_check": "Confirm official gazette spelling for Điều 7 khoản 10.",
+    "exact_quote": "trụ sở chỉ nhánh"
+  },
+  {
+    "id": "ndrel_bba8f94410b1fbccffaf94b6",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Source text contains an accidental duplication of the word 'với' ('phối hợp với với các đơn vị').",
+    "next_check": "Verify wording against the promulgated master print of Decree 158/2024/ND-CP Điều 12 khoản 6 điểm a.",
+    "exact_quote": "phối hợp với với các đơn vị"
+  },
+  {
+    "id": "ndrel_4be5547470c9f987ac8bf2c5",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Source text contains a typographical/OCR error with an incorrect diacritic: 'trao đối' instead of 'trao đổi'.",
+    "next_check": "Check official gazette text for Decree 158/2024/ND-CP Điều 22 khoản 2 điểm a.",
+    "exact_quote": "trao đối với bến xe hai đầu tuyến"
+  },
+  {
+    "id": "ndrel_3278c354549b28c0ba67d7fd",
+    "risk": "medium",
+    "category": "text_integrity",
+    "reason": "The source text contains a likely typographical omission ('trả lời bằng văn trên' missing the word 'bản' compared to 'trả lời bằng văn bản trên' in comparison text).",
+    "next_check": "Verify with the official gazette publication of Nghị định 158/2024/NĐ-CP Điều 22 khoản 4 điểm c.",
+    "exact_quote": "trả lời bằng văn trên"
+  },
+  {
+    "id": "ndrel_666c45a69c5db4613fedd85e",
+    "risk": "low",
+    "category": "typographical_variation",
+    "reason": "Cosmetic typographical variation: comparison text contains 'kế từ ngày' instead of 'kể từ ngày'; other article text differences are addressed by the scope warning.",
+    "next_check": "Confirm spelling against the official gazette publication if necessary.",
+    "exact_quote": "kế từ ngày"
+  },
+  {
+    "id": "ndrel_af5dea8c62199e1e05ea9bdb",
+    "risk": "low",
+    "category": "punctuation_difference",
+    "reason": "Cosmetic punctuation difference: source text omits a comma after 'Trường hợp quá thời hạn trên', whereas comparison text includes it.",
+    "next_check": "Check punctuation against the official gazette if required.",
+    "exact_quote": "Trường hợp quá thời hạn trên đơn vị kinh doanh vận tải không nộp"
+  },
+  {
+    "id": "ndrel_7218d0b7fd800eda14c62a72",
+    "risk": "low",
+    "category": "punctuation_difference",
+    "reason": "Cosmetic formatting difference: source text formats the section header with a period ('Mục 5.') while comparison text omits the period ('Mục 5').",
+    "next_check": "Confirm heading style with official gazette layout if needed.",
+    "exact_quote": "Mục 5. QUY ĐỊNH VỀ QUẢN LÝ HOẠT ĐỘNG VẬN TẢI NỘI BỘ"
+  },
+  {
+    "id": "ndrel_54a15b302ce1d7c1ffb70ff5",
+    "risk": "low",
+    "category": "punctuation_difference",
+    "reason": "Cosmetic punctuation difference: source text includes a period after the heading number ('Mục 3.') whereas comparison text omits it.",
+    "next_check": "Check heading format against the official gazette if needed.",
+    "exact_quote": "Mục 3. QUY ĐỊNH VỀ HỢP ĐỒNG VẬN TẢI"
+  },
+  {
+    "id": "ndrel_457f2b894bf9227f9bbf87e5",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Comparison text displays a likely OCR drop/defect where the letter identifier 'l' is missing before the closing parenthesis (' ) Tổn thất' instead of 'l) Tổn thất').",
+    "next_check": "Cross-check comparison source against official gazette text for Điều 34 khoản 2 điểm l.",
+    "exact_quote": " ) Tổn thất do hiện tượng ăn mòn, mài mòn, ôxy hóa."
+  },
+  {
+    "id": "ndrel_18ab6cf1f7e07374c5a45567",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "comparison_text contains a typographical/OCR error replacing 'chi' with 'chỉ' in 'số tiền chỉ bồi thường'.",
+    "next_check": "Verify against the official gazette text of Decree 67/2023/ND-CP at point a clause 1 Article 45.",
+    "exact_quote": "số tiền chỉ bồi thường bảo hiểm gốc"
+  },
+  {
+    "id": "ndrel_3ec1fa8c970c696988c38814",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "comparison_text misspells 'chi phí' as 'chỉ phí' in multiple places.",
+    "next_check": "Cross-check with the official gazette publication of Decree 67/2023/ND-CP at Article 58.",
+    "exact_quote": "tài sản và chỉ phí pháp lý có liên quan"
+  },
+  {
+    "id": "ndrel_968891c27843214245557046",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "comparison_text contains typographical/OCR error writing 'chỉ phí' instead of 'chi phí'.",
+    "next_check": "Compare with the authoritative text of Decree 67/2023/ND-CP at clause 1 Article 46.",
+    "exact_quote": "người thứ ba và các chỉ phí có liên quan"
+  },
+  {
+    "id": "ndrel_f863bcff45e7956a378f4060",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "comparison_text contains a likely OCR error ('chỉ phí' instead of 'chi phí').",
+    "next_check": "Confirm correct wording against official print of Decree 67/2023/ND-CP at clause 1 Article 56.",
+    "exact_quote": "và chỉ phí pháp lý có liên quan"
+  },
+  {
+    "id": "ndrel_4a6bb26a170d0788dfb7522e",
+    "risk": "low",
+    "category": "cosmetic_difference",
+    "reason": "Minor preposition discrepancy where comparison_text includes 'đối với người thứ ba' while source_text has 'đối người thứ ba'.",
+    "next_check": "Verify whether the official gazette version of Decree 67/2023/ND-CP includes the word 'với' in Article 57.",
+    "exact_quote": "trách nhiệm dân sự đối người thứ ba"
+  },
+  {
+    "id": "ndrel_9a6b4f5d1ab6486e0d65d485",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "comparison_text contains an OCR defect substituting 'chi phí' with 'chỉ phí'.",
+    "next_check": "Verify against the official promulgated text of Decree 67/2023/ND-CP at clause 1 Article 58.",
+    "exact_quote": "và chỉ phí pháp lý có liên quan"
+  },
+  {
+    "id": "ndrel_3285864460f77fc72a8f50e9",
+    "risk": "medium",
+    "category": "typographical_error",
+    "reason": "Comparison text contains an apparent OCR or typographical error in point 3c ('xây ra' instead of 'xảy ra').",
+    "next_check": "Verify against original gazette/promulgated text for point c clause 3 Điều 59.",
+    "exact_quote": "xây ra sự kiện bảo hiểm"
+  },
+  {
+    "id": "ndrel_447dab4eb710395e7ce5d746",
+    "risk": "low",
+    "category": "punctuation_difference",
+    "reason": "Minor punctuation and layout discrepancy at the end of Điều 60 where a period and newline are replaced with a comma.",
+    "next_check": "Verify punctuation and chapter heading layout against official gazette.",
+    "exact_quote": "khoản 6 Điều này,"
+  },
+  {
+    "id": "ndrel_58fba2f55c0af834820c8080",
+    "risk": "medium",
+    "category": "typographical_error",
+    "reason": "Comparison text displays an OCR/diacritic defect in point a clause 6 ('vào chỉ thường xuyên' instead of 'vào chi thường xuyên').",
+    "next_check": "Verify official text of clause 6 Điều 4 in the promulgated decree.",
+    "exact_quote": "vào chỉ thường xuyên"
+  },
+  {
+    "id": "ndrel_66bbb881c8af2b3dcacca3b7",
+    "risk": "medium",
+    "category": "typographical_error",
+    "reason": "Comparison text contains an OCR tone-mark error in point a clause 1 ('chỉ' instead of 'chi' in 'số tiền chỉ bồi thường').",
+    "next_check": "Verify wording of point a clause 1 Điều 45 against the promulgated decree.",
+    "exact_quote": "số tiền chỉ bồi thường"
+  },
+  {
+    "id": "ndrel_30bb6262a2141cc9202827a9",
+    "risk": "medium",
+    "category": "typographical_error",
+    "reason": "Comparison text displays OCR errors altering 'chi phí' and 'chi ra' to 'chỉ phí' and 'chỉ ra' in point e clause 4 and point c clause 5.",
+    "next_check": "Check official gazette text for clauses 4 and 5 Điều 47.",
+    "exact_quote": "hợp lệ về chỉ phí y tế"
+  },
+  {
+    "id": "ndrel_8752c6628666bf83a6ab8ae1",
+    "risk": "medium",
+    "category": "typographical_error",
+    "reason": "Comparison text contains tone-mark/OCR errors within clause 5 ('chỉ phí phát sinh mà bên mua bảo hiểm đã chỉ ra' instead of 'chi phí phát sinh... đã chi ra').",
+    "next_check": "Verify original official text of clause 5 Điều 47.",
+    "exact_quote": "chỉ phí phát sinh mà bên mua bảo hiểm đã chỉ ra"
+  },
+  {
+    "id": "bca_e1b8bf5ac656a693c9c4b6e1",
+    "risk": "high",
+    "category": "legal scope mismatch",
+    "reason": "The provision is identified as appendix payload 'Phụ lục I', but source_text contains only the amendatory provision (clause 6) rather than the actual appendix technical specifications and tables found in comparison_text.",
+    "next_check": "Verify and extract the complete text of Phụ lục I from the signed PDF of ND-236-2026 starting at page 16.",
+    "exact_quote": "Thay thế Phụ lục I ban hành kèm theo Nghị định số 151/2024/NĐ-CP bằng Phụ\r\nlục I ban hành kèm theo Nghị định này;"
+  },
+  {
+    "id": "bca_92c4a83ddae86558971a4db3",
+    "risk": "high",
+    "category": "legal scope mismatch",
+    "reason": "The provision targets 'Phụ lục II' forms payload, but source_text contains only the amendatory directive clause instead of the actual forms content present in comparison_text.",
+    "next_check": "Check the signed PDF of ND-236-2026 starting at page 19 to import the full form templates (Mẫu 02a–02d).",
+    "exact_quote": "Thay thế Phụ lục II ban hành kèm theo Nghị định số 151/2024/NĐ-CP bằng Phụ\r\nlục II ban hành kèm theo Nghị định này;"
+  },
+  {
+    "id": "bca_9e4f256f8b1737cfb50a370f",
+    "risk": "high",
+    "category": "legal scope mismatch",
+    "reason": "The target provision is 'Phụ lục III', but source_text only captures the amending directive clause rather than the appendix form payload text provided in comparison_text.",
+    "next_check": "Verify and extract Phụ lục III forms (Mẫu 03a, 03b) from the source PDF starting at page 24.",
+    "exact_quote": "Thay thế Phụ lục III ban hành kèm theo Nghị định số 151/2024/NĐ-CP bằng Phụ\r\nlục III ban hành kèm theo Nghị định này;"
+  },
+  {
+    "id": "bca_e9fc3b3ceef8e55c70c40163",
+    "risk": "high",
+    "category": "legal scope mismatch",
+    "reason": "The target provision is 'Phụ lục IV', but source_text contains only the amendatory clause replacing the appendix instead of the appendix form templates detailed in comparison_text.",
+    "next_check": "Review the full text of Phụ lục IV (Mẫu 04a, 04b, 04c) in the source PDF starting at page 28.",
+    "exact_quote": "Thay thế Phụ lục IV ban hành kèm theo Nghị định số 151/2024/NĐ-CP bằng Phụ\r\nlục IV ban hành kèm theo Nghị định này."
+  },
+  {
+    "id": "bca_919a7e29d281ff8fc12378db",
+    "risk": "high",
+    "category": "insufficient authoritative table evidence",
+    "reason": "The provision specifies 'Mẫu số 01/73' payload, but source_text only provides the amendatory clause of the circular, and comparison_text is entirely empty, providing insufficient authoritative payload evidence.",
+    "next_check": "Obtain and compare the full appendix content for Mẫu số 01/73 from the official publication of TT-13-2025-BCA.",
+    "exact_quote": "bằng các mẫu số 01/73, 02/73, 03/73 và 05/73 ban hành kèm \ntheo Thông tư này."
+  },
+  {
+    "id": "bca_26589234ba52a4896ab50af8",
+    "risk": "high",
+    "category": "insufficient authoritative table evidence",
+    "reason": "The provision designates 'Mẫu số 02/73', but source_text contains only the amendatory instruction and comparison_text is empty, lacking authoritative table/form payload content.",
+    "next_check": "Obtain and compare the full appendix content for Mẫu số 02/73 from the official publication of TT-13-2025-BCA.",
+    "exact_quote": "bằng các mẫu số 01/73, 02/73, 03/73 và 05/73 ban hành kèm \ntheo Thông tư này."
+  },
+  {
+    "id": "bca_03ad8d2cb149701c1c1f0688",
+    "risk": "high",
+    "category": "insufficient_table_evidence",
+    "reason": "Comparison text is completely empty, providing no authoritative table or form evidence for Mẫu số 03/73 beyond the general amending clause.",
+    "next_check": "Inspect the original annexes of Thông tư 13/2025/TT-BCA to extract the full form Mẫu số 03/73.",
+    "exact_quote": "bằng các mẫu số 01/73, 02/73, 03/73 và 05/73 ban hành kèm \ntheo Thông tư này."
+  },
+  {
+    "id": "bca_8d6a57a73c04473d93e1c56a",
+    "risk": "high",
+    "category": "insufficient_table_evidence",
+    "reason": "Comparison text is completely empty, lacking authoritative table or form payload content for Mẫu số 05/73.",
+    "next_check": "Retrieve the official annexes of Thông tư 13/2025/TT-BCA to obtain the full text and layout of Mẫu số 05/73.",
+    "exact_quote": "05/73 ban hành kèm \ntheo Thông tư này."
+  },
+  {
+    "id": "rel_160daf3f8bbeed1287a9e87b",
+    "risk": "medium",
+    "category": "ocr_formatting_defect",
+    "reason": "OCR processing on page 2 collapsed the table structure into raw plain text, losing column demarcations and situation serial numbers (STT 2-9).",
+    "next_check": "Compare page 2 of 17-bxd-kem.pdf with source PDF to restore tabular column formatting and missing STT indices.",
+    "exact_quote": "Người đi bộ qua dải phân cách\nKhu vực có dải phân cách, thường có người băng qua không đúng nơi"
+  },
+  {
+    "id": "rel_d149e40c7b1f1da5985ea4bf",
+    "risk": "high",
+    "category": "numeric_mismatch",
+    "reason": "Internal numerical contradiction in test duration: requirement specifies completion time not exceeding 10 minutes, but penalty clause imposes point deduction for exceeding 1 minute.",
+    "next_check": "Check physical pages 12-13 of 17-bxd-kem.pdf to determine whether the penalty threshold is 1 minute or 10 minutes and separate trailing Phụ lục III content.",
+    "exact_quote": "- Thời gian hoàn thành bài kiểm tra không quá 10 phút;"
+  },
+  {
+    "id": "rel_090c2a40eccff83282142a81",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Draft contains OCR boundary artifacts with a corrupted fragment from the prior appendix ('ình chỉ kiểm tra gồm:') and mid-sentence word truncations at page breaks.",
+    "next_check": "Re-extract pages 14 and 18-19 of 17-bxd-kem.pdf to clean leading cross-appendix bleed and restore truncated text.",
+    "exact_quote": "ình chỉ kiểm tra gồm:"
+  },
+  {
+    "id": "rel_c6d7d85a930310b7a2581e12",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "The provision payload for Phụ lục IV improperly aggregates multiple independent subsequent appendices (Phụ lục V, Phụ lục VI, Phụ lục VII, and Phụ lục VIII).",
+    "next_check": "Segment 17-bxd-kem.pdf at page 30 to restrict the payload strictly to Phụ lục IV and separate Phụ lục V through VIII into their respective provisions.",
+    "exact_quote": "Phụ lục V\nMẪU CHỨNG CHỈ BỒI DƯỠNG\nKIẾN THỨC PHÁP LUẬT VỀ GIAO THÔNG ĐƯỜNG BỘ"
+  },
+  {
+    "id": "rel_5fdfc1409a0cbfc4c4cd9c4a",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "The record kind is appendix_payload for 'Phụ lục số 02', but source_text contains only the amendatory clause referencing the appendix instead of the appendix content itself.",
+    "next_check": "Verify and extract the full content of Phụ lục số 02 from page 9 of the source document.",
+    "exact_quote": "2. Thay thế Phụ lục II quy định tại Thông tư số 12/2025/TT-BXD bằng Phụ\n\nlục số 02 kèm theo Thông tư này."
+  },
+  {
+    "id": "rel_12252dedbe56772315d63979",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "The record is categorized as appendix_payload for 'Phụ lục số 03', yet source_text captures only the amending instruction clause rather than the appendix form itself.",
+    "next_check": "Extract the substantive text and template of Phụ lục số 03 starting on page 10 of the source document.",
+    "exact_quote": "3. Thay thế Phụ lục III quy định tại Thông tư số 12/2025/TT-BXD bằng Phụ\n\nlục số 03 kèm theo Thông tư này."
+  },
+  {
+    "id": "rel_5c65680f753069a571530a49",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "The record kind is appendix_payload for 'Phụ lục số 04', but source_text provides only the single-sentence amending clause rather than the actual appendix body.",
+    "next_check": "Extract the complete appendix text and layout for Phụ lục số 04 starting on page 13 of the source document.",
+    "exact_quote": "4. Thay thế Phụ lục IV quy định tại Thông tư số 12/2025/TT-BXD bằng Phụ lục số 04 kèm theo Thông tư này."
+  },
+  {
+    "id": "rel_4a6c37eb860a505d53803a67",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "The record kind is designated as appendix_payload for 'Phụ lục số 05', but source_text only contains the amendatory instruction sentence from the main circular text.",
+    "next_check": "Extract the actual content of Phụ lục số 05 starting on page 15 of the source document.",
+    "exact_quote": "5. Thay thế Phụ lục XII quy định tại Thông tư số 12/2025/TT-BXD bằng Phụ\n\nlục số 05 kèm theo Thông tư này."
+  },
+  {
+    "id": "rel_61ea0d33b83dc5bc78d8639d",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "The record kind is designated as appendix_payload for 'Phụ lục số 06', but source_text captures only the amending directive clause instead of the appendix payload.",
+    "next_check": "Extract the complete appendix payload for Phụ lục số 06 starting on page 16 of the source document.",
+    "exact_quote": "6. Thay thế Phụ lục XVI quy định tại Thông tư số 12/2025/TT-BXD bằng Phụ\n\nlục số 06 kèm theo Thông tư này."
+  },
+  {
+    "id": "ndrel_41aeac7db245b2596452f30d",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "The provision is classified as appendix_payload for 'Phụ lục I', but source_text contains only point a of clause 4 of the amending article rather than the text of Phụ lục I itself.",
+    "next_check": "Extract the full text and form for Phụ lục I of ND-218-2026 from the attached appendix file.",
+    "exact_quote": "a) Thay thế Phụ lục I kèm theo Nghị định số 158/2024/NĐ-CP bằng Phụ lục I kèm theo Nghị định này;"
+  },
+  {
+    "id": "ndrel_c3f09ecb4e7c49ad2b993661",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "The comparison draft text contains duplicated page blocks and corrupted splicing, resulting in broken heading fragments spliced into the body.",
+    "next_check": "Compare draft text with original PDF 218-pl.pdf at physical pages 2-3 to resolve duplicated pages and OCR splicing errors.",
+    "exact_quote": "uốc tế ASEAN"
+  },
+  {
+    "id": "ndrel_9bda31807cbbe48805bef4ac",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "The comparison text contains an OCR concatenation splicing error where note text from another form abruptly truncates the dotted field section.",
+    "next_check": "Compare draft text with 218-pl.pdf at physical pages 3-4 to confirm the complete form template without spliced fragments.",
+    "exact_quote": "tử, dấu điện tử)."
+  },
+  {
+    "id": "ndrel_a88fa51685a0595df0a75c44",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Draft extraction contains repetitive page streams and an anomalous splicing artifact cutting directly into a bilingual signature block.",
+    "next_check": "Inspect original PDF 218-pl.pdf at physical pages 4-5 to verify the correct sequence of Mẫu số 03 and eliminate duplicated text.",
+    "exact_quote": "Ký tên, đóng dấu)\n(Signature & Official Stamp)"
+  },
+  {
+    "id": "ndrel_834c896ada0391ccbff7bb13",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "The comparison draft text exhibits OCR splicing artifacts with a dangling note sentence fragment inserted after fill lines.",
+    "next_check": "Verify draft layout against 218-pl.pdf at physical pages 6-7 to restore proper formatting of Mẫu số 05.",
+    "exact_quote": " trên bản giấy hoặc sử dụng chữ ký điện tử, dấu điện tử)."
+  },
+  {
+    "id": "ndrel_39fa0e6273156cc8e54d3941",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Draft text shows broken OCR concatenation between appendices, splicing a truncated fragment into the list of forms.",
+    "next_check": "Cross-check draft extraction against 218-pl.pdf at physical pages 8-9 to clean up fragmented appendix headings.",
+    "exact_quote": "ế GMS"
+  },
+  {
+    "id": "ndrel_1c9f203ce4f7cf48348a6ddb",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "The comparison text suffers from text collision and truncated tokens where a heading cuts off mid-word into an unrelated footnote fragment.",
+    "next_check": "Compare against 218-pl.pdf at physical pages 10-14 to reconstruct uncorrupted text for Mẫu số 02 Phụ lục III.",
+    "exact_quote": "Mẫu số 02 | Gi\n\nấu điện tử)."
+  },
+  {
+    "id": "ndrel_45c9c742bdfa94706886086c",
+    "risk": "high",
+    "category": "insufficient_table_evidence",
+    "reason": "The comparison draft text contains unrendered placeholder markers '[Cần điền thông tin]', duplicate text loops, and per scope_warning represents draft location context only rather than full authoritative table evidence.",
+    "next_check": "Compare Mẫu số 03 Phụ lục III against the official gazette print of Nghị định 218/2026/NĐ-CP to verify complete form fields and authoritative layout.",
+    "exact_quote": "[Cần điền thông tin]\n\nMẫu số 03"
+  },
+  {
+    "id": "ndrel_208e41faf6a2b8988e51f863",
+    "risk": "high",
+    "category": "insufficient_table_evidence",
+    "reason": "Draft text displays structural splicing errors (jumping backwards from page 14 to page 12 mid-sentence) and lacks authoritative table confirmation per scope_warning.",
+    "next_check": "Inspect physical page 12 of source PDF 218-pl.pdf to verify Mẫu số 06 Phụ lục III without draft text duplication or truncated splices.",
+    "exact_quote": "Mẫu số 05 | Giấy đ\n\nrên bản giấy"
+  },
+  {
+    "id": "ndrel_ce2c08520fe3658e15364ea1",
+    "risk": "high",
+    "category": "insufficient_table_evidence",
+    "reason": "The comparison text contains unpopulated placeholder artifacts '[Cần điền thông tin]' within Mẫu số 01 Phụ lục IV and repeated pages, providing insufficient authoritative table evidence under the scope warning.",
+    "next_check": "Verify Mẫu số 01 Phụ lục IV against original signed PDF pages 15-16 of 218-pl.pdf to determine true text in place of placeholder brackets.",
+    "exact_quote": "Đã được [Cần điền thông tin] thông báo khai thác tuyến tại công văn số [Cần điền thông tin]"
+  },
+  {
+    "id": "ndrel_27c9d957a1bc6a16ef7ee1ef",
+    "risk": "high",
+    "category": "insufficient_table_evidence",
+    "reason": "Draft text shows placeholder artifacts '[Cần điền thông tin]' appended directly to header fields ('Sở Xây dựng[Cần điền thông tin]') and repeated blocks, failing authoritative table completeness requirements.",
+    "next_check": "Check official gazette text of Mẫu số 02 Phụ lục IV to verify the correct recipient and applicant field designations.",
+    "exact_quote": "Kính gửi: Sở Xây dựng[Cần điền thông tin]"
+  },
+  {
+    "id": "ndrel_6899887a70d5f9d4564ca5ff",
+    "risk": "high",
+    "category": "insufficient_table_evidence",
+    "reason": "Multiple mandatory fields in Mẫu số 05 are populated with raw placeholder markers '[Cần điền thông tin]' and broken text repetitions, indicating unfinalized draft text lacking authoritative table verification.",
+    "next_check": "Examine physical page 18 of PDF 218-pl.pdf to obtain the authoritative blank form template for Mẫu số 05 Phụ lục IV.",
+    "exact_quote": "1. Người xin gia hạn (Applicant Name): [Cần điền thông tin]"
+  },
+  {
+    "id": "ndrel_9da7dc409fa9092f7ab27541",
+    "risk": "high",
+    "category": "insufficient_table_evidence",
+    "reason": "The text suffers from severe splicing corruption ('Cự ly' cut off and concatenated into 'ơng bản kết quả giấy...') and duplicated form sections, failing authoritative table verification.",
+    "next_check": "Consult the official gazette PDF of Nghị định 218/2026/NĐ-CP (Phụ lục IV, Mẫu số 06) to confirm the complete unbroken wording of sections 4 and 5.",
+    "exact_quote": "Cự ly\n\nơng bản kết quả giấy theo quy định hiện hành."
+  },
+  {
+    "id": "ndrel_3af107f1694ebdc73fa89078",
+    "risk": "medium",
+    "category": "draft_fragmentation",
+    "reason": "The comparison draft cuts abruptly on page 20 before Mẫu số 10 ('n bản giấy hoặc sử dụng chữ ký điện tử, dấu điện tử)...') and displays Mẫu số 10 starting at page 21. There is text disruption between forms in the OCR scan that warrants confirmation against the authoritative source PDF.",
+    "next_check": "Inspect physical pages 20-21 of 218-pl.pdf to verify form headers and complete content transitions between Mẫu số 06 and Mẫu số 10.",
+    "exact_quote": "n bản giấy hoặc sử dụng chữ ký điện tử, dấu điện tử)."
+  },
+  {
+    "id": "ndrel_41a5cb31ccf8b328d3985a29",
+    "risk": "low",
+    "category": "typographical_variance",
+    "reason": "Minor OCR typo/diacritic variance in Mẫu số 12 title ('GIÁY ĐỀ NGHỊ' instead of 'GIẤY ĐỀ NGHỊ') and 'Giấy để nghị' instead of 'Giấy đề nghị'. Does not alter legal meaning.",
+    "next_check": "Verify typographical accuracy in physical page 22 of 218-pl.pdf.",
+    "exact_quote": "GIÁY ĐỀ NGHỊ TĂNG/GIẢM TẦN SUẤT CHẠY XE TUYẾN VẬN TẢI"
+  },
+  {
+    "id": "ndrel_0e81320b3b83de886294d2b4",
+    "risk": "low",
+    "category": "formatting",
+    "reason": "Text formatting and metadata placeholders are consistent with standard regulatory form templates; draft matches source text listing of Mẫu số 13 Phụ lục IV.",
+    "next_check": "Check physical page 23 of 218-pl.pdf to confirm complete form template layout.",
+    "exact_quote": "THÔNG BÁO\nTĂNG/GIẢM TẦN SUẤT CHẠY XE TUYẾN VẬN TẢI\nHÀNH KHÁCH CỐ ĐỊNH GIỮA VIỆT NAM, LÀO VÀ CAMPUCHIA"
+  },
+  {
+    "id": "ndrel_11b76b5666f524018fd436e8",
+    "risk": "medium",
+    "category": "repetition_defect",
+    "reason": "The comparison text contains duplicate concatenated fragments repeating pages 25-28, likely caused by duplicate draft extraction passes.",
+    "next_check": "Verify physical page 25 of 218-pl.pdf and eliminate duplicate OCR blocks from the extraction pipeline.",
+    "exact_quote": "g Quốc\nMẫu số 16 | Giấy đề nghị ngừng hoạt động tuyến, ngừng hoạt động của phương tiện khai thác tuyến vận tải hành khách định kỳ giữa Việt Nam và Trung Quốc\n\n\n<!-- tc_page: 25 method: tesseract -->"
+  },
+  {
+    "id": "ndrel_592ecda76f602e5668951944",
+    "risk": "medium",
+    "category": "repetition_defect",
+    "reason": "Draft contains duplicated text blocks spanning pages 25 through 30 in the comparison payload stream, indicating repeated OCR stream ingestion.",
+    "next_check": "Examine physical page 26 of 218-pl.pdf and de-duplicate the parsed draft stream.",
+    "exact_quote": "Mẫu số 02.\nTÊN CƠ QUAN, ĐƠN VỊ\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐỀ NGHỊ CẤP GIẤY PHÉP"
+  },
+  {
+    "id": "ndrel_d22d1d6de05d3684037cca6e",
+    "risk": "medium",
+    "category": "repetition_defect",
+    "reason": "Multiple repetitions of Mẫu số 10 and preceding/following forms appear in the comparison stream with fragmented chunks.",
+    "next_check": "Review physical page 27-28 of 218-pl.pdf against draft offset 38296 to ensure single-instance fidelity of Mẫu số 10.",
+    "exact_quote": "GIẤY ĐỀ NGHỊ\nGIỚI THIỆU CẤP GIẤY PHÉP VẬN TẢI LOẠI D\n\nKính gửi: Sở Xây dựng ..................."
+  },
+  {
+    "id": "ndrel_f5de8819385af7f165764326",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "The source text is merely an amending provision directing the replacement of forms rather than containing the payload of Mẫu số 11 Phụ lục V, while the comparison draft contains duplicated page text (tc_page 29 repeated after page 30) and insufficient authoritative table evidence.",
+    "next_check": "Compare draft text against the official gazette PDF of Phụ lục V kèm theo Nghị định 218/2026/NĐ-CP to eliminate duplicated page OCR artifacts and capture the complete Mẫu số 11 form.",
+    "exact_quote": "Thay thế các Mẫu số 01, Mẫu số 02, Mẫu số 10, Mẫu số 11, Mẫu số 12, Mẫu số 13, Mẫu số 14, Mẫu số 15 và Mẫu số 16 Phụ lục X"
+  },
+  {
+    "id": "ndrel_f49bf6c36307c41ad491dcc3",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "The source text contains only the general amending clause rather than the full form content, and the comparison draft exhibits severe OCR truncation and text corruption immediately preceding Mẫu số 12 (page 31).",
+    "next_check": "Verify the original gazette PDF of Phụ lục V kèm theo Nghị định 218/2026/NĐ-CP at page 31 to inspect the full structure and text of Mẫu số 12.",
+    "exact_quote": "ơng bản kết quả giấy theo quy định hiện hành."
+  },
+  {
+    "id": "ndrel_a6fda3200f5cf31dc7657307",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "The source text only cites the amending directive, and the comparison draft contains OCR layout noise (stray page numbering) and template placeholders ('[Cần điền thông tin]'), representing an incomplete authoritative form draft.",
+    "next_check": "Inspect the original printed gazette PDF of Nghị định 218/2026/NĐ-CP at page 32 to verify whether placeholder prompts match official gazette formatting.",
+    "exact_quote": "<!-- tc_page: 32 method: tesseract -->\n\n9\n\nMẫu số 13"
+  },
+  {
+    "id": "ndrel_a2be82663a14eaef0b0b55b0",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "The source text is limited to the amending instruction, and the comparison stream suffers from broken text splicing and omitted intermediate pages right before Mẫu số 14 (page 34).",
+    "next_check": "Review the authoritative PDF of Phụ lục V kèm theo Nghị định 218/2026/NĐ-CP around pages 34-36 to obtain the complete, contiguous text of Mẫu số 14.",
+    "exact_quote": "Proposed\n\ntrên bản giấy hoặc sử dụng chữ ký điện tử, dấu điện tử)."
+  },
+  {
+    "id": "ndrel_3a0f5be7c3d230962a76cef4",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "The source text provides only the directive replacing forms, while comparison text abruptly truncates and skips intervening form text prior to page 37, conflating disparate document sections.",
+    "next_check": "Inspect the authoritative gazette publication of Nghị định 218/2026/NĐ-CP at page 37 to recover omitted sections preceding Mẫu số 15.",
+    "exact_quote": "Xe số 3:.................................................................\n\n bản giấy hoặc sử dụng chữ ký điện tử, dấu điện tử)."
+  },
+  {
+    "id": "ndrel_deaa073be507db06ffe78e9f",
+    "risk": "high",
+    "category": "legal_scope_mismatch",
+    "reason": "The source text is solely the amending directive, and the comparison text for Mẫu số 16 contains a corrupted and truncated clause under item 5 ('sẽ ngừng khai thác\\nTrung Quốc.').",
+    "next_check": "Consult the original gazette PDF of Nghị định 218/2026/NĐ-CP at page 38 to restore the missing text in item 5 of Mẫu số 16.",
+    "exact_quote": "sẽ ngừng khai thác\nTrung Quốc."
+  },
+  {
+    "id": "ndrel_ca9fcdaeebcb9c2c05336873",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "The OCR/extracted draft contains duplicated text blocks and corrupted layout splicing where page 44 abruptly breaks into text from page 39/40.",
+    "next_check": "Compare draft against physical pages 39-41 of 218-pl.pdf to verify the original text of Mẫu số 01 Phụ lục VI.",
+    "exact_quote": "3. Số điện thoại (Telephone number): .\n\ntải hành khách cố định giữa Việt Nam và Lào"
+  },
+  {
+    "id": "ndrel_c03329bd5228089bd3d00f66",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Text stream splicing error where page 44 abruptly truncates mid-word and concatenates to the footer of Mẫu số 01 before repeating Mẫu số 04.",
+    "next_check": "Compare physical pages 41-42 of 218-pl.pdf to verify form structure and clean text for Mẫu số 04.",
+    "exact_quote": "4. Giấy phép liên vận giữa Lào và V\n\n...\nĐƠN VỊ KINH DOANH VẬN TẢI"
+  },
+  {
+    "id": "ndrel_b62b627ffb681a47c3aae7a2",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Diacritic OCR misrecognition corrupts 'CẤP, CẤP LẠI GIẤY PHÉP' into 'CÁP, CÁP LẠI GIÁY PHÉP', along with interleaved duplicate page text.",
+    "next_check": "Compare physical page 43 of 218-pl.pdf to restore correct Vietnamese diacritics in the form heading.",
+    "exact_quote": "CÁP, CÁP LẠI GIÁY PHÉP"
+  },
+  {
+    "id": "ndrel_923b487b6f9f86c2e47c9502",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Extraction defect truncating English phrase mid-word ('Reason fo') and splicing directly into footnote text before repeating the form header.",
+    "next_check": "Inspect physical pages 44-45 of 218-pl.pdf to verify full bilingual wording of item 6 in Mẫu số 07.",
+    "exact_quote": "Reason fo\n\ntrên bản giấy"
+  },
+  {
+    "id": "ndrel_43eb57ec508b29c230750f4a",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "The draft exhibits text truncation and garbled text splicing ('Home Coun\\n\\nơng bản kết quả giấy') resulting from misordered OCR page segments.",
+    "next_check": "Inspect physical pages 46-47 of 218-pl.pdf to ensure complete and properly ordered text for Mẫu số 08.",
+    "exact_quote": "Home Coun\n\nơng bản kết quả giấy"
+  },
+  {
+    "id": "ndrel_7d9d09219c919f29888825de",
+    "risk": "medium",
+    "category": "ocr_defect",
+    "reason": "Typographical/OCR defects in heading introducing an erroneous period and corrupting 'CỐ ĐỊNH' to 'CÓ ĐỊNH'.",
+    "next_check": "Compare physical page 48 of 218-pl.pdf to confirm exact heading punctuation and spelling for Mẫu số 09.",
+    "exact_quote": "PHƯƠNG ÁN KHAI THÁC TUYẾN VẬN TẢI.\nHÀNH KHÁCH CÓ ĐỊNH"
+  },
+  {
+    "id": "ndrel_9b6b2c1ce4a24bea3f883bd3",
+    "risk": "low",
+    "category": "draft_location_context",
+    "reason": "Comparison text contains form 'Mẫu số 11' from Phụ lục VII starting at page candidate 69. Scope warning indicates draft location context only, not full authoritative table.",
+    "next_check": "Verify final published PDF of Phụ lục VII Mẫu số 11 against gazette text.",
+    "exact_quote": "Mẫu số 11 | Thông báo khai thác/bổ sung/thay thế phương tiện khai thác tuyến vận tải hành khách cố định giữa Việt Nam và Campuchia"
+  },
+  {
+    "id": "ndrel_035b624f604e4188fadae1ce",
+    "risk": "low",
+    "category": "draft_location_context",
+    "reason": "Comparison text contains 'Mẫu số 13' starting at page candidate 70 matching the amending provision in source_text.",
+    "next_check": "Compare draft transcription of Mẫu số 13 with the original signed PDF annex.",
+    "exact_quote": "Mẫu số 13 | Giấy đề nghị ngừng khai thác tuyến/ngừng phương tiện khai thác tuyến vận tải hành khách cố định giữa Việt Nam và Campuchia"
+  },
+  {
+    "id": "ndrel_1c9f88ff7d1a44263a114195",
+    "risk": "low",
+    "category": "draft_location_context",
+    "reason": "Comparison text contains 'Mẫu số 14' starting at page candidate 71, matching source_text references.",
+    "next_check": "Verify draft transcription of Mẫu số 14 against original gazette PDF.",
+    "exact_quote": "Mẫu số 14 | Thông báo ngừng khai thác tuyến/ngừng phương tiện khai thác tuyến vận tải hành khách cố định giữa Việt Nam và Campuchia"
+  },
+  {
+    "id": "ndrel_98eef85e4aecc4b3e961a1f8",
+    "risk": "low",
+    "category": "draft_location_context",
+    "reason": "Comparison text contains 'Mẫu số 15' at page candidate 72 matching the form listed in source_text.",
+    "next_check": "Verify full content of Mẫu số 15 against authoritative PDF text.",
+    "exact_quote": "Mẫu số 15 | Giấy đề nghị tăng/giảm tần suất chạy xe tuyến vận tải hành khách cố định giữa Việt Nam và Campuchia"
+  },
+  {
+    "id": "ndrel_5c00bff18e20270910267f89",
+    "risk": "low",
+    "category": "draft_location_context",
+    "reason": "Comparison text includes 'Mẫu số 16' at page candidate 73 matching the form listed in source_text.",
+    "next_check": "Verify full content of Mẫu số 16 against authoritative PDF text.",
+    "exact_quote": "Mẫu số 16 | Thông báo tăng/giảm tần suất chạy xe trên tuyến vận tải hành khách cố định giữa Việt Nam và Campuchia"
+  },
+  {
+    "id": "ndrel_ce2eec6c2f9c130139732b47",
+    "risk": "high",
+    "category": "missing_payload",
+    "reason": "Comparison text is completely empty and no location candidates are provided, providing insufficient authoritative table evidence to verify Phụ lục III.",
+    "next_check": "Locate and extract authoritative annex text for Phụ lục III of ND-220-2026 from the official gazette PDF.",
+    "exact_quote": "1. Thay thế Phụ lục III kèm theo Nghị định số 67/2023/NĐ-CP thành Phụ lục III kèm theo Nghị định này."
+  },
+  {
+    "id": "ndrel_b871d68af7fbea9237fdc087",
+    "risk": "high",
+    "category": "insufficient_table_evidence",
+    "reason": "The provision mandates replacing Mẫu số 3 Phụ lục X from Nghị định số 67/2023/NĐ-CP, but comparison text is empty and truncated, presenting insufficient authoritative table/template evidence to verify the replacement content.",
+    "next_check": "Verify against the official gazette text and complete appendix payload of ND-220-2026 alongside Nghị định số 67/2023/NĐ-CP for Mẫu số 3 Phụ lục X.",
+    "exact_quote": "Thay thế Mẫu số 3 Phụ lục X kèm theo Nghị định số 67/2023/NĐ-CP thành Mẫu số 3 Phụ lục X kèm theo Nghị định này."
+  }
+]

@@ -56,6 +56,14 @@ def test_marker_is_not_an_amendment_edge(tmp_path):
     assert result["markers_blocked"] == 1
 
 
+def test_appendix_plain_instructions_do_not_require_table_cells(tmp_path):
+    data = registry(tmp_path, scope='appendix')
+    data['edges'][0].update(payload_shape='plain_text', payload_verified=True)
+    assert audit_registry(data, tmp_path)['gate'] == 'PASS_AMENDMENT_CLOSURE'
+    data['edges'][0]['payload_verified'] = False
+    assert 'appendix_table_not_verified' in audit_registry(data, tmp_path)['edge_results'][0]['issues']
+
+
 def test_partial_repeal_keeps_exact_single_target(tmp_path):
     data = registry(tmp_path, operation="repeals")
     data["edges"][0]["target_provisions"] = ["khoản 3 Điều 27"]

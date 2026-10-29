@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "response": [
+    {
+      "id": "rel_02c1b3b47641037dbf1bef4e",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "Comparison text contains an OCR/pagination defect where page number '15' is embedded into the word 'đầy đủ' ('đầy 15 đủ').",
+      "next_check": "Verify against the official gazette print edition to remove page number artifacts.",
+      "exact_quote": "đầy 15 đủ"
+    },
+    {
+      "id": "ndrel_ba366f6feeeeb74c3b856daa",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "Comparison text has a stray page number '11' inserted right before clause 10 ('11 10. Định kỳ') and an OCR diacritic error ('chỉ nhánh' instead of 'chi nhánh').",
+      "next_check": "Compare against the authoritative publication to remove page number artifacts and correct spelling.",
+      "exact_quote": "trụ sở chỉ nhánh"
+    },
+    {
+      "id": "ndrel_bd474919ea83326498963ef5",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "Comparison text includes page break artifact '11' prior to clause 10 ('11 10. Định kỳ') and misrecognizes 'chi nhánh' as 'chỉ nhánh'.",
+      "next_check": "Verify against official gazette copy of ND-158-2024 to clean up OCR artifacts.",
+      "exact_quote": "11 10. Định kỳ"
+    },
+    {
+      "id": "ndrel_d7161c5af5f811908126679c",
+      "risk": "low",
+      "category": "cosmetic",
+      "reason": "Source text contains a duplicated word 'với với' in point a clause 6, whereas comparison text uses the standard single 'với'.",
+      "next_check": "Confirm clerical typo status in official gazette.",
+      "exact_quote": "phối hợp với với các đơn vị"
+    },
+    {
+      "id": "ndrel_91682221d7922b63dcb5382d",
+      "risk": "low",
+      "category": "cosmetic",
+      "reason": "Minor punctuation difference in point b clause 7 where source text uses a semicolon while comparison text uses a colon.",
+      "next_check": "Check original punctuation in the signed decree.",
+      "exact_quote": "Hình thức kiểm tra tập trung;"
+    },
+    {
+      "id": "ndrel_f6da5c71cf04ea195c60e6b9",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "Source text contains an OCR diacritic error 'không kề chỗ' instead of 'không kể chỗ' (grave accent instead of hook above), which alters the word's literal meaning.",
+      "next_check": "Check against official gazette text to confirm correct diacritic 'kể'.",
+      "exact_quote": "không kề chỗ của người lái xe"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 21566,
+    "completion_tokens": 810,
+    "total_tokens": 22376,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7890
+    }
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 68.0
+}

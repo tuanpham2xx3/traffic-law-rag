@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "response": [
+    {
+      "id": "ndrel_3278c354549b28c0ba67d7fd",
+      "risk": "medium",
+      "category": "text_integrity",
+      "reason": "The source text contains a likely typographical omission ('trả lời bằng văn trên' missing the word 'bản' compared to 'trả lời bằng văn bản trên' in comparison text).",
+      "next_check": "Verify with the official gazette publication of Nghị định 158/2024/NĐ-CP Điều 22 khoản 4 điểm c.",
+      "exact_quote": "trả lời bằng văn trên"
+    },
+    {
+      "id": "ndrel_666c45a69c5db4613fedd85e",
+      "risk": "low",
+      "category": "typographical_variation",
+      "reason": "Cosmetic typographical variation: comparison text contains 'kế từ ngày' instead of 'kể từ ngày'; other article text differences are addressed by the scope warning.",
+      "next_check": "Confirm spelling against the official gazette publication if necessary.",
+      "exact_quote": "kế từ ngày"
+    },
+    {
+      "id": "ndrel_af5dea8c62199e1e05ea9bdb",
+      "risk": "low",
+      "category": "punctuation_difference",
+      "reason": "Cosmetic punctuation difference: source text omits a comma after 'Trường hợp quá thời hạn trên', whereas comparison text includes it.",
+      "next_check": "Check punctuation against the official gazette if required.",
+      "exact_quote": "Trường hợp quá thời hạn trên đơn vị kinh doanh vận tải không nộp"
+    },
+    {
+      "id": "ndrel_7218d0b7fd800eda14c62a72",
+      "risk": "low",
+      "category": "punctuation_difference",
+      "reason": "Cosmetic formatting difference: source text formats the section header with a period ('Mục 5.') while comparison text omits the period ('Mục 5').",
+      "next_check": "Confirm heading style with official gazette layout if needed.",
+      "exact_quote": "Mục 5. QUY ĐỊNH VỀ QUẢN LÝ HOẠT ĐỘNG VẬN TẢI NỘI BỘ"
+    },
+    {
+      "id": "ndrel_54a15b302ce1d7c1ffb70ff5",
+      "risk": "low",
+      "category": "punctuation_difference",
+      "reason": "Cosmetic punctuation difference: source text includes a period after the heading number ('Mục 3.') whereas comparison text omits it.",
+      "next_check": "Check heading format against the official gazette if needed.",
+      "exact_quote": "Mục 3. QUY ĐỊNH VỀ HỢP ĐỒNG VẬN TẢI"
+    },
+    {
+      "id": "ndrel_457f2b894bf9227f9bbf87e5",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "Comparison text displays a likely OCR drop/defect where the letter identifier 'l' is missing before the closing parenthesis (' ) Tổn thất' instead of 'l) Tổn thất').",
+      "next_check": "Cross-check comparison source against official gazette text for Điều 34 khoản 2 điểm l.",
+      "exact_quote": " ) Tổn thất do hiện tượng ăn mòn, mài mòn, ôxy hóa."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 21162,
+    "completion_tokens": 875,
+    "total_tokens": 22037,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4448
+    }
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 62.25
+}

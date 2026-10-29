@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "bca_b4cce1f9258f2428466639ed",
+        "risk": "low",
+        "category": "page_number_artifact",
+        "reason": "The targeted provision is identical in both texts. The comparison text includes extra sibling clauses and an extraneous page number artifact ('13') between điểm d and điểm đ.",
+        "next_check": "None",
+        "exact_quote": "c) Cơ sở dữ liệu quốc gia về tài chính;"
+      },
+      {
+        "id": "bca_d8db1d9d526a1202b453262e",
+        "risk": "low",
+        "category": "scope_difference",
+        "reason": "Điều 12 regulates collection sources corresponding to clauses of Điều 11 (clause 6 corresponds to khoản 10 Điều 11). The wording for this provision is identical in both texts.",
+        "next_check": "None",
+        "exact_quote": "6. Thông tin quy định tại khoản 10 Điều 11 của Nghị định này được thu thập từ cơ sở dữ liệu quy định tại điểm a, điểm b, điểm d, điểm đ khoản 1; điểm a, điểm b khoản 2; điểm b, điểm d, điểm đ khoản 5 Điều này."
+      },
+      {
+        "id": "bca_76bb461586977c736e1136d5",
+        "risk": "low",
+        "category": "identical",
+        "reason": "The provision text (clause 7 of Điều 12, regulating collection of information under khoản 11 Điều 11) is verbatim identical between source and comparison texts.",
+        "next_check": "None",
+        "exact_quote": "7. Thông tin quy định tại khoản 11 Điều 11 của Nghị định này được thu thập từ cơ sở dữ liệu quy định tại điểm a, điểm d, điểm đ khoản 1; điểm a, điểm b khoản 2; điểm c khoản 5 Điều này."
+      },
+      {
+        "id": "bca_876767002af65aff051a8b09",
+        "risk": "high",
+        "category": "cross_reference_difference",
+        "reason": "There is a substantive cross-reference difference in clause 8 (governing khoản 12 Điều 11): source_text references 'điểm b, điểm d khoản 5 Điều này', whereas comparison_text references 'điểm b, điểm đ khoản 5 Điều này'.",
+        "next_check": "Verify official gazette text for clause 8 of Điều 12 to confirm whether điểm d or điểm đ of khoản 5 is the correct statutory cross-reference.",
+        "exact_quote": "8. Thông tin quy định tại khoản 12 Điều 11 của Nghị định này được thu thập từ cơ sở dữ liệu quy định tại điểm a, điểm b, điểm d, điểm đ khoản 1; điểm b khoản 4; điểm b, điểm d khoản 5 Điều này."
+      },
+      {
+        "id": "bca_5efa0095238594090a4aa219",
+        "risk": "low",
+        "category": "page_number_artifact",
+        "reason": "The substantive text of clause 4 is identical; comparison_text includes full preceding clauses of Điều 6 and an embedded page number artifact ('6') prior to point a.",
+        "next_check": "None",
+        "exact_quote": "4. Khi tuần tra, kiểm soát công khai theo quy định tại khoản 1, khoản 2, khoản 3 Điều này phải có kế hoạch của Trưởng phòng Hướng dẫn tuần tra, kiểm soát giao thông đường bộ, đường sắt thuộc Cục Cảnh sát giao thông (sau đây viết gọn là Trưởng phòng Hướng dẫn tuần tra, kiểm soát giao thông đường bộ, đường sắt), Trưởng phòng Cảnh sát giao thông, Trưởng Công an huyện, quận, thị xã, thành phố thuộc tỉnh, thành phố trực thuộc Trung ương (sau đây viết gọn là Trưởng Công an cấp huyện) trở lên ban hành và bảo đảm các quy định sau:"
+      },
+      {
+        "id": "bca_d5bef8dcf4c670b8c97b5b9e",
+        "risk": "low",
+        "category": "scope_difference",
+        "reason": "The targeted provision is identical in wording between source and comparison texts. Differences consist solely of broader article context and minor punctuation in the trailing heading.",
+        "next_check": "None",
+        "exact_quote": "a) Phải có kế hoạch tuần tra, kiểm soát được cấp có thẩm quyền ban hành theo quy định tại khoản 1, khoản 2, khoản 3 Điều 10 Thông tư này."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 16707,
+    "completion_tokens": 1147,
+    "total_tokens": 17854,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4932
+    }
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 47.59
+}

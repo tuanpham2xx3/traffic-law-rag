@@ -198,6 +198,57 @@ an OCR error. Final evidence and gate will be appended to this checkpoint.
 
 ### Superseding checkpoint — integrated-v9 (2026-10-29)
 
+### Final acceptance campaign — user authorized all remaining review
+
+Campaign COMPLETE for final human-review handoff:175/175 advisory packets now
+have validated IDs/quotes after36 bounded requests. Counts61low/64medium/50high;
+add one ND105 appendix visual check =51 selectable HIGH-risk items in10document
+groups. ND236 literal-reference conflict is a separate prominent notice.
+Final UI: `amendment-harness-v1/final-acceptance-v2/review.html`; report:
+`amendment-harness-v1/FINAL_ACCEPTANCE.md`. All533 relation dispositions and15
+queue dispositions are included;4 scoped obligations resolved,11 remain blocked.
+Integrated-v10 removes one false table requirement for ND218 plain instructions;
+74 real table gates remain, not75. No new source/edition/TRAIN admission.
+
+QA:242testsPASS; desktop1440/mobile390 no overflow;51decision rows persist and
+export;399links and15PDF page bounds checked with zero errors. Manifest inputs
+and outputs rehashed with zero drift. Gemini reports879,797tokens this campaign;
+timed-out upstream usage remains unknown. Batch28 individually valid reviews
+were consolidated across preserved raw responses with per-item hash provenance.
+Source captures now include ND105 part2 (93pages), proving AppendixVI ends in
+part1 before AppendixVII in part2; ND135,ND38 and NQ66.22 dependencies pinned.
+Stop is the user-requested final HIGH-risk acceptance handoff, not legal closure
+PASS. Next locked action: validate returned `amendment-review-decisions.json`
+against pinned IDs/editions; do not promote on acknowledgement alone.
+
+Run `python -m tools.data.run_amendment_final_review`: all102 unresolved target
+differences and73 replacement-payload items receive source-bound advisory
+packets (175total), max36requests, two Gemini/9router workers,120s/request.
+Existing snapshots/editions remain immutable. Packet excerpts explicitly mark
+truncation and absent authoritative full-table context; a model cannot certify
+table cells from these excerpts. Remaining two table-gate items and15 queue
+entries must receive explicit dispositions in the final acceptance bundle.
+Human review is HIGH risk only, grouped by document/cause with exact source
+links and pages. Completion requires every packet success or explicit failed
+disposition, tests, immutable source checks, consolidated risk HTML/report and
+commit. Full legal promotion remains blocked where evidence is incomplete.
+
+Review allocation updated by user: human reviews HIGH risk only. Agent owns
+low/medium investigation with 9router plus deterministic source checks. The75
+appendix/table flags are not75 established high-risk errors; triage before
+presenting a human queue. Confirmed high-risk conflict currently: ND236
+Article18(3), physical PDF page14, literal Article12 reference versus described
+subject under Articles13/14. Human review may confirm disposition but cannot
+substitute an authoritative correction. No whole-plan PASS is claimed.
+
+TVPL confirmation for the high-risk ND236 reference: saved Vietnamese body
+`vietnamese-bodies-v3/ND-236-2026/body.html` also literally contains
+“tại Điều 12 Nghị định này” and 01 July2027. Thus this reference mismatch is
+not unique to local OCR; both saved TVPL text and reviewed official PDF carry
+the literal reference. This is a saved-snapshot check, not a fresh web fetch or
+proof that no later correction exists. Binding pins the parent HTML SHA256
+06807d29f900fcccbc23882d20f4cc231514a78747f76278135d3f0c1b488db6.
+
 The older integrated-v5 figures below are historical. Current create-only
 revision is `amendment-harness-v1/integrated-v9`:
 

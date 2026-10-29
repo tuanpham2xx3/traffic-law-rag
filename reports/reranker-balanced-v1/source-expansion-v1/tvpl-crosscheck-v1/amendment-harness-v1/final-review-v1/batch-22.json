@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "response": [
+    {
+      "id": "ndrel_c3f09ecb4e7c49ad2b993661",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "The comparison draft text contains duplicated page blocks and corrupted splicing, resulting in broken heading fragments spliced into the body.",
+      "next_check": "Compare draft text with original PDF 218-pl.pdf at physical pages 2-3 to resolve duplicated pages and OCR splicing errors.",
+      "exact_quote": "uốc tế ASEAN"
+    },
+    {
+      "id": "ndrel_9bda31807cbbe48805bef4ac",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "The comparison text contains an OCR concatenation splicing error where note text from another form abruptly truncates the dotted field section.",
+      "next_check": "Compare draft text with 218-pl.pdf at physical pages 3-4 to confirm the complete form template without spliced fragments.",
+      "exact_quote": "tử, dấu điện tử)."
+    },
+    {
+      "id": "ndrel_a88fa51685a0595df0a75c44",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "Draft extraction contains repetitive page streams and an anomalous splicing artifact cutting directly into a bilingual signature block.",
+      "next_check": "Inspect original PDF 218-pl.pdf at physical pages 4-5 to verify the correct sequence of Mẫu số 03 and eliminate duplicated text.",
+      "exact_quote": "Ký tên, đóng dấu)\n(Signature & Official Stamp)"
+    },
+    {
+      "id": "ndrel_834c896ada0391ccbff7bb13",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "The comparison draft text exhibits OCR splicing artifacts with a dangling note sentence fragment inserted after fill lines.",
+      "next_check": "Verify draft layout against 218-pl.pdf at physical pages 6-7 to restore proper formatting of Mẫu số 05.",
+      "exact_quote": " trên bản giấy hoặc sử dụng chữ ký điện tử, dấu điện tử)."
+    },
+    {
+      "id": "ndrel_39fa0e6273156cc8e54d3941",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "Draft text shows broken OCR concatenation between appendices, splicing a truncated fragment into the list of forms.",
+      "next_check": "Cross-check draft extraction against 218-pl.pdf at physical pages 8-9 to clean up fragmented appendix headings.",
+      "exact_quote": "ế GMS"
+    },
+    {
+      "id": "ndrel_1c9f203ce4f7cf48348a6ddb",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "The comparison text suffers from text collision and truncated tokens where a heading cuts off mid-word into an unrelated footnote fragment.",
+      "next_check": "Compare against 218-pl.pdf at physical pages 10-14 to reconstruct uncorrupted text for Mẫu số 02 Phụ lục III.",
+      "exact_quote": "Mẫu số 02 | Gi\n\nấu điện tử)."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 50135,
+    "completion_tokens": 839,
+    "total_tokens": 50974,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10998
+    }
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 96.69
+}

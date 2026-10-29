@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "response": [
+    {
+      "id": "ndrel_4bb32dd4c82198de55e20a1f",
+      "risk": "medium",
+      "category": "typographical_error",
+      "reason": "Typo in source_text: 'trao đối với bến xe' instead of 'trao đổi với bến xe' in comparison_text (khoản 2 điểm a Điều 22).",
+      "next_check": "Verify against the official gazette (Công báo) text of Nghị định 158/2024/NĐ-CP Điều 22 khoản 2 điểm a.",
+      "exact_quote": "trao đối với bến xe"
+    },
+    {
+      "id": "ndrel_07e9c6f9ee8cc12bba0d723b",
+      "risk": "medium",
+      "category": "omission",
+      "reason": "Missing word 'bản' in source_text: 'trả lời bằng văn trên Hệ thống' vs comparison_text 'trả lời bằng văn bản trên Hệ thống'.",
+      "next_check": "Verify against official gazette text of Nghị định 158/2024/NĐ-CP Điều 22 khoản 4 điểm c.",
+      "exact_quote": "trả lời bằng văn trên Hệ thống"
+    },
+    {
+      "id": "ndrel_2f5996192172b923a852feee",
+      "risk": "low",
+      "category": "scope_difference",
+      "reason": "The source_text provides specifically clause 6 of Article 22, matching comparison_text clause 6 exactly with no substantive errors.",
+      "next_check": "None needed; text matches clause 6 of comparison_text.",
+      "exact_quote": "6. Đơn vị kinh doanh vận tải được ngừng khai thác tuyến hoặc ngừng khai thác một hoặc một số chuyến xe trên tuyến."
+    },
+    {
+      "id": "ndrel_435f5f5284f72cb38cf9dc1c",
+      "risk": "low",
+      "category": "scope_difference",
+      "reason": "The source_text covers clause 6 of Article 22, which matches comparison_text clause 6. Minor typo 'kế từ' appears in comparison_text while source has 'kể từ', otherwise contents align.",
+      "next_check": "None needed.",
+      "exact_quote": "Trong thời gian 02 ngày làm việc kể từ ngày đơn vị ngừng khai thác tuyến"
+    },
+    {
+      "id": "ndrel_b86f2be36157ddad7098f71b",
+      "risk": "medium",
+      "category": "typographical_error",
+      "reason": "Typo in source_text điểm d khoản 10: 'dữ liệu cần kiểm soát tải trọng xe' instead of 'dữ liệu cân kiểm soát tải trọng xe'.",
+      "next_check": "Verify against official gazette text of Nghị định 158/2024/NĐ-CP Điều 23 khoản 10 điểm d.",
+      "exact_quote": "khai thác dữ liệu cần kiểm soát tải trọng xe"
+    },
+    {
+      "id": "ndrel_1c3b9d74d9b9374e46f04d2e",
+      "risk": "low",
+      "category": "punctuation_difference",
+      "reason": "Minor missing comma in source_text at paragraph 3 of điểm c ('Trường hợp quá thời hạn trên đơn vị' vs 'Trường hợp quá thời hạn trên, đơn vị').",
+      "next_check": "Check official gazette text for comma placement.",
+      "exact_quote": "Trường hợp quá thời hạn trên đơn vị kinh doanh vận tải không nộp"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 20607,
+    "completion_tokens": 930,
+    "total_tokens": 21537
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 8.69
+}

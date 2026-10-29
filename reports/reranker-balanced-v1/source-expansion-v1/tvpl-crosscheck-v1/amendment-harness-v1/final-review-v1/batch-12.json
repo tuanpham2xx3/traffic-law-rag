@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "response": [
+    {
+      "id": "ndrel_d27cc487d8072a1093ee9fe9",
+      "risk": "high",
+      "category": "legal_scope_mismatch",
+      "reason": "The provision metadata targets 'điểm c khoản 4 Điều 61', but khoản 4 Điều 61 only contains points a and b in the enacted decree text.",
+      "next_check": "Verify provision indexing against official gazette text to correct or remove the nonexistent point c reference.",
+      "exact_quote": "4. Trình tự, thủ tục"
+    },
+    {
+      "id": "ndrel_8d2b14a503d0f442b6bd389d",
+      "risk": "low",
+      "category": "cosmetic_difference",
+      "reason": "Khoản 2 text matches comparison text verbatim; sibling clauses differences are covered by scope warning.",
+      "next_check": "None needed.",
+      "exact_quote": "2. Hồ sơ đề nghị đăng ký khai thác tuyến vận tải hành khách cố định giữa Việt Nam và Campuchia"
+    },
+    {
+      "id": "ndrel_cb2b250d0e1c41a1103768ab",
+      "risk": "low",
+      "category": "cosmetic_difference",
+      "reason": "Khoản 2 matches comparison text verbatim; trailing chapter header is non-substantive structural formatting.",
+      "next_check": "None needed.",
+      "exact_quote": "2. Sở Giao thông vận tải"
+    },
+    {
+      "id": "ndrel_d75ab29b01174e31c773ac90",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "Source text contains OCR character substitution error where digit '0' replaces letter 'ô' in 'xe 0 tô'.",
+      "next_check": "Correct 'xe 0 tô' to 'xe ô tô' based on official gazette text.",
+      "exact_quote": "xe 0 tô"
+    },
+    {
+      "id": "ndrel_67b3bdf7c3873b5aecbc1c34",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "Source text contains diacritical OCR error 'trao đối với' instead of 'trao đổi với'.",
+      "next_check": "Verify and correct tone mark from 'trao đối' to 'trao đổi'.",
+      "exact_quote": "trao đối với"
+    },
+    {
+      "id": "ndrel_b08b2a14d3972ba29ed485b8",
+      "risk": "medium",
+      "category": "ocr_defect",
+      "reason": "Source text contains diacritical OCR error 'trao đối với' instead of 'trao đổi với' within the provided clause segment.",
+      "next_check": "Verify and correct tone mark from 'trao đối' to 'trao đổi'.",
+      "exact_quote": "trao đối với"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 19985,
+    "completion_tokens": 668,
+    "total_tokens": 20653,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6972
+    }
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 56.81
+}

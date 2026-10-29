@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "rel_854c751b346cc57bb9b83d90",
+        "risk": "medium",
+        "category": "scope_mismatch",
+        "reason": "The item is classified as appendix_payload, but source_text contains only the amending clause referencing Phụ lục V rather than the appendix content itself found in comparison_text.",
+        "next_check": "Verify appendix payload alignment between the circular body and the attached Phụ lục V in 17-bxd-kem.pdf.",
+        "exact_quote": "c) Thay thế Phụ lục XV quy định tại Thông tư số 14/2025/TT-BXD bằng Phụ\n\nlục V ban hành kèm theo Thông tư này;"
+      },
+      {
+        "id": "rel_398239382cb23d55228ab85e",
+        "risk": "medium",
+        "category": "scope_mismatch",
+        "reason": "The item is labeled as appendix_payload, but source_text provides solely the amendment instruction sentence referencing Phụ lục VI instead of the appendix form content.",
+        "next_check": "Check the full text of Phụ lục VI in the attached file 17-bxd-kem.pdf against draft extraction.",
+        "exact_quote": "d) Thay thế Phụ lục XVI quy định tại Thông tư số 14/2025/TT-BXD bằng Phụ\n\nlục VI ban hành kèm theo Thông tư này;"
+      },
+      {
+        "id": "rel_92d92e7aa432e63f31fbc207",
+        "risk": "medium",
+        "category": "scope_mismatch",
+        "reason": "The payload record contains only the amending provision sentence pointing to Phụ lục VII, whereas comparison_text contains the full template for Giấy xác nhận hoàn thành khóa học.",
+        "next_check": "Examine Phụ lục VII in 17-bxd-kem.pdf to ensure complete appendix payload capture.",
+        "exact_quote": "đ) Thay thế Phụ lục XIX quy định tại Thông tư số 14/2025/TT-BXD bằng Phụ\n\nlục VII ban hành kèm theo Thông tư này;"
+      },
+      {
+        "id": "rel_427f17412f857af66bb6d650",
+        "risk": "medium",
+        "category": "scope_mismatch",
+        "reason": "Source text contains only the clause replacing Mẫu số 2 Phụ lục XXII with Phụ lục VIII, while comparison_text provides the technical structure tables for DAT data management.",
+        "next_check": "Cross-check draft extraction of Phụ lục VIII against 17-bxd-kem.pdf to ensure full table specifications are retained.",
+        "exact_quote": "e) Thay thế Mẫu số 2 Phụ lục XXII quy định tại\n\nThông tư số 14/2025/TT- BXD bằng Phụ lục VIII ban hành kèm theo Thông tư này;"
+      },
+      {
+        "id": "rel_29a27530d7ce5da7ee5befd6",
+        "risk": "medium",
+        "category": "scope_mismatch",
+        "reason": "The source_text is limited to the amending instruction replacing Phụ lục I with Phụ lục số 01, while comparison_text contains the application form payload for vehicle circulation permits.",
+        "next_check": "Verify full payload of Phụ lục số 01 against 19-bxd.signed.pdf starting at page 7.",
+        "exact_quote": "1. Thay thế Phụ lục I quy định tại Thông tư số 12/2025/TT-BXD bằng Phụ\n\nlục số 01 kèm theo Thông tư này."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 24704,
+    "completion_tokens": 939,
+    "total_tokens": 25643,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1645
+    }
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 23.11
+}

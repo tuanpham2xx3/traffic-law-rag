@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "bca_e1b8bf5ac656a693c9c4b6e1",
+        "risk": "high",
+        "category": "legal scope mismatch",
+        "reason": "The provision is identified as appendix payload 'Phụ lục I', but source_text contains only the amendatory provision (clause 6) rather than the actual appendix technical specifications and tables found in comparison_text.",
+        "next_check": "Verify and extract the complete text of Phụ lục I from the signed PDF of ND-236-2026 starting at page 16.",
+        "exact_quote": "Thay thế Phụ lục I ban hành kèm theo Nghị định số 151/2024/NĐ-CP bằng Phụ\r\nlục I ban hành kèm theo Nghị định này;"
+      },
+      {
+        "id": "bca_92c4a83ddae86558971a4db3",
+        "risk": "high",
+        "category": "legal scope mismatch",
+        "reason": "The provision targets 'Phụ lục II' forms payload, but source_text contains only the amendatory directive clause instead of the actual forms content present in comparison_text.",
+        "next_check": "Check the signed PDF of ND-236-2026 starting at page 19 to import the full form templates (Mẫu 02a–02d).",
+        "exact_quote": "Thay thế Phụ lục II ban hành kèm theo Nghị định số 151/2024/NĐ-CP bằng Phụ\r\nlục II ban hành kèm theo Nghị định này;"
+      },
+      {
+        "id": "bca_9e4f256f8b1737cfb50a370f",
+        "risk": "high",
+        "category": "legal scope mismatch",
+        "reason": "The target provision is 'Phụ lục III', but source_text only captures the amending directive clause rather than the appendix form payload text provided in comparison_text.",
+        "next_check": "Verify and extract Phụ lục III forms (Mẫu 03a, 03b) from the source PDF starting at page 24.",
+        "exact_quote": "Thay thế Phụ lục III ban hành kèm theo Nghị định số 151/2024/NĐ-CP bằng Phụ\r\nlục III ban hành kèm theo Nghị định này;"
+      },
+      {
+        "id": "bca_e9fc3b3ceef8e55c70c40163",
+        "risk": "high",
+        "category": "legal scope mismatch",
+        "reason": "The target provision is 'Phụ lục IV', but source_text contains only the amendatory clause replacing the appendix instead of the appendix form templates detailed in comparison_text.",
+        "next_check": "Review the full text of Phụ lục IV (Mẫu 04a, 04b, 04c) in the source PDF starting at page 28.",
+        "exact_quote": "Thay thế Phụ lục IV ban hành kèm theo Nghị định số 151/2024/NĐ-CP bằng Phụ\r\nlục IV ban hành kèm theo Nghị định này."
+      },
+      {
+        "id": "bca_919a7e29d281ff8fc12378db",
+        "risk": "high",
+        "category": "insufficient authoritative table evidence",
+        "reason": "The provision specifies 'Mẫu số 01/73' payload, but source_text only provides the amendatory clause of the circular, and comparison_text is entirely empty, providing insufficient authoritative payload evidence.",
+        "next_check": "Obtain and compare the full appendix content for Mẫu số 01/73 from the official publication of TT-13-2025-BCA.",
+        "exact_quote": "bằng các mẫu số 01/73, 02/73, 03/73 và 05/73 ban hành kèm \ntheo Thông tư này."
+      },
+      {
+        "id": "bca_26589234ba52a4896ab50af8",
+        "risk": "high",
+        "category": "insufficient authoritative table evidence",
+        "reason": "The provision designates 'Mẫu số 02/73', but source_text contains only the amendatory instruction and comparison_text is empty, lacking authoritative table/form payload content.",
+        "next_check": "Obtain and compare the full appendix content for Mẫu số 02/73 from the official publication of TT-13-2025-BCA.",
+        "exact_quote": "bằng các mẫu số 01/73, 02/73, 03/73 và 05/73 ban hành kèm \ntheo Thông tư này."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 22024,
+    "completion_tokens": 1187,
+    "total_tokens": 23211,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2899
+    }
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 35.84
+}

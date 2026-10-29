@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "response": [
+    {
+      "id": "ndrel_3285864460f77fc72a8f50e9",
+      "risk": "medium",
+      "category": "typographical_error",
+      "reason": "Comparison text contains an apparent OCR or typographical error in point 3c ('xây ra' instead of 'xảy ra').",
+      "next_check": "Verify against original gazette/promulgated text for point c clause 3 Điều 59.",
+      "exact_quote": "xây ra sự kiện bảo hiểm"
+    },
+    {
+      "id": "ndrel_447dab4eb710395e7ce5d746",
+      "risk": "low",
+      "category": "punctuation_difference",
+      "reason": "Minor punctuation and layout discrepancy at the end of Điều 60 where a period and newline are replaced with a comma.",
+      "next_check": "Verify punctuation and chapter heading layout against official gazette.",
+      "exact_quote": "khoản 6 Điều này,"
+    },
+    {
+      "id": "ndrel_58fba2f55c0af834820c8080",
+      "risk": "medium",
+      "category": "typographical_error",
+      "reason": "Comparison text displays an OCR/diacritic defect in point a clause 6 ('vào chỉ thường xuyên' instead of 'vào chi thường xuyên').",
+      "next_check": "Verify official text of clause 6 Điều 4 in the promulgated decree.",
+      "exact_quote": "vào chỉ thường xuyên"
+    },
+    {
+      "id": "ndrel_66bbb881c8af2b3dcacca3b7",
+      "risk": "medium",
+      "category": "typographical_error",
+      "reason": "Comparison text contains an OCR tone-mark error in point a clause 1 ('chỉ' instead of 'chi' in 'số tiền chỉ bồi thường').",
+      "next_check": "Verify wording of point a clause 1 Điều 45 against the promulgated decree.",
+      "exact_quote": "số tiền chỉ bồi thường"
+    },
+    {
+      "id": "ndrel_30bb6262a2141cc9202827a9",
+      "risk": "medium",
+      "category": "typographical_error",
+      "reason": "Comparison text displays OCR errors altering 'chi phí' and 'chi ra' to 'chỉ phí' and 'chỉ ra' in point e clause 4 and point c clause 5.",
+      "next_check": "Check official gazette text for clauses 4 and 5 Điều 47.",
+      "exact_quote": "hợp lệ về chỉ phí y tế"
+    },
+    {
+      "id": "ndrel_8752c6628666bf83a6ab8ae1",
+      "risk": "medium",
+      "category": "typographical_error",
+      "reason": "Comparison text contains tone-mark/OCR errors within clause 5 ('chỉ phí phát sinh mà bên mua bảo hiểm đã chỉ ra' instead of 'chi phí phát sinh... đã chi ra').",
+      "next_check": "Verify original official text of clause 5 Điều 47.",
+      "exact_quote": "chỉ phí phát sinh mà bên mua bảo hiểm đã chỉ ra"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12407,
+    "completion_tokens": 812,
+    "total_tokens": 13219,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1806
+    }
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 24.83
+}

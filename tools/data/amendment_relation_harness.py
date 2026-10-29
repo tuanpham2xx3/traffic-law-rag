@@ -292,7 +292,11 @@ def audit_registry(registry: dict[str, Any], root: Path = ROOT) -> dict[str, Any
             issues.append("blocked_without_reason")
         if edge.get("operation") == "unknown" or edge.get("scope_kind") in {"unknown", "mixed"}:
             issues.append("operation_or_scope_not_atomized")
-        if edge.get("scope_kind") == "appendix" and edge.get("operation") != "repeals" and edge.get("table_verified") is not True:
+        plain_payload = (edge.get('payload_shape') == 'plain_text'
+                         and edge.get('payload_verified') is True
+                         and mode == 'text_snapshot'
+                         and edge.get('verdict') == 'verified_scope')
+        if edge.get("scope_kind") == "appendix" and edge.get("operation") != "repeals" and edge.get("table_verified") is not True and not plain_payload:
             issues.append("appendix_table_not_verified")
         if edge.get("effective_from") is not None and not _valid_date(edge.get("effective_from")):
             issues.append("invalid_effective_date")

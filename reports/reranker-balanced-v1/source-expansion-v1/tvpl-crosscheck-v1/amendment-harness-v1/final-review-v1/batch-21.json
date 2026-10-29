@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "response": [
+    {
+      "id": "rel_5fdfc1409a0cbfc4c4cd9c4a",
+      "risk": "high",
+      "category": "legal_scope_mismatch",
+      "reason": "The record kind is appendix_payload for 'Phụ lục số 02', but source_text contains only the amendatory clause referencing the appendix instead of the appendix content itself.",
+      "next_check": "Verify and extract the full content of Phụ lục số 02 from page 9 of the source document.",
+      "exact_quote": "2. Thay thế Phụ lục II quy định tại Thông tư số 12/2025/TT-BXD bằng Phụ\n\nlục số 02 kèm theo Thông tư này."
+    },
+    {
+      "id": "rel_12252dedbe56772315d63979",
+      "risk": "high",
+      "category": "legal_scope_mismatch",
+      "reason": "The record is categorized as appendix_payload for 'Phụ lục số 03', yet source_text captures only the amending instruction clause rather than the appendix form itself.",
+      "next_check": "Extract the substantive text and template of Phụ lục số 03 starting on page 10 of the source document.",
+      "exact_quote": "3. Thay thế Phụ lục III quy định tại Thông tư số 12/2025/TT-BXD bằng Phụ\n\nlục số 03 kèm theo Thông tư này."
+    },
+    {
+      "id": "rel_5c65680f753069a571530a49",
+      "risk": "high",
+      "category": "legal_scope_mismatch",
+      "reason": "The record kind is appendix_payload for 'Phụ lục số 04', but source_text provides only the single-sentence amending clause rather than the actual appendix body.",
+      "next_check": "Extract the complete appendix text and layout for Phụ lục số 04 starting on page 13 of the source document.",
+      "exact_quote": "4. Thay thế Phụ lục IV quy định tại Thông tư số 12/2025/TT-BXD bằng Phụ lục số 04 kèm theo Thông tư này."
+    },
+    {
+      "id": "rel_4a6c37eb860a505d53803a67",
+      "risk": "high",
+      "category": "legal_scope_mismatch",
+      "reason": "The record kind is designated as appendix_payload for 'Phụ lục số 05', but source_text only contains the amendatory instruction sentence from the main circular text.",
+      "next_check": "Extract the actual content of Phụ lục số 05 starting on page 15 of the source document.",
+      "exact_quote": "5. Thay thế Phụ lục XII quy định tại Thông tư số 12/2025/TT-BXD bằng Phụ\n\nlục số 05 kèm theo Thông tư này."
+    },
+    {
+      "id": "rel_61ea0d33b83dc5bc78d8639d",
+      "risk": "high",
+      "category": "legal_scope_mismatch",
+      "reason": "The record kind is designated as appendix_payload for 'Phụ lục số 06', but source_text captures only the amending directive clause instead of the appendix payload.",
+      "next_check": "Extract the complete appendix payload for Phụ lục số 06 starting on page 16 of the source document.",
+      "exact_quote": "6. Thay thế Phụ lục XVI quy định tại Thông tư số 12/2025/TT-BXD bằng Phụ\n\nlục số 06 kèm theo Thông tư này."
+    },
+    {
+      "id": "ndrel_41aeac7db245b2596452f30d",
+      "risk": "high",
+      "category": "legal_scope_mismatch",
+      "reason": "The provision is classified as appendix_payload for 'Phụ lục I', but source_text contains only point a of clause 4 of the amending article rather than the text of Phụ lục I itself.",
+      "next_check": "Extract the full text and form for Phụ lục I of ND-218-2026 from the attached appendix file.",
+      "exact_quote": "a) Thay thế Phụ lục I kèm theo Nghị định số 158/2024/NĐ-CP bằng Phụ lục I kèm theo Nghị định này;"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 30496,
+    "completion_tokens": 1111,
+    "total_tokens": 31607,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2768
+    }
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 31.31
+}

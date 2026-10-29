@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "response": [
+    {
+      "id": "ndrel_f5de8819385af7f165764326",
+      "risk": "high",
+      "category": "legal_scope_mismatch",
+      "reason": "The source text is merely an amending provision directing the replacement of forms rather than containing the payload of Mẫu số 11 Phụ lục V, while the comparison draft contains duplicated page text (tc_page 29 repeated after page 30) and insufficient authoritative table evidence.",
+      "next_check": "Compare draft text against the official gazette PDF of Phụ lục V kèm theo Nghị định 218/2026/NĐ-CP to eliminate duplicated page OCR artifacts and capture the complete Mẫu số 11 form.",
+      "exact_quote": "Thay thế các Mẫu số 01, Mẫu số 02, Mẫu số 10, Mẫu số 11, Mẫu số 12, Mẫu số 13, Mẫu số 14, Mẫu số 15 và Mẫu số 16 Phụ lục X"
+    },
+    {
+      "id": "ndrel_f49bf6c36307c41ad491dcc3",
+      "risk": "high",
+      "category": "legal_scope_mismatch",
+      "reason": "The source text contains only the general amending clause rather than the full form content, and the comparison draft exhibits severe OCR truncation and text corruption immediately preceding Mẫu số 12 (page 31).",
+      "next_check": "Verify the original gazette PDF of Phụ lục V kèm theo Nghị định 218/2026/NĐ-CP at page 31 to inspect the full structure and text of Mẫu số 12.",
+      "exact_quote": "ơng bản kết quả giấy theo quy định hiện hành."
+    },
+    {
+      "id": "ndrel_a6fda3200f5cf31dc7657307",
+      "risk": "high",
+      "category": "legal_scope_mismatch",
+      "reason": "The source text only cites the amending directive, and the comparison draft contains OCR layout noise (stray page numbering) and template placeholders ('[Cần điền thông tin]'), representing an incomplete authoritative form draft.",
+      "next_check": "Inspect the original printed gazette PDF of Nghị định 218/2026/NĐ-CP at page 32 to verify whether placeholder prompts match official gazette formatting.",
+      "exact_quote": "<!-- tc_page: 32 method: tesseract -->\n\n9\n\nMẫu số 13"
+    },
+    {
+      "id": "ndrel_a2be82663a14eaef0b0b55b0",
+      "risk": "high",
+      "category": "legal_scope_mismatch",
+      "reason": "The source text is limited to the amending instruction, and the comparison stream suffers from broken text splicing and omitted intermediate pages right before Mẫu số 14 (page 34).",
+      "next_check": "Review the authoritative PDF of Phụ lục V kèm theo Nghị định 218/2026/NĐ-CP around pages 34-36 to obtain the complete, contiguous text of Mẫu số 14.",
+      "exact_quote": "Proposed\n\ntrên bản giấy hoặc sử dụng chữ ký điện tử, dấu điện tử)."
+    },
+    {
+      "id": "ndrel_3a0f5be7c3d230962a76cef4",
+      "risk": "high",
+      "category": "legal_scope_mismatch",
+      "reason": "The source text provides only the directive replacing forms, while comparison text abruptly truncates and skips intervening form text prior to page 37, conflating disparate document sections.",
+      "next_check": "Inspect the authoritative gazette publication of Nghị định 218/2026/NĐ-CP at page 37 to recover omitted sections preceding Mẫu số 15.",
+      "exact_quote": "Xe số 3:.................................................................\n\n bản giấy hoặc sử dụng chữ ký điện tử, dấu điện tử)."
+    },
+    {
+      "id": "ndrel_deaa073be507db06ffe78e9f",
+      "risk": "high",
+      "category": "legal_scope_mismatch",
+      "reason": "The source text is solely the amending directive, and the comparison text for Mẫu số 16 contains a corrupted and truncated clause under item 5 ('sẽ ngừng khai thác\\nTrung Quốc.').",
+      "next_check": "Consult the original gazette PDF of Nghị định 218/2026/NĐ-CP at page 38 to restore the missing text in item 5 of Mẫu số 16.",
+      "exact_quote": "sẽ ngừng khai thác\nTrung Quốc."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 43445,
+    "completion_tokens": 1186,
+    "total_tokens": 44631,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4654
+    }
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 45.14
+}

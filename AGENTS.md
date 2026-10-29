@@ -5,6 +5,12 @@
 
 ## Ghi nhớ trao đổi và thông báo sớm
 
+- Review amendment closure (2026-10-29): người dùng chỉ muốn duyệt các risk cao.
+  Agent tự xử lý các mục thấp/trung bình bằng Gemini/9router và kiểm chứng nguồn;
+  không đẩy toàn bộ warning vào hàng chờ thủ công. Mâu thuẫn số liệu, phạm vi,
+  dẫn chiếu/hiệu lực hoặc bảng không xác minh được phải giữ blocked và gom riêng.
+  Chấp thuận review không biến mâu thuẫn nguồn thành một sửa luật được xác minh.
+
 - TVPL browser: người dùng yêu cầu giữ profile cố định để tự đăng nhập/xác minh.
   Dùng profile dự án ngoài repo tại LOCALAPPDATA/GP/tvpl-browser-profile-v1;
   không tự đóng cửa sổ đang chờ đăng nhập, không tạo profile tạm thay phiên đã

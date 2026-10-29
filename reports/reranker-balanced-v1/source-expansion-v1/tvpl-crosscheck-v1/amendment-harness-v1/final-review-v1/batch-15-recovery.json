@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "ndrel_431a7edb389f07207576f634",
+        "risk": "low",
+        "category": "content_match",
+        "reason": "Nội dung quy định tại điểm n khoản 2 Điều 34 ở cả hai văn bản hoàn toàn trùng khớp về mặt nội dung quy chuẩn.",
+        "next_check": "Không cần xử lý thêm đối với điều khoản này.",
+        "exact_quote": "n) Tổn thất do hiện tượng kết tạo vẩy cứng như han gỉ, đóng cặn hoặc các hiện tượng tương tự khác (quy định này chỉ áp dụng đối với các công trình xây dựng quy định tại điểm b khoản 1 Điều 37 Nghị định này)."
+      },
+      {
+        "id": "ndrel_561b526a94859e2139e69399",
+        "risk": "low",
+        "category": "typographical_error",
+        "reason": "Văn bản so sánh có lỗi chính tả/gõ dấu ('không bao gôm', 'chỉ phí' thay vì 'không bao gồm', 'chi phí'), không làm thay đổi bản chất quy định pháp lý.",
+        "next_check": "Đính chính lỗi chính tả trong văn bản đối chiếu khi biên tập hoàn thiện cơ sở dữ liệu.",
+        "exact_quote": "không bao gôm phần công việc lắp đặt hoặc có bao gồm phần công việc lắp đặt nhưng chỉ phí thực hiện phần công việc lắp đặt thấp hơn 50% tổng giá trị hạng mục công trình xây dựng được bảo hiểm:"
+      },
+      {
+        "id": "ndrel_aee7f79f83677656b5f59539",
+        "risk": "low",
+        "category": "typographical_error",
+        "reason": "Văn bản so sánh xuất hiện lỗi chính tả ('chỉ phí thực hiện phân công việc' thay vì 'chi phí thực hiện phần công việc').",
+        "next_check": "Hiệu đính lỗi gõ dấu tại điểm b khoản 1 Điều 37 trên bản đối chiếu.",
+        "exact_quote": "b) Đối với công trình xây dựng có giá trị dưới 1.000 tỷ đồng, có bao gồm công việc lắp đặt và chỉ phí thực hiện phân công việc lắp đặt chiếm từ 50% trở lên tổng giá trị hạng mục công trình xây dựng được bảo hiểm:"
+      },
+      {
+        "id": "ndrel_a887985c962fbfcaea08a40e",
+        "risk": "medium",
+        "category": "citation_error",
+        "reason": "Mã trích dẫn ghi 'khoản 2a Điều 37', tuy nhiên Điều 37 chỉ có khoản 1, khoản 2 và khoản 3, không có quy chuẩn phân mục khoản 2a.",
+        "next_check": "Kiểm tra và chuẩn hóa lại định danh điều khoản mục tiêu thành khoản 2 Điều 37.",
+        "exact_quote": "2. Đối với công trình xây dựng quy định tại điểm a, điểm b khoản 1 Điều này:"
+      },
+      {
+        "id": "ndrel_db711976f6cd089600d16bf5",
+        "risk": "low",
+        "category": "content_match",
+        "reason": "Điểm d khoản 1 Điều 37 giữa hai nguồn đối chiếu đồng nhất về mặt nội dung quy định.",
+        "next_check": "Không cần chỉnh lý nội dung.",
+        "exact_quote": "d) Đối với các công trình xây dựng chưa được quy định tại điểm a, điểm b, điểm c khoản này:"
+      },
+      {
+        "id": "ndrel_4225551f14b0ae3d998865a7",
+        "risk": "high",
+        "category": "missing_provision",
+        "reason": "Mã trích dẫn viện dẫn 'khoản 3 Điều 45', nhưng Điều 45 trong cả hai văn bản chỉ có khoản 1 và khoản 2, không tồn tại khoản 3.",
+        "next_check": "Rà soát lại danh mục quy định viện dẫn đối với Điều 45 để loại bỏ hoặc sửa lại điều khoản tương ứng.",
+        "exact_quote": "Điều 45. Mức phí bảo hiểm và mức khấu trừ bảo hiểm"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 15198,
+    "completion_tokens": 1049,
+    "total_tokens": 16247,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2572
+    }
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 32.09
+}

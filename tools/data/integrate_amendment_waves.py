@@ -173,6 +173,9 @@ def main():
         if appendix:
             edge['appendix_review']=appendix
             edge['relation_scope_verified']=True
+            if appendix['payload_status']=='plain_text_replacement_quote_verified_not_admitted':
+                edge['payload_shape']='plain_text'
+                edge['payload_verified']=True
     temporal_root=BASE/'amendment-harness-v1/temporal-overlap-v3'
     composition_root=BASE/'amendment-harness-v1/appendix-composition-v1'
     composition=load(composition_root/'groups.json')

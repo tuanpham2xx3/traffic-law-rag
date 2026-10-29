@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "ndrel_954175ed3376914f76c0b1ab",
+        "risk": "medium",
+        "category": "text_corruption",
+        "reason": "Draft contains OCR spelling typo ('điện từ' instead of 'điện tử') in the concluding note of Mẫu số 03 and duplicated text blocks across pages 58-61.",
+        "next_check": "Verify against official gazette PDF at page 58 for Mẫu số 03 to ensure correct spelling and form layout.",
+        "exact_quote": "* Chú ý: Bản kết quả điện từ hợp lệ có giá trị pháp lý tương đương bản kết quả giấy theo quy định hiện hành."
+      },
+      {
+        "id": "ndrel_1a5c37dfc2069dc12b660a53",
+        "risk": "medium",
+        "category": "structural_duplication",
+        "reason": "Comparison draft contains entire repeated page runs (pages 58-61 duplicated) and an unexpected competent agency destination ('Sở Xây dựng').",
+        "next_check": "Examine original gazette PDF at pages 59-60 to eliminate duplicate text segments and verify correct recipient agency.",
+        "exact_quote": "Kính gửi: Sở Xây dựng....................................."
+      },
+      {
+        "id": "ndrel_1e55d69c52524639a6c8d7f6",
+        "risk": "high",
+        "category": "placeholder_interpolation",
+        "reason": "Title discrepancy in form payload (heading specifies commercial vehicle while list specifies non-commercial) and presence of raw editorial placeholders '[Cần điền thông tin]'.",
+        "next_check": "Cross-reference official PDF page 61 to determine correct title and template fill-in attributes.",
+        "exact_quote": "1. Tên tổ chức/cá nhân: [Cần điền thông tin]"
+      },
+      {
+        "id": "ndrel_4bd6f9aea2d0b6e646b30b84",
+        "risk": "high",
+        "category": "text_truncation",
+        "reason": "Comparison draft displays severe page splice and textual truncation where page 62 abruptly cuts off after the national header into the footer of page 63.",
+        "next_check": "Inspect primary gazette PDF pages 62-63 to recover missing vehicle extension request items.",
+        "exact_quote": "GIẤY ĐỀ NGHỊ GIA HẠN THỜI GIAN LƯU HÀNH"
+      },
+      {
+        "id": "ndrel_7274396c55b9460ae1470911",
+        "risk": "medium",
+        "category": "anomalous_agency_reference",
+        "reason": "Recipient agency is designated as 'Sở Xây dựng' for fixed route international passenger transport registration, accompanied by OCR punctuation artifacts in the route details.",
+        "next_check": "Verify competent regulatory department in original gazette at page 64 for Mẫu số 09.",
+        "exact_quote": "Kính gửi: Sở Xây dựng ............................"
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 43833,
+    "completion_tokens": 788,
+    "total_tokens": 44621,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4658
+    }
+  },
+  "model": "ag/gemini-3.8-flash-medium",
+  "seconds": 44.5
+}
