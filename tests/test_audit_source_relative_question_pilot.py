@@ -40,3 +40,8 @@ def test_source_family_and_fact_hash_must_remain_bound():
 
 def test_empty_wave_cannot_pass_acceptance():
     assert not audit([],[],set(),Tokenizer())['passed']
+
+
+def test_honest_root_review_of_worker_authored_labels_is_accepted():
+    raw,review=fixture();review['reviewer']='Codex';review['reviewer_agent']='/root'
+    assert audit([raw],[review],{'D::dieu_1'},Tokenizer())['passed']

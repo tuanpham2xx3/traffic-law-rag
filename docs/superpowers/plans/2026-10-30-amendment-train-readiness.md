@@ -467,3 +467,53 @@ generation. Verify actual results before updating the terminal checkpoint.
   split composite facts009/024 into atomic revisions and rejudge; mine and
   independently verify negatives, then reconstruct split/admission for those
   rows. Do not use the original96-row Colab bundle as if it contained108/132.
+
+## Active wave24 final admission — user approved
+
+- [x] Create atomic fact revision for questions009/024; preserve24 exact queries
+  and source passages and invalidate affected semantic verdicts.
+- [x] Manually mine and review48 zero-fact negatives (minimum2/query), pinning
+  exact current facts/query/source passages and tokenizer384 captures.
+- [x] Independent reviewer verifies24 positives/currentfactrevisions and48
+  negatives, recording exactrow/fact/candidate hashes and individual reasons.
+- [x] Reconstruct complete protected registry and source-relation split checks;
+  admit24 only after all gates pass. Freeze physical132-row package preserving
+  prior96+pilot12, manifests/provenance and exact runtime text.
+- [x] Run relevant tests and manifest rechecks; commit current artifacts.
+
+Terminal PASS requires24 newadmissions,132 physicaltrainingqueries, at least2
+verifiednegatives/query, zero protectedoverlap/blockedpromotions and no pending
+mandatoryreview. If any candidate fails, revise/rejudge within neweditions.
+No modeltraining, Colab upload or productionpromotion in this checkpoint.
+
+### Final wave24 admission — PASS_WAVE24_TRAIN_ADMISSION
+
+- `source-relative-wave24-labels-v1` creates atomic revisions009/024 and
+  draftlabels24positive+48negative; all old fact verdicts are superseded for
+  changed facts. Query/source bytes unchanged.
+- Workers later returned usage errors. Root continued, read all24 current
+  query/fact/positive scopes and all48 actualnegative candidates, and recorded
+  independent review of worker-authored labels as reviewer Codex `/root`.
+  No successful subagent/Gemini review is fabricated. Individual reasons and
+  row/fact/candidate hashes are in final question/negative review receipts.
+- Final authoritative artifact:
+  `source-relative-wave24-train-admission-v2`. Gate PASS,24 newlyadmitted
+  queries,48 verified zero-fact negatives,72 exact pair384 candidate captures,
+  protected overlap0, blockedpromotions0. Scope audit covers every candidate,
+  including inherited text, full protected registry and amendmentdocgroups.
+- Physical package `train.jsonl`:132 unique admittedqueries. `training-pairs.jsonl`:
+  441 nonempty runtimepairs. First96 records equal original96 JSON payloads;
+  next12 retain pilot12 origin/provenance and originals; new24 retain atomic
+  fact labels and independentreview. No model trained or deployed.
+- Root caught origin metadata overwritten during canonical conversion;
+  regression failed then passed after preserving original package origin.
+  The v1 local prototype remains superseded; v2 pins final code/input hashes.
+- Root verification:36 focusedtests PASS. Final manifest and all input/output
+  hashes match;132 uniqueIDs, prior96 payloadequality and441 nonempty pairs
+  independently reconstructed. Previous root/subagentreview acceptance paths
+  remain valid; rootreview is explicitly accepted with truthful identity.
+- Unfinished worker-only test scaffold importing a nonexistent admission
+  module was removed; the completed root implementation/tests replace it.
+- Next action is corpus coverage planning beyond this bounded132, or a new
+  Colab bundle from132 when training is chosen. Existing Drive notebook still
+  contains96 and must not be described as updated. This wave's plan is done.

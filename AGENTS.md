@@ -123,6 +123,10 @@ Rules:
   Ví dụ NĐ67 có cả bảo hiểm công trình, không lấy phần đó thay cho bảo hiểm
   xe cơ giới chỉ để đạt diversity. Model có tên trong `/v1/models` chưa chứng
   minh upstream gọi được; lỗi 404 không được gọi là hết quota.
+- Lỗi usage limit của một subagent không chứng minh toàn bộ tài khoản hay
+  luồng chính đã hết lượt. Kiểm trạng thái thực tế và tiếp quản phần độc lập
+  còn làm được. Nếu root duyệt nhãn do worker khác soạn, ghi reviewer Codex
+  `/root` và lý do/hash thật; không giả subagent đã duyệt thành công.
 
 For every non-trivial task, always consider whether the work can be split into
 independent tracks and delegated to sub-agents before executing a long

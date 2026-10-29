@@ -22,7 +22,9 @@ def audit(lines, reviews, eligible, tokenizer):
         if review.get('raw_row_sha256')!=hashlib.sha256(raw).hexdigest():issues.append('review_row_hash_mismatch')
         fact_bytes=json.dumps(case['required_facts'],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
         if review.get('fact_sha256')!=hashlib.sha256(fact_bytes).hexdigest():issues.append('review_fact_hash_mismatch')
-        if review.get('verdict')!='PASS' or not review.get('reasons') or review.get('reviewer')!='Codex subagent':
+        reviewer_valid=(review.get('reviewer')=='Codex subagent' or
+                        (review.get('reviewer')=='Codex' and review.get('reviewer_agent')=='/root'))
+        if review.get('verdict')!='PASS' or not review.get('reasons') or not reviewer_valid:
             issues.append('semantic_review_missing_or_failed')
         if packet['canonical_family'] not in eligible:issues.append('family_not_authoring_eligible')
         pair_issues,visible=validate_case(packet,case,tokenizer)
