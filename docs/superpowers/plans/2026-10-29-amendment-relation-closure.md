@@ -200,6 +200,25 @@ an OCR error. Final evidence and gate will be appended to this checkpoint.
 
 ### Final acceptance campaign — user authorized all remaining review
 
+User-delegated lexical triage v13:64occurrences across25distinct contexts
+classified by Codex using narrow phrase pairs and supplied saved-TVPL context
+(e.g. chỉ phí→chi phí, số gốc→sổ gốc). Source bytes remain immutable; these are
+review decisions, not promoted corpus corrections. Full per-hunk before/after,
+context, reviewer and source_modified=false saved in agent-lexical-decisions.json.
+Manual display decreased147to83hunks. d/đ locator difference remains visible;
+numbers, negation, units and uncertain source text are not auto-corrected.
+Fourteen focused tests PASS; browser confirms manual d/đ still present,
+51decision controls unchanged and no desktop overflow. No successful new Gemini
+call claimed; provider404 blockage from prior checkpoint still applies.
+Current review URL is final-acceptance-v13/review.html. Next action: manual
+semantic/locator review only; do not re-request approval of basic lexical items.
+
+Human-review boundary clarified: d/đ as legal point identifiers is manual,
+not automatic Vietnamese spelling normalization. User delegates ordinary
+unambiguous lexical corrections; preserve source revisions and audit decisions.
+The observed ND151 “điểm b, điểm đ khoản5” versus “điểm b, điểm d khoản5”
+must stay visible, unchanged, in the manual review queue.
+
 Whole-view formatting sweep: final-acceptance-v12 is current. Reviewed all176
 pair items plus separate ND236 source-reference warning. Two-end text anchors
 trim full-article context for display diff; numeric/polarity/operator tests stay

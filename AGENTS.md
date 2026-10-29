@@ -18,6 +18,9 @@
   Khác xuống dòng/whitespace/hoá-hóa/ngoặc kép trang trí không phải lỗi nội dung.
   Cảnh báo logic dẫn chiếu trong nguồn phải tách rõ khỏi chênh lệch OCR–TVPL.
   Chưa căn chỉnh cùng phạm vi thì ghi chưa so sánh, không coi toàn đoạn là lỗi.
+- Người dùng chốt: agent tự quyết lỗi chữ cơ bản có ngữ cảnh rõ; d/đ trong
+  ký hiệu điểm/khoản phải giữ nguyên cặp đối chiếu cho người dùng kiểm thủ công.
+  Không dùng sửa chính tả chung để đổi ký hiệu dẫn chiếu, số, đơn vị, phủ định.
 
 - TVPL browser: người dùng yêu cầu giữ profile cố định để tự đăng nhập/xác minh.
   Dùng profile dự án ngoài repo tại LOCALAPPDATA/GP/tvpl-browser-profile-v1;

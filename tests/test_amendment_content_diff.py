@@ -1,4 +1,5 @@
 from tools.data.amendment_content_diff import content_diff
+from tools.data.amendment_content_diff import basic_resolution
 
 
 def test_line_breaks_quotes_tone_style_are_not_content_differences():
@@ -45,3 +46,13 @@ def test_markdown_column_syntax_is_formatting_but_numbers_remain_separate():
     assert not content_diff('| Mức phí | 100 đồng |\n| --- | --- |\n', 'Mức phí 100 đồng', aligned=True)['hunks']
     assert content_diff('| 1 | 2 |', '12', aligned=True)['status'] != 'equivalent_in_compared_scope'
     assert not content_diff('Mức phí: | 100 | đồng | |---|---|', 'Mức phí: 100 đồng', aligned=True)['hunks']
+
+
+def test_d_crossed_d_locator_always_stays_manual():
+    result = content_diff('điểm đ khoản 5', 'điểm d khoản 5', aligned=True)
+    assert result['hunks'] and all(basic_resolution(h) is None for h in result['hunks'])
+
+
+def test_only_explicit_lexical_context_is_auto_reviewed():
+    result = content_diff('thanh toán chỉ phí y tế hợp lệ', 'thanh toán chi phí y tế hợp lệ', aligned=True)
+    assert basic_resolution(result['hunks'][0])['corrected_phrase'] == 'chi phí'

@@ -93,9 +93,40 @@ def render_diff(result, side):
     if result['status'] == 'unaligned':
         return '<p class="diff-unknown">Chưa căn chỉnh đủ cùng phạm vi/nguồn; chưa thể kết luận khác nội dung. Không đưa toàn văn chưa ghép thành danh sách lỗi.</p>'
     output = []
-    for i, h in enumerate(result['hunks'], 1):
+    automatic = [h for h in result['hunks'] if basic_resolution(h)]
+    manual = [h for h in result['hunks'] if not basic_resolution(h)]
+    if automatic:
+        output.append('<p class="diff-same">Agent đã xử lý phân loại ' + str(len(automatic)) + ' lỗi chữ cơ bản; không yêu cầu duyệt lại. Nguồn gốc giữ nguyên để truy vết.</p>')
+    for i, h in enumerate(manual, 1):
         before, changed, after = h[side + '_display']
         output.append('<div class="diff-hunk"><small>Khác biệt ' + str(i) + '</small><p>' +
             html.escape(before) + '<mark>' + html.escape(changed or '[không có]') + '</mark>' +
             html.escape(after) + '</p></div>')
     return ''.join(output)
+
+
+def basic_resolution(hunk):
+    """Narrow reviewer decisions, never source rewrites or locator changes."""
+    before, changed, after = hunk['ocr_display']
+    _, replacement, _ = hunk['tvpl_display']
+    if {changed, replacement} == {'d', 'đ'}:
+        return None
+    # Explicit lexical contexts only: no broad accent stripping, no numbers,
+    # operators or structural point-letter repair.
+    pairs = [
+        ('chỉ phí', 'chi phí'), ('số gốc', 'sổ gốc'), ('số TAD', 'sổ TAD'),
+        ('bao gôm', 'bao gồm'), ('phân công việc', 'phần công việc'),
+        ('kế từ', 'kể từ'), ('thầm quyền', 'thẩm quyền'),
+        ('để nghị', 'đề nghị'), ('xây ra', 'xảy ra'), ('băng văn bản', 'bằng văn bản'),
+        ('kinh doanh địch vụ', 'kinh doanh dịch vụ'), ('trụ sở chỉ nhánh', 'trụ sở chi nhánh'),
+    ]
+    left = before + changed + after
+    right_before, right_changed, right_after = hunk['tvpl_display']
+    right = right_before + right_changed + right_after
+    for wrong, corrected in pairs:
+        if wrong in left and corrected in right and left.count(wrong) == 1:
+            if changed and replacement and not any(c.isdigit() for c in changed + replacement):
+                return {'reviewer': 'Codex', 'kind': 'unambiguous_lexical_correction',
+                    'wrong_phrase': wrong, 'corrected_phrase': corrected,
+                    'direction': 'OCR_to_saved_TVPL', 'source_modified': False}
+    return None

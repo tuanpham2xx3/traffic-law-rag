@@ -9,8 +9,10 @@ from urllib.parse import quote
 from tools.data.run_amendment_final_review import BASE, OUT, load, validate
 from tools.data.amendment_review_columns import render_columns, VIEWER_SCRIPT, VIEWER_CSS, BODY_ROOT, same_source_document
 from tools.data.verify_amendment_targets import original_article_sections
+from tools.data.amendment_content_diff import content_diff, basic_resolution
+from tools.data.amendment_review_columns import tvpl_panel
 
-OUTPUT = BASE / 'final-acceptance-v12'
+OUTPUT = BASE / 'final-acceptance-v13'
 
 
 def source_link(path, page=None):
@@ -190,6 +192,19 @@ def main():
         'closure_complete': e.get('closure_complete') is True,
         'disposition': 'blocked_no_source_promotion', 'admitted': False} for e in registry['edges']])
     save('review-items.json', [{'document': d, 'risk': r, 'items': rows} for (d, r), rows in groups.items()])
+    lexical_decisions = []
+    for grouped_rows in groups.values():
+        for row in grouped_rows:
+            packet = row['packet']
+            web, _ = tvpl_panel(packet)
+            diff = content_diff(packet['comparison_text'], web,
+                aligned=packet.get('kind') == 'target_edition_difference', allow_context=True)
+            for hunk in diff['hunks']:
+                decision = basic_resolution(hunk)
+                if decision:
+                    lexical_decisions.append({'packet_id': packet['id'], 'document': packet['document'],
+                        'hunk': hunk, 'decision': decision, 'admitted': False})
+    save('agent-lexical-decisions.json', lexical_decisions)
     cards = []
     for (doc, risk), rows in sorted(groups.items(), key=lambda x: (x[0][1] != 'high', x[0][0])):
         items = []
