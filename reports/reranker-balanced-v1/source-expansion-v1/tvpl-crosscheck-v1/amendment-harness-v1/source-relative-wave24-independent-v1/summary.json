@@ -1,0 +1,17 @@
+{
+  "gate": "PASS_INDEPENDENT_WAVE24_SEMANTIC_REVIEW",
+  "passed": true,
+  "rows": 24,
+  "pass_count": 24,
+  "fail_count": 0,
+  "reviewer": "Codex subagent",
+  "reviewer_agent": "/root/review_wave24_now",
+  "source_relative_only": true,
+  "current_law_certified": false,
+  "negative_labels_reviewed": 0,
+  "train_admitted": false,
+  "limitations": [
+    "Semantic source-relative review only; final source-family split and negative labels require separate gates.",
+    "Questions009 and024 have composite fact strings; split before atomic-fact negative mining if needed and rejudge that fact revision."
+  ]
+}

@@ -36,3 +36,7 @@ def test_source_family_and_fact_hash_must_remain_bound():
     result=audit([raw],[review],set(),Tokenizer())
     assert not result['passed']
     assert {'family_not_authoring_eligible','review_fact_hash_mismatch'} <= set(result['issues'])
+
+
+def test_empty_wave_cannot_pass_acceptance():
+    assert not audit([],[],set(),Tokenizer())['passed']

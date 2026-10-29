@@ -379,13 +379,13 @@ split dispositions. It does not claim coverage of all 422 eligible families.
 
 - [x] Inventory remaining source-relative answer units, preserving exclusions,
   source spans and topic coverage; select 24 previously unauthored families.
-- [ ] Author concrete, source-relative questions/facts/quotes and independently
+- [x] Author concrete, source-relative questions/facts/quotes and independently
   review semantics before accepting any new question draft.
-- [ ] Mine/review at least two distinct zero-fact negatives for each of the
+- [x] Mine/review at least two distinct zero-fact negatives for each of the
   existing 12 pilot questions; preserve partial/unlabeled candidates separately.
-- [ ] Reconstruct source-family/Gold/evaluation relation overlap, rather than
+- [x] Reconstruct source-family/Gold/evaluation relation overlap, rather than
   inferring TRAIN eligibility from permission to author questions.
-- [ ] Audit exact tokenizer384 pairs, query/fact revisions, source/review hashes,
+- [x] Audit exact tokenizer384 pairs, query/fact revisions, source/review hashes,
   coverage counts and admission disposition; run tests and commit checkpoint.
 
 PASS requires all artifacts and independent reviews above. A split block keeps
@@ -423,3 +423,47 @@ stop independent Codex authoring/review. No training/deployment in this wave.
   Materialization passes24 quote-visibility checks; focused suite passes12 tests.
 - Resume at independent semantic review of all24 exact rows, then label-bound
   split acceptance for pilot12. Do not regenerate the completed drafts.
+
+### Resume correction
+
+User requested continued execution. Historical worker usage-limit errors are
+worker execution errors, not proof that the whole account or root session
+cannot proceed. Two fresh workers dispatched for independent wave24 review
+and label-bound pilot12 admission. Continue from pinned artifacts; no duplicate
+generation. Verify actual results before updating the terminal checkpoint.
+
+- New independent review completed: wave24 semantic review24/24 PASS, pinned
+  row/fact/passage hashes. Root reconstructed acceptance with the exact
+  tokenizer and manifests: `source-relative-wave24-acceptance-v1` PASS.
+  Q009/Q024 remain acceptable question drafts; split their composite facts
+  and rejudge before atomic-fact negative mining. No negatives for wave24 yet.
+- Pilot12 negative reviewer independently read24 exact candidate passages.
+  Label-bound admission initially passed36 pairs, but a fresh regression found
+  boolean `False` could masquerade as fact index0. RED reproduced that bug;
+  implement strict index/boolean checks and export admissionv2 before final
+  acceptance. Old v1 remains historical and is not the final frozen gate.
+
+### Final next-wave checkpoint — PASS
+
+- Both new workers executed successfully. Earlier worker usage errors were not
+  a persistent account-wide blocker. Resume completed the exact pending work.
+- Wave24: independent review24/24 PASS; root reconstructed row/fact/passage
+  hashes and pair384 using `source-relative-wave24-acceptance-v1`. These24
+  are reviewed drafts with no reviewed negative pool and no TRAIN admission.
+- Pilot12: `source-relative-train-admission-v2` independently verifies24 zero-
+  fact negatives and36 exact runtime pairs, sources, current fact revisions,
+  Gold registry, evaluation families and connected amendment document groups.
+  New TRAIN12, prior TRAIN96 preserved:108 logical TRAIN queries across the
+  existing package and this incremental admission. No combined Colab package
+  has been regenerated. Protected overlap0, blocked family promotions0.
+- Boolean-index and integer-as-boolean regression tests were observed failing
+  before strict checks were added, then pass. Admissionv2 pins final code;
+  v1 is a superseded prototype and must not be selected by downstream tooling.
+  Root acceptance also rejects an empty question set (RED then GREEN).
+- Root fresh verification:30 focused tests PASS; current independent-review,
+  wave24-acceptance and admissionv2 manifest hashes all match. This verifies
+  the data pipeline changed here, not the entire application's full suite.
+- Model training/deployment were not run. Next locked action for wave24:
+  split composite facts009/024 into atomic revisions and rejudge; mine and
+  independently verify negatives, then reconstruct split/admission for those
+  rows. Do not use the original96-row Colab bundle as if it contained108/132.
