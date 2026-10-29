@@ -7,6 +7,7 @@ import re
 import unicodedata
 from pathlib import Path
 from bs4 import BeautifulSoup
+from tvpl_html_to_text import legal_html_to_text
 
 BASE=Path('reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1')
 MAN=Path('reports/reranker-balanced-v1/full-source-review-input-v2/full-source-review-manifest.json')
@@ -39,15 +40,15 @@ def trim(s):
     return re.split(r'\bNơi\s+nhận\s*:|\bPHỤ\s+LỤC\b|\bBIỂU\s+MỨC\s+THU\b',s,maxsplit=1,flags=re.I)[0]
 
 def main():
-    out=BASE/'all-document-comparison-v2';out.mkdir(exist_ok=False)
+    out=BASE/'all-document-comparison-v4';out.mkdir(exist_ok=False)
     manifest=json.loads(MAN.read_text(encoding='utf-8'))
     records=[];cards=[]
-    for folder in sorted((BASE/'vietnamese-bodies-v1').iterdir()):
+    for folder in sorted((BASE/'vietnamese-bodies-v3').iterdir()):
         if not folder.is_dir():continue
         doc=folder.name;soup=BeautifulSoup((folder/'body.html').read_text(encoding='utf-8'),'html.parser')
         anchors=[a for a in soup.select('a[name]') if re.fullmatch(r'dieu_\d+',a.get('name',''))]
         for a in anchors:a.insert_before('\n@@ARTICLE:'+a['name']+'@@\n')
-        parts=re.split(r'@@ARTICLE:(dieu_\d+)@@',soup.get_text('\n',strip=True))
+        parts=re.split(r'@@ARTICLE:(dieu_\d+)@@',legal_html_to_text(str(soup)))
         web={parts[i]:parts[i+1] for i in range(1,len(parts),2)}
         if anchors:web[anchors[-1]['name']]=trim(web[anchors[-1]['name']])
         ocr={};bindings=[]

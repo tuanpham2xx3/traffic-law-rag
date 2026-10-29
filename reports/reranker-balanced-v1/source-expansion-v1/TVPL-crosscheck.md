@@ -170,3 +170,32 @@ remain in JSON. New create-only all-document-comparison-v2 automatically hides
 3154/3449 cosmetic spans, leaving295content-review spans. Examples supplied by
 user pass; numeric1→2, negation removal and decimal0,25→0.25 remain reviewable.
 This is review-noise reduction, not semantic certification or OCR replacement.
+
+### TVPL HTML serializer revision
+
+User identified that the TVPL side itself contained broken words such as
+`t à ng` and `N ế u`. Root cause was verified in
+`derive_tvpl_vietnamese_bodies.py` and `compare_all_tvpl_ocr.py`: both used
+`BeautifulSoup.get_text('\n', strip=True)`, which inserts the separator between
+inline text nodes as documented by Beautiful Soup. Generic extractors were
+evaluated on the 15 saved legal bodies. Trafilatura is suitable for generic
+main-content discovery, but its Markdown extraction retained less normalized
+text on these already-scoped legal fragments and may flatten legal tables.
+
+Implemented `tools/data/tvpl_html_to_text.py` with lxml and a block-aware
+serializer. Inline nodes are concatenated without an invented separator;
+paragraph/block boundaries become lines; table rows retain ` | ` cell
+boundaries; scripts, styles and HTML comments are excluded. Four regression
+tests pass. Create-only revision `vietnamese-bodies-v3` contains all 15 bodies,
+209 markers and 1,677,564 characters. Against the previous extraction, all 15
+documents are identical after removing whitespace and the newly explicit table
+cell separators; therefore no legal characters were dropped or invented by
+the serializer.
+
+Rebuilt create-only `all-document-comparison-v4`: 492/492 articles remain
+aligned; exact normalized articles increase 248→266; raw diff spans fall
+3449→695; after conservative cosmetic filtering, review spans fall 295→254.
+The reported examples `t à ng`, `N ế u` and the hidden TVPL comment payload no
+longer occur in review output. This fixes HTML serialization only; the remaining
+254 spans still require semantic/table/edition classification and no source has
+been promoted to TRAIN.

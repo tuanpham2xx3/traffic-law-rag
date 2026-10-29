@@ -9,6 +9,13 @@
   Dùng profile dự án ngoài repo tại LOCALAPPDATA/GP/tvpl-browser-profile-v1;
   không tự đóng cửa sổ đang chờ đăng nhập, không tạo profile tạm thay phiên đã
   xác minh, không đưa cookies/token/profile vào Git hoặc báo cáo.
+
+- TVPL HTML→text: không dùng `BeautifulSoup.get_text()` với separator trên toàn
+  cây DOM vì separator sẽ bị chèn giữa các text node nội tuyến và làm vỡ từ
+  tiếng Việt. Chọn đúng legal body trước, rồi serialize block-aware: nối text
+  node nội tuyến, chỉ ngắt ở phần tử khối và giữ ranh giới hàng/cột bảng. Luôn
+  giữ raw HTML/hash, tạo revision mới, và kiểm toàn corpus rằng ngoài whitespace
+  cùng ký hiệu cột do serializer thêm thì nội dung không đổi.
 - TVPL OCR cross-check: người dùng chấp nhận dùng text TVPL làm căn cứ đối
   chiếu và đề xuất sửa OCR. Ghi rõ nguồn TVPL và edition; không bắt mọi sửa
   chính tả phải có thêm official quote. Khác biệt edition/số liệu/điều khoản,

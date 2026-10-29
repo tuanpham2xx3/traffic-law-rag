@@ -16,6 +16,7 @@ dependencies = [
 dev = ["pytest>=8.0"]
 ocr-v2 = [
     "beautifulsoup4>=4.12",
+    "lxml>=5.0",
     "numpy>=1.26",
     "paddleocr>=3.3,<4",
     "paddlepaddle>=3.2,<4",
