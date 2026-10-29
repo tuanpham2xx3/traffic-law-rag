@@ -370,3 +370,56 @@ Do not train or deploy a new model as part of this correction.
   reopened families using semantic/domain coverage allocation, and mine/review
   negatives before final split/admission. Provider recovery is needed for
   efficient bulk Gemini work; do not start model training to resolve this.
+
+## Active next wave — coverage expansion and verified negatives
+
+Approved by user on 2026-10-30. The checkpoint is an auditable 24-question
+extension plus verified negative pools for the reviewed pilot, with explicit
+split dispositions. It does not claim coverage of all 422 eligible families.
+
+- [x] Inventory remaining source-relative answer units, preserving exclusions,
+  source spans and topic coverage; select 24 previously unauthored families.
+- [ ] Author concrete, source-relative questions/facts/quotes and independently
+  review semantics before accepting any new question draft.
+- [ ] Mine/review at least two distinct zero-fact negatives for each of the
+  existing 12 pilot questions; preserve partial/unlabeled candidates separately.
+- [ ] Reconstruct source-family/Gold/evaluation relation overlap, rather than
+  inferring TRAIN eligibility from permission to author questions.
+- [ ] Audit exact tokenizer384 pairs, query/fact revisions, source/review hashes,
+  coverage counts and admission disposition; run tests and commit checkpoint.
+
+PASS requires all artifacts and independent reviews above. A split block keeps
+the affected rows as reviewed drafts, does not discard their legal content,
+and must name the exact protected relation evidence. Unknown-source rows are
+quarantined. Provider404 alone is not a reason to fabricate Gemini results or
+stop independent Codex authoring/review. No training/deployment in this wave.
+
+### Checkpoint 2026-10-30 — STOP_NOT_MET_INDEPENDENT_REVIEW_BUDGET
+
+- Coverage and negative workers hit an explicit account usage limit during
+  handoff; the quota message gave 07:07 as a retry time. No independent reviewer
+  response exists for the new 24 questions. Do not label this wave complete.
+- Root rejected the selected NĐ184 Điều8 drug-quantity provision from
+  `source-relative-question-wave-plan-v3` as outside road-traffic scope,
+  replacing it in a new draft with NĐ67 Điều8 khoản2 on motor premium
+  adjustment. Previous selection revisions remain immutable. Mechanical topic
+  balance did not establish domain fit.
+- `source-relative-question-wave24-draft-v1`: 24 distinct new families,
+  24 exact quotes visible under pair384. QUESTIONS.md and JSONL are available;
+  independent semantic review and negative pools are pending.
+- `source-relative-negative-wave-v1`: 24 manually reviewed zero-fact negatives
+  for prior pilot12 (13 medium, 9 easy, 2 hard). Root read all24 actual passages
+  and contrast reasons; final label/split acceptance remains pending.
+- `source-relative-split-audit-v1`: pilot12 direct protected overlap0,
+  protected component overlap0, protected exact-body matches0; checks142
+  explicit Gold families and proposes8 document groups. It does not admit
+  TRAIN; a label-bound authoritative split revision is still required.
+- Existing TRAIN96 is unchanged. Safe work after worker failure was source
+  draft materialization and tests. Pending independent review cannot be
+  replaced by an author self-review or a PASS_DRAFT flag.
+- Commands: `py -X utf8 -m tools.data.materialize_source_relative_wave24`;
+  `py -m pytest --confcutdir=tests tests/test_amendment_question_coverage_wave.py
+  tests/test_source_relative_negative_wave.py tests/test_source_relative_split_audit.py -q`.
+  Materialization passes24 quote-visibility checks; focused suite passes12 tests.
+- Resume at independent semantic review of all24 exact rows, then label-bound
+  split acceptance for pilot12. Do not regenerate the completed drafts.
