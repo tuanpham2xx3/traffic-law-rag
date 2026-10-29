@@ -1,0 +1,75 @@
+{
+  "schema": "amendment-train-readiness-contract-v1",
+  "expected": {
+    "source_files": 18,
+    "logical_instruments": 15,
+    "pages": 1154,
+    "appendix_acceptances": 79,
+    "min_expansion_train_rows": 38
+  },
+  "inputs": {
+    "source_manifest": {
+      "path": "reports/reranker-balanced-v1/full-source-review-input-v2/full-source-review-manifest.json",
+      "sha256": "6f99aaf74f33b137478e6810bdd88462104f748b52c186de3e4509fb434260a8"
+    },
+    "human_acceptance": {
+      "path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/human-acceptance-v1/summary.json",
+      "sha256": "83c3198b1dfb655638ba75feb381aa23f48832f442cc82d1370a5a711e040666"
+    },
+    "dd_revision": {
+      "path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/human-acceptance-v1/dd-revision.json",
+      "sha256": "ace031b7502de7c7eee07331b395c62c9808c7a4ad49c9864378241d5741ba1e"
+    }
+  },
+  "source_resolutions": [
+    {
+      "id": "ND236_LITERAL_ARTICLE12",
+      "official_pdf": {
+        "path": "reports/reranker-balanced-v1/source-expansion-v1/S1-discovery-v4/raw/nd-236-2026/236-ndcp.signed.pdf",
+        "sha256": "7b89809792cc3656209b272918a2cd85f5997b3f84caf85a45868646661c9d4a"
+      },
+      "tvpl_snapshot": {
+        "path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/vietnamese-bodies-v3/ND-236-2026/body.txt",
+        "sha256": "ccb06808b4ff6c9af57df33928cd3ef897a199d7b9719beb9216edc0a62ff276"
+      },
+      "literal_reference": "Điều 12",
+      "official_literal_quote": "quốc gia tại Điều 12 Nghị định này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2027",
+      "disposition": "KEEP_LITERAL_SOURCE",
+      "current_law_certified": false,
+      "reviewer": "user",
+      "provenance": "User directed source fidelity when official PDF and saved TVPL agree; no inferred correction."
+    }
+  ],
+  "runtime": {
+    "max_length": 384,
+    "pair_mode": "query_passage",
+    "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7"
+  },
+  "stage_artifacts": {
+    "source_edition": {
+      "path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/train-source-edition-v3/source-edition.json",
+      "sha256": "a472803388a877a9fef49577dff91bd71dcbba1095678bd9847336d1541df547"
+    },
+    "chunk_revision": {
+      "path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/train-chunk-revision-v2/chunk-revision.json",
+      "sha256": "e105380a411df53db89757adf54aba7d82c665f2aa574fcea2319b54a9b108b6"
+    },
+    "split_isolation": {
+      "path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/train-split-v2/split-isolation.json",
+      "sha256": "d1d1513efebf1273a3637a8079d49c0d3af780bca6d059ff7126369836e225f2"
+    },
+    "label_rejudge": {
+      "path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/train-readiness-label-stage-v1/stage.json",
+      "sha256": "b6ce0fbc585c4448f24baa9aeea9a28bfcfe3e79415c94e9ebc63fe7b0d54625"
+    },
+    "pair384_visibility": {
+      "path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/pair384-frozen299-audit-v1/summary.json",
+      "sha256": "7f58882de340e1a2576b32d9dc18b1ff419b1895a7f569f49c60bbc9fbb37ed3"
+    },
+    "dataset_contract": {
+      "path": "reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\dataset-contract-stage-v5\\audit.json",
+      "sha256": "56963447f4275fe00bf085daf2c58a2f2bcb7dc9788219364c370e80efdc8707"
+    }
+  },
+  "train_admitted": false
+}

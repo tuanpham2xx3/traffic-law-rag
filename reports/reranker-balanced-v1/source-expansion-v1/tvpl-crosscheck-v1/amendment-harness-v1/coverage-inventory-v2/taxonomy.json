@@ -1,0 +1,40 @@
+{
+  "schema": "amendment-semantic-taxonomy-v1",
+  "frozen": true,
+  "basis": "semantic markers in article heading and answer-unit text; never doc_id or chunk count",
+  "topics": [
+    "fees_finance",
+    "infrastructure_safety",
+    "inspection_technical",
+    "licensing_training",
+    "other_normative",
+    "procedures_documents",
+    "sanctions",
+    "state_management",
+    "transport_business",
+    "validity_amendment"
+  ],
+  "topic_answer_units": {
+    "infrastructure_safety": 596,
+    "licensing_training": 527,
+    "fees_finance": 129,
+    "procedures_documents": 382,
+    "inspection_technical": 23,
+    "other_normative": 450,
+    "state_management": 614,
+    "transport_business": 367,
+    "validity_amendment": 644,
+    "sanctions": 22
+  },
+  "complexity_dimensions": [
+    "condition_or_exception",
+    "numeric_threshold",
+    "cross_reference",
+    "amendment_or_validity",
+    "enumeration"
+  ],
+  "excluded": [
+    "appendix_or_form",
+    "non_article_context"
+  ]
+}

@@ -198,3 +198,27 @@ failure is diagnosed and fixed, not a stopping condition.
   coverage-authoring wave for the 18 expansion sources, followed by the same
   label/split/pair-384 gates; it must not be replaced by admitting Gold or
   generating one token-level paraphrase per document merely to satisfy a count.
+
+## Coverage-authoring checkpoint 2026-10-30 — `PASS_TRAIN_READY`
+
+- The expansion inventory contains 492 canonical article families and 3,754
+  normative proposition/answer units. The 500-row feasibility budget is
+  article-first (486 articles plus 14 complexity allocations), not a claim of
+  full proposition coverage.
+- Amendment-component and Gold/heldout isolation leaves 38 families eligible
+  for this bounded authoring wave. All 38 were authored, independently audited,
+  and admitted; 454 unresolved relation families (4,634 chunks) remain in
+  quarantine and 18 noncanonical chunks remain excluded.
+- The expansion wave contributes 38 positives and 76 verified zero-fact
+  negatives. Exact pair-384 visibility passes for 38/38 rows, with zero appendix
+  positive leakage, zero duplicate query IDs, and zero blocked-family promotion.
+- The authoritative package contains 96 TRAIN rows (58 prior + 38 expansion),
+  20 validation rows, and 30 test rows. The deterministic dataset-contract v5
+  reconstructs label, split, family-overlap, baseline and manifest checks from
+  pinned artifacts; it reports zero queries with fewer than two verified
+  negatives, zero partial/unlabeled coercion, and zero TRAIN/evaluation family
+  overlap.
+- Top-level `train-readiness-v8` reports `PASS_TRAIN_READY`. This certifies the
+  bounded 96-row reranker training package, not full coverage of all 18 sources,
+  current-law completeness, production deployment, or the 454 quarantined
+  relation families.

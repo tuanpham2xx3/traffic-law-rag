@@ -1,0 +1,153 @@
+[
+  {
+    "id": "authoring-wave-01",
+    "source_unit_id": "ND-156-2024::dieu_13::khoan_3",
+    "query": "Quy chế đấu giá và danh sách biển số phải được công khai, niêm yết trước phiên đấu giá ít nhất bao lâu?",
+    "intent": "public_notice_deadline",
+    "topic": "other_normative",
+    "style": "direct",
+    "required_facts": [{"fact": "Quy chế đấu giá và danh sách biển số phải được công khai, niêm yết ít nhất 30 ngày trước ngày tổ chức phiên đấu giá.", "quote": "Thời gian thông báo công khai, niêm yết Quy chế đấu giá, danh sách biển số xe đưa ra đấu giá ít nhất 30 ngày trước ngày tổ chức phiên đấu giá."}],
+    "negative_unit_ids": ["ND-156-2024::dieu_10::khoan_1", "ND-176-2024::dieu_5::khoan_6"]
+  },
+  {
+    "id": "authoring-wave-02",
+    "source_unit_id": "ND-156-2024::dieu_14::khoan_4",
+    "query": "Nếu hết hạn đăng ký mà chỉ có một người đăng ký đấu giá biển số thì xử lý thế nào?",
+    "intent": "single_bidder_outcome",
+    "topic": "other_normative",
+    "style": "natural_language",
+    "required_facts": [{"fact": "Người duy nhất đăng ký được xác định là người trúng đấu giá và nhận thông báo, biên bản trúng đấu giá trước thời điểm tổ chức cuộc đấu giá.", "quote": "Khi hết thời hạn đăng ký tham gia đấu giá mà chỉ có một người đăng ký tham gia đấu giá thì người đó được xác định là người trúng đấu giá biển số xe, người trúng đấu giá sẽ nhận được thông báo và biên bản trúng đấu giá của biển số đó trước thời điểm tổ chức cuộc đấu giá."}],
+    "negative_unit_ids": ["ND-176-2024::dieu_7::khoan_2", "ND-176-2024::dieu_8"]
+  },
+  {
+    "id": "authoring-wave-03",
+    "source_unit_id": "ND-156-2024::dieu_15::khoan_3::diem_a",
+    "query": "khai sai thông tin hoặc dùng giấy tờ giả để đăng ký đấu giá biển số thì có bị loại ko?",
+    "intent": "auction_disqualification",
+    "topic": "other_normative",
+    "style": "noisy",
+    "required_facts": [{"fact": "Cung cấp thông tin, tài liệu sai sự thật hoặc dùng giấy tờ giả để đăng ký, tham gia đấu giá là trường hợp bị truất quyền tham gia đấu giá.", "quote": "Cung cấp thông tin, tài liệu sai sự thật; sử dụng giấy tờ giả mạo để đăng ký tham gia đấu giá, tham gia cuộc đấu giá;"}],
+    "negative_unit_ids": ["ND-176-2024::dieu_5::khoan_6", "ND-176-2024::dieu_8"]
+  },
+  {
+    "id": "authoring-wave-04",
+    "source_unit_id": "ND-156-2024::dieu_16::khoan_1",
+    "query": "Kết quả đấu giá biển số phải được công khai ở đâu và trong thời hạn bao lâu sau khi kết thúc đấu giá?",
+    "intent": "publication_place_and_deadline",
+    "topic": "other_normative",
+    "style": "multi_intent",
+    "required_facts": [
+      {"fact": "Kết quả phải được công khai, niêm yết trong 01 ngày làm việc kể từ ngày kết thúc đấu giá.", "quote": "Trong thời hạn 01 ngày làm việc kể từ ngày kết thúc đấu giá"},
+      {"fact": "Nơi công khai là Trang thông tin đấu giá trực tuyến.", "quote": "phải công khai niêm yết trên Trang thông tin đấu giá trực tuyến kết quả đấu giá biển số xe."}
+    ],
+    "negative_unit_ids": ["ND-156-2024::dieu_10::khoan_1", "ND-176-2024::dieu_6::khoan_7"]
+  },
+  {
+    "id": "authoring-wave-05",
+    "source_unit_id": "ND-156-2024::dieu_17",
+    "query": "Bộ Công an phải phê duyệt kết quả trúng đấu giá trong bao lâu kể từ khi nhận hồ sơ kết quả từ tổ chức đấu giá?",
+    "intent": "approval_deadline",
+    "topic": "other_normative",
+    "style": "direct",
+    "required_facts": [{"fact": "Bộ Công an ban hành quyết định phê duyệt trong 07 ngày làm việc kể từ khi nhận kết quả, biên bản và danh sách người trúng đấu giá bằng văn bản điện tử.", "quote": "Trong thời hạn 07 ngày làm việc kể từ ngày nhận được kết quả đấu giá,\nbiên bản đấu giá, danh sách người trúng đấu giá bằng văn bản điện tử từ tổ chức hành nghề đấu giá tài sản, Bộ Công an ban hành Quyết định phê duyệt kết quả trúng đấu giá."}],
+    "negative_unit_ids": ["ND-156-2024::dieu_4::khoan_2", "ND-176-2024::dieu_5::khoan_6"]
+  },
+  {
+    "id": "authoring-wave-06",
+    "source_unit_id": "ND-156-2024::dieu_18::khoan_1",
+    "query": "Sau khi phê duyệt, người trúng đấu giá nhận thông báo bằng cách nào, trong bao lâu và thông báo đó thay thế giấy tờ gì?",
+    "intent": "notification_channel_deadline_effect",
+    "topic": "other_normative",
+    "style": "natural_language",
+    "required_facts": [
+      {"fact": "Bộ Công an gửi thông báo điện tử qua email và tin nhắn tới số điện thoại đã đăng ký trong vòng 07 ngày làm việc sau khi phê duyệt.", "quote": "Bộ Công an gửi văn bản điện tử Thông báo kết quả trúng đấu giá biển số xe vào địa chỉ thư điện tử và gửi tin nhắn thông báo tới số điện thoại đã đăng ký tại tài khoản truy cập cho người trúng đấu giá trong vòng 07 ngày làm việc sau khi phê duyệt kết quả trúng đấu giá"},
+      {"fact": "Thông báo điện tử thay thế hợp đồng mua bán tài sản đấu giá hoặc hợp đồng bán tài sản nhà nước.", "quote": "văn bản điện tử Thông báo kết quả trúng đấu giá biển số xe thay thế hợp đồng mua bán tài sản đấu giá hoặc hợp đồng bán tài sản nhà nước."}
+    ],
+    "negative_unit_ids": ["ND-176-2024::dieu_7::khoan_2", "ND-176-2024::dieu_6::khoan_7"]
+  },
+  {
+    "id": "authoring-wave-07",
+    "source_unit_id": "ND-156-2024::dieu_19",
+    "query": "trúng đấu giá biển số thì có bao nhiêu ngày để nộp tiền, nộp bao nhiêu và tiền đó có gồm lệ phí đăng ký xe ko?",
+    "intent": "payment_deadline_amount_exclusion",
+    "topic": "fees_finance",
+    "style": "noisy",
+    "required_facts": [
+      {"fact": "Trong 30 ngày từ ngày có thông báo điện tử, người trúng đấu giá phải nộp toàn bộ tiền trúng đấu giá sau khi trừ tiền đặt trước.", "quote": "Trong thời hạn 30 ngày kể từ ngày có văn bản điện tử Thông báo kết quả trúng đấu giá, người trúng đấu giá phải nộp toàn bộ số tiền trúng đấu giá sau khi đã trừ số tiền đặt trước"},
+      {"fact": "Tiền trúng đấu giá không bao gồm lệ phí đăng ký xe.", "quote": "Tiền trúng đấu giá không bao gồm lệ phí đăng ký xe."}
+    ],
+    "negative_unit_ids": ["ND-176-2024::dieu_5::khoan_6", "ND-176-2024::dieu_8"]
+  },
+  {
+    "id": "authoring-wave-08",
+    "source_unit_id": "ND-156-2024::dieu_20",
+    "query": "Sau khi người trúng đấu giá nộp đủ tiền, Bộ Công an cấp những giấy tờ điện tử nào và gửi bằng cách nào để họ đăng ký xe?",
+    "intent": "documents_after_full_payment",
+    "topic": "procedures_documents",
+    "style": "multi_intent",
+    "required_facts": [
+      {"fact": "Bộ Công an cấp hóa đơn điện tử bán tài sản công và quyết định điện tử xác nhận biển số trúng đấu giá.", "quote": "Bộ Công an cấp hoá đơn điện tử bán tài sản công và văn bản điện tử Quyết định xác nhận biển số xe trúng đấu giá"},
+      {"fact": "Các giấy tờ được gửi vào địa chỉ email của người trúng đấu giá để làm thủ tục đăng ký xe.", "quote": "gửi vào địa chỉ thư điện tử cho người trúng đấu giá để làm thủ tục đăng ký xe."}
+    ],
+    "negative_unit_ids": ["ND-176-2024::dieu_7::khoan_2", "ND-176-2024::dieu_6::khoan_7"]
+  },
+  {
+    "id": "authoring-wave-09",
+    "source_unit_id": "ND-156-2024::dieu_21::khoan_1::diem_c",
+    "query": "Khi nào việc người trúng đấu giá qua đời làm kết quả đấu giá biển số bị hủy?",
+    "intent": "cancellation_on_death",
+    "topic": "other_normative",
+    "style": "direct",
+    "required_facts": [{"fact": "Kết quả bị hủy nếu người trúng đấu giá chết trong 30 ngày từ thông báo kết quả và chưa được cấp quyết định xác nhận biển số trúng đấu giá.", "quote": "Người trúng đấu giá chết trong thời hạn 30 ngày kể từ ngày có Thông báo kết quả trúng đấu giá nhưng chưa được cấp Quyết định xác nhận biển số xe trúng đấu giá;"}],
+    "negative_unit_ids": ["ND-156-2024::dieu_4::khoan_2", "ND-176-2024::dieu_7::khoan_2"]
+  },
+  {
+    "id": "authoring-wave-10",
+    "source_unit_id": "ND-156-2024::dieu_22::khoan_1",
+    "query": "Biển số xe trúng đấu giá được cấp cho ai, có ngoại lệ nào không?",
+    "intent": "plate_recipient_and_exception",
+    "topic": "infrastructure_safety",
+    "style": "natural_language",
+    "required_facts": [{"fact": "Biển số chỉ được cấp cho người trúng đấu giá, trừ trường hợp tại điểm c khoản 1 Điều 38 Luật Trật tự, an toàn giao thông đường bộ 2024.", "quote": "Biển số xe trúng đấu giá chỉ được cấp cho người trúng đấu giá trừ trường hợp quy định tại điểm c khoản 1 Điều 38 Luật Trật tự, an toàn giao thông đường bộ năm 2024."}],
+    "negative_unit_ids": ["ND-176-2024::dieu_7::khoan_2", "ND-176-2024::dieu_8"]
+  },
+  {
+    "id": "authoring-wave-11",
+    "source_unit_id": "ND-156-2024::dieu_23::khoan_1",
+    "query": "bị bất khả kháng chưa đăng ký được xe gắn biển trúng đấu giá thì xin gia hạn kiểu gì, gửi giấy tờ qua đâu?",
+    "intent": "extension_request_procedure",
+    "topic": "procedures_documents",
+    "style": "noisy",
+    "required_facts": [
+      {"fact": "Người trúng đấu giá phải gửi đơn đề nghị gia hạn qua Hệ thống quản lý đấu giá biển số xe của Bộ Công an.", "quote": "người trúng đấu giá phải gửi Đơn đề nghị gia hạn thời hạn đăng ký xe (theo Mẫu số 01 ban hành kèm theo Nghị định này) qua Hệ thống quản lý đấu giá biển số xe của Bộ Công an"},
+      {"fact": "Bản chính tài liệu chứng minh được gửi về Bộ Công an qua Cục Cảnh sát giao thông.", "quote": "gửi tài liệu chứng minh (bản chính) về Bộ\nCông an qua Cục Cảnh sát giao thông để xem xét giải quyết."}
+    ],
+    "negative_unit_ids": ["ND-156-2024::dieu_4::khoan_2", "ND-176-2024::dieu_7::khoan_2"]
+  },
+  {
+    "id": "authoring-wave-12",
+    "source_unit_id": "ND-156-2024::dieu_26::khoan_3::diem_c",
+    "query": "Nếu hồ sơ hoàn tiền không hợp lệ thì Bộ Công an phải làm gì và thông báo cho những ai?",
+    "intent": "invalid_refund_file_notice",
+    "topic": "procedures_documents",
+    "style": "multi_intent",
+    "required_facts": [
+      {"fact": "Bộ Công an gửi thông báo khi hồ sơ không hợp lệ.", "quote": "Trường hợp hồ sơ không hợp lệ, Bộ Công an gửi thông báo"},
+      {"fact": "Người nhận thông báo có thể là người trúng đấu giá, người quản lý di sản hoặc người thừa kế theo di chúc hay pháp luật.", "quote": "cho người trúng đấu giá, người quản lý di sản, người thừa kế theo di chúc hoặc người thừa kế theo pháp luật của người trúng đấu giá."}
+    ],
+    "negative_unit_ids": ["ND-156-2024::dieu_4::khoan_2", "ND-176-2024::dieu_7::khoan_2"]
+  },
+  {
+    "id": "authoring-wave-13",
+    "source_unit_id": "ND-156-2024::dieu_27::khoan_2",
+    "query": "Nghị định 39/2023/NĐ-CP hết hiệu lực vào thời điểm nào và trường hợp nào được loại trừ?",
+    "intent": "repeal_date_and_exception",
+    "topic": "validity_amendment",
+    "style": "direct",
+    "required_facts": [
+      {"fact": "Nghị định 39/2023/NĐ-CP hết hiệu lực khi Nghị định 156/2024/NĐ-CP có hiệu lực.", "quote": "Nghị định số 39/2023/NĐ-CP ngày 26 tháng 6 năm 2023 của Chính phủ quy định chi tiết một số điều Nghị quyết số 73/2022/QH15 ngày 15 tháng 11 năm 2022 của Quốc hội về thí điểm đấu giá biển số xe ô tô hết hiệu lực kể từ ngày Nghị định này có hiệu lực thi hành"},
+      {"fact": "Ngoại lệ là trường hợp quy định tại Điều 28 Nghị định 156/2024/NĐ-CP.", "quote": "trừ trường hợp quy định tại Điều 28 Nghị định này."}
+    ],
+    "negative_unit_ids": ["ND-176-2024::dieu_5::khoan_6", "ND-176-2024::dieu_7::khoan_2"]
+  }
+]

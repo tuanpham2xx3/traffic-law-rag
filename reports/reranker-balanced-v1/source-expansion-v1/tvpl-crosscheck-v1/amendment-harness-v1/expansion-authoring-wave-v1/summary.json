@@ -1,0 +1,651 @@
+{
+  "schema": "amendment-authoring-wave-summary-v1",
+  "gate": "PASS_AUTHORING_WAVE",
+  "passed": true,
+  "pilot_rows": 12,
+  "wave_rows": 26,
+  "total_eligible_families_authored": 38,
+  "scope": {
+    "gate": "PASS_AUTHORING_WAVE_SCOPE",
+    "passed": true,
+    "remaining_families": 26,
+    "issues": [],
+    "train_admitted": false
+  },
+  "review_audit": {
+    "schema": "amendment-authoring-review-audit-v3",
+    "gate": "PASS_AUTHORING_REVIEW_PILOT",
+    "passed": true,
+    "rows_total": 26,
+    "rows_pass": 26,
+    "row_issues": [],
+    "global_issues": [],
+    "label_counts": {
+      "positive": 26,
+      "negative": 52
+    },
+    "pair384": {
+      "gate": "PASS_PAIR384_VISIBILITY",
+      "passed": true,
+      "max_length": 384,
+      "pair_mode": "query_passage",
+      "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+      "rows_audited": 26,
+      "missing_fact_quotes": 0,
+      "truncated_positive_quotes": 0,
+      "contract_issues": [],
+      "rows": [
+        {
+          "query_id": "authoring-wave-01",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_13::khoan_3::0056",
+              "untruncated_pair_tokens": 69,
+              "encoded_pair_tokens": 69,
+              "passage_visible_char_end": 145,
+              "quote_checks": [
+                {
+                  "quote": "Thời gian thông báo công khai, niêm yết Quy chế đấu giá, danh sách biển số xe đưa ra đấu giá ít nhất 30 ngày trước ngày tổ chức phiên đấu giá.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-02",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_14::khoan_4::0066",
+              "untruncated_pair_tokens": 91,
+              "encoded_pair_tokens": 91,
+              "passage_visible_char_end": 273,
+              "quote_checks": [
+                {
+                  "quote": "Khi hết thời hạn đăng ký tham gia đấu giá mà chỉ có một người đăng ký tham gia đấu giá thì người đó được xác định là người trúng đấu giá biển số xe, người trúng đấu giá sẽ nhận được thông báo và biên bản trúng đấu giá của biển số đó trước thời điểm tổ chức cuộc đấu giá.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-03",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_15::khoan_3::diem_a::0073",
+              "untruncated_pair_tokens": 73,
+              "encoded_pair_tokens": 73,
+              "passage_visible_char_end": 172,
+              "quote_checks": [
+                {
+                  "quote": "Cung cấp thông tin, tài liệu sai sự thật; sử dụng giấy tờ giả mạo để đăng ký tham gia đấu giá, tham gia cuộc đấu giá;",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-04",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_16::khoan_1::0080",
+              "untruncated_pair_tokens": 76,
+              "encoded_pair_tokens": 76,
+              "passage_visible_char_end": 189,
+              "quote_checks": [
+                {
+                  "quote": "Trong thời hạn 01 ngày làm việc kể từ ngày kết thúc đấu giá",
+                  "visible": true,
+                  "reason": null
+                },
+                {
+                  "quote": "phải công khai niêm yết trên Trang thông tin đấu giá trực tuyến kết quả đấu giá biển số xe.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-05",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_17::0082",
+              "untruncated_pair_tokens": 100,
+              "encoded_pair_tokens": 100,
+              "passage_visible_char_end": 282,
+              "quote_checks": [
+                {
+                  "quote": "Trong thời hạn 07 ngày làm việc kể từ ngày nhận được kết quả đấu giá,\nbiên bản đấu giá, danh sách người trúng đấu giá bằng văn bản điện tử từ tổ chức hành nghề đấu giá tài sản, Bộ Công an ban hành Quyết định phê duyệt kết quả trúng đấu giá.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-06",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_18::khoan_1::0084",
+              "untruncated_pair_tokens": 130,
+              "encoded_pair_tokens": 130,
+              "passage_visible_char_end": 408,
+              "quote_checks": [
+                {
+                  "quote": "Bộ Công an gửi văn bản điện tử Thông báo kết quả trúng đấu giá biển số xe vào địa chỉ thư điện tử và gửi tin nhắn thông báo tới số điện thoại đã đăng ký tại tài khoản truy cập cho người trúng đấu giá trong vòng 07 ngày làm việc sau khi phê duyệt kết quả trúng đấu giá",
+                  "visible": true,
+                  "reason": null
+                },
+                {
+                  "quote": "văn bản điện tử Thông báo kết quả trúng đấu giá biển số xe thay thế hợp đồng mua bán tài sản đấu giá hoặc hợp đồng bán tài sản nhà nước.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-07",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_19::0086",
+              "untruncated_pair_tokens": 118,
+              "encoded_pair_tokens": 118,
+              "passage_visible_char_end": 352,
+              "quote_checks": [
+                {
+                  "quote": "Trong thời hạn 30 ngày kể từ ngày có văn bản điện tử Thông báo kết quả trúng đấu giá, người trúng đấu giá phải nộp toàn bộ số tiền trúng đấu giá sau khi đã trừ số tiền đặt trước",
+                  "visible": true,
+                  "reason": null
+                },
+                {
+                  "quote": "Tiền trúng đấu giá không bao gồm lệ phí đăng ký xe.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-08",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_20::0087",
+              "untruncated_pair_tokens": 108,
+              "encoded_pair_tokens": 108,
+              "passage_visible_char_end": 293,
+              "quote_checks": [
+                {
+                  "quote": "Bộ Công an cấp hoá đơn điện tử bán tài sản công và văn bản điện tử Quyết định xác nhận biển số xe trúng đấu giá",
+                  "visible": true,
+                  "reason": null
+                },
+                {
+                  "quote": "gửi vào địa chỉ thư điện tử cho người trúng đấu giá để làm thủ tục đăng ký xe.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-09",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_21::khoan_1::diem_c::0091",
+              "untruncated_pair_tokens": 77,
+              "encoded_pair_tokens": 77,
+              "passage_visible_char_end": 226,
+              "quote_checks": [
+                {
+                  "quote": "Người trúng đấu giá chết trong thời hạn 30 ngày kể từ ngày có Thông báo kết quả trúng đấu giá nhưng chưa được cấp Quyết định xác nhận biển số xe trúng đấu giá;",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-10",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_22::khoan_1::0099",
+              "untruncated_pair_tokens": 62,
+              "encoded_pair_tokens": 62,
+              "passage_visible_char_end": 167,
+              "quote_checks": [
+                {
+                  "quote": "Biển số xe trúng đấu giá chỉ được cấp cho người trúng đấu giá trừ trường hợp quy định tại điểm c khoản 1 Điều 38 Luật Trật tự, an toàn giao thông đường bộ năm 2024.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-11",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_23::khoan_1::0102",
+              "untruncated_pair_tokens": 142,
+              "encoded_pair_tokens": 142,
+              "passage_visible_char_end": 432,
+              "quote_checks": [
+                {
+                  "quote": "người trúng đấu giá phải gửi Đơn đề nghị gia hạn thời hạn đăng ký xe (theo Mẫu số 01 ban hành kèm theo Nghị định này) qua Hệ thống quản lý đấu giá biển số xe của Bộ Công an",
+                  "visible": true,
+                  "reason": null
+                },
+                {
+                  "quote": "gửi tài liệu chứng minh (bản chính) về Bộ\nCông an qua Cục Cảnh sát giao thông để xem xét giải quyết.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-12",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_26::khoan_3::diem_c::0123",
+              "untruncated_pair_tokens": 117,
+              "encoded_pair_tokens": 117,
+              "passage_visible_char_end": 339,
+              "quote_checks": [
+                {
+                  "quote": "Trường hợp hồ sơ không hợp lệ, Bộ Công an gửi thông báo",
+                  "visible": true,
+                  "reason": null
+                },
+                {
+                  "quote": "cho người trúng đấu giá, người quản lý di sản, người thừa kế theo di chúc hoặc người thừa kế theo pháp luật của người trúng đấu giá.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-13",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_27::khoan_2::0126",
+              "untruncated_pair_tokens": 111,
+              "encoded_pair_tokens": 111,
+              "passage_visible_char_end": 311,
+              "quote_checks": [
+                {
+                  "quote": "Nghị định số 39/2023/NĐ-CP ngày 26 tháng 6 năm 2023 của Chính phủ quy định chi tiết một số điều Nghị quyết số 73/2022/QH15 ngày 15 tháng 11 năm 2022 của Quốc hội về thí điểm đấu giá biển số xe ô tô hết hiệu lực kể từ ngày Nghị định này có hiệu lực thi hành",
+                  "visible": true,
+                  "reason": null
+                },
+                {
+                  "quote": "trừ trường hợp quy định tại Điều 28 Nghị định này.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "wave-b-04",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_3::khoan_2::0010",
+              "untruncated_pair_tokens": 56,
+              "encoded_pair_tokens": 56,
+              "passage_visible_char_end": 172,
+              "quote_checks": [
+                {
+                  "quote": "Người trúng đấu giá là người tham gia đấu giá trực tuyến biển số xe có mức trả giá cao nhất so với giá khởi điểm hoặc bằng giá khởi điểm theo quy định tại Nghị định này.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "wave-b-05",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_5::khoan_1::0020",
+              "untruncated_pair_tokens": 70,
+              "encoded_pair_tokens": 70,
+              "passage_visible_char_end": 176,
+              "quote_checks": [
+                {
+                  "quote": "Biển số xe đưa ra đấu giá là biển số xe ô tô, xe mô tô, xe gắn máy được quy định tại điểm c và điểm d khoản 2 Điều 36 của Luật Trật tự, an toàn giao thông đường bộ năm 2024.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "wave-b-06",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_6::khoan_3::0025",
+              "untruncated_pair_tokens": 111,
+              "encoded_pair_tokens": 111,
+              "passage_visible_char_end": 234,
+              "quote_checks": [
+                {
+                  "quote": "500 (năm trăm) triệu đồng đối với biển số xe ô tô",
+                  "visible": true,
+                  "reason": null
+                },
+                {
+                  "quote": "50 (năm mươi) triệu đồng đối với biển số xe mô tô, xe gắn máy.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "wave-b-07",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_7::khoan_2::0028",
+              "untruncated_pair_tokens": 62,
+              "encoded_pair_tokens": 62,
+              "passage_visible_char_end": 141,
+              "quote_checks": [
+                {
+                  "quote": "Bước giá đối với đấu giá biển số xe ô tô là 5 (năm) triệu đồng",
+                  "visible": true,
+                  "reason": null
+                },
+                {
+                  "quote": "đối với đấu giá biển số xe mô tô, xe gắn máy là 500 (năm trăm) nghìn đồng.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "wave-b-08",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_9::khoan_4::diem_a::0036",
+              "untruncated_pair_tokens": 80,
+              "encoded_pair_tokens": 80,
+              "passage_visible_char_end": 216,
+              "quote_checks": [
+                {
+                  "quote": "Thông báo về việc lựa chọn tổ chức hành nghề đấu giá tài sản trên Cổng\nĐấu giá tài sản quốc gia và Cổng thông tin điện tử Bộ Công an;",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "wave-b-09",
+          "pairs": [
+            {
+              "chunk_id": "ND-176-2024::dieu_1::0002",
+              "untruncated_pair_tokens": 111,
+              "encoded_pair_tokens": 111,
+              "passage_visible_char_end": 329,
+              "quote_checks": [
+                {
+                  "quote": "quy định về lập dự toán, quản lý, sử dụng, quyết toán kinh phí; nội dung chi, mức chi cho hoạt động bảo đảm trật tự, an toàn giao thông",
+                  "visible": true,
+                  "reason": null
+                },
+                {
+                  "quote": "đối với kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "wave-b-10",
+          "pairs": [
+            {
+              "chunk_id": "ND-176-2024::dieu_2::khoan_2::0006",
+              "untruncated_pair_tokens": 46,
+              "encoded_pair_tokens": 46,
+              "passage_visible_char_end": 97,
+              "quote_checks": [
+                {
+                  "quote": "Bộ Công an được sử dụng kinh phí thu từ đấu giá biển số xe sau khi nộp vào ngân sách nhà nước.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "wave-b-11",
+          "pairs": [
+            {
+              "chunk_id": "ND-176-2024::dieu_3::0008",
+              "untruncated_pair_tokens": 270,
+              "encoded_pair_tokens": 270,
+              "passage_visible_char_end": 938,
+              "quote_checks": [
+                {
+                  "quote": "căn cứ vào tiến độ thực hiện, nhu cầu kinh phí, Bộ Công an xây dựng dự toán tương ứng với số tiền thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và 30% số tiền thu từ đấu giá biển số xe năm trước liền kề đã nộp vào ngân sách nhà nước",
+                  "visible": true,
+                  "reason": null
+                },
+                {
+                  "quote": "Bộ Công an đề xuất phương án bố trí kinh phí cho Bộ Công an và các địa phương",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "wave-b-12",
+          "pairs": [
+            {
+              "chunk_id": "ND-176-2024::dieu_9::khoan_1::0055",
+              "untruncated_pair_tokens": 86,
+              "encoded_pair_tokens": 86,
+              "passage_visible_char_end": 245,
+              "quote_checks": [
+                {
+                  "quote": "Bộ Công an có trách nhiệm hướng dẫn và tổ chức thực hiện việc quản lý, sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước trong Công an nhân dân.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-manual-01",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_1::0002",
+              "untruncated_pair_tokens": 132,
+              "encoded_pair_tokens": 132,
+              "passage_visible_char_end": 421,
+              "quote_checks": [
+                {
+                  "quote": "bao gồm biển số xe đưa ra đấu giá, giá khởi điểm, tiền đặt trước, bước giá, tiền bán hồ sơ, hình thức, phương thức, trình tự, thủ tục đấu giá biển số xe, quyền và nghĩa vụ của người trúng đấu giá biển số xe, thu, nộp, xử lý tiền đặt trước, hoàn tiền trúng đấu giá.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-manual-02",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_2::khoan_3::0006",
+              "untruncated_pair_tokens": 38,
+              "encoded_pair_tokens": 38,
+              "passage_visible_char_end": 37,
+              "quote_checks": [
+                {
+                  "quote": "Tổ chức, cá nhân tham gia đấu giá.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-manual-03",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_11::khoan_3::0051",
+              "untruncated_pair_tokens": 90,
+              "encoded_pair_tokens": 90,
+              "passage_visible_char_end": 293,
+              "quote_checks": [
+                {
+                  "quote": "phải được thông báo công khai trên Cổng thông tin điện tử của Bộ Công an, Trang thông tin điện tử Cục Cảnh sát giao thông có đường dẫn đến Trang thông tin đấu giá trực tuyến của tổ chức hành nghề đấu giá tài sản",
+                  "visible": true,
+                  "reason": null
+                },
+                {
+                  "quote": "trong thời hạn 05 ngày làm việc kể từ ngày phê duyệt.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        },
+        {
+          "query_id": "authoring-wave-manual-04",
+          "pairs": [
+            {
+              "chunk_id": "ND-156-2024::dieu_29::boundary_repair_v1::0001",
+              "untruncated_pair_tokens": 89,
+              "encoded_pair_tokens": 89,
+              "passage_visible_char_end": 217,
+              "quote_checks": [
+                {
+                  "quote": "Bộ Công an chủ trì, phối hợp với các bộ, ngành liên quan tổ chức thực hiện Nghị định này và giao các đơn vị chức năng giám sát, bảo đảm an ninh, an toàn quá trình tổ chức đấu giá biển số xe.",
+                  "visible": true,
+                  "reason": null
+                }
+              ],
+              "all_evidence_visible": true
+            }
+          ],
+          "missing_fact_quotes": 0,
+          "truncated_positive_quotes": 0
+        }
+      ]
+    },
+    "remaining_family_authoring_authorized": true,
+    "remaining_family_count": 26,
+    "train_admitted": false
+  },
+  "train_admitted": false
+}

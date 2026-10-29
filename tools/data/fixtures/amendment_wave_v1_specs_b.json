@@ -1,0 +1,180 @@
+[
+  {
+    "id": "wave-b-04",
+    "source_unit_id": "ND-156-2024::dieu_3::khoan_2",
+    "query": "người trúng đấu giá biển số được xác định kiểu gì?",
+    "intent": "term_definition",
+    "topic": "other_normative",
+    "style": "noisy",
+    "required_facts": [
+      {
+        "fact": "Người trúng đấu giá là người đấu giá trực tuyến có mức trả cao nhất so với giá khởi điểm hoặc bằng giá khởi điểm.",
+        "quote": "Người trúng đấu giá là người tham gia đấu giá trực tuyến biển số xe có mức trả giá cao nhất so với giá khởi điểm hoặc bằng giá khởi điểm theo quy định tại Nghị định này."
+      }
+    ],
+    "negative_unit_ids": [
+      "ND-176-2024::dieu_7::khoan_2",
+      "ND-176-2024::dieu_8"
+    ]
+  },
+  {
+    "id": "wave-b-05",
+    "source_unit_id": "ND-156-2024::dieu_5::khoan_1",
+    "query": "Những loại biển số xe nào được đưa ra đấu giá theo quy định này?",
+    "intent": "eligible_vehicle_types",
+    "topic": "infrastructure_safety",
+    "style": "direct",
+    "required_facts": [
+      {
+        "fact": "Biển số ô tô, mô tô và xe gắn máy theo điểm c, d khoản 2 Điều 36 Luật Trật tự, an toàn giao thông đường bộ 2024 được đưa ra đấu giá.",
+        "quote": "Biển số xe đưa ra đấu giá là biển số xe ô tô, xe mô tô, xe gắn máy được quy định tại điểm c và điểm d khoản 2 Điều 36 của Luật Trật tự, an toàn giao thông đường bộ năm 2024."
+      }
+    ],
+    "negative_unit_ids": [
+      "ND-176-2024::dieu_7::khoan_2",
+      "ND-176-2024::dieu_8"
+    ]
+  },
+  {
+    "id": "wave-b-06",
+    "source_unit_id": "ND-156-2024::dieu_6::khoan_3",
+    "query": "Biển số dạng AAAAA hoặc ABCDE đấu giá lại sau lần hai có giá khởi điểm bao nhiêu cho ô tô và xe máy?",
+    "intent": "numeric_threshold",
+    "topic": "other_normative",
+    "style": "natural_language",
+    "required_facts": [
+      {
+        "fact": "Giá khởi điểm là 500 triệu đồng đối với biển số ô tô.",
+        "quote": "500 (năm trăm) triệu đồng đối với biển số xe ô tô"
+      },
+      {
+        "fact": "Giá khởi điểm là 50 triệu đồng đối với biển số mô tô, xe gắn máy.",
+        "quote": "50 (năm mươi) triệu đồng đối với biển số xe mô tô, xe gắn máy."
+      }
+    ],
+    "negative_unit_ids": [
+      "ND-176-2024::dieu_6::khoan_7",
+      "ND-176-2024::dieu_8"
+    ]
+  },
+  {
+    "id": "wave-b-07",
+    "source_unit_id": "ND-156-2024::dieu_7::khoan_2",
+    "query": "bước giá biển ô tô với xe máy mỗi lần là bao nhiêu?",
+    "intent": "bid_increment",
+    "topic": "other_normative",
+    "style": "noisy",
+    "required_facts": [
+      {
+        "fact": "Bước giá biển số ô tô là 5 triệu đồng.",
+        "quote": "Bước giá đối với đấu giá biển số xe ô tô là 5 (năm) triệu đồng"
+      },
+      {
+        "fact": "Bước giá biển số mô tô, xe gắn máy là 500 nghìn đồng.",
+        "quote": "đối với đấu giá biển số xe mô tô, xe gắn máy là 500 (năm trăm) nghìn đồng."
+      }
+    ],
+    "negative_unit_ids": [
+      "ND-176-2024::dieu_6::khoan_7",
+      "ND-176-2024::dieu_8"
+    ]
+  },
+  {
+    "id": "wave-b-08",
+    "source_unit_id": "ND-156-2024::dieu_9::khoan_4::diem_a",
+    "query": "Thông báo lựa chọn tổ chức hành nghề đấu giá tài sản phải đăng trên những cổng nào?",
+    "intent": "publication_channels",
+    "topic": "other_normative",
+    "style": "direct",
+    "required_facts": [
+      {
+        "fact": "Thông báo được đăng trên Cổng Đấu giá tài sản quốc gia và Cổng thông tin điện tử Bộ Công an.",
+        "quote": "Thông báo về việc lựa chọn tổ chức hành nghề đấu giá tài sản trên Cổng\nĐấu giá tài sản quốc gia và Cổng thông tin điện tử Bộ Công an;"
+      }
+    ],
+    "negative_unit_ids": [
+      "ND-176-2024::dieu_7::khoan_2",
+      "ND-176-2024::dieu_8"
+    ]
+  },
+  {
+    "id": "wave-b-09",
+    "source_unit_id": "ND-176-2024::dieu_1",
+    "query": "Nghị định 176 điều chỉnh những nội dung gì và áp dụng với các nguồn kinh phí nào sau khi nộp ngân sách?",
+    "intent": "scope_and_funding_sources",
+    "topic": "infrastructure_safety",
+    "style": "multi_intent",
+    "required_facts": [
+      {
+        "fact": "Nghị định quy định việc lập dự toán, quản lý, sử dụng, quyết toán, nội dung chi và mức chi cho bảo đảm trật tự, an toàn giao thông.",
+        "quote": "quy định về lập dự toán, quản lý, sử dụng, quyết toán kinh phí; nội dung chi, mức chi cho hoạt động bảo đảm trật tự, an toàn giao thông"
+      },
+      {
+        "fact": "Nguồn kinh phí gồm thu từ xử phạt vi phạm trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp ngân sách nhà nước.",
+        "quote": "đối với kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước."
+      }
+    ],
+    "negative_unit_ids": [
+      "ND-156-2024::dieu_4::khoan_2",
+      "ND-156-2024::dieu_10::khoan_1"
+    ]
+  },
+  {
+    "id": "wave-b-10",
+    "source_unit_id": "ND-176-2024::dieu_2::khoan_2",
+    "query": "Bộ Công an được sử dụng khoản kinh phí nào từ đấu giá biển số xe?",
+    "intent": "authorized_funding_use",
+    "topic": "fees_finance",
+    "style": "natural_language",
+    "required_facts": [
+      {
+        "fact": "Bộ Công an được sử dụng kinh phí thu từ đấu giá biển số xe sau khi khoản này đã nộp vào ngân sách nhà nước.",
+        "quote": "Bộ Công an được sử dụng kinh phí thu từ đấu giá biển số xe sau khi nộp vào ngân sách nhà nước."
+      }
+    ],
+    "negative_unit_ids": [
+      "ND-156-2024::dieu_4::khoan_2",
+      "ND-156-2024::dieu_10::khoan_1"
+    ]
+  },
+  {
+    "id": "wave-b-11",
+    "source_unit_id": "ND-176-2024::dieu_3",
+    "query": "Khi lập dự toán hằng năm, Bộ Công an dựa trên những căn cứ và tỷ lệ tiền đấu giá nào; phương án kinh phí xử phạt được đề xuất cho ai?",
+    "intent": "budget_basis_and_allocation",
+    "topic": "fees_finance",
+    "style": "multi_intent",
+    "required_facts": [
+      {
+        "fact": "Bộ Công an căn cứ tiến độ, nhu cầu kinh phí và 30% tiền đấu giá biển số xe năm trước liền kề đã nộp ngân sách để xây dựng dự toán.",
+        "quote": "căn cứ vào tiến độ thực hiện, nhu cầu kinh phí, Bộ Công an xây dựng dự toán tương ứng với số tiền thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và 30% số tiền thu từ đấu giá biển số xe năm trước liền kề đã nộp vào ngân sách nhà nước"
+      },
+      {
+        "fact": "Bộ Công an đề xuất phương án bố trí kinh phí xử phạt cho Bộ Công an và các địa phương.",
+        "quote": "Bộ Công an đề xuất phương án bố trí kinh phí cho Bộ Công an và các địa phương"
+      }
+    ],
+    "negative_unit_ids": [
+      "ND-156-2024::dieu_4::khoan_2",
+      "ND-156-2024::dieu_25::khoan_1"
+    ]
+  },
+  {
+    "id": "wave-b-12",
+    "source_unit_id": "ND-176-2024::dieu_9::khoan_1",
+    "query": "ai hướng dẫn quản lý sử dụng tiền phạt giao thông và đấu giá biển số trong Công an nhân dân?",
+    "intent": "implementation_responsibility",
+    "topic": "fees_finance",
+    "style": "noisy",
+    "required_facts": [
+      {
+        "fact": "Bộ Công an hướng dẫn và tổ chức quản lý, sử dụng các khoản kinh phí này trong Công an nhân dân.",
+        "quote": "Bộ Công an có trách nhiệm hướng dẫn và tổ chức thực hiện việc quản lý, sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước trong Công an nhân dân."
+      }
+    ],
+    "negative_unit_ids": [
+      "ND-156-2024::dieu_4::khoan_2",
+      "ND-156-2024::dieu_10::khoan_1"
+    ]
+  }
+]

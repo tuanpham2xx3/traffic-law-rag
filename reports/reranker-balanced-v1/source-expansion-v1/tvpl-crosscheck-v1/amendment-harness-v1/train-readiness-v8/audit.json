@@ -1,0 +1,59 @@
+{
+  "schema": "amendment-train-readiness-audit-v1",
+  "gate": "PASS_TRAIN_READY",
+  "train_ready": true,
+  "train_admitted": false,
+  "integrity_errors": [],
+  "source_acceptance": {
+    "passed": true,
+    "issues": [],
+    "source_files": 18,
+    "logical_instruments": 15,
+    "pages": 1154,
+    "legacy_manifest_stage": "unapproved_source_review",
+    "legacy_clean_certified": false,
+    "legacy_train_admitted": 0
+  },
+  "source_resolutions": [
+    {
+      "id": "ND236_LITERAL_ARTICLE12",
+      "passed": true,
+      "issues": [],
+      "disposition": "KEEP_LITERAL_SOURCE",
+      "current_law_certified": false
+    }
+  ],
+  "stages": [
+    {
+      "name": "source_edition",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "name": "chunk_revision",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "name": "split_isolation",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "name": "label_rejudge",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "name": "pair384_visibility",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "name": "dataset_contract",
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "next_action": "Freeze explicit train package."
+}

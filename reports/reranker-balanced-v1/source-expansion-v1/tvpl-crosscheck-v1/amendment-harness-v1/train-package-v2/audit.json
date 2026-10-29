@@ -1,0 +1,20 @@
+{
+  "schema": "amendment-merged-train-package-audit-v2",
+  "gate": "PASS_MERGED_TRAIN_PACKAGE_BUILD",
+  "passed": true,
+  "issues": [],
+  "metrics": {
+    "prior_rows": 58,
+    "expansion_rows": 38,
+    "total_rows": 96,
+    "unique_queries": 96,
+    "prior_family_count": 17,
+    "expansion_family_count": 38,
+    "cross_set_family_overlap": 0
+  },
+  "admission_blockers": [
+    "independent_expansion_acceptance",
+    "authoritative_expansion_split_artifact"
+  ],
+  "train_admitted": false
+}
