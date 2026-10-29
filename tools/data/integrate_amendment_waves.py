@@ -116,7 +116,9 @@ def main():
     registry['inputs'].append(input_binding(source_manifest))
     reviewed=load(BASE/'bca/relation-review-v1.json')['relations']
     wave_files=[BASE/'amendment-harness-v1/bca-wave-v3/edges.json',
-        BASE/'amendment-harness-v1/bxd-wave-v1/relations.json',BASE/'amendment-harness-v1/nd-wave-v3/edges.json']
+        BASE/'amendment-harness-v1/bxd-wave-v1/relations.json',BASE/'amendment-harness-v1/nd-wave-v3/edges.json',
+        BASE/'amendment-harness-v1/gap-operative-wave-v1/edges.json',
+        BASE/'amendment-harness-v1/nd184-article21-wave-v1/edges.json']
     for path in wave_files:
         payload=load(path);edges=payload['edges'] if isinstance(payload,dict) else payload
         registry['inputs'].append(input_binding(path))
@@ -137,7 +139,7 @@ def main():
             edge['integration_parent']=input_binding(path)
             edge['closure_complete']=False
             registry['edges'].append(edge)
-        tasks=payload.get('remaining_queue',[]) if isinstance(payload,dict) else load(path.with_name('queue.json'))
+        tasks=payload.get('remaining_queue',[]) if isinstance(payload,dict) else (load(path.with_name('queue.json')) if path.with_name('queue.json').exists() else [])
         registry['queue'].extend({'source':str(path.relative_to(ROOT)), 'item':task} for task in tasks)
     impact_path,impact=split_impact(registry['edges'],output)
     binding_path=BASE/'amendment-harness-v1/bca-source-binding-v1.json'
@@ -157,6 +159,53 @@ def main():
         edge['binding_notes']=row.get('notes',[])
         edge['review_provenance']=row['review_provenance']
     registry['source_internal_reference_conflicts']=binding['source_internal_reference_conflicts']
+    target_path=BASE/'amendment-harness-v1/target-diff-triage-v1/targets.json'
+    appendix_path=BASE/'amendment-harness-v1/appendix-audit-v1/report.json'
+    for audit_path in (target_path,appendix_path):registry['inputs'].append(input_binding(audit_path))
+    targets={row['edge_id']:row for row in load(target_path)}
+    appendices={row['edge_id']:row for row in load(appendix_path)['rows']}
+    for edge in registry['edges']:
+        target=targets.get(edge['edge_id'])
+        if target:
+            edge['target_canonical_verified']=target['target_canonical_verified']
+            edge['target_verification']=target
+        appendix=appendices.get(edge['edge_id'])
+        if appendix:
+            edge['appendix_review']=appendix
+            edge['relation_scope_verified']=True
+    temporal_root=BASE/'amendment-harness-v1/temporal-overlap-v3'
+    composition_root=BASE/'amendment-harness-v1/appendix-composition-v1'
+    composition=load(composition_root/'groups.json')
+    packets={p['packet_id']:p for p in load(composition_root/'payload-packets.json')}
+    reviewed_groups=load(temporal_root/'overlap-groups.json')
+    for group in reviewed_groups:
+        matches=[g for g in composition if set(g['edge_ids'])==set(group['edge_ids'])]
+        if not matches:continue
+        if len(matches)!=1:raise ValueError('ambiguous_composition_review')
+        review=matches[0];packet=packets[review['payload_packet_id']]
+        text_path=Path(packet['text_path'])
+        text=text_path.read_text(encoding='utf-8')
+        if hashlib.sha256(text.encode('utf-8')).hexdigest()!=packet['text_utf8_sha256']:
+            raise ValueError('composition_source_drift')
+        if digest(Path(packet['snapshot_path']))!=packet['snapshot_sha256']:
+            raise ValueError('composition_snapshot_drift')
+        if text[packet['start']:packet['end']]!=packet['quote']:raise ValueError('composition_quote_drift')
+        if review['replacement_term_from'] in packet['quote']:raise ValueError('old_term_survives')
+        group['clear_coarse_overlap_flag']=True
+        group['disposition']=review['disposition']
+        group['payload_review']=review
+    combined_path=output/'combined-overlap-review.json'
+    combined_path.write_text(json.dumps(reviewed_groups,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    registry['overlap_review']={'path':str(combined_path),'sha256':digest(combined_path)}
+    for name in ('groups.json','payload-packets.json'):
+        registry['inputs'].append(input_binding(composition_root/name))
+    for name in ('overlap-groups.json','decisions.json','nd236-schedules.json','nd218-schedules.json'):
+        registry['inputs'].append(input_binding(temporal_root/name))
+    schedules=load(temporal_root/'nd236-schedules.json')+load(temporal_root/'nd218-schedules.json')
+    schedule_map=defaultdict(list)
+    for schedule in schedules:schedule_map[schedule['edge_id']].append(schedule)
+    for edge in registry['edges']:
+        if edge['edge_id'] in schedule_map:edge['subprovision_schedules']=schedule_map[edge['edge_id']]
     registry['gold_split_impact']={'checked':True,'registry_path':str(impact_path),'registry_sha256':digest(impact_path)}
     marker_counts=Counter()
     gap_path=BASE/'amendment-harness-v1/marker-gap-audit-v1.json'
@@ -200,13 +249,28 @@ def main():
     write_report(registry,report,output/'audit')
     cards=[]
     for edge in registry['edges']:
-        cards.append('<details><summary>'+html.escape(edge['source_doc']+' '+edge['source_provision']+' → '+edge['target_doc']+' '+', '.join(edge['target_provisions']))+'</summary><p>'+html.escape(edge['operation']+'; '+str(edge.get('effective_from'))+'; '+edge['verdict'])+'</p><pre>'+html.escape(edge['operative_quote'])+'</pre><p>'+html.escape(str(edge.get('block_reason') or 'Reverse closure/target edition pending'))+'</p></details>')
-    (output/'review.html').write_text('<!doctype html><meta charset="utf-8"><title>Quan hệ sửa đổi</title><style>body{font:16px system-ui;max-width:1200px;margin:24px auto}details{padding:12px;border:1px solid #ccd;margin:8px}summary{cursor:pointer}pre{white-space:pre-wrap;line-height:1.5}input{padding:12px;width:90%}</style><h1>Quan hệ sửa đổi — kiểm chứng theo nguồn</h1><p>'+html.escape(report['gate'])+'</p><input id="q" placeholder="Tìm mã văn bản, Điều, nội dung">'+''.join(cards)+'<script>q.oninput=()=>document.querySelectorAll("details").forEach(d=>d.hidden=!d.textContent.toLowerCase().includes(q.value.toLowerCase()))</script>',encoding='utf-8')
+        evidence=edge['evidence'];links=[]
+        for image in evidence.get('reviewed_images',[]):
+            image_path=Path(image['path']).resolve()
+            href='/'+image_path.relative_to(ROOT).as_posix()
+            links.append('<a target="_blank" rel="noopener" href="'+html.escape(href,quote=True)+'">Ảnh nguồn '+str(image.get('physical_page',''))+'</a>')
+        if Path(evidence.get('snapshot_path','')).suffix.lower()=='.pdf':
+            href='/'+Path(evidence['snapshot_path']).resolve().relative_to(ROOT).as_posix()+'#page='+str((edge.get('physical_pages') or [1])[0])
+            links.append('<a target="_blank" rel="noopener" href="'+html.escape(href,quote=True)+'">PDF nguồn</a>')
+        target=edge.get('target_verification') or {}
+        proof=html.escape(target.get('target_quote') or target.get('reason') or 'Chưa đối chiếu được đoạn đích.')
+        schedule=html.escape(json.dumps(edge.get('subprovision_schedules') or edge.get('temporal') or edge.get('transition') or {},ensure_ascii=False,indent=2))
+        title=html.escape(edge['source_doc']+' '+edge['source_provision']+' → '+edge['target_doc']+' '+', '.join(edge['target_provisions']))
+        quote=html.escape(edge['operative_quote']).replace('\r','&#13;').replace('\n','&#10;')
+        cards.append('<details><summary>'+title+'</summary><p>'+html.escape(edge['operation']+'; '+str(edge.get('effective_from'))+'; '+edge['verdict'])+'</p><p>'+' · '.join(links)+'</p><div class="pair"><section><h3>Điều khoản sửa đổi</h3><pre>'+quote+'</pre></section><section><h3>Đoạn đích và phạm vi đối chiếu</h3><pre>'+proof+'</pre></section></div><details><summary>Hiệu lực / chuyển tiếp</summary><pre>'+schedule+'</pre></details><p>'+html.escape(str(edge.get('block_reason') or 'Chuỗi quan hệ hai chiều còn cần rà.'))+'</p></details>')
+    (output/'review.html').write_text('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quan hệ sửa đổi</title><style>*{box-sizing:border-box;overflow-wrap:anywhere}body{font:16px system-ui;max-width:1400px;margin:24px auto;padding:16px}details{padding:12px;border:1px solid #ccd;margin:8px}summary{cursor:pointer}pre{white-space:pre-wrap;line-height:1.5}input{padding:12px;width:90%}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.pair>section{min-width:0}@media(max-width:800px){.pair{grid-template-columns:minmax(0,1fr)}}</style><h1>Quan hệ sửa đổi — kiểm chứng theo nguồn</h1><p>'+html.escape(report['gate'])+'</p><input id="q" placeholder="Tìm mã văn bản, Điều, nội dung">'+''.join(cards)+'<script>q.oninput=()=>document.querySelectorAll("body > details").forEach(d=>d.hidden=!d.textContent.toLowerCase().includes(q.value.toLowerCase()))</script>',encoding='utf-8')
     summary={k:v for k,v in report.items() if k not in {'edge_results','marker_results'}}
     summary.update(marker_links=dict(marker_counts),train_rows_to_remove=impact['train_rows_to_remove'],wave_inputs=[input_binding(p) for p in wave_files])
     summary['original_pdf_draft_pairs_verified_unchanged']=len(source_checks)
     summary['source_binding_edges_reviewed']=len(bindings)
     summary['source_internal_reference_conflicts']=len(binding['source_internal_reference_conflicts'])
+    summary['exact_target_verified']=sum(e.get('target_canonical_verified') is True for e in registry['edges'])
+    summary['appendix_scope_verified']=len(appendices)
     (output/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(summary,ensure_ascii=False))
 

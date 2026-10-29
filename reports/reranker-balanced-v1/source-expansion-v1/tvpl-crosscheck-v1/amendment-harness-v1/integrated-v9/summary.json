@@ -1,0 +1,57 @@
+{
+  "schema": "legal-amendment-harness-report-v1",
+  "gate": "STOP_NOT_MET_SOURCE_INTERNAL_REFERENCE_CONFLICT",
+  "inputs": 34,
+  "edges_total": 533,
+  "edges_pass": 0,
+  "edges_blocked": 533,
+  "edges_verified_scope": 433,
+  "edges_discovery_blocked": 100,
+  "operation_counts": {
+    "adds": 35,
+    "amends": 188,
+    "repeals": 73,
+    "replaces": 237
+  },
+  "markers_total": 209,
+  "markers_blocked": 209,
+  "queue_remaining": 15,
+  "gold_split_checked": true,
+  "instrument_scans_complete": false,
+  "source_internal_reference_conflicts": 1,
+  "integrity_errors": [],
+  "edge_issue_counts": {
+    "appendix_table_not_verified": 75
+  },
+  "marker_links": {
+    "unlinked": 42,
+    "linked": 167
+  },
+  "train_rows_to_remove": 0,
+  "wave_inputs": [
+    {
+      "path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/bca-wave-v3/edges.json",
+      "sha256": "0f4aec71e6f22001e0aabe43db1b5b956727aad54da4a695a1573a968666b51b"
+    },
+    {
+      "path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/bxd-wave-v1/relations.json",
+      "sha256": "7c5133f8684754c4e214dc529b9fac8b366f7d4906faa8d31edadd8a776f0d50"
+    },
+    {
+      "path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/nd-wave-v3/edges.json",
+      "sha256": "f30405a43afc8185047512735faa7e090cd725720e247d98a96d5055e623d467"
+    },
+    {
+      "path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/gap-operative-wave-v1/edges.json",
+      "sha256": "5f7adbf8e43a12006eddc9a8e4c73d29ac60a304cb268d05dcc423b83921af59"
+    },
+    {
+      "path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/nd184-article21-wave-v1/edges.json",
+      "sha256": "480823acb14acf4f6f3b4ee151971bc430ae8c83f4b26c17a088615ef3bc8ba0"
+    }
+  ],
+  "original_pdf_draft_pairs_verified_unchanged": 18,
+  "source_binding_edges_reviewed": 41,
+  "exact_target_verified": 264,
+  "appendix_scope_verified": 78
+}

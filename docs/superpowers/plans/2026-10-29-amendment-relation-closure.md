@@ -2,6 +2,24 @@
 
 ## Objective
 
+### Worker allocation checkpoint — 2026-10-29
+
+User requested that bulk review run through Gemini/9router to reduce Codex
+usage. Local router port20128 is listening and lists ag/gemini-3.8-flash-high.
+`tools/data/run_amendment_gemini_advisory.py` delegates the 12 existing appendix
+composition groups in three bounded batches of four. Requests, raw responses,
+reported usage and exact-quote/schema checks are saved create-only under
+`amendment-harness-v1/gemini-composition-advisory-v1` (cached responses are reused).
+Gemini output is advisory Silver only; no automatic source admission or closure.
+Codex retains deterministic verification and integration. A timeout is not
+evidence that all provider accounts have exhausted quota.
+
+Worker execution completed: 3/3 requests succeeded; all 12 returned IDs and
+quotes passed deterministic schema/substr checks. Provider-reported total
+usage: 58,234 tokens (reasoning accounting preserved separately in raw replies).
+See `gemini-composition-advisory-v1/summary.json`. These are advisory findings,
+not full table verification or a completed legal-closure gate.
+
 Build one auditable relation graph for every amendment/guidance marker and every
 known amending instrument in the current 15-instrument TVPL expansion. Each edge
 must be atomic, source-bound, edition-aware and temporal. This plan does not
@@ -177,6 +195,62 @@ clause pending an authoritative clarification/correction. This is not labelled
 an OCR error. Final evidence and gate will be appended to this checkpoint.
 
 ### Final integrated checkpoint
+
+### Superseding checkpoint — integrated-v9 (2026-10-29)
+
+The older integrated-v5 figures below are historical. Current create-only
+revision is `amendment-harness-v1/integrated-v9`:
+
+- 533 atomic operation/target records; 433 source/scope reviewed, 100 explicitly
+  blocked observations. Full legal closure remains 0; scope review is not admission.
+- 264 exact/cosmetic-equivalent target bindings. Cosmetic rules preserve
+  numbers, units, negation and operators; 7 cosmetic differences resolved.
+- 71 original coarse overlap flags have source-bound dispositions; none remains
+  as an unresolved overlap flag. This does not verify appendix/table fidelity.
+- 75 appendix/table gates remain. 167/209 markers have candidate associations,
+  42 lack links; all markers remain blocked for exact legal closure.
+- Added 18 ND105/ND319 operations and 26 ND184 Article21 operations. The latter
+  explicitly targets ND135 as amended by ND38/2024; no original-edition shortcut.
+- All 18 original PDF/draft pairs retain their pinned hashes. Gold impact rebuilt;
+  zero existing TRAIN rows to remove; no new data admitted.
+- Combined relation/current-law/temporal suites: 236 PASS. Review HTML checked
+  at 390px and 1440px: 533 rows, no horizontal overflow after grid fix.
+
+Integration caught a text-hash contract mismatch (universal-newline UTF-8 hash
+versus raw bytes), not source corruption. Verification now checks the stored
+normalized-text hash AND official DOCX byte hash; failed v7 remains preserved.
+ND105 v2 was a six-page website-print PDF, rejected in capture dispositions;
+only the actual 101-page attachment revision v3 feeds the new operation wave.
+This attachment does not certify all later appendices were captured.
+
+Gemini/9router completed 12/12 independent appendix-composition advisory reviews,
+all quotes schema-checked, 58,234 reported tokens. These are Silver opinions,
+not complete table-layout reviews. A subsequent 26-edge request timed out at
+180s; a bounded four-edge medium-thinking recovery is logged separately.
+No Codex review is relabelled as Gemini and no timeout is called global quota.
+
+End condition remains `STOP_NOT_MET_SOURCE_INTERNAL_REFERENCE_CONFLICT`:
+ND236 Article18(3) has a literal internal-reference conflict. P6 materialization
+and source promotion stay locked. Fifteen queue items retain independent work
+on exact target editions, appendix fidelity and bidirectional discovery. This
+is a controlled stop with preserved evidence, not full-plan PASS. Next action
+is authoritative clarification of the conflicting reference and bounded
+source-bound review of the remaining queue; do not guess corrected legal dates.
+
+9router recovery completed all26 ND184 observations in four smaller medium
+requests: 29,607 reported tokens, plus unknown upstream cost of the timed-out
+request. All26 IDs and quote substrings passed. First advisory verdicts were
+19 agree, 4 insufficient, 3 disagree. The packet omitted `scope_kind` and
+inherited parent heading: the four insufficient rows lacked their Article18
+heading, while three disagrees incorrectly interpreted phrase deletion as
+whole-provision repeal. A seven-row rejudge receives the exact parent heading,
+full rows and explicit operation/scope contract; raw first opinions remain
+immutable. Do not count initial opinions as seven proven source errors.
+
+Rejudge completed: 7/7 agree with complete scope contract; IDs and exact quotes
+pass. Successful ND184 requests report41,555 tokens total; composition plus
+ND184 report99,789 tokens total. Timed-out upstream usage is unknown and excluded,
+not reported as zero. No legal-closure/admission gate changed from these opinions.
 
 Current immutable output is `amendment-harness-v1/integrated-v5`. All 41
 previously unbound ND236 edges now have independently reviewed PDF images,

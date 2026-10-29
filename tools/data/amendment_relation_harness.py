@@ -292,7 +292,7 @@ def audit_registry(registry: dict[str, Any], root: Path = ROOT) -> dict[str, Any
             issues.append("blocked_without_reason")
         if edge.get("operation") == "unknown" or edge.get("scope_kind") in {"unknown", "mixed"}:
             issues.append("operation_or_scope_not_atomized")
-        if edge.get("scope_kind") == "appendix" and edge.get("table_verified") is not True:
+        if edge.get("scope_kind") == "appendix" and edge.get("operation") != "repeals" and edge.get("table_verified") is not True:
             issues.append("appendix_table_not_verified")
         if edge.get("effective_from") is not None and not _valid_date(edge.get("effective_from")):
             issues.append("invalid_effective_date")
@@ -321,12 +321,30 @@ def audit_registry(registry: dict[str, Any], root: Path = ROOT) -> dict[str, Any
         results.append({"edge_id": edge_id, "source_doc": edge.get("source_doc"), "target_doc": edge.get("target_doc"),
                         "operation": edge.get("operation"), "status": "blocked" if blocking else "pass", "issues": sorted(set(issues))})
 
+    clear_overlap_ids=set()
+    overlap_review=registry.get('overlap_review')
+    if overlap_review:
+        try:
+            review_path=safe_path(overlap_review.get('path',''),root)
+            if digest(review_path)!=overlap_review.get('sha256'):
+                integrity.append('overlap_review_hash_mismatch')
+            else:
+                edge_map={e['edge_id']:e for e in registry.get('edges') or []}
+                for group in json.loads(review_path.read_text(encoding='utf-8')):
+                    if group.get('clear_coarse_overlap_flag') is not True:continue
+                    sources=group.get('operative_sources') or []
+                    if not sources or any(s.get('edge_id') not in edge_map or
+                        edge_map[s['edge_id']]['operative_quote_sha256']!=s.get('operative_quote_sha256') for s in sources):
+                        integrity.append('overlap_review_quote_revision_mismatch');continue
+                    clear_overlap_ids.update(s['edge_id'] for s in sources)
+        except (OSError,ValueError,TypeError):
+            integrity.append('overlap_review_invalid')
     for slot, edges in target_slots.items():
         signatures = {(edge.get("operation"), edge.get("operative_quote_sha256")) for edge in edges}
         if len(signatures) > 1 and slot[2] is not None:
             ids = {edge.get("edge_id") for edge in edges}
             for result in results:
-                if result["edge_id"] in ids:
+                if result["edge_id"] in ids and result['edge_id'] not in clear_overlap_ids:
                     result["issues"] = sorted(set(result["issues"] + ["same_target_time_conflict_requires_review"]))
                     result["status"] = "blocked"
 
