@@ -162,3 +162,11 @@ Review publication is not full semantic/relationship completion. Remaining
 244article differences, appendix/table fidelity and relation queue are explicit;
 TRAIN/source promotion stays false. Continue classification before marking
 the full plan PASS.
+
+User identified noisy review rows: hoá/hóa, spaced Vietnamese letters and lone
+periods. Revised comparator uses NFC, conservative tone-placement equivalence,
+whitespace joining and cosmetic quote/period classification; raw differences
+remain in JSON. New create-only all-document-comparison-v2 automatically hides
+3154/3449 cosmetic spans, leaving295content-review spans. Examples supplied by
+user pass; numeric1→2, negation removal and decimal0,25→0.25 remain reviewable.
+This is review-noise reduction, not semantic certification or OCR replacement.
