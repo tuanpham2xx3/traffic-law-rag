@@ -84,3 +84,15 @@ status separately from final DOM availability. Zero observed markers does not
 certify complete relation closure. No corpus corrections/promotions performed.
 Next: use successful snapshots for comparison; keep failed-source browser
 retry/manual verification separate. This sample does not prove universal access.
+
+### User-verified browser capture
+
+User completed browser verification. Preserved project-only profile outside
+the repository under LOCALAPPDATA/GP; no cookie/key stored in report. Captured
+all15 TVPL page DOMs with `tools/ops/capture_tvpl_verified_profile.py` into
+`tvpl-crosscheck-v1/verified-browser-v1/`:15/15 body-accessible snapshots,
+1738303characters and209observed amend-guidance markers. These are raw DOM
+access counts, not semantic or language verification. ND158 snapshot is English
+and must be replaced by verified Vietnamese text; ND151 DOM contains mixed
+language anchors requiring section isolation. Therefore no full OCR diff or
+relation closure PASS yet. All original18 PDF/draft hashes verified unchanged.
