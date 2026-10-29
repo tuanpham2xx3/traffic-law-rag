@@ -13,22 +13,26 @@ def sha(data: bytes) -> str:
 
 def registry(tmp_path: Path, *, operation="amends", scope="provision"):
     source = tmp_path / "source.txt"
-    source.write_text("Điều 1. Sửa đổi khoản 2 Điều 7 thành nội dung mới.", encoding="utf-8")
+    source.write_text("Điều 1. Sửa đổi khoản 2 Điều 7 thành nội dung mới.\nCó hiệu lực từ 01/01/2026.", encoding="utf-8")
     quote = source.read_text(encoding="utf-8")
     edge = {
         "edge_id": "edge-1", "source_doc": "NEW", "source_provision": "Điều 1",
         "source_edition": "original", "operation": operation, "scope_kind": scope,
         "operative_quote": quote, "operative_quote_sha256": hashlib.sha256(quote.encode()).hexdigest(),
         "target_doc": "OLD", "target_edition": "original", "target_provisions": ["khoản 2 Điều 7"],
+        "target_canonical_verified": True,
         "physical_pages": [1], "evidence": {"mode": "text_snapshot", "snapshot_path": str(source),
             "snapshot_sha256": sha(source.read_bytes()), "text_path": str(source), "text_sha256": sha(source.read_bytes())},
         "reviewer": "human", "review_provenance": "official_source",
-        "effective_from": "2026-01-01", "effective_quote": "có hiệu lực từ 01/01/2026",
+        "effective_from": "2026-01-01", "effective_quote": "Có hiệu lực từ 01/01/2026.",
         "transition": None, "closure_complete": True, "verdict": "verified_scope", "block_reason": None,
         "admitted": False, "source_group": "component-1", "split": "train",
     }
     return {"schema": "legal-amendment-closure-v1", "inputs": [], "edges": [edge], "markers": [], "queue": [],
-            "gold_split_impact": {"checked": True}, "coverage_complete": True, "admitted": False}
+            "gold_split_impact": {"checked": True, "registry_path": str(source), "registry_sha256": sha(source.read_bytes())},
+            "instrument_scans": [{"incoming_complete": True, "outgoing_complete": True,
+                "temporal_complete": True, "edition_verified": True, "evidence_paths": [str(source)]}],
+            "coverage_complete": True, "admitted": False}
 
 
 @pytest.mark.parametrize("operation,scope", [
@@ -127,6 +131,7 @@ def test_text_snapshot_can_use_normalized_utf8_text_hash(tmp_path):
     text_path.write_bytes(text_path.read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8"))
     evidence = data["edges"][0]["evidence"]
     evidence["snapshot_sha256"] = sha(text_path.read_bytes())
+    data["gold_split_impact"]["registry_sha256"] = sha(text_path.read_bytes())
     evidence["text_hash_mode"] = "utf8_text"
     evidence["text_sha256"] = hashlib.sha256(text_path.read_text(encoding="utf-8").encode()).hexdigest()
     assert audit_registry(data, tmp_path)["gate"] == "PASS_AMENDMENT_CLOSURE"
@@ -140,3 +145,40 @@ def test_current_artifact_inventory_is_complete_and_truthfully_blocked():
     assert report["edges_verified_scope"] == 4
     assert report["edges_discovery_blocked"] == 23
     assert report["gate"] == "STOP_NOT_MET_RELATION_CLOSURE"
+
+
+def test_empty_inventory_cannot_claim_closure(tmp_path):
+    data = registry(tmp_path)
+    data["edges"] = []
+    assert audit_registry(data, tmp_path)["gate"] == "STOP_NOT_MET_DATA_INTEGRITY"
+
+
+def test_effective_quote_must_be_visible_in_source(tmp_path):
+    data = registry(tmp_path)
+    data["edges"][0]["effective_quote"] = "Fabricated effective date"
+    report = audit_registry(data, tmp_path)
+    assert "effective_quote_not_in_text_snapshot" in report["edge_results"][0]["issues"]
+
+
+def test_gold_checked_flag_without_pinned_registry_is_insufficient(tmp_path):
+    data = registry(tmp_path)
+    data["gold_split_impact"] = {"checked": True}
+    assert audit_registry(data, tmp_path)["gate"] == "STOP_NOT_MET_GOLD_SPLIT_IMPACT"
+
+
+def test_queue_empty_without_bidirectional_scan_is_insufficient(tmp_path):
+    data = registry(tmp_path)
+    data["instrument_scans"] = []
+    assert audit_registry(data, tmp_path)["gate"] == "STOP_NOT_MET_RELATION_CLOSURE"
+
+
+def test_target_article_presence_does_not_certify_exact_clause(tmp_path):
+    data = registry(tmp_path)
+    data["edges"][0]["target_canonical_verified"] = False
+    assert 'target_canonical_not_verified' in audit_registry(data,tmp_path)['edge_results'][0]['issues']
+
+
+def test_literal_source_reference_conflict_cannot_be_bypassed(tmp_path):
+    data=registry(tmp_path)
+    data['source_internal_reference_conflicts']=[{'literal_reference':'Điều12','described_subject':'different procedure'}]
+    assert audit_registry(data,tmp_path)['gate']=='STOP_NOT_MET_SOURCE_INTERNAL_REFERENCE_CONFLICT'

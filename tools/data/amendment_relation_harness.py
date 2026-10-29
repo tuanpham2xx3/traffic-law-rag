@@ -175,6 +175,8 @@ def audit_registry(registry: dict[str, Any], root: Path = ROOT) -> dict[str, Any
     integrity: list[str] = []
     if registry.get("schema") != "legal-amendment-closure-v1":
         integrity.append("unsupported_schema")
+    if not registry.get("edges"):
+        integrity.append("empty_relation_inventory")
     for field in ("coverage_complete", "admitted"):
         if not isinstance(registry.get(field), bool):
             integrity.append(f"{field}_must_be_boolean")
@@ -248,6 +250,23 @@ def audit_registry(registry: dict[str, Any], root: Path = ROOT) -> dict[str, Any
                     issues.append("operative_quote_not_in_text_snapshot")
             except (OSError, ValueError, UnicodeError):
                 issues.append("text_snapshot_invalid")
+        elif mode == "pdf_text":
+            try:
+                packet_path = safe_path(evidence.get("page_text_path", ""), root)
+                if digest(packet_path) != evidence.get("page_text_sha256"):
+                    issues.append("page_text_hash_mismatch")
+                else:
+                    pages = json.loads(packet_path.read_text(encoding="utf-8"))
+                    selected = edge.get("physical_pages") or []
+                    if not selected:
+                        issues.append("physical_pages_unbound")
+                    elif any(type(p) is not int or p < 1 or p > evidence.get("page_count",0) for p in selected):
+                        issues.append("physical_page_out_of_bounds")
+                    visible = ' '.join(p['text'] for p in pages if p['physical_page'] in selected)
+                    if isinstance(quote,str) and ' '.join(quote.split()) not in ' '.join(visible.split()):
+                        issues.append("operative_quote_not_in_selected_pages")
+            except (OSError,ValueError,KeyError,TypeError):
+                issues.append("page_text_packet_invalid")
         elif mode == "source_image":
             images = evidence.get("reviewed_images")
             if not isinstance(images, list) or not images:
@@ -278,8 +297,17 @@ def audit_registry(registry: dict[str, Any], root: Path = ROOT) -> dict[str, Any
         if edge.get("effective_from") is not None and not _valid_date(edge.get("effective_from")):
             issues.append("invalid_effective_date")
         if edge.get("closure_complete") is True and edge.get("operation") not in {"guides", "references"}:
+            if edge.get("target_canonical_verified") is not True:
+                issues.append("target_canonical_not_verified")
             if not edge.get("effective_from") or not edge.get("effective_quote"):
                 issues.append("closure_missing_effective_evidence")
+            elif mode == "text_snapshot":
+                try:
+                    temporal_text = safe_path(evidence.get("text_path", ""), root).read_text(encoding="utf-8")
+                    if " ".join(edge["effective_quote"].split()) not in " ".join(temporal_text.split()):
+                        issues.append("effective_quote_not_in_text_snapshot")
+                except (OSError, ValueError):
+                    issues.append("effective_quote_source_unavailable")
         if edge.get("transition") is not None:
             transition = edge["transition"]
             if not isinstance(transition, dict) or not transition.get("quote") or not transition.get("condition"):
@@ -316,6 +344,8 @@ def audit_registry(registry: dict[str, Any], root: Path = ROOT) -> dict[str, Any
             issues.append("marker_unresolved")
         if disposition == "verified" and not linked:
             issues.append("verified_marker_without_edge")
+        if disposition in {"rejected", "duplicate"} and not marker.get("reason"):
+            issues.append("marker_disposition_without_reason")
         marker_results.append({"marker_id": marker.get("marker_id"), "doc_id": marker.get("doc_id"),
                                "status": "blocked" if issues else "pass", "issues": issues})
 
@@ -325,6 +355,17 @@ def audit_registry(registry: dict[str, Any], root: Path = ROOT) -> dict[str, Any
         queue = []
     gold = registry.get("gold_split_impact") or {}
     gold_checked = gold.get("checked") is True
+    if gold_checked:
+        try:
+            gold_path = safe_path(gold.get("registry_path", ""), root)
+            gold_checked = gold_path.is_file() and digest(gold_path) == gold.get("registry_sha256")
+        except (OSError, ValueError):
+            gold_checked = False
+    scans = registry.get("instrument_scans") or []
+    scans_complete = bool(scans) and all(
+        isinstance(scan, dict) and all(scan.get(field) is True for field in
+            ("incoming_complete", "outgoing_complete", "temporal_complete", "edition_verified"))
+        and bool(scan.get("evidence_paths")) for scan in scans)
     counts = Counter(result["status"] for result in results)
     issue_counts = Counter(issue for result in results for issue in result["issues"])
     marker_counts = Counter(result["status"] for result in marker_results)
@@ -332,7 +373,9 @@ def audit_registry(registry: dict[str, Any], root: Path = ROOT) -> dict[str, Any
     operation_counts = Counter(str(edge.get("operation")) for edge in registry.get("edges") or [])
     if integrity:
         gate = "STOP_NOT_MET_DATA_INTEGRITY"
-    elif queue or counts["blocked"] or marker_counts["blocked"]:
+    elif registry.get("source_internal_reference_conflicts"):
+        gate = "STOP_NOT_MET_SOURCE_INTERNAL_REFERENCE_CONFLICT"
+    elif queue or counts["blocked"] or marker_counts["blocked"] or not scans_complete:
         gate = "STOP_NOT_MET_RELATION_CLOSURE"
     elif not gold_checked:
         gate = "STOP_NOT_MET_GOLD_SPLIT_IMPACT"
@@ -347,6 +390,8 @@ def audit_registry(registry: dict[str, Any], root: Path = ROOT) -> dict[str, Any
         "operation_counts": dict(sorted(operation_counts.items())),
         "markers_total": len(marker_results), "markers_blocked": marker_counts["blocked"],
         "queue_remaining": len(queue), "gold_split_checked": gold_checked,
+        "instrument_scans_complete": scans_complete,
+        "source_internal_reference_conflicts": len(registry.get("source_internal_reference_conflicts") or []),
         "integrity_errors": sorted(set(integrity)), "edge_issue_counts": dict(sorted(issue_counts.items())),
         "edge_results": results, "marker_results": marker_results,
     }

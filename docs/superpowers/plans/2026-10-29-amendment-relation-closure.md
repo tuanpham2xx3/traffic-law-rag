@@ -132,6 +132,75 @@ Allowed controlled stops:
   appendix/table or temporal clause.
 - `STOP_NOT_MET_GOLD_SPLIT_IMPACT`: relation graph changed but split/Gold impact
   has not been rebuilt and pinned.
+- `STOP_NOT_MET_SOURCE_INTERNAL_REFERENCE_CONFLICT`: the authoritative source's
+  literal reference and described subject conflict; preserve the source and
+  block applying a guessed correction/date to the affected clause.
 
 A routine test failure is not a stop condition: diagnose, add regression,
 repair and rerun the same checkpoint.
+
+## Execution checkpoint — 2026-10-29
+
+P0 completed. P1 expanded the original 27 aggregate observations to 489
+operation/target records: 101 BCA, 49 BXD/BTC, 339 ND. P2/P3 have source-bound
+packets and temporal quotes but remain incomplete where target editions,
+appendix payloads or source bindings are unresolved. P4 reverse discovery is
+not complete. P5 conservative component impact was computed against the
+existing component/split registry and pinned Gold contamination registry;
+zero existing TRAIN rows require removal in this revision. This does not
+authorize the new sources for training.
+
+Current integration: `amendment-harness-v1/integrated-v3`. 18 original PDF/draft
+pairs were rehashed unchanged; 390 records have source/scope verification and
+99 remain explicitly blocked. Full closure remains zero. 129 marker links are
+article-level candidate associations, not exact marker dispositions. 80 markers
+require finer mapping/discovery. There are 78 appendix/table obligations and
+41 BCA records awaiting physical-page binding. Dedicated image review is in
+progress because ND236 PDF pages are image-only.
+
+Important corrections: TT108 retained exceptions include 20 units, including
+the nine Mẫu01–03 mụcD entries of Phụ lục IV/V/VI. ND236 repeal of ND184 is
+limited to Điều27(3),(4). TT19 QR commencement and TT117 conditional temporary
+exemption are preserved. ND218 full text creates further ND144 repeal and
+transition obligations beyond the original one-edge inventory.
+
+Harness hardening adds nonempty inventory, pinned Gold report, bidirectional
+scan evidence, effective quote visibility, PDF text page bounds and exact
+target verification gates. Combined existing relation/current-law/temporal
+tests and new harness tests: 209 PASS before final integration checks.
+
+Source-image review found a potential internal-reference conflict in ND236
+Điều18(3): its described foreign-vehicle travel procedure points literally to
+Điều12, while the corresponding source content appears under a different
+article. Preserve the source wording and block temporal application for that
+clause pending an authoritative clarification/correction. This is not labelled
+an OCR error. Final evidence and gate will be appended to this checkpoint.
+
+### Final integrated checkpoint
+
+Current immutable output is `amendment-harness-v1/integrated-v5`. All 41
+previously unbound ND236 edges now have independently reviewed PDF images,
+physical pages and hashes, validated by the main integration. Four edges retain
+an explicit obligation to split the delayed database phrases; three edges are
+affected by the source-internal reference conflict. Main agent visually checked
+the source's physical page14 and confirmed the literal reference. A bounded
+correction search is saved in `nd236-conflict-search-v1.json`; no resolving
+authoritative correction was found in the returned results.
+
+Marker gap audit covers all80 previously unlinked markers; 30 non-article links
+were recovered. Current candidate marker associations:159linked/50unlinked;
+none is declared full legal closure from an article-level association.
+
+Final metrics:489operation/target records (35adds,178amends,46repeals,
+230replaces);390source/scope-reviewed,99blocked observations;78appendix/table
+obligations;71same-target/time overlap flags require semantic review, not
+71proven contradictions. 18originalPDF/draft pairs remain unchanged. Gold/split
+impact artifacts are pinned and show zero existingTRAIN rows to remove; all new
+data remains unadmitted. 210related tests PASS.
+
+Final gate:`STOP_NOT_MET_SOURCE_INTERNAL_REFERENCE_CONFLICT`, with independent
+closure work still recorded in12queue items: exact target-edition verification,
+appendix payload fidelity, temporal phrase splitting and reverse source
+discovery. P6current-law materialization is locked. Do not report this plan as
+fully PASS or these records as production-ready. Resume from the explicit
+blocked-review/timeline/marker-gap artifacts, not from the old27row baseline.

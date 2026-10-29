@@ -230,3 +230,30 @@ suite pass (204 tests in the final combined run after adding the inventory
 test). Baseline v1 failed the normalized-text hash contract and v2 was the
 corrected run; v3 adds explicit verified-scope/discovery counts without changing
 the legal gate. This establishes the harness, not amendment closure completion.
+
+### Operative waves and integrated source review
+
+The approved amendment plan progressed from27aggregate observations to489
+operation/target records acrossBCA101,BXD/BTC49,ND339. Latest create-only output:
+`amendment-harness-v1/integrated-v5`; includes normalized registry, per-edge
+audit, timeline, blocked-review, conservative Gold/split impact, components and
+searchable reviewHTML. 390records have source/scope-reviewed provenance,
+99remain blocked; fullclosure remains0. All18originalPDF/draft pairs rehashed
+unchanged. 210related regression tests pass.
+
+Resolved41previously missing ND236source-page bindings through independent
+visual review of officialPDFpages1–14, preserving quote origin asTVPL where
+applicable. Marker audit recovered30non-article links:159/209markers have
+candidate associations,50require further mapping/source discovery. All209
+remain blocked for full incoming/outgoing legal closure. 78appendix/table
+payload obligations and71potential same-target/time overlaps remain; overlap
+counts are not verified legal contradictions. Gold/split impact is pinned,
+0existingTRAINrows require removal, and new sources remain unadmitted.
+
+SourcePDFphysical14 contains a literal reference conflict inND236Article18(3).
+Main agent inspected the image. Preserve original wording; do not silently
+changeArticle12to13/14 or infer its delayed temporal application. Bounded
+correction search found no resolving authoritative correction in its results.
+Gate:`STOP_NOT_MET_SOURCE_INTERNAL_REFERENCE_CONFLICT`. Detailed evidence and
+resume steps are in the single amendment plan; current-law materialization
+stays locked while independent closure tasks remain recorded.
