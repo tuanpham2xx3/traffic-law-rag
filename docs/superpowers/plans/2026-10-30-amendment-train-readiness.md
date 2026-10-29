@@ -222,3 +222,55 @@ failure is diagnosed and fixed, not a stopping condition.
   bounded 96-row reranker training package, not full coverage of all 18 sources,
   current-law completeness, production deployment, or the 454 quarantined
   relation families.
+
+## Next checkpoint — bounded Colab experiment
+
+User authorized implementation on 2026-10-30 and optional 9router assistance.
+
+1. Reverify the pinned 96-row package, dataset-contract-v5 and readiness-v8;
+   create a portable bundle and notebook using only admitted examples.
+2. Train small deterministic learning-curve configurations on GPU. Select
+   checkpoints using validation only. Keep test closed until selection is
+   frozen; the existing test has previously been observed for the baseline,
+   so report that limitation and do not present it as a fresh blind test.
+3. Compare the selected checkpoint with the unfine-tuned model under the
+   same pair-384 protocol. If validation does not improve without regression,
+   retain the base model and record STOP_NOT_MET_MODEL_IMPROVEMENT.
+4. Export/quantize only a qualifying selected checkpoint; require parity and
+   resource measurements before deployment. No production promotion is
+   authorized by a notebook export alone.
+5. Upload the create-only folder `amendment-reranker-96-v1` to the already
+   authorized Drive root `1sLDgkJjnr8FA5eL3McPOcIlCm67MN4yx` using `getlink:`.
+   Verify remote hashes and deliver a direct Colab notebook URL.
+
+Packaging is complete only when local tests/hash checks and remote copy
+verification pass. Actual GPU training remains pending until Colab executes
+the notebook; report that dependency explicitly if no connected GPU runtime
+can be controlled in this session.
+
+### Colab packaging checkpoint — PASS, GPU execution pending
+
+- Final portable edition: `colab-training-v1/revision-4/amendment-reranker-96-v1`.
+  Prior draft revisions remain unchanged and were not uploaded.
+- Reconstructed readiness, dataset labels and manifest hashes before export.
+  TRAIN96 becomes 333 verified binary pairs; validation20/test30 retain their
+  pinned candidate pools. No new LLM review was needed; 9router was not called.
+- Base model revision: `1427fd652930e4ba29e8149678df786c240d8825`.
+  Training tokenizer SHA256 is `344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7`.
+  Historical baseline tokenizer differs, so the notebook measures a fresh base
+  baseline with this tokenizer before comparison; historical scores cannot be
+  directly claimed as same-protocol training improvement.
+- Budget: three nested TRAIN sizes 32/64/96, two epochs each. Validation selects
+  checkpoints. Test and ONNX/INT8 export require separate commands and a passing
+  validation improvement decision. Production promotion remains false.
+- Bootstrap uses a separate Colab venv, reuses CUDA PyTorch, and pins training
+  dependencies. Local environment cannot certify actual Colab GPU execution.
+- Verification command: `py -m pytest --confcutdir=tests tests/test_amendment_colab_bundle.py tests/test_amendment_train_promotion.py -q`
+  Result: 10 passed.
+- Upload used `rclone copy ... getlink:amendment-reranker-96-v1
+  --drive-root-folder-id 1sLDgkJjnr8FA5eL3McPOcIlCm67MN4yx --immutable`.
+  `rclone check --one-way` confirmed 12 matching files and zero differences.
+- Colab URL: https://colab.research.google.com/drive/1MeEzFjQvl_hMs-JbGEotQzSpvKsDplIv
+- Next action: run notebook on the user's Colab GPU. Read `selection.json` and
+  `learning_curve.json` from Drive output, then execute final regression only
+  if validation qualifies. No training metrics exist yet for this edition.
