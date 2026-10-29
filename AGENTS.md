@@ -21,6 +21,10 @@
 - Người dùng chốt: agent tự quyết lỗi chữ cơ bản có ngữ cảnh rõ; d/đ trong
   ký hiệu điểm/khoản phải giữ nguyên cặp đối chiếu cho người dùng kiểm thủ công.
   Không dùng sửa chính tả chung để đổi ký hiệu dẫn chiếu, số, đơn vị, phủ định.
+- Cập nhật phạm vi nghiệm thu: chỉ đưa d/đ trong ký hiệu pháp lý cho người dùng
+  ở một trang riêng. Agent tự duyệt/ghi disposition toàn bộ mục còn lại, kể cả
+  giữ nguyên và khóa khi chưa đủ chứng cứ; không chuyển chúng lại thành việc
+  người dùng phải duyệt. Giữ khóa không đồng nghĩa dữ liệu đã được sửa/clean.
 
 - TVPL browser: người dùng yêu cầu giữ profile cố định để tự đăng nhập/xác minh.
   Dùng profile dự án ngoài repo tại LOCALAPPDATA/GP/tvpl-browser-profile-v1;

@@ -200,6 +200,15 @@ an OCR error. Final evidence and gate will be appended to this checkpoint.
 
 ### Final acceptance campaign — user authorized all remaining review
 
+User corrected allocation: ONLY legal locator d/đ is manual. New dedicated
+`dd-only-review-v1/review.html` has1unique case (3affected source packets),
+ND151 điểm d/đ khoản5. All other retained raw hunk records and unaligned payload
+obligations have Codex-owned dispositions in agent-decisions.json: preserve
+source punctuation, lexical revision proposal, or preserve-and-block unverified
+content/alignment. This is ownership/triage, not a fake clean/admission gate.
+Old general51-case human queue is superseded; user need only return
+`dd-review-decisions.json`. Two focused tests PASS. No new Gemini call required.
+
 User-delegated lexical triage v13:64occurrences across25distinct contexts
 classified by Codex using narrow phrase pairs and supplied saved-TVPL context
 (e.g. chỉ phí→chi phí, số gốc→sổ gốc). Source bytes remain immutable; these are
