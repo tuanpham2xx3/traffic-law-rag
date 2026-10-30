@@ -767,3 +767,81 @@ Next locked action: inspect local 9router diagnostics for `api-605`/`api-606`
 without sending more provider requests; if a reliable route or smaller-payload
 strategy is established, create a fresh immutable revision and cumulative
 preflight. Keep all unfinished facts excluded from promotion and do not train.
+
+
+## Checkpoint: streamed completion recovery and bulk preflight (2026-10-31)
+
+Read-only 9router SQLite diagnostics found 9 nearby Antigravity / Gemini 3.8
+`status=ok` rows, but no correlation IDs/raw responses; these cannot be bound to
+api-598..606 and do not prove account quota. The route issue remains latency /
+non-stream client behavior, not established quota exhaustion.
+
+A one-body stream probe `api-607-3c6fa5c8186b677d` completed in 68.53 seconds,
+reported 10,961 tokens (7,958 reasoning), actual alias `gemini-3.8-flash-n`, and
+`finish_reason=stop`. This 9router build closed cleanly without `[DONE]`. The
+first local transport parser wrongly required `[DONE]`, so the client result
+remains a failed immutable receipt; exact SSE bytes are retained. A separate
+recovery revision reconstructed only the exact outer JSON fence after binding
+request/prompt/body/source hashes, model, clean EOF, stop, IDs and exact quote.
+Codex root review passes source-relative support for this one unit only; no
+whole-article, current-law or TRAIN claim. Recovery evidence is also indexed
+beside the failed result so a new recovery-aware client may clear only the
+consecutive-provider-failure counter after replaying all hashes and SSE content.
+Pinned `question_pool_semantic_review.py` was restored to exact SHA256
+`c9fadb64ca05ea085ba6b23002d5641fad6d4d24921775f277bc498aec9ee0c6`; its
+historical artifacts remain valid.
+
+Transport v2 accepts a normal EOF without `[DONE]` only when a verified model
+and `finish_reason=stop` exist; timeouts/partial streams remain failures. New
+recovery-aware adapter is passed through the current `.env` route factory. The
+old attempted v7 preflight is preserved and marked stale before any provider
+call; no reservation was made by it. Fresh v8 preflight covers 527 bodies / 581
+units in 88 six-body batches, cumulative 608+88=696/700 requests and
+12,603,079/15,000,000 reserved tokens, leaving 4 retry slots. Gate is feasible;
+not a training gate.
+
+Focused regression suite after restoring pinned bytes: 115 passed. Stream-only
+suite: 11 passed. Actual recovery replay and v8 startup/preflight passed without
+sending a provider call. Graphify code-only update completed: 21,798 nodes,
+71,173 edges, 727 communities; 41 non-code docs skipped without an LLM key.
+Progress artifact: `reports/question-pool-source-coverage-risk-closure-v1/
+semantic-remaining-v8/root-progress-audit-v1.json`.
+
+Next: execute v8 serially through `run.py --all`, verifying and checkpointing
+each response. If a request times out, retain its reservation/raw bytes and use
+at most one smaller retry in a new immutable child revision. Do not change or
+promote any Gold/heldout data; coverage stays Silver and TRAIN remains false.
+
+
+## Checkpoint: recovery adapter and final bulk revision prepared (2026-10-31)
+
+A scoped recovery-aware client adapter now uses the unchanged current
+`tools.data.question_pool_worker_route.make_client` factory and binds only its
+request method. The pinned legacy semantic-review module and route factory both
+remain byte-identical to HEAD; recovery requires replayable request/result/SSE,
+model, prompt, stop, normalized JSON and evidence hashes, and affects only the
+three-consecutive-failure guard. Regression: 115 passed in 19.77s; old pinned
+ledger tests pass again.
+
+Two preparations (v7/v8) were preserved as stale because their implementation
+hashes no longer matched after the route-preserving adapter refinement. Neither
+sent a provider request nor spent a reservation. The immutable final preflight
+is `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v9/`.
+It includes 527 remaining bodies / 581 units, 88 batches of six, prior 608
+requests + 88 = 696/700, 12,603,079/15,000,000 reserved tokens, and four retry
+slots. Startup and no-attempt verifier pass; the expected 527/581 are currently
+blocked/unreviewed, not semantic PASS. Graphify code-only update after final
+code: 21,817 nodes, 71,242 edges, 761 communities; 41 docs skipped without an
+LLM key.
+
+The older controller still reports 483/661 dispositions verified (~73.1%),
+178 pending, `train_ready=false`. Negative minimum is 138/138. Bounded coverage
+is 29 supported, 2 excluded nonnormative, 1 unsupported and 581 unreviewed of
+613; it is not a whole-corpus denominator and is not train-ready.
+
+Progress artifact: `reports/question-pool-source-coverage-risk-closure-v1/
+semantic-remaining-v9/root-progress-audit-v1.json`.
+Next: commit only these scoped files, then run v9 sequentially and record each
+provider result before proceeding. If the route fails, retain raw/reservation,
+use at most one smaller retry in a fresh child revision, and do not claim
+coverage/train completion.

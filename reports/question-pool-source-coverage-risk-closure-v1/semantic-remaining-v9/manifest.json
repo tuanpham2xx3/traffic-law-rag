@@ -1,0 +1,32 @@
+{
+  "revision": "semantic-remaining-v9",
+  "inputs": {
+    "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v6/manifest-v1.json": "e9b886fe4100e4779800147ec7fd0991f3ab175c89ba8fefde3e93a44c87bbb9",
+    "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v6/semantic-review-packets.jsonl": "94805589ca98d6bbc919dc4685752bd6b9c7e82a75c3ae1371a01395b680146c",
+    "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v6/body-verdicts.jsonl": "bd576a44205eb6e63ef71714a72c367ba12fab347bc70b03094b7a52dc27a463",
+    "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v6/prompt.txt": "089c8882df26b6585e359c65f7a4a21fade9fbd9b9a1c7f61d7cd6b2ce49795f",
+    "reports/question-pool-source-coverage-risk-closure-v1/semantic-stream-recovery-v1/recovery-receipt.json": "cc03b144df4fcd707a9018d5781ab49c81682b1ce7022359ff3f4afedf3dcac7",
+    "reports/question-pool-source-coverage-risk-closure-v1/semantic-stream-recovery-v1/root-review.json": "6d54021eaf753122dcbd87f1d0fc31d4ed361264f8d1f20b66d1eec1e34932f3",
+    "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v9/prepare.py": "011525a9b471325e54c1fab2548b1153e814e74744f0cd6f2bc22ffa851bdde1",
+    "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v9/run.py": "4d8cc91e7352cbaf79af5602fd053662734090ff14d315cce79d1dc3bbfad4b4",
+    "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v9/verify.py": "b44a5e5ff1eba4365a5a61e0fd55fb3bc2b26eb74cee6a9b01afddbd3f1b2d56",
+    "tools/data/question_pool_stream_transport_v2.py": "8d1443765e0f3b69db957a5353bc4799f9e52dee7ace94bc227922865d54bc1b",
+    "tools/data/question_pool_provider_recovery.py": "9a3a54ca9a8c05b10c4652f3a29261b4d12437dbb5cd16566365a711799a0456",
+    "tools/data/question_pool_recovery_aware_client.py": "180c21b4c200df6488116b8e2442b5513c03349b20fc780780873e7a446021e7",
+    "tools/data/question_pool_worker_route.py": "7d6400f1faa0fe7a7e60261afbf7417366757756938337fa6d4c9fa09b2bacea",
+    "tools/data/question_pool_semantic_review.py": "c9fadb64ca05ea085ba6b23002d5641fad6d4d24921775f277bc498aec9ee0c6",
+    "tests/test_question_pool_stream_transport_v2.py": "99ec9d2dd294ad6d7e67fe6850c2dfed01e1caee982082a979a2b1b831ff123b",
+    "tests/test_question_pool_provider_recovery.py": "ef34f28281a26d90203a1cf9ede490b817f248ee247b28f8bca9eea21c4a962b",
+    "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v9/stream-transport-tests-v2.json": "1f6be6a8514cf6568689754380d3558fd3716dbd603bd2712c156e48c01cd414",
+    "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v9/stream-pilot-root-gate.json": "18749796bd22ec544803853f97acbc10f188cc31f6b8c2505b4f707018624ecd",
+    "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v9/regression-tests-v1.json": "1b21457e22fb02a76aa411f40cb6587fca5da41f33ed38ea55bf487446c55300"
+  },
+  "outputs": {
+    "packets.jsonl": "0821f371c360bf60d6da39d5d958380dff2b543f4fd4cf04f7a5de163e2f55fc",
+    "prompt.txt": "68cf9ba7b66594ea64887e0e0fc787be862662ec57885bfceac74062f5791b32"
+  },
+  "bodies": 527,
+  "batches": 88,
+  "recovered_body_carryover": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:3a467307c8aef2412e10546a",
+  "training_admitted": false
+}

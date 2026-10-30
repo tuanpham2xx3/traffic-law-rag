@@ -1,0 +1,34 @@
+{
+  "revision": "semantic-stream-probe-v1",
+  "purpose": "one-body transport-only probe; no label or coverage promotion",
+  "selected_body": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:3a467307c8aef2412e10546a",
+  "body_sha256": "3f364af97c30c94b157fd73a023becf5ec054c54d7b50f346cbca9e2f0234c7b",
+  "unit_ids": [
+    "de1456f3cd224cdecc3a8d794306da5bda02bcf3"
+  ],
+  "prompt_sha256": "80dd16cb11b49a2e88131969a8cec4efcca7b0f18c59b84656258b8dccb5d7f3",
+  "prompt_bytes": 2649,
+  "reservation": 10673,
+  "prior_requests": 607,
+  "prior_reserved_tokens": 11050961,
+  "projected_requests": 608,
+  "projected_reserved_tokens": 11061634,
+  "limits": {
+    "requests": 700,
+    "reserved_tokens": 15000000
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "actual_models": [
+    "gemini-3.8-flash-n"
+  ],
+  "timeout_seconds": 90,
+  "feasible": true,
+  "training_admitted": false,
+  "coverage_promotion": false,
+  "input_hashes": {
+    "prompt_template": "089c8882df26b6585e359c65f7a4a21fade9fbd9b9a1c7f61d7cd6b2ce49795f",
+    "base_manifest": "e9b886fe4100e4779800147ec7fd0991f3ab175c89ba8fefde3e93a44c87bbb9",
+    "base_packets": "94805589ca98d6bbc919dc4685752bd6b9c7e82a75c3ae1371a01395b680146c",
+    "base_body_verdicts": "bd576a44205eb6e63ef71714a72c367ba12fab347bc70b03094b7a52dc27a463"
+  }
+}

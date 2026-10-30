@@ -1,0 +1,70 @@
+{
+  "schema": "question-pool-risk-closure-progress-v3",
+  "as_of": "2026-10-31",
+  "campaign_controller": {
+    "unique_questions": 661,
+    "verified_final_dispositions": 483,
+    "pending_dispositions": 178,
+    "percent_dispositions_verified": 73.07,
+    "train_ready": false
+  },
+  "negative_minimum": {
+    "eligible_questions": 138,
+    "at_least_two_verified_negatives": 138,
+    "status": "PASS_NEGATIVE_MINIMUM_ONLY"
+  },
+  "semantic_coverage_bounded_scope": {
+    "units": 613,
+    "bodies": 555,
+    "families": 92,
+    "denominator_whole_corpus_verified": false,
+    "supported_units_including_api607": 29,
+    "excluded_non_normative_units": 2,
+    "unsupported_units": 1,
+    "unreviewed_units": 581,
+    "reviewed_units": 32,
+    "complete_local_bodies_including_api607": 25,
+    "excluded_bodies": 2,
+    "unresolved_bodies": 1,
+    "unreviewed_bodies": 527,
+    "train_admitted": false,
+    "dataset_promotion": false
+  },
+  "api607_recovery": {
+    "receipt_path": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-stream-recovery-v1\\recovery-receipt.json",
+    "receipt_sha256": "cc03b144df4fcd707a9018d5781ab49c81682b1ce7022359ff3f4afedf3dcac7",
+    "request_id": "api-607-3c6fa5c8186b677d",
+    "provider_reported_tokens": 10961,
+    "duration_seconds": 68.53,
+    "wire_alias": "gemini-3.8-flash-n",
+    "finish_reason": "stop",
+    "sse_done_marker": false,
+    "clean_eof": true,
+    "root_review": "PASS_SOURCE_RELATIVE_SUPPORT_FOR_THIS_ONE_UNIT"
+  },
+  "active_bulk_revision": {
+    "path": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v9",
+    "preflight_sha256": "fb4a563fbc8769d0107e15241aa710588fad2adf28f3c615d5e6c0f96d64554b",
+    "manifest_sha256": "de91f26ccdf9bbccb29ce9d95c5d2e4e5e1142027470d63971eecdfeb4f832f6",
+    "planned_bodies": 527,
+    "batch_size": 6,
+    "planned_requests": 88,
+    "cumulative_requests": "608+88=696/700",
+    "cumulative_reserved_tokens": "12603079/15000000",
+    "retry_slots": 4,
+    "startup_gate": "PASS_NO_PROVIDER_CALL",
+    "execution_started": false
+  },
+  "stale_preflights": {
+    "v7": "stale hash before provider call; preserved, zero reservation",
+    "v8": "stale hash before provider call; preserved, zero reservation"
+  },
+  "validation": {
+    "focused_suite": "115 passed in 19.77s",
+    "stream_tests": "11 passed",
+    "api607_recovery_replay": "PASS",
+    "startup_preflight": "PASS",
+    "graphify": "PASS code-only; 21817 nodes, 71242 edges, 761 communities; 41 non-code docs skipped"
+  },
+  "next_action": "Commit scoped harness/recovery/preflight artifacts, then execute v9 run.py --all serially with per-batch checkpoint and strict verifier. Keep all results Silver; no TRAIN until later labels/split/coverage denominators pass."
+}
