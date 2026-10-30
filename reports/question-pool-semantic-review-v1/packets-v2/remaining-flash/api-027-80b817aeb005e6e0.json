@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0102",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the types of inspection certificates included, and the positive source text explicitly lists them, which is fully captured in the facts.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0106",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks who is subject to statement-taking for road traffic accidents without signs of criminal offense, and the facts precisely match the listed categories from the source text.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0109",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which agency the inspection facility must return the certificate to upon revocation, and the source/facts directly state the Department of Transport (Sở Giao thông vận tải).",
+        "negatives": []
+      },
+      {
+        "id": "s500_0110",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which agency the Ministry of Education and Training and Ministry of Labor must coordinate with to integrate traffic safety knowledge, and the source/facts identify the Ministry of Public Security and relevant line ministries/agencies.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0116",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the bases on which the Department of Transport conducts inspection and evaluation of motor vehicle inspection facilities, and the facts accurately reflect the Decree, National Technical Regulations, and conformity assessment organization results.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0120",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what information traffic police must provide regarding expressways and to whom, and the source text and facts fully answer this with exact correspondence.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 25886,
+    "completion_tokens": 785,
+    "total_tokens": 26671
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.58
+}

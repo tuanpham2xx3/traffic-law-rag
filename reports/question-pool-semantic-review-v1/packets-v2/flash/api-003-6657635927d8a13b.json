@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_019429c486407b3e",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks who has the authority to regulate the establishment of the health database for drivers of motor vehicles and specialized motorbikes. The positive source explicitly states that the Minister of Health has this authority, which fully supports the fact and quote.",
+        "negatives": []
+      },
+      {
+        "id": "coverage_033cc31b3184e60e",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks whether traffic lights belong to the list of installed road signs. The positive text explicitly includes traffic lights in the list of installed road signs, fully supporting the fact.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 8093,
+    "completion_tokens": 302,
+    "total_tokens": 8395
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.64
+}

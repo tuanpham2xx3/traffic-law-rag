@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "amendment-question-001",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what documents must be presented if the vehicle does not belong to the organization or individual, according to the amendment in Decree 218/2026/NĐ-CP. The positive_visible source directly answers this, and the fact accurately extracts the required document.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-question-002",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks how the receiving authority handles an incomplete application submitted directly under Circular 19/2026/TT-BXD. The positive_visible source explicitly states that the competent authority checks the application immediately on the working day and, if incomplete, guides the organization or individual in writing to supplement and complete it. Both facts are fully supported with exact quotes.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 13055,
+    "completion_tokens": 339,
+    "total_tokens": 13394
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.92
+}

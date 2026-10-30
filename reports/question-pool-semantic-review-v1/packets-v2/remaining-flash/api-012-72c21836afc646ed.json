@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "amendment-wave-013",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the date from which transport business units licensed before the decree's effective date but not yet meeting clause 1 Article 11 must comply with it, according to clause 7 Article 76 of Decree 158/2024/NĐ-CP. The positive source fully supports the exact quote and fact stating they must comply 'kể từ ngày 01 tháng 01 năm 2026'.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-014",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the number of the circular repealed under clause 2 Article 33 of Circular 14/2025/TT-BXD. The positive passage directly states it repeals 'Thông tư số 35/2024/TT-BGTVT', which matches the fact and quote exactly.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-015",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which database information in the directly managed database must be synchronized with according to clause 2 Article 13 of Decree 151/2024/NĐ-CP. The positive visible text explicitly names 'Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ', fully supported by the fact and quote.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-016",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what phenomenon must be avoided when securing cargo on trailers/semi-trailers pulled by non-container cars according to clause 6 added by Article 2 of Circular 19/2026/TT-BXD. The positive text states cargo must be fixed to ensure 'không xê dịch, rơi vãi trong quá trình vận chuyển', fully matching the facts.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-017",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the maximum reduction percentage for property damage compensation when the insurance buyer fails to report an accident under clause 4, pursuant to clause 7 Article 12 of Decree 67/2023/NĐ-CP. The positive text explicitly states 'giảm trừ tối đa 5% số tiền bồi thường thiệt hại đối với tài sản', matching the fact and quote.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-018",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the maximum load of double axles with an inter-axle distance of under 1.0 meter under point a clause 2 Article 14 of Circular 12/2025/TT-BXD. The positive text states 'tải trọng cụm trục xe ≤ 11 tấn', matching the fact and quote.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 26264,
+    "completion_tokens": 1048,
+    "total_tokens": 27312
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.48
+}

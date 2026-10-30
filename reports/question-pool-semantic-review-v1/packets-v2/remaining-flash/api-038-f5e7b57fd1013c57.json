@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0369",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query is fully answered by the positive source text, and the fact accurately matches the data.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0372",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The positive text directly answers the query regarding the defects leading to corner-cutting of inspection certificates.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0373",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The definition and implementation forms of road traffic control are fully and accurately stated in the facts based on the positive text.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0377",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The 05-day time limit is explicitly stated in the source text and correctly extracted into the facts.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0387",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The specific lists published by the Department of Transport are fully enumerated and supported by the source text.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0399",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The expiration/usage limit date (June 30, 2025) for the previously produced inspection certificate blanks and stamps is fully supported by the positive text.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 27986,
+    "completion_tokens": 712,
+    "total_tokens": 28698
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.59
+}

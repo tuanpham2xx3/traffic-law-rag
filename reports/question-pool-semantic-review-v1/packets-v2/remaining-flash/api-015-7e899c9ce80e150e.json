@@ -1,0 +1,95 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "authoring-v3-09",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks how car license plate auctions conducted before Decree 156 takes effect are handled depending on whether a winning auction plate confirmation decision has been issued or not. The source text directly addresses both contingencies under transitional provisions, and both facts are fully supported by exact quotes.",
+        "negatives": []
+      },
+      {
+        "id": "authoring-v3-10",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what tasks related to accidents, violations, traffic congestion, and potential accident spots the funding for ensuring traffic order and safety is used for. The source text provides the exact list of tasks, which is fully supported by the fact and quote.",
+        "negatives": []
+      },
+      {
+        "id": "authoring-v3-11",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks by what deadline the auction money collected from the previous month must be declared and paid, who performs it, and according to what period settlement is made. The source text explicitly gives the deadline (no later than the 20th of every month), the responsible entity (Ministry of Public Security or designated agency), and the settlement period (by year).",
+        "negatives": []
+      },
+      {
+        "id": "authoring-v3-12",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks who is responsible for collecting, managing, and using the proceeds from selling license plate auction application dossiers and which provisions of the Law on Asset Auction govern this. Both facts directly match the source text with exact quotes.",
+        "negatives": []
+      },
+      {
+        "id": "authoring-wave-01",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks how long before the auction session the auction rules and list of license plates must be publicly announced and posted. The source text states at least 30 days before the auction date, which matches the fact and quote.",
+        "negatives": []
+      },
+      {
+        "id": "authoring-wave-02",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks how it is handled if there is only one registrant for a license plate auction when the registration deadline expires. The source text explicitly states that the sole registrant is determined as the winner and receives notification and the winning minutes before the auction time.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 26312,
+    "completion_tokens": 899,
+    "total_tokens": 27211
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 4.05
+}

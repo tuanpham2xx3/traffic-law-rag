@@ -293,3 +293,36 @@ Independent scope review expanded to all10 flagged packets and confirmed all10
 need revision, each outside132admitted. Root reviews and packet/facthash reasons
 saved in `reports/question-pool-scope-screen-v1/root-independent-rejections.json`.
 No unflaggedpositive certification or law-content mutation follows from this screen.
+
+## Latest checkpoint — strict review recovery
+
+Source/accounting commit: `06cb06d2`. Strict review stopped at228 entries because
+one upstream response could not parse JSON, not because accounts exhausted quota.
+222 successful entries retained;13 missing/failed entries recovered in7 calls,
+batch2, into `strict-v2-full-review-recovery-v1`, preserving all failed raw.
+Offline finalizer reconstructed235 exact packet/raw/request/prompt bindings at
+`reports/question-pool-semantic-revalidation-v1`:177 schema-valid,176 provisional
+positive,58 malformed evidence schemas and1 valid rejection. All10 known-bad
+controls rejected (no falseaccept among those controls); this is not full semantic
+certification. Schema failures include paraphrased or ellipsis-containing quotes
+instead of exact visible substrings. They are review failures, not58 OCR errors.
+
+Ten source repairs independently reviewed by root with real sourcehash/span and
+same-article-boundary checks: `reports/question-pool-semantic-repair-drafts-v1/
+root-independent-review.json`. All10 positive repairs supported; no TRAIN admission,
+negative reviews invalidated, census/sourceassembly revision still required.
+
+Bounded exactquote recovery:24/58 reviewed,22 schema-valid positive,2 remain
+invalid. Third batch returned JSONDecodeError again; raw preserved in
+`strict-v2-full-review` and `exact-quote-recovery-v1`. Total98/100 reservedcalls;
+2calls remain, insufficient for34unreviewed+2invalid at the reliable smallbatch2
+protocol (18calls needed). Controlled checkpoint `STOP_NOT_MET_REVIEW_BUDGET`:
+do not increase budget again or declare acceptedpool trainready. Provider malformed
+JSON is not accountquotaexhaustion. Next locked action is a new bounded review
+revision for36 remaining schema jobs plus independent acceptance audit, then
+labels/split/coverage. Existing132TRAIN andproduction remain unchanged.
+Focused campaign/semantic/finalizer/repair regression command passed45tests.
+
+Stage remains SEMANTIC_REVIEW, locked: provisional176 still need independent
+accepted-sample review,58 invalid outputs need exact-evidence repair/review, and
+split/labels/coverage/evaluation tasks remain. Never label this whole plan done.

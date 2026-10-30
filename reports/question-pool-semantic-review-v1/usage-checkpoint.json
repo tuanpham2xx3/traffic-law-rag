@@ -1,0 +1,78 @@
+{
+  "reserved_requests": 9,
+  "actual_completed": 9,
+  "reported_usage": {
+    "prompt_tokens": 70274,
+    "completion_tokens": 1978,
+    "total_tokens": 72252
+  },
+  "request_limit": 60,
+  "reservation_limit": 2000000,
+  "probes": 3,
+  "pilot_requests": 6,
+  "calls": [
+    {
+      "receipt": "flash\\api-000-07d56204f920244e.request.json",
+      "raw_sha256": "4a7d4fc61c866e83cfb1038d15354ae5d07b5ab52a9ea5a2e3beb10fd9c0b356",
+      "model": "ag/gemini-3-flash",
+      "ok": true,
+      "seconds": 1.09
+    },
+    {
+      "receipt": "pro-low\\api-000-07d56204f920244e.request.json",
+      "raw_sha256": "0edbe697656d523f94abb786e908292e2c26dbdab2c4513ba5210c929f58dd6f",
+      "model": "ag/gemini-3.1-pro-low",
+      "ok": false,
+      "seconds": 3.95
+    },
+    {
+      "receipt": "provider\\api-000-07d56204f920244e.request.json",
+      "raw_sha256": "6a6ab4a6e13e335975450c09bb5c7de434ee0e2aee3dc71f4995c51f54b2782f",
+      "model": "ag/gemini-3.6-flash-high",
+      "ok": false,
+      "seconds": 4.53
+    },
+    {
+      "receipt": "packets-v2\\flash\\api-003-6657635927d8a13b.request.json",
+      "raw_sha256": "24ed83d597e98b17b51488de1e0cc04e7fe8cc0064579f8cef569e7977f6f927",
+      "model": "ag/gemini-3-flash",
+      "ok": true,
+      "seconds": 2.64
+    },
+    {
+      "receipt": "packets-v2\\flash\\api-004-db7c062f3ead8d7a.request.json",
+      "raw_sha256": "5a5fc254c03a2f45c85c61af98cc43f8ef9350ce6fbbd6b28110ad8b7d115dc9",
+      "model": "ag/gemini-3-flash",
+      "ok": true,
+      "seconds": 2.92
+    },
+    {
+      "receipt": "packets-v2\\flash\\api-005-9a385d62fdf792e8.request.json",
+      "raw_sha256": "839b390fc5d863592dd976b48b7d12b8dae8834718cc92e9ba9b3028287d69df",
+      "model": "ag/gemini-3-flash",
+      "ok": true,
+      "seconds": 3.12
+    },
+    {
+      "receipt": "packets-v2\\flash\\api-006-1cb5122e86f37eb3.request.json",
+      "raw_sha256": "57b5cf1e8e55926105b02b1d665bdb95c786e6f5e884dc6bb8d4a290d2d0bfe8",
+      "model": "ag/gemini-3-flash",
+      "ok": true,
+      "seconds": 2.34
+    },
+    {
+      "receipt": "packets-v2\\flash\\api-007-5bd183fbab0eee7c.request.json",
+      "raw_sha256": "6f259b3aa6622cdc3ed5c0be679a453ea19723b4dce4e2a4b94920e33378a1d5",
+      "model": "ag/gemini-3-flash",
+      "ok": true,
+      "seconds": 2.0
+    },
+    {
+      "receipt": "packets-v2\\flash\\api-008-1a30a5dfc3d2b004.request.json",
+      "raw_sha256": "6d798a31adec343aae1ab84f32beb1ccb01f0949b67706e28b8e38b9345a930b",
+      "model": "ag/gemini-3-flash",
+      "ok": true,
+      "seconds": 3.28
+    }
+  ]
+}

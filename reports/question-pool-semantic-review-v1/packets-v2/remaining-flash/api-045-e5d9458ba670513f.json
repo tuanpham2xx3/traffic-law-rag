@@ -1,0 +1,95 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0492",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the contents of inspecting people, vehicles, and goods during an investigation of a road traffic accident without signs of a crime. The positive source text fully and accurately answers this with corresponding facts and exact quotes.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0494",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks about the responsibilities of a driver causing a road traffic accident at the scene and where to report. The positive source text and facts fully answer both parts with accurate quotes.",
+        "negatives": []
+      },
+      {
+        "id": "wave-b-04",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks how a winning auction bidder for a license plate is determined. The facts and positive source text fully provide the exact rule and quote.",
+        "negatives": []
+      },
+      {
+        "id": "wave-b-05",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which types of license plates are put up for auction. The facts and positive source text fully and accurately answer this.",
+        "negatives": []
+      },
+      {
+        "id": "wave-b-06",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the starting price of AAAAA or ABCDE license plates re-auctioned after the second time for cars and motorbikes. The facts correctly extract the starting prices for both categories with exact quotes.",
+        "negatives": []
+      },
+      {
+        "id": "wave-b-07",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the bidding increment (bước giá) per turn for cars and motorbikes. The facts and positive source text fully and accurately provide both values with exact quotes.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 20618,
+    "completion_tokens": 790,
+    "total_tokens": 21408
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.94
+}

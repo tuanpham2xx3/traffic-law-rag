@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0472",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the requirements regarding the arrangement and safety assurance of goods transported on motorbikes, mopeds, and rudimentary vehicles. The positive text explicitly lists these requirements under point d of clause 1, and the fact accurately reflects this source quote.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0476",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks who has the authority to regulate standards for motorbike driver training centers. The positive passage and fact directly state that the Minister of Transport has this authority.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0478",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks whether traffic police have the right to temporarily suspend traffic on a route when it is deemed unsafe. The positive passage and fact explicitly confirm this power under point b of clause 1.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0480",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the basic principles of international cooperation on road traffic order and safety. The positive passage lists these principles and the fact accurately abstracts them from the text.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0485",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which agencies and units smart traffic management systems are connected and share data with. The positive text and fact directly state they connect with traffic command centers and relevant agencies and organizations.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0488",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what road traffic control is and what it aims to ensure. The positive passage defines it as direct guidance of road traffic to ensure order, safety, and smooth flow, which matches the fact.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 24846,
+    "completion_tokens": 636,
+    "total_tokens": 25482
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.0
+}

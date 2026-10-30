@@ -1,0 +1,160 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0332",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the deadline for a registration facility to submit a request to the Department of Transport, which is fully answered by the positive_visible text specifying before January 30 annually.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ sở đăng kiểm",
+            "quote": "cơ sở đăng kiểm gửi"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0338",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks how goods on a motorcycle must be arranged and bound, which is directly and fully answered by the positive_visible text.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Hàng hóa vận chuyển trên xe",
+            "quote": "Hàng hóa vận chuyển trên xe"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0342",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what the Department of Transport bases its inspection/evaluation on and what certification result it uses, which is fully answered by the two facts supported by positive_visible.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Sở Giao thông vận tải",
+            "quote": "3. Thực hiện kiểm tra, đánh giá các điều kiện hoạt động đối với cơ sở đăng kiểm:"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0343",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks who has the authority to regulate driver training facilities for military and police forces, which is completely answered by the positive_visible text.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Bộ trưởng Bộ Quốc phòng, Bộ trưởng Bộ Công an",
+            "quote": "do Bộ trưởng Bộ Quốc phòng, Bộ trưởng Bộ Công an quy định"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0348",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks in which cases traffic police can temporarily suspend traffic on a route when safety risks are found, which is fully answered by the positive_visible text.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ quan Cảnh sát giao thông",
+            "quote": "cơ quan Cảnh sát giao thông có trách nhiệm sau đây"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0352",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which documents regulate the use of service provision invoices by registration units, which is completely answered by the positive_visible text.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Đơn vị đăng kiểm",
+            "quote": "Đơn vị đăng kiểm sử dụng hóa đơn cung ứng dịch vụ"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 5642,
+    "completion_tokens": 1271,
+    "total_tokens": 6913
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.28
+}

@@ -1,0 +1,158 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "amendment-wave-013",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Các đơn vị kinh doanh vận tải",
+            "quote": "Các đơn vị kinh doanh vận tải đã được cấp Giấy phép kinh doanh vận tải trước ngày Nghị định này có hiệu lực nhưng chưa đáp ứng quy định tại khoản 1 Điều 11 Nghị định này"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asks for the date from which transportation business units must meet the regulations in clause 1 of Article 11. The positive_visible passage explicitly states that starting from January 1, 2026, they must meet this regulation, which matches the fact and quote.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-014",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Thông tư",
+            "quote": "Thông tư này bãi bỏ Thông tư số 35/2024/TT-BGTVT"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asks for the repealed circular number under clause 2 Article 33. The text clearly states it repeals Thông tư số 35/2024/TT-BGTVT, exactly matching the supplied fact.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-015",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ quan trực tiếp xây dựng, quản lý, vận hành, khai thác, sử dụng cơ sở dữ liệu",
+            "quote": "Cơ quan trực tiếp xây dựng, quản lý, vận hành, khai thác, sử dụng cơ sở dữ liệu quy định tại khoản 3 Điều 10 của Nghị định này"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asks which database the information managed directly by the agency must be synchronized with. The visible text explicitly states to synchronize with 'Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ', fully supported by the fact.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-016",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Việc xếp hàng hóa",
+            "quote": "Việc xếp hàng hóa phải bảo đảm phù hợp với đặc tính của hàng hóa, được chằng buộc, cố định chắc chắn, bảo đảm không xê dịch, rơi vãi trong quá trình vận chuyển"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asks what phenomenon cargo arrangement on trailers/semi-trailers must prevent. The visible text specifies avoiding shifting and spilling ('không xê dịch, rơi vãi'), perfectly matching the fact.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-017",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Doanh nghiệp bảo hiểm",
+            "quote": "Doanh nghiệp bảo hiểm có quyền giảm trừ tối đa 5% số tiền bồi thường thiệt hại đối với tài sản"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asks for the maximum damage compensation deduction rate when the policyholder fails to report an accident. The text explicitly states a maximum reduction of 5% of the property damage compensation amount, matching the fact.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-018",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cụm trục kép",
+            "quote": "Cụm trục kép, phụ thuộc vào khoảng cách (d) của hai tâm trục:\na) Trường hợp d < 1,0 mét, tải trọng cụm trục xe ≤ 11 tấn;"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asks for the maximum load limit of a dual axle group with an axis distance under 1.0 meter. The visible text states 'tải trọng cụm trục xe ≤ 11 tấn', matching the fact.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 5189,
+    "completion_tokens": 1500,
+    "total_tokens": 6689
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 4.0
+}

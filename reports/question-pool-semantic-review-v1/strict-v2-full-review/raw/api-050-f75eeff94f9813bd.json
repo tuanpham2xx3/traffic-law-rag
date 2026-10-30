@@ -1,0 +1,166 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "amendment-question-001",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "phương tiện không thuộc quyền sở hữu của tổ chức, cá nhân",
+            "quote": "Trường hợp phương tiện không thuộc quyền sở hữu của tổ chức, cá nhân phải xuất trình bản sao hoặc bản sao điện tử hợp đồng thuê phương tiện"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query is fully answered by the positive visible passage, establishing the requirement to present a copy or electronic copy of the vehicle rental contract.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-question-002",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ quan có thẩm quyền",
+            "quote": "cơ quan có thẩm quyền kiểm tra hồ sơ ngay trong ngày làm việc"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The passage clearly specifies the exact procedure when documents are submitted directly and incomplete.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-question-003",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ sở đào tạo lái xe có sân tập lái dùng để thực hiện sát hạch lái xe mô tô",
+            "quote": "Trường hợp cơ sở đào tạo lái xe có sân tập lái dùng để thực hiện sát hạch lái xe mô tô phải lưu trữ dữ liệu giám sát sát hạch; dữ liệu kết quả sát hạch lý thuyết, thực hành lái xe trong hình"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The text directly states what data must be stored, the duration (03 years), and the exception.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-question-004",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Quy định xây dựng Cơ sở dữ liệu về xe cơ giới nước ngoài... và Cơ sở dữ liệu về đơn vị kinh doanh vận tải...",
+            "quote": "Quy định xây dựng Cơ sở dữ liệu về xe cơ giới nước ngoài do người nước ngoài điều khiển tham gia giao thông tại Việt Nam; Cơ sở dữ liệu về đơn vị kinh doanh vận tải và phù hiệu xe kinh doanh vận tải tại khoản 2 Điều 2 Nghị định này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2027."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The effective date is precisely given in the text.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-question-005",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Giấy phép liên vận cấp cho phương tiện thương mại",
+            "quote": "Giấy phép liên vận cấp cho phương tiện thương mại được phép đi lại nhiều lần, mỗi lần không quá 30 ngày và có thời hạn 01 năm kể từ ngày cấp"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The passage explicitly provides the travel frequency duration per trip and the overall validity term.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-question-006",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Giới hạn trách nhiệm bảo hiểm đối với thiệt hại về sức khỏe, tính mạng do xe cơ giới gây ra",
+            "quote": "Giới hạn trách nhiệm bảo hiểm đối với thiệt hại về sức khỏe, tính mạng do xe cơ giới gây ra là 150 triệu đồng cho một người trong một vụ tai nạn."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The insurance liability limit is explicitly stated as 150 million VND per person per accident.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 5327,
+    "completion_tokens": 1453,
+    "total_tokens": 6780
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 4.33
+}

@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0081",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the minimum area required for an emission testing area for motorcycles/mopeds per measuring device at a fixed emission testing facility. The fact directly and accurately answers this with 15 m² per device, supported by the exact quote.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0089",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the bases on which international cooperation on road traffic order and safety is implemented. The fact and quote completely and accurately capture all listed bases.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0090",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks about the legal regulations governing financial sources for investment, management, operation, and maintenance of road infrastructure. The fact and quote list all corresponding laws accurately.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0095",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which defects require a registration center to corner-cut the inspection certificate. The fact and quote correctly list important defects (MaD) and dangerous defects (DD).",
+        "negatives": []
+      },
+      {
+        "id": "s500_0096",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what contents need to be prevented according to the principles of ensuring road traffic order and safety. The fact and quote accurately identify the prevention of law violations, traffic accidents, and traffic congestion.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0098",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what additional costs customers must pay when requesting motor vehicle inspection outside working hours or on holidays. The fact and quote correctly specify the wage difference incurred to pay labor costs.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 24704,
+    "completion_tokens": 802,
+    "total_tokens": 25506
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.64
+}

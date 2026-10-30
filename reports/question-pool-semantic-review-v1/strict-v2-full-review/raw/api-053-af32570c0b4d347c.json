@@ -1,0 +1,160 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "amendment-wave-007",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The visible passage explicitly states that transport license type E is issued for passenger transport vehicles periodically valid for multiple trips in a year.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Giấy phép vận tải loại E",
+            "quote": "5. Giấy phép vận tải loại E: cấp cho phương tiện vận tải hành khách (bao gồm cả khách du lịch) định kỳ có hiệu lực qua lại nhiều lần trong năm"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "amendment-wave-008",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The source explicitly provides the maximum total mass for the vehicle combination under point a paragraph 3.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "tổ hợp xe ô tô kéo rơ moóc một cụm trục",
+            "quote": "a) Trường hợp xe ô tô kéo rơ moóc một cụm trục với khoảng cách tính từ tâm lỗ chốt kéo của thanh kéo đến điểm giữa của cụm trục của rơ moóc đo trên mặt phẳng nằm ngang của thanh kéo lớn hơn hoặc bằng 3,7 mét, khối lượng toàn bộ của tổ hợp xe ≤ 45 tấn;"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "amendment-wave-009",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The source directly states where an individual must take photos when submitting directly and when they must fulfill the fee obligation.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cá nhân nộp hồ sơ trực tiếp",
+            "quote": "Trường hợp nộp hồ sơ trực tiếp, cá nhân chụp ảnh trực tiếp tại nơi tiếp nhận hồ sơ và phải hoàn thành nghĩa vụ nộp lệ phí khi được tiếp nhận hồ sơ."
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "amendment-wave-010",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The source explicitly states the maximum fee increase or decrease percentage as 15%.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "doanh nghiệp bảo hiểm",
+            "quote": "Mức tăng, giảm phí bảo hiểm tối đa là 15% tính trên mức phí bảo hiểm quy định tại Phụ lục I ban hành kèm theo Nghị định này."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "amendment-wave-011",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The source clearly states that applications received before the effective date are governed by the law in effect at the time the application was received.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "hồ sơ đề nghị giải quyết thủ tục hành chính quy định tại Nghị định số 151/2024/NĐ-CP",
+            "quote": "thực hiện theo quy định của pháp luật đang có hiệu lực điều chỉnh thủ tục hành chính đó tại thời điểm hồ sơ được tiếp nhận."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "amendment-wave-012",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The source explicitly states that if an extension is not granted, the competent authority must reply in writing stating the reasons.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ quan có thẩm quyền",
+            "quote": "Trường hợp không gia hạn, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do;"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 5392,
+    "completion_tokens": 1398,
+    "total_tokens": 6790
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.91
+}

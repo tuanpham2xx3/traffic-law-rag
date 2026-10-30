@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0492",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the contents of inspecting persons, vehicles, and goods during the investigation and resolution of road traffic accidents without signs of a crime. The positive_visible passage explicitly lists these contents under point đ, and the fact accurately captures this with a matching quote.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "nội dung điều tra, giải quyết tai nạn giao thông đường bộ",
+            "quote": "Đối với tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm, nội dung điều tra, giải quyết tai nạn giao thông đường bộ bao gồm:\n\nđ) Xem xét dấu vết trên thân thể người bị nạn; kiểm tra, xác minh điều kiện của phương tiện, người điều khiển phương tiện khi tham gia giao thông đường bộ; kiểm tra hành khách, hàng hóa vận chuyển và các loại giấy tờ khác có liên quan;"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      {
+        "id": "s500_0494",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the responsibilities at the scene and where to report for the driver causing a road traffic accident. The positive_visible passage clearly outlines these duties, and the two facts precisely reflect the stopping/assisting duties and the reporting locations with exact quotes.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ",
+            "quote": "1. Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan đến vụ tai nạn giao thông đường bộ có trách nhiệm sau đây:\n\na) Dừng ngay phương tiện, cảnh báo nguy hiểm, giữ nguyên hiện trường, trợ giúp người bị nạn và báo tin cho cơ quan Công an, cơ sở khám bệnh, chữa bệnh hoặc Ủy ban nhân dân nơi gần nhất;"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 3548,
+    "completion_tokens": 659,
+    "total_tokens": 4207
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.08
+}

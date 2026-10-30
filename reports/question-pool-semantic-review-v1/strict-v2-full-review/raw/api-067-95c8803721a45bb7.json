@@ -1,0 +1,160 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0039",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Query is fully answered by the positive_visible passage, stating the exact measures taken by traffic police in necessary circumstances.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ quan Cảnh sát giao thông",
+            "quote": "cơ quan Cảnh sát giao thông có trách nhiệm sau đây"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0046",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Query is fully answered by the positive_visible passage regarding the investigation of road traffic accidents without signs of criminal offense.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "nội dung điều tra, giải quyết tai nạn giao thông đường bộ",
+            "quote": "nội dung điều tra, giải quyết tai nạn giao thông đường bộ bao gồm:"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0048",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Query is fully answered by the quote explaining the basis for determining additional costs.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Các chi phí này",
+            "quote": "Các chi phí này được xác định trên cơ sở chi phí phát sinh thực tế của cơ sở đăng kiểm, phù hợp với quy định hiện hành."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0053",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Query is fully and accurately answered with the exact time limit (05 days) and the actions required by the Department of Transport.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Sở Giao thông vận tải",
+            "quote": "Sở Giao thông vận tải tiến hành kiểm tra"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0054",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Query is fully answered detailing when the driver must stay at the scene and where to report if leaving for emergency/threat reasons.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ",
+            "quote": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan đến vụ tai nạn giao thông đường bộ có trách nhiệm sau đây:"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0067",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Query is fully answered by identifying the applicable decrees for dossiers submitted before the effective date.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Hồ sơ đề nghị cấp giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới",
+            "quote": "Hồ sơ đề nghị cấp giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới đã nộp tại Sở Giao thông vận tải hoặc Cục Đăng kiểm Việt Nam trước ngày Nghị định này có hiệu lực"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 5768,
+    "completion_tokens": 1317,
+    "total_tokens": 7085
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 5.55
+}

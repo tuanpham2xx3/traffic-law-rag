@@ -1,0 +1,94 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0317",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The positive text directly and fully answers the query with exact figures, conditions, and tax details.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0318",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The source explicitly states the exact requirements for the scene and body when there is a death.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0322",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The source provides the exact deadline ('Trước ngày 15 tháng 01 hằng năm') for the inspection facility to review and report.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0323",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The positive text precisely identifies who has the power to mobilize people and vehicles at the scene.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0332",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The source directly specifies the deadline of 'Trước ngày 30 tháng 01 hằng năm' for submitting the request.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0338",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The positive text completely covers how goods must be arranged, tied down, and restrictions regarding visibility and lights/license plates.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 25780,
+    "completion_tokens": 717,
+    "total_tokens": 26497
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.62
+}

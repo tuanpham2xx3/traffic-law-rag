@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "amendment-question-003",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The positive source text explicitly addresses all elements of the query: what data must be stored (dữ liệu giám sát sát hạch; dữ liệu kết quả sát hạch lý thuyết, thực hành lái xe trong hình), the duration (03 năm), and the exception/exclusion (trừ sân tập lái quy định tại khoản 2 Điều 5 Thông tư này). All facts are fully supported with exact quotes.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-question-009",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The positive text directly answers all parts of the query regarding trucks with design cargo mass of 5 tons or more: safety measures for cargo exceeding the sideboard height (chằng buộc, kê, chèn chắc chắn đảm bảo an toàn), maximum height (không quá 4,2 mét), and measurement starting point (tính từ điểm cao nhất của mặt đường xe chạy trở lên). All facts are supported by exact quotes.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11624,
+    "completion_tokens": 386,
+    "total_tokens": 12010
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.34
+}

@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0001",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks about the penalty for a traffic rescue vehicle driver carrying towed vehicles exceeding the permitted load capacity. The positive_visible source and fact directly, fully, and accurately answer this with the exact fine range (from 5,000,000 VND to 10,000,000 VND) and conditions.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0002",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks how competent authorities handle vehicle registration applications when the vehicle lacks clear origin or legal ownership proof under enforcement/debt-recovery sales. The positive_visible passage and fact directly state that registration will not be accepted and the vehicle owner must be guided to the auction-deciding authority.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11181,
+    "completion_tokens": 332,
+    "total_tokens": 11513
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.12
+}

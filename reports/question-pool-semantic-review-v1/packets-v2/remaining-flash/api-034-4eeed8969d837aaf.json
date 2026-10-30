@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0277",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the types of inspection certificates, which is fully answered by the positive source text listing the three specific types.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0278",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which agency takes the lead in integrating traffic safety knowledge into preschool and general education, and the positive text fully specifies the Ministry of Education and Training and the Ministry of Labor, War Invalids and Social Affairs.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0282",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which agency receives the certificate of eligibility for motor vehicle inspection activities when revoked, and the positive source directly specifies the Department of Transport (Sở Giao thông vận tải).",
+        "negatives": []
+      },
+      {
+        "id": "s500_0283",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what measure must be taken upon discovering an unexpected situation that could cause safety loss for road users and vehicles. The positive source states they must immediately implement safety warning measures.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0289",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks when the cargo transport hirer must provide legal documents regarding the cargo to the transport business, and the positive source explicitly states 'before performing the transportation'.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0292",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the time limit within which the Vietnam Register must notify the quantity of inspection certificate blanks and stamps, and the positive source specifies '03 working days from the date of receiving the request document'.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 26697,
+    "completion_tokens": 795,
+    "total_tokens": 27492
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.89
+}

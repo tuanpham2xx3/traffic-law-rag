@@ -1,0 +1,93 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_5bf3ebf277c48b86",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the priority of road infrastructure for vulnerable groups and the purpose of prioritizing road infrastructure in urban areas. Both facts directly and accurately answer the query using exact quotes from the source.",
+        "negatives": []
+      },
+      {
+        "id": "coverage_7019616b3be6211a",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what drivers must do before participating in road traffic when using motorbikes, mopeds, or rudimentary vehicles to transport passengers and goods. The fact correctly states that they must check the safety conditions of the vehicle, backed by the exact quote.",
+        "negatives": []
+      },
+      {
+        "id": "coverage_70435219b46c8ff4",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks whether bus stations, parking lots, and rest stops can be combined with investment and construction to carry out commercial service activities. The fact directly answers this with a supporting quote from the source.",
+        "negatives": []
+      },
+      {
+        "id": "coverage_7693d9d003e094a7",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which agency presides and coordinates with relevant ministries and branches to implement international cooperation on road traffic order and safety. The fact and quote correctly identify the Ministry of Public Security.",
+        "negatives": []
+      },
+      {
+        "id": "coverage_7775b4293ef99236",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what information is included in the information serving the management, use, operation, and exploitation of expressways, and where it is connected. The fact and quote provide the exact details.",
+        "negatives": []
+      },
+      {
+        "id": "coverage_79fd41ef083731ed",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the definition of the technical safety and environmental protection inspection stamp for motor vehicles and specialized motorbikes. The fact and quote accurately define it based on the source.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 24166,
+    "completion_tokens": 691,
+    "total_tokens": 24857
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.22
+}

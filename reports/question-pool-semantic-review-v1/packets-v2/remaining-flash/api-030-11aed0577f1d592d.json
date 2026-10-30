@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0173",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the maximum height of goods compared to the cargo box edge when driving a truck carrying construction materials or loose goods. The positive source fully answers this with exact quote and correct conditions/quantities.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0180",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks how to handle the situation when a medical facility does not have conditions to test alcohol or drugs in a driver's blood during initial emergency care. The positive source fully answers this with exact quote.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0186",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the minimum area of the emission testing area for motorcycles corresponding to 01 emission measuring device at fixed emission inspection facilities. The positive source provides the exact area (15 m²) and unit.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0189",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what additional incurred costs customers must pay when requesting motor vehicle inspection outside the registration facility. The positive source lists all the required items precisely as stated in the fact.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0193",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which authority has the competence to issue standards for driving instructors and issue/revoke driving training licenses. The positive source correctly identifies the Government (Chính phủ).",
+        "negatives": []
+      },
+      {
+        "id": "s500_0198",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what types of inspection certificates exist. The positive source lists all three types of inspection certificates matching the fact and exact quote.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 26024,
+    "completion_tokens": 799,
+    "total_tokens": 26823
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.7
+}

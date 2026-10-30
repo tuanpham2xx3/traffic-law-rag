@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0018",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks who the direct commander of traffic police at the scene can request help from in emergency cases, and the facts and source text directly state they can request foreign organizations and individuals ('tổ chức, cá nhân nước ngoài').",
+        "negatives": []
+      },
+      {
+        "id": "s500_0020",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the maximum service fee rate for each reinspection on the same day when motor vehicles or specialized motor vehicles fail initial inspection. The facts and source text state it is collected at a maximum of 50% of the specific inspection service price of the inspection facility.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0032",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which authority has the power to stipulate standards for motorcycle driving training facilities, and the facts and source text explicitly state it is the Minister of Transport ('Bộ trưởng Bộ Giao thông vận tải').",
+        "negatives": []
+      },
+      {
+        "id": "s500_0038",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which documents/regulations inspection units use for service provision invoices, and the facts and text specify Decree No. 123/2020/NĐ-CP and Circular No. 78/2021/TT-BTC.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0039",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what measures traffic police take in necessary cases when discovering safety risks for road structures without ensuring traffic order and safety. The facts and source text state they execute measures to command, control road traffic or temporarily suspend traffic activity on the route.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0046",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the target of the hunt/search activity included in the investigation and resolution of road traffic accidents without signs of crime. The facts and source text specify searching for vehicles and vehicle operators participating in road traffic that caused the accident.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 26480,
+    "completion_tokens": 874,
+    "total_tokens": 27354
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.22
+}

@@ -1,0 +1,93 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "authoring-wave-manual-02",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Phần positive_visible nêu rõ 'Tổ chức, cá nhân tham gia đấu giá.', khớp chính xác với fact khẳng định các đối tượng này thuộc đối tượng áp dụng.",
+        "negatives": []
+      },
+      {
+        "id": "authoring-wave-manual-03",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Các facts trích dẫn chính xác nơi công khai kế hoạch (Cổng thông tin điện tử Bộ Công an, Trang thông tin điện tử Cục CSGT có đường dẫn đến trang đấu giá trực tuyến) và thời hạn (05 ngày làm việc kể từ ngày phê duyệt).",
+        "negatives": []
+      },
+      {
+        "id": "authoring-wave-manual-04",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Fact phản ánh chính xác nội dung trong positive_visible về việc Bộ Công an chủ trì tổ chức thực hiện và giao các đơn vị chức năng giám sát an ninh, an toàn.",
+        "negatives": []
+      },
+      {
+        "id": "coverage_0bfa062e9a96d187",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Fact đối chiếu chính xác mốc thời gian tiếp tục hoạt động đến hết ngày 31 tháng 12 năm 2028 cho cơ sở đăng kiểm chưa đáp ứng điều kiện khoản 1 Điều 5.",
+        "negatives": []
+      },
+      {
+        "id": "coverage_16fe5047a20bdc0c",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Fact trích dẫn đúng nguyên văn quyết định tạm đình chỉ hoặc thu hồi giấy chứng nhận đủ điều kiện hoạt động kiểm định từ cơ quan có thẩm quyền.",
+        "negatives": []
+      },
+      {
+        "id": "coverage_1d5a59c816795db8",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Fact phản ánh chính xác quyền từ chối xếp hàng hóa khi phương tiện không đúng thỏa thuận của người thuê vận tải.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 19430,
+    "completion_tokens": 836,
+    "total_tokens": 20266
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.78
+}

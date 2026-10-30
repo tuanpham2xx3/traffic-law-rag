@@ -1,0 +1,93 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0430",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The facts fully and accurately answer the query regarding the timeline (from the 15th to the 20th of the last month of each quarter or when requesting supplementation with an inventory report) and the submission channel (the Public Service Portal and electronic one-stop shop information system of the Ministry of Transport) based directly on the positive source text.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0431",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The fact completely answers what initial emergency medical facilities without testing conditions must do (take and preserve blood samples, and transfer them according to regulations to a testing facility), with exact source support.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0436",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The fact accurately specifies that the Department of Transport uses the certification result of the Conformity Assessment Organization when such an organization exists, matching the source text.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0437",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The fact correctly identifies the items subject to temporary retention (vehicles, objects, documents, licenses, practice certificates of the driver) when a road traffic accident has no sign of crime, fully supported by the passage.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0440",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The facts correctly state that the direct commander of traffic police at the scene can request foreign organizations and individuals to assist, and that this must be done in accordance with the law of Vietnam and international treaties of which Vietnam is a member.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0441",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The fact completely lists the legal regulations governing financial sources for road infrastructure investment, construction, management, operation, and maintenance as set forth in the source text.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 26565,
+    "completion_tokens": 836,
+    "total_tokens": 27401
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.64
+}

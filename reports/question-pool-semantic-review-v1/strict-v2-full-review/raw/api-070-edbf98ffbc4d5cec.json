@@ -1,0 +1,138 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0116",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query is fully answered by the positive_visible text, which explicitly states the criteria used by the Department of Transport for motor vehicle inspection centers.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Sở Giao thông vận tải",
+            "quote": "3. Thực hiện kiểm tra, đánh giá các điều kiện hoạt động đối với cơ sở đăng kiểm:"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      {
+        "id": "s500_0120",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query is fully and accurately answered by the source text, identifying what information traffic police must provide and to whom.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cảnh sát giao thông",
+            "quote": "b) Cảnh sát giao thông cung cấp thông tin"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      {
+        "id": "s500_0123",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query is fully answered by the source text regarding green inspection certificate forms.",
+        "subject_scope_supported": true,
+        "subject_evidence": [],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      {
+        "id": "s500_0131",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The fact is stated as a topic label ('Khái niệm và phương thức thực hiện...') rather than an atomic answer providing the actual definition.",
+        "subject_scope_supported": true,
+        "subject_evidence": [],
+        "facts_concrete": [
+          false
+        ],
+        "complete_enumeration": false,
+        "negatives": []
+      },
+      {
+        "id": "s500_0137",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The fact is a generic topic label ('Thời hạn tiếp tục sử dụng...') rather than a concrete answer stating the actual deadline.",
+        "subject_scope_supported": true,
+        "subject_evidence": [],
+        "facts_concrete": [
+          false
+        ],
+        "complete_enumeration": false,
+        "negatives": []
+      },
+      {
+        "id": "s500_0138",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The fact is a topic label rather than a concrete statement containing the specific authorities to report to.",
+        "subject_scope_supported": true,
+        "subject_evidence": [],
+        "facts_concrete": [
+          false
+        ],
+        "complete_enumeration": false,
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 5627,
+    "completion_tokens": 1055,
+    "total_tokens": 6682
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.08
+}

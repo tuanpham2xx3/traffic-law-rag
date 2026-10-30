@@ -1,0 +1,138 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "authoring-v3-07",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the auction method of license plates, and the positive text clearly states 'Phương thức đấu giá là phương thức trả giá lên.'.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "authoring-v3-08",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "All parts of the query regarding who drafts the plan, who decides it, and the governing regulations for management and settlement are fully supported by the exact text.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [],
+        "facts_concrete": [
+          true,
+          true,
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "authoring-v3-09",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The transitory provisions for license plate auctions performed before the decree depending on whether a confirmation decision was issued are fully addressed by the text.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "authoring-v3-10",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query specifies traffic safety funding usage for accidents, violations, congestion, and potential accident spots, all of which match the exact quote.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "authoring-v3-11",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The deadline for tax declaration of the previous month's auction proceeds, the responsible entity, and the annual settlement period are fully supported by the text.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "authoring-v3-12",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The entity responsible for collecting, managing, and using the application form fees and the specific provisions of the Law on Asset Auction are fully and accurately supported.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 5786,
+    "completion_tokens": 1029,
+    "total_tokens": 6815
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.11
+}

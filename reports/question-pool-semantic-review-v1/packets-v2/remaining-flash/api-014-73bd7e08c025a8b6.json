@@ -1,0 +1,95 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "authoring-v3-01",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The positive visible text directly states who signs the vehicle license plate auction service contract (Bộ Công an and tổ chức hành nghề đấu giá tài sản) and its required form (written, governed by civil law and asset auction law). All facts and quotes match.",
+        "negatives": []
+      },
+      {
+        "id": "authoring-v3-03",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The source explicitly states the refund time limit (03 working days from receiving complete dossier) and the required documents (đơn đề nghị hoàn tiền bản chính and hình ảnh chứng minh giao dịch).",
+        "negatives": []
+      },
+      {
+        "id": "authoring-v3-04",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks who can be visited/supported in particularly serious accidents and difficult circumstances, which is fully answered by the source text covering traffic accident victims, families of deceased victims in particularly serious accidents, severely injured victims, and victims' families in difficult circumstances.",
+        "negatives": []
+      },
+      {
+        "id": "authoring-v3-05",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the required contents of the auction regulations, which are completely listed in the source text.",
+        "negatives": []
+      },
+      {
+        "id": "authoring-v3-06",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the effective date of Decree 176/2024/NĐ-CP, which is explicitly given as January 01, 2025 in the source text.",
+        "negatives": []
+      },
+      {
+        "id": "authoring-v3-07",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what bidding method is used for license plate auctions, which is answered by the source stating it is 'trả giá lên' (ascending price method).",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 18495,
+    "completion_tokens": 822,
+    "total_tokens": 19317
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.92
+}

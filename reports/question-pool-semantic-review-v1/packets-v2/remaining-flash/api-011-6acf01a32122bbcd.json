@@ -1,0 +1,93 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "amendment-wave-007",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Query is fully answered by the positive source text, verifying that class E transport permits for passenger transport have periodic validity for multiple trips per year.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-008",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Query matches the precise condition in point a clause 3 Article 15 and is fully answered by the supported fact stating total combination weight is ≤ 45 tons.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-009",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Both facts are directly supported by the text: individuals taking photos directly at the reception location and completing fee obligations upon dossier reception.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-010",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Query is completely answered by the positive text specifying the maximum fee increase or decrease is 15% based on Appendix I.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-011",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Query asks about the timing for application under previous regulations, and the fact directly quotes 'tại thời điểm hồ sơ được tiếp nhận'.",
+        "negatives": []
+      },
+      {
+        "id": "amendment-wave-012",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Query is fully answered by the amendment stating that if renewal is not granted, the competent authority must reply in writing stating clearly the reasons.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 28804,
+    "completion_tokens": 740,
+    "total_tokens": 29544
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.97
+}

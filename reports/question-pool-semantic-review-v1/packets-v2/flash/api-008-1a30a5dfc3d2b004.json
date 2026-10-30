@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "authoring-v3-02",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "All query parts are fully answered by the positive_visible text with exact supporting quotes for day shift, night shift, and half-shift allowances.",
+        "negatives": []
+      },
+      {
+        "id": "authoring-v3-08",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asking who drafts and decides the traffic fine budget allocation plan, as well as the governance and final accounting rules, is fully answered and supported by the source text.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 11479,
+    "completion_tokens": 280,
+    "total_tokens": 11759
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.28
+}

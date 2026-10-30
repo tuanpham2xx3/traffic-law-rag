@@ -1,0 +1,160 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0425",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks if road inspectors have the authority to inspect and handle violations regarding technical safety and environmental protection inspection for vehicles of the Vietnam People's Army performing defense tasks. The positive_visible text explicitly states they have this authority EXCEPT for training, testing, licensing, and technical safety and environmental protection inspection for vehicles of the People's Army and People's Public Security performing defense and security tasks. Thus, the answer is fully supported.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Thanh tra đường bộ",
+            "quote": "Thanh tra, kiểm tra, xử lý vi phạm pháp luật về hoạt động đào tạo, sát hạch, cấp giấy phép lái xe cơ giới đường bộ, hoạt động kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe cơ giới"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0428",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks about the covering and maximum height requirements when driving trucks transporting construction materials and waste. The positive_visible text provides the exact rules: must be tightly covered, not spilling, and the maximum height of the goods must be lower than the upper edge of the truck box by at least 10 cm.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "người lái xe",
+            "quote": "người lái xe phải thực hiện các quy định sau đây"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0430",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks when and through which channel inspection facilities must send requests for inspection certificate blanks and stamps. The positive_visible text states: from the 15th to the 20th of the last month of each quarter or in case of requesting additional supplies, via the Public Service Portal and the electronic one-stop information system of the Ministry of Transport.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ sở đăng kiểm",
+            "quote": "cơ sở đăng kiểm có nhu cầu xin cấp phôi giấy chứng nhận kiểm định, tem kiểm định"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0431",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what an initial emergency medical facility must do if it lacks conditions to test for alcohol/drugs. The positive_visible text clearly states: must take blood samples, preserve them, and transfer them according to regulations to a testing facility.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ sở khám bệnh, chữa bệnh",
+            "quote": "Cơ sở khám bệnh, chữa bệnh cấp cứu ban đầu người bị tai nạn do tai nạn giao thông đường bộ"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0436",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which certification results the Department of Transport uses when checking/evaluating motor vehicle inspection facilities if a Conformity Assessment Organization exists. The positive_visible states it uses the certification results of that organization.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Sở Giao thông vận tải",
+            "quote": "Sở Giao thông vận tải"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0437",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what vehicles, documents, or items competent authorities have the right to temporarily detain in road traffic accidents without signs of crime. The positive_visible text enumerates: vehicles, objects, documents, licenses, and practice certificates of road traffic vehicle drivers.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ quan chức năng",
+            "quote": "nội dung điều tra, giải quyết tai nạn giao thông đường bộ bao gồm"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 5510,
+    "completion_tokens": 1498,
+    "total_tokens": 7008
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 4.2
+}

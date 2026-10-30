@@ -1,0 +1,93 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0447",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks if road motor vehicle rental services and road traffic rescue services are road transport support services. The positive source explicitly lists them under road transport support services in Article 71.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0448",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks about the responsibility of traffic police when receiving information or discovering infrastructure damage/safety risks. The positive source details their responsibility to handle, remedy, or petition relevant agencies.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0452",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks about subjects and methods of road traffic commanding activities. The positive source fully supports the specified fact listing the competent commanding personnel, command centers, and smart devices.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0454",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks how long a driver involved in an accident must stay at the scene and where to report if leaving due to threat to life. The two facts completely capture staying until police arrive (with exceptions) and reporting to the nearest authority if leaving.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0458",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which agency regulates driving instructor standards and driving training licenses. The positive source states that the Government regulates these matters.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0460",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks how to signal when carrying cargo extending beyond the front and rear of motorcycles/motorized/primitive vehicles during the day. The positive source specifies using red signals at the beginning and end points of the cargo.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 25669,
+    "completion_tokens": 805,
+    "total_tokens": 26474
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.7
+}

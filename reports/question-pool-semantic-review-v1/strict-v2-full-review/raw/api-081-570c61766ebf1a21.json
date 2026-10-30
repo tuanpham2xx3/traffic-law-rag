@@ -1,0 +1,160 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0387",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Sở Giao thông vận tải",
+            "quote": "Sở Giao thông vận tải"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query is fully answered by the positive_visible text, which explicitly establishes the actor (Sở Giao thông vận tải) and the exact list of information to be published on its Electronic Information Page.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0399",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Các phôi giấy chứng nhận kiểm định và tem kiểm định",
+            "quote": "Các phôi giấy chứng nhận kiểm định và tem kiểm định theo mẫu tại Thông tư số 16/2021/TT-BGTVT..."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asking for the time limit to use previously produced inspection certificate blanks and stamps is directly and completely answered in the text.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0400",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Bộ Giáo dục và Đào tạo, Bộ Lao động, Thương binh và Xã hội",
+            "quote": "Bộ Giáo dục và Đào tạo, Bộ Lao động, Thương binh và Xã hội"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The educational institutions where legal knowledge on road traffic order and safety is integrated are explicitly listed in the source text.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0403",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "mức giá dịch vụ in lại Giấy chứng nhận kiểm định và Tem kiểm định đối với xe cơ giới",
+            "quote": "mức giá dịch vụ in lại Giấy chứng nhận kiểm định và Tem kiểm định đối với xe cơ giới là: 23.000 đồng/lần/xe."
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The pricing details, units, and tax conditions for reprinting inspection certificates and stamps are fully supported by the text.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0405",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Tổ chức được giao bảo trì đường cao tốc",
+            "quote": "Tổ chức được giao bảo trì đường cao tốc"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The entities to which the highway maintenance organization must provide traffic information are completely listed in the source text.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0407",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ sở đăng kiểm",
+            "quote": "cơ sở đăng kiểm"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The agencies to which inspection centers must send the expired vehicle list report before January 15 annually are explicitly and fully named in the text.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 5702,
+    "completion_tokens": 1315,
+    "total_tokens": 7017
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.69
+}

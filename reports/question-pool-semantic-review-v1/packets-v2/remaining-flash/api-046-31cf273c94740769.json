@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "wave-b-08",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks where the auctioneer selection notice must be posted. The positive source text directly answers this, naming the National Asset Auction Portal and the Ministry of Public Security's electronic portal.",
+        "negatives": []
+      },
+      {
+        "id": "wave-b-09",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks about the contents and applicable funding sources regulated by Decree 176 after state budget deposit. Both facts accurately and completely capture the scope of regulation and the specific revenue sources stated in the source text.",
+        "negatives": []
+      },
+      {
+        "id": "wave-b-10",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what funding from license plate auctions the Ministry of Public Security may use. The source text and fact directly state it is revenue collected from license plate auctions after being deposited into the state budget.",
+        "negatives": []
+      },
+      {
+        "id": "wave-b-11",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks about the bases and auction rate used when drafting annual estimates by the Ministry of Public Security, and to whom the penalty funding allocation plan is proposed. The positive visible text fully supports both facts with exact matching conditions and entities.",
+        "negatives": []
+      },
+      {
+        "id": "wave-b-12",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks who guides the management and use of traffic fine money and license plate auction funds within the People's Public Security. The positive text explicitly designates the Ministry of Public Security for this responsibility.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 19769,
+    "completion_tokens": 683,
+    "total_tokens": 20452
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.38
+}

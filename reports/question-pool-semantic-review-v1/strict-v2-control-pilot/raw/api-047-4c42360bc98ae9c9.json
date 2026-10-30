@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0116",
+        "answerable": false,
+        "complete": false,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": false,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The visible passage lists the action of inspecting and evaluating motor vehicle inspection centers, but nowhere in the positive_visible text does it establish that 'Sở Giao thông vận tải' (Department of Transport) is the actor performing this task. Therefore, subject_scope_supported is false.",
+        "subject_scope_supported": false,
+        "subject_evidence": [],
+        "facts_concrete": [
+          false
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      {
+        "id": "s500_0342",
+        "answerable": false,
+        "complete": false,
+        "facts_supported": [
+          false,
+          false
+        ],
+        "scope_correct": false,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The visible passage lists the action of inspecting and evaluating motor vehicle inspection centers, but nowhere in the positive_visible text does it establish that 'Sở Giao thông vận tải' (Department of Transport) is the actor performing this task. Therefore, subject_scope_supported is false.",
+        "subject_scope_supported": false,
+        "subject_evidence": [],
+        "facts_concrete": [
+          false,
+          false
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 3554,
+    "completion_tokens": 411,
+    "total_tokens": 3965
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.17
+}

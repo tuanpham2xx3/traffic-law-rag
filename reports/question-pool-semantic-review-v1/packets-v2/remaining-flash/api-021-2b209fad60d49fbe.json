@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_7b4b19856145726f",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks where bus stations must be built and for what purpose. The positive source and fact fully and accurately answer this based on the provided text.",
+        "negatives": []
+      },
+      {
+        "id": "coverage_85d9145161926ff1",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks how resource concentration and transport mode connectivity are regulated under road infrastructure development policies. The fact and positive source directly and fully answer this.",
+        "negatives": []
+      },
+      {
+        "id": "coverage_8f8c6e21ddc1e5c5",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which vehicle type's road use fee collected via vehicle registration is a state budget revenue source. The positive source and fact completely answer this.",
+        "negatives": []
+      },
+      {
+        "id": "coverage_9354827f4f107409",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what inspection certificates confirm for motor vehicles, specialized motorcycles, and motorcycles/mopeds. The fact and positive source fully and accurately cover all contents.",
+        "negatives": []
+      },
+      {
+        "id": "coverage_98d7e29531601f6a",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks who sets the specific price for inspection services (and first-time inspection exemption) for motor vehicles and specialized motorcycles, and how it is limited. The positive source and fact fully answer this.",
+        "negatives": []
+      },
+      {
+        "id": "coverage_a7df8ff4365a1ccd",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which areas parking lots are built to suit parking demand. The positive source and fact fully answer this question.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 22108,
+    "completion_tokens": 811,
+    "total_tokens": 22919
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.86
+}

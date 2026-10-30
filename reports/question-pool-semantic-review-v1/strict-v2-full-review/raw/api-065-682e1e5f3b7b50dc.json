@@ -1,0 +1,160 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_e35e80dcd225462b",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Phân đoạn positive_visible cung cấp đầy đủ thông tin giải đáp trực tiếp cho truy vấn về yêu cầu khi sử dụng chung diện tích khu vực kiểm định.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ sở kiểm định khí thải cố định",
+            "quote": "1. Đối đối cơ sở kiểm định khí thải cố định"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      {
+        "id": "coverage_e5011d79e583e973",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Truy vấn được trả lời đầy đủ và chính xác dựa trên nguồn văn bản hiển thị.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Người thuê vận tải hàng hóa bằng xe ô tô",
+            "quote": "2. Người thuê vận tải hàng hóa bằng xe ô tô có nghĩa vụ sau đây:"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      {
+        "id": "coverage_ed5e74e476b02bd8",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Nguồn văn bản cung cấp chính xác các đối tượng được giáo dục kiến thức pháp luật theo đúng yêu cầu truy vấn.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "các cơ sở giáo dục",
+            "quote": "trẻ em của cơ sở giáo dục mầm non (sau đây gọi là trẻ em mầm non), học sinh của cơ sở giáo dục phổ thông, cơ sở giáo dục nghề nghiệp."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      {
+        "id": "coverage_f2d1d5fb7b9aa988",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Dữ liệu positive_visible xác định rõ cơ sở đăng kiểm căn cứ vào thông báo của Cục Đăng kiểm Việt Nam.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ sở đăng kiểm",
+            "quote": "cơ sở đăng kiểm căn cứ thông báo để thực hiện việc thanh toán các khoản chi phí"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      {
+        "id": "s500_0005",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Truy vấn hỏi về đối tượng được cung cấp thông tin và đoạn văn bản đã liệt kê đầy đủ các đối tượng này.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Người quản lý, sử dụng đường cao tốc",
+            "quote": "Người quản lý, sử dụng đường cao tốc có trách nhiệm cung cấp các thông tin"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      {
+        "id": "s500_0010",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Trách nhiệm kiểm tra, đánh giá của Sở Giao thông vận tải đối với cơ sở kiểm định khí thải xe mô tô, xe gắn máy được quy định rõ trong positive_visible.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Sở Giao thông vận tải",
+            "quote": "3. Thực hiện kiểm tra, đánh giá các điều kiện hoạt động đối với cơ sở đăng kiểm:"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 5325,
+    "completion_tokens": 1341,
+    "total_tokens": 6666
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 4.16
+}
