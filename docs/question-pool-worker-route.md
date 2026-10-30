@@ -43,7 +43,30 @@ The original `question_pool_proposition_pilot.safe_sender` hardcoded
 has been established.
 
 These files are pinned by historical manifests and retained byte-for-byte for
-verification. Their old direct CLIs remain technically runnable and are unsupported;
-do not run them for new work. The current launcher explicitly rejects `--legacy`
-so it cannot resume and mutate their pinned outputs. Historical model strings in
-raw receipts, tests and source proofs must not be globally replaced or deleted.
+verification. `tools.data` now rejects standard `python -m tools.data.<archive>`
+and `python tools/data/<archive>.py` launches for the 20 provider entrypoints
+listed in `_question_pool_cli_guard.ARCHIVED_PROVIDER_MODULES`, before their
+project imports execute. Rejection includes `archived_question_pool_cli_disabled`.
+The current launcher also rejects `--legacy`. The pre-guard source-byte hashes
+are recorded in `docs/question-pool-archived-source-hashes.json` and checked by
+`tests/test_question_pool_legacy_cli_guard.py`; historical files are unchanged.
+
+Read-only imports remain available to verifiers and current transport helpers.
+This guard prevents accidental CLI execution, not arbitrary Python execution:
+code that first imports the package and explicitly calls archived functions or
+uses `runpy.run_module` can bypass entrypoint detection. Such provider calls
+remain unsupported; new workers must use `make_client`. A standalone copied
+archive outside this package is likewise outside this guard. No global startup
+hook, environment change or archived raw/source rewrite is installed.
+Historical model strings in raw receipts, tests and source proofs must not be
+globally replaced or deleted.
+
+Guard checkpoint (2026-10-30): guard-only regression suite passed 47 tests,
+including real interpreter launches for all 20 modules in both module and script
+forms, mocked-network `runpy.run_path`, read-only imports, Python options and
+same-basename false-positive checks. The preceding combined guard/route/receipt
+run passed 70 tests before the final extra false-positive test was added.
+Read-only hash comparison of all 10 Python inputs pinned in the existing receipt
+ledger manifest found zero mismatches; no ledger export or manifest was rewritten.
+No provider request was used for this guard repair. Integration reruns are recorded
+in the current reconciliation plan.
