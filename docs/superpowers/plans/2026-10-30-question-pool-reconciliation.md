@@ -57,14 +57,14 @@ Use census `registry.jsonl` and `revision-history.jsonl`; inputs are locked by
 `manifest.json`. Each source job captures query/facts/passage from selected
 row revision and compares canonical article + source-group + accepted edition.
 
-- [ ] Reconstruct historical source mappings using current canonical core and
+- [x] Reconstruct historical source mappings using current canonical core and
   expansion revisions, Gold registry and packet source bytes. Check containing
   article rather than accepting an inline reference heading.
-- [ ] Emit `source-rebind.jsonl` with exact old/newids, sourcehash, mapping,
+- [x] Emit `source-rebind.jsonl` with exact old/newids, sourcehash, mapping,
   eligibility, page/URL when verified and perrow evidence; no inventedmetadata.
-- [ ] Source equal -> semanticreview; correctedsource -> newfact/verdictrevision;
+- [x] Source equal -> semanticreview; correctedsource -> newfact/verdictrevision;
   protectedfamily -> gold_reserved/validation/test; missing -> quarantined_source.
-- [ ] Test erroneous heading, mixedfamily and absentGoldregistry; rerun actual
+- [x] Test erroneous heading, mixedfamily and absentGoldregistry; rerun actual
   source verifier before recording `SOURCE_REBIND` receipt. All661 accounted.
 
 ## Task3 — semantic audit and repair, not new generation
@@ -191,3 +191,105 @@ No9router calls were needed for plan/controller creation. Optional worker
 budget, sourceconflict and review handling remain governed by the execution
 rules above. Next action is Task2, starting with the529 unadmitted rows; do not
 start another arbitrary24-question generation wave.
+
+## Execution checkpoint — source and scope groundwork
+
+Ruling: semantic rejudge uses a new offline dataset contract
+`question-pool-offline-pair384-v1`: exact current censusquery and exact accepted
+canonical chunkbody, pinned tokenizer344e…/longest-first384. Existing admitted
+passages may be retained when separately bound. No live normalization/capture
+claim; no automatic `heading_chain` prepend. Metadata scope context is not
+runtime evidence until source-verified under a new assemblyrevision.
+
+Final source edition is `reports/question-pool-source-rebind-v4`:661 accounted,
+154source_equal,81rebound,404protected,17ambiguous,5unmatched. All132 retained
+TRAIN are source_equal; no protected/ambiguous/unmatched retained row. The known
+NĐ156 Điều29 boundary-repair supplemental chunk was bound by exact hashed MD
+span and verified parent article, without mutating the canonical corpus.
+V3→V4 changes only mapping-evidence order for four ambiguous IDs; all235 eligible
+rows and all12 pilot packets are unchanged. Earlier preliminary comparisons
+were superseded, not evidence of content change.
+
+Coverage groundwork `reports/question-pool-coverage-inventory-v2` keeps9351
+structural units;347 have tentative quote matches from505 queryvariants. No
+verified whole-corpus semantic denominator exists yet; coveragepercent=null,
+protectedcount=null. Existing327 reviewed proposition references are retained
+separately. No gapgeneration or COVERAGE receipt until denominator verified.
+
+Provider:3 tiny probes bounded and persisted.3.6high and3.1prolow returned404;
+`ag/gemini-3-flash` succeeded. This is not quotaexhaustion. New semanticpilot
+must cover all available historical schemas and include current132 controls;
+independent root inspection is required before whole eligible batch.
+
+Root completed independent reading of all12 pilot query/facts/visible passages,
+reconstructed every raw verdict/prompt/hash and recorded12 distinct audit reasons:
+`reports/question-pool-semantic-review-v1/packets-v2/root-independent-audit.json`.
+`root-independent-gate.json`: unlocked,0missing audits,0observed falseaccepts.
+This is semantic-positive review only, not negative/split/TRAIN certification.
+Only8 pilot rows are among235 eligible;4 pilot rows remain protected.
+Remaining227 semantic jobs use batch6:38 further calls,47 total including
+3probes+6pilot; projected reservation1,984,871 within existing2m/60call budget.
+Actual usage at pilot checkpoint:9calls,72,252 provider-reported tokens.
+No budget reset and no automatic retry beyond persistent provider gate.
+
+Verification command: `py -m pytest --confcutdir=tests
+tests/test_question_pool_campaign.py tests/test_question_pool_source_rebind.py
+tests/test_question_pool_semantic_review.py tests/test_question_pool_coverage_inventory.py -q`
+=>40PASS. A verified-current-source adapter now resolves protected canonical
+families from sourcev4 rather than stale legacy family claims; regression test
+uses differing old/current families and pinned authoritative registry.
+
+Task2 accepted by actual readonly controller: `reports/question-pool-source-stage-v1`.
+`SOURCE_REBIND` passed;426 final dispositions (404protected+22sourcequarantine),
+235 pending final dispositions. Existing132 memberships retained, not falsely
+recertified. Accounting ledger covers661; actual status `CONTINUE_SEMANTIC_REVIEW`,
+issues[]. Source bridge5 regression tests pass; all pinned manifests verified.
+
+Duplicate groundwork: `reports/question-pool-duplicate-audit-v1`:0 exactnormalized
+query groups,1 samefact/quote/family variantgroup,22 unresolvedsource rows.
+No automatic exclusion; same evidence can support legitimately different questions.
+Semantic dedup remains uncompleted;3 RED→GREEN focused tests preserve numbers,
+polarity and sourcefamily and reject stale bindings.
+
+Semantic v1 full review completed235 eligible rows (8pilot+227remaining), with
+239 total reviews including4protectedpilot. Raw reconstruction passes, but root
+stratified inspection found confirmed falseaccepts s500_0116/s500_0342 (specific
+SởGTVT subject absent from runtime) ands500_0472 (topicdescription instead of
+concretefacts). Entirewave remains LOCKED; no SEMANTIC_REVIEW receipt or TRAIN
+admission. Deterministic scope screen covers235, flags10 for actual contextual
+review; lackofflags does not certify remaining225. Source-stage receipts remain
+valid and unaffected. This is source-context/label quality, not verified OCR error.
+
+V1 cost:47requests,1,054,476 reportedtokens; reservation1,984,871/2m. Root found
+tokenID/offset/sequence arrays were unnecessarily serialized to LLM. Ruling:
+new strictreview revision sends slim semantic payload while retaining exact full
+packet/token proof locally. Root authorizes cumulative100requests/4mreservation
+for this recovery revision, carrying all47priorrequests/reservations; not a reset
+or claim of providerquotaexhaustion. Require3knownbad+3good controls and independent
+audit before any full rejudge. No newquestion generation or modeltraining.
+
+Split preparation `reports/question-pool-split-resolution-v1`: among103newrows,
+30 have verified existing TRAIN relationcomponent,52 need componentmapping and21
+have component quarantine/pending. Among132retained,56 inheritedtraincomponent,
+3 missingcomponent,73pending/quarantine. Existingmembership is not recertification;
+0observed Goldcomponentconflicts among235. Freeze remains blocked until resolved.
+
+Refinement supersedes preliminary splitdiagnosis: finalsplitresolutionv2 proves
+55 prior 'missingcomponent' cases actually have components with mismatched old
+groupclaims. Among103new:30exactTRAINcomponent+2uniquereconciledTRAINcomponent,
+21quarantine+50mismatchpending. No absence-based TRAINassignment.32 are paths to
+split verification, not admissions. Broader4770pending bodies include4769explicit
+quarantines+1nosplit. Freeze is still locked;87 family relationjobs remain.
+
+Labelreuse audit finalv2:132 currentpositive packets exactcontent/query/facts/token
+match;309 existingnegative records exactsource/visiblebytes/query/factstrings
+match, all nonprotected with knownfamily/group/split;each132 has>=2distinct
+compatible negatives. Verdict/protocol transfer remains unverified. Earlier v1
+adapter miscompared string[] and dict[] historicalfacts; regression fixed, old
+artifact retained.76nested negative fact/query bindings are explicitly via parent.
+Old/new factrevision hashes differ by contract; equalcontent is not equalrevision.
+
+Independent scope review expanded to all10 flagged packets and confirmed all10
+need revision, each outside132admitted. Root reviews and packet/facthash reasons
+saved in `reports/question-pool-scope-screen-v1/root-independent-rejections.json`.
+No unflaggedpositive certification or law-content mutation follows from this screen.

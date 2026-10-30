@@ -74,6 +74,13 @@
 
 ## Hợp đồng dữ liệu reranker — chốt ngày 2026-10-25
 
+- Payload gửi LLM duyệt ngữ nghĩa chỉ chứa query, facts/quotes, đoạn nhìn thấy,
+  ngữ cảnh nguồn và ID/hash cần thiết. Token IDs, offsets, sequence IDs giữ trong
+  artifact kiểm chứng local; không gửi lặp toàn bộ mảng vào prompt vì làm tăng
+  token mà không tăng căn cứ ngữ nghĩa. Đổi payload/prompt phải tạo revision mới,
+  giữ raw cũ và cộng dồn budget. Pilot phải có cả mẫu đúng và lỗi đã xác minh
+  (thiếu chủ thể, fact chỉ mô tả topic); chỉ thử mẫu đúng không kiểm được false-accept.
+
 Mỗi mẫu phải lưu câu hỏi tự nhiên, intent/topic/style, từng required fact cụ thể, các positive/partial/negative, mã văn bản và điều/khoản/điểm, chunk ID, trang PDF và URL nguồn khi xác minh được, phiên bản/hash nguồn, source group/split, verdict/lý do/người hoặc model duyệt và provenance. Không bịa metadata chưa xác minh.
 
 - Không dùng `doc_id`, tên văn bản hoặc số lượng chunk làm nhãn topic ngữ nghĩa hay bằng chứng dataset đại diện. Trước khi đặt quota phải kiểm kê toàn corpus ở cấp proposition/answer unit, freeze taxonomy và báo riêng coverage units với query variants. Topic round-robin chỉ là thứ tự chọn, không chứng minh cân bằng toàn dataset.

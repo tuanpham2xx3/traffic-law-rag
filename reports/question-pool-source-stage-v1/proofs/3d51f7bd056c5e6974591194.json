@@ -1,0 +1,22 @@
+{
+  "id": "s500_0340",
+  "row_sha256": "7515d8213286ed13c4a0c4c53266c18c9a93ea813a30997e19c4dcf8d5e98343",
+  "decision": "gold_reserved",
+  "passed": true,
+  "source_record_sha256": "1fd846661009a0f0f7c8a7fb896b41d39b4ad138c7bf49ac3c50945e917f415a",
+  "reason": "Unique corrected canonical source family is protected by the verified frozen registry; excluded from TRAIN.",
+  "checks": {
+    "source": true,
+    "protected_split": true,
+    "source_accounting": true
+  },
+  "source_binding_manifest": "C:\\PROJECT\\GP\\reports\\question-pool-source-rebind-v4\\manifest.json",
+  "protected_registry": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\P1-split-v3\\split-decisions.json",
+  "evidence_manifest": {
+    "C:\\PROJECT\\GP\\reports\\question-pool-source-rebind-v4\\manifest.json": "6990faf7b66d2e2425e519a985965bd1ad5b4d1d374345d21ce57ddfb04e49a9",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\P1-split-v3\\manifest.json": "d44c7c1e6a05c78840eb7637817546d8a0210548dae2d595fed38fbca3afdf05"
+  },
+  "semantic_protocol_recertified": false,
+  "labels_recertified": false,
+  "reviewer": "Codex deterministic source-stage verifier"
+}

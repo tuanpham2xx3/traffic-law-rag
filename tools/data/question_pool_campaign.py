@@ -59,7 +59,7 @@ def inventory(collections):
 
 
 def validate_receipts(registry,receipts,root):
-    known={r['id']:r for r in registry};seen=set();issues=[];verified=[]
+    known={r['id']:r for r in registry};seen=set();issues=[];verified=[];authority_cache={}
     for receipt in receipts:
         identifier=receipt.get('id')
         if identifier in seen:issues.append('duplicate_decision:'+str(identifier));continue
@@ -80,7 +80,7 @@ def validate_receipts(registry,receipts,root):
                 or evidence.get('decision')!=receipt['decision'] or evidence.get('passed') is not True
                 or any(checks.get(k) is not True for k in required)
                 or not verify_evidence(evidence.get('evidence_manifest') or {},root)
-                or not verify_authoritative_disposition(known[identifier],receipt['decision'],evidence,root)):
+                or not verify_authoritative_disposition(known[identifier],receipt['decision'],evidence,root,cache=authority_cache)):
                 own.append('admission_evidence_contract_failed:'+identifier)
         issues.extend(own)
         if not own:verified.append(receipt)
@@ -88,30 +88,46 @@ def validate_receipts(registry,receipts,root):
             'pending_ids':sorted(set(known)-{r['id'] for r in verified})}
 
 
-def verify_authoritative_disposition(row,decision,evidence,root):
+def verify_authoritative_disposition(row,decision,evidence,root,*,cache=None):
     """Only configured real admission/registry adapters may certify a split.
 
     New529 cannot be admitted from handwritten checks; Task4 must register a
     verified new admission edition and a new census revision first.
     """
     from tools.data.amendment_train_promotion import _verify_manifest
+    cache={} if cache is None else cache
     if decision=='train':
         folder=root/H/'source-relative-wave24-train-admission-v2'
         if not row.get('current_admitted_membership_verified'):return False
         if evidence.get('admission_manifest')!=str((folder/'manifest.json').resolve()):return False
         try:
-            if _verify_manifest(root,folder):return False
-            actual=next((r for r in rows(folder/'train.jsonl') if r['id']==row['id']),None)
+            if 'train' not in cache:
+                if _verify_manifest(root,folder):return False
+                cache['train']={r['id']:r for r in rows(folder/'train.jsonl')}
+            actual=cache['train'].get(row['id'])
             return actual is not None and digest(actual)==row['selected_revision']['raw_row_sha256']
         except (OSError,ValueError):return False
     if decision=='gold_reserved':
         folder=root/'reports/reranker-balanced-v1/P1-split-v3'
         if evidence.get('protected_registry')!=str((folder/'split-decisions.json').resolve()):return False
         try:
-            if _verify_manifest(root,folder):return False
-            protected={r.get('canonical_family') for r in json.loads((folder/'split-decisions.json').read_text(encoding='utf-8'))
-                       if r.get('split') in {'gold_blocked','heldout','validation','test'}}
-            return row.get('source_family_claim') in protected
+            if 'protected' not in cache:
+                if _verify_manifest(root,folder):return False
+                cache['protected']={r.get('canonical_family') for r in json.loads((folder/'split-decisions.json').read_text(encoding='utf-8'))
+                                   if r.get('split') in {'gold_blocked','heldout','validation','test'}}
+            protected=cache['protected'];family=row.get('source_family_claim')
+            binding_folder=root/'reports/question-pool-source-rebind-v4'
+            if evidence.get('source_binding_manifest'):
+                if evidence['source_binding_manifest']!=str((binding_folder/'manifest.json').resolve()):return False
+                if 'bindings' not in cache:
+                    if _verify_manifest(root,binding_folder):return False
+                    cache['bindings']={r['id']:r for r in rows(binding_folder/'source-rebind.jsonl')}
+                binding=cache['bindings'].get(row['id'],{})
+                dest=binding.get('destinations') or []
+                if binding.get('row_sha256')!=row['row_sha256'] or binding.get('disposition')!='protected' or len(dest)!=1:return False
+                family=dest[0].get('canonical_family')
+                if dest[0].get('protected') is not True:return False
+            return family in protected
         except (OSError,ValueError):return False
     # New validation/test assignments need their independent freeze adapter.
     return False

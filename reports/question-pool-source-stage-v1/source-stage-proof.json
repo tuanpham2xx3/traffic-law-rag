@@ -1,0 +1,53 @@
+{
+  "stage": "SOURCE_REBIND",
+  "passed": true,
+  "registry_sha256": "48af757fc3e2b1d9ac4e03b094d89f3ed50f5ebdbe8238f69697dbdfdc3db9f8",
+  "decisions_sha256": "4be3e49d42cdf7a390a1e615bc84f507f823d220c3f4fee089b1c569a1e64232",
+  "predecessor_sha256": "48af757fc3e2b1d9ac4e03b094d89f3ed50f5ebdbe8238f69697dbdfdc3db9f8",
+  "unresolved_rows": 0,
+  "accounted_rows": 661,
+  "accounting_counts": {
+    "retained_current_train_not_recertified": 132,
+    "gold_reserved": 404,
+    "pending_semantic": 103,
+    "quarantined_source": 22
+  },
+  "verified_input_manifests": [
+    {
+      "folder": "C:\\PROJECT\\GP\\reports\\question-pool-reconciliation-v2",
+      "manifest_sha256": "825d17c18b2d3ab7080ce2ed370dc20794bd312189fca965b61bba9edeceec33",
+      "issues": []
+    },
+    {
+      "folder": "C:\\PROJECT\\GP\\reports\\question-pool-source-rebind-v4",
+      "manifest_sha256": "6990faf7b66d2e2425e519a985965bd1ad5b4d1d374345d21ce57ddfb04e49a9",
+      "issues": []
+    },
+    {
+      "folder": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\P1-split-v3",
+      "manifest_sha256": "d44c7c1e6a05c78840eb7637817546d8a0210548dae2d595fed38fbca3afdf05",
+      "issues": []
+    },
+    {
+      "folder": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-wave24-train-admission-v2",
+      "manifest_sha256": "6bdcb9b88dca0c7871671349718362adc8fff775ce01c1b432c1f12a706140c6",
+      "issues": []
+    }
+  ],
+  "evidence_manifest": {
+    "C:\\PROJECT\\GP\\reports\\question-pool-reconciliation-v2\\manifest.json": "825d17c18b2d3ab7080ce2ed370dc20794bd312189fca965b61bba9edeceec33",
+    "C:\\PROJECT\\GP\\reports\\question-pool-source-rebind-v4\\manifest.json": "6990faf7b66d2e2425e519a985965bd1ad5b4d1d374345d21ce57ddfb04e49a9",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\P1-split-v3\\manifest.json": "d44c7c1e6a05c78840eb7637817546d8a0210548dae2d595fed38fbca3afdf05",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-wave24-train-admission-v2\\manifest.json": "6bdcb9b88dca0c7871671349718362adc8fff775ce01c1b432c1f12a706140c6",
+    "C:\\PROJECT\\GP\\reports\\question-pool-reconciliation-v2\\registry.jsonl": "58f30376655349d44ed31e41730ea18f4cf6608fd32b45f637cee08a6db0e0de",
+    "C:\\PROJECT\\GP\\reports\\question-pool-source-rebind-v4\\source-rebind.jsonl": "5a3113dac963c6e43afa030a067ebbac91aaa472e1f0b10cdd2ecc2c75984ecb",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\P1-split-v3\\split-decisions.json": "7a37ce4e021ba8059cbece0c7c3e66718032c113332d43f0b593d7c4d56a83ef",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-wave24-train-admission-v2\\train.jsonl": "f8011dad3e7ed866b4bbe855f4f037e549cfb6509bdd6aa5a4e9b576ac2a037d",
+    "C:\\PROJECT\\GP\\reports\\question-pool-source-stage-v1\\source-accounting.jsonl": "da127f15ab8baa378005a533abafc0713a6d49f495003c22fe1fa01bdabc0871",
+    "C:\\PROJECT\\GP\\reports\\question-pool-source-stage-v1\\decisions.jsonl": "dca6e9c063afbd82416077b52eb14811aff8e9debe84a8465f692873987ef275"
+  },
+  "reviewer": "Codex deterministic source-stage verifier",
+  "semantic_protocol_recertified": false,
+  "train_admitted": 0,
+  "note": "All 661 source mappings have dispositions. Quarantine and pending semantic work are explicit; unresolved_rows refers only to unaccounted source IDs."
+}

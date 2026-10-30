@@ -122,3 +122,17 @@ def test_stage_pass_is_invalidated_by_changed_ledger(tmp_path):
     assert stage_valid('SOURCE_REBIND',receipt,'r',tmp_path,decision_hash='d',predecessor_hash='r')
     assert not stage_valid('SOURCE_REBIND',receipt,'r',tmp_path,decision_hash='changed',predecessor_hash='r')
     assert not stage_valid('SOURCE_REBIND',receipt,'r',tmp_path,decision_hash='d',predecessor_hash='changed')
+
+
+def test_gold_family_uses_verified_current_source_binding_not_stale_claim(tmp_path):
+    from tools.data.question_pool_campaign import verify_authoritative_disposition
+    p1=tmp_path/'reports/reranker-balanced-v1/P1-split-v3';p1.mkdir(parents=True)
+    split=p1/'split-decisions.json';split.write_text(json.dumps([{'canonical_family':'D::dieu_2','split':'gold_blocked'}]))
+    (p1/'manifest.json').write_text(json.dumps({'outputs':{'split-decisions.json':hashlib.sha256(split.read_bytes()).hexdigest()}}))
+    folder=tmp_path/'reports/question-pool-source-rebind-v4';folder.mkdir(parents=True)
+    row={'id':'q','row_sha256':'row','source_family_claim':'D::dieu_1'}
+    bindings=folder/'source-rebind.jsonl'
+    bindings.write_text(json.dumps({'id':'q','row_sha256':'row','disposition':'protected','destinations':[{'canonical_family':'D::dieu_2','protected':True}]})+'\n')
+    (folder/'manifest.json').write_text(json.dumps({'outputs':{'source-rebind.jsonl':hashlib.sha256(bindings.read_bytes()).hexdigest()}}))
+    proof={'protected_registry':str(split.resolve()),'source_binding_manifest':str((folder/'manifest.json').resolve())}
+    assert verify_authoritative_disposition(row,'gold_reserved',proof,tmp_path)

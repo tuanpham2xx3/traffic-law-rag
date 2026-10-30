@@ -1,0 +1,22 @@
+{
+  "id": "s500_0070",
+  "row_sha256": "4bd971ee292c70d67bb5f48a50ac5f28dcda874ce1584f60c553d3610ef6619d",
+  "decision": "quarantined_source",
+  "passed": true,
+  "source_record_sha256": "e0c0762718d4dd826733177a0b502b634b451c2fd1dc00f77cff36246cddaa71",
+  "reason": "Source mapping is ambiguous; preserve individual source quarantine and all candidate evidence.",
+  "checks": {
+    "source": false,
+    "protected_split": false,
+    "source_accounting": true
+  },
+  "source_binding_manifest": "C:\\PROJECT\\GP\\reports\\question-pool-source-rebind-v4\\manifest.json",
+  "protected_registry": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\P1-split-v3\\split-decisions.json",
+  "evidence_manifest": {
+    "C:\\PROJECT\\GP\\reports\\question-pool-source-rebind-v4\\manifest.json": "6990faf7b66d2e2425e519a985965bd1ad5b4d1d374345d21ce57ddfb04e49a9",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\P1-split-v3\\manifest.json": "d44c7c1e6a05c78840eb7637817546d8a0210548dae2d595fed38fbca3afdf05"
+  },
+  "semantic_protocol_recertified": false,
+  "labels_recertified": false,
+  "reviewer": "Codex deterministic source-stage verifier"
+}
