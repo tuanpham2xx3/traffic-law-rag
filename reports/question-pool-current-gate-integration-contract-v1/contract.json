@@ -1,0 +1,47 @@
+{
+  "gate": "DESIGN_CONTRACT_ONLY_NOT_LABEL_STAGE_PASS",
+  "eligible_question_set": "reports/question-pool-supported-split-proof-v1/eligible138.jsonl",
+  "historical115": {
+    "packets": "reports/question-pool-historical-negative-review-resume-v1/packets.json",
+    "draft_jobs": "reports/question-pool-historical-negative-jobs-v1/jobs.jsonl",
+    "current_semantic_verdicts": "reports/question-pool-historical-negative-review-resume-v1/results.json",
+    "supplement_8": "reports/question-pool-historical-negative-deficit-v3/results.json",
+    "supplement_independent": "reports/question-pool-historical-negative-deficit-v3-root-review/reviews.json",
+    "supplement_packets": "reports/question-pool-historical-negative-deficit-v1/packets.json",
+    "independent_sample": "join validated4 old reviews and38 new singleton results by exact candidate ID; do not use stale39-packet file"
+  },
+  "other23": {
+    "manual22": "reports/question-pool-negative-independent-review-v1/reviews.json",
+    "packets22": "reports/question-pool-new-path-negative-review-v1/packets.json",
+    "source_jobs22": "reports/question-pool-new-path-negative-jobs-v1/negative-draft-jobs.jsonl",
+    "partial_replacement": "reports/question-pool-negative-independent-review-v1/replacement.json",
+    "omitted23rd": "reports/question-pool-s5000267-negative-completion-v2/",
+    "omitted23rd_independent": "reports/question-pool-s5000267-negative-completion-v2-independent-review-v1/"
+  },
+  "adapter_invariants": [
+    "exact IDs and bijection to138 eligible originals, preserve40 quarantine ledger separately",
+    "normalize fact STRINGS only in derived view; exact fact revision/hash still required; never rewrite originals",
+    "verify parent positive packet/fact/query and current candidate visible bytes and source binding",
+    "historical resume projected packet hashes differ from full job packet hashes; bind both using existing projection verifier, never equality-substitute",
+    "keep254negative/5partial/7unlabeled historical verdicts distinct; supplement8 must not silently erase prior partial/unlabeled evidence",
+    "exclude root-partial coverage_59061252bcd15ca6::new-negative-draft::2 from negatives; include its explicit replacement with current source binding",
+    "reconstruct API request/raw/wire actualalias/complete response and promptpacket hashes for model labels; actual manual reviews need provenance not fake API",
+    "recapture tokenizer384 full query/current visible passage and factquotes; source groups latest-admission precedence but protectedGold always wins",
+    "dedup negatives by visible passage SHA perquery; require>=2 negatives supporting0 facts with uncertain=false externalcontext=false",
+    "independent sample falseaccept -> expand affected wave audit, no automatic downgrade to countonly",
+    "all outputs train_admitted=false until full controller and admission gates; no count-based TRAINready"
+  ],
+  "required_tests": [
+    "stale fact/reviewpacket hash",
+    "source/Gold conflict",
+    "partial/unlabeled not negative",
+    "stringboolean and booleanindex rejected",
+    "duplicate passage IDs not diverse",
+    "real tokenizer truncation and quote outside visible",
+    "upstream alias mismatch/missingwire",
+    "wrong projection binding",
+    "failed independent sample locks affected wave"
+  ],
+  "provider_calls": 0,
+  "train_admitted": false
+}

@@ -44,3 +44,15 @@ reports/question-pool-duplicate-audit-v*/** -text whitespace=cr-at-eol
 reports/question-pool-*/** -text whitespace=cr-at-eol
 reports/synthetic-500-20261025/split-manifest.json -text whitespace=cr-at-eol
 reports/synthetic-500-20261025/citation-links.json -text whitespace=cr-at-eol
+
+# Coverage receipt manifests pin implementation bytes; preserve source line endings.
+tools/data/question_pool_coverage_execution_v2.py -text whitespace=cr-at-eol
+tools/data/question_pool_coverage_execution_v3_2.py -text whitespace=cr-at-eol
+tools/data/question_pool_coverage_execution_v3_3.py -text whitespace=cr-at-eol
+tools/data/question_pool_coverage_execution_v3_4.py -text whitespace=cr-at-eol
+tools/data/question_pool_coverage_receipt_ledger.py -text whitespace=cr-at-eol
+tools/data/question_pool_gemini_repair_worker.py -text whitespace=cr-at-eol
+tools/data/question_pool_historical_negative_deficit_v2.py -text whitespace=cr-at-eol
+tools/data/question_pool_negative_review.py -text whitespace=cr-at-eol
+tools/data/question_pool_proposition_pilot.py -text whitespace=cr-at-eol
+tools/data/question_pool_proposition_pilot_v2.py -text whitespace=cr-at-eol
