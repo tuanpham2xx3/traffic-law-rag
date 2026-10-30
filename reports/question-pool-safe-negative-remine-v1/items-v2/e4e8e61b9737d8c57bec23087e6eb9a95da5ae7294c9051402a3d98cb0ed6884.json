@@ -1,0 +1,50 @@
+{
+  "id": "s500_0462::source-safe-remine::1",
+  "query_id": "s500_0462",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "s500_0462::source-safe-remine::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ đề cập đến việc kết nối, chia sẻ dữ liệu từ thiết bị giám sát hành trình lắp trên các loại xe ô tô, không có thông tin về cơ quan chủ trì đàm phán, ký kết điều ước quốc tế về trật tự, an toàn giao thông đường bộ.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích hoàn toàn không đề cập đến việc Bộ Công an hay cơ quan nào chủ trì, phối hợp đàm phán, ký kết điều ước quốc tế."
+      }
+    ]
+  },
+  "packet_sha256": "215618b11c7329142b80d78e057d7ba4c14834093532741c834733528033bfc0",
+  "fact_revision_sha256": "d1aebb6de38fd959d23312504ab6b0c69912182c025eae3373ba1cfa13154d79",
+  "positive_packet_sha256": "963bda840eb1c430753c7116d808b3442822b73ca467e9a2c028c3081728eb72",
+  "candidate_chunk_id": "ND-184-2025-PART1::dieu_27::khoan_5::0366",
+  "candidate_family": "ND-184-2025::dieu_27",
+  "source_group_id": "amendment-doc-group::ND-135-2021",
+  "candidate_body_sha256": "8099268072049cb95df9a65dddba51f93164bcb8162f41dcb2c1ea90c4b711f9",
+  "candidate_visible_sha256": "8099268072049cb95df9a65dddba51f93164bcb8162f41dcb2c1ea90c4b711f9",
+  "source_gate_receipt": {
+    "id": "s500_0462",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": false,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-583-278cf0dcaf79c134",
+    "request_sha256": "24d519f98fae4bad16e0e61c710c539b536458e4c6e82eca1966b4e33d9c45f4",
+    "raw_sha256": "2f4411d92afd38e6b0d1e03c0915d55eac5dca8c432f2b3cbf771ec5577e4182",
+    "wire_sha256": "80aeb64e0cdda39d7eca9e065678ff208ae061c1986c19de5ec65b23a1aa3678"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "question-pool-safe-negative-remine-interrupted-attempt-v1",
+  "request_id": "api-575-f313b8d2ac726992",
+  "request_sha256": "13e9bac7cbc08612596e4f38468cb7e53b81fa98a47e1c761f529187de6b700e",
+  "prompt_sha256": "8280f6f33364ba92696d277582d7de78846aa8937f6dc4c345cf6288d16a2140",
+  "reservation": 13214,
+  "candidate_ids": [
+    "s500_0267::source-safe-remine::1",
+    "s500_0338::source-safe-remine::0"
+  ],
+  "request_file_state": "reserved_before_send",
+  "response_raw_exists": false,
+  "wire_exists": false,
+  "provider_outcome": "unknown; no raw/wire response was durably observed before local interrupt",
+  "retry_sent": false,
+  "trigger": "root HOLD arrived; local interrupt raced with next request after api574 checkpoint",
+  "train_admitted": false
+}

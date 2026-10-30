@@ -1,0 +1,23 @@
+{
+  "schema": "question-pool-safe-negative-remine-source-preflight-v1",
+  "query_count": 49,
+  "deficit_queries": 49,
+  "required_candidate_judgments": 75,
+  "candidate_judgments_built": 75,
+  "exact_source_candidate_pool": 262,
+  "pool_families": 56,
+  "pool_groups": 9,
+  "source_rejections": {
+    "exact_source_body_missing": 281,
+    "chunk_revision_missing": 145
+  },
+  "pilot_query_ids": [
+    "authoring-wave-09",
+    "authoring-wave-11"
+  ],
+  "pilot_judgments": 4,
+  "pilot_call_count": 2,
+  "all_current_sourcegate_checked": true,
+  "train_admitted": false,
+  "source_gate_policy": "exact current g.chunks mapping only; candidate id/chunk/family/group + literal source text + current source file hash verified"
+}

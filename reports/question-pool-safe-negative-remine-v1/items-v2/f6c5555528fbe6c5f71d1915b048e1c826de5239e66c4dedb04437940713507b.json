@@ -1,0 +1,50 @@
+{
+  "id": "authoring-v3-06::source-safe-remine::0",
+  "query_id": "authoring-v3-06",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "authoring-v3-06::source-safe-remine::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ đề cập đến quy định chuyển tiếp cho các đơn vị kinh doanh vận tải hoạt động đến hết ngày 31/12/2025 và mốc ngày 01/01/2026, hoàn toàn không nêu ngày có hiệu lực thi hành của nghị định (01/01/2025).",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Không có thông tin về việc Nghị định có hiệu lực từ ngày 01 tháng 01 năm 2025."
+      }
+    ]
+  },
+  "packet_sha256": "07366410000d38d9df38e17f803ba1d3f40c5c3e9542c4bbc9ba32d4571b87d1",
+  "fact_revision_sha256": "1bb2388cf3190af59a25148b7e45b5319f13186f385749cdebaa6f235933c060",
+  "positive_packet_sha256": "0300d97a2582e32560f127bb5c2ab9ef0d1b5e4372a7613f7d788c36ba8fc410",
+  "candidate_chunk_id": "ND-158-2024-PART1::dieu_76::khoan_7::0764",
+  "candidate_family": "ND-158-2024::dieu_76",
+  "source_group_id": "amendment-doc-group::ND-144-2025",
+  "candidate_body_sha256": "1ee8d00d08f52935094d73c8c3a3cdf97a828126765262030c1e7d2ba21f8c5b",
+  "candidate_visible_sha256": "1ee8d00d08f52935094d73c8c3a3cdf97a828126765262030c1e7d2ba21f8c5b",
+  "source_gate_receipt": {
+    "id": "authoring-v3-06",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": true,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-551-99a18f1893094564",
+    "request_sha256": "214b3cbeff09217b98af304711c59767f427140590912d28e040380cc3363dde",
+    "raw_sha256": "de7ba2d5ba4cc76acd41760fd0d3771fae8e32ce77c3d8a622b4a82ffbed2554",
+    "wire_sha256": "da3e32a281ae141de8e8305684a61e6ae6a54cc43dee6ad3d5ac3ee330bb756d"
+  }
+}

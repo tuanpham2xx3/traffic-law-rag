@@ -1,0 +1,56 @@
+{
+  "id": "coverage_ed5e74e476b02bd8::source-safe-remine-v2::0",
+  "query_id": "coverage_ed5e74e476b02bd8",
+  "label": "partial",
+  "schema_valid": true,
+  "verified_negative": false,
+  "verdict": {
+    "id": "coverage_ed5e74e476b02bd8::source-safe-remine-v2::0",
+    "support": "partial",
+    "supported_fact_indices": [
+      0
+    ],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [
+      "tổ chức hoạt động dạy học về kiến thức pháp luật và quản lý việc chấp hành pháp luật về trật tự, an toàn giao thông đường bộ tại cơ sở giáo dục mầm non, cơ sở giáo dục phổ thông, cơ sở giáo dục nghề nghiệp"
+    ],
+    "reason": "Đoạn trích nêu rõ việc tổ chức dạy học kiến thức pháp luật về trật tự, an toàn giao thông đường bộ tại cơ sở giáo dục mầm non, cơ sở giáo dục phổ thông và cơ sở giáo dục nghề nghiệp, nhưng không nêu cụ thể đối tượng tiếp nhận là trẻ em hay học sinh.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "partial",
+        "quotes": [
+          "tổ chức hoạt động dạy học về kiến thức pháp luật và quản lý việc chấp hành pháp luật về trật tự, an toàn giao thông đường bộ tại cơ sở giáo dục mầm non, cơ sở giáo dục phổ thông, cơ sở giáo dục nghề nghiệp"
+        ],
+        "reason": "Đoạn trích xác nhận hoạt động dạy học kiến thức pháp luật này diễn ra tại cơ sở giáo dục mầm non, phổ thông và nghề nghiệp, nhưng thiếu đề cập trực tiếp đến đối tượng cụ thể là 'trẻ em' và 'học sinh'."
+      }
+    ]
+  },
+  "packet_sha256": "7d6b2eea6282571b69c3a27caf3674ac514267983f136c3299d48c354ef16db7",
+  "fact_revision_sha256": "70cf877630b0090fab1978a64ab0f07c987de5999d0500183f52354a94f628e2",
+  "positive_packet_sha256": "f7d702be5abfd81f51eca3385598d6e2d991ff1de568556f21543ca57370448f",
+  "candidate_chunk_id": "ND-184-2025-PART1::dieu_27::khoan_1::0360",
+  "candidate_family": "ND-184-2025::dieu_27",
+  "source_group_id": "amendment-doc-group::ND-135-2021",
+  "candidate_body_sha256": "9c5a4ab21fc6ee69f90d6c93d88508c64e8ecda642930c54d9a346e41a24e17c",
+  "candidate_visible_sha256": "9c5a4ab21fc6ee69f90d6c93d88508c64e8ecda642930c54d9a346e41a24e17c",
+  "source_gate_receipt": {
+    "id": "coverage_ed5e74e476b02bd8",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": false,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-591-777c28c5c8827084",
+    "request_sha256": "98945200bf0c9de65d8bf3c59d6008a766cb9731faf36d63338961dfced8d004",
+    "raw_sha256": "0702385c0c5d41a649cb198655e6d0c0dbce9e66b7b85d3a6610e4ba4bdbb2bb",
+    "wire_sha256": "187514455d41a7113a5ce9aaf7c0f58f3ac519b003164edb1c06bc4fedc20a46"
+  }
+}

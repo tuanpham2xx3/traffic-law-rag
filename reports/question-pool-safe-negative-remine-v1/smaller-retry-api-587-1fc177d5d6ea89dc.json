@@ -1,0 +1,57 @@
+{
+  "request_id": "api-587-1fc177d5d6ea89dc",
+  "candidate_ids": [
+    "wave-b-09::source-safe-remine::0"
+  ],
+  "request_sha256": "7e48ab9829294e0194fcce0710a8b5d181d81f997ced4240f4723acbbb1f01bf",
+  "raw_sha256": "bf65a2d54e702ff87846102d5a7965f3a872987edbb0eca801b4ef4a114bb057",
+  "wire_sha256": "8db7d755b2a7632da96f3853ca291855d6ffb344e5f9e01d946b637ac06186e5",
+  "actual_model": "gemini-3.8-flash-n",
+  "usage": {
+    "prompt_tokens": 4989,
+    "completion_tokens": 310,
+    "total_tokens": 5299,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1904
+    }
+  },
+  "ok": true,
+  "retry_of": "api-586-cf3e65b507fbf7ce",
+  "train_admitted": false,
+  "finish_reason": "stop",
+  "schema_valid": true,
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": false,
+    "label": "partial"
+  },
+  "verdict": {
+    "id": "wave-b-09::source-safe-remine::0",
+    "support": "partial",
+    "supported_fact_indices": [
+      1
+    ],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [
+      "kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước"
+    ],
+    "reason": "Đoạn trích xác nhận các nguồn kinh phí áp dụng (thu từ xử phạt vi phạm hành chính trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp ngân sách nhà nước), nhưng không nêu phạm vi điều chỉnh chung của Nghị định về nội dung chi và mức chi.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập việc Nghị định quy định nội dung chi và mức chi cho bảo đảm trật tự, an toàn giao thông."
+      },
+      {
+        "fact_index": 1,
+        "support": "full",
+        "quotes": [
+          "kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước"
+        ],
+        "reason": "Đoạn trích nêu rõ nguồn kinh phí gồm thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước."
+      }
+    ]
+  }
+}

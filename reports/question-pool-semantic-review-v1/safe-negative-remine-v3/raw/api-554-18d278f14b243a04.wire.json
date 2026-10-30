@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-ZLrkaqvPG4a20-kPocP3iAU",
+  "object": "chat.completion",
+  "created": 1793374832,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"verdicts\":[{\"id\":\"authoring-wave-02::source-safe-remine::0\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"Đoạn trích chỉ quy định về các trường hợp không được nhận lại tiền đặt trước, hoàn toàn không có thông tin về việc xử lý khi chỉ có một người đăng ký tham gia đấu giá.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"Đoạn trích không đề cập đến trường hợp chỉ có một người đăng ký đấu giá hay việc xác định người trúng đấu giá trước thời điểm tổ chức cuộc đấu giá.\"}]},{\"id\":\"authoring-wave-05::source-safe-remine::0\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"Đoạn trích chỉ nêu thời hạn 03 ngày làm việc để tổ chức đấu giá chuyển hồ sơ kết quả cho Bộ Công an, không nêu thời hạn Bộ Công an phải phê duyệt kết quả trúng đấu giá.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"Đoạn trích không có thông tin về thời hạn 07 ngày làm việc để Bộ Công an ban hành quyết định phê duyệt kết quả trúng đấu giá.\"}]}]}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4847,
+    "completion_tokens": 311,
+    "total_tokens": 5158,
+    "completion_tokens_details": {
+      "reasoning_tokens": 958
+    }
+  }
+}

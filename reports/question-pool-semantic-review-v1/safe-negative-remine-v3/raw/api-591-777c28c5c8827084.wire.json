@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-O8Pkaqm5EO2u2roPiJ772AY",
+  "object": "chat.completion",
+  "created": 1793377108,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"verdicts\":[{\"id\":\"coverage_ed5e74e476b02bd8::source-safe-remine-v2::0\",\"support\":\"partial\",\"supported_fact_indices\":[0],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[\"tổ chức hoạt động dạy học về kiến thức pháp luật và quản lý việc chấp hành pháp luật về trật tự, an toàn giao thông đường bộ tại cơ sở giáo dục mầm non, cơ sở giáo dục phổ thông, cơ sở giáo dục nghề nghiệp\"],\"reason\":\"Đoạn trích nêu rõ việc tổ chức dạy học kiến thức pháp luật về trật tự, an toàn giao thông đường bộ tại cơ sở giáo dục mầm non, cơ sở giáo dục phổ thông và cơ sở giáo dục nghề nghiệp, nhưng không nêu cụ thể đối tượng tiếp nhận là trẻ em hay học sinh.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"partial\",\"quotes\":[\"tổ chức hoạt động dạy học về kiến thức pháp luật và quản lý việc chấp hành pháp luật về trật tự, an toàn giao thông đường bộ tại cơ sở giáo dục mầm non, cơ sở giáo dục phổ thông, cơ sở giáo dục nghề nghiệp\"],\"reason\":\"Đoạn trích xác nhận hoạt động dạy học kiến thức pháp luật này diễn ra tại cơ sở giáo dục mầm non, phổ thông và nghề nghiệp, nhưng thiếu đề cập trực tiếp đến đối tượng cụ thể là 'trẻ em' và 'học sinh'.\"}]}]}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5787,
+    "completion_tokens": 317,
+    "total_tokens": 6104,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2747
+    }
+  }
+}

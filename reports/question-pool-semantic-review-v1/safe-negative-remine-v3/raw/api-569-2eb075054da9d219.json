@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 9511,
+    "completion_tokens": 495,
+    "total_tokens": 10006,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5529
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "coverage_ed5e74e476b02bd8::source-safe-remine::0",
+        "support": "full",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [
+          "tổ chức hoạt động dạy học kiến thức pháp luật về trật tự, an toàn giao thông đường bộ cho trẻ em mầm non, học sinh tiểu học, trung học cơ sở, trung học phổ thông, cơ sở giáo dục nghề nghiệp"
+        ],
+        "reason": "Đoạn trích xác nhận việc tổ chức dạy học kiến thức pháp luật về trật tự, an toàn giao thông đường bộ cho trẻ em mầm non, học sinh các cấp phổ thông (tiểu học, THCS, THPT) và cơ sở giáo dục nghề nghiệp, đáp ứng đầy đủ nội dung của sự thật cần chứng minh.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "full",
+            "quotes": [
+              "tổ chức hoạt động dạy học kiến thức pháp luật về trật tự, an toàn giao thông đường bộ cho trẻ em mầm non, học sinh tiểu học, trung học cơ sở, trung học phổ thông, cơ sở giáo dục nghề nghiệp"
+            ],
+            "reason": "Đoạn trích nêu rõ các đối tượng được dạy học/giáo dục kiến thức pháp luật về trật tự, an toàn giao thông đường bộ gồm trẻ em mầm non, học sinh phổ thông (tiểu học, THCS, THPT) và cơ sở giáo dục nghề nghiệp."
+          }
+        ]
+      },
+      {
+        "id": "coverage_ed5e74e476b02bd8::source-safe-remine::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ đề cập đến việc phân bổ, quản lý kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ, hoàn toàn không đề cập đến việc giáo dục kiến thức pháp luật hay các đối tượng trong cơ sở giáo dục.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không có thông tin về việc giáo dục pháp luật an toàn giao thông cho học sinh, trẻ em trong các cơ sở giáo dục."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 48.64,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "s500_0485::source-safe-remine::1",
+  "query_id": "s500_0485",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "s500_0485::source-safe-remine::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn chỉ quy định về trách nhiệm bổ sung, điều chỉnh và đồng bộ thông tin của cơ sở dữ liệu với Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ, hoàn toàn không nhắc đến hệ thống quản lý giao thông thông minh hay việc kết nối với trung tâm chỉ huy giao thông.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không có thông tin về việc hệ thống quản lý giao thông thông minh được kết nối, chia sẻ dữ liệu với trung tâm chỉ huy giao thông và các cơ quan, tổ chức có liên quan."
+      }
+    ]
+  },
+  "packet_sha256": "a02a756b7fbd267e8af7d17d14c89d937016c9603b4d2709f1e1f2b30aa516e3",
+  "fact_revision_sha256": "877b60cec522ce7cd20611eb2fd16d74bb0b914c7919cb41fe05026d782583ab",
+  "positive_packet_sha256": "1e7d27e95a7d385e3d2e892109e64a9cf02ab78c4cbf38ce4a298fe38aa791b5",
+  "candidate_chunk_id": "ND-151-2024-PART1::dieu_13::khoan_2::0147",
+  "candidate_family": "ND-151-2024::dieu_13",
+  "source_group_id": "amendment-doc-group::ND-135-2021",
+  "candidate_body_sha256": "ac8419d9bd6cb8f3c3a107cb0c7a821c6fc159a6cd9b43e86ba9eb321500ffac",
+  "candidate_visible_sha256": "ac8419d9bd6cb8f3c3a107cb0c7a821c6fc159a6cd9b43e86ba9eb321500ffac",
+  "source_gate_receipt": {
+    "id": "s500_0485",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": false,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-584-b8f4071e98359e97",
+    "request_sha256": "ef3af7d49aa95f6ec33c813ad7f6a924f57fac953014dc7ad0137be7ab902963",
+    "raw_sha256": "d17c9feeadce41d46562fca4466cacc05613accd604123dacb56a41f66dcc0ce",
+    "wire_sha256": "c8f6ff1672d2b5ba51de23fd0ddf924b10b7bff3da65c134695dd6b0e6249cc4"
+  }
+}

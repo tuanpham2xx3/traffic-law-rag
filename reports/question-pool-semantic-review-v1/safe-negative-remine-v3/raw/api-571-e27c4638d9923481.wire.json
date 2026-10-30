@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-irvkavfFGs-32roPpLPbqAY",
+  "object": "chat.completion",
+  "created": 1793375123,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"verdicts\":[{\"id\":\"s500_0152::source-safe-remine::1\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"Đoạn trích chỉ quy định về trách nhiệm của doanh nghiệp bảo hiểm khi nhận được thông báo về tai nạn, không đề cập đến nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ hay các nguy cơ cần phòng ngừa theo yêu cầu.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"Đoạn trích hoàn toàn không đề cập đến nguyên tắc phòng ngừa vi phạm pháp luật về trật tự, an toàn giao thông đường bộ, tai nạn giao thông hay ùn tắc giao thông.\"}]},{\"id\":\"s500_0168::source-safe-remine::0\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"Đoạn trích đề cập đến hiệu lực thi hành của quy định nộp hồ sơ chấp thuận cho xe cơ giới nước ngoài hoặc xe tay lái bên phải vào Việt Nam, không liên quan đến mức giá kiểm định lại xe cơ giới.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"Đoạn trích không chứa thông tin về giá kiểm định lại xe cơ giới hay tỷ lệ thu tối đa so với giá dịch vụ kiểm định.\"}]}]}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4453,
+    "completion_tokens": 331,
+    "total_tokens": 4784,
+    "completion_tokens_details": {
+      "reasoning_tokens": 603
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4622,
+    "completion_tokens": 354,
+    "total_tokens": 4976,
+    "completion_tokens_details": {
+      "reasoning_tokens": 786
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "authoring-v3-05::source-safe-remine::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ quy định về các trường hợp không được nhận lại khoản tiền đặt trước khi tham gia đấu giá biển số xe, không liệt kê các nội dung bắt buộc phải có trong Quy chế đấu giá.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không cung cấp thông tin về các nội dung cần có trong quy chế đấu giá (như danh sách biển số, thời gian, giá khởi điểm, bước giá, tài khoản nộp tiền đặt trước, v.v.)."
+          }
+        ]
+      },
+      {
+        "id": "authoring-v3-06::source-safe-remine::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ đề cập đến quy định chuyển tiếp cho các đơn vị kinh doanh vận tải hoạt động đến hết ngày 31/12/2025 và mốc ngày 01/01/2026, hoàn toàn không nêu ngày có hiệu lực thi hành của nghị định (01/01/2025).",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Không có thông tin về việc Nghị định có hiệu lực từ ngày 01 tháng 01 năm 2025."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 11.41,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

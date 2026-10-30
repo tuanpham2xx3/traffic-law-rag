@@ -1,0 +1,56 @@
+{
+  "id": "wave-b-09::source-safe-remine-v2::2",
+  "query_id": "wave-b-09",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "wave-b-09::source-safe-remine-v2::2",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về việc nộp và quản lý tiền lệ phí thu được vào ngân sách nhà nước, không đề cập đến Nghị định 176, nội dung chi cho an toàn giao thông, hay các nguồn kinh phí từ xử phạt vi phạm giao thông và đấu giá biển số xe.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không nhắc đến Nghị định 176 hay các quy định về lập dự toán, quản lý, nội dung chi cho bảo đảm trật tự, an toàn giao thông."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích chỉ đề cập chung về tổ chức thu nộp lệ phí, hoàn toàn không có thông tin về nguồn kinh phí từ xử phạt vi phạm giao thông đường bộ hay đấu giá biển số xe."
+      }
+    ]
+  },
+  "packet_sha256": "8eb8abddef5ee516ec817263b047706000145ad70a5c83b74c76978f4f4cb8b8",
+  "fact_revision_sha256": "86417ce104b899828742f2693e9a732a8b78e326775304c232595b8b1eb212d8",
+  "positive_packet_sha256": "81391a95b5d7f656fbef9f1f15577a011fe69854a584eee6aedf401b9bb1a18d",
+  "candidate_chunk_id": "TT-155-2025-BTC::dieu_7::khoan_2::0029",
+  "candidate_family": "TT-155-2025-BTC::dieu_7",
+  "source_group_id": "amendment-doc-group::TT-117-2026-BTC",
+  "candidate_body_sha256": "5aaad4cb9e25295e09491c026a22a5bd24ed65741761035af42d8e79e70b368e",
+  "candidate_visible_sha256": "5aaad4cb9e25295e09491c026a22a5bd24ed65741761035af42d8e79e70b368e",
+  "source_gate_receipt": {
+    "id": "wave-b-09",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": true,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-596-efaf021ee092a8a1",
+    "request_sha256": "ca810c92a25aff4ca7633e86d95c8283b69b97fdde5ad7185e251290ed40adf1",
+    "raw_sha256": "c791c9b0ecd1c2fd6d84ed267f4e3a067263d4818086904b82daee9535fc5d84",
+    "wire_sha256": "91b2121cd622947c2043bd3713e6d4ca81b3071f37aa80f8590b148250f88c42"
+  }
+}

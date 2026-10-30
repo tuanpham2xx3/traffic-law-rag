@@ -1,0 +1,50 @@
+{
+  "id": "coverage_de86b3698565d80f::source-safe-remine::1",
+  "query_id": "coverage_de86b3698565d80f",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "coverage_de86b3698565d80f::source-safe-remine::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về trách nhiệm bổ sung, điều chỉnh và đồng bộ cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ, không nêu định nghĩa hay mục đích của giao thông thông minh.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không có thông tin định nghĩa về giao thông thông minh cũng như mục đích của việc ứng dụng công nghệ này."
+      }
+    ]
+  },
+  "packet_sha256": "bb5a67b50a13ca0c234e497854f511b6c93d0ba7f9d4b7c84b5288d2a01d5f11",
+  "fact_revision_sha256": "1c0e15692f37cbb52ad24b76b17efb8cd471eb3fd8c028273d8a3bc5a18ce47c",
+  "positive_packet_sha256": "19a100ff48b8f7629de488767dff6712b13e58e7402b5d04946fe8e64bf6a639",
+  "candidate_chunk_id": "ND-151-2024-PART1::dieu_13::khoan_2::0147",
+  "candidate_family": "ND-151-2024::dieu_13",
+  "source_group_id": "amendment-doc-group::ND-135-2021",
+  "candidate_body_sha256": "ac8419d9bd6cb8f3c3a107cb0c7a821c6fc159a6cd9b43e86ba9eb321500ffac",
+  "candidate_visible_sha256": "ac8419d9bd6cb8f3c3a107cb0c7a821c6fc159a6cd9b43e86ba9eb321500ffac",
+  "source_gate_receipt": {
+    "id": "coverage_de86b3698565d80f",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": false,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-568-5413b753848c7e27",
+    "request_sha256": "20e9ac48f60b914d1246a06de8db99e910c2085f8b84a44a36a2660c31eda1bd",
+    "raw_sha256": "b7b86ab8734cdd7892c249f33506d5c5df300748e27cb37dba4ab1aa13187d58",
+    "wire_sha256": "7236051a0f5ece0aa19374832a6d2c7df49a868cb7118e7d32b7261a9fbe6675"
+  }
+}

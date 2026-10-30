@@ -1,0 +1,56 @@
+{
+  "id": "authoring-wave-11::source-safe-remine::1",
+  "query_id": "authoring-wave-11",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "authoring-wave-11::source-safe-remine::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định các trường hợp không được nhận lại tiền đặt trước khi tham gia đấu giá biển số xe, không chứa thông tin về thủ tục xin gia hạn hay việc nộp hồ sơ, giấy tờ qua Hệ thống quản lý đấu giá hoặc Cục Cảnh sát giao thông.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến việc người trúng đấu giá phải gửi đơn xin gia hạn qua Hệ thống quản lý đấu giá biển số xe của Bộ Công an."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không nhắc đến việc gửi bản chính tài liệu chứng minh về Bộ Công an qua Cục Cảnh sát giao thông."
+      }
+    ]
+  },
+  "packet_sha256": "1d062be2a09db1e68f92d0196f35614b480390f1475aa429725e43af20a5b390",
+  "fact_revision_sha256": "ed5b6a09c6f737b20318c40576b6cdfe21f6d2ee7e94d6f3d8242523389f31e7",
+  "positive_packet_sha256": "91f5900ad5b67e5a44177e88fb13b0c2b8ace14f340ecbceb6e35dd7787956a8",
+  "candidate_chunk_id": "ND-156-2024::dieu_25::khoan_4::0117",
+  "candidate_family": "ND-156-2024::dieu_25",
+  "source_group_id": "source-doc-group::ND-156-2024",
+  "candidate_body_sha256": "54942900014346e77bbd02b98fb3b785c03745d10a1862523ffd65b5208243df",
+  "candidate_visible_sha256": "54942900014346e77bbd02b98fb3b785c03745d10a1862523ffd65b5208243df",
+  "source_gate_receipt": {
+    "id": "authoring-wave-11",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": true,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-557-1632565fad6dbeae",
+    "request_sha256": "c4235d803980c1d45a135bf635d54afb89d582f99878aa24066d6149e7e8dc99",
+    "raw_sha256": "957a51f62bd06a5805b3dc5f57537129178a46d57e82be4738bc668446ddfc4f",
+    "wire_sha256": "dcd329751c28f1ba95dcb91fe01d6c03d89fb326ad64e8f3cecab3648b536348"
+  }
+}

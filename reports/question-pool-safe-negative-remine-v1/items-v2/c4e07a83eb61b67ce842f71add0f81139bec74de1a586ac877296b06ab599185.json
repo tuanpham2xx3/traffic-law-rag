@@ -1,0 +1,56 @@
+{
+  "id": "authoring-v3-04::source-safe-remine::0",
+  "query_id": "authoring-v3-04",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "authoring-v3-04::source-safe-remine::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích cung cấp nội dung biểu mẫu và chú thích về đề nghị xác nhận, cung cấp thông tin xuất nhập cảnh, hoàn toàn không chứa thông tin về việc sử dụng kinh phí thăm hỏi, hỗ trợ nạn nhân tai nạn giao thông.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến việc thăm hỏi, hỗ trợ nạn nhân hoặc gia đình nạn nhân tử vong trong các vụ tai nạn đặc biệt nghiêm trọng."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không nhắc tới việc hỗ trợ cho nạn nhân bị thương nặng và gia đình nạn nhân tử vong có hoàn cảnh khó khăn."
+      }
+    ]
+  },
+  "packet_sha256": "6518f7d9eff262b5a70c3ee77243cd14db17ace70212e090ceb2873c93da1546",
+  "fact_revision_sha256": "2fab161a284d73a0c0615f04e31ee61b82725b4a01e9f652759fcacce9d71132",
+  "positive_packet_sha256": "e954427a6f2757f928f5891d7cbdfe4823672929720da21f5dc0795aafd7b40b",
+  "candidate_chunk_id": "ND-184-2025-PART1::dieu_28::khoan_7::0427",
+  "candidate_family": "ND-184-2025::dieu_28",
+  "source_group_id": "amendment-doc-group::ND-135-2021",
+  "candidate_body_sha256": "4b75837098d149f827ce81aef2e773f4eb63b9c8f8dad685e35595bbf11fee23",
+  "candidate_visible_sha256": "4b75837098d149f827ce81aef2e773f4eb63b9c8f8dad685e35595bbf11fee23",
+  "source_gate_receipt": {
+    "id": "authoring-v3-04",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": true,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-550-b81e4310ed6476ce",
+    "request_sha256": "cfd74c12c56c8c871013df2f531bb06862e0822b7e80ba9fa52618945425e9f8",
+    "raw_sha256": "e0f00888853f730318b3ea4e026bc68e9010bbefe6b53fa7f056915a91efb92e",
+    "wire_sha256": "0824e50361c261b9699836e1363ea5d6a566f71dba3386a4f5943bf85a762d2f"
+  }
+}

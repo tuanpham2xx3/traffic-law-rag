@@ -1,0 +1,56 @@
+{
+  "id": "authoring-v3-12::source-safe-remine::0",
+  "query_id": "authoring-v3-12",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "authoring-v3-12::source-safe-remine::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về thủ tục hoàn lại khoản thanh toán không đúng quy định cho người tham gia đấu giá, không đề cập đến trách nhiệm thu, quản lý, sử dụng tiền bán hồ sơ hay các điều khoản dẫn chiếu của Luật Đấu giá tài sản.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến trách nhiệm thu, quản lý, sử dụng tiền bán hồ sơ của tổ chức hành nghề đấu giá tài sản."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến khoản 3 Điều 66 và điểm d khoản 2 Điều 78 Luật Đấu giá tài sản."
+      }
+    ]
+  },
+  "packet_sha256": "58a3a3e0cdd6087eae23710fb98098663eeaefa1ac6041cb74842abdf3525239",
+  "fact_revision_sha256": "d9741e1a4f96462c67cfd7ca1f8acb743bfae44f7a38988a7f67f469f576c6a2",
+  "positive_packet_sha256": "4ab67b2e25ed80b737047aed8b5f45036e71f1dc472e5f4e5fbda84a3d90a9db",
+  "candidate_chunk_id": "ND-156-2024::dieu_25::khoan_1::0114",
+  "candidate_family": "ND-156-2024::dieu_25",
+  "source_group_id": "source-doc-group::ND-156-2024",
+  "candidate_body_sha256": "916ad1e9700a913991a6084d30bc1020744357b5876f1b8c867114da36561635",
+  "candidate_visible_sha256": "916ad1e9700a913991a6084d30bc1020744357b5876f1b8c867114da36561635",
+  "source_gate_receipt": {
+    "id": "authoring-v3-12",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": true,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-553-46544ccca725bba5",
+    "request_sha256": "0320e46a0529e279d07c247f0f3b2aeab12bda6d2249f0a07f671719f7132a2f",
+    "raw_sha256": "43aa7c3832d82459b67e5cd06b16e41d886f076dbc7c33d10324b15ca6278325",
+    "wire_sha256": "9ea87e1d27487a0811afafeca91b90ce5697d954b48f4e5ecb70b47358c0a713"
+  }
+}

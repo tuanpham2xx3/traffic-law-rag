@@ -1,0 +1,50 @@
+{
+  "id": "coverage_7b4b19856145726f::source-safe-remine::0",
+  "query_id": "coverage_7b4b19856145726f",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "coverage_7b4b19856145726f::source-safe-remine::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về hình thức trả kết quả cấp/gia hạn Giấy phép vận tải đường bộ quốc tế giữa Việt Nam và Trung Quốc, hoàn toàn không có thông tin về địa điểm xây dựng và mục đích phục vụ của bến xe.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến bến xe, địa điểm xây dựng hay mục đích phục vụ vận tải hành khách công cộng."
+      }
+    ]
+  },
+  "packet_sha256": "a4feb129969c1ebffa9b9434215f896682eb8360bab35b2349e36b89a0a59683",
+  "fact_revision_sha256": "bd5620ad98f20aa53c47045e1f191746046579b2d71c71382bf2415feea8a1a3",
+  "positive_packet_sha256": "71e4aa2186f7a14e82f4aca6d34cf4d25652d09858ec3c03841425fbd0c5191a",
+  "candidate_chunk_id": "ND-218-2026-PART1::dieu_23::khoan_2::0166",
+  "candidate_family": "ND-218-2026::dieu_23",
+  "source_group_id": "amendment-doc-group::ND-144-2025",
+  "candidate_body_sha256": "5939238739d0134f2bb0e548e0a2023c41431bea454b039590e5eba3ca3626d9",
+  "candidate_visible_sha256": "5939238739d0134f2bb0e548e0a2023c41431bea454b039590e5eba3ca3626d9",
+  "source_gate_receipt": {
+    "id": "coverage_7b4b19856145726f",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": false,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-564-e83fedbcca51f9db",
+    "request_sha256": "d1bbdf58d255dba46df9940d382c6bad3efacf0700585c71f14a0ab62812f577",
+    "raw_sha256": "bcea053b20185fc854dc37cd301b29477f5d8c061ff492ecdd363dd0447283ca",
+    "wire_sha256": "e83941437fe5752f2f4394b4b7e28b0a31d117842b0aefa0294b6ebaae58d365"
+  }
+}

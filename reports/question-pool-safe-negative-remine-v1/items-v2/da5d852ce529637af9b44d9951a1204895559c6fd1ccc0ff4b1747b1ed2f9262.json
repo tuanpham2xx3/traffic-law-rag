@@ -1,0 +1,50 @@
+{
+  "id": "coverage_ac77a6f6c0493fc6::source-safe-remine::0",
+  "query_id": "coverage_ac77a6f6c0493fc6",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "coverage_ac77a6f6c0493fc6::source-safe-remine::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về giá trị sử dụng của biển hiệu 'XE Ô TÔ VẬN TẢI KHÁCH DU LỊCH', không đề cập đến việc người lái xe vận chuyển hàng hóa bằng xe ô tô phải mang đủ giấy tờ theo quy định.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không có thông tin về quy định giấy tờ người lái xe phải mang theo khi vận chuyển hàng hóa bằng xe ô tô."
+      }
+    ]
+  },
+  "packet_sha256": "6cc1ef3bb69395599bfbc19d9d924e37d40f031f476b820d04dea9d40dca81c9",
+  "fact_revision_sha256": "db3fe76904a420d8f583e13151cc2d4803bab41959d6519c5e0004485eae9f2c",
+  "positive_packet_sha256": "b7b5f12af7d566df9838322505733e10dbf857e0edf5232316e1b317213ee0a2",
+  "candidate_chunk_id": "ND-158-2024-PART1::dieu_76::khoan_6::0763",
+  "candidate_family": "ND-158-2024::dieu_76",
+  "source_group_id": "amendment-doc-group::ND-144-2025",
+  "candidate_body_sha256": "51927342f3e10cf97caf14ed7b6556ea38e302c32b2b6e2f78bffe40d1c8a679",
+  "candidate_visible_sha256": "51927342f3e10cf97caf14ed7b6556ea38e302c32b2b6e2f78bffe40d1c8a679",
+  "source_gate_receipt": {
+    "id": "coverage_ac77a6f6c0493fc6",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": false,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-567-fc290b4eea66795c",
+    "request_sha256": "67a1453ce68b785855e51d73703da183a35026733bc8798438fd4befa77d9cc3",
+    "raw_sha256": "74d0b98c0a330e147cf1d8026ac0bf5631451c5ee856ca3a48955a0f2821486c",
+    "wire_sha256": "a6fbe6c2fb09fe63ef1bcdea7a8812ffe5f69b35f74a9b21a9cc376d494916e5"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3507,
+    "completion_tokens": 244,
+    "total_tokens": 3751,
+    "completion_tokens_details": {
+      "reasoning_tokens": 427
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "wave-b-09::source-safe-remine-v2::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về việc nộp và quản lý tiền lệ phí thu được vào ngân sách nhà nước, không đề cập đến Nghị định 176, nội dung chi cho an toàn giao thông, hay các nguồn kinh phí từ xử phạt vi phạm giao thông và đấu giá biển số xe.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không nhắc đến Nghị định 176 hay các quy định về lập dự toán, quản lý, nội dung chi cho bảo đảm trật tự, an toàn giao thông."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích chỉ đề cập chung về tổ chức thu nộp lệ phí, hoàn toàn không có thông tin về nguồn kinh phí từ xử phạt vi phạm giao thông đường bộ hay đấu giá biển số xe."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 8.75,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

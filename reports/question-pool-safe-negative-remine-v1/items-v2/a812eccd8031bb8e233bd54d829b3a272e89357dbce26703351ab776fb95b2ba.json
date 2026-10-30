@@ -1,0 +1,50 @@
+{
+  "id": "coverage_de86b3698565d80f::source-safe-remine::0",
+  "query_id": "coverage_de86b3698565d80f",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "coverage_de86b3698565d80f::source-safe-remine::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ đề cập đến thủ tục đề nghị xác nhận, cung cấp thông tin xuất cảnh, nhập cảnh, không chứa bất kỳ thông tin nào về khái niệm hay mục đích của giao thông thông minh.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích hoàn toàn không đề cập đến định nghĩa giao thông thông minh hay mục đích ứng dụng của nó."
+      }
+    ]
+  },
+  "packet_sha256": "67bcc6cba37c6aabde7ae32863051dea19befd113db445ccf89a821f8310e3dc",
+  "fact_revision_sha256": "1c0e15692f37cbb52ad24b76b17efb8cd471eb3fd8c028273d8a3bc5a18ce47c",
+  "positive_packet_sha256": "19a100ff48b8f7629de488767dff6712b13e58e7402b5d04946fe8e64bf6a639",
+  "candidate_chunk_id": "ND-184-2025-PART1::dieu_28::khoan_7::0427",
+  "candidate_family": "ND-184-2025::dieu_28",
+  "source_group_id": "amendment-doc-group::ND-135-2021",
+  "candidate_body_sha256": "4b75837098d149f827ce81aef2e773f4eb63b9c8f8dad685e35595bbf11fee23",
+  "candidate_visible_sha256": "4b75837098d149f827ce81aef2e773f4eb63b9c8f8dad685e35595bbf11fee23",
+  "source_gate_receipt": {
+    "id": "coverage_de86b3698565d80f",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": false,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-568-5413b753848c7e27",
+    "request_sha256": "20e9ac48f60b914d1246a06de8db99e910c2085f8b84a44a36a2660c31eda1bd",
+    "raw_sha256": "b7b86ab8734cdd7892c249f33506d5c5df300748e27cb37dba4ab1aa13187d58",
+    "wire_sha256": "7236051a0f5ece0aa19374832a6d2c7df49a868cb7118e7d32b7261a9fbe6675"
+  }
+}

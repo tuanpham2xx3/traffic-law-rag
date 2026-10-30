@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4640,
+    "completion_tokens": 333,
+    "total_tokens": 4973,
+    "completion_tokens_details": {
+      "reasoning_tokens": 683
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "coverage_1d5a59c816795db8::source-safe-remine::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về việc sử dụng kết quả khảo sát, gia cường công trình đường bộ để phục vụ cấp giấy phép lưu hành xe quá tải trọng, quá khổ giới hạn, không đề cập đến quyền từ chối xếp hàng của người thuê vận tải.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không chứa thông tin về việc người thuê vận tải có quyền từ chối xếp hàng hóa lên phương tiện khi phương tiện không đúng thỏa thuận."
+          }
+        ]
+      },
+      {
+        "id": "coverage_1d5a59c816795db8::source-safe-remine::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về thủ tục gia hạn thời gian lưu hành cho phương tiện của các nước thực hiện Hiệp định GMS, hoàn toàn không liên quan đến quyền của người thuê vận tải đối với việc từ chối xếp hàng.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không đề cập đến quyền từ chối xếp hàng hóa của người thuê vận tải."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 10.5,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

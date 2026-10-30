@@ -1,0 +1,14 @@
+﻿{
+    "schema":  "question-pool-stale-lock-recovery-v1",
+    "path":  "reports/question-pool-semantic-review-v1/.api-reservation.lock",
+    "sha256":  "bf430cabc7499e22d0b1b70414a525eee5798e143e03545f3e8cc3825fda819a",
+    "prior_owner":  {
+                        "pid":  5236,
+                        "owner":  "coverage_execution"
+                    },
+    "owner_process_exists":  false,
+    "provider_runner_processes":  0,
+    "basis":  "PID confirmed absent; worker confirmed no in-flight request; api-575 remains reserved-before-send and is retained in cumulative budget",
+    "recovery":  "remove stale synchronization lock only; no reservation/history deleted",
+    "train_admitted":  false
+}

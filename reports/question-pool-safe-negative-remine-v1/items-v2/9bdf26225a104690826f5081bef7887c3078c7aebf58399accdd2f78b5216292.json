@@ -1,0 +1,50 @@
+{
+  "id": "coverage_7019616b3be6211a::source-safe-remine::1",
+  "query_id": "coverage_7019616b3be6211a",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "coverage_7019616b3be6211a::source-safe-remine::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích đề cập đến hoạt động thí điểm dịch vụ vận chuyển hành khách du lịch bằng xe ô tô và việc chuyển tiếp sang tuyến xe buýt, không chứa thông tin về việc sử dụng xe mô tô, xe gắn máy, xe thô sơ hay quy định kiểm tra điều kiện an toàn trước khi tham gia giao thông.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn hoàn toàn không nhắc đến xe mô tô, xe gắn máy, xe thô sơ hay nghĩa vụ kiểm tra an toàn xe trước khi tham gia giao thông."
+      }
+    ]
+  },
+  "packet_sha256": "1b17e753980a619a52b32f546927f47c6d69c952af12c56fc893919fc1644982",
+  "fact_revision_sha256": "e7877ff9bbc6f974fa87fb891eaeda75c3b67d329f2412e70fa3dae997ee0651",
+  "positive_packet_sha256": "fb8858199d46fa4e0f5239d44cd0d91260497e419d75dc9cd2a3232776d18e3c",
+  "candidate_chunk_id": "ND-158-2024-PART1::dieu_76::khoan_8::0765",
+  "candidate_family": "ND-158-2024::dieu_76",
+  "source_group_id": "amendment-doc-group::ND-144-2025",
+  "candidate_body_sha256": "dd420eb6bf47fc8d8873147411102375817e86c48a8b9a29d90537e0cf02d367",
+  "candidate_visible_sha256": "dd420eb6bf47fc8d8873147411102375817e86c48a8b9a29d90537e0cf02d367",
+  "source_gate_receipt": {
+    "id": "coverage_7019616b3be6211a",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": false,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-562-1b5cbf2ee0b6928a",
+    "request_sha256": "41986616f01e61a78b8b38d1a0ec8ba9821ee47ecebbd3159ac036bc2c5d8a61",
+    "raw_sha256": "78b4e588221fe2645b3fffb83b23606810a6f3891cfd2d794ef95e5b6670c40b",
+    "wire_sha256": "5ad869caf843ccf3f3b8f733a6ed70ae769a8ea4edf63c0c2101b91f7a03de7d"
+  }
+}

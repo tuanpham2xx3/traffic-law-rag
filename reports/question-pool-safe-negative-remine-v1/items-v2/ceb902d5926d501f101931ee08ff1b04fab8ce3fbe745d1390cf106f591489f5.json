@@ -1,0 +1,50 @@
+{
+  "id": "coverage_1d5a59c816795db8::source-safe-remine::1",
+  "query_id": "coverage_1d5a59c816795db8",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "coverage_1d5a59c816795db8::source-safe-remine::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về thủ tục gia hạn thời gian lưu hành cho phương tiện của các nước thực hiện Hiệp định GMS, hoàn toàn không liên quan đến quyền của người thuê vận tải đối với việc từ chối xếp hàng.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến quyền từ chối xếp hàng hóa của người thuê vận tải."
+      }
+    ]
+  },
+  "packet_sha256": "bab938152525a3754b11381e0361c47e3d4e9114a2bb67d310940909a179e826",
+  "fact_revision_sha256": "097906399946c48821db0952748c93833919d73f10d16a6993881999ecc540e9",
+  "positive_packet_sha256": "eb29efbaec86021fe3f576f63f8845dff2ddd46a8fbb4b502137eef9e48ef021",
+  "candidate_chunk_id": "ND-218-2026-PART1::dieu_16::khoan_3::0107",
+  "candidate_family": "ND-218-2026::dieu_16",
+  "source_group_id": "amendment-doc-group::ND-144-2025",
+  "candidate_body_sha256": "6d69b1bd72cababd98bca7afc16156d755d2e9e6dcfeb895ade9e5b4cef8a503",
+  "candidate_visible_sha256": "6d69b1bd72cababd98bca7afc16156d755d2e9e6dcfeb895ade9e5b4cef8a503",
+  "source_gate_receipt": {
+    "id": "coverage_1d5a59c816795db8",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": false,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-559-5dcbbdf7c76e5078",
+    "request_sha256": "5cefd3bbb98a997bd76d22607ed3fd3c661a019fea49f827285e75478005ac0c",
+    "raw_sha256": "64f4cabd789e3dc1be6f2bb430ddc3e3a4719e650196ff462a18e2bc52b01515",
+    "wire_sha256": "acafc468c51b9691e638097d3bca569b136fbd50cac9ea0c6a8c1e9cea235419"
+  }
+}

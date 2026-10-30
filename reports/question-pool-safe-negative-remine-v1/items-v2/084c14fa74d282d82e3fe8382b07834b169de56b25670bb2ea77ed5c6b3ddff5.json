@@ -1,0 +1,50 @@
+{
+  "id": "s500_0338::source-safe-remine::1",
+  "query_id": "s500_0338",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "s500_0338::source-safe-remine::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn đề cập đến chiều cao xếp hàng hóa đối với xe tải thùng hở có mui, hoàn toàn không chứa thông tin về quy định sắp xếp, chằng buộc hàng hóa trên xe máy.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn chỉ quy định về chiều cao xếp hàng trên xe tải thùng hở có mui, không đề cập đến việc sắp xếp, chằng buộc hàng hóa trên xe máy."
+      }
+    ]
+  },
+  "packet_sha256": "2b749dbb0ad3873dc99b2fbb5d5972e858d075e92a4f35f2ff9cf8ae188426a4",
+  "fact_revision_sha256": "60f482d470b9646e5ffe680c189ae539aeb27e2aceb279a9dfd60fd88571d7df",
+  "positive_packet_sha256": "f9b94bbe81c7c691ad4a1cff2009e64149d44116f532a5306ad745270f3bd521",
+  "candidate_chunk_id": "TT-12-2025-BXD-PART1::dieu_16::khoan_1::0099",
+  "candidate_family": "TT-12-2025-BXD::dieu_16",
+  "source_group_id": "amendment-doc-group::TT-12-2025-BXD",
+  "candidate_body_sha256": "40312b3b7f2aec120cd1e1ef24005bb473a6fc8c263101d3b4bcd5687c89a65e",
+  "candidate_visible_sha256": "40312b3b7f2aec120cd1e1ef24005bb473a6fc8c263101d3b4bcd5687c89a65e",
+  "source_gate_receipt": {
+    "id": "s500_0338",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": false,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-577-6a4ad58cfe7879b0",
+    "request_sha256": "b4bf0a32418042b29cc914e10085b525c08a87782e7b39549e2127ca3054f719",
+    "raw_sha256": "a5366842ac60b6693259177fa8ff18d632b8aaefd193239188c4a2b99d119bc4",
+    "wire_sha256": "b4209d11125c423b22d5f51b807c3b3578a68b9c1268bd8533f6307eb606a859"
+  }
+}

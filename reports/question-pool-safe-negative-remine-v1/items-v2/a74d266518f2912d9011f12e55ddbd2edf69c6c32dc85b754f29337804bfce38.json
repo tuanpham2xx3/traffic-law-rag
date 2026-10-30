@@ -1,0 +1,50 @@
+{
+  "id": "s500_0441::source-safe-remine::0",
+  "query_id": "s500_0441",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "s500_0441::source-safe-remine::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn chỉ đề cập đến thông tin, dữ liệu thu thập từ thiết bị giám sát hành trình của các loại xe ô tô, hoàn toàn không liên quan đến nguồn tài chính phục vụ công tác đầu tư, xây dựng, quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn không chứa thông tin về nguồn tài chính cũng như các quy định pháp luật điều chỉnh nguồn tài chính cho kết cấu hạ tầng đường bộ."
+      }
+    ]
+  },
+  "packet_sha256": "de0ca674c5d53c4f46b81461f05aa41512dc2031673488e17dd0877f9e01b091",
+  "fact_revision_sha256": "7102ae97b06f06797ad4574e59354ac2bfc1f89eb28d5fa6d4ebc40568e72005",
+  "positive_packet_sha256": "efe1cfe7ebf8368a508ba5ae4de0210ab069cb1fc697acf8f33f11f85044e2d2",
+  "candidate_chunk_id": "ND-184-2025-PART1::dieu_27::khoan_5::0366",
+  "candidate_family": "ND-184-2025::dieu_27",
+  "source_group_id": "amendment-doc-group::ND-135-2021",
+  "candidate_body_sha256": "8099268072049cb95df9a65dddba51f93164bcb8162f41dcb2c1ea90c4b711f9",
+  "candidate_visible_sha256": "8099268072049cb95df9a65dddba51f93164bcb8162f41dcb2c1ea90c4b711f9",
+  "source_gate_receipt": {
+    "id": "s500_0441",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": false,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-579-0bcec7ce03632508",
+    "request_sha256": "043008ed6dd75c628fa6ae9b8d4de4ee3d1122a975b856f87a91049eacb7a1f2",
+    "raw_sha256": "644b8b9c5b158e9c6c3e98d5f263d348fb8a872b0fcff09808d7c3fec67373c3",
+    "wire_sha256": "c89561d0de202d3b372718dc8042051ec1405bf23be822720d2f07b139504bf7"
+  }
+}

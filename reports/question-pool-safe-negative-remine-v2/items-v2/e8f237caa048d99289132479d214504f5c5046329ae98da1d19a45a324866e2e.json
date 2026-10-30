@@ -1,0 +1,50 @@
+{
+  "id": "coverage_ed5e74e476b02bd8::source-safe-remine-v2::2",
+  "query_id": "coverage_ed5e74e476b02bd8",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "coverage_ed5e74e476b02bd8::source-safe-remine-v2::2",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về thông tin, dữ liệu thu thập từ thiết bị giám sát hành trình, hoàn toàn không chứa thông tin về việc giáo dục trật tự an toàn giao thông đường bộ cho các đối tượng trong cơ sở giáo dục.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến các cơ sở giáo dục mầm non, phổ thông, nghề nghiệp hay việc giáo dục kiến thức pháp luật giao thông đường bộ cho học sinh, trẻ em."
+      }
+    ]
+  },
+  "packet_sha256": "2a07d3032246e7444087838666c787d1b15f82181ce547a154d1514d37a6c89b",
+  "fact_revision_sha256": "70cf877630b0090fab1978a64ab0f07c987de5999d0500183f52354a94f628e2",
+  "positive_packet_sha256": "f7d702be5abfd81f51eca3385598d6e2d991ff1de568556f21543ca57370448f",
+  "candidate_chunk_id": "ND-184-2025-PART1::dieu_27::khoan_5::0366",
+  "candidate_family": "ND-184-2025::dieu_27",
+  "source_group_id": "amendment-doc-group::ND-135-2021",
+  "candidate_body_sha256": "8099268072049cb95df9a65dddba51f93164bcb8162f41dcb2c1ea90c4b711f9",
+  "candidate_visible_sha256": "8099268072049cb95df9a65dddba51f93164bcb8162f41dcb2c1ea90c4b711f9",
+  "source_gate_receipt": {
+    "id": "coverage_ed5e74e476b02bd8",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": false,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-595-a10fded06c8fbbb3",
+    "request_sha256": "6459467dde516d19898522bd5d22895ca760311318f4038ef8b682e76fa8bc20",
+    "raw_sha256": "3cd99196e9a71e098819fb159283369c71283f344a366f9e5589f58d3b2a7246",
+    "wire_sha256": "eb6c2ac03dbb936d45469ffae7e9f264e73cb386c105e0f33bd45bcd72409b4d"
+  }
+}

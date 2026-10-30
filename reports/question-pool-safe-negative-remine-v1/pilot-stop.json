@@ -1,0 +1,23 @@
+{
+  "schema": "question-pool-safe-negative-remine-stop-v1",
+  "reason": "STOP_ROUTE_FAILURE_NO_WIRE",
+  "attempted_requests": 1,
+  "attempted_candidates": 2,
+  "unattempted_pilot_queries": [
+    "authoring-wave-11"
+  ],
+  "first_pilot_candidate_ids": [
+    "authoring-wave-09::source-safe-remine::0",
+    "authoring-wave-09::source-safe-remine::1"
+  ],
+  "labels_for_failed_request": "unlabeled; no semantic verdict",
+  "error": "AssertionError:model_route_unverified:[Errno 2] No such file or directory: 'C:\\\\PROJECT\\\\GP\\\\reports\\\\question-pool-semantic-review-v1\\\\safe-negative-remine-v1\\\\raw\\\\api-548-0e3d658f976cafec.wire.json'",
+  "request_receipt": "reports\\question-pool-semantic-review-v1\\safe-negative-remine-v1\\raw\\api-548-0e3d658f976cafec.request.json",
+  "request_sha256": "1bfc6072914642344b04e5ac585b653afbc908c6c97651506260ad7e96e93b1a",
+  "raw_receipt": "reports\\question-pool-semantic-review-v1\\safe-negative-remine-v1\\raw\\api-548-0e3d658f976cafec.json",
+  "raw_sha256": "04b8b2e6fcc0870d1c5c7ccfa43cc9783f14e25c3b9363841ed11737a464a679",
+  "wire_receipt_absent": true,
+  "retry_sent": false,
+  "bulk_sent": false,
+  "train_admitted": false
+}

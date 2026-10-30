@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4882,
+    "completion_tokens": 370,
+    "total_tokens": 5252,
+    "completion_tokens_details": {
+      "reasoning_tokens": 914
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0405::source-safe-remine::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về hoạt động thí điểm dịch vụ vận chuyển hành khách du lịch bằng xe buýt thoáng nóc và cấp phù hiệu xe buýt, hoàn toàn không đề cập đến việc cung cấp thông tin tình hình giao thông hay sự cố công trình của đơn vị bảo trì đường cao tốc.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không có thông tin về việc cung cấp thông tin cho trung tâm quản lý điều hành giao thông, Cảnh sát giao thông hoặc người quản lý, sử dụng đường cao tốc."
+          }
+        ]
+      },
+      {
+        "id": "s500_0416::source-safe-remine::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về việc thu thập, kết nối và chia sẻ dữ liệu từ thiết bị giám sát hành trình của phương tiện giao thông, không nêu nguyên tắc bảo đảm trật tự, an toàn, thông suốt nhằm phòng ngừa các vấn đề vi phạm pháp luật, tai nạn giao thông hay ùn tắc giao thông.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không đề cập đến mục đích phòng ngừa vi phạm pháp luật về trật tự, an toàn giao thông đường bộ, tai nạn giao thông đường bộ và ùn tắc giao thông."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 12.44,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

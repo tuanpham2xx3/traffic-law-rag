@@ -630,3 +630,91 @@ TRAIN chunks inside SourceGate, not from source-family metadata alone. Current
 deficit sum75 across49 queries; batch2 allows up to38 calls, within remaining52
 request budget if a fresh actual reservation preflight fits. A pilot plus strict
 source/token/zero-fact checks is required. No new query generation.
+
+## Checkpoint: source-safe negative re-mine (2026-10-30)
+
+The local 9router gateway was absent. Starting through the tray dropped the
+`--host` argument and rebound to `0.0.0.0`; that process was stopped. The gateway
+used for this run was started from `app/custom-server.js` with
+`HOSTNAME=127.0.0.1`, verified by `/v1/models`=200 and a `127.0.0.1` listener.
+No provider request was sent before health passed.
+
+The first worker sender masked a transport failure by expecting a missing wire
+file. An immutable route v2 helper and regression test were added. Diagnostic
+request `api-549-68a05294d2e9aa06` passed request/raw/wire hashes, actual alias
+`gemini-3.8-flash-n`, `finish_reason=stop`, schema and source gates. Codex
+independently confirmed it as a strict zero-fact negative. `api-548` remains a
+failed/no-wire receipt without a proven provider cause; do not call it quota
+exhaustion.
+
+The continuation reviewed 74 distinct candidate packets. Current dispositions:
+69 strict negatives, one model-positive that root dispositioned as partial, one
+further partial from a bounded timeout recovery, and three unlabeled (two
+duplicate JSON keys in `api-581`; one timeout candidate `wave-b-10` after
+`api-586`). Request `api-575` has no raw/wire and an unknown provider outcome;
+retain its 13,214-token reservation. `api-576` was a new request ID for the
+same candidate pair and succeeded; do not infer the exact outcome of `api-575`
+from its static `reserved_before_send` field.
+
+Codex independently replayed hashes, wire alias, finish reason, strict
+adjudicator and exact current source/SourceGate bindings for all 74 packets and
+the bounded `api-587` recovery. The repeated `wave-b-09` is explicitly linked
+to `api-586` as a recovery attempt, not a second dataset row. Root audit:
+`reports/question-pool-safe-negative-remine-v1/root-final-audit-v2.json`.
+No TRAIN admission was made.
+
+The prior ledger had 89/138 queries with at least two negatives. Adding 70
+verified negatives (including the separately root-reviewed diagnostic) raises
+this to 133/138. Five queries each still lack one verified negative:
+`coverage_ed5e74e476b02bd8`, `s500_0454`, `s500_0458`, `wave-b-09`, and
+`wave-b-10`. The two `api-581` candidates were not retried. The three
+unresolved candidate rows are not negatives. Root marked the model-positive
+case `partial`: the passage names vocational education institutions but does
+not explicitly identify learners there. Keep it out of both positive and
+negative roles.
+
+Next: fresh preflight under the shared lock; retry the two `api-581` candidates
+as single-candidate packets; mine three new exact-source-gated candidates for
+the `coverage_ed5e...`, `wave-b-09`, and `wave-b-10` deficits. Preserve old
+receipts, validate each new wire/hash/schema/quote/source and checkpoint before
+the next send. Rebuild the per-query ledger after all dispositions are known.
+Target: 138/138 queries with two verified negatives. If a row remains below
+two after bounded attempts, leave it blocked. Risk coverage still has 600
+unreviewed units and is separately blocked by provider latency; do not claim
+TRAIN-ready.
+
+
+## Checkpoint: source-safe negative re-mine closed (2026-10-30)
+
+The bounded source-safe negative re-mine reached its target. The immutable ledger
+derivative is `reports/question-pool-current-label-ledger-v2/`: 138/138 source-
+eligible questions now have at least two distinct current negative passages;
+the inventory contains 300 unique negative passages, up from 225. The derivative
+adds exactly 75 audited negatives (70 from the prior audited continuation and 5
+new root-adjudicated candidates). The old v1 ledger and its blocked/source/split/
+Gold/controller/train dispositions remain unchanged. `train_admitted` and
+`controller_admission` are false throughout.
+
+Root independently checked the five new negatives against the exact query/facts,
+visible passage, source file and current SourceGate mapping. The Gemini wire alias
+was `gemini-3.8-flash-n`, with complete `stop` responses and valid schema. Two
+other candidates were partial and one was positive; none entered the negative
+ledger. `api-592` remains a request-only unknown outcome with its 11,020-token
+reservation retained and no label. Root evidence: `reports/question-pool-safe-
+negative-remine-v2/root-semantic-review-v1.json`; aggregate audit:
+`reports/question-pool-safe-negative-remine-v2/root-final-audit-v3.json`.
+The ledger SHA256 is `fe4d9fd5c43bd55ea675c3417416a3effbcb7427b6272d2042cce17f1a9fcbbc`;
+the manifest SHA256 is `be477aed88acf3d37a632b5e876b1b123442762905226271d1143fed85fb9ff1`.
+
+The run used 598/600 request slots and 10,917,414/15,000,000 reserved tokens;
+the eight persisted responses report 33,464 actual tokens. Focused regression
+suite: 100 passed. Graphify update completed (21,990 nodes, 70,663 edges, 692
+communities).
+
+This closes only the negative-minimum checkpoint. The separate coverage gate is
+still `STOP_NOT_MET_PROVIDER_LATENCY`: 13/613 semantic units supported, 600
+unreviewed across 546 bodies; all 613 remain excluded from promotion. No TRAIN
+readiness or controller PASS is claimed. Next: keep this ledger frozen; resume
+coverage work only after a fresh latency/call-budget plan with a successful small
+pilot, then independently audit all completed receipts before moving to
+question-set split/validation/test and training readiness.

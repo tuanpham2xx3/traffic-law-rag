@@ -1,0 +1,50 @@
+{
+  "id": "s500_0152::source-safe-remine::1",
+  "query_id": "s500_0152",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "s500_0152::source-safe-remine::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về trách nhiệm của doanh nghiệp bảo hiểm khi nhận được thông báo về tai nạn, không đề cập đến nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ hay các nguy cơ cần phòng ngừa theo yêu cầu.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích hoàn toàn không đề cập đến nguyên tắc phòng ngừa vi phạm pháp luật về trật tự, an toàn giao thông đường bộ, tai nạn giao thông hay ùn tắc giao thông."
+      }
+    ]
+  },
+  "packet_sha256": "ccd58598fa4eb1a88ea60f5b02968444e58b021672a9e21abcbb3cbeb8d3a1b5",
+  "fact_revision_sha256": "36d8e37818cedef21f68cb440a2d4bb103eaced487290f483ce730acb9ab80dd",
+  "positive_packet_sha256": "dd771b6de04879f1af8989fb1645c2f28db076b74b9d5dfa2d233c5af2916ee8",
+  "candidate_chunk_id": "ND-67-2023::dieu_12::khoan_2::0081",
+  "candidate_family": "ND-67-2023::dieu_12",
+  "source_group_id": "amendment-doc-group::ND-105-2025",
+  "candidate_body_sha256": "d322e657798a526d5220c0b48b0251cf2c6afb5cc43ada2f8006c9ff6b26602a",
+  "candidate_visible_sha256": "d322e657798a526d5220c0b48b0251cf2c6afb5cc43ada2f8006c9ff6b26602a",
+  "source_gate_receipt": {
+    "id": "s500_0152",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": false,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-571-e27c4638d9923481",
+    "request_sha256": "306da1c694130d204a01a5405a0f4a62aef4cc6b1d7bdd44c8a662e8b935357d",
+    "raw_sha256": "76ad1bc4e1e9caeaaf965077ebcf1d50c9e9c68a1d583af0fedf02a557f91379",
+    "wire_sha256": "fae8242b7bfed3f2221be4b4379ded4013ebc720f7e12104322139d764ade917"
+  }
+}

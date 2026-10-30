@@ -1,0 +1,87 @@
+{
+  "schema": "question-pool-safe-negative-remine-root-audit-v3",
+  "reviewer": "Codex root",
+  "status": "PASS_NEGATIVE_MINIMUM_138_OF_138",
+  "source_safe_negative_remining": {
+    "baseline_queries_with_two_or_more": 89,
+    "query_count": 138,
+    "baseline_unique_negative_passages": 225,
+    "added_from_previous_audited_run": 70,
+    "added_in_current_run": 5,
+    "final_unique_negative_passages": 300,
+    "queries_with_two_or_more_after": 138,
+    "previously_deficient_query_ids_now_closed": [
+      "coverage_ed5e74e476b02bd8",
+      "s500_0454",
+      "s500_0458",
+      "wave-b-09",
+      "wave-b-10"
+    ],
+    "root_checked_current_negatives": [
+      "s500_0454::source-safe-remine::1",
+      "s500_0458::source-safe-remine::0",
+      "coverage_ed5e74e476b02bd8::source-safe-remine-v2::2",
+      "wave-b-09::source-safe-remine-v2::2",
+      "wave-b-10::source-safe-remine-v2::2"
+    ],
+    "new_model_output_dispositions": {
+      "negative": 5,
+      "partial": 2,
+      "positive": 1
+    },
+    "api592": "request-only, provider outcome unknown; excluded from labels; reservation retained",
+    "api592_request_sha256": "0771d8ba7c6a4080d4f5e2ef71e5131ede192c3501bb2a0340a6c90f129e2f52",
+    "api592_reserved_tokens": 11020,
+    "root_semantic_review": "reports/question-pool-safe-negative-remine-v2/root-semantic-review-v1.json",
+    "root_semantic_review_sha256": "08b787924622cc04cf679414ec2d6ef9952fd67ca3208306c58586741b5ad8e8",
+    "ledger": "reports/question-pool-current-label-ledger-v2/per-question-ledger.jsonl",
+    "ledger_sha256": "fe4d9fd5c43bd55ea675c3417416a3effbcb7427b6272d2042cce17f1a9fcbbc",
+    "ledger_manifest": "reports/question-pool-current-label-ledger-v2/manifest-v1.json",
+    "ledger_manifest_sha256": "be477aed88acf3d37a632b5e876b1b123442762905226271d1143fed85fb9ff1",
+    "independent_readonly_replay": "PASS; all input paths/hashes, 138 query IDs, 75 additions, protected baseline fields, and train/admission flags verified",
+    "train_admitted": false,
+    "controller_admission": false
+  },
+  "provider": {
+    "requested_route": "ag/gemini-3.8-flash-high",
+    "verified_wire_alias": "gemini-3.8-flash-n",
+    "successful_new_responses": 8,
+    "new_response_labels": {
+      "negative": 5,
+      "partial": 2,
+      "positive": 1
+    },
+    "actual_usage_tokens_for_successful_new_responses": 33464,
+    "cumulative_request_count": 598,
+    "request_limit_for_this_negative_remine": 600,
+    "cumulative_reserved_tokens": 10917414,
+    "reservation_limit": 15000000,
+    "remaining_request_slots": 2,
+    "api592_reservation_included": true
+  },
+  "remaining_plan_gate": {
+    "coverage_units_total": 613,
+    "semantic_supported": 13,
+    "unreviewed_units": 600,
+    "unreviewed_bodies": 546,
+    "all_coverage_units_excluded_from_dataset_promotion": true,
+    "status": "STOP_NOT_MET_PROVIDER_LATENCY",
+    "train_admitted": false
+  },
+  "tests": {
+    "command": "py -3 -m pytest --confcutdir=tests tests/test_question_pool_admission_guard.py tests/test_question_pool_risk_gate_receipts.py tests/test_question_pool_legacy_cli_guard.py tests/test_question_pool_worker_route.py tests/test_question_pool_coverage_receipt_ledger.py tests/test_question_pool_worker_route_v2.py tests/test_question_pool_negative_checkpoint.py -q",
+    "result": "100 passed in 19.16s"
+  },
+  "graphify_update": "completed; 21,990 nodes, 70,663 edges, 692 communities; SQL parser optional dependency warning only",
+  "input_hashes": {
+    "previous_root_audit": "9052d4b9370cbbae849d61b4ca03cd951806db0cb8f3dd5e4a5965a561a98753",
+    "current_ledger_manifest": "be477aed88acf3d37a632b5e876b1b123442762905226271d1143fed85fb9ff1",
+    "root_semantic_review": "08b787924622cc04cf679414ec2d6ef9952fd67ca3208306c58586741b5ad8e8",
+    "current_attempts_v1": "c12e2021cd885bf19a83c7a70713756b6436232ef176d7cf9a76edb48980ca0f",
+    "current_attempts_v2": "82c0112661af2d73ae8c47f044324a92eeb53dc97c9db2f6cae2be5208175afe",
+    "current_results_v1": "c12e2021cd885bf19a83c7a70713756b6436232ef176d7cf9a76edb48980ca0f",
+    "current_results_v2": "82c0112661af2d73ae8c47f044324a92eeb53dc97c9db2f6cae2be5208175afe",
+    "root_candidate_audit": "a19c7b7d16aa31b98e6af3d842c1a7323c304e835f1e9d3353a1a08311caf784",
+    "root_selected_preflight": "c24ec6036f831352c466af779abacaf601b4b6878742b85ca539c0f65c5c8399"
+  }
+}

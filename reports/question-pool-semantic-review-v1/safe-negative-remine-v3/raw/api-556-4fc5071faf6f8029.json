@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4562,
+    "completion_tokens": 354,
+    "total_tokens": 4916,
+    "completion_tokens_details": {
+      "reasoning_tokens": 537
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "authoring-wave-09::source-safe-remine::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ định nghĩa khái niệm tiền trúng đấu giá, không đề cập đến trường hợp người trúng đấu giá qua đời hay điều kiện hủy kết quả đấu giá biển số xe.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không có thông tin về việc hủy kết quả khi người trúng đấu giá qua đời trong thời hạn 30 ngày."
+          }
+        ]
+      },
+      {
+        "id": "authoring-wave-11::source-safe-remine::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích liên quan đến thủ tục đề nghị xác nhận, cung cấp thông tin xuất cảnh, nhập cảnh, không liên quan đến thủ tục xin gia hạn thời hạn đăng ký xe trúng đấu giá khi gặp sự kiện bất khả kháng.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích hoàn toàn không đề cập đến việc gửi đơn đề nghị gia hạn đăng ký xe qua Hệ thống quản lý đấu giá biển số xe của Bộ Công an."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không đề cập đến việc gửi bản chính tài liệu chứng minh về Bộ Công an qua Cục Cảnh sát giao thông."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 16.56,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

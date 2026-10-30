@@ -1,0 +1,56 @@
+{
+  "id": "s500_0454::source-safe-remine::0",
+  "query_id": "s500_0454",
+  "label": "negative",
+  "schema_valid": true,
+  "verified_negative": true,
+  "verdict": {
+    "id": "s500_0454::source-safe-remine::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích đề cập đến biểu mẫu đề nghị xác nhận, cung cấp thông tin xuất cảnh, nhập cảnh, không chứa thông tin về trách nhiệm của người gây tai nạn giao thông tại hiện trường.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến việc người gây tai nạn giao thông phải ở lại hiện trường hoặc các trường hợp ngoại lệ rời đi."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến địa điểm trình báo khi rời khỏi hiện trường tai nạn giao thông."
+      }
+    ]
+  },
+  "packet_sha256": "4f8f6d853974a5abbafb4c1c3368a008b0ea2cd2a4d3b7374de2b429d6aeb9db",
+  "fact_revision_sha256": "b08b9c16b54844bfd585c2ec9b93c5d564893b1c19e94c9dd1d39e3f0029db0c",
+  "positive_packet_sha256": "c8bdcac5d92fa5e7475f70af10a8f1f3ba740fd409aa509587397f4af7e26e0c",
+  "candidate_chunk_id": "ND-184-2025-PART1::dieu_28::khoan_7::0427",
+  "candidate_family": "ND-184-2025::dieu_28",
+  "source_group_id": "amendment-doc-group::ND-135-2021",
+  "candidate_body_sha256": "4b75837098d149f827ce81aef2e773f4eb63b9c8f8dad685e35595bbf11fee23",
+  "candidate_visible_sha256": "4b75837098d149f827ce81aef2e773f4eb63b9c8f8dad685e35595bbf11fee23",
+  "source_gate_receipt": {
+    "id": "s500_0454",
+    "role": "negative",
+    "source_prerequisite_pass": true,
+    "source_block_ledger_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "eligible_source_inventory_sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "current_exact_witness_train_admitted": false,
+    "independent_admission_contract_required": true,
+    "registry_inputs_rehashed": 208,
+    "train_admitted": false,
+    "label_token_split_final_gate_pass": false
+  },
+  "receipt_hashes": {
+    "request_id": "api-580-ee087f28c40993c5",
+    "request_sha256": "eeeb7d53ed11a14c5b922f98052dfe55fae9d1638abe7b68c40e97686abbee91",
+    "raw_sha256": "b8e50f483f38062fa7494efc4d23c44b897490a00c848e210cb51efed532953e",
+    "wire_sha256": "eabf5954daee61f52731e604779e2ffa65258713cd6e10a3e7fc10aaf91f5f1b"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "question-pool-negative-checkpoint-regression-result-v1",
+  "command": "py -m pytest tests/test_question_pool_negative_checkpoint.py -q",
+  "exit_code": 0,
+  "result": "1 passed in 3.20s",
+  "test_sha256": "e26622780628cf03391f3b27b2483cffc2cae69460c460d2be5671b66f847074",
+  "checkpoint_module_sha256": "314ae56031e05d94ce50acf1c79a9b8fb1fd48fef93268af4c6e83d49b1f83fa",
+  "covers": [
+    "duplicate JSON key rejected by strict parser",
+    "both failed candidate IDs persisted as unlabeled",
+    "batch receipt persisted before next-send callback inspection"
+  ],
+  "train_admitted": false
+}

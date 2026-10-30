@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5167,
+    "completion_tokens": 395,
+    "total_tokens": 5562,
+    "completion_tokens_details": {
+      "reasoning_tokens": 970
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0441::source-safe-remine::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ quy định về việc phân bổ, quản lý, sử dụng và quyết toán kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ theo Luật Ngân sách nhà nước, hoàn toàn không đề cập đến nguồn tài chính phục vụ công tác đầu tư, xây dựng, quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không quy định các căn cứ pháp luật về nguồn tài chính cho đầu tư, xây dựng, quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ."
+          }
+        ]
+      },
+      {
+        "id": "s500_0454::source-safe-remine::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích đề cập đến biểu mẫu đề nghị xác nhận, cung cấp thông tin xuất cảnh, nhập cảnh, không chứa thông tin về trách nhiệm của người gây tai nạn giao thông tại hiện trường.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không đề cập đến việc người gây tai nạn giao thông phải ở lại hiện trường hoặc các trường hợp ngoại lệ rời đi."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không đề cập đến địa điểm trình báo khi rời khỏi hiện trường tai nạn giao thông."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 12.83,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

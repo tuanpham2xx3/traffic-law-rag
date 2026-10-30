@@ -1,0 +1,65 @@
+{
+  "schema": "question-pool-safe-negative-remine-batch6-preflight-v1",
+  "scope": "only untouched wave-b-11 and wave-b-12; api581 retry packets projected but not sent",
+  "current_request_count": 588,
+  "current_reserved_tokens": 10803567,
+  "planned_calls_including_future_api581_retries": 3,
+  "planned_reserved_tokens_including_future_api581_retries": 36847,
+  "projected_request_count": 591,
+  "projected_reserved_tokens": 10840414,
+  "request_limit": 600,
+  "reservation_limit": 15000000,
+  "fits": true,
+  "route_config": {
+    "model": "ag/gemini-3.8-flash-high",
+    "actual_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "timeout_seconds": 90
+  },
+  "prompt_hashes": [
+    {
+      "candidate_ids": [
+        "wave-b-11::source-safe-remine::0",
+        "wave-b-12::source-safe-remine::0"
+      ],
+      "prompt_sha256": "21240dc8e27e7ecd51b783f5154a94512055b9a8c620fe01c4cd88cca3e64d33",
+      "prompt_bytes": 5666,
+      "reservation": 13690
+    }
+  ],
+  "future_single_retry_prompts": [
+    {
+      "candidate_id": "s500_0454::source-safe-remine::1",
+      "prompt_sha256": "24ac1d73bf401b5a27fb32bd04cd27e410f887c0cd5ba94dfd787052c3b8e7ca",
+      "prompt_bytes": 3704,
+      "reservation": 11728
+    },
+    {
+      "candidate_id": "s500_0458::source-safe-remine::0",
+      "prompt_sha256": "0298b19336a214e684ea109bf5c58d4a923704d73ba4be5c64cb0df9b346406d",
+      "prompt_bytes": 3405,
+      "reservation": 11429
+    }
+  ],
+  "input_hashes": {
+    "runner": "c2f7c2834805a81758fac1b9d61711b874224f40556e1be0e7a995e257b2efb6",
+    "results": "5bae64ea3c1858dc56c8708a63d78fb03e713f2cfdc4cf0539b154f0c8b9537d",
+    "checkpoint": "64acb62008a674b41ad9769e751c065bd461d7195360b89b25fb30c32df40b59",
+    "api586_raw": "5be1d495db47ac3c9c77398bb449bdf73a72b89762a2fd910b5048361fd89c42",
+    "api587_recovery": "ec6305cd1b8306c26801316d1dde0f93c8e84ec41018e8089e3d6845bc7954eb",
+    "sourcegate": "c4cabf4327af8452be386e1d7bcb0940f9f58aa11e7aae35f84a57c2ce667d11",
+    "route_v2": "776367e2b0af0c6f0163d47e6878489aab59bc1c43b2b1dbbabfe548a5d0df52",
+    "checkpoint_module": "314ae56031e05d94ce50acf1c79a9b8fb1fd48fef93268af4c6e83d49b1f83fa"
+  },
+  "candidate_ids": [
+    "wave-b-11::source-safe-remine::0",
+    "wave-b-12::source-safe-remine::0"
+  ],
+  "api586_timeout_ids_unlabeled": [
+    "wave-b-09::source-safe-remine::0",
+    "wave-b-10::source-safe-remine::0"
+  ],
+  "api587_partial_id": "wave-b-09::source-safe-remine::0",
+  "train_admitted": false
+}

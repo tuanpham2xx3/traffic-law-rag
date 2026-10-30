@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-ab3kau-hBKu_vr0Pv_mXgQU",
+  "object": "chat.completion",
+  "created": 1793375603,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"verdicts\":[{\"id\":\"s500_0454::source-safe-remine::1\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"Đoạn trích quy định về việc phân bổ, quản lý, sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ, không chứa thông tin về trách nhiệm của người điều khiển phương tiện khi gây tai nạn giao thông.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"Đoạn trích không đề cập đến việc người gây tai nạn phải ở lại hiện trường hoặc các trường hợp ngoại lệ rời khỏi hiện trường.\",\"quotes\":[]},{\"fact_index\":1,\"support\":\"none\",\"quotes\":[],\"reason\":\"Đoạn trích không đề cập đến nơi người gây tai nạn phải đến trình báo khi rời hiện trường.\",\"quotes\":[]}]},{\"id\":\"s500_0458::source-safe-remine::0\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"Đoạn trích chỉ liệt kê các trường thông tin về người điều khiển xe cơ giới, xe máy chuyên dùng, hoàn toàn không đề cập đến cơ quan có thẩm quyền quy định tiêu chuẩn giáo viên dạy lái xe hay cấp phép đào tạo lái xe.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"Đoạn trích không có thông tin về việc Chính phủ hay bất kỳ cơ quan nào quy định tiêu chuẩn giáo viên dạy lái xe và cấp giấy phép đào tạo lái xe.\",\"quotes\":[]}]}]}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4837,
+    "completion_tokens": 384,
+    "total_tokens": 5221,
+    "completion_tokens_details": {
+      "reasoning_tokens": 833
+    }
+  }
+}

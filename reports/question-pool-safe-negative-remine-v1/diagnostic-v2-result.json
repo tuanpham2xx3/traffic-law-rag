@@ -1,0 +1,62 @@
+{
+  "schema": "question-pool-safe-negative-remine-diagnostic-v2",
+  "request_id": "api-549-68a05294d2e9aa06",
+  "candidate_id": "authoring-wave-09::source-safe-remine::0",
+  "query_id": "authoring-wave-09",
+  "candidate_source": {
+    "chunk_id": "ND-156-2024::dieu_18::khoan_1::0084",
+    "family": "ND-156-2024::dieu_18",
+    "source_group_id": "source-doc-group::ND-156-2024",
+    "split": "train",
+    "train_admitted": true,
+    "source_body_sha256": "d29a008b38b82e35ce0123e564346d3cab4a9cadaf05220ab6312f18bc1231ac",
+    "visible_sha256": "d29a008b38b82e35ce0123e564346d3cab4a9cadaf05220ab6312f18bc1231ac"
+  },
+  "fact_revision_sha256": "0d875df7b8310144d5970f9d51c72ab45940ecffbc6145dd8ed1f6f7a71c03f0",
+  "positive_packet_sha256": "490cba083f551bbc7f0ee779c152e29d9876a39da4dd9fd6ba67f4f4da28d402",
+  "request_path": "reports\\question-pool-semantic-review-v1\\safe-negative-remine-v2\\raw\\api-549-68a05294d2e9aa06.request.json",
+  "request_sha256": "509e5a0a8aaf2b8faa9aa59cf99fa2803576864ac4ba62ca47e170744e728790",
+  "raw_path": "reports\\question-pool-semantic-review-v1\\safe-negative-remine-v2\\raw\\api-549-68a05294d2e9aa06.json",
+  "raw_sha256": "3760477ad71812bfe5a59bb756f96573d44cd1d7d01645e75e23a6c6dc156589",
+  "wire_path": "reports\\question-pool-semantic-review-v1\\safe-negative-remine-v2\\raw\\api-549-68a05294d2e9aa06.wire.json",
+  "wire_sha256": "b88939fb36225c23e46575f8864277b5245862e8ee9c90d07a1dafd8fc98bdd8",
+  "raw_ok": true,
+  "raw_error": null,
+  "raw_detail": null,
+  "actual_model": "gemini-3.8-flash-n",
+  "usage": {
+    "prompt_tokens": 3404,
+    "completion_tokens": 167,
+    "total_tokens": 3571,
+    "completion_tokens_details": {
+      "reasoning_tokens": 381
+    }
+  },
+  "finish_reason": "stop",
+  "schema_valid": true,
+  "label": "negative",
+  "verified_negative": true,
+  "train_admitted": false,
+  "verdict": {
+    "id": "authoring-wave-09::source-safe-remine::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn chỉ đề cập đến việc Bộ Công an gửi văn bản điện tử Thông báo kết quả trúng đấu giá biển số xe cho người trúng đấu giá, hoàn toàn không chứa thông tin về việc người trúng đấu giá chết hay trường hợp kết quả đấu giá bị hủy.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn không nhắc tới việc người trúng đấu giá qua đời hay điều kiện hủy kết quả đấu giá trong thời hạn 30 ngày."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

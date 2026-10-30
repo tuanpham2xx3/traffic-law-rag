@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4745,
+    "completion_tokens": 335,
+    "total_tokens": 5080,
+    "completion_tokens_details": {
+      "reasoning_tokens": 941
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "wave-b-05::source-safe-remine::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ đề cập đến việc lập dự toán, quản lý, sử dụng và quyết toán kinh phí thu từ xử phạt vi phạm hành chính và đấu giá biển số xe, hoàn toàn không nêu loại biển số xe nào được đưa ra đấu giá.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn văn bản không chứa thông tin về các loại biển số xe (ô tô, mô tô, xe gắn máy) được đưa ra đấu giá."
+          }
+        ]
+      },
+      {
+        "id": "wave-b-08::source-safe-remine::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về việc tổ chức đấu giá thông báo kế hoạch tổ chức đấu giá và danh sách biển số xe, không đề cập đến thông báo lựa chọn tổ chức hành nghề đấu giá tài sản cũng như việc đăng tải trên Cổng thông tin điện tử Bộ Công an.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn văn bản không nói về thông báo lựa chọn tổ chức hành nghề đấu giá tài sản trên Cổng Đấu giá tài sản quốc gia và Cổng thông tin điện tử Bộ Công an."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 13.44,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-QMDkaof9OMTu2roP3LPtwQY",
+  "object": "chat.completion",
+  "created": 1793376337,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"verdicts\":[{\"id\":\"wave-b-11::source-safe-remine::0\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"Đoạn trích chỉ quy định về việc Ủy ban nhân dân cấp tỉnh lập phương án phân bổ ngân sách cho các cơ quan tại địa phương, hoàn toàn không chứa thông tin về căn cứ lập dự toán của Bộ Công an (tiến độ, nhu cầu kinh phí, 30% tiền đấu giá biển số) hay việc Bộ Công an đề xuất phương án kinh phí cho Bộ Công an và các địa phương.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"Đoạn văn không đề cập đến căn cứ tiến độ, nhu cầu kinh phí hay tỷ lệ 30% tiền đấu giá biển số xe của Bộ Công an khi xây dựng dự toán.\"},{\"fact_index\":1,\"support\":\"none\",\"quotes\":[],\"reason\":\"Đoạn văn chỉ nói về việc UBND cấp tỉnh lập phương án phân bổ cho địa phương, không nhắc đến việc Bộ Công an đề xuất phương án bố trí kinh phí cho Bộ Công an và các địa phương.\"}]},{\"id\":\"wave-b-12::source-safe-remine::0\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"Đoạn trích chỉ quy định việc lập dự toán, quản lý, sử dụng và quyết toán kinh phí của Bộ Công an thực hiện theo quy định ngân sách nhà nước đối với lĩnh vực an ninh, không chứa thông tin về việc Bộ Công an có trách nhiệm hướng dẫn và tổ chức thực hiện việc quản lý, sử dụng kinh phí trong Công an nhân dân.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"Đoạn văn không nêu việc cơ quan nào (Bộ Công an) hướng dẫn và tổ chức quản lý, sử dụng các khoản kinh phí này trong Công an nhân dân.\"}]}]}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5427,
+    "completion_tokens": 447,
+    "total_tokens": 5874,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1523
+    }
+  }
+}

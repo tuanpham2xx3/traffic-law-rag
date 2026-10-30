@@ -1,0 +1,82 @@
+{
+  "schema": "question-pool-safe-negative-remine-root-audit-v2",
+  "reviewer": "Codex root",
+  "continuation_candidate_ids": 74,
+  "batch_result_rows": 38,
+  "item_label_counts_model": {
+    "negative": 69,
+    "unlabeled": 3,
+    "partial": 1,
+    "positive": 1
+  },
+  "verified_new_negatives_including_root_diagnostic": 70,
+  "root_reviewed_partials": [
+    "coverage_ed5e74e476b02bd8::source-safe-remine::0",
+    "wave-b-09::source-safe-remine::0"
+  ],
+  "final_disposition_counts": {
+    "negative": 70,
+    "partial": 2,
+    "unlabeled": 3,
+    "train_admitted": false
+  },
+  "source_hash_text_and_sourcegate_checks": {
+    "attempts": 75,
+    "unique_candidates": 74,
+    "status": "PASS"
+  },
+  "expected_source_packets": 74,
+  "wire_parse_and_adjudication_valid_receipts": {
+    "valid_rows": 36,
+    "invalid_rows_quarantined": 2,
+    "recovery_included_once": true,
+    "status": "PASS"
+  },
+  "valid_batch_receipts": 36,
+  "controlled_invalid_batch_receipts": 2,
+  "validation_errors": [],
+  "current_negative_coverage": {
+    "baseline_ready_2": 89,
+    "ready_2_after_current_work": 133,
+    "queries_with_one_remaining_slot": {
+      "coverage_ed5e74e476b02bd8": 1,
+      "s500_0454": 1,
+      "s500_0458": 1,
+      "wave-b-09": 1,
+      "wave-b-10": 1
+    },
+    "remaining_negative_slots": 5
+  },
+  "api575_provider_outcome": "unknown; one reservation/no raw-wire; keep reserved tokens, no request-id match, no reset",
+  "api581_duplicate_key_candidates": [
+    "s500_0454::source-safe-remine::1",
+    "s500_0458::source-safe-remine::0"
+  ],
+  "api586_timeout_candidates": [
+    "wave-b-09::source-safe-remine::0",
+    "wave-b-10::source-safe-remine::0"
+  ],
+  "api587_small_retry": "partial for wave-b-09; wave-b-10 remains unlabeled; no retry remains for that timed-out pair",
+  "api588_final_batch": "both strict negatives",
+  "request_budget_last_preflight": {
+    "current": 588,
+    "projected_after_batch6_and_two_api581_small_retries": 591,
+    "limit": 600,
+    "reservation_current": 10803567,
+    "projected": 10840414,
+    "limit_tokens": 15000000
+  },
+  "train_admitted": false,
+  "audit_correction": "The repeated candidate wave-b-09 is an expected one-candidate recovery linked by retry_of=api-586; it is not a duplicate dataset row. The first v2 draft had counted it as a validation error.",
+  "candidate_ids_unique": 74,
+  "candidate_attempt_slots": 75,
+  "declared_recovery_attempts": [
+    {
+      "candidate_id": "wave-b-09::source-safe-remine::0",
+      "original_request": "api-586-cf3e65b507fbf7ce",
+      "recovery_request": "api-587-1fc177d5d6ea89dc",
+      "recovery_label": "partial"
+    }
+  ],
+  "notes": "No response was adjudicated from api581 duplicate-key wire or api586 timeout. api587 partial is a valid recovery disposition."
+}
