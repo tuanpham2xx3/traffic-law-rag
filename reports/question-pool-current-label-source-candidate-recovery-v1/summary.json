@@ -1,0 +1,32 @@
+{
+  "baseline_two_negative_coverage": {
+    "below_minimum_deficit_rows": 49,
+    "below_minimum_query_rows": 49,
+    "queries_with_two_unique_current_negatives": 89,
+    "query_rows": 138
+  },
+  "coverage_change_from_recovery": {
+    "below_minimum_query_rows": 0,
+    "deficit_rows": 0,
+    "queries_with_two_unique_current_negatives": 0,
+    "query_rows": 0
+  },
+  "current_source_gate_passes": 0,
+  "decision": "STOP_SOURCE_GATE_BLOCKED_ALL_25",
+  "distinct_candidate_families": 4,
+  "distinct_exact_candidate_chunks": 4,
+  "exact_candidate_source_bindings_recovered": 0,
+  "limitations": [
+    "Candidate ID and prepared exact chunk/family/body-hash metadata join for all 25; metadata is not an independently verified source binding because current source file bytes mismatch recorded content_hash (24 accessible) or source file unavailable (1)."
+  ],
+  "provider_calls": 0,
+  "route_candidates_examined": 25,
+  "schema": "question-pool-current-label-source-candidate-recovery-summary-v1",
+  "source_file_hash_matches": 0,
+  "source_file_hash_mismatch": 24,
+  "source_file_hash_unavailable_or_mismatch": 25,
+  "source_file_unavailable": 1,
+  "source_identity_metadata_matches": 25,
+  "still_blocked": 25,
+  "train_admitted": false
+}

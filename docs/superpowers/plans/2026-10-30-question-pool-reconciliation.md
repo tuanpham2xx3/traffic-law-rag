@@ -611,3 +611,22 @@ Result97 passed in15.15s. Next: close/reaffirm exact source evidence for25 candi
 passages, produce new ledger revision if any become eligible, and commit scoped
 risk-gate artifacts. Do not reuse earlier status74/146 or89-query denominator
 as final after any source rebind.
+
+
+### Exact lineage audit for the25 blocked negative candidates
+
+New immutable recovery audit `reports/question-pool-current-label-source-candidate-
+recovery-v1/` matches all25 route candidate IDs to their prepared family/chunk/body
+metadata, but source bytes fail independent verification:0/25 source-file hashes
+match (24 accessible mismatch;1 unavailable). They remain source_candidate_unknown;
+no source group promoted. Two other prior blocked entries are distinct from these25
+route entries. Coverage stays89/138 queries meeting two negatives,49 below. The
+reviewed recovery manifest verifies zero issues, no provider calls. Root's graphify
+update completed:21,868 nodes,70,156 edges,654 communities; optional SQL parser
+missing warning only.
+
+Next bounded action: mine replacements only from the exact688 current accepted
+TRAIN chunks inside SourceGate, not from source-family metadata alone. Current
+deficit sum75 across49 queries; batch2 allows up to38 calls, within remaining52
+request budget if a fresh actual reservation preflight fits. A pilot plus strict
+source/token/zero-fact checks is required. No new query generation.
