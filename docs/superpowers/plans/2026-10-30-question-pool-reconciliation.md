@@ -845,3 +845,27 @@ Next: commit only these scoped files, then run v9 sequentially and record each
 provider result before proceeding. If the route fails, retain raw/reservation,
 use at most one smaller retry in a fresh child revision, and do not claim
 coverage/train completion.
+
+
+## Checkpoint: prompt serialization fixed before provider calls (2026-10-31)
+
+V9 startup was fixed, but its per-batch prompt check caught a second issue
+before sending: packet JSON object keys were serialized in stored alphabetical
+order, while the prompt digest was calculated before round-trip. No provider
+request or reservation was created. V9 is preserved with
+`preflight-failure.json`. V10 canonicalizes JSON key order on both prepare and
+send. Offline preflight recomputation passed all 88/88 prompt and packet hashes;
+startup remains 608 prior requests + 88 = 696/700 and 12,603,079/15,000,000
+reserved tokens, leaving four retries. No request has been sent for v10 yet.
+
+Current aggregate remains controller 483/661 (~73.1%) with 178 pending;
+negative minimum 138/138; bounded coverage 29 supported, 2 excluded, 1
+unsupported and 581 unreviewed of 613. This is not whole-corpus coverage and
+not train-ready. Progress evidence is at
+`reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v10/
+root-progress-audit-v1.json`.
+
+Next action: commit the v10 hash-pinned execution package, then run it serially.
+Each Gemini response must have exact model alias, complete stop/EOF, strict JSON,
+all IDs and exact source quote checks before the next batch. No training or
+Gold/heldout promotion.
