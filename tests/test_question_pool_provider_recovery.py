@@ -92,3 +92,4 @@ def test_current_route_factory_can_use_recovery_adapter(tmp_path):
     )
     client = bind_recovery_aware_counter(client)
     assert client.request.__func__ is RecoveryAwareBoundedClient.request
+
