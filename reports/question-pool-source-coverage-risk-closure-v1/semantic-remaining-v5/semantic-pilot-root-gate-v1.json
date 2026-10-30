@@ -1,0 +1,46 @@
+{
+  "schema": "semantic-pilot-root-gate-v1",
+  "gate": "PASS_PILOT_SCHEMA_AND_SOURCE_REVIEW",
+  "reviewer": "Codex /root",
+  "request_id": "api-600-5dee3b17a68fcf94",
+  "actual_model": "gemini-3.8-flash-n",
+  "reported_usage": {
+    "prompt_tokens": 5203,
+    "completion_tokens": 641,
+    "total_tokens": 5844,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1908
+    }
+  },
+  "body_ids": [
+    "LAW-DUONGBO-2024::dieu_39::coverage_batch_1|sourcebody:e657a6d470584bbf664dfbd2",
+    "LAW-DUONGBO-2024::dieu_39::coverage_batch_1|sourcebody:3cc7861b19cc004ff648e21b"
+  ],
+  "unit_ids": [
+    "4941ccfa4fb0dc587efaa26574e828aa164814b3",
+    "e027db07cf583bab84876e43f22f388e0961f30b"
+  ],
+  "dispositions": {
+    "all_units": "supported",
+    "all_bodies": "complete_local",
+    "independent_note": "Both passages are individual points b/c under the same local clause. The exact source text and actors/actions are represented; source-relative only, no current-validity or corpus-wide completeness claim."
+  },
+  "checks": {
+    "route_alias": true,
+    "completion_stop": true,
+    "raw_hash_matches": true,
+    "request_prompt_hash_matches": true,
+    "all_source_body_hashes_match": true,
+    "all_fact_ids_once": true,
+    "all_evidence_is_exact_substring": true,
+    "all_bodies_dispositioned_once": true,
+    "train_admission_false_in_preflight": true
+  },
+  "raw_sha256": "d8a964c99b271da7845c2492ae53227ac874666104a03931d74a35f1b21ac6e7",
+  "wire_sha256": "e8c0a14cb23c39c542b6e330693b44b5892c193b14569f7dfe4383a110f20609",
+  "request_sha256": "d5e638d9c632417e33cf12b6ff7e84641884f8b6b3774974ce46728bcc7f89f8",
+  "packet_sha256": "647a4ece3c354930b514a5bb5c7b1af106928fcfb3d77de4e1a08400aa08811c",
+  "prompt_sha256": "7ec2635bfd0b3a93f185509f59f2ffd4613ed375ee6666b2331a17f54865469d",
+  "train_admitted": false,
+  "whole_corpus_denominator_verified": false
+}

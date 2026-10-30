@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-j9_kaojtIP3Y9tMP-aeg0QQ",
+  "object": "chat.completion",
+  "created": 1793384381,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"units\": [\n    {\n      \"id\": \"ee79daeb0fa29a77e9fdcafed452b1b3e22b36ca\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Khớp chính xác nội dung điểm d khoản 4 về việc kết nối, chia sẻ dữ liệu từ công trình kiểm soát tải trọng xe với Cảnh sát giao thông.\",\n      \"evidence\": \"Dữ liệu thu thập từ công trình kiểm soát tải trọng xe phải được kết nối, chia sẻ kịp thời với lực lượng Cảnh sát giao thông để xử lý vi phạm pháp luật.\",\n      \"actor_scope\": true,\n      \"polarity_conditions_numbers\": true,\n      \"enumeration_scope\": true,\n      \"road_domain\": true\n    },\n    {\n      \"id\": \"8abac80aea82f2f724b15cf46556535f72168302\",\n      \"verdict\": \"exclude_non_normative\",\n      \"reason\": \"Quy định phân công thẩm quyền hành chính cho Bộ trưởng Bộ Giao thông vận tải ban hành văn bản, loại khỏi tập quy phạm đường bộ trực tiếp.\",\n      \"evidence\": \"\",\n      \"actor_scope\": true,\n      \"polarity_conditions_numbers\": true,\n      \"enumeration_scope\": true,\n      \"road_domain\": true\n    },\n    {\n      \"id\": \"2406fa2a708d177088489053e1870a11575bc568\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Khớp chính xác định nghĩa giao thông thông minh tại khoản 1 Điều 40.\",\n      \"evidence\": \"Giao thông thông minh là việc ứng dụng các công nghệ điện tử, thông tin, truyền thông, khoa học quản lý mới, hiện đại nhằm tối ưu hiệu suất quản lý, khai thác kết cấu hạ tầng đường bộ; bảo đảm giao thông thông suốt, an toàn, hiệu quả, kịp thời, tiện lợi và thân thiện với môi trường.\",\n      \"actor_scope\": true,\n      \"polarity_conditions_numbers\": true,\n      \"enumeration_scope\": true,\n      \"road_domain\": true\n    }\n  ],\n  \"bodies\": [\n    {\n      \"id\": \"LAW-DUONGBO-2024::dieu_39::coverage_batch_1|sourcebody:62f3e086fc0e1402b43ef2d1\",\n      \"verdict\": \"complete_local\",\n      \"reason\": \"Đoạn trích cục bộ đã được bao phủ đầy đủ nội dung quy phạm thực chất.\"\n    },\n    {\n      \"id\": \"LAW-DUONGBO-2024::dieu_39::coverage_batch_1|sourcebody:43c8028fefc455208eb2d77d\",\n      \"verdict\": \"excluded_non_normative\",\n      \"reason\": \"Toàn bộ đoạn trích chứa quy định giao thẩm quyền lập quy hành chính cho Bộ trưởng.\"\n    },\n    {\n      \"id\": \"LAW-DUONGBO-2024::dieu_40::coverage_batch_1|sourcebody:b37d9db79115d12a6aa0145e\",\n      \"verdict\": \"complete_local\",\n      \"reason\": \"Đoạn trích cục bộ đã được bao phủ đầy đủ nội dung định nghĩa quy phạm.\"\n    }\n  ]\n}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8447,
+    "completion_tokens": 839,
+    "total_tokens": 9286,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4775
+    }
+  }
+}

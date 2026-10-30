@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-f97kavW1FpjZ2roP486W2AY",
+  "object": "chat.completion",
+  "created": 1793384084,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"units\": [\n    {\n      \"id\": \"4941ccfa4fb0dc587efaa26574e828aa164814b3\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Được phản ánh chính xác từ điểm b khoản 4 về thẩm quyền quyết định vị trí xây dựng, lắp đặt công trình kiểm soát tải trọng xe.\",\n      \"evidence\": \"Bộ Giao thông vận tải, Ủy ban nhân dân cấp tỉnh quyết định vị trí xây dựng, lắp đặt công trình kiểm soát tải trọng xe trên đường bộ thuộc phạm vi quản lý;\",\n      \"actor_scope\": true,\n      \"polarity_conditions_numbers\": true,\n      \"enumeration_scope\": true,\n      \"road_domain\": true\n    },\n    {\n      \"id\": \"e027db07cf583bab84876e43f22f388e0961f30b\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Phản ánh chính xác và đầy đủ nội dung điểm c khoản 4 về các chủ thể và mục đích sử dụng công trình kiểm soát tải trọng xe.\",\n      \"evidence\": \"Cơ quan quản lý đường bộ, cơ quan chức năng có thẩm quyền, tổ chức được giao quản lý, vận hành, khai thác, bảo trì công trình đường bộ sử dụng công trình kiểm soát tải trọng xe để thực hiện việc thu thập, phân tích, đánh giá tác động của tải trọng trục xe, khối lượng toàn bộ của xe đến an toàn công trình, an toàn giao thông đường bộ; phát hiện vi phạm, xử lý theo quy định của pháp luật;\",\n      \"actor_scope\": true,\n      \"polarity_conditions_numbers\": true,\n      \"enumeration_scope\": true,\n      \"road_domain\": true\n    }\n  ],\n  \"bodies\": [\n    {\n      \"id\": \"LAW-DUONGBO-2024::dieu_39::coverage_batch_1|sourcebody:e657a6d470584bbf664dfbd2\",\n      \"verdict\": \"complete_local\",\n      \"reason\": \"Toàn bộ nội dung quy phạm tại điểm b khoản 4 trong đoạn trích đã được trích xuất đầy đủ.\"\n    },\n    {\n      \"id\": \"LAW-DUONGBO-2024::dieu_39::coverage_batch_1|sourcebody:3cc7861b19cc004ff648e21b\",\n      \"verdict\": \"complete_local\",\n      \"reason\": \"Toàn bộ nội dung quy phạm tại điểm c khoản 4 trong đoạn trích đã được trích xuất đầy đủ.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5203,
+    "completion_tokens": 641,
+    "total_tokens": 5844,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1908
+    }
+  }
+}

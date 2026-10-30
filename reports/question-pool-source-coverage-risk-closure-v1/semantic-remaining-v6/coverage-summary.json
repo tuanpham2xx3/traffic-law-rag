@@ -1,0 +1,35 @@
+{
+  "attempts": 3,
+  "planned_calls": 90,
+  "remaining_units": 594,
+  "remaining_bodies": 540,
+  "unit_verdicts": {
+    "supported": 10,
+    "exclude_non_normative": 1,
+    "unsupported": 1,
+    "unreviewed_blocked": 582
+  },
+  "body_verdicts": {
+    "complete_local": 10,
+    "excluded_non_normative": 1,
+    "unresolved": 1,
+    "unreviewed_blocked": 528
+  },
+  "errors": [
+    {
+      "batch": 2,
+      "issues": [
+        "response_not_ok",
+        "wire_identity_or_completion",
+        "missing_json_response",
+        "unit_ids",
+        "body_ids"
+      ]
+    }
+  ],
+  "all_input_bodies_semantically_reviewed": false,
+  "bounded_92_families_only": true,
+  "whole_corpus_denominator_verified": false,
+  "train_admitted": false,
+  "gate": "BLOCKED_PENDING_OR_INVALID_SEMANTIC_RECEIPTS"
+}

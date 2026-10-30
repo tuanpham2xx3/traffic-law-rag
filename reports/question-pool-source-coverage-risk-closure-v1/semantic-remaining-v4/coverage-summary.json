@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "planned_calls": 92,
+  "remaining_units": 600,
+  "remaining_bodies": 546,
+  "unit_verdicts": {
+    "unreviewed_blocked": 600
+  },
+  "body_verdicts": {
+    "unreviewed_blocked": 546
+  },
+  "errors": [
+    {
+      "batch": 0,
+      "issues": [
+        "response_not_ok",
+        "wire_identity_or_completion",
+        "missing_json_response",
+        "unit_ids",
+        "body_ids"
+      ]
+    }
+  ],
+  "all_input_bodies_semantically_reviewed": false,
+  "bounded_92_families_only": true,
+  "whole_corpus_denominator_verified": false,
+  "train_admitted": false,
+  "gate": "BLOCKED_PENDING_OR_INVALID_SEMANTIC_RECEIPTS"
+}

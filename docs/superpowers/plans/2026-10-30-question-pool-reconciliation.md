@@ -718,3 +718,52 @@ readiness or controller PASS is claimed. Next: keep this ledger frozen; resume
 coverage work only after a fresh latency/call-budget plan with a successful small
 pilot, then independently audit all completed receipts before moving to
 question-set split/validation/test and training readiness.
+
+
+## Checkpoint: semantic coverage resume and bounded stop (2026-10-31)
+
+Resumed coverage from the 613-unit / 555-body / 92-family bounded Silver scope.
+The old v2/v3 output was kept immutable and a fresh preflight was created under
+`reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v4/`.
+That preflight found 546 unfinished bodies / 600 unfinished units; 92 calls
+projected 690/700 cumulative requests and 12,522,026/15,000,000 reserved tokens.
+The 3-body pilot `api-598` timed out at 90.11s without wire (14,106 tokens
+reserved and retained). Its one-body retry `api-599` succeeded in 15.39s with
+wire `gemini-3.8-flash-n`, 4,208 reported tokens, and root source review PASS.
+
+A new v5 preflight included that failed reservation and successful retry. Its
+2-body pilot `api-600` passed wire/schema/source checks in 22.92s (5,844 tokens).
+The first 6-body batch `api-601` timed out at 90.09s; the allowed smaller
+3-body retry `api-602` succeeded in 47.02s (9,286 tokens). Root review found two
+supported facts and one explicit `exclude_non_normative` administrative
+delegation. No source bytes or prior verdicts were rewritten.
+
+The v6 preflight covered 540 bodies / 594 units in 90 six-body batches. It
+projected 693/700 cumulative calls and 12,563,479/15,000,000 reserved tokens.
+Two 6-body packets completed and passed receipt/schema/exact-source-quote
+verification (`api-603`: 65.27s / 13,684 tokens; `api-604`: 85.22s / 15,771
+tokens). `api-605` then timed out after 90.02s, and its single smaller 3-body
+retry `api-606` also timed out after 90.09s without wire. Per the latency rule,
+this route revision is stopped; both reservations remain in the shared ledger.
+This is provider latency evidence, not proof of quota exhaustion.
+
+Aggregate bounded status is recorded in
+`reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v6/root-progress-audit-v1.json`:
+28 supported units, 2 excluded non-normative units, 1 unsupported unit, and 582
+unreviewed; 24 bodies complete locally, 2 excluded, 1 unresolved, and 528
+unreviewed. A point-2 fact that expands a referenced point 3(d) beyond its local
+passage remains unsupported/unresolved; do not count the cross-reference as
+evidence. The whole-corpus denominator is still unverified, and TRAIN/dataset
+promotion remain false.
+
+The focused question-pool suite passed 100 tests in 20.93s. Graphify's installed
+binary was not on PATH; invoking the located Python Scripts binary with
+`--update --code-only --no-viz` updated the AST graph to 21,676 nodes, 70,773
+edges, 740 communities. Non-code extraction was skipped because no graphify LLM
+key is configured; no Gemini call was made for graphify.
+
+**Current gate: `STOP_NOT_MET_PROVIDER_LATENCY` for semantic coverage only.**
+Next locked action: inspect local 9router diagnostics for `api-605`/`api-606`
+without sending more provider requests; if a reliable route or smaller-payload
+strategy is established, create a fresh immutable revision and cumulative
+preflight. Keep all unfinished facts excluded from promotion and do not train.

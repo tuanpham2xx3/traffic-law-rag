@@ -1,0 +1,31 @@
+{
+  "schema": "semantic-remaining-v6-pilot-gates-v1",
+  "gate": "PASS_PILOT_SCHEMA_AND_SOURCE_REVIEW",
+  "pilot_gate_sha256": "8c34ccd834c911b4df5789f6d49f91daf5d09458abdf1a4b37a639a1a4b97699",
+  "smaller_retry_root_review_sha256": "9210b58247f50b0b0d09deb1be4ba41a22ea211d2a9b210aff5f67b3ab74f750",
+  "retry_wire_actual_model": "gemini-3.8-flash-n",
+  "retry_dispositions": [
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_39::coverage_batch_1|sourcebody:62f3e086fc0e1402b43ef2d1",
+      "unit_id": "ee79daeb0fa29a77e9fdcafed452b1b3e22b36ca",
+      "unit_verdict": "supported",
+      "body_verdict": "complete_local",
+      "reason": "Khớp chính xác nội dung điểm d khoản 4 về việc kết nối, chia sẻ dữ liệu từ công trình kiểm soát tải trọng xe với Cảnh sát giao thông."
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_39::coverage_batch_1|sourcebody:43c8028fefc455208eb2d77d",
+      "unit_id": "8abac80aea82f2f724b15cf46556535f72168302",
+      "unit_verdict": "exclude_non_normative",
+      "body_verdict": "excluded_non_normative",
+      "reason": "Quy định phân công thẩm quyền hành chính cho Bộ trưởng Bộ Giao thông vận tải ban hành văn bản, loại khỏi tập quy phạm đường bộ trực tiếp."
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_40::coverage_batch_1|sourcebody:b37d9db79115d12a6aa0145e",
+      "unit_id": "2406fa2a708d177088489053e1870a11575bc568",
+      "unit_verdict": "supported",
+      "body_verdict": "complete_local",
+      "reason": "Khớp chính xác định nghĩa giao thông thông minh tại khoản 1 Điều 40."
+    }
+  ],
+  "train_admitted": false
+}

@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3872,
+    "completion_tokens": 336,
+    "total_tokens": 4208,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1078
+    }
+  },
+  "response": {
+    "units": [
+      {
+        "id": "03d79b78029a202d9642e4f26d726054d721c5a7",
+        "verdict": "supported",
+        "reason": "Khẳng định phản ánh chính xác nội dung điểm a khoản 4 về mục đích và quy chuẩn kỹ thuật của công trình kiểm soát tải trọng xe.",
+        "evidence": "Công trình kiểm soát tải trọng xe để xác định tải trọng trục xe, khối lượng toàn bộ của xe tham gia giao thông trên đường bộ, bảo đảm phù hợp với quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Giao thông vận tải ban hành",
+        "actor_scope": true,
+        "polarity_conditions_numbers": true,
+        "enumeration_scope": true,
+        "road_domain": true
+      }
+    ],
+    "bodies": [
+      {
+        "id": "LAW-DUONGBO-2024::dieu_39::coverage_batch_1|sourcebody:3861c6996a79d16930e7f7ff",
+        "verdict": "complete_local",
+        "reason": "Đoạn văn bản chỉ gồm câu dẫn nhập và điểm a; toàn bộ nội dung quy phạm thực chất trong phạm vi cục bộ này đã được trích xuất đầy đủ."
+      }
+    ]
+  },
+  "seconds": 15.39,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}
