@@ -18,6 +18,44 @@ split, label and coverage verifiers. Optional bounded9router workers.
 
 ## Global constraints
 
+Latest actual controller checkpoint: SOURCE_REBIND and SEMANTIC_REVIEW pass,
+`reports/question-pool-semantic-stage-v1/status.json` -> CONTINUE_LABEL_TOKEN_SPLIT,
+483 verified final dispositions,178pending,issues[]. This accounts original235
+using178supported/57scopequarantines; it does not promote repaired revisions.
+Gemini47repair review complete after27calls,47Silverpositive. Root independently
+accepted final47 at repair-wave-v5/root-independent-acceptance.json after actual
+v4→v5 diff confirmed only0199/0448 alternative-operator fixes. Related negatives
+remain invalidated and Task4 proof is mandatory. Existing10repairs remain separately
+rootapproved; originalcensus immutable.
+Coverage92 extraction has102planned compactpackets,555targetbodies,68locators;
+94 appendixspill bodies from two lastarticle parser groups explicitly replaced by
+source-verified MDspan revisions, not OCRtext mutation. FullGemini run active under
+shared lock,161prior+102planned calls/500 budget,6,362,724 reservation/15m projected.
+Coveragefullv1 was stopped after early three invalid schema packets (five completed
+calls plus one interrupted reservation), rather than wasting the full102 requests.
+All failed raws preserved; compact target aliases and new contract are being tested
+before resuming v2. This is provider-output contract failure, not OCR or quota.
+Meanwhile Gemini is reviewing114 repairnegativejobs in29batches4, with source,
+query/factrevision and384visibility verified locally. No parallel provider budget
+reservations. Existing115 unchanged supportedTRAIN positives get a separate exact
+currentfact review queue;17 oldTRAIN positives need repairedrevision negatives.
+
+- Latest user allocation: mechanical bulk review, repair drafting and proposition
+  inventory use Gemini9router; Codex coordinates, handles difficult source decisions
+  and acceptance/integration. Do not spend repeated Codex reads on already reviewed
+  packets. Parallel workers must serialize shared provider reservations because the
+  current BoundedClient reservation files are not concurrency-atomic.
+- Latest verified checkpoints: all235 original semantic packets have independent
+  dispositions (178 supported,57 revisionrequired);47 repairdrafts are in Gemini
+  recovery,10 earlier repairs separately root-reviewed. New44negative model reviews
+  received actual independent reading:43zero-support,1partial retained separately,
+  plus a source-verified replacement restores22queries with2distinct negatives.
+  Historical309negative lineage verified without protocol recertification. No new
+  TRAIN admission. Focused integration regression command:58PASS.
+- Current recovery authority: cumulative500requests/15m reservation for full eligible
+  coverage plus remaining repairs, all prior usage carried; no reset. This limit is
+  cost control, not a claim of provider quota. Exact completion still requires gates.
+
 - No automatic re-generation, source mutation, hidden admission or softened Gold
   protection. All historical rows and hashes stay traceable.
 -661 is initial pool cardinality;132 is admittedsubset;529 need reconciliation.
@@ -323,6 +361,56 @@ revision for36 remaining schema jobs plus independent acceptance audit, then
 labels/split/coverage. Existing132TRAIN andproduction remain unchanged.
 Focused campaign/semantic/finalizer/repair regression command passed45tests.
 
+User renewed end-to-end execution after this checkpoint and rejected stopping
+on the agent-imposed100call limit. Superseding ruling: cumulative180calls/6m
+reservation, all98 previouscalls retained; exactquote recoveryv2 reviews only36
+remaining jobs in batches2. This is renewed work authority, not a reset or claim
+that old malformed judgments became valid. Proceed to independent acceptance
+audit and downstream tasks; no routine confirmation required.
+
 Stage remains SEMANTIC_REVIEW, locked: provisional176 still need independent
 accepted-sample review,58 invalid outputs need exact-evidence repair/review, and
 split/labels/coverage/evaluation tasks remain. Never label this whole plan done.
+## Active continuation — renewed end-to-end authority
+
+This checkpoint supersedes the prior self-imposed STOP at100calls. Recoveryv2
+completed36 jobs in18calls:30schema-valid,25positive;6invalid cannot approve.
+Current raw-bound merged235ledger has223provisionalSilverpositive,6validnegative,
+6invalid; independent root decisions separately resolve4knownbad invalid to
+rejected originals and2other schemafailures to supported originals. Gemini raw
+is unchanged. These counts are not independent semantic certification.
+
+Independent30sample (10eachschema) found6defects: coverage_309dd7981b2d544d
+omitted military/police exception;authoring-v3-02 incomplete night-shift condition;
+s500_0098 omitted actual-time/customer-confirmation cost condition;s500_0102
+genericcertificatefact;s500_0109 wrongcertificate type;s500_0165 missingactor.
+Root confirmed source content; strengthen conditions with new factrevision, not
+silently overwrite old rootpilotPASS. Sixrepairs plus remainingaccepted audit
+are active. No newly admittedTRAIN or modeltraining.
+
+Final splitlineagev6 corrects old metadata diagnosis: all132 retained have actual
+latestadmission componentproof;new103 have32TRAINpaths and71pending across13families.
+Latesttrain bytes explicitly pinned.164paths cover92families;120currentquote-bound
+Silverproposition references in18families,74needatomicinventory. Existing references
+do not certify exhaustive denominator.3family extractionpilot is authorized using
+the shared cumulative180call/6m budget; no new questiongeneration yet.
+
+Root independently reviewed all6 sample-derived repairs, including verified
+Article26 actor and exact clause5 from MD. Receipt is
+`reports/question-pool-independent-positive-audit-v1/repair-drafts/root-independent-review.json`.
+This explicitly supersedes the earlier pilot acceptance of authoring-v3-02 for
+the stronger required-condition contract; no historical verdict silently changed.
+Current merged semantic ledger v4 has42 independently reviewed originalIDs
+(26supported,16rejected),193modelpositives still needing independent review.
+Two root schema reviews and10 original rejections are truthful Codex overrides,
+not invented Gemini output. Six approved repairrevisions remain separate.
+
+Whole remaining semantic audit continues,105 reviewed at the intermediate
+checkpoint; more missingactor/genericfact/conditional omissions found and queued
+for revision. No count from that intermediate checkpoint is a final gate.
+Denominatorpilot3calls: ND176Article9 three administrativepropositions supported;
+TT17Article8 headingonly locator must be separate from four substantive units;
+ND151Article11 largepacket malformedJSON, truncation suspected but unverified
+because oldhelper omitted rawwire/finishreason. New bounded helper preserves
+those fields, splits complexarticle by verifiedbody with dependency markers.
+No wholecorpus denominator or coveragepercent certified from pilot.

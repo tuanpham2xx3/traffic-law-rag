@@ -1,0 +1,480 @@
+{
+  "reviews": [
+    {
+      "id": "s500_0098",
+      "packet_sha256": "d69f094959c73faa2b8ffa474c51506d7d41669a6095865f6a3cae81bd689b17",
+      "fact_revision_sha256": "fca73cf9a97c2dc6e2a11e46cfe86c66c676d9c3d222ef85ab7ae3403ca909f8",
+      "verdict": {
+        "id": "s500_0098",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query is fully and accurately answered by the positive visible text and facts, which match the source text precisely.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "khách hàng",
+            "quote": "7. Trường hợp khách hàng yêu cầu cung cấp dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng vào ngoài giờ làm việc của cơ sở đăng kiểm, vào các ngày nghỉ, ngày lễ theo quy định pháp luật về lao động, khách hàng phải thanh toán thêm khoản chênh lệch tiền lương phát sinh cho cơ sở đăng kiểm để chi trả chi phí nhân công thực hiện kiểm định tương ứng với thời gian làm việc thực tế có xác nhận của khách hàng."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "reviewer": "9router/ag/gemini-3-flash",
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\repair-wave-v5-review-pass2\\api-158-46a7d10df7f86ab6.json",
+      "raw_sha256": "90bf6968abeed792efdf63fc4e50e718958ad8037563a92a2efbbdc7b8f892d4",
+      "prompt_sha256": "3c934608a4a035dbd6e6ff1a1c9e0ecb8ae85187e7efe7b7777d911dd96f6a30",
+      "batch": [
+        {
+          "id": "s500_0098",
+          "packet_sha256": "d69f094959c73faa2b8ffa474c51506d7d41669a6095865f6a3cae81bd689b17",
+          "query": "khi yeu cau kiem dinh xe co gioi ngoai gio lam viec hoac vao ngay nghi le thi khach hang phai tra them chi phi gi?",
+          "facts": [
+            {
+              "fact": "Khách hàng phải thanh toán thêm khoản chênh lệch tiền lương phát sinh cho cơ sở đăng kiểm để chi trả chi phí nhân công kiểm định tương ứng với thời gian làm việc thực tế có xác nhận của khách hàng.",
+              "quote": "khách hàng phải thanh toán thêm khoản chênh lệch tiền lương phát sinh cho cơ sở đăng kiểm để chi trả chi phí nhân công thực hiện kiểm định tương ứng với thời gian làm việc thực tế có xác nhận của khách hàng."
+            }
+          ],
+          "positive_visible": "7. Trường hợp khách hàng yêu cầu cung cấp dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng vào ngoài giờ làm việc của cơ sở đăng kiểm, vào các ngày nghỉ, ngày lễ theo quy định pháp luật về lao động, khách hàng phải thanh toán thêm khoản chênh lệch tiền lương phát sinh cho cơ sở đăng kiểm để chi trả chi phí nhân công thực hiện kiểm định tương ứng với thời gian làm việc thực tế có xác nhận của khách hàng.",
+          "source_context_for_scope_only": "7. Trường hợp khách hàng yêu cầu cung cấp dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng vào ngoài giờ làm việc của cơ sở đăng kiểm, vào các ngày nghỉ, ngày lễ theo quy định pháp luật về lao động, khách hàng phải thanh toán thêm khoản chênh lệch tiền lương phát sinh cho cơ sở đăng kiểm để chi trả chi phí nhân công thực hiện kiểm định tương ứng với thời gian làm việc thực tế có xác nhận của khách hàng.",
+          "required_subjects": []
+        },
+        {
+          "id": "s500_0102",
+          "packet_sha256": "2826aa2d358e8311720f908fa137056dc7a91322aeaa38f131ec265de0b78f9f",
+          "query": "Giấy chứng nhận kiểm định bao gồm các loại giấy chứng nhận nào?",
+          "facts": [
+            {
+              "fact": "Giấy chứng nhận kiểm định bao gồm giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe cơ giới.",
+              "quote": "giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe cơ giới"
+            },
+            {
+              "fact": "Giấy chứng nhận kiểm định bao gồm giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng.",
+              "quote": "giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng"
+            },
+            {
+              "fact": "Giấy chứng nhận kiểm định bao gồm giấy chứng nhận kiểm định khí thải xe mô tô, xe gắn máy.",
+              "quote": "giấy chứng nhận kiểm định khí thải xe mô tô, xe gắn máy"
+            }
+          ],
+          "positive_visible": "10. Giấy chứng nhận kiểm định là chứng chỉ xác nhận xe cơ giới, xe máy chuyên dùng đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường theo quy định của pháp luật; xe mô tô, xe gắn máy đã được kiểm định khí thải và đạt yêu cầu về thành phần khí thải theo quy định của pháp luật về môi trường, bao gồm: giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe cơ giới; giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng; giấy chứng nhận kiểm định khí thải xe mô tô, xe gắn máy.",
+          "source_context_for_scope_only": "10. Giấy chứng nhận kiểm định là chứng chỉ xác nhận xe cơ giới, xe máy chuyên dùng đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường theo quy định của pháp luật; xe mô tô, xe gắn máy đã được kiểm định khí thải và đạt yêu cầu về thành phần khí thải theo quy định của pháp luật về môi trường, bao gồm: giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe cơ giới; giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng; giấy chứng nhận kiểm định khí thải xe mô tô, xe gắn máy.",
+          "required_subjects": []
+        }
+      ]
+    },
+    {
+      "id": "s500_0102",
+      "packet_sha256": "2826aa2d358e8311720f908fa137056dc7a91322aeaa38f131ec265de0b78f9f",
+      "fact_revision_sha256": "eef558eae0be3bb1b7f88452fc9550c1a63e73589ffd18848b82bb823959f92c",
+      "verdict": {
+        "id": "s500_0102",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the types of inspection certificates, and all three types mentioned in the source are fully and correctly enumerated in the facts.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Giấy chứng nhận kiểm định",
+            "quote": "10. Giấy chứng nhận kiểm định là chứng chỉ xác nhận xe cơ giới, xe máy chuyên dùng đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường theo quy định của pháp luật; xe mô tô, xe gắn máy đã được kiểm định khí thải và đạt yêu cầu về thành phần khí thải theo quy định của pháp luật về môi trường, bao gồm: giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe cơ giới; giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng; giấy chứng nhận kiểm định khí thải xe mô tô, xe gắn máy."
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true,
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "reviewer": "9router/ag/gemini-3-flash",
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\repair-wave-v5-review-pass2\\api-158-46a7d10df7f86ab6.json",
+      "raw_sha256": "90bf6968abeed792efdf63fc4e50e718958ad8037563a92a2efbbdc7b8f892d4",
+      "prompt_sha256": "3c934608a4a035dbd6e6ff1a1c9e0ecb8ae85187e7efe7b7777d911dd96f6a30",
+      "batch": [
+        {
+          "id": "s500_0098",
+          "packet_sha256": "d69f094959c73faa2b8ffa474c51506d7d41669a6095865f6a3cae81bd689b17",
+          "query": "khi yeu cau kiem dinh xe co gioi ngoai gio lam viec hoac vao ngay nghi le thi khach hang phai tra them chi phi gi?",
+          "facts": [
+            {
+              "fact": "Khách hàng phải thanh toán thêm khoản chênh lệch tiền lương phát sinh cho cơ sở đăng kiểm để chi trả chi phí nhân công kiểm định tương ứng với thời gian làm việc thực tế có xác nhận của khách hàng.",
+              "quote": "khách hàng phải thanh toán thêm khoản chênh lệch tiền lương phát sinh cho cơ sở đăng kiểm để chi trả chi phí nhân công thực hiện kiểm định tương ứng với thời gian làm việc thực tế có xác nhận của khách hàng."
+            }
+          ],
+          "positive_visible": "7. Trường hợp khách hàng yêu cầu cung cấp dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng vào ngoài giờ làm việc của cơ sở đăng kiểm, vào các ngày nghỉ, ngày lễ theo quy định pháp luật về lao động, khách hàng phải thanh toán thêm khoản chênh lệch tiền lương phát sinh cho cơ sở đăng kiểm để chi trả chi phí nhân công thực hiện kiểm định tương ứng với thời gian làm việc thực tế có xác nhận của khách hàng.",
+          "source_context_for_scope_only": "7. Trường hợp khách hàng yêu cầu cung cấp dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng vào ngoài giờ làm việc của cơ sở đăng kiểm, vào các ngày nghỉ, ngày lễ theo quy định pháp luật về lao động, khách hàng phải thanh toán thêm khoản chênh lệch tiền lương phát sinh cho cơ sở đăng kiểm để chi trả chi phí nhân công thực hiện kiểm định tương ứng với thời gian làm việc thực tế có xác nhận của khách hàng.",
+          "required_subjects": []
+        },
+        {
+          "id": "s500_0102",
+          "packet_sha256": "2826aa2d358e8311720f908fa137056dc7a91322aeaa38f131ec265de0b78f9f",
+          "query": "Giấy chứng nhận kiểm định bao gồm các loại giấy chứng nhận nào?",
+          "facts": [
+            {
+              "fact": "Giấy chứng nhận kiểm định bao gồm giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe cơ giới.",
+              "quote": "giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe cơ giới"
+            },
+            {
+              "fact": "Giấy chứng nhận kiểm định bao gồm giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng.",
+              "quote": "giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng"
+            },
+            {
+              "fact": "Giấy chứng nhận kiểm định bao gồm giấy chứng nhận kiểm định khí thải xe mô tô, xe gắn máy.",
+              "quote": "giấy chứng nhận kiểm định khí thải xe mô tô, xe gắn máy"
+            }
+          ],
+          "positive_visible": "10. Giấy chứng nhận kiểm định là chứng chỉ xác nhận xe cơ giới, xe máy chuyên dùng đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường theo quy định của pháp luật; xe mô tô, xe gắn máy đã được kiểm định khí thải và đạt yêu cầu về thành phần khí thải theo quy định của pháp luật về môi trường, bao gồm: giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe cơ giới; giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng; giấy chứng nhận kiểm định khí thải xe mô tô, xe gắn máy.",
+          "source_context_for_scope_only": "10. Giấy chứng nhận kiểm định là chứng chỉ xác nhận xe cơ giới, xe máy chuyên dùng đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường theo quy định của pháp luật; xe mô tô, xe gắn máy đã được kiểm định khí thải và đạt yêu cầu về thành phần khí thải theo quy định của pháp luật về môi trường, bao gồm: giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe cơ giới; giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng; giấy chứng nhận kiểm định khí thải xe mô tô, xe gắn máy.",
+          "required_subjects": []
+        }
+      ]
+    },
+    {
+      "id": "s500_0210",
+      "packet_sha256": "ce5c36b8383f83a63d1c7d47a7ee5ee2365b5ff09cc8089ef65bca7bc228d06f",
+      "fact_revision_sha256": "05ded0169fd47d9490e300a1d0f2df7af232558cd1feaa7b5e749f17572a45a6",
+      "verdict": {
+        "id": "s500_0210",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which agency the inspection facility must submit the certificate to when revoked. The positive_visible text explicitly states to submit it to the Department of Transport (Sở Giao thông vận tải), and the fact accurately captures this.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ sở đăng kiểm",
+            "quote": "Điều 11. Hoạt động của cơ sở đăng kiểm"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "reviewer": "9router/ag/gemini-3-flash",
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\repair-wave-v5-review-pass2\\api-159-b88530b3df3575ec.json",
+      "raw_sha256": "164014b95e936fe89c430a476afaa79212e662a9c8b5c889a8a1ca69e11116a1",
+      "prompt_sha256": "7c063bd170b0c99324528627b1b4fb9b42750e18e1e09fa67c13cfb729f94192",
+      "batch": [
+        {
+          "id": "s500_0210",
+          "packet_sha256": "ce5c36b8383f83a63d1c7d47a7ee5ee2365b5ff09cc8089ef65bca7bc228d06f",
+          "query": "Cơ sở đăng kiểm phải nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới cho cơ quan nào khi bị thu hồi giấy chứng nhận?",
+          "facts": [
+            {
+              "fact": "Khi bị thu hồi giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, cơ sở đăng kiểm nộp lại giấy chứng nhận đó cho Sở Giao thông vận tải.",
+              "quote": "Nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy cho Sở Giao thông vận tải trong trường hợp bị thu hồi giấy chứng nhận."
+            }
+          ],
+          "positive_visible": "Điều 11. Hoạt động của cơ sở đăng kiểm\n\n10. Ngừng hoạt động kiểm định khi có quyết định tạm đình chỉ hoặc thu hồi giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy của cơ quan có thẩm\n\nquyền. Nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy cho Sở Giao thông vận tải trong trường hợp bị thu hồi giấy chứng nhận.",
+          "source_context_for_scope_only": "Điều 11. Hoạt động của cơ sở đăng kiểm\n\n10. Ngừng hoạt động kiểm định khi có quyết định tạm đình chỉ hoặc thu hồi giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy của cơ quan có thẩm\n\nquyền. Nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy cho Sở Giao thông vận tải trong trường hợp bị thu hồi giấy chứng nhận.",
+          "required_subjects": []
+        },
+        {
+          "id": "s500_0095",
+          "packet_sha256": "c706aa4f16ed49ff178cd14930b4a5577c68206ca139e4f21801bdbf4329a1a1",
+          "query": "Cơ sở đăng kiểm phải cắt góc giấy chứng nhận kiểm định khi phương tiện có kết quả kiểm định không đạt do những khiếm khuyết nào?",
+          "facts": [
+            {
+              "fact": "Cơ sở đăng kiểm cắt góc giấy chứng nhận kiểm định khi phương tiện kiểm định không đạt do khiếm khuyết, hư hỏng quan trọng (MaD).",
+              "quote": "khiếm khuyết, hư hỏng quan trọng (MaD)"
+            },
+            {
+              "fact": "Cơ sở đăng kiểm cắt góc giấy chứng nhận kiểm định khi phương tiện kiểm định không đạt do khiếm khuyết, hư hỏng nguy hiểm (DD).",
+              "quote": "khiếm khuyết, hư hỏng nguy hiểm (DD)"
+            }
+          ],
+          "positive_visible": "Điều 26. Trách nhiệm của cơ sở đăng kiểm\n\n3. Quản lý, sử dụng phôi giấy chứng nhận kiểm định, tem kiểm định; hủy bỏ giấy chứng nhận kiểm định, tem kiểm định theo quy định tại khoản 8, khoản 9 Điều 13 của Nghị định này; cắt góc giấy chứng nhận kiểm định đối với trường hợp phương tiện có kết quả kiểm định không đạt do: khiếm khuyết, hư hỏng quan trọng (MaD); khiếm khuyết, hư hỏng nguy hiểm (DD).",
+          "source_context_for_scope_only": "Điều 26. Trách nhiệm của cơ sở đăng kiểm\n\n3. Quản lý, sử dụng phôi giấy chứng nhận kiểm định, tem kiểm định; hủy bỏ giấy chứng nhận kiểm định, tem kiểm định theo quy định tại khoản 8, khoản 9 Điều 13 của Nghị định này; cắt góc giấy chứng nhận kiểm định đối với trường hợp phương tiện có kết quả kiểm định không đạt do: khiếm khuyết, hư hỏng quan trọng (MaD); khiếm khuyết, hư hỏng nguy hiểm (DD).",
+          "required_subjects": []
+        }
+      ]
+    },
+    {
+      "id": "s500_0095",
+      "packet_sha256": "c706aa4f16ed49ff178cd14930b4a5577c68206ca139e4f21801bdbf4329a1a1",
+      "fact_revision_sha256": "10e8eb939a7f3820ad477ee3c855a51fe37250b0c2495c92af45f8b96f92bc31",
+      "verdict": {
+        "id": "s500_0095",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the defects causing inspection failure that require corner-cutting of the inspection certificate. The text explicitly lists 'khiếm khuyết, hư hỏng quan trọng (MaD); khiếm khuyết, hư hỏng nguy hiểm (DD)', both of which are fully and accurately captured in the facts.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ sở đăng kiểm",
+            "quote": "Điều 26. Trách nhiệm của cơ sở đăng kiểm"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "reviewer": "9router/ag/gemini-3-flash",
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\repair-wave-v5-review-pass2\\api-159-b88530b3df3575ec.json",
+      "raw_sha256": "164014b95e936fe89c430a476afaa79212e662a9c8b5c889a8a1ca69e11116a1",
+      "prompt_sha256": "7c063bd170b0c99324528627b1b4fb9b42750e18e1e09fa67c13cfb729f94192",
+      "batch": [
+        {
+          "id": "s500_0210",
+          "packet_sha256": "ce5c36b8383f83a63d1c7d47a7ee5ee2365b5ff09cc8089ef65bca7bc228d06f",
+          "query": "Cơ sở đăng kiểm phải nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới cho cơ quan nào khi bị thu hồi giấy chứng nhận?",
+          "facts": [
+            {
+              "fact": "Khi bị thu hồi giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, cơ sở đăng kiểm nộp lại giấy chứng nhận đó cho Sở Giao thông vận tải.",
+              "quote": "Nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy cho Sở Giao thông vận tải trong trường hợp bị thu hồi giấy chứng nhận."
+            }
+          ],
+          "positive_visible": "Điều 11. Hoạt động của cơ sở đăng kiểm\n\n10. Ngừng hoạt động kiểm định khi có quyết định tạm đình chỉ hoặc thu hồi giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy của cơ quan có thẩm\n\nquyền. Nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy cho Sở Giao thông vận tải trong trường hợp bị thu hồi giấy chứng nhận.",
+          "source_context_for_scope_only": "Điều 11. Hoạt động của cơ sở đăng kiểm\n\n10. Ngừng hoạt động kiểm định khi có quyết định tạm đình chỉ hoặc thu hồi giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy của cơ quan có thẩm\n\nquyền. Nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy cho Sở Giao thông vận tải trong trường hợp bị thu hồi giấy chứng nhận.",
+          "required_subjects": []
+        },
+        {
+          "id": "s500_0095",
+          "packet_sha256": "c706aa4f16ed49ff178cd14930b4a5577c68206ca139e4f21801bdbf4329a1a1",
+          "query": "Cơ sở đăng kiểm phải cắt góc giấy chứng nhận kiểm định khi phương tiện có kết quả kiểm định không đạt do những khiếm khuyết nào?",
+          "facts": [
+            {
+              "fact": "Cơ sở đăng kiểm cắt góc giấy chứng nhận kiểm định khi phương tiện kiểm định không đạt do khiếm khuyết, hư hỏng quan trọng (MaD).",
+              "quote": "khiếm khuyết, hư hỏng quan trọng (MaD)"
+            },
+            {
+              "fact": "Cơ sở đăng kiểm cắt góc giấy chứng nhận kiểm định khi phương tiện kiểm định không đạt do khiếm khuyết, hư hỏng nguy hiểm (DD).",
+              "quote": "khiếm khuyết, hư hỏng nguy hiểm (DD)"
+            }
+          ],
+          "positive_visible": "Điều 26. Trách nhiệm của cơ sở đăng kiểm\n\n3. Quản lý, sử dụng phôi giấy chứng nhận kiểm định, tem kiểm định; hủy bỏ giấy chứng nhận kiểm định, tem kiểm định theo quy định tại khoản 8, khoản 9 Điều 13 của Nghị định này; cắt góc giấy chứng nhận kiểm định đối với trường hợp phương tiện có kết quả kiểm định không đạt do: khiếm khuyết, hư hỏng quan trọng (MaD); khiếm khuyết, hư hỏng nguy hiểm (DD).",
+          "source_context_for_scope_only": "Điều 26. Trách nhiệm của cơ sở đăng kiểm\n\n3. Quản lý, sử dụng phôi giấy chứng nhận kiểm định, tem kiểm định; hủy bỏ giấy chứng nhận kiểm định, tem kiểm định theo quy định tại khoản 8, khoản 9 Điều 13 của Nghị định này; cắt góc giấy chứng nhận kiểm định đối với trường hợp phương tiện có kết quả kiểm định không đạt do: khiếm khuyết, hư hỏng quan trọng (MaD); khiếm khuyết, hư hỏng nguy hiểm (DD).",
+          "required_subjects": []
+        }
+      ]
+    },
+    {
+      "id": "s500_0282",
+      "packet_sha256": "5ec0f6087b8fcf7378e9ffaa5b037497659b9532422d635dd4c76cfcd4540542",
+      "fact_revision_sha256": "a613cedf32b7e8a9f2065e8f90b548db800862828bf86afae6f5eb0ddf5769e5",
+      "verdict": {
+        "id": "s500_0282",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ sở đăng kiểm",
+            "quote": "Điều 11. Hoạt động của cơ sở đăng kiểm"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asks which authority a registration facility must submit its inspection certificate to upon revocation. The positive_visible text explicitly establishes 'Cơ sở đăng kiểm' and states it must submit the certificate to 'Sở Giao thông vận tải' in case of revocation. The fact and quote accurately reflect this.",
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "reviewer": "9router/ag/gemini-3-flash",
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\repair-wave-v5-review-pass2\\api-160-c04ac9ae85a5ac87.json",
+      "raw_sha256": "32a56e9b2ee55e1a1f286ee3b738928135253269d48cb2a229157a9ea1cdda58",
+      "prompt_sha256": "a1b7872e3c70ed60ba0c900f64e922e20409210dbdcd076a3ee13fdfcbb02365",
+      "batch": [
+        {
+          "id": "s500_0282",
+          "packet_sha256": "5ec0f6087b8fcf7378e9ffaa5b037497659b9532422d635dd4c76cfcd4540542",
+          "query": "Cơ sở đăng kiểm phải nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới cho cơ quan nào khi bị thu hồi?",
+          "facts": [
+            {
+              "fact": "Khi bị thu hồi giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, cơ sở đăng kiểm nộp lại giấy chứng nhận đó cho Sở Giao thông vận tải.",
+              "quote": "Nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy cho Sở Giao thông vận tải trong trường hợp bị thu hồi giấy chứng nhận."
+            }
+          ],
+          "positive_visible": "Điều 11. Hoạt động của cơ sở đăng kiểm\n\n10. Ngừng hoạt động kiểm định khi có quyết định tạm đình chỉ hoặc thu hồi giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy của cơ quan có thẩm\n\nquyền. Nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy cho Sở Giao thông vận tải trong trường hợp bị thu hồi giấy chứng nhận.",
+          "source_context_for_scope_only": "Điều 11. Hoạt động của cơ sở đăng kiểm\n\n10. Ngừng hoạt động kiểm định khi có quyết định tạm đình chỉ hoặc thu hồi giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy của cơ quan có thẩm\n\nquyền. Nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy cho Sở Giao thông vận tải trong trường hợp bị thu hồi giấy chứng nhận.",
+          "required_subjects": []
+        },
+        {
+          "id": "s500_0480",
+          "packet_sha256": "c9033f7e8ca47256b77c7281a57d822b40fdabd764d600891b06d544398296d1",
+          "query": "Hợp tác quốc tế về trật tự, an toàn giao thông đường bộ phải tuân theo những nguyên tắc cơ bản nào?",
+          "facts": [
+            {
+              "fact": "Thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ trên cơ sở tuân thủ pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa\n\nxã hội chủ nghĩa Việt Nam là thành viên",
+              "quote": "1. Thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ trên cơ sở tuân thủ pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa\n\nxã hội chủ nghĩa Việt Nam là thành viên"
+            },
+            {
+              "fact": "tôn trọng các nguyên tắc cơ bản của pháp luật quốc tế",
+              "quote": "tôn trọng các nguyên tắc cơ bản của pháp luật quốc tế"
+            },
+            {
+              "fact": "bảo đảm độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc",
+              "quote": "bảo đảm độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc"
+            },
+            {
+              "fact": "bảo vệ lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân.",
+              "quote": "bảo vệ lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân."
+            }
+          ],
+          "positive_visible": "1. Thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ trên cơ sở tuân thủ pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa\n\nxã hội chủ nghĩa Việt Nam là thành viên; tôn trọng các nguyên tắc cơ bản của pháp luật quốc tế; bảo đảm độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc; bảo vệ lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân.",
+          "source_context_for_scope_only": "1. Thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ trên cơ sở tuân thủ pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa\n\nxã hội chủ nghĩa Việt Nam là thành viên; tôn trọng các nguyên tắc cơ bản của pháp luật quốc tế; bảo đảm độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc; bảo vệ lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân.",
+          "required_subjects": []
+        }
+      ]
+    },
+    {
+      "id": "s500_0480",
+      "packet_sha256": "c9033f7e8ca47256b77c7281a57d822b40fdabd764d600891b06d544398296d1",
+      "fact_revision_sha256": "1adac237dfb211cff15f1cc9f7175bc6b5cfd0cbc9f522e871cd849d9ef26262",
+      "verdict": {
+        "id": "s500_0480",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Hợp tác quốc tế về trật tự, an toàn giao thông đường bộ",
+            "quote": "1. Thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ trên cơ sở tuân thủ pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa\n\nxã hội chủ nghĩa Việt Nam là thành viên; tôn trọng các nguyên tắc cơ bản của pháp luật quốc tế; bảo đảm độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc; bảo vệ lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân."
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asks for the basic principles of international cooperation on road traffic order and safety. The positive_visible text fully enumerates these principles, and the facts accurately break down all components present in the source.",
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "reviewer": "9router/ag/gemini-3-flash",
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\repair-wave-v5-review-pass2\\api-160-c04ac9ae85a5ac87.json",
+      "raw_sha256": "32a56e9b2ee55e1a1f286ee3b738928135253269d48cb2a229157a9ea1cdda58",
+      "prompt_sha256": "a1b7872e3c70ed60ba0c900f64e922e20409210dbdcd076a3ee13fdfcbb02365",
+      "batch": [
+        {
+          "id": "s500_0282",
+          "packet_sha256": "5ec0f6087b8fcf7378e9ffaa5b037497659b9532422d635dd4c76cfcd4540542",
+          "query": "Cơ sở đăng kiểm phải nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới cho cơ quan nào khi bị thu hồi?",
+          "facts": [
+            {
+              "fact": "Khi bị thu hồi giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, cơ sở đăng kiểm nộp lại giấy chứng nhận đó cho Sở Giao thông vận tải.",
+              "quote": "Nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy cho Sở Giao thông vận tải trong trường hợp bị thu hồi giấy chứng nhận."
+            }
+          ],
+          "positive_visible": "Điều 11. Hoạt động của cơ sở đăng kiểm\n\n10. Ngừng hoạt động kiểm định khi có quyết định tạm đình chỉ hoặc thu hồi giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy của cơ quan có thẩm\n\nquyền. Nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy cho Sở Giao thông vận tải trong trường hợp bị thu hồi giấy chứng nhận.",
+          "source_context_for_scope_only": "Điều 11. Hoạt động của cơ sở đăng kiểm\n\n10. Ngừng hoạt động kiểm định khi có quyết định tạm đình chỉ hoặc thu hồi giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy của cơ quan có thẩm\n\nquyền. Nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy cho Sở Giao thông vận tải trong trường hợp bị thu hồi giấy chứng nhận.",
+          "required_subjects": []
+        },
+        {
+          "id": "s500_0480",
+          "packet_sha256": "c9033f7e8ca47256b77c7281a57d822b40fdabd764d600891b06d544398296d1",
+          "query": "Hợp tác quốc tế về trật tự, an toàn giao thông đường bộ phải tuân theo những nguyên tắc cơ bản nào?",
+          "facts": [
+            {
+              "fact": "Thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ trên cơ sở tuân thủ pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa\n\nxã hội chủ nghĩa Việt Nam là thành viên",
+              "quote": "1. Thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ trên cơ sở tuân thủ pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa\n\nxã hội chủ nghĩa Việt Nam là thành viên"
+            },
+            {
+              "fact": "tôn trọng các nguyên tắc cơ bản của pháp luật quốc tế",
+              "quote": "tôn trọng các nguyên tắc cơ bản của pháp luật quốc tế"
+            },
+            {
+              "fact": "bảo đảm độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc",
+              "quote": "bảo đảm độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc"
+            },
+            {
+              "fact": "bảo vệ lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân.",
+              "quote": "bảo vệ lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân."
+            }
+          ],
+          "positive_visible": "1. Thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ trên cơ sở tuân thủ pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa\n\nxã hội chủ nghĩa Việt Nam là thành viên; tôn trọng các nguyên tắc cơ bản của pháp luật quốc tế; bảo đảm độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc; bảo vệ lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân.",
+          "source_context_for_scope_only": "1. Thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ trên cơ sở tuân thủ pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa\n\nxã hội chủ nghĩa Việt Nam là thành viên; tôn trọng các nguyên tắc cơ bản của pháp luật quốc tế; bảo đảm độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc; bảo vệ lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân.",
+          "required_subjects": []
+        }
+      ]
+    }
+  ],
+  "train_admitted": false,
+  "independent_root_review_pending": true
+}

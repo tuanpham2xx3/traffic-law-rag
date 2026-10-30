@@ -1,0 +1,1301 @@
+{
+  "reviews": [
+    {
+      "id": "coverage_1d5a59c816795db8::new-negative-draft::1",
+      "query_id": "coverage_1d5a59c816795db8",
+      "packet_sha256": "509258d478b6a5e6a0dbb73a11043e881bec1459f023fd214459e02ed1df88e1",
+      "fact_revision_sha256": "097906399946c48821db0952748c93833919d73f10d16a6993881999ecc540e9",
+      "query": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền từ chối xếp hàng hóa lên phương tiện trong trường hợp nào?",
+      "required_facts": [
+        "Người thuê vận tải hàng hóa bằng xe ô tô có quyền từ chối xếp hàng hóa lên phương tiện khi phương tiện đó không đúng thỏa thuận."
+      ],
+      "candidate_visible_sha256": "60b9ebee38472a1192864d57ddce383466cefb1e3d2a07752126148b24d827e0",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền từ chối xếp hàng hóa lên phương tiện khi phương tiện đó không đúng thỏa thuận.",
+          "support": "none",
+          "reason": "Danh mục dịch vụ hỗ trợ (bến xe, kho bãi, xếp dỡ, thuê xe...) không trao quyền người thuê từ chối xếp hàng khi xe sai thỏa thuận."
+        }
+      ],
+      "reason": "Danh mục dịch vụ hỗ trợ (bến xe, kho bãi, xếp dỡ, thuê xe...) không trao quyền người thuê từ chối xếp hàng khi xe sai thỏa thuận.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_1d5a59c816795db8::new-negative-draft::2",
+      "query_id": "coverage_1d5a59c816795db8",
+      "packet_sha256": "d90cdc9204465a16aa845c6b860735e783dca8a7921da728625e08e10f051851",
+      "fact_revision_sha256": "097906399946c48821db0952748c93833919d73f10d16a6993881999ecc540e9",
+      "query": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền từ chối xếp hàng hóa lên phương tiện trong trường hợp nào?",
+      "required_facts": [
+        "Người thuê vận tải hàng hóa bằng xe ô tô có quyền từ chối xếp hàng hóa lên phương tiện khi phương tiện đó không đúng thỏa thuận."
+      ],
+      "candidate_visible_sha256": "6d69b1bd72cababd98bca7afc16156d755d2e9e6dcfeb895ade9e5b4cef8a503",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền từ chối xếp hàng hóa lên phương tiện khi phương tiện đó không đúng thỏa thuận.",
+          "support": "none",
+          "reason": "Thời hạn01 ngày và thủ tục gia hạn lưu hành phương tiện GMS/sổTAD không quy định quyền từ chối xếp hàng của người thuê khi xe sai thỏa thuận."
+        }
+      ],
+      "reason": "Thời hạn01 ngày và thủ tục gia hạn lưu hành phương tiện GMS/sổTAD không quy định quyền từ chối xếp hàng của người thuê khi xe sai thỏa thuận.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_2289eb6106698c7b::new-negative-draft::1",
+      "query_id": "coverage_2289eb6106698c7b",
+      "packet_sha256": "1eab89a8022ea42c2f523b74c250341a129a2d8eb13e7dc1829010176e61393a",
+      "fact_revision_sha256": "cd494966bd6e429c96f53d1840ae025f12b7c5f5cb2f1729b4efd576a3ffc6d8",
+      "query": "Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm việc ký kết những loại văn bản nào?",
+      "required_facts": [
+        "Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm việc ký kết điều ước quốc tế, thỏa thuận quốc tế có liên quan đến trật tự, an toàn giao thông đường bộ."
+      ],
+      "candidate_visible_sha256": "1c3ed94fe61b8ed934801d1f5b3a0e4dd7a5b4e35f3b8ae1cf8ccf091002f64b",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm việc ký kết điều ước quốc tế, thỏa thuận quốc tế có liên quan đến trật tự, an toàn giao thông đường bộ.",
+          "support": "none",
+          "reason": "Bảo lưu kết quả sát hạch cho người vắng/trượt chỉ xử lý chuyển tiếp giấy phép lái xe; không nêu ký điều ước hoặc thỏa thuận quốc tế."
+        }
+      ],
+      "reason": "Bảo lưu kết quả sát hạch cho người vắng/trượt chỉ xử lý chuyển tiếp giấy phép lái xe; không nêu ký điều ước hoặc thỏa thuận quốc tế.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_2289eb6106698c7b::new-negative-draft::2",
+      "query_id": "coverage_2289eb6106698c7b",
+      "packet_sha256": "b397d7436638e5443c094e35a55edb8741badbe600d6ce10e895dab8c0f8b607",
+      "fact_revision_sha256": "cd494966bd6e429c96f53d1840ae025f12b7c5f5cb2f1729b4efd576a3ffc6d8",
+      "query": "Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm việc ký kết những loại văn bản nào?",
+      "required_facts": [
+        "Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm việc ký kết điều ước quốc tế, thỏa thuận quốc tế có liên quan đến trật tự, an toàn giao thông đường bộ."
+      ],
+      "candidate_visible_sha256": "8a7613bc946614b3751056c33fe0f3cc09536f526bcc21dee246710d7d48cb76",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm việc ký kết điều ước quốc tế, thỏa thuận quốc tế có liên quan đến trật tự, an toàn giao thông đường bộ.",
+          "support": "none",
+          "reason": "Nguyên tắc giao thông an toàn, phòng ngừa vi phạm/tai nạn/ùn tắc không liệt kê các loại văn bản ký trong hợp tác quốc tế."
+        }
+      ],
+      "reason": "Nguyên tắc giao thông an toàn, phòng ngừa vi phạm/tai nạn/ùn tắc không liệt kê các loại văn bản ký trong hợp tác quốc tế.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_59061252bcd15ca6::new-negative-draft::1",
+      "query_id": "coverage_59061252bcd15ca6",
+      "packet_sha256": "21e36d6f5573ecfc7687427236a18bd7b88b5128ac3a302555995663caf800e7",
+      "fact_revision_sha256": "ed5e4f971b1e434cc1bbedf02ccbd26e2c560d53678fd1626e8e79d464b887a3",
+      "query": "Người có nhu cầu được cấp giấy phép lái xe thì phải được đào tạo những nội dung gì và theo chương trình nào?",
+      "required_facts": [
+        "Người có nhu cầu được cấp giấy phép lái xe phải được đào tạo nội dung lý thuyết và thực hành theo chương trình đào tạo quy định cho từng hạng giấy phép lái xe."
+      ],
+      "candidate_visible_sha256": "1c3ed94fe61b8ed934801d1f5b3a0e4dd7a5b4e35f3b8ae1cf8ccf091002f64b",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Người có nhu cầu được cấp giấy phép lái xe phải được đào tạo nội dung lý thuyết và thực hành theo chương trình đào tạo quy định cho từng hạng giấy phép lái xe.",
+          "support": "none",
+          "reason": "Bảo lưu kết quả nội dung sát hạch đã đạt không xác định nội dung đào tạo lý thuyết/thực hành hoặc chương trình theo từng hạng GPLX."
+        }
+      ],
+      "reason": "Bảo lưu kết quả nội dung sát hạch đã đạt không xác định nội dung đào tạo lý thuyết/thực hành hoặc chương trình theo từng hạng GPLX.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_59061252bcd15ca6::new-negative-draft::2",
+      "query_id": "coverage_59061252bcd15ca6",
+      "packet_sha256": "18ef777345ecbd539eea776c463adcf5f72b2dd935f02c165babfbf4d57df8c7",
+      "fact_revision_sha256": "ed5e4f971b1e434cc1bbedf02ccbd26e2c560d53678fd1626e8e79d464b887a3",
+      "query": "Người có nhu cầu được cấp giấy phép lái xe thì phải được đào tạo những nội dung gì và theo chương trình nào?",
+      "required_facts": [
+        "Người có nhu cầu được cấp giấy phép lái xe phải được đào tạo nội dung lý thuyết và thực hành theo chương trình đào tạo quy định cho từng hạng giấy phép lái xe."
+      ],
+      "candidate_visible_sha256": "2ae04d465fba193272d043a07a334a97a5195ed74004f4a6f468f86c320fc7bf",
+      "label": "partial",
+      "support": "partial",
+      "supported_fact_indices": [
+        0
+      ],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Người có nhu cầu được cấp giấy phép lái xe phải được đào tạo nội dung lý thuyết và thực hành theo chương trình đào tạo quy định cho từng hạng giấy phép lái xe.",
+          "support": "partial",
+          "reason": "Đoạn a nêu rõ nội dung đào tạo lý thuyết, mô phỏng và thực hành; đó là hỗ trợ một phần fact về nội dung phải học. Tuy chưa chứng minh trọn nghĩa vụ/chương trình từng hạng, không được gán hỗ trợ0."
+        }
+      ],
+      "reason": "Đoạn a nêu rõ nội dung đào tạo lý thuyết, mô phỏng và thực hành; đó là hỗ trợ một phần fact về nội dung phải học. Tuy chưa chứng minh trọn nghĩa vụ/chương trình từng hạng, không được gán hỗ trợ0.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_7019616b3be6211a::new-negative-draft::1",
+      "query_id": "coverage_7019616b3be6211a",
+      "packet_sha256": "c7713f22c3e1c2a01a5c2b947d2d5b2a2191e9159dc4b68c67306e285b98a18c",
+      "fact_revision_sha256": "e7877ff9bbc6f974fa87fb891eaeda75c3b67d329f2412e70fa3dae997ee0651",
+      "query": "Khi sử dụng xe mô tô, xe gắn máy hoặc xe thô sơ để vận chuyển hành khách, hàng hóa thì trước khi tham gia giao thông đường bộ người điều khiển phương tiện phải thực hiện việc gì?",
+      "required_facts": [
+        "Việc sử dụng xe mô tô, xe gắn máy, xe thô sơ để vận chuyển hành khách, hàng hóa phải kiểm tra điều kiện bảo đảm an toàn của xe trước khi tham gia giao thông đường bộ."
+      ],
+      "candidate_visible_sha256": "d9f6edbe0e1786a30b6880781cca5a5ceba299d44b0893d8f77323a9a2645107",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Việc sử dụng xe mô tô, xe gắn máy, xe thô sơ để vận chuyển hành khách, hàng hóa phải kiểm tra điều kiện bảo đảm an toàn của xe trước khi tham gia giao thông đường bộ.",
+          "support": "none",
+          "reason": "Các giới hạn chiều dài1,1 lần/20m/10% cho xếp hàng và thiết bị trên rơmoóc không nêu kiểm tra an toàn xe mô tô/gắn máy/thô sơ trước tham gia giao thông."
+        }
+      ],
+      "reason": "Các giới hạn chiều dài1,1 lần/20m/10% cho xếp hàng và thiết bị trên rơmoóc không nêu kiểm tra an toàn xe mô tô/gắn máy/thô sơ trước tham gia giao thông.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_7019616b3be6211a::new-negative-draft::2",
+      "query_id": "coverage_7019616b3be6211a",
+      "packet_sha256": "216cb16785d4ccd61812f52d27cb0f34c32363d298d993193ed8b9fa236511bd",
+      "fact_revision_sha256": "e7877ff9bbc6f974fa87fb891eaeda75c3b67d329f2412e70fa3dae997ee0651",
+      "query": "Khi sử dụng xe mô tô, xe gắn máy hoặc xe thô sơ để vận chuyển hành khách, hàng hóa thì trước khi tham gia giao thông đường bộ người điều khiển phương tiện phải thực hiện việc gì?",
+      "required_facts": [
+        "Việc sử dụng xe mô tô, xe gắn máy, xe thô sơ để vận chuyển hành khách, hàng hóa phải kiểm tra điều kiện bảo đảm an toàn của xe trước khi tham gia giao thông đường bộ."
+      ],
+      "candidate_visible_sha256": "938d1cb441fdf1ca26308fe24892d9da0e45f9ca1d1522c64087af3c11730ff1",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Việc sử dụng xe mô tô, xe gắn máy, xe thô sơ để vận chuyển hành khách, hàng hóa phải kiểm tra điều kiện bảo đảm an toàn của xe trước khi tham gia giao thông đường bộ.",
+          "support": "none",
+          "reason": "Quyền chỉ huy CSGT huy động người/phương tiện trong cấp bách không phải nghĩa vụ người điều khiển kiểm tra điều kiện an toàn xe trước khi lưu thông."
+        }
+      ],
+      "reason": "Quyền chỉ huy CSGT huy động người/phương tiện trong cấp bách không phải nghĩa vụ người điều khiển kiểm tra điều kiện an toàn xe trước khi lưu thông.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_7775b4293ef99236::new-negative-draft::1",
+      "query_id": "coverage_7775b4293ef99236",
+      "packet_sha256": "02b9b4f3677911c676b1b95b462e7d8ae63d823d36aa524d88ad9b9132cea67e",
+      "fact_revision_sha256": "c6d387257e6becb550f3117806fb03850dfcafd14144f05fb2286a46587e15b2",
+      "query": "Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc bao gồm những thông tin nào và được kết nối đến đâu?",
+      "required_facts": [
+        "Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc bao gồm thông tin cố định, thông tin thay đổi được kết nối với trung tâm quản lý, điều hành giao thông tuyến đường cao tốc để điều hành giao thông."
+      ],
+      "candidate_visible_sha256": "b891ce00fd7f347f609abc6198d8f7f0c14449133a43ca22535c80405abc979d",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc bao gồm thông tin cố định, thông tin thay đổi được kết nối với trung tâm quản lý, điều hành giao thông tuyến đường cao tốc để điều hành giao thông.",
+          "support": "none",
+          "reason": "Đoạn về hệ thống quản lý giao thông thông minh nêu mục đích tích hợp dữ liệu và chia sẻ với trung tâm chỉ huy/cơ quan liên quan; không phân loại thông tin cố định/thay đổi của đường cao tốc hoặc xác lập kết nối tới trung tâm điều hành tuyến cao tốc. Khác hệ thống và luồng thông tin nên không trả được thành phần hỏi."
+        }
+      ],
+      "reason": "Đoạn về hệ thống quản lý giao thông thông minh nêu mục đích tích hợp dữ liệu và chia sẻ với trung tâm chỉ huy/cơ quan liên quan; không phân loại thông tin cố định/thay đổi của đường cao tốc hoặc xác lập kết nối tới trung tâm điều hành tuyến cao tốc. Khác hệ thống và luồng thông tin nên không trả được thành phần hỏi.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_7775b4293ef99236::new-negative-draft::2",
+      "query_id": "coverage_7775b4293ef99236",
+      "packet_sha256": "5e2f6ac06b6eee57422a22e42cf6113edb93a07060ae4fe5c7ff921e895db743",
+      "fact_revision_sha256": "c6d387257e6becb550f3117806fb03850dfcafd14144f05fb2286a46587e15b2",
+      "query": "Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc bao gồm những thông tin nào và được kết nối đến đâu?",
+      "required_facts": [
+        "Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc bao gồm thông tin cố định, thông tin thay đổi được kết nối với trung tâm quản lý, điều hành giao thông tuyến đường cao tốc để điều hành giao thông."
+      ],
+      "candidate_visible_sha256": "5411ed64ce230afef8c3ed7cdf567ca9f36e65e3f0f1f8a693a4501cd6fc0747",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc bao gồm thông tin cố định, thông tin thay đổi được kết nối với trung tâm quản lý, điều hành giao thông tuyến đường cao tốc để điều hành giao thông.",
+          "support": "none",
+          "reason": "Sử dụng xe tai nạn đưa nạn nhân cấp cứu, ghi nhận vị trí/giữ dấu vết và che thi thể không xác định loại thông tin cố định/thay đổi hay kết nối thông tin quản lý cao tốc."
+        }
+      ],
+      "reason": "Sử dụng xe tai nạn đưa nạn nhân cấp cứu, ghi nhận vị trí/giữ dấu vết và che thi thể không xác định loại thông tin cố định/thay đổi hay kết nối thông tin quản lý cao tốc.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_7b4b19856145726f::new-negative-draft::1",
+      "query_id": "coverage_7b4b19856145726f",
+      "packet_sha256": "e0b2ca820de4496a4461d214e90367810b384ac282ba6d0a5e6230e64dc4ce4f",
+      "fact_revision_sha256": "bd5620ad98f20aa53c47045e1f191746046579b2d71c71382bf2415feea8a1a3",
+      "query": "Bến xe phải được xây dựng tại những địa điểm nào để phục vụ mục đích gì?",
+      "required_facts": [
+        "Bến xe phải được xây dựng tại các đô thị là trung tâm hành chính cấp huyện trở lên và các khu vực cần thiết khác để phục vụ vận tải hành khách công cộng."
+      ],
+      "candidate_visible_sha256": "79fe54bddf17bf6b59ca333a513074896924df6dd3cd0152e77411b20563d81c",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Bến xe phải được xây dựng tại các đô thị là trung tâm hành chính cấp huyện trở lên và các khu vực cần thiết khác để phục vụ vận tải hành khách công cộng.",
+          "support": "none",
+          "reason": "Nộp/tiếp nhận hồ sơ giấy phép lưu hành qua cổng dịch vụ công, bưu chính hoặc trung tâm hành chính không quy định địa điểm xây bến xe hay mục đích vận tải hành khách công cộng."
+        }
+      ],
+      "reason": "Nộp/tiếp nhận hồ sơ giấy phép lưu hành qua cổng dịch vụ công, bưu chính hoặc trung tâm hành chính không quy định địa điểm xây bến xe hay mục đích vận tải hành khách công cộng.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_7b4b19856145726f::new-negative-draft::2",
+      "query_id": "coverage_7b4b19856145726f",
+      "packet_sha256": "9b82b6aa3432b8c53228818573673d059d312c496c92835fd14110c1ff1feb37",
+      "fact_revision_sha256": "bd5620ad98f20aa53c47045e1f191746046579b2d71c71382bf2415feea8a1a3",
+      "query": "Bến xe phải được xây dựng tại những địa điểm nào để phục vụ mục đích gì?",
+      "required_facts": [
+        "Bến xe phải được xây dựng tại các đô thị là trung tâm hành chính cấp huyện trở lên và các khu vực cần thiết khác để phục vụ vận tải hành khách công cộng."
+      ],
+      "candidate_visible_sha256": "5411ed64ce230afef8c3ed7cdf567ca9f36e65e3f0f1f8a693a4501cd6fc0747",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Bến xe phải được xây dựng tại các đô thị là trung tâm hành chính cấp huyện trở lên và các khu vực cần thiết khác để phục vụ vận tải hành khách công cộng.",
+          "support": "none",
+          "reason": "Quy tắc xe đưa nạn nhân cấp cứu và bảo toàn hiện trường không xác định đô thị trung tâm hành chính cấp huyện hoặc khu vực khác để xây bến xe."
+        }
+      ],
+      "reason": "Quy tắc xe đưa nạn nhân cấp cứu và bảo toàn hiện trường không xác định đô thị trung tâm hành chính cấp huyện hoặc khu vực khác để xây bến xe.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_8f8c6e21ddc1e5c5::new-negative-draft::1",
+      "query_id": "coverage_8f8c6e21ddc1e5c5",
+      "packet_sha256": "42019d87ab96e80d9a05ed07ac2ec5b50fdb3dfbbb1bf6869378e1b1d65f34a8",
+      "fact_revision_sha256": "47422d36d5baf398583d66fdaf5e086682067ce5d3e0d28d8465442f87cd081a",
+      "query": "cho e hoi khoan phi su dung duong bo thu qua dau phuong tien doi voi loai xe nao la nguon thu nop ngan sach nha nuoc vay?",
+      "required_facts": [
+        "Nguồn thu từ kết cấu hạ tầng đường bộ nộp ngân sách nhà nước bao gồm phí sử dụng đường bộ thu qua đầu phương tiện đối với xe ô tô."
+      ],
+      "candidate_visible_sha256": "3a256774f887a7d37d213c7dc6c2a1b1d9c00a32f9a55e25bc45e2e407976d3f",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Nguồn thu từ kết cấu hạ tầng đường bộ nộp ngân sách nhà nước bao gồm phí sử dụng đường bộ thu qua đầu phương tiện đối với xe ô tô.",
+          "support": "none",
+          "reason": "Thẩm quyền Bộ trưởng quy định chương trình đào tạo GPLX không quy định phí sử dụng đường bộ theo đầu xe ô tô là khoản nộp ngân sách."
+        }
+      ],
+      "reason": "Thẩm quyền Bộ trưởng quy định chương trình đào tạo GPLX không quy định phí sử dụng đường bộ theo đầu xe ô tô là khoản nộp ngân sách.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_8f8c6e21ddc1e5c5::new-negative-draft::2",
+      "query_id": "coverage_8f8c6e21ddc1e5c5",
+      "packet_sha256": "586d6661c11e185ff045b072913141e2f72fdb18afd2c1e1856c482d6db4a3a4",
+      "fact_revision_sha256": "47422d36d5baf398583d66fdaf5e086682067ce5d3e0d28d8465442f87cd081a",
+      "query": "cho e hoi khoan phi su dung duong bo thu qua dau phuong tien doi voi loai xe nao la nguon thu nop ngan sach nha nuoc vay?",
+      "required_facts": [
+        "Nguồn thu từ kết cấu hạ tầng đường bộ nộp ngân sách nhà nước bao gồm phí sử dụng đường bộ thu qua đầu phương tiện đối với xe ô tô."
+      ],
+      "candidate_visible_sha256": "60b9ebee38472a1192864d57ddce383466cefb1e3d2a07752126148b24d827e0",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Nguồn thu từ kết cấu hạ tầng đường bộ nộp ngân sách nhà nước bao gồm phí sử dụng đường bộ thu qua đầu phương tiện đối với xe ô tô.",
+          "support": "none",
+          "reason": "Danh sách dịch vụ hỗ trợ vận tải không nêu khoản thu phí đường bộ qua đầu phương tiện hoặc xác định xe ô tô là đối tượng khoản thu."
+        }
+      ],
+      "reason": "Danh sách dịch vụ hỗ trợ vận tải không nêu khoản thu phí đường bộ qua đầu phương tiện hoặc xác định xe ô tô là đối tượng khoản thu.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_98d7e29531601f6a::new-negative-draft::1",
+      "query_id": "coverage_98d7e29531601f6a",
+      "packet_sha256": "5ed1c75b7a7f0a0876cc16f8f70cb011a56281def456959faf73a296cd870ad6",
+      "fact_revision_sha256": "1f3835c628fafe4fdd3a14a61db1a29bbc84df033ce5da5acb4607a54fa60204",
+      "query": "Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng do ai định giá và bị giới hạn như thế nào?",
+      "required_facts": [
+        "Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng do cơ sở đăng kiểm tự định giá nhưng không được cao hơn giá tối đa theo quyết định của Bộ trưởng Bộ Xây dựng."
+      ],
+      "candidate_visible_sha256": "d9f6edbe0e1786a30b6880781cca5a5ceba299d44b0893d8f77323a9a2645107",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng do cơ sở đăng kiểm tự định giá nhưng không được cao hơn giá tối đa theo quyết định của Bộ trưởng Bộ Xây dựng.",
+          "support": "none",
+          "reason": "Giới hạn chiều dài hàng1,1 lần/20m/10% không xác định cơ sở đăng kiểm tự định giá hoặc trần giá do Bộ trưởng Bộ Xây dựng quyết định."
+        }
+      ],
+      "reason": "Giới hạn chiều dài hàng1,1 lần/20m/10% không xác định cơ sở đăng kiểm tự định giá hoặc trần giá do Bộ trưởng Bộ Xây dựng quyết định.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_98d7e29531601f6a::new-negative-draft::2",
+      "query_id": "coverage_98d7e29531601f6a",
+      "packet_sha256": "5880c15521aa6d4e2df7534e8e295f98028683525e2e7398b849137f2c90f3f3",
+      "fact_revision_sha256": "1f3835c628fafe4fdd3a14a61db1a29bbc84df033ce5da5acb4607a54fa60204",
+      "query": "Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng do ai định giá và bị giới hạn như thế nào?",
+      "required_facts": [
+        "Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng do cơ sở đăng kiểm tự định giá nhưng không được cao hơn giá tối đa theo quyết định của Bộ trưởng Bộ Xây dựng."
+      ],
+      "candidate_visible_sha256": "3c4b7f20d32390e81835a5fa6e58407bb87bc6594d837d73951bebf77ade8e47",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng do cơ sở đăng kiểm tự định giá nhưng không được cao hơn giá tối đa theo quyết định của Bộ trưởng Bộ Xây dựng.",
+          "support": "none",
+          "reason": "Yêu cầu trạm sạc tại bến/trạm nghỉ và kết hợp đầu tư dịch vụ thương mại không điều chỉnh giá kiểm định/miễn lần đầu hoặc chủ thể quyết định trần giá."
+        }
+      ],
+      "reason": "Yêu cầu trạm sạc tại bến/trạm nghỉ và kết hợp đầu tư dịch vụ thương mại không điều chỉnh giá kiểm định/miễn lần đầu hoặc chủ thể quyết định trần giá.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_ac77a6f6c0493fc6::new-negative-draft::1",
+      "query_id": "coverage_ac77a6f6c0493fc6",
+      "packet_sha256": "1661586b17e28cccdbac642cca80e6e69ab944ff16c5b5e1b8e4330bafcef863",
+      "fact_revision_sha256": "db3fe76904a420d8f583e13151cc2d4803bab41959d6519c5e0004485eae9f2c",
+      "query": "cho toi hoi khi van chuyen hang hoa bang xe o to thi nguoi lai xe phai mang theo giay to nhu the nao",
+      "required_facts": [
+        "Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải mang đủ giấy tờ theo quy định của pháp luật."
+      ],
+      "candidate_visible_sha256": "2779b7db293af68e608424618de27b47c12da372b2d963bd6ca3e2e09ecca2f6",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải mang đủ giấy tờ theo quy định của pháp luật.",
+          "support": "none",
+          "reason": "Vị trí xây bãi đỗ và các loại bãi xe tải/khách/xe con không xác định nghĩa vụ lái xe mang đủ giấy tờ khi chở hàng."
+        }
+      ],
+      "reason": "Vị trí xây bãi đỗ và các loại bãi xe tải/khách/xe con không xác định nghĩa vụ lái xe mang đủ giấy tờ khi chở hàng.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_ac77a6f6c0493fc6::new-negative-draft::2",
+      "query_id": "coverage_ac77a6f6c0493fc6",
+      "packet_sha256": "f950f440927270d3fb4516f5a5049f3576212b64d7b398a244dc6e99a1febe55",
+      "fact_revision_sha256": "db3fe76904a420d8f583e13151cc2d4803bab41959d6519c5e0004485eae9f2c",
+      "query": "cho toi hoi khi van chuyen hang hoa bang xe o to thi nguoi lai xe phai mang theo giay to nhu the nao",
+      "required_facts": [
+        "Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải mang đủ giấy tờ theo quy định của pháp luật."
+      ],
+      "candidate_visible_sha256": "be922c7c2438c3ddf01eb8fbfc66e7fe7888472bfcca761065e6ffbffe55885b",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải mang đủ giấy tờ theo quy định của pháp luật.",
+          "support": "none",
+          "reason": "Đoạn dùng chứng nhận kiểm định làm căn cứ xác định tải trọng thiết kế và chiều cao4,2m của xe thùng hở; không yêu cầu lái xe mang giấy đó hay mang đủ giấy tờ. Nhắc giấy chứng nhận không tự hỗ trợ nghĩa vụ mang theo."
+        }
+      ],
+      "reason": "Đoạn dùng chứng nhận kiểm định làm căn cứ xác định tải trọng thiết kế và chiều cao4,2m của xe thùng hở; không yêu cầu lái xe mang giấy đó hay mang đủ giấy tờ. Nhắc giấy chứng nhận không tự hỗ trợ nghĩa vụ mang theo.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_de86b3698565d80f::new-negative-draft::1",
+      "query_id": "coverage_de86b3698565d80f",
+      "packet_sha256": "8bbf7aa3ed8f64443a9af3486f10b8bd9519d3b058b11e7db6c213adb7c7c707",
+      "fact_revision_sha256": "1c0e15692f37cbb52ad24b76b17efb8cd471eb3fd8c028273d8a3bc5a18ce47c",
+      "query": "khai niem giao thong thong minh la gi va viec ung dung nay nham muc dich gi theo quy dinh?",
+      "required_facts": [
+        "Giao thông thông minh là việc ứng dụng các công nghệ điện tử, thông tin, truyền thông, khoa học quản lý mới, hiện đại nhằm tối ưu hiệu suất quản lý, khai thác kết cấu hạ tầng đường bộ; bảo đảm giao thông thông suốt, an toàn, hiệu quả, kịp thời, tiện lợi và thân thiện với môi trường."
+      ],
+      "candidate_visible_sha256": "fddb88e7768845bcc0400a76e782a93223faae14e35f3503dc5f1ed7c01b946e",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Giao thông thông minh là việc ứng dụng các công nghệ điện tử, thông tin, truyền thông, khoa học quản lý mới, hiện đại nhằm tối ưu hiệu suất quản lý, khai thác kết cấu hạ tầng đường bộ; bảo đảm giao thông thông suốt, an toàn, hiệu quả, kịp thời, tiện lợi và thân thiện với môi trường.",
+          "support": "none",
+          "reason": "Điều tra tai nạn và ghi lời khai người lái/nạn nhân/nhân chứng không định nghĩa ứng dụng công nghệ giao thông thông minh hay các mục tiêu tối ưu/an toàn/thuận tiện/môi trường."
+        }
+      ],
+      "reason": "Điều tra tai nạn và ghi lời khai người lái/nạn nhân/nhân chứng không định nghĩa ứng dụng công nghệ giao thông thông minh hay các mục tiêu tối ưu/an toàn/thuận tiện/môi trường.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_de86b3698565d80f::new-negative-draft::2",
+      "query_id": "coverage_de86b3698565d80f",
+      "packet_sha256": "820367a20288e9254e8a8209fd0d95f76d4b7d6235e560c021362c8c13208435",
+      "fact_revision_sha256": "1c0e15692f37cbb52ad24b76b17efb8cd471eb3fd8c028273d8a3bc5a18ce47c",
+      "query": "khai niem giao thong thong minh la gi va viec ung dung nay nham muc dich gi theo quy dinh?",
+      "required_facts": [
+        "Giao thông thông minh là việc ứng dụng các công nghệ điện tử, thông tin, truyền thông, khoa học quản lý mới, hiện đại nhằm tối ưu hiệu suất quản lý, khai thác kết cấu hạ tầng đường bộ; bảo đảm giao thông thông suốt, an toàn, hiệu quả, kịp thời, tiện lợi và thân thiện với môi trường."
+      ],
+      "candidate_visible_sha256": "1c3ed94fe61b8ed934801d1f5b3a0e4dd7a5b4e35f3b8ae1cf8ccf091002f64b",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Giao thông thông minh là việc ứng dụng các công nghệ điện tử, thông tin, truyền thông, khoa học quản lý mới, hiện đại nhằm tối ưu hiệu suất quản lý, khai thác kết cấu hạ tầng đường bộ; bảo đảm giao thông thông suốt, an toàn, hiệu quả, kịp thời, tiện lợi và thân thiện với môi trường.",
+          "support": "none",
+          "reason": "Bảo lưu kết quả sát hạch, đăng ký thi và cấp GPLX chuyển tiếp không định nghĩa giao thông thông minh hoặc mục tiêu công nghệ."
+        }
+      ],
+      "reason": "Bảo lưu kết quả sát hạch, đăng ký thi và cấp GPLX chuyển tiếp không định nghĩa giao thông thông minh hoặc mục tiêu công nghệ.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_ed5e74e476b02bd8::new-negative-draft::1",
+      "query_id": "coverage_ed5e74e476b02bd8",
+      "packet_sha256": "52effe80bff7479c45657f77457f4fdf2c7b573e816d55eed42d73d312e40b03",
+      "fact_revision_sha256": "70cf877630b0090fab1978a64ab0f07c987de5999d0500183f52354a94f628e2",
+      "query": "Cho mình hỏi việc giáo dục kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được thực hiện cho những đối tượng nào trong các cơ sở giáo dục?",
+      "required_facts": [
+        "Kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được giáo dục cho trẻ em của cơ sở giáo dục mầm non, học sinh của cơ sở giáo dục phổ thông, cơ sở giáo dục nghề nghiệp."
+      ],
+      "candidate_visible_sha256": "cd6b3e6b8ef5470ed875e89ae2e6113178deb32b46d726b4eb002b3472bee8fc",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được giáo dục cho trẻ em của cơ sở giáo dục mầm non, học sinh của cơ sở giáo dục phổ thông, cơ sở giáo dục nghề nghiệp.",
+          "support": "none",
+          "reason": "Nguyên tắc hợp tác quốc tế, tuân thủ điều ước và bảo vệ chủ quyền/lợi ích không xác định nhóm trẻ mầm non, học sinh phổ thông/nghề là đối tượng giáo dục luật giao thông."
+        }
+      ],
+      "reason": "Nguyên tắc hợp tác quốc tế, tuân thủ điều ước và bảo vệ chủ quyền/lợi ích không xác định nhóm trẻ mầm non, học sinh phổ thông/nghề là đối tượng giáo dục luật giao thông.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "coverage_ed5e74e476b02bd8::new-negative-draft::2",
+      "query_id": "coverage_ed5e74e476b02bd8",
+      "packet_sha256": "1fb386e9fbb17c0f4fe3632b9fac06b2e65ea230f3e154979f363c35c267d129",
+      "fact_revision_sha256": "70cf877630b0090fab1978a64ab0f07c987de5999d0500183f52354a94f628e2",
+      "query": "Cho mình hỏi việc giáo dục kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được thực hiện cho những đối tượng nào trong các cơ sở giáo dục?",
+      "required_facts": [
+        "Kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được giáo dục cho trẻ em của cơ sở giáo dục mầm non, học sinh của cơ sở giáo dục phổ thông, cơ sở giáo dục nghề nghiệp."
+      ],
+      "candidate_visible_sha256": "938d1cb441fdf1ca26308fe24892d9da0e45f9ca1d1522c64087af3c11730ff1",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được giáo dục cho trẻ em của cơ sở giáo dục mầm non, học sinh của cơ sở giáo dục phổ thông, cơ sở giáo dục nghề nghiệp.",
+          "support": "none",
+          "reason": "CSGT huy động người và phương tiện trong cấp bách không quy định đối tượng được giáo dục pháp luật trong các cơ sở giáo dục."
+        }
+      ],
+      "reason": "CSGT huy động người và phương tiện trong cấp bách không quy định đối tượng được giáo dục pháp luật trong các cơ sở giáo dục.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0152::new-negative-draft::1",
+      "query_id": "s500_0152",
+      "packet_sha256": "81c2712dded49106305e632012fd2d6c03ef64e4169eec106803479dd80e2ecf",
+      "fact_revision_sha256": "36d8e37818cedef21f68cb440a2d4bb103eaced487290f483ce730acb9ab80dd",
+      "query": "Nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ xác định nội dung phòng ngừa những nguy cơ gì?",
+      "required_facts": [
+        "Nguyên tắc yêu cầu phòng ngừa vi phạm pháp luật về trật tự, an toàn giao thông đường bộ, tai nạn giao thông đường bộ và ùn tắc giao thông."
+      ],
+      "candidate_visible_sha256": "1c3ed94fe61b8ed934801d1f5b3a0e4dd7a5b4e35f3b8ae1cf8ccf091002f64b",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Nguyên tắc yêu cầu phòng ngừa vi phạm pháp luật về trật tự, an toàn giao thông đường bộ, tai nạn giao thông đường bộ và ùn tắc giao thông.",
+          "support": "none",
+          "reason": "Chuyển tiếp bảo lưu kết quả sát hạch không nêu ba nguy cơ cần phòng ngừa: vi phạm, tai nạn, ùn tắc."
+        }
+      ],
+      "reason": "Chuyển tiếp bảo lưu kết quả sát hạch không nêu ba nguy cơ cần phòng ngừa: vi phạm, tai nạn, ùn tắc.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0152::new-negative-draft::2",
+      "query_id": "s500_0152",
+      "packet_sha256": "57f457048b5fdbcf9bfa2f65bdc35090644c07ac3925ed66cbf3350ac353f9d7",
+      "fact_revision_sha256": "36d8e37818cedef21f68cb440a2d4bb103eaced487290f483ce730acb9ab80dd",
+      "query": "Nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ xác định nội dung phòng ngừa những nguy cơ gì?",
+      "required_facts": [
+        "Nguyên tắc yêu cầu phòng ngừa vi phạm pháp luật về trật tự, an toàn giao thông đường bộ, tai nạn giao thông đường bộ và ùn tắc giao thông."
+      ],
+      "candidate_visible_sha256": "cd6b3e6b8ef5470ed875e89ae2e6113178deb32b46d726b4eb002b3472bee8fc",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Nguyên tắc yêu cầu phòng ngừa vi phạm pháp luật về trật tự, an toàn giao thông đường bộ, tai nạn giao thông đường bộ và ùn tắc giao thông.",
+          "support": "none",
+          "reason": "Nguyên tắc hợp tác quốc tế/độc lập/chủ quyền/lợi ích không liệt kê ba nội dung phòng ngừa của nguyên tắc bảo đảm giao thông."
+        }
+      ],
+      "reason": "Nguyên tắc hợp tác quốc tế/độc lập/chủ quyền/lợi ích không liệt kê ba nội dung phòng ngừa của nguyên tắc bảo đảm giao thông.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0168::new-negative-draft::1",
+      "query_id": "s500_0168",
+      "packet_sha256": "4ee1d0a3ebbafada643893a02e958c752ab337b1a7c7c83d1cbd5858507b4d24",
+      "fact_revision_sha256": "1b969ea7096d4fc53bc8fbe6e86e8ce2f6800a2ffc7f1457694ef407ac412fba",
+      "query": "xe co gioi kiem dinh k dat ma kiem dinh lai ngay trong ngay thi thu toi da bn % gia?",
+      "required_facts": [
+        "Giá kiểm định lại xe cơ giới ngay trong ngày thu tối đa bằng 50% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm"
+      ],
+      "candidate_visible_sha256": "79fe54bddf17bf6b59ca333a513074896924df6dd3cd0152e77411b20563d81c",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Giá kiểm định lại xe cơ giới ngay trong ngày thu tối đa bằng 50% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm",
+          "support": "none",
+          "reason": "Thủ tục nộp, kiểm tra và bổ sung hồ sơ cấp phép lưu hành không quy định mức giá kiểm định lại ngay trong ngày50%."
+        }
+      ],
+      "reason": "Thủ tục nộp, kiểm tra và bổ sung hồ sơ cấp phép lưu hành không quy định mức giá kiểm định lại ngay trong ngày50%.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0168::new-negative-draft::2",
+      "query_id": "s500_0168",
+      "packet_sha256": "51319187c9261ed56722764d2434fa9dfc9f3aaf9c1e00383c604a6520a615f5",
+      "fact_revision_sha256": "1b969ea7096d4fc53bc8fbe6e86e8ce2f6800a2ffc7f1457694ef407ac412fba",
+      "query": "xe co gioi kiem dinh k dat ma kiem dinh lai ngay trong ngay thi thu toi da bn % gia?",
+      "required_facts": [
+        "Giá kiểm định lại xe cơ giới ngay trong ngày thu tối đa bằng 50% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm"
+      ],
+      "candidate_visible_sha256": "60b9ebee38472a1192864d57ddce383466cefb1e3d2a07752126148b24d827e0",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Giá kiểm định lại xe cơ giới ngay trong ngày thu tối đa bằng 50% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm",
+          "support": "none",
+          "reason": "Danh sách dịch vụ hỗ trợ vận tải không quy định điều kiện kiểm định không đạt hoặc mức thu lại50%."
+        }
+      ],
+      "reason": "Danh sách dịch vụ hỗ trợ vận tải không quy định điều kiện kiểm định không đạt hoặc mức thu lại50%.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0186::new-negative-draft::1",
+      "query_id": "s500_0186",
+      "packet_sha256": "22f0a7cc3ef23ea0c8bda995a841a1b19d187412904f6041a287ce46bcddc854",
+      "fact_revision_sha256": "ecfe53ae08fdc481043647b33a306aff56a663a50dbc00294861bd8eec088265",
+      "query": "Đối với cơ sở kiểm định khí thải cố định, diện tích tối thiểu của khu vực kiểm định khí thải xe mô tô, xe gắn máy tương ứng với 01 phương tiện đo khí thải là bao nhiêu?",
+      "required_facts": [
+        "Khu vực kiểm định khí thải xe mô tô, xe gắn máy có diện tích tối thiểu là 15 m² tương ứng với 01 phương tiện đo"
+      ],
+      "candidate_visible_sha256": "a718ac565215f07d5ad322181b7db80d034fa24c6267105f3a8c2e0591b06752",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Khu vực kiểm định khí thải xe mô tô, xe gắn máy có diện tích tối thiểu là 15 m² tương ứng với 01 phương tiện đo",
+          "support": "none",
+          "reason": "Giới hạn bồi thường tài sản50 triệu đồng/vụ do mô tô/gắn máy gây ra là đơn vị tiền bảo hiểm, không phải diện tích15m² trên01 thiết bị đo."
+        }
+      ],
+      "reason": "Giới hạn bồi thường tài sản50 triệu đồng/vụ do mô tô/gắn máy gây ra là đơn vị tiền bảo hiểm, không phải diện tích15m² trên01 thiết bị đo.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0186::new-negative-draft::2",
+      "query_id": "s500_0186",
+      "packet_sha256": "599a0e6d6f2d248b9aafcbf2159f02dfec2eb8a4dadc25b28da14f59e6f7ef97",
+      "fact_revision_sha256": "ecfe53ae08fdc481043647b33a306aff56a663a50dbc00294861bd8eec088265",
+      "query": "Đối với cơ sở kiểm định khí thải cố định, diện tích tối thiểu của khu vực kiểm định khí thải xe mô tô, xe gắn máy tương ứng với 01 phương tiện đo khí thải là bao nhiêu?",
+      "required_facts": [
+        "Khu vực kiểm định khí thải xe mô tô, xe gắn máy có diện tích tối thiểu là 15 m² tương ứng với 01 phương tiện đo"
+      ],
+      "candidate_visible_sha256": "325f2e3aec0cbed51cbb40b07465e80203359f97ba1ff04ae5ee19b6ca95b58f",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Khu vực kiểm định khí thải xe mô tô, xe gắn máy có diện tích tối thiểu là 15 m² tương ứng với 01 phương tiện đo",
+          "support": "none",
+          "reason": "Khoản chênh lệch lương khi kiểm định ngoài giờ/ngày nghỉ không xác định diện tích cơ sở khí thải cố định hay tỷ lệ15m²/thiết bị."
+        }
+      ],
+      "reason": "Khoản chênh lệch lương khi kiểm định ngoài giờ/ngày nghỉ không xác định diện tích cơ sở khí thải cố định hay tỷ lệ15m²/thiết bị.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0213::new-negative-draft::1",
+      "query_id": "s500_0213",
+      "packet_sha256": "1898c60d72ae6ded1adab7bfe5cb82ea3c350645746d0d8bf07005cc96c0365a",
+      "fact_revision_sha256": "86b792126448d8cc0b481ac6ebf7f8a94dadf72bbb5093fd0c802f24d280c65d",
+      "query": "Xe cơ giới kiểm định không đạt phải kiểm định lại vào ngày khác hoặc tại cơ sở đăng kiểm khác thì giá dịch vụ kiểm định được tính thế nào?",
+      "required_facts": [
+        "Khi kiểm định lại vào ngày khác hoặc tại cơ sở đăng kiểm khác, giá dịch vụ kiểm định thu bằng 100% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm."
+      ],
+      "candidate_visible_sha256": "79fe54bddf17bf6b59ca333a513074896924df6dd3cd0152e77411b20563d81c",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Khi kiểm định lại vào ngày khác hoặc tại cơ sở đăng kiểm khác, giá dịch vụ kiểm định thu bằng 100% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm.",
+          "support": "none",
+          "reason": "Giải quyết hồ sơ giấy phép lưu hành qua các kênh nộp hồ sơ không xác định kiểm định lại ngày/cơ sở khác và mức100% giá kiểm định."
+        }
+      ],
+      "reason": "Giải quyết hồ sơ giấy phép lưu hành qua các kênh nộp hồ sơ không xác định kiểm định lại ngày/cơ sở khác và mức100% giá kiểm định.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0213::new-negative-draft::2",
+      "query_id": "s500_0213",
+      "packet_sha256": "06dcf547bf1c1a85b3162b561edeee62d1e8a40d6d398675236d381e88f86eb6",
+      "fact_revision_sha256": "86b792126448d8cc0b481ac6ebf7f8a94dadf72bbb5093fd0c802f24d280c65d",
+      "query": "Xe cơ giới kiểm định không đạt phải kiểm định lại vào ngày khác hoặc tại cơ sở đăng kiểm khác thì giá dịch vụ kiểm định được tính thế nào?",
+      "required_facts": [
+        "Khi kiểm định lại vào ngày khác hoặc tại cơ sở đăng kiểm khác, giá dịch vụ kiểm định thu bằng 100% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm."
+      ],
+      "candidate_visible_sha256": "3c4b7f20d32390e81835a5fa6e58407bb87bc6594d837d73951bebf77ade8e47",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Khi kiểm định lại vào ngày khác hoặc tại cơ sở đăng kiểm khác, giá dịch vụ kiểm định thu bằng 100% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm.",
+          "support": "none",
+          "reason": "Trạm sạc và dịch vụ thương mại tại bến/bãi/trạm nghỉ không nêu giá100% cho kiểm định lại ngày/cơ sở khác."
+        }
+      ],
+      "reason": "Trạm sạc và dịch vụ thương mại tại bến/bãi/trạm nghỉ không nêu giá100% cho kiểm định lại ngày/cơ sở khác.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0338::new-negative-draft::1",
+      "query_id": "s500_0338",
+      "packet_sha256": "a3822b08a24aaee9de59eb4da02f78df32dedb4fa83ac0f93a4436677f53692d",
+      "fact_revision_sha256": "60f482d470b9646e5ffe680c189ae539aeb27e2aceb279a9dfd60fd88571d7df",
+      "query": "cho hoi khi cho hang bang xe may thi hang hoa phai sap xep chang buoc the nao de k vi pham?",
+      "required_facts": [
+        "Hàng hóa trên xe phải sắp xếp gọn gàng, chằng buộc chắc chắn, không gây nguy hiểm, không cản trở tầm nhìn và không che khuất đèn, biển số xe."
+      ],
+      "candidate_visible_sha256": "2779b7db293af68e608424618de27b47c12da372b2d963bd6ca3e2e09ecca2f6",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Hàng hóa trên xe phải sắp xếp gọn gàng, chằng buộc chắc chắn, không gây nguy hiểm, không cản trở tầm nhìn và không che khuất đèn, biển số xe.",
+          "support": "none",
+          "reason": "Vị trí và phân loại bãi đỗ xe không nêu xếp hàng gọn, chằng buộc chắc, tránh nguy hiểm, tầm nhìn hoặc che đèn/biển số."
+        }
+      ],
+      "reason": "Vị trí và phân loại bãi đỗ xe không nêu xếp hàng gọn, chằng buộc chắc, tránh nguy hiểm, tầm nhìn hoặc che đèn/biển số.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0338::new-negative-draft::2",
+      "query_id": "s500_0338",
+      "packet_sha256": "674d097dac596f1769f3fa1c337eacd692bcd61b0348647f9bdb639d96251547",
+      "fact_revision_sha256": "60f482d470b9646e5ffe680c189ae539aeb27e2aceb279a9dfd60fd88571d7df",
+      "query": "cho hoi khi cho hang bang xe may thi hang hoa phai sap xep chang buoc the nao de k vi pham?",
+      "required_facts": [
+        "Hàng hóa trên xe phải sắp xếp gọn gàng, chằng buộc chắc chắn, không gây nguy hiểm, không cản trở tầm nhìn và không che khuất đèn, biển số xe."
+      ],
+      "candidate_visible_sha256": "a29527b270d2cabe70679646196d945af8704e0e5421f31bbf3f93a138a95f76",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Hàng hóa trên xe phải sắp xếp gọn gàng, chằng buộc chắc chắn, không gây nguy hiểm, không cản trở tầm nhìn và không che khuất đèn, biển số xe.",
+          "support": "none",
+          "reason": "Trách nhiệm doanh nghiệp bảo hiểm bồi thường người thứ ba không nêu cách xếp/chằng buộc hàng hoặc các giới hạn an toàn của hàng trên xe máy."
+        }
+      ],
+      "reason": "Trách nhiệm doanh nghiệp bảo hiểm bồi thường người thứ ba không nêu cách xếp/chằng buộc hàng hoặc các giới hạn an toàn của hàng trên xe máy.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0416::new-negative-draft::1",
+      "query_id": "s500_0416",
+      "packet_sha256": "d98161226fb9ab91c8d69fa1a3b6c81b292398bb3c1653afde55f552818fd2fc",
+      "fact_revision_sha256": "5d9a843512a35b4e8f14064b2c6073d28f8dbe602d963a566c86fbc4e1a071f3",
+      "query": "Theo nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ, việc bảo đảm giao thông trật tự, an toàn, thông suốt nhằm phòng ngừa những vấn đề gì?",
+      "required_facts": [
+        "Bảo đảm giao thông nhằm phòng ngừa vi phạm pháp luật về trật tự, an toàn giao thông đường bộ, tai nạn giao thông đường bộ và ùn tắc giao thông."
+      ],
+      "candidate_visible_sha256": "cd6b3e6b8ef5470ed875e89ae2e6113178deb32b46d726b4eb002b3472bee8fc",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Bảo đảm giao thông nhằm phòng ngừa vi phạm pháp luật về trật tự, an toàn giao thông đường bộ, tai nạn giao thông đường bộ và ùn tắc giao thông.",
+          "support": "none",
+          "reason": "Hợp tác quốc tế theo luật/điều ước và bảo vệ chủ quyền không liệt kê nguy cơ vi phạm, tai nạn, ùn tắc phải phòng ngừa."
+        }
+      ],
+      "reason": "Hợp tác quốc tế theo luật/điều ước và bảo vệ chủ quyền không liệt kê nguy cơ vi phạm, tai nạn, ùn tắc phải phòng ngừa.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0416::new-negative-draft::2",
+      "query_id": "s500_0416",
+      "packet_sha256": "f0e7f4a749aad4d27eb37fd48cca2c6f091c645e4d6c1f5b817db53c0212e5ce",
+      "fact_revision_sha256": "5d9a843512a35b4e8f14064b2c6073d28f8dbe602d963a566c86fbc4e1a071f3",
+      "query": "Theo nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ, việc bảo đảm giao thông trật tự, an toàn, thông suốt nhằm phòng ngừa những vấn đề gì?",
+      "required_facts": [
+        "Bảo đảm giao thông nhằm phòng ngừa vi phạm pháp luật về trật tự, an toàn giao thông đường bộ, tai nạn giao thông đường bộ và ùn tắc giao thông."
+      ],
+      "candidate_visible_sha256": "1c3ed94fe61b8ed934801d1f5b3a0e4dd7a5b4e35f3b8ae1cf8ccf091002f64b",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Bảo đảm giao thông nhằm phòng ngừa vi phạm pháp luật về trật tự, an toàn giao thông đường bộ, tai nạn giao thông đường bộ và ùn tắc giao thông.",
+          "support": "none",
+          "reason": "Bảo lưu kết quả sát hạch và cấp GPLX chuyển tiếp không xác lập nội dung phòng ngừa của nguyên tắc giao thông."
+        }
+      ],
+      "reason": "Bảo lưu kết quả sát hạch và cấp GPLX chuyển tiếp không xác lập nội dung phòng ngừa của nguyên tắc giao thông.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0441::new-negative-draft::1",
+      "query_id": "s500_0441",
+      "packet_sha256": "097a318d2c67d505802d225181b53403c8f8a8dcdd6693f36e2a575affb598c3",
+      "fact_revision_sha256": "7102ae97b06f06797ad4574e59354ac2bfc1f89eb28d5fa6d4ebc40568e72005",
+      "query": "Nguồn tài chính phục vụ công tác đầu tư, xây dựng, quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ được thực hiện dựa trên những quy định pháp luật nào?",
+      "required_facts": [
+        "Nguồn tài chính được thực hiện theo quy định của pháp luật về ngân sách nhà nước, đầu tư, đầu tư công, đối tác công tư, quản lý sử dụng tài sản công và pháp luật liên quan."
+      ],
+      "candidate_visible_sha256": "b891ce00fd7f347f609abc6198d8f7f0c14449133a43ca22535c80405abc979d",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Nguồn tài chính được thực hiện theo quy định của pháp luật về ngân sách nhà nước, đầu tư, đầu tư công, đối tác công tư, quản lý sử dụng tài sản công và pháp luật liên quan.",
+          "support": "none",
+          "reason": "Mục tiêu hệ thống quản lý giao thông thông minh và chia sẻ dữ liệu không xác định hệ thống luật ngân sách/đầu tư/đầu tư công/PPP/tài sản công điều chỉnh nguồn tài chính hạ tầng."
+        }
+      ],
+      "reason": "Mục tiêu hệ thống quản lý giao thông thông minh và chia sẻ dữ liệu không xác định hệ thống luật ngân sách/đầu tư/đầu tư công/PPP/tài sản công điều chỉnh nguồn tài chính hạ tầng.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0441::new-negative-draft::2",
+      "query_id": "s500_0441",
+      "packet_sha256": "7fd574fa92196261ca988a4639b4ad9dfc740cf64b662e8d100ccdf042476bf2",
+      "fact_revision_sha256": "7102ae97b06f06797ad4574e59354ac2bfc1f89eb28d5fa6d4ebc40568e72005",
+      "query": "Nguồn tài chính phục vụ công tác đầu tư, xây dựng, quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ được thực hiện dựa trên những quy định pháp luật nào?",
+      "required_facts": [
+        "Nguồn tài chính được thực hiện theo quy định của pháp luật về ngân sách nhà nước, đầu tư, đầu tư công, đối tác công tư, quản lý sử dụng tài sản công và pháp luật liên quan."
+      ],
+      "candidate_visible_sha256": "1d366d94ae879d99544a56fd0696c1355c916a13842a7817cb02588ee2c81b4c",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Nguồn tài chính được thực hiện theo quy định của pháp luật về ngân sách nhà nước, đầu tư, đầu tư công, đối tác công tư, quản lý sử dụng tài sản công và pháp luật liên quan.",
+          "support": "none",
+          "reason": "Nghĩa vụ đơn vị bảo trì gửi thông tin giao thông, tai nạn, hư hỏng cho các nơi nhận không quy định nguồn tài chính hoặc các luật điều chỉnh nguồn đó."
+        }
+      ],
+      "reason": "Nghĩa vụ đơn vị bảo trì gửi thông tin giao thông, tai nạn, hư hỏng cho các nơi nhận không quy định nguồn tài chính hoặc các luật điều chỉnh nguồn đó.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0454::new-negative-draft::1",
+      "query_id": "s500_0454",
+      "packet_sha256": "b5ec3cc64fd8c938c02336baca43ce4f59b669a3315e86f3f924920b2570a105",
+      "fact_revision_sha256": "b08b9c16b54844bfd585c2ec9b93c5d564893b1c19e94c9dd1d39e3f0029db0c",
+      "query": "Người điều khiển phương tiện gây tai nạn giao thông phải ở lại hiện trường đến lúc nào và nếu rời đi do bị đe dọa tính mạng thì phải trình báo ở đâu?",
+      "required_facts": [
+        "Người gây tai nạn giao thông phải ở lại hiện trường đến khi người của cơ quan Công an đến, trừ trường hợp cấp cứu hoặc bị đe dọa tính mạng, sức khỏe.",
+        "Trường hợp rời hiện trường theo diện ngoại lệ, phải đến trình báo ngay cơ quan Công an hoặc Ủy ban nhân dân nơi gần nhất."
+      ],
+      "candidate_visible_sha256": "2e928a62ab3632633620ed6daf4e064afad1d83842dad8fb855ee951c8826fcf",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Người gây tai nạn giao thông phải ở lại hiện trường đến khi người của cơ quan Công an đến, trừ trường hợp cấp cứu hoặc bị đe dọa tính mạng, sức khỏe.",
+          "support": "none",
+          "reason": "Khám nghiệm và thu thập dữ liệu điều tra tai nạn không quy định thời điểm người gây tai nạn được rời hiện trường hoặc nơi phải đến trình báo."
+        },
+        {
+          "fact_index": 1,
+          "fact": "Trường hợp rời hiện trường theo diện ngoại lệ, phải đến trình báo ngay cơ quan Công an hoặc Ủy ban nhân dân nơi gần nhất.",
+          "support": "none",
+          "reason": "Khám nghiệm và thu thập dữ liệu điều tra tai nạn không quy định thời điểm người gây tai nạn được rời hiện trường hoặc nơi phải đến trình báo."
+        }
+      ],
+      "reason": "Khám nghiệm và thu thập dữ liệu điều tra tai nạn không quy định thời điểm người gây tai nạn được rời hiện trường hoặc nơi phải đến trình báo.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0454::new-negative-draft::2",
+      "query_id": "s500_0454",
+      "packet_sha256": "e5427e8dcc5175685e18e598b4c240538e1ff087c7218f003228cdd17f7ba0a5",
+      "fact_revision_sha256": "b08b9c16b54844bfd585c2ec9b93c5d564893b1c19e94c9dd1d39e3f0029db0c",
+      "query": "Người điều khiển phương tiện gây tai nạn giao thông phải ở lại hiện trường đến lúc nào và nếu rời đi do bị đe dọa tính mạng thì phải trình báo ở đâu?",
+      "required_facts": [
+        "Người gây tai nạn giao thông phải ở lại hiện trường đến khi người của cơ quan Công an đến, trừ trường hợp cấp cứu hoặc bị đe dọa tính mạng, sức khỏe.",
+        "Trường hợp rời hiện trường theo diện ngoại lệ, phải đến trình báo ngay cơ quan Công an hoặc Ủy ban nhân dân nơi gần nhất."
+      ],
+      "candidate_visible_sha256": "938d1cb441fdf1ca26308fe24892d9da0e45f9ca1d1522c64087af3c11730ff1",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Người gây tai nạn giao thông phải ở lại hiện trường đến khi người của cơ quan Công an đến, trừ trường hợp cấp cứu hoặc bị đe dọa tính mạng, sức khỏe.",
+          "support": "none",
+          "reason": "Huy động người/phương tiện do chỉ huy CSGT trong cấp bách không đặt nghĩa vụ người gây tai nạn ở lại chờ Công an, ngoại lệ sức khỏe hay nơi trình báo sau rời đi."
+        },
+        {
+          "fact_index": 1,
+          "fact": "Trường hợp rời hiện trường theo diện ngoại lệ, phải đến trình báo ngay cơ quan Công an hoặc Ủy ban nhân dân nơi gần nhất.",
+          "support": "none",
+          "reason": "Huy động người/phương tiện do chỉ huy CSGT trong cấp bách không đặt nghĩa vụ người gây tai nạn ở lại chờ Công an, ngoại lệ sức khỏe hay nơi trình báo sau rời đi."
+        }
+      ],
+      "reason": "Huy động người/phương tiện do chỉ huy CSGT trong cấp bách không đặt nghĩa vụ người gây tai nạn ở lại chờ Công an, ngoại lệ sức khỏe hay nơi trình báo sau rời đi.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0458::new-negative-draft::1",
+      "query_id": "s500_0458",
+      "packet_sha256": "5bb7ab91e79665cebe8aa2a373c39ef4d0ad6b07d58490594c4b745195bccbb2",
+      "fact_revision_sha256": "cc9443ad844831768df8c103224a598b2edfabec824e56c56235a54099a6d2b8",
+      "query": "cho hoi co quan nao qđ ve tieu chuan giao vien day lai xe va viec cap giay phep dao tao lai xe the?",
+      "required_facts": [
+        "Chính phủ chịu trách nhiệm quy định tiêu chuẩn giáo viên dạy lái xe và quy định cấp, cấp lại, thu hồi giấy phép đào tạo lái xe."
+      ],
+      "candidate_visible_sha256": "1cc12eb7fdc16f186d184040d79eac5fbdb3d755876fb83b047a143a178d1b35",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Chính phủ chịu trách nhiệm quy định tiêu chuẩn giáo viên dạy lái xe và quy định cấp, cấp lại, thu hồi giấy phép đào tạo lái xe.",
+          "support": "none",
+          "reason": "Yêu cầu xếp/chằng buộc hàng trên mô tô/gắn máy/thô sơ không xác định Chính phủ quy định tiêu chuẩn giáo viên hoặc giấy phép đào tạo lái xe."
+        }
+      ],
+      "reason": "Yêu cầu xếp/chằng buộc hàng trên mô tô/gắn máy/thô sơ không xác định Chính phủ quy định tiêu chuẩn giáo viên hoặc giấy phép đào tạo lái xe.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0458::new-negative-draft::2",
+      "query_id": "s500_0458",
+      "packet_sha256": "3165d8fff302b9c1c40170bd86cf79f8babb54f40b9ec7c150f904f26a60cd58",
+      "fact_revision_sha256": "cc9443ad844831768df8c103224a598b2edfabec824e56c56235a54099a6d2b8",
+      "query": "cho hoi co quan nao qđ ve tieu chuan giao vien day lai xe va viec cap giay phep dao tao lai xe the?",
+      "required_facts": [
+        "Chính phủ chịu trách nhiệm quy định tiêu chuẩn giáo viên dạy lái xe và quy định cấp, cấp lại, thu hồi giấy phép đào tạo lái xe."
+      ],
+      "candidate_visible_sha256": "3b9c9e3a6cda87494dc4fd39d6d1a199d0e24fed839000b3170815b67595835d",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Chính phủ chịu trách nhiệm quy định tiêu chuẩn giáo viên dạy lái xe và quy định cấp, cấp lại, thu hồi giấy phép đào tạo lái xe.",
+          "support": "none",
+          "reason": "Nghĩa vụ dừng xe, cảnh báo, giữ hiện trường/cứu nạn/báo tin sau tai nạn không quy định thẩm quyền tiêu chuẩn giáo viên và cấp/thu hồi giấy phép đào tạo."
+        }
+      ],
+      "reason": "Nghĩa vụ dừng xe, cảnh báo, giữ hiện trường/cứu nạn/báo tin sau tai nạn không quy định thẩm quyền tiêu chuẩn giáo viên và cấp/thu hồi giấy phép đào tạo.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0462::new-negative-draft::1",
+      "query_id": "s500_0462",
+      "packet_sha256": "74b08535e17fe7739e3307e0e5525860416c2b46ed5401205b5b4f624332f756",
+      "fact_revision_sha256": "d1aebb6de38fd959d23312504ab6b0c69912182c025eae3373ba1cfa13154d79",
+      "query": "Cơ quan nào chủ trì, phối hợp với các Bộ, ngành liên quan giúp Chính phủ đàm phán, ký kết điều ước quốc tế về trật tự, an toàn giao thông đường bộ?",
+      "required_facts": [
+        "Bộ Công an chủ trì, phối hợp với các Bộ, ngành liên quan giúp Chính phủ đàm phán, ký kết hoặc đề xuất ký kết điều ước quốc tế, thỏa thuận quốc tế về trật tự, an toàn giao thông đường bộ."
+      ],
+      "candidate_visible_sha256": "bfd5975c43270be5aebbf0fc390b4f858ad10d5e12d8fa5ce0f6e165ccd67ca1",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Bộ Công an chủ trì, phối hợp với các Bộ, ngành liên quan giúp Chính phủ đàm phán, ký kết hoặc đề xuất ký kết điều ước quốc tế, thỏa thuận quốc tế về trật tự, an toàn giao thông đường bộ.",
+          "support": "none",
+          "reason": "Bộ Giáo dục và Bộ Lao động chủ trì lồng ghép luật giao thông trong chương trình giáo dục; Bộ Công an chỉ được nhắc là phối hợp trong việc giáo dục, không chứng minh nhiệm vụ chủ trì đàm phán/ký điều ước quốc tế."
+        }
+      ],
+      "reason": "Bộ Giáo dục và Bộ Lao động chủ trì lồng ghép luật giao thông trong chương trình giáo dục; Bộ Công an chỉ được nhắc là phối hợp trong việc giáo dục, không chứng minh nhiệm vụ chủ trì đàm phán/ký điều ước quốc tế.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0462::new-negative-draft::2",
+      "query_id": "s500_0462",
+      "packet_sha256": "347080c1671ec88b078f074c7bc749d2e23eaccd8b09cb11b8084dba1659fcf6",
+      "fact_revision_sha256": "d1aebb6de38fd959d23312504ab6b0c69912182c025eae3373ba1cfa13154d79",
+      "query": "Cơ quan nào chủ trì, phối hợp với các Bộ, ngành liên quan giúp Chính phủ đàm phán, ký kết điều ước quốc tế về trật tự, an toàn giao thông đường bộ?",
+      "required_facts": [
+        "Bộ Công an chủ trì, phối hợp với các Bộ, ngành liên quan giúp Chính phủ đàm phán, ký kết hoặc đề xuất ký kết điều ước quốc tế, thỏa thuận quốc tế về trật tự, an toàn giao thông đường bộ."
+      ],
+      "candidate_visible_sha256": "8a7613bc946614b3751056c33fe0f3cc09536f526bcc21dee246710d7d48cb76",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Bộ Công an chủ trì, phối hợp với các Bộ, ngành liên quan giúp Chính phủ đàm phán, ký kết hoặc đề xuất ký kết điều ước quốc tế, thỏa thuận quốc tế về trật tự, an toàn giao thông đường bộ.",
+          "support": "none",
+          "reason": "Nguyên tắc an toàn giao thông/phòng ngừa vi phạm/tai nạn/ùn tắc không xác định cơ quan chủ trì giúp Chính phủ đàm phán/ký kết quốc tế."
+        }
+      ],
+      "reason": "Nguyên tắc an toàn giao thông/phòng ngừa vi phạm/tai nạn/ùn tắc không xác định cơ quan chủ trì giúp Chính phủ đàm phán/ký kết quốc tế.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0485::new-negative-draft::1",
+      "query_id": "s500_0485",
+      "packet_sha256": "380db703e29fbddb26617eb5bc67494e1a5084e8549652f99bf661f4336314d1",
+      "fact_revision_sha256": "877b60cec522ce7cd20611eb2fd16d74bb0b914c7919cb41fe05026d782583ab",
+      "query": "Cho tôi hỏi hệ thống quản lý giao thông thông minh theo quy định được kết nối và chia sẻ dữ liệu với những cơ quan, đơn vị nào?",
+      "required_facts": [
+        "Hệ thống quản lý giao thông thông minh được kết nối, chia sẻ dữ liệu với trung tâm chỉ huy giao thông và cơ quan, tổ chức có liên quan."
+      ],
+      "candidate_visible_sha256": "3c4b7f20d32390e81835a5fa6e58407bb87bc6594d837d73951bebf77ade8e47",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Hệ thống quản lý giao thông thông minh được kết nối, chia sẻ dữ liệu với trung tâm chỉ huy giao thông và cơ quan, tổ chức có liên quan.",
+          "support": "none",
+          "reason": "Yêu cầu trạm sạc, đầu tư thương mại tại bến/bãi/trạm nghỉ không xác định nơi hệ thống giao thông thông minh kết nối/chia sẻ dữ liệu."
+        }
+      ],
+      "reason": "Yêu cầu trạm sạc, đầu tư thương mại tại bến/bãi/trạm nghỉ không xác định nơi hệ thống giao thông thông minh kết nối/chia sẻ dữ liệu.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    },
+    {
+      "id": "s500_0485::new-negative-draft::2",
+      "query_id": "s500_0485",
+      "packet_sha256": "e217fe0802c87542a5312f396d9e638c696f2ac3c30fe039bcd4e666195b1910",
+      "fact_revision_sha256": "877b60cec522ce7cd20611eb2fd16d74bb0b914c7919cb41fe05026d782583ab",
+      "query": "Cho tôi hỏi hệ thống quản lý giao thông thông minh theo quy định được kết nối và chia sẻ dữ liệu với những cơ quan, đơn vị nào?",
+      "required_facts": [
+        "Hệ thống quản lý giao thông thông minh được kết nối, chia sẻ dữ liệu với trung tâm chỉ huy giao thông và cơ quan, tổ chức có liên quan."
+      ],
+      "candidate_visible_sha256": "1d366d94ae879d99544a56fd0696c1355c916a13842a7817cb02588ee2c81b4c",
+      "label": "negative",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "per_fact_reviews": [
+        {
+          "fact_index": 0,
+          "fact": "Hệ thống quản lý giao thông thông minh được kết nối, chia sẻ dữ liệu với trung tâm chỉ huy giao thông và cơ quan, tổ chức có liên quan.",
+          "support": "none",
+          "reason": "Đoạn có nơi nhận trung tâm điều hành tuyến cao tốc/CSGT/người quản lý, nhưng chủ thể gửi là tổ chức bảo trì và dữ liệu là tình trạng cao tốc. Không xác lập kết nối của hệ thống quản lý giao thông thông minh với trung tâm chỉ huy/cơ quan liên quan; không hoán đổi chủ thể/hệ thống để suy ra đáp án."
+        }
+      ],
+      "reason": "Đoạn có nơi nhận trung tâm điều hành tuyến cao tốc/CSGT/người quản lý, nhưng chủ thể gửi là tổ chức bảo trì và dữ liệu là tình trạng cao tốc. Không xác lập kết nối của hệ thống quản lý giao thông thông minh với trung tâm chỉ huy/cơ quan liên quan; không hoán đổi chủ thể/hệ thống để suy ra đáp án.",
+      "reviewer": "Codex /root/pool_source_rebind",
+      "method": "manual_read_of_each_query_all_facts_and_actual_visible_candidate_including_visible_heading",
+      "review_independence": "Independent semantic review of Gemini verdict; reviewer authored candidate mining and is not independent of mining.",
+      "train_admitted": false
+    }
+  ],
+  "original_model_false_negative_ids": [
+    "coverage_59061252bcd15ca6::new-negative-draft::2"
+  ],
+  "negative_count": 43,
+  "partial_count": 1
+}

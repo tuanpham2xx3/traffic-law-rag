@@ -80,6 +80,17 @@
   token mà không tăng căn cứ ngữ nghĩa. Đổi payload/prompt phải tạo revision mới,
   giữ raw cũ và cộng dồn budget. Pilot phải có cả mẫu đúng và lỗi đã xác minh
   (thiếu chủ thể, fact chỉ mô tả topic); chỉ thử mẫu đúng không kiểm được false-accept.
+- Khi LLM tạo proposition/fact, quote nguyên văn chưa chứng minh phần diễn giải
+  đúng: rà ký tự ngoài ngôn ngữ nguồn, đối tượng giấy tờ, phủ định, điều kiện và
+  quan hệ giữa các mục liệt kê. Heading sửa đổi chỉ là locator quan hệ; không
+  tự tính thành một đơn vị đáp án độc lập. Dẫn chiếu chưa giải quyết phải có
+  dependency rõ, không tăng độ phủ chỉ nhờ nhắc số Điều/khoản.
+- Chia nhỏ packet lớn theo đoạn nguồn có ranh giới đã xác minh; lưu raw wire,
+  finish_reason và usage cho các lượt mới để phân biệt cắt output với lỗi JSON.
+  Không tự kết luận hết quota từ lỗi parse. Khi người dùng yêu cầu tiếp tục đến
+  hết, hạn mức thử nghiệm do agent đặt là checkpoint kiểm soát chi phí, không
+  phải lý do tự bỏ các công việc độc lập còn được phép; ghi lại việc điều chỉnh
+  và cộng dồn usage, không reset lịch sử.
 
 Mỗi mẫu phải lưu câu hỏi tự nhiên, intent/topic/style, từng required fact cụ thể, các positive/partial/negative, mã văn bản và điều/khoản/điểm, chunk ID, trang PDF và URL nguồn khi xác minh được, phiên bản/hash nguồn, source group/split, verdict/lý do/người hoặc model duyệt và provenance. Không bịa metadata chưa xác minh.
 
