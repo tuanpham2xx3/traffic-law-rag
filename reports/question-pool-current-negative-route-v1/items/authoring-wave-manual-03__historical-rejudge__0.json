@@ -1,0 +1,56 @@
+{
+  "id": "authoring-wave-manual-03::historical-rejudge::0",
+  "query_id": "authoring-wave-manual-03",
+  "query": "kế hoạch đấu giá biển số phải đăng ở đâu và trong bao lâu sau khi duyệt?",
+  "required_facts": [
+    "Kế hoạch phải công khai trên Cổng thông tin Bộ Công an và Trang thông tin Cục Cảnh sát giao thông có đường dẫn tới trang đấu giá trực tuyến.",
+    "Thời hạn công khai là 05 ngày làm việc kể từ ngày phê duyệt."
+  ],
+  "packet_sha256": "6f14cf6455988f71b99a45d30858cb8113eea692fff7586a2fcc499b27a251bd",
+  "fact_revision_sha256": "4a0d22362e4c4d8cf4eb3aa350ce6f0257937cbf3c3ce5331145c5489987be82",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-526-3c00539c4c0093cb.request.json": "cd9078d4b7863ba66f1ed41e44fd48a8d30b6eb93e715bc9ff6f23a4d1899ffe",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-526-3c00539c4c0093cb.json": "20596d54b6edf67ddb0eb738fe333df5c0051847da1ead97fea4cfa0d1428075",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-526-3c00539c4c0093cb.wire.json": "18d76a7d5ca779064f2d1b76afa9cf871a961b56df9c9642276d0eae27127e93"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4472,
+    "completion_tokens": 512,
+    "total_tokens": 4984,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1068
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "authoring-wave-manual-03::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn chỉ nêu về việc thăm hỏi, hỗ trợ nạn nhân tai nạn giao thông, hoàn toàn không chứa thông tin về nơi đăng tải hay thời hạn công khai kế hoạch đấu giá biển số.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn không đề cập đến nơi công khai kế hoạch đấu giá biển số xe."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn không đề cập đến thời hạn công khai kế hoạch đấu giá."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

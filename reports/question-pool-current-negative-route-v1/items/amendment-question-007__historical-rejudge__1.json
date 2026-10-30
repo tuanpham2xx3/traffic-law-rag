@@ -1,0 +1,49 @@
+{
+  "id": "amendment-question-007::historical-rejudge::1",
+  "query_id": "amendment-question-007",
+  "query": "Theo Điều 16 của chính Thông tư 17/2026/TT-BXD, Thông tư quy định ngày bắt đầu có hiệu lực thi hành là ngày nào?",
+  "required_facts": [
+    "Thông tư quy định có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026."
+  ],
+  "packet_sha256": "1e6e7a63fafac13fb87589b686970be7208d6b6ac2df4d03b1d81f29825608fb",
+  "fact_revision_sha256": "bc4dfc1fea5f5492f657a4daee2809691ca28d996c8f571fc77ae355c7f334c4",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-477-cd7eea05de4fbc13.request.json": "fd761a4a09a01d1deb48013afae3e55eac7ed38866a30d819fb5568a23713590",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-477-cd7eea05de4fbc13.json": "f23aa290542af5b036b973d1fb63dde140a8a3b37975c05a9768cebd2cfbc35b",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-477-cd7eea05de4fbc13.wire.json": "52a97f95b1efeab7b38670e9cffddd4d2a3b4e1408aadcf9a1b1cca1baa372c8"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4153,
+    "completion_tokens": 533,
+    "total_tokens": 4686,
+    "completion_tokens_details": {
+      "reasoning_tokens": 869
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-question-007::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về thời điểm hết hiệu lực của một Nghị định từ ngày 01 tháng 3 năm 2027, không liên quan đến ngày bắt đầu có hiệu lực của Thông tư 17/2026/TT-BXD.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích đề cập việc hết hiệu lực của Điều 2 thuộc một Nghị định từ ngày 01 tháng 3 năm 2027, không chứa thông tin về việc Thông tư có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

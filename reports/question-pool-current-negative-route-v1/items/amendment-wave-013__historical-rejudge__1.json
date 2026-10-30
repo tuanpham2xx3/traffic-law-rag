@@ -1,0 +1,49 @@
+{
+  "id": "amendment-wave-013::historical-rejudge::1",
+  "query_id": "amendment-wave-013",
+  "query": "Theo khoản 7 Điều 76 Nghị định 158/2024/NĐ-CP, đơn vị đã được cấp phép trước ngày nghị định có hiệu lực nhưng chưa đáp ứng khoản 1 Điều 11 phải đáp ứng quy định đó từ ngày nào?",
+  "required_facts": [
+    "kể từ ngày 01 tháng 01 năm 2026 phải đáp ứng quy định tại khoản 1 Điều 11 Nghị định này"
+  ],
+  "packet_sha256": "c122a57757ba3c73d3ab2602b26d85305afb05ead455a4c0e406b0ccaa29b1d4",
+  "fact_revision_sha256": "45358ab374c8ee59e8271702380a2caf7c59af347cad3784924d2f144a4ddf9f",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-495-ba5862932363d640.request.json": "2e42b90d203f7c70041a7bfff49f875cdc9ccb436eb5219b45df227256d5aac8",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-495-ba5862932363d640.json": "9ad67d217a8a110a875a4321ef920d27b3a8c25c96060552216627fba80e185c",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-495-ba5862932363d640.wire.json": "54bd563426b5ee6d38044a163046823aa35e473cb4a63ee2a1a7c451068d5e94"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4092,
+    "completion_tokens": 529,
+    "total_tokens": 4621,
+    "completion_tokens_details": {
+      "reasoning_tokens": 678
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-wave-013::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ nói về việc bãi bỏ Thông tư số 35/2024/TT-BGTVT liên quan đến đào tạo, sát hạch lái xe, hoàn toàn không chứa thông tin về Nghị định 158/2024/NĐ-CP hay mốc thời gian áp dụng khoản 1 Điều 11.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Không đề cập đến việc đáp ứng quy định khoản 1 Điều 11 từ ngày 01 tháng 01 năm 2026."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

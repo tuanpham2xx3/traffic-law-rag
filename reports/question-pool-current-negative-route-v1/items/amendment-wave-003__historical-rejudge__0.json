@@ -1,0 +1,49 @@
+{
+  "id": "amendment-wave-003::historical-rejudge::0",
+  "query_id": "amendment-wave-003",
+  "query": "Theo khoản 3 Điều 9 Nghị định 67/2023/NĐ-CP, khi xe cơ giới chuyển chủ trong thời hạn bảo hiểm còn hiệu lực, chủ xe cũ có quyền gì đối với hợp đồng?",
+  "required_facts": [
+    "chủ xe cơ giới cũ có quyền chấm dứt thực hiện hợp đồng bảo hiểm theo quy định tại Điều 11 Nghị định này"
+  ],
+  "packet_sha256": "2d13afca137e0a5bea4dbc9b5c11c61623c71be852adc8e89c9ab845550ede8d",
+  "fact_revision_sha256": "5d4cf00e7cee4c9293a9a27a05d96788517fa7a92b2aa95ac4650e3e5ce4cf7c",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-484-a6e2d018d5c4d198.request.json": "f4f3dde1ec170b2fd60fdda94bb8466320267ff7bf5cd7edde409e6da89d2aa0",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-484-a6e2d018d5c4d198.json": "5658729dfd9b7df970e8a0fa3251d5e66bfaa19b8fe28530d92ade660b24f0ad",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-484-a6e2d018d5c4d198.wire.json": "35a64e0c20420d58ba74115d141e74b51b07f691e69237ea4d04649a49a74ae6"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4171,
+    "completion_tokens": 452,
+    "total_tokens": 4623,
+    "completion_tokens_details": {
+      "reasoning_tokens": 757
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-wave-003::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về việc doanh nghiệp bảo hiểm điều chỉnh tăng, giảm phí bảo hiểm dựa trên lịch sử bồi thường hoặc tai nạn, hoàn toàn không đề cập đến quyền của chủ xe cũ khi chuyển quyền sở hữu xe cơ giới.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn không chứa thông tin về việc chủ xe cơ giới cũ có quyền chấm dứt thực hiện hợp đồng bảo hiểm khi chuyển quyền sở hữu xe."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

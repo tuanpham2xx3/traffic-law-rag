@@ -1,0 +1,49 @@
+{
+  "id": "authoring-v3-05::historical-rejudge::0",
+  "query_id": "authoring-v3-05",
+  "query": "Quy chế đấu giá biển số xe phải gồm những nội dung nào?",
+  "required_facts": [
+    "Quy chế phải có danh sách biển số, thời gian đấu giá, giá khởi điểm, bước giá, tài khoản thanh toán tiền đặt trước và cách thức tham gia đấu giá."
+  ],
+  "packet_sha256": "d27ec72bdd66d4eb485e26cfbd91af49e0a5fb7b38a68edafca162ba0216259a",
+  "fact_revision_sha256": "e33710d5cbe1572e259e223bb159f6dec52dfc5e5ad325a0fa3fc645b6fbb683",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-510-1d659120742bc6dd.request.json": "a417a8513e9276030e137d5373b90d2cf87d4be7891911a4e091921339986a4e",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-510-1d659120742bc6dd.json": "df8726d911a1ba8bad195758801bca04455e5a900265e4f733be36482781635c",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-510-1d659120742bc6dd.wire.json": "1643879379bd4e8abef61d1e4c7486d531b2239bf30b243f3593b0c7d96ad23d"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 3906,
+    "completion_tokens": 530,
+    "total_tokens": 4436,
+    "completion_tokens_details": {
+      "reasoning_tokens": 555
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "authoring-v3-05::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về mức chi bồi dưỡng làm thêm giờ cho cán bộ, công chức tham gia bảo đảm trật tự an toàn giao thông, không chứa bất kỳ thông tin nào về nội dung của quy chế đấu giá biển số xe.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến nội dung quy chế đấu giá biển số xe (như danh sách biển số, thời gian đấu giá, giá khởi điểm, bước giá, tài khoản thanh toán tiền đặt trước hay cách thức tham gia)."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "authoring-wave-06::historical-rejudge::1",
+  "query_id": "authoring-wave-06",
+  "query": "Sau khi phê duyệt, người trúng đấu giá nhận thông báo bằng cách nào, trong bao lâu và thông báo đó thay thế giấy tờ gì?",
+  "required_facts": [
+    "Bộ Công an gửi thông báo điện tử qua email và tin nhắn tới số điện thoại đã đăng ký trong vòng 07 ngày làm việc sau khi phê duyệt.",
+    "Thông báo điện tử thay thế hợp đồng mua bán tài sản đấu giá hoặc hợp đồng bán tài sản nhà nước."
+  ],
+  "packet_sha256": "48b40deaeb07e03a4ea36553be9e246b94d621b4ba6d93e4863463b337983a4e",
+  "fact_revision_sha256": "6752514e25a8093850e75bad5fb1e15aa4a753c75ad84e2472fb8dd77645f975",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-522-a37b15d24ce18a4e.request.json": "525e913eca4eb60ced8aba42bdb9c0b80a0c9086543c73e4faabfd561270f3df",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-522-a37b15d24ce18a4e.json": "b005dcf329ce12876e235fc6db10fac6ae63319c8b87150c462b2fc5aae9ef25",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-522-a37b15d24ce18a4e.wire.json": "e529615988ab26f0d7177380e6f6ba0d6bac4090d4ca25171b3a755f83673f7a"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 3962,
+    "completion_tokens": 561,
+    "total_tokens": 4523,
+    "completion_tokens_details": {
+      "reasoning_tokens": 643
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "authoring-wave-06::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về việc thăm hỏi, hỗ trợ nạn nhân tai nạn giao thông, hoàn toàn không chứa thông tin về việc gửi thông báo trúng đấu giá biển số xe, thời hạn gửi hay giá trị thay thế của thông báo.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến việc Bộ Công an gửi thông báo điện tử qua email/tin nhắn hay thời hạn 07 ngày làm việc."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không nhắc đến thông báo điện tử thay thế hợp đồng mua bán tài sản đấu giá hoặc hợp đồng bán tài sản nhà nước."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

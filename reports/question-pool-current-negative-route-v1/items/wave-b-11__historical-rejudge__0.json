@@ -1,0 +1,56 @@
+{
+  "id": "wave-b-11::historical-rejudge::0",
+  "query_id": "wave-b-11",
+  "query": "Khi lập dự toán hằng năm, Bộ Công an dựa trên những căn cứ và tỷ lệ tiền đấu giá nào; phương án kinh phí xử phạt được đề xuất cho ai?",
+  "required_facts": [
+    "Bộ Công an căn cứ tiến độ, nhu cầu kinh phí và 30% tiền đấu giá biển số xe năm trước liền kề đã nộp ngân sách để xây dựng dự toán.",
+    "Bộ Công an đề xuất phương án bố trí kinh phí xử phạt cho Bộ Công an và các địa phương."
+  ],
+  "packet_sha256": "4e4213d03a9cf31452ea7a57cac98d37ef697a0172124de4f4ca0c64fa4b205c",
+  "fact_revision_sha256": "601ae9540ef79aff0a0a8726638d299c386a1db294a661bf69e97620fee2c5b9",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-546-5b2c96e4323e49d3.request.json": "a87b22f5b0e295115b1170b57c577f5bb3449166b8bf6498ea8152aacc61215c",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-546-5b2c96e4323e49d3.json": "d04ca36a414c3c85f589eb0a4d0cf4a0b65a83fd808f135362dc34fd1bf8952a",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-546-5b2c96e4323e49d3.wire.json": "7920551cdf64edb99a8d1fa48c5f660a86aadba60af6dc91bbfc80b795aea0b7"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 3947,
+    "completion_tokens": 510,
+    "total_tokens": 4457,
+    "completion_tokens_details": {
+      "reasoning_tokens": 680
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "wave-b-11::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ nêu phương thức đấu giá là phương thức trả giá lên, không đề cập đến việc lập dự toán, căn cứ, tỷ lệ tiền đấu giá hay phương án bố trí kinh phí xử phạt.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không nhắc đến căn cứ lập dự toán, tiến độ, nhu cầu kinh phí hay tỷ lệ 30% tiền đấu giá biển số xe."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không nhắc đến phương án bố trí kinh phí xử phạt cho Bộ Công an và các địa phương."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

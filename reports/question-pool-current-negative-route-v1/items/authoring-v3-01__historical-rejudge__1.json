@@ -1,0 +1,56 @@
+{
+  "id": "authoring-v3-01::historical-rejudge::1",
+  "query_id": "authoring-v3-01",
+  "query": "Hợp đồng dịch vụ đấu giá biển số xe do ai ký, ký với ai và phải được lập theo hình thức nào?",
+  "required_facts": [
+    "Bộ Công an ký hợp đồng dịch vụ đấu giá biển số xe với tổ chức hành nghề đấu giá tài sản để thực hiện đấu giá biển số xe.",
+    "Hợp đồng phải được lập thành văn bản và thực hiện theo pháp luật dân sự, pháp luật về đấu giá tài sản."
+  ],
+  "packet_sha256": "b1a98a9aac575e1033cce877f066eaf717ef40ccf21f63a3434255a65cdc2bfd",
+  "fact_revision_sha256": "aa4a64cd6553de5d1880e75593daa3ed31a0cf5046318a5ea0638911e5f2a393",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-509-5d2ede42db64d05c.request.json": "b0aa531350fb41c772e767c3114649f979afe56bda6ae6ba94c7a7f55da230cd",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-509-5d2ede42db64d05c.json": "e264a9478d830b52effe5bfd978b66aee63e11526b35c90a6f2a120a678aa613",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-509-5d2ede42db64d05c.wire.json": "f7a87c97adfb9a62c36844f00d90b995e9d963e78e073668e79a60308d939f2c"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 3953,
+    "completion_tokens": 558,
+    "total_tokens": 4511,
+    "completion_tokens_details": {
+      "reasoning_tokens": 682
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "authoring-v3-01::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn bản chỉ quy định về hiệu lực thi hành của Nghị định, hoàn toàn không có thông tin về việc ai ký hợp đồng dịch vụ đấu giá biển số xe, ký với ai hay hình thức của hợp đồng.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến việc Bộ Công an ký hợp đồng dịch vụ đấu giá biển số xe với tổ chức hành nghề đấu giá tài sản."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không có thông tin về hình thức văn bản của hợp đồng hay việc thực hiện theo pháp luật dân sự, pháp luật về đấu giá tài sản."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

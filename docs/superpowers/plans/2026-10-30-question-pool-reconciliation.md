@@ -18,43 +18,28 @@ split, label and coverage verifiers. Optional bounded9router workers.
 
 ## Global constraints
 
-Latest actual controller checkpoint: SOURCE_REBIND and SEMANTIC_REVIEW pass,
-`reports/question-pool-semantic-stage-v1/status.json` -> CONTINUE_LABEL_TOKEN_SPLIT,
-483 verified final dispositions,178pending,issues[]. This accounts original235
-using178supported/57scopequarantines; it does not promote repaired revisions.
-Gemini47repair review complete after27calls,47Silverpositive. Root independently
-accepted final47 at repair-wave-v5/root-independent-acceptance.json after actual
-v4→v5 diff confirmed only0199/0448 alternative-operator fixes. Related negatives
-remain invalidated and Task4 proof is mandatory. Existing10repairs remain separately
-rootapproved; originalcensus immutable.
-Coverage92 extraction has102planned compactpackets,555targetbodies,68locators;
-94 appendixspill bodies from two lastarticle parser groups explicitly replaced by
-source-verified MDspan revisions, not OCRtext mutation. FullGemini run active under
-shared lock,161prior+102planned calls/500 budget,6,362,724 reservation/15m projected.
-Coveragefullv1 was stopped after early three invalid schema packets (five completed
-calls plus one interrupted reservation), rather than wasting the full102 requests.
-All failed raws preserved; compact target aliases and new contract are being tested
-before resuming v2. This is provider-output contract failure, not OCR or quota.
-Meanwhile Gemini is reviewing114 repairnegativejobs in29batches4, with source,
-query/factrevision and384visibility verified locally. No parallel provider budget
-reservations. Existing115 unchanged supportedTRAIN positives get a separate exact
-currentfact review queue;17 oldTRAIN positives need repairedrevision negatives.
+Latest actual controller checkpoint: `reports/question-pool-semantic-stage-v1/status.json`
+continues to report `CONTINUE_LABEL_TOKEN_SPLIT`: 661 unique questions, 132 retained
+current TRAIN, 483 verified dispositions, 178 pending, `train_ready=false`. The earlier
+coverage-full92-v6 preflight and model contract are stale; do not launch that runner.
 
-- Latest user allocation: mechanical bulk review, repair drafting and proposition
-  inventory use Gemini9router; Codex coordinates, handles difficult source decisions
-  and acceptance/integration. Do not spend repeated Codex reads on already reviewed
-  packets. Parallel workers must serialize shared provider reservations because the
-  current BoundedClient reservation files are not concurrency-atomic.
-- Latest verified checkpoints: all235 original semantic packets have independent
-  dispositions (178 supported,57 revisionrequired);47 repairdrafts are in Gemini
-  recovery,10 earlier repairs separately root-reviewed. New44negative model reviews
-  received actual independent reading:43zero-support,1partial retained separately,
-  plus a source-verified replacement restores22queries with2distinct negatives.
-  Historical309negative lineage verified without protocol recertification. No new
-  TRAIN admission. Focused integration regression command:58PASS.
-- Current recovery authority: cumulative500requests/15m reservation for full eligible
-  coverage plus remaining repairs, all prior usage carried; no reset. This limit is
-  cost control, not a claim of provider quota. Exact completion still requires gates.
+Latest coverage execution is `coverage-full92-v11-execution-v3_4b`, prepared
+against 370 cumulative requests / 7,695,577 reserved tokens. Its remaining26
+requests project396 / 8,174,556 under the shared500 / 15,000,000 cap. Check the
+live request ledger for current consumption; these are preflight figures.
+Historical api286/api287 route-mismatched judgments remain invalid. Their eight
+deficit candidates were subsequently reviewed on the verified Gemini3.8 route
+and independently root-checked in the v3 deficit review; they remain Silver.
+Client timeout alone is not evidence of exhausted provider quota.
+
+Coverage controls are now independently root-reviewed in
+`reports/question-pool-semantic-review-v1/coverage-contract-controls-gemini38-root-gate-v1/`.
+The normalized control revision passes 29/29 exact quote bindings and 20/20 source-body
+dispositions. This gate permits extraction-only bulk work as Silver; it does not pass
+whole-corpus denominator, question labels, split, or TRAIN gates. A new runner must
+validate the actual wire model alias `gemini-3.8-flash-n` and use fresh cumulative
+preflight before any bulk call. Existing v6 totals (280 prior requests) are obsolete.
+
 
 - No automatic re-generation, source mutation, hidden admission or softened Gold
   protection. All historical rows and hashes stay traceable.
@@ -414,3 +399,215 @@ ND151Article11 largepacket malformedJSON, truncation suspected but unverified
 because oldhelper omitted rawwire/finishreason. New bounded helper preserves
 those fields, splits complexarticle by verifiedbody with dependency markers.
 No wholecorpus denominator or coveragepercent certified from pilot.
+
+
+## Checkpoint 2026-10-30 ? coverage control semantic gate
+
+- The Gemini 3.8 raw controls v1 had schema variants; immutable raw was normalized in the separate `coverage-contract-controls-gemini38-normalizer-v1` revision. Root reviewed the normalized propositions and source quotes; independent manifest/input/output hash check returned no issues, 29/29 quote substrings bind to exact source bodies, and 20/20 body dispositions map bijectively. The root gate is `PASS_CONTROL_PILOT_SEMANTICS` in `reports/question-pool-semantic-review-v1/coverage-contract-controls-gemini38-root-gate-v1/`; it permits bulk extraction only as Silver, not training.
+- Gemini raw output had one merged ND39 proposition, split by root into parking-location suitability and parking-lot type enumeration. TT17 p4 and p8 quotes were widened to the contiguous clauses needed to support inherited scope. Source and raw inputs remain immutable.
+- Deficit candidate calls api286/api287 requested `ag/gemini-3.8-flash-high` but actually used `ag/gemini-3-flash` because the v1 sender hardcodes its model. Both verdicts are invalidated as unlabeled; no negative admitted. Codegen request api289 timed out after 60.11 seconds, with no response/model/usage. This does not prove provider quota exhaustion. The scoped repair is to use a fail-closed v2 runner that checks the saved wire alias before interpreting any verdict.
+- Current shared budget last independently reported after api289: 290 reservations / 6,340,082 reserved tokens (limits 500 / 15,000,000). Re-read the live ledger before every new provider wave; do not use stale v6 preflight totals (which stop at 280 prior requests).
+- Coverage v6's model contract only accepts old Gemini Flash or Sonnet and its totals are stale. Do not launch its bulk runner. A new execution revision must explicitly verify actual Gemini 3.8 wire alias `gemini-3.8-flash-n`, carry cumulative budget, and preserve control prompt/packet lineage.
+- Current overall campaign is still `CONTINUE_LABEL_TOKEN_SPLIT`: 661 unique questions; 132 retained current TRAIN; 483 verified dispositions; 178 pending; `train_ready=false`. No data is admitted to TRAIN.
+- Next locked actions: finish local tests for the isolated actual-model checkers; prepare a fresh cumulative preflight for coverage and deficit review; run only after the expected route is proven from raw wire; then independently review Silver outputs and resume label/token/split gates.
+
+
+## Checkpoint: coverage pilot timeout (2026-10-30)
+
+- Negative deficit v3 completed 8/8 Gemini judgments on the requested `ag/gemini-3.8-flash-high`; both wire files reported `gemini-3.8-flash-n`. Root independently checked all eight passages against their query/facts and accepted eight zero-support negatives; 4/4 questions now have two content-distinct root-checked negatives. Evidence is separate in `reports/question-pool-historical-negative-deficit-v3-root-review/`; all remain Silver/out of TRAIN pending campaign gates. Actual Gemini usage for the two calls: 11,321 tokens.
+- Coverage v8 fresh preflight: 92 source families, 102 packets/555 target bodies, 3 fresh controls required, 0 reusable, 102 planned calls/1,767,112 reserved; total projected 394 calls/8,135,776 reserved, within 500/15m. Preflight and manifests verified.
+- First v8 pilot request (`api-292`) timed out in the Python client at 60.14 seconds; local `.wire.json`/response body is absent, so this response is unusable and the three controls did not pass. 9router `usageHistory` separately records this upstream request as status `ok`, requested model `gemini-3.8-flash-high`, prompt 3,192/completion 4,471/total 7,663 tokens; this establishes that the client timeout is not evidence of exhausted quota, but it does not recover the response body or verify actual wire alias. Keep the packet unlabeled/control-failed.
+- Runner v3 mislabeled missing-wire timeout as confirmed model mismatch and overwrote the low-level timeout error. A v3.1 revision is being prepared: isolated 180-second coverage timeout, preserve the original error, classify missing-wire timeout as unverified, and circuit-break without sending later controls. No retry or bulk calls until new tests, source/code manifest and cumulative preflight pass.
+- Current ledger after api292: 293 reserved requests / 6,390,866 tokens. Coverage v8 remains immutable and stale for execution; next execution requires a new output revision and exact fresh preflight/hash. No coverage extraction or TRAIN admission has occurred.
+
+
+## Checkpoint: coverage v3.2 recovery and bulk timeout (2026-10-30)
+
+- Root recovered api293 without rewriting its raw/request/wire receipts. The local raw failure was caused by the exact outer ```json fence not being handled; the wire reported `gemini-3.8-flash-n`, finish `stop`. Derived parser recovery passed the packet schema and root-authorized the existing ND39 p2 split into p2a/p2b. Receipt hashes are recorded in `coverage-full92-v9-execution-v3_2/`; raw API293 hashes remain unchanged.
+- v3.2 fixes the attempt recorder `NameError`, classifies no-wire timeouts as unverified, raises request deadline to 180 seconds and circuit-breaks on the first unknown route/schema result. Focused suite: 60 passed. Fresh preflight SHA `c6674f9a0c7eab99332389b98de78d4e82bcdafa20d70fc4412d693cc7074633`; at preparation ledger was 294 / 6,413,068, with 101 planned requests / 1,767,112 reserved, projected 395 / 8,180,180 (within 500 / 15m). All 317 input hashes and the output manifest verified.
+- Root reviewed the three controls: 29 propositions across 20 source bodies; all body dispositions were complete and all three controls had the expected actual wire alias and schema. Root gate `PASS_FRESH_COVERAGE_CONTROLS` is pinned in the execution runtime and authorizes Silver coverage extraction only.
+- Bulk stopped safely after 53 new reservations, at packet `ND-156-2024::dieu_9::coverage_batch_1` (api346): client `TimeoutError` at 180 seconds, no local wire/actual model. The live router usage history has 19 recent Gemini 3.8 rows with status `ok` up to api345, but no usage row for api346. This proves neither quota exhaustion nor an upstream account failure; keep api346 unlabeled and do not retry inside the same revision. There are 52 successful new provider responses total (including the two fresh pilot controls), plus the reused/recovered api293 response; independent receipt verification confirms 53 successful packet outputs. 49 packet IDs remain. Current shared ledger is 347 reservations / 7,306,937 reserved tokens.
+- New locked action: create isolated v3.3 recovery revision with 300-second deadline, verify and carry forward the 53 valid packet outputs without changing them, retain api346 as failed-attempt history, and plan exactly 49 remaining calls (retry api346 once plus 48 never-sent packets). Regenerate a live preflight and test/manifest gates before executing. No TRAIN admission or coverage-percent claim.
+
+
+## Coverage v3.4 schema checkpoint (2026-10-30)
+
+Active: `coverage-full92-v11-execution-v3_4b`; preflight SHA
+`a51a2da4bbadb59d79abddea2052c4de20c812fc6bdea69086577358827f93d0`.
+Carries76 verified receipts;26 remaining calls project396 requests /8,174,556
+reserved tokens. Three schema regression tests pass. api369 had null reasons
+for extracted dispositions; derived validation accepts this without modifying
+raw receipts or legal content. Initial unexecuted v3_4 preparation is superseded.
+
+Detailed commands/provenance/progress and graphify limitation are recorded in
+`reports/question-pool-source-rebind-checkpoint.md`, section of the same name.
+Next: complete batch, verify all102 receipts, then review semantics and coverage
+denominator. No TRAIN admission or completed-plan claim.
+
+
+### Next implementation checkpoint: offline102 receipt ledger
+
+Worker investigation confirmed existing inventory/review scripts do not consume
+the current102 execution receipts. After this provider batch, implement a new
+read-only exporter/verifier in a fresh revision; do not invoke the unrelated
+legacy coverage campaigns. Delegate authoring to9router after the active shared
+ledger run ends; concurrent external calls would invalidate its budget binding.
+
+Required outputs: packet-receipts.jsonl, units.silver.jsonl,
+body-dispositions.jsonl, source-bindings.jsonl, summary.json and manifest.json.
+Input must be the pinned execution package, exact102 packets and555 target
+bodies. Reconstruct packet/prompt/request/raw/wire bindings and actual model
+identity; require one successful receipt per packet with no duplicate/reused
+packet ID. Handle api293 from its existing verified derived recovery and pin
+the unchanged wire plus authorized split; normalize extracted null reasons
+only in a derived schema view. Require an explicit reason field: missing reason
+is not the same as an explicit null. No old source/code revision is rewritten.
+
+Map each projected bN alias back to the exact source body and source records.
+Attach the locally derived unchanged full-body quote with truthful provenance;
+keep model fields separately. Stable unit IDs must include packet/revision,
+not reuse bare p1 across packets. Body dispositions must biject to all555
+targets. Flag extracted-with-no-unit or unit-with-non-extracted-disposition for
+semantic review; no automatic legal text or label repair. Preserve family/split
+and Gold-protection lineage from the source inventory without assuming road
+domain or current validity from document identity.
+
+Gate tests: missing/changed request/raw/wire, wrong model, duplicate packet,
+response source-hash mismatch, body-set mismatch, explicit-null vs missing
+reason, recovered control provenance and a mixed-domain source fixture.
+The exporter may establish receipt/schema/quote integrity only. Set
+semantic_denominator_verified=false, train_admitted=false and denominator=null
+until actual semantic review, completeness, road-domain decisions and cross-unit
+dedup are verified. Counts of units or exact quotes are not semantic coverage.
+
+Persistence risk: v3.2 execution core saves raw/request/wire per call but saves
+state.attempts after the sequence ends. Never rerun this batch from stale state
+after interruption. Reconstruct already completed raw receipts offline, preserve
+failed attempts, and prepare a new revision/budget covering only missing packets.
+A future runner must durably checkpoint each verified attempt before the next
+request; fix this in a new revision after current pinned execution finishes.
+
+
+### Full102 checkpoint outcome
+
+v3_4b completed102/102 packet attempts. Independent receipt reconstruction
+verified555/555 body dispositions and613 schema-valid extracted units, no
+receipt/schema errors; actual wire aliases all Gemini3.8. Detailed counts,
+reported usage and provenance are in the checkpoint report. Coverage semantic
+denominator and TRAIN remain unapproved. Next offline-ledger authoring was
+delegated to9router; verify proposed code/tests before integrating.
+
+
+### Return to sequential gate after offline receipt checkpoint
+
+Coverage extraction is independent groundwork, not a passed COVERAGE stage.
+After receipt-export tool/tests pass, return to current LABEL_TOKEN_SPLIT gate:
+s5000267 pair omission now has root + independent review in immutable v2
+proofs; complete38 remaining historical independent sample reviews with a
+new durable singleton protocol, record40 relation/split quarantine dispositions
+with source evidence, and verify all applicable current fact/token/source/Gold
+checks before a new controller edition. Do not expand generation or train while
+this gate is incomplete. Only then continue semantic denominator/taxonomy and
+coverage mappings for the92 currently eligible families, with protected/pending
+corpus scope reported separately. Historical132 is not additive to eligible138.
+
+
+## Receipt ledger checkpoint PASS (2026-10-30)
+
+9router-authored implementation integrated at
+`tools/data/question_pool_coverage_receipt_ledger.py`; focused tests at
+`tests/test_question_pool_coverage_receipt_ledger.py`. Root reran focused suite:
+13 passed in6.28s, no skips. Fresh immutable export:
+`reports/question-pool-coverage-receipt-ledger-v1/`; root verified manifest with
+zero issues and observed102 packets/555 bodies/613 Silver units/555 bindings.
+Manifest SHA ce50ef5f272839a26368a371641b25b54c5adb4620a3ce73e28d15c2c30f58b4.
+Gate PASS_RECEIPT_SCHEMA_QUOTE_INTEGRITY_ONLY; semantic denominator null and
+TRAIN false. Authoring checkpoint/provenance in coverage-ledger-authoring-
+sonnet-module-v3/receipt-checkpoint.json. Continue LABEL_TOKEN_SPLIT; do not
+confuse this checkpoint with full campaign PASS.
+
+Independent negative sample found one uncertain s5000046 pair0 and one
+inconsistent response for s5000077 pair0. Lineage verification corrected the
+initial diagnosis: these were already unlabeled/partial in historical reviews,
+not established false-accepted negatives. Both stay outside negatives; current
+replacement pairs remain subject to exact-fact/source/token checks. Never infer
+a false acceptance solely from reviewing a deliberately nonnegative control.
+
+
+## Risk-closure continuation (user approved 2026-10-30)
+
+Scope: enforce archived-provider CLI lockdown without modifying pinned source
+bytes; rejudge only missing current fact-bound labels through the .env factory;
+resolve or explicitly quarantine source40; assess source-bound coverage units
+without treating integrity-only outputs as semantic certification. Three workers
+run independent tracks, shared provider budget/history retained. Current limit
+600 cumulative requests /15,000,000 reserved tokens; this supersedes former
+500 request checkpoint and does not reset any reservation. Labels have priority
+over coverage provider calls; fresh preflight must prove both fit.
+No generation, model training or production replacement is authorized by this
+risk repair. Terminal risk checkpoint requires enforced legacy guard tests,
+actual label perID receipts/dispositions, source quarantine enforcement and
+coverage semantic verdict/gaps; unresolved evidence stays blocked, never forced
+PASS. Continue ordinary failures autonomously.
+
+
+Ruling: risk-closure provider cap may extend to700 cumulative requests while
+retaining15m token reservation and all prior attempts. Reason: coverage18-body
+pilot timed out90s, requiring one smaller6-body pilot and potentially93 small
+calls; labels retain priority. Extension is not quota reset or semantic approval.
+Fresh actual preflight and successful smaller pilot required before any bulk.
+A second silent response stops that route revision; do not infer quota or keep
+retrying. Archive CLI guard integration passed71tests and committed870e9082.
+
+
+## Handoff checkpoint: latest completed work (2026-10-30)
+
+Latest Git commit at this checkpoint:870e9082 (archived provider CLI guard).
+Earlier1992bd58 env-driven model route;698f6792 pinned-byte attributes.
+Uncommitted completed source/coverage containment: admission_guard.py,
+risk_gate_receipts.py and tests; actual export
+reports/question-pool-risk-closure-admission-receipts-v1/source-risk-gates-v1/.
+Source138 prerequisite receipts;40IDs/10families excluded;613coverage excluded
+frompromotion (13 supported,600 unreviewed), noTRAIN/controllerPASS.
+
+Labels worker now COMPLETE146/146 selected current negative receipts:144fresh
+in72calls actualgemini-3.8-flash-n plus2exactreusedSonnet. No retries/timeouts/
+schemafailures;335495new reportedtokens. Frozen proof
+reports/question-pool-current-negative-route-v1/manifest.json and
+final-receipt-summary.json. Shared548requests/10263949reserved (notactualusage).
+Earlier public74/146 and100/146 counts superseded.
+NEXT: independently verify final labels manifest/raw, integrate byquery with
+existingvalidnegatives and sourceguard, persistnegative-role receipts and perID
+readiness; runfocusedtests; scopedcommit completedriskwork (avoidold dirty
+files). Coveragebulk STOP_NOT_MET_PROVIDER_LATENCY remains bounded,600unreviewed
+unitsblocked. Do not claimwholeplancomplete/trainready. Newchat must readthis
+plan/checkpoint andAGENTS; chatmemory is not the source oftruth.
+
+
+## Latest verified checkpoint (2026-10-30, supersedes partial status above)
+
+Current negative route review is complete146/146. Integrated source/label
+ledger: `reports/question-pool-current-label-ledger-v1/`, manifest SHA
+c68568c4a45521b45fc65f289e4e9767fa67dd09bdcb43700a354346035f29d5;
+independent read-only verifier returned0 manifest issues. It revalidates all
+146 request/raw/wire/fact/query receipts and labels through the existing strict
+adjudicator. Of138 source-eligible original questions,89 have >=2 distinct current
+negative passages;49 still miss the minimum because25 candidate passage sources
+are not in the guard's accepted latest-admission chunk registry. Source-role
+receipts total225. Do not accept these25 merely from model labels; verify exact
+current chunk split/admission and Gold closure or leave blocked. TRAIN/controller
+remain false. Full source quarantine/coverage containment were linked and rechecked.
+
+Coverage risk closure remains bounded at13 semantic-supported units/9 bodies;
+600 units/546 bodies unreviewed and all613 units excluded from promotion.
+Two 90s batch timeouts, one6body retry timeout, one3body retry success; no quota
+exhaustion conclusion. Gate `STOP_NOT_MET_PROVIDER_LATENCY` applies to remaining
+coverage run only. The 40 source IDs/10 families remain quarantined; 138 rows are
+source prerequisites only and72 lack exact current train-admission witness.
+
+Current integration suite command:
+`py -m pytest --confcutdir=tests tests/test_question_pool_admission_guard.py tests/test_question_pool_risk_gate_receipts.py tests/test_question_pool_legacy_cli_guard.py tests/test_question_pool_worker_route.py tests/test_question_pool_coverage_receipt_ledger.py -q`
+Result97 passed in15.15s. Next: close/reaffirm exact source evidence for25 candidate
+passages, produce new ledger revision if any become eligible, and commit scoped
+risk-gate artifacts. Do not reuse earlier status74/146 or89-query denominator
+as final after any source rebind.

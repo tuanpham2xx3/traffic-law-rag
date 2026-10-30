@@ -1,0 +1,49 @@
+{
+  "id": "s500_0437::historical-rejudge::1",
+  "query_id": "s500_0437",
+  "query": "Nếu vụ tai nạn giao thông đường bộ chưa xác định có dấu hiệu tội phạm thì cơ quan chức năng có quyền tạm giữ những phương tiện, giấy tờ hay đồ vật nào?",
+  "required_facts": [
+    "Đối với vụ việc chưa xác định có dấu hiệu tội phạm, nội dung giải quyết bao gồm tạm giữ phương tiện, đồ vật, tài liệu, giấy phép, chứng chỉ hành nghề của người điều khiển phương tiện tham gia giao thông đường bộ."
+  ],
+  "packet_sha256": "10a17dadeaf109d13ab93f6eee5046fae52bc943a225e4e394e4e1f514f08438",
+  "fact_revision_sha256": "be1ceaed0fffd6fc7dbcbd57052b38a60b723ee8718e09de4513a38324934388",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-535-ac60418922c2979c.request.json": "5f316a43c6afb1423ef3bb9686e0cf4f358ef9c7d8103d064a3720454713d40c",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-535-ac60418922c2979c.json": "769c244588fe0663475143718c645f914fe01dc76e12a5bb8e2cd2d79a225797",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-535-ac60418922c2979c.wire.json": "7492fe53b5f21efcda96e0231df4acb8b9ff837e558f96176d433f281b8523e8"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4672,
+    "completion_tokens": 463,
+    "total_tokens": 5135,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1270
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "s500_0437::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ nêu nội dung điều tra, giải quyết tai nạn giao thông chưa có dấu hiệu tội phạm bao gồm việc 'Truy tìm phương tiện, người điều khiển phương tiện...', hoàn toàn không đề cập đến việc tạm giữ phương tiện, đồ vật, tài liệu, giấy phép hay chứng chỉ hành nghề.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích thiếu thông tin về nội dung tạm giữ phương tiện, đồ vật, tài liệu, giấy phép hoặc chứng chỉ hành nghề của người điều khiển phương tiện."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

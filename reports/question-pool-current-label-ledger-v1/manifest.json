@@ -1,0 +1,36 @@
+{
+  "code": {
+    "tools\\data\\question_pool_admission_guard.py": "c4cabf4327af8452be386e1d7bcb0940f9f58aa11e7aae35f84a57c2ce667d11",
+    "tools\\data\\question_pool_coverage_execution_v3_2.py": "facfeed777bbe56c3818c7b7be7ca179e6912be6329573de543c9bbb17036384",
+    "tools\\data\\question_pool_negative_review.py": "907718e20afeccddea2caa4a33c13b2326f89f0f54eb680794bb0ab5975da2fa"
+  },
+  "controller_admission": false,
+  "coverage_containment": {
+    "dataset_eligible": false,
+    "ledger_sha256": "7e54967f27d06fa291af00c217019996e200b71186c49fd9113e960e7af3e432",
+    "train_admitted": false,
+    "units": 613
+  },
+  "inputs": {
+    "reports\\question-pool-current-label-preparedness-v1\\candidate-preparedness.jsonl": "a3b2d9128bcdbf1cca6d6ce4492f33e25939f473f5e9fe6790f5db59d53ee0b2",
+    "reports\\question-pool-current-label-preparedness-v1\\minimum-current-rejudge-jobs.jsonl": "c423c5a35d39e5005c7ad27832a3053eb1a046773072f9fdafa195aa3eff7bef",
+    "reports\\question-pool-current-label-preparedness-v1\\per-question-preparedness.jsonl": "7ae63be062d81a9feb86aee7aec7a11a771883e2a4a6035629d267facd1a114f",
+    "reports\\question-pool-current-negative-route-v1\\final-receipt-summary.json": "9081bc6c2122b54b658850b7be26884daf2de2503ac16b8cf7bd48d1b0f53ef1",
+    "reports\\question-pool-source-coverage-risk-closure-v1\\coverage-final-unit-ledger.jsonl": "7e54967f27d06fa291af00c217019996e200b71186c49fd9113e960e7af3e432",
+    "reports\\question-pool-source-coverage-risk-closure-v1\\dataset-source-eligible138.jsonl": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "reports\\question-pool-source-coverage-risk-closure-v1\\source-block-ledger.jsonl": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "reports\\question-pool-source-coverage-risk-closure-v1\\source-input-verification.json": "0ba333cfdc6bdb68299b99e553faec4f5f03661ae60c190c7a0f6a2c82f97404"
+  },
+  "linked_holds": 40,
+  "outputs": {
+    "blocked-candidate-dispositions.jsonl": "5f9cbdb902e6794483a6ba3ccbfd70dad2ee671d89f01d8d1fc6b0509dcdc92a",
+    "per-question-ledger.jsonl": "89cb86a307d4651424815aaf4a37bd54b3705688a8d56fb23626f78439ebb817",
+    "source-holds-linked.jsonl": "9a23a950ec1146b2b03e79cd284bfc620d592019b1cc2279a63118d84c10abf8",
+    "summary.json": "4bac540acdae8d6fd6da0702eea158f104046836dde8547321188d39f1dc8d59"
+  },
+  "route_reviewed": 146,
+  "scope": "138 source-eligible query IDs only; linked source holds preserved; no 661-row controller reconstruction.",
+  "source_eligible": 138,
+  "train_admitted": false,
+  "version": "question-pool-current-label-ledger-v1"
+}

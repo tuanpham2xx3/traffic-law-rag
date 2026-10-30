@@ -1,0 +1,56 @@
+{
+  "id": "wave-b-07::historical-rejudge::1",
+  "query_id": "wave-b-07",
+  "query": "bước giá biển ô tô với xe máy mỗi lần là bao nhiêu?",
+  "required_facts": [
+    "Bước giá biển số ô tô là 5 triệu đồng.",
+    "Bước giá biển số mô tô, xe gắn máy là 500 nghìn đồng."
+  ],
+  "packet_sha256": "f8f041c79a454fedab8852b3995fed59a0b45df071d1739bbada3f098fa3eb5a",
+  "fact_revision_sha256": "e4ea96ab96bd873c130b20f9c06deae431ce7d5f42e6b1bff1ce62a7a73c646e",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-543-937d4b7c15d8a6b4.request.json": "663d577a0ae240dd1beddc719a9cb410ce3dac7cc59ef010ebe34a19ae1605b5",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-543-937d4b7c15d8a6b4.json": "d335bb422233f428c3947872987e7d196a7b956712a98c799679488c04595ed7",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-543-937d4b7c15d8a6b4.wire.json": "0c1a3805ba97e4235db947761cb3affa0e3bfb2a9b02fefe0a081b65b7add2a9"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4026,
+    "completion_tokens": 474,
+    "total_tokens": 4500,
+    "completion_tokens_details": {
+      "reasoning_tokens": 696
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "wave-b-07::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ nêu quy định về hiệu lực thi hành của Nghị định, hoàn toàn không chứa thông tin về bước giá đấu giá biển số ô tô hay mô tô, xe gắn máy.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến bước giá biển số ô tô."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến bước giá biển số mô tô, xe gắn máy."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

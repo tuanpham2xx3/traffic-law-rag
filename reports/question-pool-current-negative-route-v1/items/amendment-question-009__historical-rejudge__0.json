@@ -1,0 +1,63 @@
+{
+  "id": "amendment-question-009::historical-rejudge::0",
+  "query_id": "amendment-question-009",
+  "query": "Theo điểm a khoản 2 Điều 16 Thông tư 12/2025/TT-BXD, xe tải thùng hở không mui có khối lượng hàng chuyên chở theo thiết kế từ 5 tấn trở lên được xếp hàng cao tối đa bao nhiêu, tính từ đâu, và phải bảo đảm an toàn thế nào khi hàng vượt thành thùng?",
+  "required_facts": [
+    "Hàng vượt chiều cao thùng theo thiết kế phải được chằng buộc, kê, chèn chắc chắn để bảo đảm an toàn.",
+    "Chiều cao xếp hàng tối đa là 4,2 mét.",
+    "Chiều cao được tính từ điểm cao nhất của mặt đường xe chạy trở lên."
+  ],
+  "packet_sha256": "b9b6e834bcdb2ae0c35af3a04cf82452559498257d8c8feeffaa6fe1bd940878",
+  "fact_revision_sha256": "ee05f1a018874174cc1751a09912af6a56fdfebecba520a9eb700141c0a27119",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-479-2d610e3fddcccd77.request.json": "79c10f698028b02515e2dc5287d9b946e78b38a082f432b202cfd99d1ec9deff",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-479-2d610e3fddcccd77.json": "ee0d1c5e78f5fdbcae5339e515b7134157c62c3bfb54ea8b0bb79710be870e00",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-479-2d610e3fddcccd77.wire.json": "cdb6e2128f1cbf9729bd06ebc0a099992647dff9f5007792002f47f65181543e"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 3955,
+    "completion_tokens": 660,
+    "total_tokens": 4615,
+    "completion_tokens_details": {
+      "reasoning_tokens": 515
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-question-009::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về thời hạn và giá trị sử dụng của giấy phép liên vận cho phương tiện vận tải đường bộ quốc tế, hoàn toàn không liên quan đến quy định chiều cao xếp hàng và biện pháp bảo đảm an toàn khi hàng vượt thành thùng.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến việc chằng buộc, kê, chèn hàng hóa khi vượt chiều cao thùng."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến giới hạn chiều cao xếp hàng tối đa 4,2 mét."
+      },
+      {
+        "fact_index": 2,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến cách tính chiều cao xếp hàng từ điểm cao nhất của mặt đường xe chạy."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

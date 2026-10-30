@@ -1,0 +1,56 @@
+{
+  "id": "authoring-v3-09::historical-rejudge::1",
+  "query_id": "authoring-v3-09",
+  "query": "Đấu giá biển số ô tô thực hiện trước khi Nghị định 156 có hiệu lực được xử lý thế nào nếu đã có hoặc chưa có quyết định xác nhận biển số trúng đấu giá?",
+  "required_facts": [
+    "Nếu đã được cấp quyết định xác nhận thì tiếp tục theo Nghị định 39/2023/NĐ-CP.",
+    "Nếu chưa được cấp quyết định xác nhận thì tiếp tục theo Nghị định 39/2023/NĐ-CP và điểm d khoản 1 Điều 38 Luật Trật tự, an toàn giao thông đường bộ 2024."
+  ],
+  "packet_sha256": "7e29bfdca4f5e8f5fb5268e9dc3f8dab9bcde8f41f7e646b58a7002d7bf2d730",
+  "fact_revision_sha256": "c2ba0c82b6f00ce1b52c9b5713397f272f24e3b7d137b85969357763c32c23fa",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-513-c327406c5c1d2efe.request.json": "dd73c532658c088d61e48636ed4d6ce5d7dfc4a3505f87ae3361f2cb05971ca8",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-513-c327406c5c1d2efe.json": "5acc8aa173a20cb37139779b5ca711d4a7e594463638fdbf3fb690f624ea28d3",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-513-c327406c5c1d2efe.wire.json": "cc58c8bf23d86106c11e4045a65b630abd76f07a7dcd01f546db32eb5882f1ef"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 3993,
+    "completion_tokens": 670,
+    "total_tokens": 4663,
+    "completion_tokens_details": {
+      "reasoning_tokens": 466
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "authoring-v3-09::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ đề cập đến công tác điều tra, giải quyết tai nạn giao thông và vi phạm hành chính, không chứa thông tin về xử lý đấu giá biển số xe ô tô.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không có thông tin về việc xử lý đối với trường hợp đã được cấp quyết định xác nhận biển số trúng đấu giá theo Nghị định 39/2023/NĐ-CP."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không có thông tin về việc xử lý đối với trường hợp chưa được cấp quyết định xác nhận biển số trúng đấu giá theo Nghị định 39/2023/NĐ-CP và Luật Trật tự, an toàn giao thông đường bộ 2024."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

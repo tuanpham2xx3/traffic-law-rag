@@ -1,0 +1,49 @@
+{
+  "id": "amendment-wave-018::historical-rejudge::1",
+  "query_id": "amendment-wave-018",
+  "query": "Chỉ theo điểm a khoản 2 Điều 14 Thông tư 12/2025/TT-BXD, cụm trục kép có khoảng cách hai tâm trục dưới 1,0 mét có tải trọng tối đa bao nhiêu?",
+  "required_facts": [
+    "tải trọng cụm trục xe ≤ 11 tấn"
+  ],
+  "packet_sha256": "697a5b90bcaf2fee063d18bd43aadd8db903ba808ec9a19d74c9703b0bcadf3f",
+  "fact_revision_sha256": "04437ea73a262639b019769933b13b2dd0fa57abf27f0d92dc1eec2dc68911b6",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-502-36026643c1f3bb49.request.json": "5d6af003b3e298ff89150e478b3d57c27785c267c05c561c2244608164f06628",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-502-36026643c1f3bb49.json": "a3709c13844ddb8a38993c4b5f04e209e3e8d949f2efdce7a73df781b85fe6bd",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-502-36026643c1f3bb49.wire.json": "d2281780f22fbf9e0825f0b46810691eb8cd459c1b0483d2b81c2c1ad751edd0"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4498,
+    "completion_tokens": 432,
+    "total_tokens": 4930,
+    "completion_tokens_details": {
+      "reasoning_tokens": 928
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-wave-018::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về chiều dài xếp hàng hóa cho phép trên phương tiện giao thông cơ giới đường bộ (sửa đổi Điều 17), hoàn toàn không liên quan đến tải trọng cụm trục kép theo Điều 14.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không có thông tin về tải trọng cụm trục xe ≤ 11 tấn."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

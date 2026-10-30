@@ -1,0 +1,56 @@
+{
+  "id": "authoring-v3-03::historical-rejudge::1",
+  "query_id": "authoring-v3-03",
+  "query": "chuyển tiền đấu giá sai nên ko đủ điều kiện tham gia thì bao lâu được hoàn, cần nộp giấy tờ gì?",
+  "required_facts": [
+    "Tổ chức hành nghề đấu giá hoàn lại khoản thanh toán trong 03 ngày làm việc kể từ khi nhận đủ hồ sơ.",
+    "Hồ sơ gồm bản chính đơn đề nghị hoàn tiền và hình ảnh chứng minh giao dịch."
+  ],
+  "packet_sha256": "9a0ba151a3e94bc9a389c67f4509d9f91fbc0f6cdd6595fc1dc71dff3952bbef",
+  "fact_revision_sha256": "a299d69e35bfd38c71f004e9b90e1a1debfa4341d963278d8b0cb55b801376ad",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-509-5d2ede42db64d05c.request.json": "b0aa531350fb41c772e767c3114649f979afe56bda6ae6ba94c7a7f55da230cd",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-509-5d2ede42db64d05c.json": "e264a9478d830b52effe5bfd978b66aee63e11526b35c90a6f2a120a678aa613",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-509-5d2ede42db64d05c.wire.json": "f7a87c97adfb9a62c36844f00d90b995e9d963e78e073668e79a60308d939f2c"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 3953,
+    "completion_tokens": 558,
+    "total_tokens": 4511,
+    "completion_tokens_details": {
+      "reasoning_tokens": 682
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "authoring-v3-03::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về ngày có hiệu lực thi hành của Nghị định, không chứa thông tin về thời hạn hoàn tiền đấu giá hay giấy tờ cần nộp khi nộp sai tiền.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không nhắc đến thời hạn 03 ngày làm việc để tổ chức hành nghề đấu giá hoàn tiền."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến thành phần hồ sơ xin hoàn tiền (đơn đề nghị hoàn tiền và hình ảnh chứng minh giao dịch)."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

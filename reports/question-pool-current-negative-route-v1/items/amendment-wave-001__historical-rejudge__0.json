@@ -1,0 +1,49 @@
+{
+  "id": "amendment-wave-001::historical-rejudge::0",
+  "query_id": "amendment-wave-001",
+  "query": "Theo phần sửa đổi tại Điều 8 Thông tư 17/2026/TT-BXD, khi từ chối cấp lại chứng chỉ, người đứng đầu cơ sở bồi dưỡng hoặc Sở Xây dựng phải phản hồi thế nào?",
+  "required_facts": [
+    "trường hợp không cấp lại chứng chỉ thì phải trả lời bằng văn bản và nêu rõ lý do"
+  ],
+  "packet_sha256": "cafbb2b39f517fdc5e205b8c9655bb34c82c958d2512110f1b23b3b9ac34d8d1",
+  "fact_revision_sha256": "9ddd5ae54eff9fbbe9d2e7875067419a3f954bede63a2943729766c14d7a92e4",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-482-0a0d1463144782ef.request.json": "dbe8d226c607d82f2b181468cfc2912c0ae2a62da7e62d3d53043e8c711cf534",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-482-0a0d1463144782ef.json": "675496390542873373e695d12bb7f43c94c65f34041fcf455d93f1d6059954f6",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-482-0a0d1463144782ef.wire.json": "8ef659be549e362146664783bf975a6dd6ebfc6e349d1f09bbfd1a59942ebe7e"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 3935,
+    "completion_tokens": 440,
+    "total_tokens": 4375,
+    "completion_tokens_details": {
+      "reasoning_tokens": 615
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-wave-001::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về việc chấm dứt hợp đồng bảo hiểm khi chuyển quyền sở hữu xe cơ giới, hoàn toàn không liên quan đến việc từ chối cấp lại chứng chỉ hay việc cơ sở bồi dưỡng/Sở Xây dựng phản hồi bằng văn bản.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không chứa thông tin về việc trả lời bằng văn bản và nêu rõ lý do khi không cấp lại chứng chỉ."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

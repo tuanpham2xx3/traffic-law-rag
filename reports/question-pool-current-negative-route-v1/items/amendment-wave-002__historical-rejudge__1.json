@@ -1,0 +1,49 @@
+{
+  "id": "amendment-wave-002::historical-rejudge::1",
+  "query_id": "amendment-wave-002",
+  "query": "Theo đoạn sửa đổi tại Điều 16 Nghị định 218/2026/NĐ-CP, thời hạn gia hạn lưu hành cho phương tiện các nước thực hiện Hiệp định GMS là bao lâu kể từ khi đủ hồ sơ hợp lệ?",
+  "required_facts": [
+    "Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định"
+  ],
+  "packet_sha256": "11a19e30245a614e7febaf0326e71ed4e7362a933e9d13844936372ff07c1ca3",
+  "fact_revision_sha256": "23f8c8f6e4d67cbba05a2e6007f3a64722505e93215a1090165307d6f8983cb6",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-483-c2e0952fe826df5d.request.json": "04b24206537f0366d38a27b01de2ffd6c0829012afa7b0391bb25c15f7553763",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-483-c2e0952fe826df5d.json": "a2efc9c97f7dbd4f40c168e36b65cbf67c5ef18197b55b7b5bb14f577b7f71e1",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-483-c2e0952fe826df5d.wire.json": "8f77ebd7f647548a627668b351c38a4d28908788da9c27b8d9c46e90da7bc5cd"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4082,
+    "completion_tokens": 501,
+    "total_tokens": 4583,
+    "completion_tokens_details": {
+      "reasoning_tokens": 690
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-wave-002::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn bản quy định trách nhiệm của cơ sở đào tạo lái xe khi bị thu hồi giấy phép, hoàn toàn không liên quan đến thời hạn gia hạn lưu hành phương tiện theo Hiệp định GMS.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích chỉ đề cập đến thời hạn 10 ngày xử lý khi thu hồi giấy phép đào tạo lái xe, không hỗ trợ thông tin về thời hạn 01 ngày làm việc gia hạn lưu hành phương tiện GMS."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

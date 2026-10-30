@@ -1,0 +1,49 @@
+{
+  "id": "amendment-question-010::historical-rejudge::0",
+  "query_id": "amendment-question-010",
+  "query": "Điểm a khoản 2 Điều 28 Nghị định 184/2025/NĐ-CP nêu trường hợp ngoại lệ nào đối với mốc hết hiệu lực Điều 2 vào ngày 01/3/2027? Chỉ hỏi ngoại lệ tại điểm a.",
+  "required_facts": [
+    "Bộ Công an báo cáo Chính phủ đề xuất và được Quốc hội quyết định kéo dài thời gian áp dụng Điều này."
+  ],
+  "packet_sha256": "413e37dfa2924bd02c0d6130289a3b53f0ab0cd3cbae3ebd87411afeaabd9d34",
+  "fact_revision_sha256": "2286a50331eab9f70e54eeeafba268ec19e2521f00b441af0ae3778801f2c59d",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-480-beb0f0c44a6009a7.request.json": "f334f8f7a7ef6f1cd9d98e1d72c714da994dd7517e69fb74d83fc84822f5a142",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-480-beb0f0c44a6009a7.json": "0cded9f44bfab7e3fbbaa666783fda4f8f4d82ae89514da7a3eeb9f738930bd7",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-480-beb0f0c44a6009a7.wire.json": "fc61f92ccd3f91948ae99c1208c1ac676055627128860f14e8b1e17a373c81e0"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4297,
+    "completion_tokens": 506,
+    "total_tokens": 4803,
+    "completion_tokens_details": {
+      "reasoning_tokens": 765
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-question-010::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn bản chỉ đề cập đến thời điểm có hiệu lực từ ngày 01/7/2027 của quy định xây dựng Cơ sở dữ liệu về xe cơ giới nước ngoài và đơn vị kinh doanh vận tải tại khoản 2 Điều 2 của một nghị định khác, hoàn toàn không chứa thông tin về trường hợp ngoại lệ liên quan đến Bộ Công an báo cáo Chính phủ hay Quốc hội quyết định kéo dài thời gian áp dụng.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến việc Bộ Công an báo cáo Chính phủ hay Quốc hội quyết định kéo dài thời gian áp dụng Điều này."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "authoring-wave-01::historical-rejudge::1",
+  "query_id": "authoring-wave-01",
+  "query": "Quy chế đấu giá và danh sách biển số phải được công khai, niêm yết trước phiên đấu giá ít nhất bao lâu?",
+  "required_facts": [
+    "Quy chế đấu giá và danh sách biển số phải được công khai, niêm yết ít nhất 30 ngày trước ngày tổ chức phiên đấu giá."
+  ],
+  "packet_sha256": "ce010df9635f192b64c1ca49fba650e0f8f6fd95368c1cab8fc3b84aebe3a475",
+  "fact_revision_sha256": "398fc2764f3f30ad54253f8a10f34d271826a28da00e567a57141d29ab0ec5c1",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-517-0aafbbe159d911bb.request.json": "5b14a8d8e5c03708bdfd2b88940fd40a25b969555ca611dbe7423c17c69f8b31",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-517-0aafbbe159d911bb.json": "4a3c618a488a230d1bb3d1a8cafc0eae23b515b3eaf733def065a88d2d4229ba",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-517-0aafbbe159d911bb.wire.json": "2d8d4681d9d6ba8fe4886decb2e20d20ae9ec7caa5c3c6b605e986a0acb57bad"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4245,
+    "completion_tokens": 446,
+    "total_tokens": 4691,
+    "completion_tokens_details": {
+      "reasoning_tokens": 869
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "authoring-wave-01::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn chỉ đề cập đến công tác điều tra, xử lý vi phạm trật tự an toàn giao thông và ùn tắc, hoàn toàn không có thông tin về thời hạn niêm yết, công khai quy chế đấu giá và danh sách biển số.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn không chứa thông tin quy định thời hạn công khai, niêm yết quy chế đấu giá và danh sách biển số trước ngày tổ chức phiên đấu giá."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

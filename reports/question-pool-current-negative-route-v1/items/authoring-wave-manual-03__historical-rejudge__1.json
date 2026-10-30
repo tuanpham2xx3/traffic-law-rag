@@ -1,0 +1,56 @@
+{
+  "id": "authoring-wave-manual-03::historical-rejudge::1",
+  "query_id": "authoring-wave-manual-03",
+  "query": "kế hoạch đấu giá biển số phải đăng ở đâu và trong bao lâu sau khi duyệt?",
+  "required_facts": [
+    "Kế hoạch phải công khai trên Cổng thông tin Bộ Công an và Trang thông tin Cục Cảnh sát giao thông có đường dẫn tới trang đấu giá trực tuyến.",
+    "Thời hạn công khai là 05 ngày làm việc kể từ ngày phê duyệt."
+  ],
+  "packet_sha256": "91ff13a50d3b7ffa9f0f6e80377dd75d1dcb4cf9ad3ac057321b1d54ac315088",
+  "fact_revision_sha256": "4a0d22362e4c4d8cf4eb3aa350ce6f0257937cbf3c3ce5331145c5489987be82",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-527-b5230edd1bf9c631.request.json": "99ae38843bbaba3a2b42fa5f63957e063c8e7b96b3c454017a939d79e9ede840",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-527-b5230edd1bf9c631.json": "62b0d3d22e54b4c9a2a581e7f6fc97aad9dc586dcc69f8f1caed0002d958a414",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-527-b5230edd1bf9c631.wire.json": "0a5f1c30bac91d1a2bd4a4cc84dddbaf4f6a3af5446a64cb79e68a4b812962ce"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4367,
+    "completion_tokens": 537,
+    "total_tokens": 4904,
+    "completion_tokens_details": {
+      "reasoning_tokens": 968
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "authoring-wave-manual-03::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về hiệu lực thi hành của Nghị định kể từ ngày 01/01/2025, hoàn toàn không chứa thông tin về địa điểm đăng tải và thời hạn công khai kế hoạch đấu giá biển số.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến việc kế hoạch đấu giá phải công khai trên Cổng thông tin Bộ Công an hay Trang thông tin Cục Cảnh sát giao thông."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến thời hạn công khai là 05 ngày làm việc kể từ ngày phê duyệt."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

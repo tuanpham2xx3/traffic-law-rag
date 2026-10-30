@@ -1,0 +1,49 @@
+{
+  "id": "amendment-question-001::historical-rejudge::0",
+  "query_id": "amendment-question-001",
+  "query": "Theo đoạn sửa đổi tại Nghị định 218/2026/NĐ-CP, nếu phương tiện không thuộc sở hữu của tổ chức, cá nhân thì phải xuất trình giấy tờ gì?",
+  "required_facts": [
+    "Phải xuất trình bản sao hoặc bản sao điện tử hợp đồng thuê phương tiện."
+  ],
+  "packet_sha256": "aca32d0bdaa595767f47727556744107fd56d3b9d7fe1caf892bba62856334a6",
+  "fact_revision_sha256": "fa8a5f30e2a748fd2cdd59c3bfc50069ede5b6276b608a984a0b2fb4d3f449a4",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-472-4a18d9d219624e6a.request.json": "6cfb5000ad7ec2c9faf666fcf4552cbd92da7d30c086236b3e8a5919be2e0172",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-472-4a18d9d219624e6a.json": "5e40cb67dd1474363edb0a148a149a752ddc24365748222e860f02b90e5c125f",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-472-4a18d9d219624e6a.wire.json": "19c0361e21be8633aead1565da36c766bf1000e7bd0349f9850b0b7f17c638dc"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4169,
+    "completion_tokens": 413,
+    "total_tokens": 4582,
+    "completion_tokens_details": {
+      "reasoning_tokens": 754
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-question-001::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về giấy phép liên vận thực hiện hoạt động vận tải đường bộ quốc tế, không chứa thông tin về giấy tờ cần xuất trình khi phương tiện không thuộc sở hữu của tổ chức, cá nhân.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn không đề cập đến việc xuất trình bản sao hoặc bản sao điện tử hợp đồng thuê phương tiện."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

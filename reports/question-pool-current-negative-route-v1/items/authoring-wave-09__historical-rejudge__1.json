@@ -1,0 +1,49 @@
+{
+  "id": "authoring-wave-09::historical-rejudge::1",
+  "query_id": "authoring-wave-09",
+  "query": "Khi nào việc người trúng đấu giá qua đời làm kết quả đấu giá biển số bị hủy?",
+  "required_facts": [
+    "Kết quả bị hủy nếu người trúng đấu giá chết trong 30 ngày từ thông báo kết quả và chưa được cấp quyết định xác nhận biển số trúng đấu giá."
+  ],
+  "packet_sha256": "ef6dcb208600cab102111e88ac07eee1526f8b128870c90126dd1dda5eca78f7",
+  "fact_revision_sha256": "0d875df7b8310144d5970f9d51c72ab45940ecffbc6145dd8ed1f6f7a71c03f0",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-524-ac16e667199bc3a9.request.json": "d4c88d20accf5557226859c16dacc21169ea718ab85ff9f2b190f5b15da1d922",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-524-ac16e667199bc3a9.json": "65cb701def89175279684b75e9032e7774e7c17dd5f34a9f71c29d14ffaca88c",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-524-ac16e667199bc3a9.wire.json": "1b9bc8159d2aa68d2895fe78e43c1f18e7c1544ea46d0ace50ed37275903699f"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4218,
+    "completion_tokens": 500,
+    "total_tokens": 4718,
+    "completion_tokens_details": {
+      "reasoning_tokens": 875
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "authoring-wave-09::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về mức chi bồi dưỡng làm thêm giờ cho cán bộ tham gia bảo đảm trật tự, an toàn giao thông, không liên quan đến việc hủy kết quả đấu giá biển số xe khi người trúng đấu giá qua đời.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không có thông tin về việc hủy kết quả đấu giá khi người trúng đấu giá chết trong vòng 30 ngày."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

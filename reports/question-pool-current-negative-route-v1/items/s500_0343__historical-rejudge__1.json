@@ -1,0 +1,49 @@
+{
+  "id": "s500_0343::historical-rejudge::1",
+  "query_id": "s500_0343",
+  "query": "Ai có thẩm quyền quy định về cơ sở đào tạo, tổ chức đào tạo lái xe cho lực lượng quân đội, công an làm nhiệm vụ quốc phòng, an ninh?",
+  "required_facts": [
+    "Thẩm quyền quy định thuộc về Bộ trưởng Bộ Quốc phòng và Bộ trưởng Bộ Công an"
+  ],
+  "packet_sha256": "434eebcaefea248633abe5d3005c95acfc975e347a3ea3d2e050a63dc0c14231",
+  "fact_revision_sha256": "54a407b78b0bd607a993e2bf33e588dc8128ea5dc7da83b11adc7928f181482b",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-533-980566192d06e519.request.json": "0f394cfaac88a872d021e538a54ed9c8e8d5cfbbb6c32012d0c477cc616f7718",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-533-980566192d06e519.json": "4a43daa63a5ece776ef520e24ee20eda15983bf83fce083924c11ed42ec1ce12",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-533-980566192d06e519.wire.json": "6ab3ea3c0ebd53bfc6c14cba39c3c17cf3ee45312e14056db7a06e7963bdb08d"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4172,
+    "completion_tokens": 443,
+    "total_tokens": 4615,
+    "completion_tokens_details": {
+      "reasoning_tokens": 813
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "s500_0343::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn bản chỉ đề cập đến chi phí phát sinh khi kiểm định xe cơ giới, xe máy chuyên dùng ngoài cơ sở đăng kiểm, hoàn toàn không có thông tin về thẩm quyền quy định cơ sở đào tạo lái xe cho lực lượng quân đội, công an.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn bản không đề cập đến thẩm quyền của Bộ trưởng Bộ Quốc phòng hay Bộ trưởng Bộ Công an trong đào tạo lái xe."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

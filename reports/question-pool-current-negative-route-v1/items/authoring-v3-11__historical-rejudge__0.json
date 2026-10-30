@@ -1,0 +1,56 @@
+{
+  "id": "authoring-v3-11::historical-rejudge::0",
+  "query_id": "authoring-v3-11",
+  "query": "tiền đấu giá thu tháng trước chậm nhất ngày nào phải kê khai nộp thuế, ai làm và quyết toán theo kỳ gì?",
+  "required_facts": [
+    "Chậm nhất ngày 20 hằng tháng, Bộ Công an hoặc cơ quan được giao phải kê khai, nộp tiền bán đấu giá tháng trước với cơ quan thuế.",
+    "Tiền bán đấu giá được quyết toán theo năm."
+  ],
+  "packet_sha256": "01db11eddc122db611ec8a12e705619880853621270fd849b4cb9d55029ac731",
+  "fact_revision_sha256": "78fc8230296d80feb1b3e3f57035827cd4fc0fb625926c997e493b046a665cee",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-515-5316a676c288882e.request.json": "8acdf6a581f27e6441daf694df791a5d1ad63619ac868b1eea83059106d0d681",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-515-5316a676c288882e.json": "c1d764cb2a4692424772a39f2f9595223b93f3886b01e36e5496a264e7ec788e",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-515-5316a676c288882e.wire.json": "63b8022c9b863d47708c7ca187f987974b0bbd9e6d1dda0ab921df15f4190fc5"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 3826,
+    "completion_tokens": 558,
+    "total_tokens": 4384,
+    "completion_tokens_details": {
+      "reasoning_tokens": 550
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "authoring-v3-11::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn bản chỉ đề cập đến việc thăm hỏi, hỗ trợ nạn nhân tai nạn giao thông và gia đình nạn nhân, hoàn toàn không có thông tin về việc kê khai, nộp thuế hay quyết toán tiền đấu giá.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến thời hạn ngày 20 hằng tháng, cơ quan kê khai nộp tiền bán đấu giá (Bộ Công an) hay cơ quan thuế."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến việc quyết toán tiền bán đấu giá theo năm."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

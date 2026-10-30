@@ -1,0 +1,49 @@
+{
+  "id": "s500_0289::historical-rejudge::1",
+  "query_id": "s500_0289",
+  "query": "Người thuê vận tải hàng hóa bằng xe ô tô có nghĩa vụ cung cấp giấy tờ hợp pháp về hàng hóa cho người kinh doanh vận tải vào thời điểm nào?",
+  "required_facts": [
+    "Người thuê vận tải hàng hóa bằng xe ô tô phải có đầy đủ giấy tờ hợp pháp về hàng hóa và cung cấp cho người kinh doanh vận tải trước khi thực hiện vận chuyển."
+  ],
+  "packet_sha256": "7f83c738128fd61b6dfb77e564791512e913953d250a13ccfb067621fdf5f846",
+  "fact_revision_sha256": "25e18dd785a7eec053cf7a2e1de919ca21f5895356a43f814bdcb453000b40c6",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-531-85f46e5605ed9f36.request.json": "4a6250f43cd1a624785c7c586253e4b7ce90c6e5c52eb0589fa22bc3f0f0054a",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-531-85f46e5605ed9f36.json": "c54e6e9779a497d57c22d6a7c4c28b47804d89f6414cef03288c7bcc7068c8d6",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-531-85f46e5605ed9f36.wire.json": "2a0db9c3959e8213701cfd2e0e87a1ccaf3a91dcb94ed914585bc6ec61c7b934"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4134,
+    "completion_tokens": 536,
+    "total_tokens": 4670,
+    "completion_tokens_details": {
+      "reasoning_tokens": 720
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "s500_0289::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về trách nhiệm của người lái xe ô tô khi chở hàng rời, vật liệu xây dựng, phế thải (che đậy kín, chiều cao tối đa), không đề cập đến nghĩa vụ hoặc thời điểm cung cấp giấy tờ hợp pháp về hàng hóa của người thuê vận tải.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích hoàn toàn không đề cập đến nghĩa vụ và thời điểm cung cấp giấy tờ hợp pháp về hàng hóa của người thuê vận tải."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

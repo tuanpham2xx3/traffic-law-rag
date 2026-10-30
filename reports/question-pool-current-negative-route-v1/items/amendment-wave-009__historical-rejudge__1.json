@@ -1,0 +1,56 @@
+{
+  "id": "amendment-wave-009::historical-rejudge::1",
+  "query_id": "amendment-wave-009",
+  "query": "Theo điểm a khoản 3 Điều 21 Thông tư 12/2025/TT-BCA, người nộp hồ sơ trực tiếp phải chụp ảnh ở đâu và hoàn thành lệ phí lúc nào?",
+  "required_facts": [
+    "Cá nhân chụp ảnh trực tiếp tại nơi tiếp nhận hồ sơ.",
+    "Cá nhân phải hoàn thành nghĩa vụ nộp lệ phí khi được tiếp nhận hồ sơ."
+  ],
+  "packet_sha256": "60b71b4428adb9f4f1ddd2ff85864af57a6398fbc0765bb704e1a3aaae6247cd",
+  "fact_revision_sha256": "93150beb728c11e7b07c4d3241d0bcb8a3dc3f6456a1e935ff85251ddf012a40",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-490-b9c48038f2d8b72e.request.json": "51efe2a944526c5d4d5a3c410506e47a232c690a00351dc62902c35bcdf582ca",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-490-b9c48038f2d8b72e.json": "75b614e902bbec946c62814c6e3d2c70df8284d07f5aee0071b1915005c25154",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-490-b9c48038f2d8b72e.wire.json": "809bd1f6c5d027a37afa0dafb4fbef3b76d2fda39166e3a68ad53bc44abe9164"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4625,
+    "completion_tokens": 506,
+    "total_tokens": 5131,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1019
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-wave-009::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích đề cập đến trình tự, thủ tục nộp hồ sơ của đơn vị kinh doanh vận tải lên cơ quan có thẩm quyền, hoàn toàn không có thông tin về việc cá nhân chụp ảnh trực tiếp ở đâu hay thời điểm hoàn thành nghĩa vụ nộp lệ phí theo Thông tư 12/2025/TT-BCA.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Không có thông tin về việc cá nhân chụp ảnh trực tiếp tại nơi tiếp nhận hồ sơ."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Không có thông tin về thời điểm hoàn thành nghĩa vụ nộp lệ phí khi tiếp nhận hồ sơ."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

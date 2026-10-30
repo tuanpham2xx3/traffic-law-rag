@@ -1,0 +1,49 @@
+{
+  "id": "amendment-wave-005::historical-rejudge::1",
+  "query_id": "amendment-wave-005",
+  "query": "Theo nội dung sửa đổi khoản 2 Điều 17 tại Thông tư 19/2026/TT-BXD, riêng giới hạn chiều dài hàng so với chiều dài toàn bộ xe là bao nhiêu lần? Chỉ hỏi tỷ lệ này, không hỏi các giới hạn khác.",
+  "required_facts": [
+    "không được lớn hơn 1,1 lần chiều dài toàn bộ của xe"
+  ],
+  "packet_sha256": "fb0f8c086f67dfbefc4a1000106eaad041d443a7d94bcb45ccd01c6b2deb1f94",
+  "fact_revision_sha256": "a64384cedb0828728c759eb384d429a1c72a73279aaae1b163fd5880c65770a8",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-486-8b22b6cbb333359e.request.json": "a6ce22e5276634978be60e3244ff9b34ee81509cda0bef151fc6decd8ef68812",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-486-8b22b6cbb333359e.json": "79779905fafb02c750c7f2d08076855b27609b0e255429b0b1340e5eca6cd3db",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-486-8b22b6cbb333359e.wire.json": "9f344e85578336a7ebe1cdbea884c4e124e41937d4673f1bbd75fd885b500de2"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4015,
+    "completion_tokens": 424,
+    "total_tokens": 4439,
+    "completion_tokens_details": {
+      "reasoning_tokens": 592
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-wave-005::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn bản quy định về tải trọng của cụm trục kép phụ thuộc vào khoảng cách hai tâm trục, hoàn toàn không liên quan đến giới hạn chiều dài xếp hàng hóa trên xe.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích chỉ nói về tải trọng trục xe cụm trục kép, không chứa thông tin về tỷ lệ chiều dài hàng hóa so với chiều dài xe."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "amendment-wave-022::historical-rejudge::1",
+  "query_id": "amendment-wave-022",
+  "query": "Theo đoạn sửa đổi tại Điều 31 Nghị định 218/2026/NĐ-CP, giấy phép nào phải được trả lại sau khi gia hạn thời gian lưu hành cho phương tiện Campuchia?",
+  "required_facts": [
+    "trả lại Giấy phép liên vận giữa Campuchia và Việt Nam"
+  ],
+  "packet_sha256": "e578cddf06e41f22a8e4f53d0d49a1fb085d7e96df46c4c8df7aa6dcff8d494c",
+  "fact_revision_sha256": "34df181bc9c6a1a200da8c4dedad05331e09610c36d9a1915f10ea84aadcad20",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-506-78ac0265b661b2d5.request.json": "adc2f2e952e5c39ec2f188f7672276b51b4d1718df42642a50827909e161c0d2",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-506-78ac0265b661b2d5.json": "e3d333eaf8f73f8874d6c4b3502461514e8747db092e697f45938f4b349e6075",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-506-78ac0265b661b2d5.wire.json": "eaf6a2c14757e66a2a3b762cf155e190198aa55fdcbbb1318976c57e3f5ed4d7"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4268,
+    "completion_tokens": 484,
+    "total_tokens": 4752,
+    "completion_tokens_details": {
+      "reasoning_tokens": 845
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-wave-022::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về phương tiện của Trung Quốc và việc trả lại Giấy phép vận tải đường bộ quốc tế giữa Việt Nam và Trung Quốc, không liên quan đến phương tiện Campuchia hay Giấy phép liên vận giữa Campuchia và Việt Nam.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích chỉ nói về việc trả lại Giấy phép vận tải đường bộ quốc tế giữa Việt Nam và Trung Quốc cho phương tiện của Trung Quốc, hoàn toàn không hỗ trợ thông tin về Giấy phép liên vận giữa Campuchia và Việt Nam."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "gate": "STOP_NOT_MET_PROVIDER_LATENCY",
+  "scope": "613 extracted Silver facts /555 local bodies /92 already eligible families only; not whole-corpus denominator",
+  "unit_counts": {
+    "supported": 13,
+    "unreviewed_blocked": 600
+  },
+  "body_counts": {
+    "complete_local": 9,
+    "unreviewed_blocked": 546
+  },
+  "verified_semantic_units": 13,
+  "verified_local_bodies": 9,
+  "unassessed_units": 600,
+  "unassessed_bodies": 546,
+  "all613_semantically_certified": false,
+  "denominator": null,
+  "whole_corpus_denominator_verified": false,
+  "failed_provider_attempts": [
+    {
+      "raw": "reports\\question-pool-semantic-review-v1\\coverage-semantic-risk-v1\\raw\\api-487-a76f538ef5ecfeb8.json",
+      "sha256": "dfc4e65056220262f6a6a6b86bc2f170f5b91440c7f3d01cd4d8aac9e6347a4f",
+      "seconds": 90.16,
+      "timeout_seconds": 90,
+      "error": "model_route_unverified",
+      "wire_present": false,
+      "reservation_retained": true
+    },
+    {
+      "raw": "reports\\question-pool-semantic-review-v1\\coverage-semantic-risk-v2\\raw\\api-497-ba8c2ebfcb80fa9e.json",
+      "sha256": "9b8b3ee550a10b03dbdc9ef8ca68faa2d66c7da7f66d7692a14bb722dc28b5d8",
+      "seconds": 90.12,
+      "timeout_seconds": 90,
+      "error": "model_route_unverified",
+      "wire_present": false,
+      "reservation_retained": true
+    }
+  ],
+  "source40_effectively_excluded": true,
+  "coverage_all_dataset_excluded": true,
+  "train_admitted": false,
+  "provider_latency_is_quota_evidence": false,
+  "next_locked_action": "No coverage denominator or TRAIN promotion. Need a new preflight/review execution revision with reliable provider completion and exact semantic dispositions; all currently unassessed units stay excluded."
+}

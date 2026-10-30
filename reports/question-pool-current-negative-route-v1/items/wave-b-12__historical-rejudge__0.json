@@ -1,0 +1,49 @@
+{
+  "id": "wave-b-12::historical-rejudge::0",
+  "query_id": "wave-b-12",
+  "query": "ai hướng dẫn quản lý sử dụng tiền phạt giao thông và đấu giá biển số trong Công an nhân dân?",
+  "required_facts": [
+    "Bộ Công an hướng dẫn và tổ chức quản lý, sử dụng các khoản kinh phí này trong Công an nhân dân."
+  ],
+  "packet_sha256": "d6c25d0ec7b77337904f2a9083bf817a04c5aaf577154bf32b9b7d346a11a3cb",
+  "fact_revision_sha256": "fcab34231b580e55948993a355e08e398440fbfb7acaf4d6288e5e3a4360714a",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-547-cfe72125cfa12f4e.request.json": "d6f5ef042cf3a25b93ee0b0e7f92633e39ad98bda451fe707130247997b5f381",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-547-cfe72125cfa12f4e.json": "01493842ef20d98f0ce8cfddf8afe02e885e6ab19e49be7dcda0714ae71d355f",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-547-cfe72125cfa12f4e.wire.json": "fb4838def8ef6c432a34e96990574279f5a58b5908556a5c5a0fb685e38a3159"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 3799,
+    "completion_tokens": 451,
+    "total_tokens": 4250,
+    "completion_tokens_details": {
+      "reasoning_tokens": 574
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "wave-b-12::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ đề cập đến phương thức trả giá lên trong đấu giá, hoàn toàn không có thông tin về cơ quan hướng dẫn quản lý và sử dụng tiền phạt giao thông hay tiền đấu giá biển số xe.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không nhắc đến Bộ Công an hay việc hướng dẫn, quản lý, sử dụng tiền phạt giao thông và đấu giá biển số."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

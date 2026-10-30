@@ -1,0 +1,56 @@
+{
+  "id": "authoring-wave-11::historical-rejudge::0",
+  "query_id": "authoring-wave-11",
+  "query": "bị bất khả kháng chưa đăng ký được xe gắn biển trúng đấu giá thì xin gia hạn kiểu gì, gửi giấy tờ qua đâu?",
+  "required_facts": [
+    "Người trúng đấu giá phải gửi đơn đề nghị gia hạn qua Hệ thống quản lý đấu giá biển số xe của Bộ Công an.",
+    "Bản chính tài liệu chứng minh được gửi về Bộ Công an qua Cục Cảnh sát giao thông."
+  ],
+  "packet_sha256": "c013be61c1c9fe3f320d0b03e9b00e0ff3ac8a54c952971c190e78955e5b8fe1",
+  "fact_revision_sha256": "ed5b6a09c6f737b20318c40576b6cdfe21f6d2ee7e94d6f3d8242523389f31e7",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-524-ac16e667199bc3a9.request.json": "d4c88d20accf5557226859c16dacc21169ea718ab85ff9f2b190f5b15da1d922",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-524-ac16e667199bc3a9.json": "65cb701def89175279684b75e9032e7774e7c17dd5f34a9f71c29d14ffaca88c",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-524-ac16e667199bc3a9.wire.json": "1b9bc8159d2aa68d2895fe78e43c1f18e7c1544ea46d0ace50ed37275903699f"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4218,
+    "completion_tokens": 500,
+    "total_tokens": 4718,
+    "completion_tokens_details": {
+      "reasoning_tokens": 875
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "authoring-wave-11::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ nêu phương thức đấu giá là trả giá lên, hoàn toàn không có thông tin về thủ tục xin gia hạn thời hạn đăng ký xe do bất khả kháng hay cơ quan, hệ thống tiếp nhận giấy tờ.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến việc gửi đơn đề nghị gia hạn qua Hệ thống quản lý đấu giá biển số xe của Bộ Công an."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến việc gửi bản chính tài liệu chứng minh về Bộ Công an qua Cục Cảnh sát giao thông."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

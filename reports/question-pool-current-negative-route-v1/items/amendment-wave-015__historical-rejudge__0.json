@@ -1,0 +1,49 @@
+{
+  "id": "amendment-wave-015::historical-rejudge::0",
+  "query_id": "amendment-wave-015",
+  "query": "Theo khoản 2 Điều 13 Nghị định 151/2024/NĐ-CP, thông tin trong cơ sở dữ liệu do cơ quan trực tiếp quản lý phải đồng bộ với cơ sở dữ liệu nào?",
+  "required_facts": [
+    "đồng bộ với Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ"
+  ],
+  "packet_sha256": "4d046bd7156b381ca0e2d11ad2dd1f5be03322be3746f52cc06fba21d0b9c96b",
+  "fact_revision_sha256": "0f4580bbbddd845bffb74f8033a4b8952fc106fb38027fec878e86a7a9baabdd",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-498-674def63e8d14ab7.request.json": "f18accedfceb5a5e1bd2f5a8868b7a504dc91d17539b1a504b14d14092bec186",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-498-674def63e8d14ab7.json": "0ee04fe3987004e2757635702d07774c6c305eb5e7d8014ed21b78a37147ee58",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-498-674def63e8d14ab7.wire.json": "7b05344a1fe9a80ee979a073ab0e6646fcab75103a6a11075df512c49216df28"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4014,
+    "completion_tokens": 458,
+    "total_tokens": 4472,
+    "completion_tokens_details": {
+      "reasoning_tokens": 572
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-wave-015::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về thời hạn, thủ tục gia hạn thời gian lưu hành cho phương tiện của các nước thực hiện Hiệp định GMS, không đề cập đến việc đồng bộ cơ sở dữ liệu với Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn bản hoàn toàn không đề cập đến việc đồng bộ với Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

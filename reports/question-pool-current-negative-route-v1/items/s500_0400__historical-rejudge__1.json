@@ -1,0 +1,49 @@
+{
+  "id": "s500_0400::historical-rejudge::1",
+  "query_id": "s500_0400",
+  "query": "Kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được tích hợp vào chương trình giảng dạy của những cơ sở giáo dục nào?",
+  "required_facts": [
+    "Kiến thức được lồng ghép vào cơ sở giáo dục mầm non, phổ thông và nghề nghiệp"
+  ],
+  "packet_sha256": "8f79c4eb62b4f081f5176ed0d5504a68f16dd929819571267c1e295df757db34",
+  "fact_revision_sha256": "f4d9507ec3366b0644957264fdc71acdddc896d870da4ea991ca6ef82dd29783",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-535-ac60418922c2979c.request.json": "5f316a43c6afb1423ef3bb9686e0cf4f358ef9c7d8103d064a3720454713d40c",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-535-ac60418922c2979c.json": "769c244588fe0663475143718c645f914fe01dc76e12a5bb8e2cd2d79a225797",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-535-ac60418922c2979c.wire.json": "7492fe53b5f21efcda96e0231df4acb8b9ff837e558f96176d433f281b8523e8"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4672,
+    "completion_tokens": 463,
+    "total_tokens": 5135,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1270
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "s500_0400::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về các chi phí chưa bao gồm trong giá dịch vụ kiểm định xe cơ giới, xe máy chuyên dùng, hoàn toàn không liên quan đến cơ sở giáo dục hay chương trình giảng dạy kiến thức pháp luật trật tự an toàn giao thông đường bộ.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn không đề cập đến việc lồng ghép kiến thức vào cơ sở giáo dục mầm non, phổ thông hay nghề nghiệp."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "wave-b-05::historical-rejudge::1",
+  "query_id": "wave-b-05",
+  "query": "Những loại biển số xe nào được đưa ra đấu giá theo quy định này?",
+  "required_facts": [
+    "Biển số ô tô, mô tô và xe gắn máy theo điểm c, d khoản 2 Điều 36 Luật Trật tự, an toàn giao thông đường bộ 2024 được đưa ra đấu giá."
+  ],
+  "packet_sha256": "6cd850a32680114748a5a0dca9175a27e34cb9173ca55237d73b64431f9daf8b",
+  "fact_revision_sha256": "d4b9990cf5d0d0724b89e9e87561904f1632232c025734345ec9fee3d2e4418a",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-542-782e53c0800115a6.request.json": "91888498bdc8b2fb74267f01e9ade5dec5f0d2a9bdfad5dfee10621088a0eeee",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-542-782e53c0800115a6.json": "ab5e0e0d42ee6ba89ee5ea9afa046eee5f11b3f04ce95f2743857cc8cb7916ea",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-542-782e53c0800115a6.wire.json": "566f321a73394d813a92b9c7e39e3fc71b38b1560344dcfd142528e551e80a76"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4149,
+    "completion_tokens": 452,
+    "total_tokens": 4601,
+    "completion_tokens_details": {
+      "reasoning_tokens": 914
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "wave-b-05::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về hiệu lực thi hành của Nghị định kể từ ngày 01 tháng 01 năm 2025, không chứa bất kỳ thông tin nào về các loại biển số xe được đưa ra đấu giá.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến việc loại biển số xe nào được đưa ra đấu giá."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

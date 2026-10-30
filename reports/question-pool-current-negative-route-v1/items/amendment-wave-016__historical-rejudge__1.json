@@ -1,0 +1,49 @@
+{
+  "id": "amendment-wave-016::historical-rejudge::1",
+  "query_id": "amendment-wave-016",
+  "query": "Theo khoản 6 được bổ sung bởi Điều 2 Thông tư 19/2026/TT-BXD, việc xếp hàng trên rơ moóc, sơ mi rơ moóc kéo bởi ô tô không chở công te nơ phải cố định hàng để tránh hiện tượng gì trong vận chuyển?",
+  "required_facts": [
+    "bảo đảm không xê dịch, rơi vãi trong quá trình vận chuyển"
+  ],
+  "packet_sha256": "33e0a3a2bc0d1f9083fc46103769fa0d6a43257e675b3fe22bb96228837447e6",
+  "fact_revision_sha256": "985a8fe6ed2af0558bc663ec7c6d63774fa5821ba6bd478af1b9d862618e6819",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-499-b996c393b605067b.request.json": "6d9612cf15b8d5b578de19cd35b2f3e7f758873a71915239d19b4c1c0390d8bd",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-499-b996c393b605067b.json": "bfbc43201898e5affdc31113fcd8d0bcffabf94b7c31adf047f638e2042fe03b",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-499-b996c393b605067b.wire.json": "2a60f9ccbc876ac1b95736d8ed96f1ae7d791e0c7e0dcd11275de5aba8310cea"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4764,
+    "completion_tokens": 422,
+    "total_tokens": 5186,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1168
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-wave-016::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về khối lượng toàn bộ của tổ hợp xe ô tô kéo rơ moóc, hoàn toàn không liên quan đến quy định cố định hàng hóa để chống xê dịch, rơi vãi.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không có thông tin về việc cố định hàng để bảo đảm không xê dịch, rơi vãi trong quá trình vận chuyển."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

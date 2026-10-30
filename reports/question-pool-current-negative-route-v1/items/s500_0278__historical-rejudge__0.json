@@ -1,0 +1,49 @@
+{
+  "id": "s500_0278::historical-rejudge::0",
+  "query_id": "s500_0278",
+  "query": "co quan nao chu tri long ghep kien thuc phap luat ve trat tu an toan giao thong duong bo vao chuong trinh giang day mam non, pho thong?",
+  "required_facts": [
+    "Bộ Giáo dục và Đào tạo cùng Bộ Lao động, Thương binh và Xã hội chủ trì phối hợp với Bộ Công an và các cơ quan liên quan để tích hợp kiến thức an toàn giao thông vào chương trình giảng dạy."
+  ],
+  "packet_sha256": "a5726269c9156d8979300b88a8d31ab31d4df21dde252716afa9488e2358e75b",
+  "fact_revision_sha256": "d921ace48f91f81fce8187cce090f6b0a2b279ba7b280a00e74982f267973660",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-529-a54c163e2cdf1602.request.json": "201a6d046b076a92cb3d016a4db371b3210c8dc26766bac925c31e02c4e84334",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-529-a54c163e2cdf1602.json": "816ee38f8ee136f25423eb057e93a2b12f3c8b0970555935a1efa772d403a337",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-529-a54c163e2cdf1602.wire.json": "5c7728e804c6519ce46985396b28eea58e00a914069d3e53f1b5217cd458223c"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4230,
+    "completion_tokens": 518,
+    "total_tokens": 4748,
+    "completion_tokens_details": {
+      "reasoning_tokens": 771
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "s500_0278::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn bản quy định về diện tích và yêu cầu đối với khu vực kiểm định khí thải xe mô tô, xe gắn máy tại cơ sở kiểm định khí thải cố định; hoàn toàn không có thông tin về cơ quan chủ trì lồng ghép kiến thức pháp luật giao thông vào chương trình giảng dạy mầm non, phổ thông.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn bản quy định về cơ sở kiểm định khí thải cố định, không đề cập đến việc Bộ Giáo dục và Đào tạo hay bất kỳ cơ quan nào tích hợp kiến thức an toàn giao thông vào chương trình giảng dạy."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "amendment-wave-023::historical-rejudge::0",
+  "query_id": "amendment-wave-023",
+  "query": "Theo điểm a khoản 4 Điều 56 Nghị định 158/2024/NĐ-CP, hồ sơ cần sửa đổi, bổ sung thì cơ quan có thẩm quyền thông báo trong bao lâu kể từ khi nhận?",
+  "required_facts": [
+    "trong thời hạn 01 ngày làm việc kể từ ngày nhận hồ sơ"
+  ],
+  "packet_sha256": "554318e121af2e74de377ced17ed12a279756c3661b1701ee6ff18fd29192cf2",
+  "fact_revision_sha256": "7e152fd91ce67521bce6b530636d24920e880eb7acb0d5837eb68ae8109023f3",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-507-c9cc87edb6a57015.request.json": "e428c6d8fcb5489a7bbe09fa8e409fd8a96ad91fed33894d7711afd6349be3f8",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-507-c9cc87edb6a57015.json": "dfe3ed93ea6e4e4422010dd7fc5d9de508e3f98982d11f00a706361a7dc8d408",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-507-c9cc87edb6a57015.wire.json": "24e5ccf6041d3a2b9114123c12935c352a4f76d6e3161b2373e6a21962e031f3"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4376,
+    "completion_tokens": 491,
+    "total_tokens": 4867,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1001
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-wave-023::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích quy định về thời hạn cấp lại chứng chỉ trong 02 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ, không chứa thông tin về thời hạn thông báo hồ sơ cần sửa đổi, bổ sung là trong 01 ngày làm việc theo điểm a khoản 4 Điều 56 Nghị định 158/2024/NĐ-CP.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn bản không đề cập đến thời hạn 01 ngày làm việc kể từ ngày nhận hồ sơ đối với việc thông báo sửa đổi, bổ sung hồ sơ."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

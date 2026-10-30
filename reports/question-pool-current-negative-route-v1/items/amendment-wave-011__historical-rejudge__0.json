@@ -1,0 +1,49 @@
+{
+  "id": "amendment-wave-011::historical-rejudge::0",
+  "query_id": "amendment-wave-011",
+  "query": "Theo khoản 1 Điều 17 Nghị định 236/2026/NĐ-CP, hồ sơ theo Nghị định 151/2024 đã được tiếp nhận trước ngày nghị định mới có hiệu lực áp dụng quy định tại thời điểm nào?",
+  "required_facts": [
+    "tại thời điểm hồ sơ được tiếp nhận"
+  ],
+  "packet_sha256": "d783049c717ceec7acf531ec9a46e0447676e19cb9affb8c552e93cebd6b453e",
+  "fact_revision_sha256": "91f7750ca0cd3d1e9344b7fe0b3c0b69cc83c9a1673b1e2179da5f3870c487e5",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-493-17d498334f8613db.request.json": "e6b41efbd481f2ad153468ce70c84962259e371d0b0ecc5de38f90d5a5ff43ce",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-493-17d498334f8613db.json": "5efb42267b29b02948cfb207a2db44b31588bd73daf437e675fc1913abd00a1a",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-493-17d498334f8613db.wire.json": "4d19db7ab150988c6bcd62a72b3519b89fa882639b7d8a83d2b5deeabcfe13e1"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4173,
+    "completion_tokens": 434,
+    "total_tokens": 4607,
+    "completion_tokens_details": {
+      "reasoning_tokens": 759
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-wave-011::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn quy định về thời hạn gia hạn thời gian lưu hành cho phương tiện thực hiện Hiệp định GMS, không đề cập đến quy định chuyển tiếp hay thời điểm áp dụng quy định đối với hồ sơ theo Nghị định 151/2024 đã được tiếp nhận.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn không có thông tin về việc áp dụng quy định tại thời điểm hồ sơ được tiếp nhận."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "wave-b-09::historical-rejudge::0",
+  "query_id": "wave-b-09",
+  "query": "Nghị định 176 điều chỉnh những nội dung gì và áp dụng với các nguồn kinh phí nào sau khi nộp ngân sách?",
+  "required_facts": [
+    "Nghị định quy định việc lập dự toán, quản lý, sử dụng, quyết toán, nội dung chi và mức chi cho bảo đảm trật tự, an toàn giao thông.",
+    "Nguồn kinh phí gồm thu từ xử phạt vi phạm trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp ngân sách nhà nước."
+  ],
+  "packet_sha256": "39aedea30308a2f4643e1f48e077330ce1354cf8ee92e7178e3c3ecb5370c50f",
+  "fact_revision_sha256": "86417ce104b899828742f2693e9a732a8b78e326775304c232595b8b1eb212d8",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-544-9b0adcb5e0eb03a0.request.json": "d7dd9c3c1b8c19d0996d4f6022eb47bc8af6100edd9a9edb817e2ed2988065d2",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-544-9b0adcb5e0eb03a0.json": "b1be4100f28cb18bba070b6b097174a23f3d1b5fde1b9c13c0b09bfa87a0627f",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-544-9b0adcb5e0eb03a0.wire.json": "c8495a096c67c0bb2f04e8cb49d54f16c48a5aee40c091c9249ae5ebbd16af7a"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 3761,
+    "completion_tokens": 504,
+    "total_tokens": 4265,
+    "completion_tokens_details": {
+      "reasoning_tokens": 524
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "wave-b-09::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ nêu phương thức đấu giá là phương thức trả giá lên, hoàn toàn không chứa thông tin về phạm vi điều chỉnh của Nghị định 176 hay các nguồn kinh phí áp dụng.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến việc lập dự toán, quản lý, sử dụng, quyết toán, nội dung chi và mức chi cho bảo đảm trật tự, an toàn giao thông."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến nguồn kinh phí từ xử phạt vi phạm hay đấu giá biển số xe sau khi nộp ngân sách nhà nước."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

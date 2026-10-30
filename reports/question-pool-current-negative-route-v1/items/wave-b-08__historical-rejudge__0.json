@@ -1,0 +1,49 @@
+{
+  "id": "wave-b-08::historical-rejudge::0",
+  "query_id": "wave-b-08",
+  "query": "Thông báo lựa chọn tổ chức hành nghề đấu giá tài sản phải đăng trên những cổng nào?",
+  "required_facts": [
+    "Thông báo được đăng trên Cổng Đấu giá tài sản quốc gia và Cổng thông tin điện tử Bộ Công an."
+  ],
+  "packet_sha256": "1477c977f6d852caf9a8d323df5da3924b9071cbcbee0e277750e558237f1c51",
+  "fact_revision_sha256": "3fcaf511006d1c12b37865b0c8da8253d6f07754c56a9f101d44e20284eb75c4",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-543-937d4b7c15d8a6b4.request.json": "663d577a0ae240dd1beddc719a9cb410ce3dac7cc59ef010ebe34a19ae1605b5",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-543-937d4b7c15d8a6b4.json": "d335bb422233f428c3947872987e7d196a7b956712a98c799679488c04595ed7",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-543-937d4b7c15d8a6b4.wire.json": "0c1a3805ba97e4235db947761cb3affa0e3bfb2a9b02fefe0a081b65b7add2a9"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4026,
+    "completion_tokens": 474,
+    "total_tokens": 4500,
+    "completion_tokens_details": {
+      "reasoning_tokens": 696
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "wave-b-08::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về mức chi bồi dưỡng làm thêm giờ cho cán bộ, công chức tham gia bảo đảm trật tự an toàn giao thông, không chứa thông tin về cổng thông tin đăng tải thông báo lựa chọn tổ chức hành nghề đấu giá.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn bản không nhắc tới thông báo lựa chọn tổ chức đấu giá hay Cổng Đấu giá tài sản quốc gia và Cổng thông tin điện tử Bộ Công an."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

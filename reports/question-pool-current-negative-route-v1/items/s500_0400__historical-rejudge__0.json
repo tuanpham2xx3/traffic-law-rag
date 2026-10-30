@@ -1,0 +1,49 @@
+{
+  "id": "s500_0400::historical-rejudge::0",
+  "query_id": "s500_0400",
+  "query": "Kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được tích hợp vào chương trình giảng dạy của những cơ sở giáo dục nào?",
+  "required_facts": [
+    "Kiến thức được lồng ghép vào cơ sở giáo dục mầm non, phổ thông và nghề nghiệp"
+  ],
+  "packet_sha256": "17f3805566420f0fcd3cb6deee6f4e4aafa84d366de9b6df6d879ddb70e565af",
+  "fact_revision_sha256": "f4d9507ec3366b0644957264fdc71acdddc896d870da4ea991ca6ef82dd29783",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-534-93248fa50acb0239.request.json": "313607735c71bd2e95fa546db110bb71770330069f7af17ce11625e255b47b61",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-534-93248fa50acb0239.json": "b9720d00a0f11074daf46b58ceefcf712056b3f5623e136418ba7c9af321b907",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-534-93248fa50acb0239.wire.json": "482acf0bab76160d19a0ac9078c9e62c1bbcd8d7a7fafe3fdf32579913b4374e"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 3971,
+    "completion_tokens": 341,
+    "total_tokens": 4312,
+    "completion_tokens_details": {
+      "reasoning_tokens": 622
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "s500_0400::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn bản quy định về giá dịch vụ kiểm định lại xe cơ giới, xe máy chuyên dùng không đạt yêu cầu, hoàn toàn không liên quan đến việc tích hợp kiến thức an toàn giao thông vào chương trình giáo dục.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích chỉ đề cập đến giá dịch vụ kiểm định lại phương tiện giao thông, không cung cấp thông tin về các cơ sở giáo dục tích hợp kiến thức pháp luật giao thông."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "s500_0460::historical-rejudge::0",
+  "query_id": "s500_0460",
+  "query": "Khi sử dụng xe mô tô, xe gắn máy hoặc xe thô sơ chở hàng hóa vượt phía trước và phía sau xe vào ban ngày thì phải báo hiệu như thế nào?",
+  "required_facts": [
+    "Khi vận chuyển hàng hóa xếp vượt phía trước và phía sau xe bằng xe mô tô, xe gắn máy, xe thô sơ thì ban ngày phải có báo hiệu màu đỏ tại điểm đầu và điểm cuối cùng của hàng hóa."
+  ],
+  "packet_sha256": "1ac5d06066bbd920f4eaff1756e511833f3d35d9f97ce260fe07c75122603551",
+  "fact_revision_sha256": "f4dc723b20891dc8a4efc34f26d5927eed51005b6b9fc586590fee8ac458fc1a",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-537-b2fb5ec182870d9a.request.json": "b6ff8400f95d54cb749581c7999177197234394a6d39535384d47454c58712a0",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-537-b2fb5ec182870d9a.json": "bb88aee6fa60c32c16ead63b576ece121b440e13c7fe4a9e30150b7cd8f0f0c0",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-537-b2fb5ec182870d9a.wire.json": "9f885daffe7acb98056df4d7872d1bb1f485a4022bdba346d14d715a13b92c4a"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4436,
+    "completion_tokens": 490,
+    "total_tokens": 4926,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1017
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "s500_0460::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về việc sắp xếp gọn gàng, chằng buộc hàng hóa và không cản trở tầm nhìn, không che khuất đèn, biển số xe mô tô, xe gắn máy, xe thô sơ; hoàn toàn không đề cập đến quy định báo hiệu màu đỏ khi hàng hóa vượt phía trước và phía sau xe vào ban ngày.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn bản không có thông tin về việc báo hiệu màu đỏ tại điểm đầu và điểm cuối cùng của hàng hóa khi xếp vượt phía trước và phía sau xe vào ban ngày."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "s500_0278::historical-rejudge::1",
+  "query_id": "s500_0278",
+  "query": "co quan nao chu tri long ghep kien thuc phap luat ve trat tu an toan giao thong duong bo vao chuong trinh giang day mam non, pho thong?",
+  "required_facts": [
+    "Bộ Giáo dục và Đào tạo cùng Bộ Lao động, Thương binh và Xã hội chủ trì phối hợp với Bộ Công an và các cơ quan liên quan để tích hợp kiến thức an toàn giao thông vào chương trình giảng dạy."
+  ],
+  "packet_sha256": "cab8b5ef8799588dc50de87efe7f84fe5b508d57d1d36824a96202fc9932dcdc",
+  "fact_revision_sha256": "d921ace48f91f81fce8187cce090f6b0a2b279ba7b280a00e74982f267973660",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-530-a6c8996f0e822c85.request.json": "fa82a6734ae1c92c504a82e422d4468c495212dbc6f3bb51e647151fff9e920c",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-530-a6c8996f0e822c85.json": "01dc08707d627bd0b02d1f705d84a44d39dfec6aa798756c650604138ed69630",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-530-a6c8996f0e822c85.wire.json": "cbfc83a32bff6a49545295c69d5d1e9adcdc6a63fe9903cbbed378d62c8df8c5"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4099,
+    "completion_tokens": 452,
+    "total_tokens": 4551,
+    "completion_tokens_details": {
+      "reasoning_tokens": 653
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "s500_0278::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về giá dịch vụ kiểm định lại đối với xe cơ giới, xe máy chuyên dùng không đạt yêu cầu, hoàn toàn không có thông tin về cơ quan chủ trì lồng ghép kiến thức trật tự an toàn giao thông vào chương trình giáo dục.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn bản không đề cập đến Bộ Giáo dục và Đào tạo, Bộ Lao động - Thương binh và Xã hội hay việc tích hợp kiến thức an toàn giao thông vào chương trình giảng dạy."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

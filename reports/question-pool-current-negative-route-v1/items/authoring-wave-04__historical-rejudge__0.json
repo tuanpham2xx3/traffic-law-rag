@@ -1,0 +1,56 @@
+{
+  "id": "authoring-wave-04::historical-rejudge::0",
+  "query_id": "authoring-wave-04",
+  "query": "Kết quả đấu giá biển số phải được công khai ở đâu và trong thời hạn bao lâu sau khi kết thúc đấu giá?",
+  "required_facts": [
+    "Kết quả phải được công khai, niêm yết trong 01 ngày làm việc kể từ ngày kết thúc đấu giá.",
+    "Nơi công khai là Trang thông tin đấu giá trực tuyến."
+  ],
+  "packet_sha256": "ab214981a6bff572a14c093e76aae205cc412ac684c24ee5c478bd1ff756c966",
+  "fact_revision_sha256": "72bc025f18bd0bbdfa84034675edbbb719bca2d70752989eb96e49e8ff161349",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-519-b3e34e1186174539.request.json": "a2dda87f1cf4be9e4354aef4e859fd9d2abd6dab0474185d666e4bf9661628db",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-519-b3e34e1186174539.json": "1e2ff86b0e6d062ff35b5c1493b93bb14e55ea2abd5c0aa7e6e7d9cfffef4444",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-519-b3e34e1186174539.wire.json": "3d88f9d5aa11257ce29e554eb02c4a80d42727d57220bcac1589314eaadd7625"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 3994,
+    "completion_tokens": 487,
+    "total_tokens": 4481,
+    "completion_tokens_details": {
+      "reasoning_tokens": 711
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "authoring-wave-04::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về hợp đồng dịch vụ đấu giá biển số xe giữa Bộ Công an và tổ chức hành nghề đấu giá, không có thông tin về thời hạn và địa điểm công khai kết quả đấu giá.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến thời hạn công khai, niêm yết kết quả đấu giá trong 01 ngày làm việc."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không đề cập đến nơi công khai là Trang thông tin đấu giá trực tuyến."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "amendment-wave-010::historical-rejudge::0",
+  "query_id": "amendment-wave-010",
+  "query": "Theo khoản 2 Điều 8 Nghị định 67/2023/NĐ-CP, doanh nghiệp bảo hiểm được tăng hoặc giảm phí tối đa bao nhiêu so với mức phí tại Phụ lục I khi xem xét lịch sử bồi thường hoặc tai nạn?",
+  "required_facts": [
+    "Mức tăng, giảm phí bảo hiểm tối đa là 15% tính trên mức phí bảo hiểm quy định tại Phụ lục I"
+  ],
+  "packet_sha256": "1c1dc2c974f53273ea9fd29e48148b6118c393306917a3f291cfe9c06f312269",
+  "fact_revision_sha256": "2efcfdbc6e9f57cf6f721d583adbb0c2adb80c94a38bd0b5da0e569fd8233e3a",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-491-543cbca201a8d2bd.request.json": "63dadd6fde76347a6e90092f825217470d5ca052151d0430532748c6b26d1eac",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-491-543cbca201a8d2bd.json": "973f2d9db94d8454fc4267491424afbc173be8dc5aa6f6695276109491fc4545",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-491-543cbca201a8d2bd.wire.json": "45b06f5676e3701621e9a8eaaab9c53a7d4ba11cf415abc24c8be3f1c53abb74"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4235,
+    "completion_tokens": 452,
+    "total_tokens": 4687,
+    "completion_tokens_details": {
+      "reasoning_tokens": 861
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-wave-010::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn văn bản chỉ đề cập đến quyền giảm trừ tối đa 5% số tiền bồi thường thiệt hại đối với tài sản khi không thực hiện nghĩa vụ thông báo, không đề cập đến mức tăng hoặc giảm phí bảo hiểm tối đa theo quy định tại Phụ lục I.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích hoàn toàn không chứa thông tin về mức tăng, giảm phí bảo hiểm tối đa là 15% tính trên mức phí bảo hiểm quy định tại Phụ lục I."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "amendment-question-002::historical-rejudge::1",
+  "packet_sha256": "fa122fe27f3b9228630f85f4303e5a60ac2662999f97a89e04c75d3cf7190c10",
+  "fact_revision_sha256": "81fd0c7fd30f013530ae7baf398df92c8502e5fe7c8eab9311bd60e24141f676",
+  "verdict": {
+    "id": "amendment-question-002::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "reason": "The passage is from TT-155-2025-BTC and concerns fee collection and remittance to the state budget, with no content about vehicle circulation permit procedures, document review, or written guidance for incomplete applications."
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  },
+  "reviewer": "9router/ag/claude-sonnet-4-6",
+  "model": "ag/claude-sonnet-4-6",
+  "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\historical-negative-independent-sonnet-v1\\api-280-2c9c302ea725589e.json",
+  "raw_sha256": "047295f6952ece18acc332390546c0aa219e41bb9d94a68e4df30f632456c526",
+  "request": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\historical-negative-independent-sonnet-v1\\api-280-2c9c302ea725589e.request.json",
+  "prompt_sha256": "e8aee027cbfe566d0806f6a451acdd02a4618b74a6554b4b0302b63b3182c710",
+  "batch_ids": [
+    "amendment-question-002::historical-rejudge::1",
+    "amendment-question-003::historical-rejudge::1"
+  ],
+  "prior_label": "negative",
+  "prior_reviewer": "9router/ag/gemini-3.8-flash-high",
+  "comparison": "agree",
+  "query_id": "amendment-question-002",
+  "query": "Theo phần thủ tục cấp giấy phép lưu hành xe được trích từ Thông tư 19/2026/TT-BXD, người nộp hồ sơ trực tiếp nhưng hồ sơ chưa đầy đủ sẽ được cơ quan tiếp nhận xử lý thế nào?",
+  "required_facts": [
+    "Cơ quan có thẩm quyền kiểm tra hồ sơ ngay trong ngày làm việc.",
+    "Nếu hồ sơ chưa đầy đủ thì hướng dẫn bằng văn bản để tổ chức, cá nhân bổ sung, hoàn thiện lại hồ sơ."
+  ],
+  "original_packet_sha256": "4d3f8eb2983e635a927d7c8a97f39c002d1b32b3da185961cf929103e6b0039f",
+  "valid": true,
+  "actual_model": "claude-sonnet-4-6",
+  "receipt_hashes": {
+    "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\historical-negative-independent-sonnet-v1\\api-280-2c9c302ea725589e.json": "047295f6952ece18acc332390546c0aa219e41bb9d94a68e4df30f632456c526",
+    "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\historical-negative-independent-sonnet-v1\\api-280-2c9c302ea725589e.request.json": "0b9dd9d1304ca12e49e4706f1ebf02d24ab036d0a013051ca5f82eb333a1cf78",
+    "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\historical-negative-independent-sonnet-v1\\api-280-2c9c302ea725589e.wire.json": "55873f2ecb2940cea5d5ded100325b2494527584221f786bda2226793c0d028b",
+    "reports\\question-pool-historical-negative-independent-review-sonnet-v1\\batch-002.json": "20b99c095019ac3eedb6536ff3d4907ee635a8e84c7a7ad36d0739e33056cbb6",
+    "reports\\question-pool-historical-negative-independent-review-sonnet-v1\\packets.json": "ad7fa6e1469a1baf4bdc41611a4a3f4d38520c1bd6560f91ed8b42c71bda327c"
+  },
+  "rebind_method": "exact query facts passage revision equality; current source proof retained",
+  "train_admitted": false
+}

@@ -1,0 +1,56 @@
+{
+  "id": "amendment-question-005::historical-rejudge::0",
+  "query_id": "amendment-question-005",
+  "query": "Theo điểm a khoản 2 Điều 29 Nghị định 158/2024/NĐ-CP, trong trường hợp thông thường và không thuộc các ngoại lệ tại điểm b, c, d, giấy phép liên vận cho phương tiện thương mại có thời hạn bao lâu và mỗi lần đi lại tối đa mấy ngày?",
+  "required_facts": [
+    "Được phép đi lại nhiều lần, mỗi lần không quá 30 ngày.",
+    "Giấy phép có thời hạn 01 năm kể từ ngày cấp."
+  ],
+  "packet_sha256": "0acffc8f68c450b9d9931c67274995bd38ad34cb754fc0ed67c55a9f01d5d840",
+  "fact_revision_sha256": "9eff80336f54cda15ae00b3a3f61cc1d769e23af122ce7cb65f8c2f5e33f048b",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-475-56abab30bb3ff9eb.request.json": "586ea99a31075cb0c38c4712143df3c0e673fd4895f2430ad64fcf8e4e4fea2c",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-475-56abab30bb3ff9eb.json": "8314beb789d7acc02f22632e1778618d541eca4ae85a0c480e87014948dc5e71",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-475-56abab30bb3ff9eb.wire.json": "e04dc0abe2e50c867a6cef9756d0da4822f759d5434a7c16271693e06978f7f2"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4154,
+    "completion_tokens": 564,
+    "total_tokens": 4718,
+    "completion_tokens_details": {
+      "reasoning_tokens": 707
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-question-005::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ quy định về việc sửa đổi, bổ sung quy định xuất trình bản sao hoặc bản sao điện tử hợp đồng thuê phương tiện khi phương tiện không thuộc quyền sở hữu, hoàn toàn không đề cập đến thời hạn của giấy phép liên vận hay số ngày tối đa cho mỗi lần đi lại.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không có thông tin về việc đi lại nhiều lần hay thời gian tối đa không quá 30 ngày cho mỗi lần."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn trích không có thông tin về thời hạn 01 năm kể từ ngày cấp của giấy phép."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}

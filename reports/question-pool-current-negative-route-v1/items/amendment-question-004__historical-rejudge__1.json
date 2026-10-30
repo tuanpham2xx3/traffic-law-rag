@@ -1,0 +1,49 @@
+{
+  "id": "amendment-question-004::historical-rejudge::1",
+  "query_id": "amendment-question-004",
+  "query": "Theo khoản 2 Điều 18 Nghị định 236/2026/NĐ-CP, quy định xây dựng hai cơ sở dữ liệu về xe cơ giới nước ngoài và đơn vị kinh doanh vận tải, phù hiệu tại khoản 2 Điều 2 bắt đầu có hiệu lực ngày nào?",
+  "required_facts": [
+    "Các quy định được nêu có hiệu lực thi hành từ ngày 01 tháng 7 năm 2027."
+  ],
+  "packet_sha256": "3bba45a947e4a6cb4795b7366d81bea48f2ba1f003561fcf3e7ef965cc56e673",
+  "fact_revision_sha256": "6819bc2c8c4667c508828543368f8974860e39a8054c86e8356402838ebe3852",
+  "reviewer": "9router/ag/gemini-3.8-flash-high",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-474-8eb67befecd88ee0.request.json": "a990a4655c450691441b2805c9f31d5f0832b9a92eec12e090f8dd4a297f421f",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-474-8eb67befecd88ee0.json": "f9eec3ce3eaea0c226f7c6fc386341ec2dbc0334746636bb11721b218a2846e1",
+    "reports\\question-pool-semantic-review-v1\\current-negative-route-v1\\raw\\api-474-8eb67befecd88ee0.wire.json": "02e8be11c7b1810163b8a3544f40647cc6f552bb5645807d246fd7a1c1adcb24"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 4644,
+    "completion_tokens": 533,
+    "total_tokens": 5177,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1126
+    }
+  },
+  "actual_model": "gemini-3.8-flash-n",
+  "verdict": {
+    "id": "amendment-question-004::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "Đoạn trích chỉ đề cập đến việc Điều 2 hết hiệu lực kể từ ngày 01 tháng 3 năm 2027, không hỗ trợ thông tin về việc các quy định bắt đầu có hiệu lực thi hành từ ngày 01 tháng 7 năm 2027 theo Nghị định 236/2026/NĐ-CP.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "Đoạn văn bản nói về việc hết hiệu lực từ ngày 01 tháng 3 năm 2027, không xác nhận thông tin hiệu lực thi hành từ ngày 01 tháng 7 năm 2027."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  }
+}
