@@ -56,3 +56,9 @@ tools/data/question_pool_historical_negative_deficit_v2.py -text whitespace=cr-a
 tools/data/question_pool_negative_review.py -text whitespace=cr-at-eol
 tools/data/question_pool_proposition_pilot.py -text whitespace=cr-at-eol
 tools/data/question_pool_proposition_pilot_v2.py -text whitespace=cr-at-eol
+
+# Current worker route proof pins exact source/config example bytes.
+tools/data/question_pool_worker_route.py -text whitespace=cr-at-eol
+tests/test_question_pool_worker_route.py -text whitespace=cr-at-eol
+.env.example -text whitespace=cr-at-eol
+docs/question-pool-worker-route.md -text whitespace=cr-at-eol
