@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4026,
+    "completion_tokens": 388,
+    "total_tokens": 4414
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "authoring-v3-11::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage is about supporting victims of traffic accidents and is completely unrelated to tax declaration or auction proceeds."
+      },
+      {
+        "id": "authoring-v3-11::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage states the effective date of the decree and contains no information about auction tax declaration or settlement periods."
+      },
+      {
+        "id": "authoring-v3-12::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses overtime allowances for officers working on traffic safety, which is unrelated to the collection and management of auction document fees."
+      },
+      {
+        "id": "authoring-v3-12::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage is about investigating traffic accidents and handling administrative violations, unrelated to auction document fees or the Law on Asset Auction."
+      }
+    ]
+  },
+  "seconds": 2.17
+}

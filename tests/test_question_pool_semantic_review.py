@@ -152,3 +152,13 @@ def test_subject_label_can_describe_but_required_authority_must_be_in_exact_quot
     assert strict_adjudicate(packet,verdict)['positive_pass']
     packet['required_subjects']=['Other Agency']
     assert not strict_adjudicate(packet,verdict)['positive_pass']
+
+def test_wire_receipts_are_not_extra_provider_failures(tmp_path):
+    import json
+    from tools.data.question_pool_semantic_review import BoundedClient
+    (tmp_path/'api-001.json').write_text(json.dumps({'ok':False}),encoding='utf-8')
+    for i in range(3):
+        (tmp_path/f'api-{i}.wire.json').write_text(json.dumps({'choices':[]}),encoding='utf-8')
+    client=BoundedClient(tmp_path,'model',send=lambda prompt,name:{'ok':True,'model':'model'})
+    result,_=client.request('small prompt')
+    assert result['ok'] is True

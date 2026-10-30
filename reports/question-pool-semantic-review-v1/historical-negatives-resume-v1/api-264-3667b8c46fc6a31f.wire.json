@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-ly3kaqaXM9OMvr0PvrmUmQU",
+  "object": "chat.completion",
+  "created": 1793338776,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-wave-008::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses length and container loading on semi-trailers under Article 3 modifying Article 17, completely unrelated to the total vehicle mass limit of a towed vehicle combination.\"\n    },\n    {\n      \"id\": \"amendment-wave-008::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses load limits for twin axles based on distance (d < 1.0 meter), which does not provide the total mass limit for the vehicle combination requested.\"\n    },\n    {\n      \"id\": \"amendment-wave-009::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses transitional provisions for administrative procedures under Decree 151/2024/NĐ-CP, unrelated to photographing or fee payment for Circular 12/2025/TT-BCA.\"\n    },\n    {\n      \"id\": \"amendment-wave-009::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate outlines procedures for submitting transport business dossiers, unrelated to applicant photo locations and fee completion under Circular 12/2025/TT-BCA.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4215,
+    "completion_tokens": 445,
+    "total_tokens": 4660
+  }
+}

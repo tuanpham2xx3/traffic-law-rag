@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-pC3karKtKu6Nvr0P-KyXyAk",
+  "object": "chat.completion",
+  "created": 1793338789,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-wave-020::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses training course completion requirements for driving learners, unrelated to the query about preserving exam results.\"\n    },\n    {\n      \"id\": \"amendment-wave-020::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses responsibilities upon revocation of a training facility license, unrelated to the query about preserving exam results.\"\n    },\n    {\n      \"id\": \"amendment-wave-021::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses training course completion criteria for driving, unrelated to student conduct evaluation criteria regarding traffic law compliance.\"\n    },\n    {\n      \"id\": \"amendment-wave-021::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses operating conditions for rudimentary vehicles, unrelated to student conduct evaluation criteria regarding traffic law compliance.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4212,
+    "completion_tokens": 381,
+    "total_tokens": 4593
+  }
+}

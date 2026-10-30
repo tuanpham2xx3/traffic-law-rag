@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-nS3kaqC_OunZ9tMPmeqA-Ag",
+  "object": "chat.completion",
+  "created": 1793338782,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-wave-014::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage deals with amending point c clause 3 Article 23 regarding certificates for legal knowledge on road transport, which is completely unrelated to the repeal of Circular 35/2024/TT-BGTVT under Article 33 of Circular 14/2025/TT-BXD.\"\n    },\n    {\n      \"id\": \"amendment-wave-014::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage concerns driver training courses and attendance rates, which does not contain any information about the repealed circular specified in the query.\"\n    },\n    {\n      \"id\": \"amendment-wave-015::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage deals with the extension of circulation time for GMS vehicles, which is unrelated to database synchronization under Article 13 of Decree 151/2024/NĐ-CP.\"\n    },\n    {\n      \"id\": \"amendment-wave-015::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage describes procedures for submitting transport business dossiers, containing no mention of database synchronization or the specific requirements in Decree 151/2024/NĐ-CP.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4143,
+    "completion_tokens": 469,
+    "total_tokens": 4612
+  }
+}

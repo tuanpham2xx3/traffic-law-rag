@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-iS3kasixG-6Nvr0P-KyXyAk",
+  "object": "chat.completion",
+  "created": 1793338762,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-question-006::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage specifies insurance liability limits for property damage ( thiệt hại về tài sản), whereas the query asks about health and life damage (thiệt hại sức khỏe, tính mạng).\"\n    },\n    {\n      \"id\": \"amendment-question-006::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses the general insurance coverage scope (Phạm vi bảo hiểm), not the specific monetary limit for health and life damage.\"\n    },\n    {\n      \"id\": \"amendment-question-007::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage is from a different document (Nghị định) and refers to database provisions with a 2027 effective date, unrelated to the requested Circular's effective date.\"\n    },\n    {\n      \"id\": \"amendment-question-007::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses the expiration date of a Decree clause, completely unrelated to the effective date of the requested Circular.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3896,
+    "completion_tokens": 419,
+    "total_tokens": 4315
+  }
+}

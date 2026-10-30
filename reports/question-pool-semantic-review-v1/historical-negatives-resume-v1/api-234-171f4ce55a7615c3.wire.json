@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-VS3kapP-HMO91e8Pu5Xy-Qg",
+  "object": "chat.completion",
+  "created": 1793338710,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0437::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn chỉ đề cập đến việc truy tìm phương tiện và người điều khiển, không chứa thông tin về việc tạm giữ phương tiện, đồ vật, tài liệu hay giấy phép như yêu cầu.\"\n    },\n    {\n      \"id\": \"s500_0437::historical-rejudge::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn chỉ đề cập đến giám định chuyên môn và dựng lại hiện trường, không liên quan đến việc tạm giữ phương tiện, giấy tờ hay đồ vật.\"\n    },\n    {\n      \"id\": \"s500_0437::historical-rejudge::3\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn chỉ đề cập đến việc ghi lời khai, không chứa thông tin về việc tạm giữ phương tiện hay giấy tờ.\"\n    },\n    {\n      \"id\": \"s500_0447::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn đề cập đến trách nhiệm cung cấp thông tin của người điều khiển phương tiện khi gây tai nạn, không liên quan gì đến dịch vụ hỗ trợ vận tải đường bộ hay dịch vụ cho thuê phương tiện, cứu hộ.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4061,
+    "completion_tokens": 452,
+    "total_tokens": 4513
+  }
+}

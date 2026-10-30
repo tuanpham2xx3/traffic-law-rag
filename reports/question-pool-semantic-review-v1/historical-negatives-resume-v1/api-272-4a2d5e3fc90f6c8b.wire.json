@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-qS3kav2FGteavr0P1Ouq6Ao",
+  "object": "chat.completion",
+  "created": 1793338794,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-wave-024::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage is from Nghị định 67/2023/NĐ-CP regarding motor vehicle insurance premiums, which is completely unrelated to the registration fee (lệ phí trước bạ) for motor vehicles under Nghị định 151/2024/NĐ-CP.\"\n    },\n    {\n      \"id\": \"amendment-wave-024::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses the transfer of ownership and termination of insurance contracts under Nghị định 67/2023/NĐ-CP, having no relation to registration fee information for motor vehicles.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3113,
+    "completion_tokens": 260,
+    "total_tokens": 3373
+  }
+}

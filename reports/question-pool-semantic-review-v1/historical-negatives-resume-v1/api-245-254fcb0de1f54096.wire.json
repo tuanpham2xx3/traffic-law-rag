@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-bS3kaoqfI5q31e8P0vG08Ag",
+  "object": "chat.completion",
+  "created": 1793338734,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"authoring-wave-03::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses traffic accident investigation and administrative violations, which is completely unrelated to the auction of license plates or disqualification for false documents.\"\n    },\n    {\n      \"id\": \"authoring-wave-03::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage only states the effective date of the decree and contains no information about license plate auctions or disqualification rules.\"\n    },\n    {\n      \"id\": \"authoring-wave-04::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage only discusses the license plate auction service contract between the Ministry of Public Safety and asset auction organizations, not the publication of auction results.\"\n    },\n    {\n      \"id\": \"authoring-wave-04::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses visiting and supporting traffic accident victims, which is completely unrelated to the publication of license plate auction results.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3808,
+    "completion_tokens": 395,
+    "total_tokens": 4203
+  }
+}

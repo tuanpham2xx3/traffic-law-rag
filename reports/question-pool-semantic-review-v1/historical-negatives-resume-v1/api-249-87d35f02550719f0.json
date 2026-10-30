@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3926,
+    "completion_tokens": 460,
+    "total_tokens": 4386
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "authoring-wave-12::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn chỉ đề cập phương thức đấu giá là trả giá lên, hoàn toàn không chứa thông tin về hồ sơ hoàn tiền không hợp lệ hay thông báo của Bộ Công an."
+      },
+      {
+        "id": "authoring-wave-12::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định mức chi bồi dưỡng làm thêm giờ cho cán bộ bảo đảm trật tự an toàn giao thông, không liên quan đến hồ sơ hoàn tiền hay thông báo của Bộ Công an."
+      },
+      {
+        "id": "wave-b-04::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định mức chi bồi dưỡng làm thêm giờ cho lực lượng bảo đảm trật tự an toàn giao thông, không đề cập đến việc xác định người trúng đấu giá biển số."
+      },
+      {
+        "id": "wave-b-04::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn chỉ nêu hiệu lực thi hành của Nghị định từ ngày 01 tháng 01 năm 2025, không chứa thông tin về cách xác định người trúng đấu giá biển số."
+      }
+    ]
+  },
+  "seconds": 1.76
+}

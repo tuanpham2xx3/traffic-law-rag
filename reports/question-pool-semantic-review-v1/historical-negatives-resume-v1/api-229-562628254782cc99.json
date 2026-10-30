@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4145,
+    "completion_tokens": 488,
+    "total_tokens": 4633
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0253::historical-rejudge::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản chỉ nói về chi phí kiểm định xe cơ giới ngoài cơ sở đăng kiểm, không liên quan đến việc đàm phán, ký kết điều ước quốc tế về trật tự, an toàn giao thông."
+      },
+      {
+        "id": "s500_0278::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định về khu vực kiểm định khí thải xe mô tô, xe gắn máy, không liên quan đến việc lồng ghép kiến thức an toàn giao thông vào chương trình giảng dạy."
+      },
+      {
+        "id": "s500_0278::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định về giá dịch vụ kiểm định lại xe không đạt yêu cầu, không liên quan đến trách nhiệm của Bộ Giáo dục và Đào tạo hay Bộ Công an trong chương trình giảng dạy."
+      },
+      {
+        "id": "s500_0289::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản liệt kê các dịch vụ hỗ trợ vận tải đường bộ (bến xe, trạm dừng nghỉ, bãi đỗ xe...), không đề cập đến nghĩa vụ cung cấp giấy tờ hợp pháp về hàng hóa của người thuê vận tải."
+      }
+    ]
+  },
+  "seconds": 2.52
+}

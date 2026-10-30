@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-Wi3kaoT3B87Y9tMPgsmSiAs",
+  "object": "chat.completion",
+  "created": 1793338714,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0460::historical-rejudge::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage talks about inspection fees for motor vehicles, which is completely unrelated to transporting goods using motorcycles or rudimentary vehicles.\"\n    },\n    {\n      \"id\": \"s500_0466::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses emission inspection areas for motorbikes, which is unrelated to the investigation and handling of road traffic accidents with criminal signs.\"\n    },\n    {\n      \"id\": \"s500_0466::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses inspection fees for re-inspections of motor vehicles, which is unrelated to criminal investigation of traffic accidents.\"\n    },\n    {\n      \"id\": \"s500_0468::historical-rejudge::0\",\n      \"support\": \"partial\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": true,\n      \"needs_external_context\": true,\n      \"reason\": \"Candidate discusses the authority of traffic police to mobilize civilian vehicles and equipment in urgent situations, but does not provide details on compensation for damage or the timeframe for returning the assets, which are required facts.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4068,
+    "completion_tokens": 415,
+    "total_tokens": 4483
+  }
+}

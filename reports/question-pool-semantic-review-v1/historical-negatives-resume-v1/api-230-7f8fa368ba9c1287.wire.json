@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-SS3kar6lOK6s1e8PuMHsyQs",
+  "object": "chat.completion",
+  "created": 1793338698,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0289::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses rules for transporting bulk goods and construction materials by car, but does not mention the obligation or timing for providing legal documents regarding the goods.\"\n    },\n    {\n      \"id\": \"s500_0303::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage specifies regulations for using motorbikes, mopeds, and rudimentary vehicles to transport goods, whereas the query asks about driving automobiles (xe ô tô) carrying bulk materials.\"\n    },\n    {\n      \"id\": \"s500_0303::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage describes rules for cargo extending beyond the front and rear of motorbikes/mopeds/rudimentary vehicles, which is irrelevant to automobiles carrying bulk materials.\"\n    },\n    {\n      \"id\": \"s500_0318::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage only specifies the responsibility to provide personal and accident-related information to authorities, and does not mention handling the scene or bodies in fatal traffic accidents.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4091,
+    "completion_tokens": 431,
+    "total_tokens": 4522
+  }
+}

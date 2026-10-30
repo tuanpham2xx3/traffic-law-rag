@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4091,
+    "completion_tokens": 431,
+    "total_tokens": 4522
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0289::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses rules for transporting bulk goods and construction materials by car, but does not mention the obligation or timing for providing legal documents regarding the goods."
+      },
+      {
+        "id": "s500_0303::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage specifies regulations for using motorbikes, mopeds, and rudimentary vehicles to transport goods, whereas the query asks about driving automobiles (xe ô tô) carrying bulk materials."
+      },
+      {
+        "id": "s500_0303::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage describes rules for cargo extending beyond the front and rear of motorbikes/mopeds/rudimentary vehicles, which is irrelevant to automobiles carrying bulk materials."
+      },
+      {
+        "id": "s500_0318::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage only specifies the responsibility to provide personal and accident-related information to authorities, and does not mention handling the scene or bodies in fatal traffic accidents."
+      }
+    ]
+  },
+  "seconds": 2.53
+}

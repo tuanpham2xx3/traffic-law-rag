@@ -19,7 +19,7 @@ def resolve(row, components, gold):
         exact=[c for c in matching if c['component_id']==group]
         if fam in gold or protected or d.get('protected') is True:
             status='protected_component'
-        elif len(matching)==1 and not exact and matching[0].get('split')=='train' and d.get('split')=='train':
+        elif len(matching)==1 and matching[0].get('split')=='train' and (not exact or d.get('split')!='train'):
             status='reconciled_inherited_train_component'
         elif len(matching)!=1 or len(exact)!=1:
             status='pending_relation_component'
@@ -52,6 +52,43 @@ def main():
     components=[]
     for path in componentpaths:
         components+=json.loads(path.read_text(encoding='utf-8'))
+    latest=Path(H)/'source-relative-wave24-train-admission-v2'
+    latest_manifest=json.loads((latest/'manifest.json').read_text(encoding='utf-8'))
+    for name,expected in latest_manifest['outputs'].items():
+        if digest(latest/name)!=expected:raise ValueError('latest_output_drift:'+name)
+    latest_rows=json.loads((latest/'split-decisions.json').read_text(encoding='utf-8'))
+    # Latest decisions are the authoritative relation assignments, including
+    # document groups represented as documents rather than family arrays.
+    grouped={}
+    for item in latest_rows:
+        cid=item.get('component_id');fam=item.get('canonical_family')
+        if not cid or not fam:continue
+        c=grouped.setdefault(cid,dict(component_id=cid,families=[],splits=set(),gold_members=[]))
+        if fam not in c['families']:c['families'].append(fam)
+        c['splits'].add(item['split'])
+        if item['split'] in PROTECTED:c['gold_members'].append(fam)
+    admitted_groups={}
+    for item in load(latest/'train.jsonl'):
+        for candidate in item.get('candidates',[]):
+            fam=candidate.get('canonical_family');cid=candidate.get('source_group')
+            if fam and cid and candidate.get('candidate_split')=='train':admitted_groups[fam]=cid
+    for fam,cid in admitted_groups.items():
+        for c in grouped.values():
+            if fam in c['families']:c['families'].remove(fam)
+        c=grouped.setdefault(cid,dict(component_id=cid,families=[],splits=set(),gold_members=[]))
+        c['families'].append(fam);c['splits']={'train'}
+    for relation in json.loads((latest/'component-registry.json').read_text(encoding='utf-8')):
+        cid=relation['component_id']
+        if cid not in grouped or not relation.get('documents'):continue
+        families={r['canonical_family'] for r in latest_rows if r.get('canonical_family') and r['canonical_family'].split('::')[0] in relation['documents']}
+        for c in grouped.values():
+            if c['component_id']!=cid:c['families']=[f for f in c['families'] if f not in families]
+        grouped[cid]['families']=sorted(set(grouped[cid]['families'])|families)
+    latest_families={f for c in grouped.values() for f in c['families']}
+    components=[dict(c,families=[f for f in c.get('families',[]) if f not in latest_families]) for c in components]
+    for c in grouped.values():
+        splits=c.pop('splits');c['split']=next(iter(splits)) if len(splits)==1 else 'quarantine'
+        components.append(c)
     gold=set()
     for component in components:
         if component.get('split') in PROTECTED:gold.update(component.get('families',[]))
@@ -78,6 +115,7 @@ def main():
     (args.output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
     pins=dict(manifest['inputs']);pins[str(source/'manifest.json')]=digest(source/'manifest.json')
     pins.update({str(p):digest(p) for p in componentpaths})
+    pins.update({str(latest/p):digest(latest/p) for p in ['manifest.json','component-registry.json','split-decisions.json','train.jsonl']})
     (args.output/'manifest.json').write_text(json.dumps(dict(inputs=pins,outputs={p.name:digest(p) for p in args.output.iterdir()}),indent=2)+'\n',encoding='utf-8')
     print(json.dumps(summary))
 

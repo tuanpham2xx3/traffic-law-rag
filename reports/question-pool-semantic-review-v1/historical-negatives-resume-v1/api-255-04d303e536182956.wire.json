@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-hS3kapGRA9ew1e8Pl-2n-Qg",
+  "object": "chat.completion",
+  "created": 1793338757,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-question-002::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses vehicle ownership documentation requirements, completely unrelated to the procedure for handling incomplete applications upon direct submission.\"\n    },\n    {\n      \"id\": \"amendment-question-002::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses fee collection and remittance into the state budget, completely unrelated to application handling procedures.\"\n    },\n    {\n      \"id\": \"amendment-question-003::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate mentions data storage duration at the Department of Construction (50 years), which is unrelated to the storage rules for motorcycle testing facilities under Thông tư 12/2025/TT-BCA.\"\n    },\n    {\n      \"id\": \"amendment-question-003::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate contains only the enforcement and implementation clauses of a circular, containing no information about data storage or testing facilities.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4257,
+    "completion_tokens": 401,
+    "total_tokens": 4658
+  }
+}

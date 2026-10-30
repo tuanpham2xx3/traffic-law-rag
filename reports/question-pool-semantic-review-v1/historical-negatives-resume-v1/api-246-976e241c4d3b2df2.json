@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3941,
+    "completion_tokens": 444,
+    "total_tokens": 4385
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "authoring-wave-05::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn chỉ đề cập phương thức đấu giá là trả giá lên, hoàn toàn không chứa thông tin về thời hạn Bộ Công an phê duyệt kết quả."
+      },
+      {
+        "id": "authoring-wave-05::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định về công tác điều tra, giải quyết tai nạn giao thông và vi phạm hành chính, không liên quan đến thời hạn phê duyệt kết quả trúng đấu giá."
+      },
+      {
+        "id": "authoring-wave-06::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định về mức chi bồi dưỡng làm thêm giờ cho lực lượng bảo đảm trật tự an toàn giao thông, không chứa thông tin về thông báo kết quả trúng đấu giá."
+      },
+      {
+        "id": "authoring-wave-06::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định về việc thăm hỏi, hỗ trợ nạn nhân tai nạn giao thông, không liên quan đến thông báo trúng đấu giá hay giấy tờ thay thế."
+      }
+    ]
+  },
+  "seconds": 3.14
+}

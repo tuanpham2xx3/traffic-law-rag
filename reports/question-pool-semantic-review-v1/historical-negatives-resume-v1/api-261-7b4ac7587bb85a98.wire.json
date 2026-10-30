@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-kS3kaqD6NO2u1e8PyKWb8Ag",
+  "object": "chat.completion",
+  "created": 1793338770,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-wave-002::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Văn bản đề cập đến thời hạn cấp lại chứng chỉ bồi dưỡng kiến thức pháp luật, không liên quan đến thời hạn gia hạn lưu hành phương tiện GMS.\"\n    },\n    {\n      \"id\": \"amendment-wave-002::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Văn bản đề cập đến trách nhiệm của cơ sở đào tạo lái xe khi bị thu hồi giấy phép, không liên quan đến phương tiện GMS.\"\n    },\n    {\n      \"id\": \"amendment-wave-003::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Văn bản đề cập đến việc điều chỉnh tăng giảm phí bảo hiểm, không liên quan đến quyền của chủ xe cũ khi chuyển nhượng xe.\"\n    },\n    {\n      \"id\": \"amendment-wave-003::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Văn bản đề cập đến quyền giảm trừ số tiền bồi thường thiệt hại của doanh nghiệp bảo hiểm, không liên quan đến quyền chấm dứt hợp đồng của chủ xe cũ.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4059,
+    "completion_tokens": 431,
+    "total_tokens": 4490
+  }
+}

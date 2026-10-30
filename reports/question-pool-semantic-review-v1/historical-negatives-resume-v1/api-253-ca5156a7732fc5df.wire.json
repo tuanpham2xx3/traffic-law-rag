@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-gC3katqdDY2b1e8Pw4vHsQU",
+  "object": "chat.completion",
+  "created": 1793338752,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"wave-b-12::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses auction methods ('trả giá lên'), not the management or guidance of traffic fine and license plate auction revenues.\"\n    },\n    {\n      \"id\": \"wave-b-12::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate covers contracts for license plate auction services with asset auction organizations, not the management, guidance, or use of funds.\"\n    },\n    {\n      \"id\": \"authoring-wave-manual-03::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses support for victims of serious traffic accidents, unrelated to the publication of the license plate auction plan.\"\n    },\n    {\n      \"id\": \"authoring-wave-manual-03::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate only specifies the effective date of the decree, containing no information about the auction plan.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3761,
+    "completion_tokens": 383,
+    "total_tokens": 4144
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-hy3kaprKAYXU9tMP8MK0-QY",
+  "object": "chat.completion",
+  "created": 1793338760,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-question-004::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses an enforcement date for a Ministry of Construction circular (TT-17-2026-BXD), which is completely unrelated to the decree and provisions asked in the query.\"\n    },\n    {\n      \"id\": \"amendment-question-004::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses expiration of Article 2 of a decree in 2027 under specific conditions, but does not state the effective date for the database and insignia provisions mentioned in the query.\"\n    },\n    {\n      \"id\": \"amendment-question-005::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses amendments regarding vehicle rental contracts, which is unrelated to the validity period or travel limits of international transport permits.\"\n    },\n    {\n      \"id\": \"amendment-question-005::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses cargo height regulations for open-box trucks, which is completely unrelated to international transport permits.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4228,
+    "completion_tokens": 418,
+    "total_tokens": 4646
+  }
+}

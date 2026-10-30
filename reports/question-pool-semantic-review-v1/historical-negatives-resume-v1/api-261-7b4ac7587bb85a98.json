@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4059,
+    "completion_tokens": 431,
+    "total_tokens": 4490
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "amendment-wave-002::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản đề cập đến thời hạn cấp lại chứng chỉ bồi dưỡng kiến thức pháp luật, không liên quan đến thời hạn gia hạn lưu hành phương tiện GMS."
+      },
+      {
+        "id": "amendment-wave-002::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản đề cập đến trách nhiệm của cơ sở đào tạo lái xe khi bị thu hồi giấy phép, không liên quan đến phương tiện GMS."
+      },
+      {
+        "id": "amendment-wave-003::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản đề cập đến việc điều chỉnh tăng giảm phí bảo hiểm, không liên quan đến quyền của chủ xe cũ khi chuyển nhượng xe."
+      },
+      {
+        "id": "amendment-wave-003::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản đề cập đến quyền giảm trừ số tiền bồi thường thiệt hại của doanh nghiệp bảo hiểm, không liên quan đến quyền chấm dứt hợp đồng của chủ xe cũ."
+      }
+    ]
+  },
+  "seconds": 1.72
+}

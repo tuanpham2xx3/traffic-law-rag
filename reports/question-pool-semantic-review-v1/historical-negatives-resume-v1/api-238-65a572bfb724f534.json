@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4066,
+    "completion_tokens": 475,
+    "total_tokens": 4541
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0492::historical-rejudge::0",
+        "support": "uncertain",
+        "supported_fact_indices": [],
+        "uncertain": true,
+        "needs_external_context": true,
+        "reason": "Văn bản đề cập đến nội dung điều tra tai nạn giao thông chưa xác định có dấu hiệu tội phạm nhưng liệt kê điểm h ('Các hoạt động khác') mà không chứa chi tiết cụ thể về nội dung kiểm tra người, phương tiện và hàng hóa."
+      },
+      {
+        "id": "s500_0492::historical-rejudge::1",
+        "support": "uncertain",
+        "supported_fact_indices": [],
+        "uncertain": true,
+        "needs_external_context": true,
+        "reason": "Văn bản đề cập đến việc tạm giữ phương tiện, đồ vật, tài liệu, giấy phép của người điều khiển, nhưng chưa đủ chi tiết để xác nhận toàn bộ nội dung kiểm tra người, phương tiện và hàng hóa theo yêu cầu."
+      },
+      {
+        "id": "s500_0492::historical-rejudge::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn chỉ nêu về việc truy tìm phương tiện, người điều khiển gây tai nạn, không liên quan đến nội dung kiểm tra người, phương tiện và hàng hóa."
+      },
+      {
+        "id": "s500_0492::historical-rejudge::3",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn chỉ đề cập đến giám định chuyên môn và dựng lại hiện trường, không chứa thông tin về việc kiểm tra người, phương tiện và hàng hóa."
+      }
+    ]
+  },
+  "seconds": 1.73
+}

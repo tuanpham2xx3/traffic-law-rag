@@ -108,7 +108,7 @@ class BoundedClient:
         reservation=len(prompt.encode())+8024
         if len(prior)>=self.config['request_limit'] or sum(r['reservation'] for r in prior)+reservation>self.config['token_reservation_limit']:raise RuntimeError('STOP_BUDGET')
         if probe and sum(r['probe'] for r in prior)>=3:raise RuntimeError('STOP_PROBE_LIMIT')
-        completed=[json.loads(p.read_text(encoding='utf-8')) for p in sorted(self.budget_root.rglob('api-*.json'),key=lambda p:p.stat().st_mtime_ns) if not p.name.endswith('.request.json')]
+        completed=[json.loads(p.read_text(encoding='utf-8')) for p in sorted(self.budget_root.rglob('api-*.json'),key=lambda p:p.stat().st_mtime_ns) if not p.name.endswith(('.request.json','.wire.json'))]
         failures=0
         for r in reversed(completed):
             if r.get('ok') is True:break

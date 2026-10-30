@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-YS3karaoOPCi9tMP35_wkQU",
+  "object": "chat.completion",
+  "created": 1793338722,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"authoring-v3-04::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses auction methods ('phương thức trả giá lên'), which is unrelated to financial support or traffic accident victims.\"\n    },\n    {\n      \"id\": \"authoring-v3-04::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses contracts for license plate auctions, which is unrelated to financial support for accident victims.\"\n    },\n    {\n      \"id\": \"authoring-v3-05::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate outlines overtime allowance rates for officials ensuring traffic safety, which does not contain regulations on license plate auction rules.\"\n    },\n    {\n      \"id\": \"authoring-v3-05::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate specifies the effective date of the decree, providing no information about the contents of license plate auction regulations.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3904,
+    "completion_tokens": 382,
+    "total_tokens": 4286
+  }
+}

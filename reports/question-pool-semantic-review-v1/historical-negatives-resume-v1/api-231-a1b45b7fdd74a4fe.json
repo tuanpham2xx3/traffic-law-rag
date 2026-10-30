@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4069,
+    "completion_tokens": 420,
+    "total_tokens": 4489
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0318::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses investigation procedures for traffic accidents (examining the scene, vehicle, corpse), but does not state the requirement to keep the scene intact or cover the body."
+      },
+      {
+        "id": "s500_0318::historical-rejudge::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate specifies that drivers must stay at the scene until police arrive, but does not mention keeping the scene intact or covering the body when there is a death."
+      },
+      {
+        "id": "s500_0343::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate excludes training, testing, and licensing for military and public security vehicles from general inspection/supervision, but does not specify the authority responsible for regulating training facilities and organization."
+      },
+      {
+        "id": "s500_0343::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate is about inspection services for motor vehicles outside registration facilities and is completely irrelevant to the query."
+      }
+    ]
+  },
+  "seconds": 2.56
+}

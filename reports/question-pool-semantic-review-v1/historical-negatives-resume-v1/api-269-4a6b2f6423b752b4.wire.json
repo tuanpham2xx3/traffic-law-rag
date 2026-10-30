@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-oi3kaoTTFaz81e8Pv6_j0As",
+  "object": "chat.completion",
+  "created": 1793338787,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-wave-018::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses trailer combinations and does not contain information about the weight limit of dual axle groups under 1.0 meter.\"\n    },\n    {\n      \"id\": \"amendment-wave-018::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses cargo length limits on road motor vehicles, not the weight limit of dual axle groups.\"\n    },\n    {\n      \"id\": \"amendment-wave-019::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage is about reserving exam results for prior tests, not about the theoretical study time ratio.\"\n    },\n    {\n      \"id\": \"amendment-wave-019::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage deals with the responsibilities of driving training institutions upon license revocation, unrelated to theoretical study hours.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4202,
+    "completion_tokens": 383,
+    "total_tokens": 4585
+  }
+}

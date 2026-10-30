@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3904,
+    "completion_tokens": 382,
+    "total_tokens": 4286
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "authoring-v3-04::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses auction methods ('phương thức trả giá lên'), which is unrelated to financial support or traffic accident victims."
+      },
+      {
+        "id": "authoring-v3-04::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses contracts for license plate auctions, which is unrelated to financial support for accident victims."
+      },
+      {
+        "id": "authoring-v3-05::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate outlines overtime allowance rates for officials ensuring traffic safety, which does not contain regulations on license plate auction rules."
+      },
+      {
+        "id": "authoring-v3-05::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate specifies the effective date of the decree, providing no information about the contents of license plate auction regulations."
+      }
+    ]
+  },
+  "seconds": 1.64
+}

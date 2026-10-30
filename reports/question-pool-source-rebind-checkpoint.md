@@ -121,3 +121,135 @@ label-reuse focused suite: 37 PASS. API calls=0, labels modified=false,
 memberships modified=false, negative verdicts recertified=0. Next Task4 action
 is verified judge-lineage reuse or truthful current negative review, including
 the newly eligible 103 questions with no admitted negative package.
+
+## Ten independently rejected scope/fact repairs — draft checkpoint
+
+`py -m tools.data.question_pool_scope_repair --output reports/question-pool-semantic-repair-drafts-v1`
+created ten drafts from the exact root rejection packets. None is current TRAIN.
+All original queries are preserved. Nine drafts add verified actual parent
+article text from hashed NĐ166 MD: article22/Cục Đăng kiểm Việt Nam at decoded
+line417 or article24/Sở Giao thông vận tải at line444. Clause lead and selected
+point are independently matched inside that actual article, including the
+noncontiguous a/b-point cases; old heading_chain is not used as evidence.
+
+s500_0472 replaces the generic topic fact with five concrete requirements:
+compact arrangement, secure restraint, no danger to road users/vehicles,
+unobstructed driver view, and no obscuring lights/plate. Each has an exact
+visible quote. Its existing source body is unchanged.
+
+All ten drafts pass deterministic source-span and pair384 visibility checks;
+pair lengths range131–164 tokens. They remain independent-review-pending,
+semantic_verdict=null and train_admitted=false. New source-assembly/fact hashes
+invalidate old verdicts and related negative verdicts. This is neither a new
+Gold/TRAIN assignment nor a claim of present legal effect.
+
+Evidence: every stored decoded-source character span reproduces exactly from
+`Path.read_text(encoding='utf-8-sig')`; input/output manifests verify without
+issues; independent temporary regeneration reproduces all files byte-for-byte.
+Three adapter tests were observed RED then GREEN. Combined focused suite is
+40 PASS. No API call or upstream source/census/label mutation occurred.
+
+Next action: root independent semantic/scope review of all ten draft revisions,
+then current-fact negative review and remaining campaign gates. Do not reuse
+the prior positive or negative verdict merely because the text repair is small.
+
+## Raw-bound semantic integration checkpoint
+
+Current artifact `reports/question-pool-semantic-current-verdicts-v4/` was built
+by `py -m tools.data.question_pool_semantic_finalize --merge-recoveries --output reports/question-pool-semantic-current-verdicts-v4`.
+It verifies 235 original packets and every successful model attempt against
+exact projected query/facts/visible passage, request prompt/hash, raw response,
+model, per-ID verdict, packet/source/fact hashes and named-authority controls.
+Subject labels may be descriptive, but quoted evidence must be an exact visible
+substring and every required authority must be inside an evidence quote.
+
+Latest schema-valid attempts produce 229 schema-valid model decisions (223
+positive, six negative); six invalid model decisions stay visible. Actual
+independent Codex decisions override the current semantic disposition without
+rewriting Gemini raw: 42 original IDs independently reviewed, 26 positive and
+16 negative; 193 model-positive IDs remain pending independent review. The two
+root schema reviews and four invalid known-bad controls are bound to exact
+packet/fact hashes. All ten known-bad original controls have actual root
+negative reviews. Ten root-approved repairs remain separate revision records,
+never substituted into the original census. Six failed historical response
+rows preserve the real JSONDecodeError provenance; this was not quota proof.
+
+Semantic stage remains locked and no TRAIN admission is emitted. Independent
+temporary regeneration reproduces all six output files byte-for-byte; manifests
+verify. Combined focused tests: 69 PASS. No API calls were made by this worker.
+V1–V3 integration artifacts remain preserved as superseded checkpoints. Next
+independent preparation is raw negative-verdict lineage for existing 309
+negative records, followed by source-bound draft negative jobs for newly
+eligible paths; current positive-scope failures continue to block their rows.
+
+## Existing negative lineage and new path preparation
+
+Final `reports/question-pool-negative-lineage-v2/` verifies all 309 historical
+negative reviews: 101 exact LLM prompt/request/raw/model/verdict reconstructions,
+60 Codex exact packet/decision/visible-hash records and 148 explicit Codex
+parent-candidate reviews. All match the current admitted query/fact strings and
+source/visible bytes. This recognizes real Codex provenance without inventing
+Gemini responses. No current strict-protocol negative recertification is implied;
+changed facts, such as strengthened authoring-v3-02, still invalidate transfer.
+
+`reports/question-pool-new-path-negative-jobs-v1/` uses the exact latest split
+resolution v6. Of 32 nonretained inherited TRAIN-component paths, three original
+revisions were already held (coverage_309dd7981b2d544d, s500_0098, s500_0472).
+Twenty-nine paths received two source-bound candidates each, all explicitly
+unlabeled and review-pending. Existing negative labels apply only to their
+original parent queries. New jobs keep exact original fact hashes and packet
+hashes; no repair revision is silently substituted. Candidates were selected by
+word-overlap diagnostic over the verified nonprotected source pool, not a claim
+of production retrieval or zero-fact support.
+
+Both final manifests verify and independent temporary reconstruction reproduces
+their complete output bytes. Combined focused suite at this point: 70 PASS.
+Lineage v1 is superseded because the module acquired the job-generation entry
+point after v1 pinned its source hash; v2 pins the final module bytes.
+
+Root then authorized bounded new-candidate Gemini review. Latest independent
+all223 audit excludes 14 of the 58 jobs, leaving 44 jobs for 22 independently
+accepted original query/fact revisions. Actual preflight: 123 prior shared
+requests, 11 planned requests (batch4), total134/180 and reservation3,850,456/6m.
+No held positive is converted to a negative. Results remain Silver, require
+independent negative review, and never grant TRAIN by themselves.
+
+Completed new-path negative review:
+`py -m tools.data.question_pool_negative_review --output reports/question-pool-new-path-negative-review-v1`.
+All 44 eligible jobs returned schema-valid zero-fact negative verdicts; 22
+queries each have two content-distinct negative candidates. All 14 newly held
+jobs remain excluded; no positive rejection was renamed a negative. Eleven
+requests were used. Raw/request files remain under the shared semantic budget
+directory, with all paths and hashes pinned by the output manifest.
+
+The read-only verifier reconstructed all 44 prompt/raw/model/verdict/fact-hash
+decisions and matched the saved decisions exactly; output manifest has no issues.
+Negative schema gates reject string booleans, boolean fact indices, stale fact
+hashes and changed prompts; partial/full/uncertain remain separate labels.
+Combined focused suite is now 72 PASS. Independent negative review remains
+pending and TRAIN/semantic-stage approval remains false. No further calls are
+needed for this assigned 44-job wave.
+
+The subsequent actual manual semantic read of all 44 candidate packets found
+one Gemini false-negative: coverage_59061252bcd15ca6::new-negative-draft::2
+explicitly contains theory/practical training contents and therefore partially
+supports the curriculum fact. Root was alerted immediately. It is preserved as
+partial, excluded from negatives only, not deleted from all data. The other 43
+have per-fact concrete zero-support contrasts in
+`reports/question-pool-negative-independent-review-v1/reviews.json`.
+A replacement from the source-bound insurance-liability50-million/VND clause
+was manually read against the exact same curriculum query/facts and supports
+zero facts. Replacement/current pair384 provenance is stored separately in
+`replacement.json`; the original partial remains visible. This restores two
+content-distinct manual negative decisions for22 queries, not TRAIN admission.
+Reviewer is truthfully Codex /root/pool_source_rebind, independent of Gemini
+verdicts but involved in earlier mining; that limitation is disclosed. No API.
+Manifest and all44 packet/fact hash bindings verify, every fact has an actual
+manual reason, and the replacement hash matches its reviewed packet.
+
+## Negative-review checkpoint (2026-10-30)
+
+- Historical current-fact review resumed to 266/266 jobs: 88 earlier raw decisions preserved and 178 new jobs processed in 45 calls using the configured Gemini 3.8 route. Summary: 254 negative, 5 partial, 7 unlabeled (including one missing result ID and six non-decisive/invalid outcomes); 111/115 queries currently have at least two negatives. Four query IDs still lack the minimum pair: `s500_0011`, `s500_0046`, `s500_0077`, `s500_0405`. Results remain Silver and require independent review; no TRAIN admission.
+- Repair-wave negative review completed 114/114 jobs: 114 schema-valid negatives, two distinct candidates for each of 57 repaired questions, 29 calls. Independent review is still pending; no TRAIN admission.
+- Verification: the focused semantic/finalize/split tests passed (35). A broader question-pool suite was blocked at collection because `tests/test_question_pool_current_admission.py` imports the absent module `tools.data.question_pool_current_admission`; this is recorded as a pre-existing suite blocker, not a failure in the focused code path.
+- Next: review the historical Silver labels, fill the four negative-pair deficits with source-bound candidates, run independent review, then rerun the label/token/split gate. Training remains locked until all gates pass.

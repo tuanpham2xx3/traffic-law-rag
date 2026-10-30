@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-fi3kasORD8Sy1e8Pp4jqmQs",
+  "object": "chat.completion",
+  "created": 1793338751,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\"verdicts\": [{\"id\": \"wave-b-10::historical-rejudge::0\", \"support\": \"none\", \"supported_fact_indices\": [], \"uncertain\": false, \"needs_external_context\": false, \"reason\": \"Đoạn văn chỉ quy định phương thức đấu giá là phương thức trả giá lên, không đề cập đến kinh phí thu từ đấu giá biển số xe hay việc Bộ Công an được sử dụng.\"}, {\"id\": \"wave-b-10::historical-rejudge::1\", \"support\": \"none\", \"supported_fact_indices\": [], \"uncertain\": false, \"needs_external_context\": false, \"reason\": \"Đoạn văn quy định về hợp đồng dịch vụ đấu giá biển số xe giữa Bộ Công an và tổ chức hành nghề đấu giá, không đề cập đến việc sử dụng kinh phí thu từ đấu giá.\"}, {\"id\": \"wave-b-11::historical-rejudge::0\", \"support\": \"none\", \"supported_fact_indices\": [], \"uncertain\": false, \"needs_external_context\": false, \"reason\": \"Đoạn văn chỉ nêu phương thức đấu giá là trả giá lên, hoàn toàn không chứa thông tin về căn cứ lập dự toán hay tỷ lệ tiền đấu giá của Bộ Công an.\"}, {\"id\": \"wave-b-11::historical-rejudge::1\", \"support\": \"none\", \"supported_fact_indices\": [], \"uncertain\": false, \"needs_external_context\": false, \"reason\": \"Đoạn văn quy định về việc hoàn lại khoản thanh toán khi không đủ điều kiện tham gia đấu giá, không liên quan đến căn cứ lập dự toán hằng năm hay phương án kinh phí xử phạt.\"}]}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3812,
+    "completion_tokens": 373,
+    "total_tokens": 4185
+  }
+}

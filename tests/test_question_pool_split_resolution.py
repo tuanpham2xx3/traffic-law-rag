@@ -24,3 +24,10 @@ def test_unique_existing_train_relation_component_corrects_family_as_group_claim
     r=resolve(row,[{'component_id':'D::dieu_1','families':['D::dieu_1','D::dieu_2'],'split':'train'}],set())
     assert r['split_status']=='reconciled_inherited_train_component'
     assert r['witnesses'][0]['proposed_source_group']=='D::dieu_1'
+
+
+def test_latest_train_relation_proof_supersedes_old_quarantine_claim():
+    row={'id':'q','destinations':[{'canonical_family':'D::dieu_2','source_group':'new::D::dieu_2','split':'quarantine'}]}
+    r=resolve(row,[{'component_id':'doc-group','families':['D::dieu_2'],'split':'train'}],set())
+    assert r['split_status']=='reconciled_inherited_train_component'
+    assert r['train_admitted'] is False

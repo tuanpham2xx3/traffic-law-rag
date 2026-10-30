@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-US3kau2ZNs_Z9tMP6Kzf-Ag",
+  "object": "chat.completion",
+  "created": 1793338706,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0400::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn bản chỉ nói về giá dịch vụ kiểm định xe cơ giới, không chứa thông tin về việc tích hợp kiến thức an toàn giao thông vào chương trình giảng dạy.\"\n    },\n    {\n      \"id\": \"s500_0405::historical-rejudge::0\",\n      \"support\": \"partial\",\n      \"supported_fact_indices\": [\n        0\n      ],\n      \"uncertain\": true,\n      \"needs_external_context\": true,\n      \"reason\": \"Đoạn văn nhắc đến trách nhiệm cung cấp thông tin của người quản lý, sử dụng đường cao tốc cho trung tâm quản lý điều hành và Cảnh sát giao thông, nhưng câu hỏi yêu cầu tổ chức được giao bảo trì đường cao tốc. Cần ngữ cảnh bổ sung để xác định mối quan hệ giữa tổ chức bảo trì và các bên.\"\n    },\n    {\n      \"id\": \"s500_0405::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn nói về trách nhiệm cung cấp thông tin của Cảnh sát giao thông chứ không phải của tổ chức được giao bảo trì đường cao tốc.\"\n    },\n    {\n      \"id\": \"s500_0437::historical-rejudge::0\",\n      \"support\": \"uncertain\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": true,\n      \"needs_external_context\": true,\n      \"reason\": \"Đoạn văn chỉ liệt kê nội dung điều tra tai nạn chưa xác định có dấu hiệu tội phạm bao gồm 'các hoạt động khác theo quy định của pháp luật' chứ chưa liệt kê cụ thể việc tạm giữ phương tiện, giấy tờ hay đồ vật như yêu cầu.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3997,
+    "completion_tokens": 505,
+    "total_tokens": 4502
+  }
+}

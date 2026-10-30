@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4199,
+    "completion_tokens": 451,
+    "total_tokens": 4650
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "amendment-wave-016::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản chỉ nói về chiều dài xếp hàng hóa cho phép và thiết bị chứa hàng, không đề cập đến việc cố định hàng trên rơ moóc, sơ mi rơ moóc."
+      },
+      {
+        "id": "amendment-wave-016::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản chỉ quy định về khối lượng toàn bộ của tổ hợp xe ô tô kéo rơ moóc, hoàn toàn không liên quan đến việc cố định hàng hóa."
+      },
+      {
+        "id": "amendment-wave-017::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định về việc tăng, giảm phí bảo hiểm, không đề cập đến mức giảm trừ bồi thường thiệt hại tài sản khi không thông báo tai nạn."
+      },
+      {
+        "id": "amendment-wave-017::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định về việc chấm dứt hợp đồng bảo hiểm khi chuyển quyền sở hữu xe cơ giới, không chứa thông tin về mức giảm trừ bồi thường."
+      }
+    ]
+  },
+  "seconds": 1.75
+}

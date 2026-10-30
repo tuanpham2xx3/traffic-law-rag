@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4008,
+    "completion_tokens": 437,
+    "total_tokens": 4445
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "amendment-wave-012::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage deals with insurance contract termination upon ownership transfer under Nghị định 67/2023, which is unrelated to the query about vehicle circulation extensions."
+      },
+      {
+        "id": "amendment-wave-012::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses responsibilities of driving training facilities upon license revocation, unrelated to the query about Chinese vehicle circulation."
+      },
+      {
+        "id": "amendment-wave-013::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage relates to administrative procedures under Nghị định 151/2024/NĐ-CP, not the timeline for meeting requirements under Nghị định 158/2024/NĐ-CP."
+      },
+      {
+        "id": "amendment-wave-013::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage repeals a circular on driver training, unrelated to the required facts about compliance deadlines under Nghị định 158/2024/NĐ-CP."
+      }
+    ]
+  },
+  "seconds": 1.73
+}

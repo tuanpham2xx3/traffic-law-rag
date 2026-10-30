@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4212,
+    "completion_tokens": 381,
+    "total_tokens": 4593
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "amendment-wave-020::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses training course completion requirements for driving learners, unrelated to the query about preserving exam results."
+      },
+      {
+        "id": "amendment-wave-020::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses responsibilities upon revocation of a training facility license, unrelated to the query about preserving exam results."
+      },
+      {
+        "id": "amendment-wave-021::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses training course completion criteria for driving, unrelated to student conduct evaluation criteria regarding traffic law compliance."
+      },
+      {
+        "id": "amendment-wave-021::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses operating conditions for rudimentary vehicles, unrelated to student conduct evaluation criteria regarding traffic law compliance."
+      }
+    ]
+  },
+  "seconds": 1.76
+}

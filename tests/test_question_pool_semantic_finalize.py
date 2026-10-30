@@ -64,3 +64,23 @@ def test_subject_quote_must_be_exact_runtime_substring():
     result=revalidate_entry(*args)
     assert result['decision']['schema_valid'] is False
     assert result['decision']['positive_pass'] is False
+
+
+def test_latest_valid_attempt_selection_preserves_new_negative_and_ignores_invalid():
+    from tools.data.question_pool_semantic_finalize import select_current_attempt
+    old={'decision':{'schema_valid':True,'positive_pass':True},'name':'old'}
+    rejected={'decision':{'schema_valid':True,'positive_pass':False},'name':'negative'}
+    invalid={'decision':{'schema_valid':False,'positive_pass':False},'name':'invalid'}
+    assert select_current_attempt([old,rejected,invalid])['name']=='negative'
+    assert select_current_attempt([invalid])['name']=='invalid'
+
+
+def test_independent_receipt_adds_verified_packet_hashes_without_fake_model_provenance():
+    from tools.data.question_pool_semantic_finalize import independent_receipt
+    original=fixture()[0]
+    result=independent_receipt(original,{'id':'q','positive_pass':True,'reason':'Read exact visible evidence'},reviewer='Codex /root',proof_path='root-review.json',proof_sha256='proof')
+    assert result['packet_sha256']==original['packet_sha256']
+    assert result['fact_revision_sha256']==original['fact_revision_sha256']
+    assert result['reviewer']=='Codex /root'
+    with pytest.raises(ValueError,match='independent_stale'):
+        independent_receipt(original,{'id':'q','packet_sha256':'stale','positive_pass':True,'reason':'evidence'},reviewer='Codex /root',proof_path='p',proof_sha256='s')

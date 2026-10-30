@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4106,
+    "completion_tokens": 332,
+    "total_tokens": 4438
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "amendment-question-008::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage is about driver training center examination data storage for motorbikes from a BCA circular, completely unrelated to the Department of Construction storage duration under Circular 14/2025/TT-BXD."
+      },
+      {
+        "id": "amendment-question-008::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage covers fee collection and budget remittance under a BTC circular, entirely unrelated to the query about the Department of Construction storage time."
+      },
+      {
+        "id": "amendment-question-009::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses international transport permits for commercial vehicles, completely unrelated to cargo height limits on open-box trucks."
+      },
+      {
+        "id": "amendment-question-009::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage deals with vehicle lease contracts for unregistered owners, entirely unrelated to cargo height limits and safety requirements for trucks."
+      }
+    ]
+  },
+  "seconds": 1.83
+}

@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-pi3katuwLcL01e8P7uCi2Ak",
+  "object": "chat.completion",
+  "created": 1793338791,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-wave-022::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Văn bản đề cập đến phương tiện GMS và sổ TAD, không phải phương tiện Campuchia hay Giấy phép liên vận giữa Campuchia và Việt Nam.\"\n    },\n    {\n      \"id\": \"amendment-wave-022::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Văn bản đề cập đến phương tiện và giấy phép của Trung Quốc, không phải của Campuchia.\"\n    },\n    {\n      \"id\": \"amendment-wave-023::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Văn bản đề cập đến thời hạn cấp lại chứng chỉ (02 ngày làm việc), không liên quan đến thời hạn thông báo hồ sơ cần sửa đổi, bổ sung theo yêu cầu.\"\n    },\n    {\n      \"id\": \"amendment-wave-023::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Văn bản đề cập đến trách nhiệm của cơ sở đào tạo lái xe khi bị thu hồi giấy phép, không liên quan đến thời hạn thông báo hồ sơ cần sửa đổi, bổ sung của cơ quan có thẩm quyền.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4072,
+    "completion_tokens": 439,
+    "total_tokens": 4511
+  }
+}
