@@ -1534,3 +1534,30 @@ gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
 Next locked action: continue source-grounded review at v10 batch 47 in a new
 hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
 source-review decisions into TRAIN.
+
+## V33 checkpoint: Codex-only source coverage batches 0-48 (2026-11-01)
+
+Reviewed v10 batches 47-48: 12 facts across 12 bodies in ND-158-2024,
+Articles 56 and 76. Visually inspected pinned PDF printed pages 75, 91, and
+92. Article 56 facts cover stopping a route, notice timing and public notice
+of frequency changes. Article 76 facts preserve the source's transition
+conditions and dates as written; they are not conclusions about current legal
+validity.
+
+The V33 verifier passed packet/body/fact hashes, exact direct-source fragments,
+all 12 full PDF quote/body matches, PDF/page pins, and cumulative counters.
+Current revision: 309 facts (304 supported, 5 unsupported) across 294 bodies
+(279 complete-local, 9 gaps, 4 excluded locators, 2 excluded dependencies).
+Cumulative bounded tally: 333 supported, 6 unsupported, and 272 unreviewed of
+613; 341/613 (55.63%) have a disposition, including two non-normative
+exclusions. Body tally: 304 complete-local, 9 gaps, 6 excluded, 1 unresolved,
+2 excluded dependencies, and 233 unreviewed of 555. Whole-corpus denominator
+remains unverified. No provider calls, TRAIN admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v33-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v33-codex/verify_v33.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: continue source-grounded review at v10 batch 49 in a new
+hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
+source-review decisions into TRAIN.
