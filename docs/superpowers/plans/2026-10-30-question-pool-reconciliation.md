@@ -1005,6 +1005,32 @@ hash-pinned revision. Retain the unsupported fact/body gap from batch 9 pending
 a new fact revision and rejudge; do not edit old revisions or call 9router.
 
 
+## Checkpoint: Codex-only source coverage batches 0-14 (2026-11-01)
+
+Reviewed v10 batches 13-14 against the pinned source. These contain 13 atomic
+facts across 12 bodies in LAW-TTATGTDB Article 83: investigation/settlement
+principles and the procedures for cases without an identified crime indication.
+Checked the criminal-indicator branch, accident-scene examinations, custody,
+statements, checks, searches, expert review, and scene reconstruction. All 13
+facts match the source wording and conditions. No legal-currentness claim was
+made.
+
+The v16 independent verifier passed hashes, exact IDs, quote/dependency
+presence, and cumulative counts. Bounded tally: 124 supported, 2 unsupported,
+2 excluded nonnormative, and 485 unreviewed of 613; 128/613 (20.88%) have a
+disposition. Body tally: 112 complete-local, 1 gap, 3 excluded, 1 unresolved,
+1 excluded dependency, and 437 unreviewed of 555. The earlier unsupported
+batch-9 fact remains quarantined. Whole-corpus denominator unverified; no TRAIN
+admission or promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v16-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v16-codex/verify_v16.py`;
+gate passed with zero provider calls.
+
+Next locked action: continue at v10 batch 15 in a new hash-pinned revision;
+preserve the batch-9 gap and do not call 9router.
+
+
 ## Checkpoint: Codex-only source coverage batches 0-10 (2026-11-01)
 
 Continued without 9router. Manually checked v10 batches 9-10 against the
