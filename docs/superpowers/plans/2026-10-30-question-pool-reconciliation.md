@@ -1684,3 +1684,35 @@ Next locked action: continue source-grounded Codex review at v10 batch 57 in a
 new hash-pinned revision. Preserve unsupported facts and body gaps; do not
 promote source-review decisions into TRAIN.
 
+## V38 checkpoint: Codex-only source coverage batches 0-58 (2026-11-01)
+
+Reviewed v10 batches 57-58: 11 source-relative facts across 10 normative
+bodies in ND-176-2024 Articles 7-9 and ND-184-2025-PART1 Article 27. Visually
+checked the pinned signed PDFs: ND-176 printed pages 5-6 and ND-184 printed
+page 45. ND-184 page 46 was inspected only to confirm that points b and c
+continue beyond the selected point-a source body; those points were not
+adjudicated by these batches. The ND-176 Article 7 clause 4 generic rate
+reference remains a separately evidenced dependency because this packet does
+not identify a specific target provision/rate. The ND-184 Article 27 heading
+is an excluded locator, not a rule. Both Markdown editions remain unapproved
+globally; no current-validity conclusion is made.
+
+The V38 verifier passed packet/body/fact hashes, exact direct-source fragments,
+all 11 full PDF quote/body matches, two signed-PDF hashes/page pins, dependency
+and locator dispositions, and cumulative counters. Current revision: 371 facts
+(366 supported, 5 unsupported) across 354 bodies (336 complete-local, 9 gaps,
+6 excluded locators, 3 excluded dependencies). Cumulative bounded tally: 395
+supported, 6 unsupported, and 210 unreviewed of 613; 403/613 (65.74%) have a
+disposition, including two non-normative exclusions. Body tally: 361
+complete-local, 9 gaps, 8 excluded, 1 unresolved, 3 excluded dependencies,
+and 173 unreviewed of 555. Whole-corpus denominator remains unverified. No
+provider calls, TRAIN admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v38-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v38-codex/verify_v38.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: continue source-grounded Codex review at v10 batch 59 in a
+new hash-pinned revision. Preserve unsupported facts, body gaps, and unresolved
+dependencies; do not promote source-review decisions into TRAIN.
+
