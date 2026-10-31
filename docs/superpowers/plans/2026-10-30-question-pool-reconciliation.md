@@ -976,3 +976,31 @@ reviewed may the workflow reconcile the separate 178 pending controller
 dispositions, establish whole-corpus coverage, validate protected splits, and
 evaluate train-readiness. Do not call 9router or treat this checkpoint as
 training approval.
+
+
+## Checkpoint: Codex-only source coverage batches 0-10 (2026-11-01)
+
+Continued without 9router. Manually checked v10 batches 9-10 against the
+source: 16 atomic facts across 12 bodies. Fifteen facts match the pinned text.
+One fact (`d9a271385a81d893ab285c605ac9951cc5026f44`) was marked `unsupported`
+as phrased: it attaches “theo quy định của pháp luật” to the beneficiary's
+entitlement, while the source attaches that qualifier to the unit's duty to
+resolve compensation. Its body is `gap` until a fact-revision is authored and
+rejudged. This is a wording/scope disposition, not an OCR finding or legal
+interpretation.
+
+The independent v14 hash/ID/source/progress verifier passed. Cumulative bounded
+tally: 97 supported, 2 unsupported, 2 excluded nonnormative, and 512
+unreviewed of 613; 101/613 (16.48%) have a disposition. Body tally: 88
+complete-local, 1 gap, 3 excluded, 1 unresolved, 1 excluded dependency, and
+461 unreviewed of 555. Whole-corpus denominator is still unverified. No TRAIN
+admission or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v14-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v14-codex/verify_v14.py`;
+gate passed with zero provider calls.
+
+Next locked action: continue Codex-only source review at v10 batch 11 in a new
+hash-pinned revision. Keep unsupported facts and their bodies out of any
+promotion; resolve the noted wording issue by a distinct fact revision with
+fresh review, not by editing this historical artifact. Do not run 9router.
