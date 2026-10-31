@@ -253,3 +253,4 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
 
 - The user selected Codex-only processing for the remaining question-pool work; do not make new 9Router/provider calls. Historical model receipts may be retained only with their true route/provenance, and Codex rejudgments must name Codex as reviewer.
 - V55 audit showed the current negative source gate had accepted `split=train` without requiring `train_admitted=true`. The guard now enforces exact positive admission truth. Do not lower or bypass this gate to restore counts; create a new source-bound derivative and rejudge affected negatives.
+- Passage-to-page token recall is a triage signal, not an OCR-error verdict. Keep page identity, required-fact quote support, exact passage fidelity, and whole-source approval as separate checks; a visible page or high token score alone cannot certify the whole passage or source edition.

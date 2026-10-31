@@ -2534,3 +2534,51 @@ Verification: `py -X utf8 reports/question-pool-independent-negative-remine-v1/v
 3. Do not write row receipts or pass the label/token/split stage until every
    row has a verified evidence artifact. Then recompute controller state and
    continue to coverage, gap-fill and frozen evaluation.
+
+
+## V70 checkpoint: conservative dispositions for rows without current source admission (2026-11-01)
+
+Continued with Codex only, with zero 9Router/provider calls. Reconciled the 178
+pending controller rows against the exact current admission registry and
+positive-source audit. For 112 rows, the current exact evidence does not support
+TRAIN membership: 48 have an exact source candidate but no exact current TRAIN
+admission, 1 candidate is absent from the selected source edition, and 63 have
+no current exact admitted membership. Created hash-bound `quarantined_source`
+receipts in a new immutable V70 derivative; no source gate, pinned revision,
+Gold/heldout split, or TRAIN dataset was modified.
+
+The remaining 66 are exactly the V67 question rows with current exact positive
+membership and two structurally valid independent negatives each. Structural
+readiness is not semantic/source approval: all 66 remain pending because their
+selected source documents are still marked `unapproved_overlay_draft`, and the
+exact source excerpt plus label/token/split receipts are not yet certified.
+
+Artifacts: `reports/question-pool-label-token-split-v70/` (`build_v70.py`,
+`verify_v70.py`, 112 row proofs, combined/new decisions, rebased source and
+semantic stage proofs, status, summary, manifest).
+
+Verification commands all passed:
+- `py -X utf8 reports/question-pool-label-token-split-v70/verify_v70.py` —
+  112/112 quarantine proofs bind to current exact evidence; controller is
+  595/661, with 66 pending at `LABEL_TOKEN_SPLIT`.
+- `py -X utf8 reports/question-pool-independent-negative-remine-v1/verify_pdf_visual_review_v1.py`
+  — 18/18 low-match page images rerender identically; scope is page presence and
+  mapping plausibility only.
+- `py -X utf8 reports/question-pool-independent-negative-remine-v1/verify_v2.py`
+  — 49/49 Codex-reviewed negative decisions pass hash/token/source/group checks.
+- `py -X utf8 reports/question-pool-independent-negative-remine-v1/verify_v67.py`
+  — 66/66 rows pass the two-negative structural gate.
+- Positive source and required-fact quote audit verifiers — 138/138 source rows
+  and 96/96 fact quotes accounted for; neither audit grants full passage
+  approval or TRAIN admission.
+
+### Next locked action
+
+Independently rejudge all 132 negative passages against their exact query and
+current required facts, checking source PDF alignment for the low-match cases;
+then audit all 66 positive passages and their 96 supporting quotes against the
+same PDF edition. Preserve any valid negative, replace only a verified false
+negative from a current eligible source, and quarantine unresolved source text.
+Write `LABEL_TOKEN_SPLIT` receipts only after source excerpt, semantic, pair384,
+and protected-split evidence are all bound to the same row revision. Keep the
+controller at 595/661 until those checks pass; do not train or promote early.
