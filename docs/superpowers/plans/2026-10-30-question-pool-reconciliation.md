@@ -1378,3 +1378,41 @@ gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
 Next locked action: continue source-grounded review at v10 batch 37 in a new
 hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
 source-review decisions into TRAIN.
+
+## V27 artifact correction and V28 checkpoint (2026-11-01)
+
+Post-commit audit found that Windows PowerShell's text pipeline had replaced
+Vietnamese characters with `?` in the 12 newly added PDF evidence quotes in
+V27. Its verifier repeated those damaged phrases and therefore passed without
+detecting the corruption. V27 remains immutable history, but its 12 PDF quote
+fields must not be used as evidence. The underlying packet facts and visual PDF
+inspection were not altered. V28 regenerates the cumulative artifact and uses
+the complete exact packet body as each visually checked PDF quote; its verifier
+requires exact quote/body equality and rejects replacement question marks.
+
+Reviewed v10 batches 37-38: 12 facts across 12 bodies in ND-156-2024,
+Articles 3-4 and 28-29. Visually checked signed-PDF printed pages 2, 12, and
+13. Article 28's second transition fact carries the exact Law 36/2024
+Article 38(1)(d) chunk as dependency evidence. Article 29's binding uses a
+hash-pinned verified source span rather than a chunk ID; V28 now verifies the
+source-file hash and exact character-span hash instead of rejecting or
+misbinding it.
+
+The V28 verifier passed packet/body/fact hashes, direct text evidence, all 24
+repaired/new full-body PDF quote anchors, PDF hash/page pins, the Law 36
+dependency, the verified Article 29 source span, and cumulative counters.
+Current revision: 243 facts (238 supported, 5 unsupported) across 234 bodies
+(223 complete-local, 7 gaps, 2 excluded locators, 2 excluded dependencies).
+Cumulative bounded tally: 267 supported, 6 unsupported, and 338 unreviewed of
+613; 275/613 (44.86%) have a disposition. Body tally: 248 complete-local, 7
+gaps, 4 excluded, 1 unresolved, 2 excluded dependencies, and 293 unreviewed of
+555. Whole-corpus denominator remains unverified. No provider calls, TRAIN
+admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v28-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v28-codex/verify_v28.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: continue source-grounded review at v10 batch 39 in a new
+hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
+source-review decisions into TRAIN.
