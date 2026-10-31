@@ -1190,3 +1190,30 @@ gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
 Next locked action: review v10 batch 25 onward in a new hash-pinned revision.
 Preserve all unsupported facts and body gaps; no source-coverage verdict grants
 TRAIN admission. Do not call 9router.
+
+
+
+## Checkpoint: Codex-only source coverage batches 0-26 (2026-11-01)
+
+Reviewed v10 batches 25-26: 13 atomic facts across 12 bodies covering auction
+plan contents, public notices, registration, and account instructions. Checked
+all cited propositions against the pinned ND-156 source PDF pages 5-6; the OCR
+overlay's wording and the facts match in these excerpts. This is limited to
+those pages and source propositions; no current-law conclusion or TRAIN
+admission follows.
+
+The v22 verifier passed 167 fact IDs, 162 body IDs, direct source fragments,
+PDF hashes/page references, and dependencies. Cumulative bounded tally: 193
+supported, 4 unsupported, 2 excluded non-normative, 414 unreviewed of 613;
+199/613 (32.46%) have a disposition. Body tally: 179 complete-local, 4 gaps,
+4 excluded, 1 unresolved, 2 excluded dependencies, and 365 unreviewed of 555.
+Whole-corpus denominator remains unverified; no provider calls and no TRAIN
+admission.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v22-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v22-codex/verify_v22.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: continue source-grounded Codex review at v10 batch 27 in a
+new hash-pinned revision. Preserve the existing unsupported/gap dispositions;
+no source review automatically admits a fact to TRAIN. Do not call 9router.
