@@ -1477,3 +1477,32 @@ gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
 Next locked action: continue source-grounded review at v10 batch 43 in a new
 hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
 source-review decisions into TRAIN.
+
+## V31 checkpoint: Codex-only source coverage batches 0-44 (2026-11-01)
+
+Reviewed v10 batches 43-44: 11 facts across 12 bodies in ND-158-2024,
+Articles 29, 44, and 56. Visually inspected the signed PDF printed pages 41,
+59, 73, and 74. The seven permit categories in Article 44 and the selected
+Vietnam-Laos route-registration clauses match the pinned pages. Article 44's
+introductory protocol/definition text has no atomic fact in the packet, so its
+body remains a coverage gap rather than being counted as covered by the
+category facts. No present-validity conclusion is inferred.
+
+The V31 verifier passed packet/body/fact hashes, exact direct-source fragments,
+all 11 full PDF quote/body matches, PDF/page pins, and the explicit Article 44
+introductory gap disposition. Current revision: 281 facts (276 supported, 5
+unsupported) across 270 bodies (255 complete-local, 9 gaps, 4 excluded
+locators, 2 excluded dependencies). Cumulative bounded tally: 305 supported,
+6 unsupported, and 300 unreviewed of 613; 313/613 (51.06%) have a disposition,
+including two non-normative exclusions. Body tally: 280 complete-local, 9
+gaps, 6 excluded, 1 unresolved, 2 excluded dependencies, and 257 unreviewed
+of 555. Whole-corpus denominator remains unverified. No provider calls, TRAIN
+admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v31-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v31-codex/verify_v31.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: continue source-grounded review at v10 batch 45 in a new
+hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
+source-review decisions into TRAIN.
