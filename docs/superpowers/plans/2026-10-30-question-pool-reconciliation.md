@@ -1005,6 +1005,35 @@ hash-pinned revision. Retain the unsupported fact/body gap from batch 9 pending
 a new fact revision and rejudge; do not edit old revisions or call 9router.
 
 
+## Checkpoint: Codex-only source coverage batches 0-16 (2026-11-01)
+
+Reviewed v10 batches 15-16 against pinned source text: 10 atomic facts across
+10 fact-bearing bodies, all source-supported. Also dispositioned two packet
+bodies with no atomic fact. The Article 83 catch-all “other activities” has no
+fact unit in this bounded packet, so it is explicitly `gap`, not silently
+counted complete. ND-151 Article 11 clause 1 point b is only a cross-reference
+to clause 2 point a; it is recorded as `excluded_dependency` with the exact
+target chunk and quote, not counted as a standalone fact. The resolver was
+extended to locate repo-relative pinned source text for this packet family.
+
+The v17 independent verifier passed hashes, exact IDs, direct and dependency
+quote presence, and aggregate counts. Bounded tally: 134 supported, 2
+unsupported, 2 excluded nonnormative, and 475 unreviewed of 613; 138/613
+(22.51%) have a disposition. Body tally: 122 complete-local, 2 gaps, 3
+excluded, 1 unresolved, 2 excluded dependencies, and 425 unreviewed of 555.
+Whole-corpus denominator remains unverified. No TRAIN admission or promotion.
+The batch-9 unsupported fact remains quarantined.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v17-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v17-codex/verify_v17.py`;
+gate passed with zero provider calls.
+
+Next locked action: continue Codex-only review at v10 batch 17 in a new
+hash-pinned revision. Resolve explicit gaps as separate fact revisions or
+documented exclusions; preserve dependency links and never promote the source
+review directly into TRAIN.
+
+
 ## Checkpoint: Codex-only source coverage batches 0-14 (2026-11-01)
 
 Reviewed v10 batches 13-14 against the pinned source. These contain 13 atomic
