@@ -145,6 +145,11 @@ Rules:
   luồng chính đã hết lượt. Kiểm trạng thái thực tế và tiếp quản phần độc lập
   còn làm được. Nếu root duyệt nhãn do worker khác soạn, ghi reviewer Codex
   `/root` và lý do/hash thật; không giả subagent đã duyệt thành công.
+- Người dùng chốt cho đợt hoàn thiện question pool hiện tại: không dùng 9Router;
+  Codex tự làm phần còn lại. Không gửi request tới worker/provider cho luồng
+  này trừ khi người dùng đổi quyết định. Ghi rõ Codex reviewer và provider
+  calls = 0 trong receipt; không gắn provenance Gemini/Claude cho việc Codex
+  tự kiểm.
 
 For every non-trivial task, always consider whether the work can be split into
 independent tracks and delegated to sub-agents before executing a long
@@ -197,3 +202,54 @@ lại và tiếp tục đến checkpoint kế tiếp.
 Nếu người dùng nói `làm đi`, `tiếp tục`, `làm theo plan`, hoặc tương đương,
 phải tiếp tục cho đến khi đạt một trong hai điều kiện trên; không được tự ý
 ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết định đã khóa.
+
+
+## X?c minh model upstream
+
+- `BoundedClient` ghi model y?u c?u, kh?ng x?c nh?n upstream th?c nh?n. V?i lu?ng c?n model c? th?, l?u v? ki?m `wire.model` t? raw response tr??c khi d?ng ph?n quy?t; sai ho?c thi?u alias th? gi? unlabeled, ghi ??ng provenance v? d?ng c?c batch ti?p theo ?? tr?nh ti?u th?m l??t. Kh?ng coi `/v1/models` l? b?ng ch?ng route th?c t?.
+
+
+## Provider response recovery and checkpoints
+
+- Keep raw/request/wire immutable. Parse a response in a derived revision only when the body is exactly one outer ` ```json ... ``` ` fence with no preamble or trailing text, `finish_reason` confirms completion, the upstream alias is verified, packet/prompt hashes match, and schema validation passes. Save the parsed response, its hash, and the transformation; never rewrite raw bytes to turn a parse failure into PASS.
+- Persist a successful attempt before sending the next packet. Regression tests must cover fenced JSON, missing wire, persistence failure, and resume so a checkpoint error cannot lose a received result or silently send later packets.
+
+
+## Provider latency limit (user decision 2026-10-30)
+
+- For new worker requests, if no response is received within90 seconds, cancel
+  that local attempt, retain its request reservation and any raw/wire evidence,
+  record cancellation truthfully, and retry at most once with a smaller task.
+  Do not wait300 seconds again by default or infer quota exhaustion from silence.
+  This applies prospectively; do not rewrite historical timeout receipts.
+
+
+## Source-group revision precedence
+
+- When a draft/source inventory quarantine group differs from a newer frozen
+  admission, verify the actual train row, exact chunk split decision, current
+  component/document registry, manifests and protected-scope lineage. An older
+  pre-admission flag alone is not a current conflict. Rebind only in a new
+  hash-pinned derivative; keep original source bytes/family and historical flags.
+  A source-group rebind never reuses a historical negative verdict for a new
+  query: require exact current facts and visible passage, and recheck token and
+  global source/Gold gates before TRAIN admission.
+
+
+## Current question-pool provider route (2026-10-30)
+
+- New question-pool workers must use `tools.data.question_pool_worker_route.make_client`
+  and the project `.env` worker model/actual-alias configuration. Do not import
+  historical `question_pool_proposition_pilot.safe_sender` for provider calls.
+- Historical sender hardcodes an old HTTP model despite a different BoundedClient
+  requested-model receipt; this is a verified local payload mismatch, not evidence
+  of router fallback. Pinned historical sources/raw remain immutable and are not
+  supported entrypoints for new work. The new CLI rejects legacy execution.
+- Changing model requires its verified actual wire alias, not a silent fallback.
+  Missing/mismatched wire, incomplete completion or failed parse must remove the
+  response before any label adjudication. Current route timeout is at most90s.
+
+## Question-pool continuation decision (2026-11-01)
+
+- The user selected Codex-only processing for the remaining question-pool work; do not make new 9Router/provider calls. Historical model receipts may be retained only with their true route/provenance, and Codex rejudgments must name Codex as reviewer.
+- V55 audit showed the current negative source gate had accepted `split=train` without requiring `train_admitted=true`. The guard now enforces exact positive admission truth. Do not lower or bypass this gate to restore counts; create a new source-bound derivative and rejudge affected negatives.
