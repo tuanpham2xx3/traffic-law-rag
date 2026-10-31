@@ -1122,3 +1122,34 @@ Next locked action: continue Codex-only source review at v10 batch 11 in a new
 hash-pinned revision. Keep unsupported facts and their bodies out of any
 promotion; resolve the noted wording issue by a distinct fact revision with
 fresh review, not by editing this historical artifact. Do not run 9router.
+
+## Checkpoint: Codex-only source coverage batches 0-22 (2026-11-01)
+
+V20 corrects the evidence representation exposed by audit: a packet body can
+join source fragments while omitting intervening clauses. Such text must not be
+stored as one continuous quotation. The new revision stores each exact source
+fragment separately and verifies every fragment against the pinned source. V19
+and earlier artifacts remain immutable.
+
+Manually reviewed v10 batches 21-22: 13 atomic facts across 12 bodies, all
+source-supported at the wording/scope level. Resolved Article 26 vehicle-class
+references to exact Law 35/2024 Article 34(2) chunks; linked Article 13 and
+Article 11 dependencies to source passages. The ND-151 Article 10 source is a
+pinned unapproved overlay draft, so this is source-relative review only and is
+not a legal-currentness or TRAIN decision.
+
+V20 verifier passed hashes, packet/fact/body IDs, exact source-fragment matches,
+dependencies, and progress. Cumulative bounded tally: 169 supported, 4
+unsupported, 2 excluded non-normative, and 438 unreviewed of 613. Disposition
+coverage is 175/613 (28.55%). Body tally: 156 complete-local, 4 gaps, 3
+excluded, 1 unresolved, 2 excluded dependencies, and 389 unreviewed of 555.
+Whole-corpus denominator remains unverified. No TRAIN admission or promotion;
+provider calls: 0.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v20-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v20-codex/verify_v20.py`;
+gate `PASS_HASH_IDS_FRAGMENT_SOURCE_QUOTES_PROGRESS_DEPENDENCIES`.
+
+Next locked action: continue at v10 batch 23 in a new hash-pinned revision.
+Keep the four unsupported facts and four body gaps quarantined; do not call
+9router or promote source-review decisions into TRAIN.
