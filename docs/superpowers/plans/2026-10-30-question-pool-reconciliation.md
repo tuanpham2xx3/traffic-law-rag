@@ -1000,6 +1000,42 @@ Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remai
 Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v15-codex/verify_v15.py`;
 gate passed with zero provider calls.
 
+
+## Checkpoint: Codex-only source coverage batches 0-20 (2026-11-01)
+
+Continued without provider calls. The first pass of batches 17-18 was preserved
+as immutable v18. A follow-up scope audit found that the ND-151 Article 11
+clause 9(a) fact attached the database-wide general requirements to the
+violator-info subitem; v19 supersedes that verdict as `unsupported` and marks
+its body `gap`. This is a source-scope correction, not an OCR error. The
+earlier v18 tally is historical and must not be used as the current tally.
+
+Reviewed batches 19-20: 12 facts across 12 bodies, covering sanction metadata,
+license-point deductions, journey/driver data, driving-time management, and
+accident statistics/vehicle details. These 12 facts match the source wording.
+The same scope audit also marked the batch-18 vehicle-violation fact
+(`5e83adc94567f33a4214001daa1e259765923fbf`) unsupported because it narrows a
+database-wide requirement to one subitem. It and the earlier two unsupported
+facts remain outside promotion; their bodies are gaps. No fact text or source
+edition was edited.
+
+The v19 hash/ID/source/dependency/progress verifier passed. Current bounded
+tally: 156 supported, 4 unsupported, 2 excluded nonnormative, and 451
+unreviewed of 613; 162/613 (26.43%) have a disposition. Body tally: 144
+complete-local, 4 gaps, 3 excluded, 1 unresolved, 2 excluded dependencies, and
+401 unreviewed of 555. Whole-corpus denominator remains unverified; no TRAIN
+admission or promotion.
+
+Artifacts: immutable revisions v18 and v19 under
+`reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v18-codex/`
+and `.../semantic-remaining-v19-codex/`. The latest verifier is
+`py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v19-codex/verify_v19.py`;
+it passed with zero provider calls.
+
+Next locked action: continue source review at v10 batch 21 in a new
+hash-pinned revision. Keep the four unsupported facts and four gaps quarantined
+until a separate fact revision and rejudge resolves them; do not call 9router.
+
 Next locked action: continue Codex-only review at v10 batch 13 in a new
 hash-pinned revision. Retain the unsupported fact/body gap from batch 9 pending
 a new fact revision and rejudge; do not edit old revisions or call 9router.
