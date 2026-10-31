@@ -1506,3 +1506,31 @@ gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
 Next locked action: continue source-grounded review at v10 batch 45 in a new
 hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
 source-review decisions into TRAIN.
+
+## V32 checkpoint: Codex-only source coverage batches 0-46 (2026-11-01)
+
+Reviewed v10 batches 45-46: 16 facts across 12 bodies in ND-158-2024,
+Article 56. Visually inspected the pinned PDF printed pages 74-75. This slice
+covers the vehicle registration and ownership documents, route plan, route
+authority and filing channels, correction notices and deadlines, result
+delivery, the 60-day inactivity rule, route endpoints, trip-order issuance,
+and adding/replacing vehicles. The selected facts match the scanned source;
+this is source-relative review only.
+
+The V32 verifier passed packet/body/fact hashes, exact direct-source fragments,
+all 16 full PDF quote/body matches, PDF/page pins, and cumulative counters.
+Current revision: 297 facts (292 supported, 5 unsupported) across 282 bodies
+(267 complete-local, 9 gaps, 4 excluded locators, 2 excluded dependencies).
+Cumulative bounded tally: 321 supported, 6 unsupported, and 284 unreviewed of
+613; 329/613 (53.67%) have a disposition, including two non-normative
+exclusions. Body tally: 292 complete-local, 9 gaps, 6 excluded, 1 unresolved,
+2 excluded dependencies, and 245 unreviewed of 555. Whole-corpus denominator
+remains unverified. No provider calls, TRAIN admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v32-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v32-codex/verify_v32.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: continue source-grounded review at v10 batch 47 in a new
+hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
+source-review decisions into TRAIN.
