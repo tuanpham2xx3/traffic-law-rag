@@ -1250,3 +1250,32 @@ gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
 Next locked action: continue source-grounded review at v10 batch 29 in a new
 hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
 source-review decisions into TRAIN.
+
+## Checkpoint: Codex-only source coverage batches 0-30 (2026-11-01)
+
+Reviewed v10 batches 29-30: 13 facts across 12 bodies in ND-156-2024,
+Articles 2 and 15-19. Checked the relevant signed-PDF pages visually: page 2
+for the Article 2 scope item, page 7 for Article 15 and Article 16(1), and page
+8 for Article 16(2) and Articles 17-19. The listed prohibited auction conduct,
+result publication, transfer/approval deadlines, required notice contents,
+payment period, and excluded registration fee match the source as phrased.
+The existing Article 14 simultaneity fact remains unsupported and its body
+remains a gap; this checkpoint does not rewrite that earlier disposition.
+
+The v24 verifier passed source/input/output hashes, packet/fact/body IDs, exact
+source fragments, PDF hashes and pages, dependency evidence, and aggregate
+counts. Current revision: 192 facts (188 supported, 4 unsupported) across 186
+bodies (177 complete-local, 5 gaps, 2 excluded locators, 2 excluded
+dependencies). Cumulative bounded tally: 217 supported, 5 unsupported, and 389
+unreviewed of 613; 224/613 (36.54%) have a disposition. Body tally: 202
+complete-local, 5 gaps, 4 excluded, 1 unresolved, 2 excluded dependencies,
+and 341 unreviewed of 555. The whole-corpus denominator remains unverified.
+No provider calls, TRAIN admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v24-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v24-codex/verify_v24.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: continue source-grounded review at v10 batch 31 in a new
+hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
+source-review decisions into TRAIN.
