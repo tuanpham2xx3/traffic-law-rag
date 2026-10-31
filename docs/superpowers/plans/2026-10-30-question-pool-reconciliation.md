@@ -1153,3 +1153,40 @@ gate `PASS_HASH_IDS_FRAGMENT_SOURCE_QUOTES_PROGRESS_DEPENDENCIES`.
 Next locked action: continue at v10 batch 23 in a new hash-pinned revision.
 Keep the four unsupported facts and four body gaps quarantined; do not call
 9router or promote source-review decisions into TRAIN.
+
+## Checkpoint: Codex-only source coverage batches 0-24 (2026-11-01)
+
+Reviewed v10 batches 23-24: 11 atomic facts across 12 bodies. The six facts
+from ND-151 and five from ND-156 are supported by the specific cited clauses.
+An article-title-only ND-156 body is explicitly excluded as a locator. Kept
+source-relative scope; no effective-law certification and no TRAIN admission.
+
+Visual comparison against hash-pinned source PDFs resolved the OCR spellings
+in two ND-151 facts: page 23 reads "tấm phản quang" (the overlay says "tắm phản quang"),
+and page 33 reads "Kể từ" (the overlay says "Kế từ"). The four ND-156 facts
+covering scope, contract, fees, and auction planning were checked on source PDF
+pages 1, 4, and 5. Only those selected propositions are page-verified; the
+unapproved OCR overlay and the rest of that document remain outside TRAIN.
+Article 26 vehicle-type references point to exact Law 35/2024 Article 34(2)
+points d and đ; the 8% calculation points to ND-156 Article 6 clauses 1 and 2.
+
+Audit correction: v20's summary field counted all 143 rows as supported although
+three row verdicts are unsupported. The immutable v20 data remains unchanged;
+v21 derives unit totals from row verdicts and verifies them explicitly. This
+was a reporting-count bug, not a source-text or label change.
+
+The v21 verifier passed hashes, 154 fact IDs, 150 body IDs, exact direct-text
+fragments, dependency evidence, PDF hashes/page references, and progress.
+Cumulative bounded tally: 180 supported, 4 unsupported, 2 excluded
+non-normative, 427 unreviewed of 613; 186/613 (30.34%) have a disposition.
+Body tally: 167 complete-local, 4 gaps, 4 excluded, 1 unresolved, 2 excluded
+dependencies, and 377 unreviewed of 555. Whole-corpus denominator remains
+unverified; provider calls: 0.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v21-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v21-codex/verify_v21.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: review v10 batch 25 onward in a new hash-pinned revision.
+Preserve all unsupported facts and body gaps; no source-coverage verdict grants
+TRAIN admission. Do not call 9router.
