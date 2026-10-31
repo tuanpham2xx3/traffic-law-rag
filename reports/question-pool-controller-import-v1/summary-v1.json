@@ -1,0 +1,24 @@
+{
+  "schema": "question-pool-controller-import-v1",
+  "as_of": "2026-11-01",
+  "reviewer": "Codex /root; deterministic receipt migration, no provider calls",
+  "initial_inventory": 661,
+  "decision_receipts_imported": 483,
+  "decision_counts": {
+    "gold_reserved": 404,
+    "quarantined_source": 22,
+    "quarantined_scope": 57
+  },
+  "retained_current_train": 132,
+  "pending_dispositions": 178,
+  "passed_stages": [
+    "SOURCE_REBIND",
+    "SEMANTIC_REVIEW"
+  ],
+  "next_stage": "LABEL_TOKEN_SPLIT",
+  "train_ready": false,
+  "campaign_v2_mutated": false,
+  "receipt_bytes_preserved": true,
+  "proof_and_evidence_files_rehashed": 12,
+  "status_note": "483 means 404 Gold/protected, 57 scope-quarantined and 22 source-quarantined; none of these 483 are new TRAIN admissions."
+}

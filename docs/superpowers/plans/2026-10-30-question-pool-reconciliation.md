@@ -2378,3 +2378,54 @@ change these counts.
 3. Reconcile the 178 pending dispositions with the complete whole-pool
    controller, then rerun all stage verifiers and the frozen validation/test
    protocol. No training run or model promotion before those gates pass.
+
+
+## V65 checkpoint: import verified dispositions into the current controller (2026-11-01)
+
+An audit found two status artifacts with different lifecycle states. The
+create-only `question-pool-reconciliation-v2/status.json` was initialized with
+no decision receipts (0/661); the verified source/semantic stage was recorded
+separately in `question-pool-semantic-stage-v1`. This was not evidence that the
+483 decisions were invalid, but the v2 controller had not imported them.
+
+V65 checked all 483 decision IDs and row hashes against the v2 661-row registry,
+rehash-checked every per-row proof and every referenced evidence file, then ran
+the actual `question_pool_campaign.validate_receipts` and `campaign_status`
+functions with the pinned old decisions/stage receipts. All 483 validate with
+zero issues and reproduce the stage status: 404 `gold_reserved`, 57
+`quarantined_scope`, 22 `quarantined_source`; 132 retained historical TRAIN;
+178 pending at `LABEL_TOKEN_SPLIT`; `train_ready=false`. These 483 are not 483
+new TRAIN questions. Campaign v2 remains unchanged.
+
+Artifacts: `reports/question-pool-controller-import-v1/` contains the
+byte-preserved imported decision/stage receipts, the recomputed status,
+`build_v1.py`, `verify_v1.py`, summary and hash manifest.
+
+Verification: `py -X utf8 reports/question-pool-controller-import-v1/build_v1.py`
+then `py -X utf8 reports/question-pool-controller-import-v1/verify_v1.py` both
+pass. The V58 negative-ledger verifier also passes: 138 rows have a proposed
+two-negative floor, but no controller/TRAIN admission. The 138-row source gate
+recheck finds only 66/138 exact positive chunks currently `train_admitted`; 71
+lack an exact current admission decision and one has no matching decision for
+its positive witness. Thus V58's negative floor alone cannot make those 138
+rows train-ready; exact positive-source admission is the next technical gate.
+
+No provider calls or data admissions occurred.
+
+### Next locked actions
+
+1. Build a new source-admission edition for exact positive chunks whose split
+   group and protected-scope witnesses pass. Do not alter the pinned 138-row
+   source gate or wave24 package. For the existing 138, first resolve the 72
+   exact-positive admission gaps; join V58 negatives only by current fact hash,
+   candidate/body/source hashes and the two-negative floor. For the 11 V64
+   unique questions, include the positive second-pass review and preserve the
+   same-model-family limitation.
+2. Keep the 25 external-reference questions quarantined. Do not use the
+   `16/2021/TT-BGTVT` symbol scan as a family collision; close scope only with
+   exact source and component/Gold evidence.
+3. Emit current row receipts and rerun `campaign_status` only after source,
+   positive/negative labels, pair384 visibility and split gates are all pinned.
+   Then refresh dependent stage receipts against the new decision hash and
+   resume from the first invalidated stage. Do not train or promote before the
+   complete 661-row reconciliation and frozen validation/test gates pass.
