@@ -1217,3 +1217,36 @@ gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
 Next locked action: continue source-grounded Codex review at v10 batch 27 in a
 new hash-pinned revision. Preserve the existing unsupported/gap dispositions;
 no source review automatically admits a fact to TRAIN. Do not call 9router.
+
+## Checkpoint: Codex-only source coverage batches 0-28 (2026-11-01)
+
+Reviewed v10 batches 27-28: 12 atomic facts across 12 bodies in ND-156-2024,
+Articles 14-15. The source PDF pages 6-7 were visually checked for these
+propositions. Cross-reference evidence for the auction fee/deposit and repeat
+auction procedure was linked to the exact Article 7(1), Article 8(1), and
+Article 9(2) chunks.
+
+One fact (`f39e982d5d36e4d3e274a57f5d3f5c7a4aceeb37`) adds a simultaneity claim
+between identifying the sole registrant as winner and sending the notice. The
+source only states that the person is identified as winner and receives the
+notice/record before the auction time; it does not say those actions occur at
+the same time. Marked the fact unsupported and its body as a gap. This is a
+fact-wording disposition, not an OCR or legal-currentness conclusion.
+
+The v23 verifier passed hashes, packet/fact/body IDs, exact direct-source
+fragments, PDF hashes and page references, dependency evidence, and cumulative
+progress. Current revision: 179 facts (175 supported, 4 unsupported) across
+174 bodies (165 complete-local, 5 gaps, 2 excluded locators, 2 excluded
+dependencies). Cumulative bounded tally: 204 supported, 5 unsupported, and 402
+unreviewed of 613; 211/613 (34.42%) have a disposition. Body tally: 190
+complete-local, 5 gaps, 4 excluded, 1 unresolved, 2 excluded dependencies, and
+353 unreviewed of 555. Whole-corpus denominator remains unverified. No provider
+calls, TRAIN admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v23-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v23-codex/verify_v23.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: continue source-grounded review at v10 batch 29 in a new
+hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
+source-review decisions into TRAIN.
