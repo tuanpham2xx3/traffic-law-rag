@@ -1716,3 +1716,34 @@ Next locked action: continue source-grounded Codex review at v10 batch 59 in a
 new hash-pinned revision. Preserve unsupported facts, body gaps, and unresolved
 dependencies; do not promote source-review decisions into TRAIN.
 
+## V39 checkpoint: Codex-only source coverage batches 0-60 (2026-11-01)
+
+Reviewed v10 batches 59-60: 16 source-relative facts across 11 normative bodies
+in ND-184-2025 Articles 27-28 and ND-218-2026 Article 16. Visually checked the
+pinned signed PDFs: ND-184 printed pages 46-47 and ND-218 printed pages 17-18.
+The apparent ND-218 page-9 match was rejected because it is a different clause
+with a repeated amendment prefix. ND-184 Article 27(4)(c) points to Nghị định
+151 Article 12(1)(a),(đ); those definitions were visually checked on signed PDF
+pages 12-13, but no canonical target chunks are present, so that body remains
+an excluded dependency and is not counted as a fact. ND-184/ND-218 Markdown
+editions remain globally unapproved; no current-validity conclusion is made.
+
+The V39 verifier passed packet/body/fact hashes, exact direct-source fragments,
+16 PDF page/phrase pins, signed-PDF hashes, dependency targets, and cumulative
+counters. Current revision: 387 facts (382 supported, 5 unsupported) across
+366 bodies (347 complete-local, 9 gaps, 6 excluded locators, 4 excluded
+dependencies). Cumulative bounded tally: 411 supported, 6 unsupported, and 194
+unreviewed of 613; 419/613 (68.35%) have a disposition, including two
+non-normative exclusions. Body tally: 372 complete-local, 9 gaps, 8 excluded,
+1 unresolved, 4 excluded dependencies, and 161 unreviewed of 555. Whole-corpus
+denominator remains unverified. No provider calls, TRAIN admission, or dataset
+promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v39-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v39-codex/verify_v39.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: continue source-grounded Codex review at v10 batch 61 in a
+new hash-pinned revision. Preserve unsupported facts, body gaps, and unresolved
+dependencies; do not promote source-review decisions into TRAIN.
+
