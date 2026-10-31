@@ -1279,3 +1279,39 @@ gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
 Next locked action: continue source-grounded review at v10 batch 31 in a new
 hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
 source-review decisions into TRAIN.
+
+## Checkpoint: Codex-only source coverage batches 0-32 (2026-11-01)
+
+Reviewed v10 batches 31-32: 13 facts across 12 bodies in ND-156-2024,
+Articles 2 and 20-21. Visually checked the signed PDF pages 2, 8, and 9.
+Article 2's four-item scope list supports the individually extracted entries;
+the review does not treat any one entry as an exhaustive list. Article 20's
+electronic invoice/confirmation decision and the checked Article 21 cancellation
+conditions match their cited source text. The 12-month auction exclusion fact
+is linked to the exact Law 36/2024 Article 38(2)(a) chunk.
+
+The batch also exposed a fact-to-body mapping error: unit
+`7ce98ab9aeeb1f634b664783e2199e901db964b8` is attached to Article 21(1)(e),
+which concerns failure to register under Law 36/2024 Article 38(2)(b), but the
+fact describes disqualification under Article 15(3), matching Article 21(1)(g).
+It is unsupported for the attached body, which remains a gap. The separate
+Article 21(1)(g) unit is reviewed against its own source body. This disposition
+does not claim the repeated proposition is false in the law.
+
+The v25 verifier passed hashes, packet/fact/body IDs, exact source fragments,
+PDF hashes/pages, the cross-reference dependency, and cumulative counts.
+Current revision: 205 facts (200 supported, 5 unsupported) across 198 bodies
+(188 complete-local, 6 gaps, 2 excluded locators, 2 excluded dependencies).
+Cumulative bounded tally: 229 supported, 6 unsupported, and 376 unreviewed of
+613; 237/613 (38.66%) have a disposition. Body tally: 213 complete-local, 6
+gaps, 4 excluded, 1 unresolved, 2 excluded dependencies, and 329 unreviewed of
+555. Whole-corpus denominator remains unverified. No provider calls, TRAIN
+admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v25-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v25-codex/verify_v25.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: continue source-grounded review at v10 batch 33 in a new
+hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
+source-review decisions into TRAIN.
