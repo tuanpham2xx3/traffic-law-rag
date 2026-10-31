@@ -2493,3 +2493,44 @@ admission evidence, not the two-negative count; none of these flags was changed.
 4. Recompute the complete controller only after gates are pinned; no training
    or model promotion before all 661 dispositions and the locked independent
    validation/test protocol pass.
+
+
+## V69 checkpoint: required-fact quote support for the 66 V67 positives (2026-11-01)
+
+Codex-only continuation; no 9Router/provider calls. The 66 positive questions in
+V67 each map to pending `current_train132` rows in the 661-row controller, and
+their chunk IDs match exactly. Their 96 required-fact quotes were compared
+against OCR text from the hash-pinned source PDF pages. 93/96 reached ordered
+token recall >=0.90. The remaining three were checked against the rendered
+PDF page images and the quote text is visible there; local OCR had missed or
+misread words. No required fact remains unresolved at this passage-level
+support check.
+
+This is not full passage transcription approval: the three low-scoring cases
+are manually confirmed at the required-fact quote only, and strong token recall
+for the other quotes is not verbatim certification. The source markdown still
+has `unapproved_overlay_draft` / `train_eligible: false` metadata. Therefore no
+source approval, controller receipt or TRAIN admission is granted by V69.
+
+Artifacts: `reports/question-pool-independent-negative-remine-v1/` contains
+`build_positive_quote_audit_v1.py`,
+`verify_positive_quote_audit_v1.py`,
+`positive-required-facts-pdf-audit-v1.jsonl`,
+`summary-positive-required-facts-pdf-audit-v1.json` and its manifest.
+
+Verification: `py -X utf8 reports/question-pool-independent-negative-remine-v1/verify_positive_quote_audit_v1.py` — PASS, 96/96 required-fact quotes have strong local OCR support or direct Codex page-image confirmation; full passage/source approval and controller/TRAIN remain blocked. The PDF visual, V2 negative review, V67 negative package and positive-source audit verifiers also pass. The controller remains 483/661 final dispositions, 178 pending, `train_ready=false`.
+
+### Next locked actions
+
+1. Reconcile all 178 pending rows at `LABEL_TOKEN_SPLIT`, starting with the 115
+   rows whose current admission membership is verified. Rejudge exact query,
+   facts, source excerpt, candidate negatives, pair384 visibility and current
+   split/protected scope. Do not infer a train disposition from inherited
+   `train_admitted` alone.
+2. Keep the other 63 rows without current admitted membership unpromoted until
+   an exact current source/split admission witness is available. In particular,
+   resolve the 72 exact-positive gaps in the 138-row source gate as specified
+   above; no stale component or inherited split flag can replace that witness.
+3. Do not write row receipts or pass the label/token/split stage until every
+   row has a verified evidence artifact. Then recompute controller state and
+   continue to coverage, gap-fill and frozen evaluation.
