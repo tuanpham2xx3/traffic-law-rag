@@ -1747,3 +1747,634 @@ Next locked action: continue source-grounded Codex review at v10 batch 61 in a
 new hash-pinned revision. Preserve unsupported facts, body gaps, and unresolved
 dependencies; do not promote source-review decisions into TRAIN.
 
+## V40 checkpoint: Codex-only source coverage batches 61-62 (2026-11-01)
+
+Reviewed batches 61-62 in a new immutable revision. The V40 verifier passed
+packet/body/fact identity, source quotes, pinned PDF/page evidence, and cumulative
+progress. The review added 13 supported facts; 2 previously supported V39 facts
+were corrected to unsupported in the V40 overlay because they overclaimed the
+source (a one-day refusal deadline and the actor responsible for the cited
+provincial database rule). Those earlier bytes remain unchanged. The batch
+review covers 12 bodies: 10 complete-local and 2 gaps. Cumulative bounded
+progress is 424 supported, 10 unsupported, 436 reviewed, 177 unreviewed of 613
+(71.13% reviewed). No provider calls, TRAIN admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v40-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v40-codex/verify_v40.py`.
+
+## V41 checkpoint: Codex-only source coverage batches 63-64 (2026-11-01)
+
+Reviewed 11 facts across 12 bodies. All 11 facts are source-supported; 11 bodies
+are complete-local and the Article 12 introduction of ND-67-2023 remains a gap
+because no packet fact represents that introductory duty. A zero-fact body is
+not treated as covered. V41 also adds an immutable evidence-path correction for
+the V39 ND-158 Article 44 gap: its PDF was mistakenly bound to ND-156; the
+correct ND-158 printed page 59 and PDF hash are recorded, with no verdict or
+coverage-count change. The verifier passed. Cumulative progress is 435
+supported, 10 unsupported, 447 reviewed, 166 unreviewed of 613 (72.92%). No
+provider calls, TRAIN admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v41-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v41-codex/verify_v41.py`.
+
+## V42 checkpoint: Codex-only source coverage batches 65-66 (2026-11-01)
+
+Reviewed ND-67-2023 Article 12 clauses 2-11: 18 facts across 12 bodies. The
+signed PDF was visually checked on printed pages 5 (Chapter II scope), 8, 9,
+and 10; cross-page bodies carry explicit page spans. Facts cover insurer
+response deadlines, advances and percentages, notice deadline, compensation
+scope, reductions, multiple contracts and notifications. All 18 match the
+pinned source text and the relevant signed-PDF passages. The zero-fact
+Article 12 introduction from V41 remains a gap. V42 verifier passed source
+quotes, packet/fact/body IDs and hashes, PDF hash/page spans, and cumulative
+progress. Progress: 453 supported, 10 unsupported, 465 reviewed and 148
+unreviewed of the bounded 613 (75.86% reviewed); 403/555 bodies complete-local.
+Whole-corpus denominator is still unverified. No provider calls, TRAIN
+admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v42-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v42-codex/verify_v42.py`.
+
+Durable checks learned: (1) an introductory normative proposition with no
+atomic unit remains a gap; (2) ledger `content_hash` may be a chunk hash, not a
+whole-file hash, so do not mislabel it—pin source-file bytes independently;
+(3) validate source page/document binding as well as the verdict, since wrong
+PDF provenance can leave a verdict unchanged while invalidating its citation.
+
+Next locked action: continue with batches 67-68 in a new hash-pinned Codex
+revision. Keep all reviewed units outside TRAIN. After bounded packets are
+reviewed, reconcile the actual corpus denominator, pending controller
+dispositions, protected split, independent validation/test, and TRAIN-readiness
+gate before calling this question pool train-ready.
+
+## V43 checkpoint: Codex-only source coverage batches 67-68 (2026-11-01)
+
+Reviewed 12 facts across 12 local bodies in ND-67-2023 and TT-12-2025-BCA.
+Visually inspected the signed ND-67 PDF printed pages 5-7 and the signed
+TT-12 PDF printed page 12. Eleven facts are supported; one ND-67 Article 9
+fact is unsupported because it broadens the source's closed list of below-one-
+year insurance-term exceptions into the open-ended phrase "under law". Its
+local body remains a gap. ND-67 Article 8 clause 1 has no fact in this packet
+for the referenced Appendix I premium table and also remains a gap. Ten other
+local bodies are complete. TT-12 Article 17 points a-b alone were checked;
+the remaining list and article are outside these batches.
+
+The V43 verifier passed selected packet and fact/body IDs, direct source quote
+checks, whole-file source hashes, signed-PDF hashes/page pins and progress
+arithmetic. Ledger `content_hash` is explicitly labeled as a chunk hash and is
+not used as a file hash. Cumulative bounded progress: 464 supported, 11
+unsupported, 477 reviewed and 136 unreviewed of 613 (77.81% reviewed); 413/555
+bodies complete-local, 16 gaps. Whole-corpus denominator remains unverified.
+No provider calls, TRAIN admission or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v43-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v43-codex/verify_v43.py`.
+
+Next locked action: continue source-grounded Codex review at v10 batch 69 in a
+new revision. Keep unsupported facts and zero-fact bodies out of promotion;
+after the bounded packets, reconcile corpus denominator, controller
+dispositions, source-group splits and independent evaluation before any TRAIN
+admission.
+
+## V44 checkpoint: Codex-only source coverage batches 69-70 (2026-11-01)
+
+Reviewed 12 facts across 12 local bodies in TT-12-2025-BCA Article 17, visually
+checking the signed PDF printed pages 12-13. All 12 facts are source-supported
+and all 12 selected bodies are complete-local. Three facts expand explicit
+cross-references; V44 records five dependency links to the exact source chunks
+for Article 17 clause 1 points a/e/g and clause 3 point b. The verifier checks
+those chunk IDs, exact source quotes, file hashes, PDF hash/page pins, and
+progress arithmetic. This does not certify the entire article: clauses 1-5
+were reviewed over V43-V44, while clause 6 and the rest of the instrument remain
+outside this bounded work.
+
+Cumulative bounded progress: 476 supported, 11 unsupported, 489 reviewed and
+124 unreviewed of 613 (79.77% reviewed); 425/555 bodies complete-local and 16
+gaps. Whole-corpus denominator remains unverified. No provider calls, TRAIN
+admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v44-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v44-codex/verify_v44.py`.
+
+Next locked action: continue source-grounded Codex review at v10 batch 71 in a
+new hash-pinned revision; preserve all earlier decisions and dependency
+provenance. Do not call the full Article 17 complete until remaining clauses,
+including clause 6, are reviewed. Keep all data outside TRAIN until corpus
+denominator, controller disposition, protected-split, and independent
+validation/test gates are reconciled.
+
+## V45 checkpoint: Codex-only source coverage batches 71-72 (2026-11-01)
+
+Reviewed the 14 atomic facts across 12 selected local bodies in TT-12-2025-BCA
+Articles 17 clause 6 and 21 clauses 1-3(a). The signed PDF was visually
+checked on printed pages 1, 13, 15 and 16. All 14 facts are supported and all
+12 selected local bodies are complete. The two-part procedure in Article
+21(3)(a) was checked for direct and online submission. Article 21(2)(d)'s
+expanded identity-field list has one explicit dependency to the exact Article
+21(1)(d) source chunk.
+
+Two limits are recorded rather than glossed over: the words "lái xe" in the
+Article 17(6) fact come from the signed instrument title and Article 17 context,
+not the literal clause sentence; and Article 21(1)(e)'s "và ... hoặc ..."
+syntax is retained without asserting a Boolean grouping. The review does not
+establish current legal validity.
+
+The verifier passed packet/fact/body IDs, source quotes and hashes, signed-PDF
+hash and page pins, the Article 21(2)(d) dependency, and progress arithmetic.
+Cumulative bounded progress: 490 supported, 11 unsupported, 503 reviewed and
+110 unreviewed of 613 (82.06% reviewed); 437/555 local bodies complete and 16
+gaps. The 613 denominator remains bounded, not verified as the whole corpus.
+No provider calls, TRAIN admission or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v45-codex/`.
+Verify with `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v45-codex/verify_v45.py`.
+
+Next locked action: inspect v10 batches 73-74 and continue in a new immutable
+Codex revision. Keep the unsupported facts and gaps explicit; do not infer that
+the bounded review makes the pool train-ready.
+
+## V46 checkpoint: Codex-only source coverage batches 73-74 (2026-11-01)
+
+Reviewed 19 facts across 12 selected local bodies. Batch 73 covers the remaining
+selected TT-12-2025-BCA Article 21 procedure/return and lower-class exchange
+rules plus Article 38 clauses 1-3. Batch 74 covers the selected TT-12-2025-BXD
+Article 14 axle-load limits. All 19 facts are supported. The signed PDFs were
+visually inspected at TT-12-BCA printed pages 16-17 and 32, and TT-12-BXD
+printed page 8. Source PDF hashes are separately pinned by document.
+
+The body verdict is only local to the selected body. In particular, TT-12-BXD
+Article 14 clause 3 point b (triple-axle spacing greater than 1.3 m, limit 24
+tonnes) is visible on page 8 but absent from batches 73-74; it remains pending
+and must be reviewed from batch 75 before the Article 14 coverage can be called
+complete. The review does not certify current legal validity.
+
+The verifier passed packet/fact/body IDs, exact source quotes and hashes,
+signed-PDF hashes/page pins for both instruments and progress arithmetic.
+Cumulative bounded progress: 509 supported, 11 unsupported, 522 reviewed and
+91 unreviewed of 613 (85.15% reviewed); 449/555 local bodies complete and 16
+gaps. The 613 denominator remains bounded, not verified as the whole corpus.
+No provider calls, TRAIN admission or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v46-codex/`.
+Verify with `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v46-codex/verify_v46.py`.
+
+Next locked action: inspect v10 batches 75-76 in a new immutable revision;
+include the omitted TT-12-BXD Article 14(3)(b) unit and retain all remaining
+unsupported facts and gaps. Do not admit TRAIN until whole-corpus denominator,
+controller dispositions, protected splits, independent validation/test and
+TRAIN-readiness gates are verified.
+
+## V47 checkpoint: Codex-only source coverage batches 75-76 (2026-11-01)
+
+Reviewed 12 facts across 12 local bodies in TT-12-2025-BXD Articles 14 and 15.
+All 12 facts match the signed PDF and pinned Markdown source. The six Article 14
+facts now include the previously missing clause 3 point b (triple-axle spacing
+greater than 1.3 m, maximum 24 tonnes); all Article 14 clauses represented in
+the source packet are now covered across V46-V47. Article 15 remains partial:
+the reviewed bodies cover clause 1 points a-đ and clause 2 points a-đ, while
+the source continues with clause 2 point g and clauses 3 onward.
+
+The signed PDF was visually checked on printed pages 8-9. The verifier passed
+packet/fact/body IDs, exact source quotes and hashes, signed-PDF hash/page pins,
+and progress arithmetic. Cumulative bounded progress: 521 supported, 11
+unsupported, 534 reviewed and 79 unreviewed of 613 (87.11% reviewed); 461/555
+local bodies complete and 16 gaps. The denominator is still bounded rather
+than confirmed as the entire corpus. No provider calls, TRAIN admission or
+dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v47-codex/`.
+Verify with `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v47-codex/verify_v47.py`.
+
+Next locked action: inspect v10 batches 77-78 and continue in a new immutable
+revision. Keep the rest of Article 15 explicitly partial; preserve unsupported
+facts and gaps; do not promote these reviews to TRAIN.
+
+## V48 checkpoint: Codex-only source coverage batches 77-78 (2026-11-01)
+
+Reviewed 14 facts across 12 bodies in TT-12-2025-BXD Articles 15-16 and
+TT-14-2025-BXD Article 16. All 14 packet facts match their pinned Markdown and
+visually inspected PDF passages. The Article 15 formula/reduction facts carry
+15 explicit links to referenced configuration passages; those links do not
+create extra facts. Two TT-12 Article 16 bodies contain only references to the
+Road Traffic Law and no atomic facts in this packet, so both remain gaps.
+
+Verifier passed packet/body/unit IDs, hashes, exact quotes, PDF page pins,
+dependency provenance and counters. Cumulative bounded progress: 535 supported,
+11 unsupported, 548/613 reviewed (89.40%), 65 pending; 471/555 bodies complete
+and 18 gaps. No provider calls; no TRAIN admission or promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v48-codex/`.
+Verify with `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v48-codex/verify_v48.py`.
+
+## V49 checkpoint: Codex-only source coverage batches 79-80 (2026-11-01)
+
+Reviewed 14 facts across 12 bodies in TT-14-2025-BXD Articles 16 and 27. All
+facts match the source Markdown and visually checked printed pages 19-20 and
+28. This is a local text match, not a whole-article or legal-validity review.
+
+Verifier passed packet/source hashes, IDs, quotes, page mappings and cumulative
+arithmetic. Progress: 549 supported, 11 unsupported, 562/613 reviewed
+(91.68%), 51 pending; 483/555 bodies complete and 18 gaps. No provider calls,
+TRAIN admission or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v49-codex/`.
+Verify with `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v49-codex/verify_v49.py`.
+
+## V50 checkpoint: Codex-only source coverage batches 81-82 (2026-11-01)
+
+Reviewed 14 facts across 12 bodies in TT-14-2025-BXD Articles 27/33,
+TT-155-2025-BTC Article 7, and TT-17-2026-BXD Articles 2/8/16. The TT-17
+Article 2 table was checked across printed pages 2-3, including numeric cells
+and category headers. One TT-155 Article 7 body had no packet fact and remains
+an explicit extraction/coverage gap; no fact was invented for it.
+
+Source-status audit found the BXD Markdown frontmatter labels
+`unapproved_overlay_draft`, `image_confirmed=false`, `train_eligible=false`,
+and TT-155 labels `unapproved_normalized_pilot`, `image_confirmed=false`,
+`train_eligible=false`. Earlier V48/V49 descriptions saying “signed/official”
+were inaccurate. This correction is recorded in V50; historical revisions
+remain immutable. Visual inspection confirms only the stated PDF page text,
+not source-pipeline approval or current legal validity.
+
+Verifier passed packet/body/unit IDs, source/PDF hashes, exact quotes, page
+pins, source-status assertions and cumulative arithmetic. Progress: 563
+supported, 11 unsupported, 576/613 reviewed (93.96%), 37 pending; 494/555
+bodies complete and 19 gaps. No provider calls, TRAIN admission or promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v50-codex/`.
+Verify with `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v50-codex/verify_v50.py`.
+
+Next locked action: inspect v10 batches 83-84. Continue Codex-only, keep
+unapproved sources out of TRAIN, and retain all unsupported/gap dispositions.
+
+## V51 checkpoint: Codex-only source coverage batches 83-84 (2026-11-01)
+
+Reviewed 16 facts across 12 bodies in TT-17-2026-BXD Article 8 and
+TT-19-2026-BXD Articles 2, 3 and 6. The 16 facts match their local source
+quotes and visually inspected PDF pages 2-3 and 6. One Article 23 heading is
+excluded as a locator; the foreign-vehicle dossier clause that incorporates
+points a, c and d of clause 1 is excluded as a dependency and linked to those
+three packet chunks. Neither is counted as an independent fact or a coverage
+gap. Source frontmatter remains `unapproved_overlay_draft` with
+`image_confirmed=false` and `train_eligible=false` for both instruments.
+
+Verifier passed hashes, exact quotes, page pins, source status, IDs,
+dependency linkage and counters. Progress: 579 supported, 11 unsupported,
+592/613 reviewed (96.57%), 21 pending; 504/555 bodies complete, 19 gaps,
+10 excluded bodies (5 dependency exclusions). No provider calls, TRAIN
+admission or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v51-codex/`.
+Verify with `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v51-codex/verify_v51.py`.
+
+Next locked action: inspect v10 batches 85-86. Continue Codex-only; source
+approval and TRAIN eligibility remain separate gates.
+
+## V52 checkpoint: Codex-only source coverage batches 85-86 (2026-11-01)
+
+Reviewed 11 TT-19 Article 6 fact units across 7 bodies against the pinned
+official PDF pages 3-4. Four cross-reference links preserve the dependent
+facts: clause 2(d) points to clause 1(b)/(c), and the two 9-month conditions
+in clause 6(a)/(b) are paired. The 5 TT-40 facts in these packets could not be
+reviewed at this checkpoint: the ledger's Markdown path was absent. They stayed
+pending and were not called unsupported.
+
+The verifier passed exact packet/body/fact IDs, quote and PDF hashes, page pins,
+dependency links and counters. Cumulative: 590 supported, 11 unsupported,
+603/613 reviewed (98.37%), 10 pending; 511/555 local bodies complete, 19 gaps.
+No provider calls, TRAIN admission or promotion.
+
+Artifacts:
+`reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v52-codex/`.
+Verifier: `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v52-codex/verify_v52.py`.
+
+## V53 checkpoint: Codex-only source coverage batches 86-87 (2026-11-01)
+
+Recovered the missing TT-40 official source from the Ministry of Construction
+PDF endpoint and corroborated its number, title and dates on the Government
+legal-document portal. Stored the downloaded 386,787-byte PDF in the immutable
+V53 revision (SHA-256 `3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588`),
+rendered and visually inspected printed pages 2-3, and reviewed all 10 remaining
+TT-40 Article 3 facts. Clause 8(b) is evidenced with two separate quote spans
+because its opening condition and point b are separated by point a in the PDF.
+The off-site cancellation fact links to clause 3 for the exact additional-cost
+scope. The local Markdown source is still missing; this is explicitly an
+external-primary-PDF review, not a local OCR approval or corpus promotion.
+
+Verifier passed packet and fact IDs, exact body hashes, official PDF hash,
+quote/page pins, and progress deltas. Bounded-pool status is now 600 supported,
+11 unsupported, 613/613 reviewed (100%), 0 pending. This does **not** certify
+that the bounded denominator represents the whole corpus. Body status remains
+511/555 locally complete plus 10 externally source-verified (521/555, 93.87%);
+19 gaps remain. No provider calls, TRAIN admission or promotion.
+
+Artifacts:
+`reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v53-codex/`.
+Verifier: `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v53-codex/verify_v53.py`.
+Official source: <https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf>;
+Government record: <https://vanban.chinhphu.vn/?docid=216144&orggroupid=4&pageid=27160>.
+
+Next locked action: reconcile all 613 source-review dispositions against the
+question controller, actual corpus/source-group registry, Gold/heldout block
+registry, and current row-level TRAIN drafts. Keep externally source-verified
+TT-40 facts separate from local-source-approved facts. Then report exactly
+which rows are eligible, excluded, blocked or pending; do not admit any row to
+TRAIN until the independent split, token visibility, negative quality and
+validation/test gates are verified.
+
+
+## V54 checkpoint: controller/source/split reconciliation (2026-11-01)
+
+A read-only reconciliation matched the 178 `supported_pending_labels_split`
+question IDs against the current label ledger and source/token proof. The sets
+partition exactly: 138 label-ledger rows and 40 split-quarantined rows. The 138
+rows are not admissions: each still has `controller_admission=false`,
+`train_admitted=false`, and final label/token/split gate false. The 40 rows
+remain quarantined in the exact wave24 split decisions; an older relations-v2
+candidate does not supersede them. Bounded source answer units (613) remain a
+separate denominator from the 661 controller questions.
+
+The 40 rows map to 10 canonical families and five P1 split components. Relation
+evidence shows internal article references, an unresolved-reference component,
+and unassigned families; no Gold member appears in those five component
+records, but Gold closure and a new source-group/split revision have not been
+verified. Therefore none were unquarantined. V54 verifier passed.
+
+Artifacts: `reports/question-pool-reconciliation-audit-v54-codex/`.
+Verify: `py reports/question-pool-reconciliation-audit-v54-codex/verify_v54.py`.
+
+## V55 checkpoint: candidate admission truth audit (2026-11-01)
+
+Auditing all 300 negative units in the 138-row label ledger exposed a source
+admission gap. Historical candidates had sometimes been counted using
+`split=train` while their exact `train_admitted` flag was false. The guard was
+updated to require `train_admitted is true`; a regression test covers this case.
+The focused suite passed 26/26.
+
+Under the corrected gate, 183/300 negative units point to actually admitted
+chunks and 117/300 do not. Only 90/138 questions retain two admitted negatives;
+48 fall below the two-negative floor (45 have zero, 3 have one). This is a
+source eligibility finding, not a semantic rejudge. No negative labels were
+rewritten, and no new TRAIN admission was granted. The 25 previously recovered
+source candidates remain blocked because their source bytes did not match the
+pinned edition; do not reuse them without a new exact source binding.
+
+Artifacts: `reports/question-pool-admission-audit-v55-codex/`.
+Verify: `py reports/question-pool-admission-audit-v55-codex/verify_v55.py`.
+Next action: create a hash-pinned replacement-candidate revision using only
+exact currently admitted chunks, Codex-review replacement negatives, rerun
+runtime384/quote visibility and protected-family checks, then continue the
+40-row component/Gold split closure. No 9Router calls from this point onward;
+user selected Codex-only work for the remaining pool.
+
+## V57 checkpoint: Codex replacement-negative review (2026-11-01)
+
+The V56 shortlist contained 48 question rows below the two-admitted-negative
+floor, with 20 exact source-admitted candidates per row. Codex reviewed two
+replacement candidates for each row and wrote a derived decision revision. The
+original V1 decision bytes remain untouched; their `reason` strings were
+irreversibly replaced with `?` characters, so V2 restores the review with
+readable reasons and recomputes the exact runtime-visible passage hashes.
+
+V57 verifier passed 96 decisions / 48 questions, exact question/fact revision,
+exact current source chunk and body hash, current source admission, source
+revision/path/page binding, no blocked-family overlap, query fully visible and
+pair length <=384 with the pinned tokenizer. All decisions name Codex, provider
+calls are zero, and `train_admitted=false`. This resolves the *candidate
+review* portion of the 48-row negative shortage; it does not update the
+controller or prove semantic correctness by an independent reviewer. The
+existing controller remains 483/661 dispositions verified, 178 pending, with
+`train_ready=false` and no TRAIN admission.
+
+Artifacts:
+`reports/question-pool-negative-remine-v56-codex/codex-decisions-v2.jsonl`,
+`build_codex_decisions_v2.py`, `verify_v57.py`, `manifest-v57.json`, and
+`summary-v57.json`. V56, V55, V54 and V53 verifiers pass; focused admission guard
+tests pass 26/26.
+
+Next locked action: derive a row-level negative ledger from V57 and the current
+label ledger without mutating pinned revisions; reconcile counts, source group,
+fact revision, content-distinctness and exact candidate admission. Then inspect
+the 40 split-quarantined question rows against the full Gold/heldout blocked
+registry, exact source components and current training manifests. Only a new
+hash-pinned split decision may clear quarantine. Do not mark the 48 questions
+controller-ready or promote any row before those checks pass.
+
+
+## V58 checkpoint: derived negative ledger (2026-11-01)
+
+The V58 verifier passed for the 138 label-ledger rows. Combining the 183
+historical negatives that point to currently source-admitted chunks with 96
+Codex-reviewed replacements gives a proposed floor of two negatives for all
+138 rows (distribution: 135 rows with two, 3 rows with three). This is a
+revision-bound proposal only: controller admission and TRAIN admission remain
+false, and the split/label/final gates remain open.
+
+Artifacts: `reports/question-pool-negative-remine-v56-codex/negative-ledger-v58-codex.jsonl`,
+`summary-v58.json`, `manifest-v58.json`, `verify_v58_ledger.py`.
+Verify: `py -X utf8 reports/question-pool-negative-remine-v56-codex/verify_v58_ledger.py`.
+
+## V59 checkpoint: split review of the 40 quarantined questions (2026-11-01)
+
+V59 rechecked the 70 pinned Gold inputs and 151 Gold article families against
+five source relation components. Three components (84 exact source chunks)
+previously had only `unassigned_family` as their quarantine reason and no
+Gold-family, corrected-origin or unresolved-reference witness. They receive a
+new source-group/split assignment to `train` **for split review only**. Fifteen
+question rows are now split-reconciled, still pending labels and source
+admission. No row or chunk was admitted to TRAIN. Two components remain
+quarantined; their 111 source chunks and 25 question rows are unchanged.
+
+A separate exact-symbol scan of the same 70 hash-verified Gold inputs found
+`16/2021/TT-BGTVT` in 7 Gold files (42 occurrences). That is not an exact
+family collision or proof of leakage, but it intersects an unresolved external
+reference from ND-166 ?i?u 27. Keep that component blocked until the linked
+source scope is closed. Other searched external symbols had no exact occurrence
+in these Gold inputs; absence alone does not close their source dependency.
+
+Artifacts: `reports/question-pool-split-resolution-v7-codex/` (`build_v59.py`,
+`verify_v59.py`, `component-decisions-v7.json`, `source-split-decisions-v7.jsonl`,
+`question-dispositions-v7.jsonl`, `summary-v7.json`, `manifest-v7.json`).
+Verify: `py -X utf8 reports/question-pool-split-resolution-v7-codex/verify_v59.py`.
+The pinned wave24 split decisions and `train.jsonl` remain unchanged.
+
+## V60 checkpoint: remove duplicate question variants (2026-11-01)
+
+For the 15 newly split-reconciled rows, exact positive chunk/fact/quote scope
+review found four redundant paraphrase rows. They are dispositioned as
+`exclude_duplicate_from_train_pool`; they are not counted as new coverage.
+Eleven distinct rows remain for candidate negative review. A diagnostic unigram
+BM25 shortlist produced 12 candidates per row from a 275-chunk subset of the
+543 admitted source chunks. This shortlist is not full-pool recall evidence and
+BM25 ranking did not assign labels.
+
+Artifacts: `negative-shortlist-v60.jsonl`, `duplicate-dispositions-v60.jsonl`,
+`summary-v60.json`, `manifest-v60.json`, `build_v60_negative_shortlist.py`.
+Manifest pins are rechecked by `verify_v61.py`.
+
+## V61 checkpoint: Codex negative review for 11 distinct rows (2026-11-01)
+
+Codex reviewed two candidate negatives for each of the 11 retained rows: 22
+negative decisions. The verifier confirms exact question/fact/candidate
+bindings, current source admission of each negative candidate, source-group
+separation from the positive, query visibility, and pair length at most 384
+with the pinned tokenizer. These are Codex decisions, not an independent
+second-review receipt; the new positive source groups remain outside the
+current 138-row source-admission registry. No controller or TRAIN admission
+was made.
+
+Artifacts: `codex-negative-decisions-v61.jsonl`, `summary-v61.json`,
+`manifest-v61.json`, `build_v61_negative_decisions.py`, `verify_v61.py`.
+Verify: `py -X utf8 reports/question-pool-split-resolution-v7-codex/verify_v61.py`.
+
+## V61 chain verification and current gate (2026-11-01)
+
+Passed verifiers: V53, V54, V55, V56, V57, V58, V59 and V61. Focused tests
+`tests/test_question_pool_admission_guard.py` and
+`tests/test_question_pool_split_resolution.py` passed 31/31. A combined run
+also attempted `tests/test_question_pool_current_admission.py`, but collection
+is blocked because it imports missing module
+`tools.data.question_pool_current_admission`; this is an orphaned untracked test artifact: the test itself is untracked and `git log --all` has no history for the imported module. It is not counted as a passing or tracked suite; no helper was invented to satisfy its toy fixtures.
+
+The controller remains 483/661 dispositions verified, 178 pending, 132
+retained current TRAIN, and `train_ready=false`. Proposed split/negative
+revisions do not change these counts. No provider calls were made and no new
+TRAIN rows were admitted.
+
+### Next locked actions
+
+1. Build a new, hash-pinned source-proof revision for the 15 split-reconciled
+   questions (retaining only the 11 nonduplicate rows for question training).
+   Bind each positive to the exact source-corpus candidate row/body hash, source
+   edition, page, canonical family, new source group and runtime384 quote proof.
+   Do not alter the pinned 138-row source gate or wave24 package. If the source
+   edition/body cannot be reverified from pinned bytes, retain the row as
+   pending; a new split assignment alone is not source admission.
+2. Join V61 negative decisions to that exact question/fact revision in a
+   separate proposal ledger; rerun protected-family, candidate admission,
+   content-distinctness and pair384 checks. Keep controller/TRAIN flags false
+   until the independently required admission contract is implemented and
+   passed.
+3. Keep the 25 rows in the two unresolved-reference components quarantined.
+   Close their external document scope with exact source documents and a fresh
+   Gold/component scan. In particular, resolve the ND-166 reference to
+   TT-16/2021/TT-BGTVT against the Gold references; a symbol mention is risk
+   evidence, not a family collision or legal conclusion.
+4. Resolve the missing `tools.data.question_pool_current_admission` test import
+   from repository history/ownership before treating that test file as usable;
+   do not silently exclude it from the final whole-pool harness.
+5. Only after these source gates pass, update the controller in a new revision,
+   rerun all label/token/split/train gates, then run the locked validation/test
+   protocol. Do not promote 500 or any other count by volume alone.
+
+
+## V62 correction notice and V63 fact-revision rebind (2026-11-01)
+
+V62's source and tokenizer checks passed mechanically, but its output copied
+Q40's `fact_revision_sha256` without recomputing it from the exact selected raw
+facts. It is **not valid admission evidence**; keep its bytes for traceability
+and do not use it downstream as a label binding.
+
+The audit found that all 15 split-reconciled question IDs map exactly to the
+selected raw-row receipt and the matching source-rebind query/facts (15/15),
+but the Q40 fact hash differs from the canonical hash of those exact facts in
+15/15 cases. Four raw rows also carry a nonmatching legacy fact hash; the other
+eleven have no raw-row fact hash. The canonical digest uses the project
+`fact_revision` function. No old semantic receipt was reused for that digest.
+
+V63 created a fresh fact revision for each of the 15 rows and re-reviewed every
+positive fact against the exact source candidate, visible required quote, and
+runtime pair. All 15 pass pair384 and quote visibility (maximum 203 tokens).
+The 22 V61 negative decisions for the 11 nonduplicate questions bind byte for
+byte to the new query/facts digest. A second Codex agent pass also found all
+22 to be `negative / none`; it is recorded as a same-model-family second pass,
+not independent model-family confirmation. Four duplicate variants remain
+excluded from question training while their fact units remain represented by
+the retained query.
+
+Artifacts: `reports/question-pool-split-resolution-v7-codex/` ?
+`build_v63_revision_rebind.py`, `verify_v63.py`, `positive-reviews-v63.jsonl`,
+`negative-rebindings-v63.jsonl`, `negative-second-pass-v63.jsonl`,
+`summary-v63.json`, `manifest-v63.json`. V62 is superseded for admission.
+
+Verification: V53?V63 relevant verifiers all passed (10 scripts: V53, V54,
+V55, V56, V57, V58, V59, V61, V62 mechanical audit, V63 corrected revision).
+Focused tests `test_question_pool_admission_guard.py` and
+`test_question_pool_split_resolution.py`: 31/31 passed. The orphan untracked
+`tests/test_question_pool_current_admission.py` still cannot collect because
+its target module is absent and has no Git history; it remains an unresolved
+repository artifact, not a passing gate.
+
+No question was admitted to controller or TRAIN. Current controller remains
+483/661 verified dispositions, 178 pending, 132 retained current TRAIN, and
+`train_ready=false`. The 25 external-reference rows remain quarantined; the
+11 newly reviewed rows still need the versioned source-admission/controller
+contract and any independent-review gate required by that contract.
+
+### Next locked actions
+
+1. Design a versioned source-admission/controller adapter that consumes V63
+   only after recomputing its selected raw row, exact fact revision, source
+   edition, V59 split group, positive proof and negative decisions. Keep the
+   original 138-row source gate and wave24 package immutable. Preserve the 4
+   duplicate dispositions and keep the 25 external-reference questions out.
+2. Resolve the two external-reference components from pinned source material
+   and a fresh full Gold/component scan; preserve quarantine if scope remains
+   unresolved. The TT-16/2021/TT-BGTVT citation also appears in 7 pinned Gold
+   files, so do not treat ?no direct family overlap? as closure.
+3. Resolve the orphan test artifact from a deliberate repository decision,
+   then run the tracked whole-pool suite. Never implement a permissive helper
+   solely to make its current toy fixtures pass.
+4. Continue the 138-row label/split integration from V58 under the same exact
+   hash, negative diversity, candidate visibility, Gold/split and independent
+   review requirements. Only the final controller receipt may change the
+   483/661 and 178 pending counts.
+
+
+## V64 checkpoint: strict candidate-admission preflight (2026-11-01)
+
+The earlier V63 receipts now have a separate preflight artifact. V64 reruns the
+V59, V61 and V63 verifiers, then binds each nonduplicate question to its exact
+V63 raw-row/fact revision, positive candidate and V59 source-group proposal.
+It confirms 11 retained rows across 3 groups, 22 distinct negative candidates,
+empty Gold/protected overlap and no unresolved-reference witness in those
+three groups. Four duplicate variants remain excluded; the 25 questions from
+the two unresolved-reference groups stay quarantined.
+
+V64 is **only a preflight proposal**. It does not alter the existing 138-row
+source gate, the controller, any split package or TRAIN. The 11 positive source
+chunks still have `train_admitted=false` in the split ledger. The second pass is
+the same model family; no independent model-family review is claimed.
+
+Artifacts: `reports/question-pool-split-resolution-v7-codex/` contains
+`build_v64_candidate_admission_preflight.py`, `verify_v64.py`,
+`candidate-admission-preflight-v64.jsonl`, `summary-v64.json` and
+`manifest-v64.json`. The previously orphaned helper/test pair now exists as a
+strict structural preflight only; SHA-256 fields, literal booleans, 384-token
+limits and negative source-group/family separation are enforced. It cannot set
+controller or TRAIN admission.
+
+Verification: V59, V61, V63 and V64 verifiers pass. The focused admission,
+split-resolution and current-admission tests pass 37/37. One initial V64 run
+rejected a guessed second-pass enum; the builder was corrected to require the
+actual `negative_none_confirmed` receipt value and then passed. No provider
+calls were made.
+
+The controller remains at the prior verified checkpoint (483/661 dispositions,
+178 pending, 132 retained current TRAIN, `train_ready=false`); V64 does not
+change these counts.
+
+### Next locked actions
+
+1. Create a new, separately versioned controller/source-group adapter for the
+   11 V64 proposal rows. It must reverify exact source bytes, split witnesses,
+   Gold protection, facts, positives, negatives and tokenizer evidence; keep
+   the original 138-row gate and wave24 package immutable. If an independent
+   review or another required gate is missing, preserve a pending status.
+2. Continue current-label reconciliation for the existing eligible 138 rows;
+   do not report preflight rows as controller progress. Preserve split/Gold
+   quarantine for the other 25 questions until their external source scopes
+   are closed from pinned documents.
+3. Reconcile the 178 pending dispositions with the complete whole-pool
+   controller, then rerun all stage verifiers and the frozen validation/test
+   protocol. No training run or model promotion before those gates pass.

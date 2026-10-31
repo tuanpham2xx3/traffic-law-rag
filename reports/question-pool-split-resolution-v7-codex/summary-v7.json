@@ -1,0 +1,25 @@
+{
+  "schema": "question-pool-split-resolution-v7-codex",
+  "as_of": "2026-11-01",
+  "reviewer": "Codex /root (local evidence review; zero provider calls)",
+  "pinned_gold_inputs": 70,
+  "pinned_gold_families_scanned": 151,
+  "protected_overlap_components": 0,
+  "reviewed_relation_components": 5,
+  "components_reconciled_to_train_group": 3,
+  "components_remain_quarantined": 2,
+  "source_chunk_split_decisions": 195,
+  "source_chunks_reconciled_to_train_group": 84,
+  "source_chunks_remain_quarantined": 111,
+  "question_ids_from_quarantine40": 40,
+  "questions_split_reconciled_pending_label_gate": 15,
+  "questions_remain_quarantined_external_dependency": 25,
+  "train_admitted": 0,
+  "train_ready": false,
+  "limitations": [
+    "The split revision is a candidate group assignment only; it does not alter the pinned wave24 source admission or train.jsonl.",
+    "Every reconciled question still needs current exact labels, negative review, controller integration and all final TRAIN gates.",
+    "External legal-document references in two components are outside the current candidate inventory and remain quarantined until scope closure.",
+    "No legal-currentness claim is made."
+  ]
+}

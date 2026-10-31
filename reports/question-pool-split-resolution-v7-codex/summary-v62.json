@@ -1,0 +1,23 @@
+{
+  "schema": "question-pool-positive-source-proof-v62-codex",
+  "as_of": "2026-11-01",
+  "reviewer": "Codex /root",
+  "provider_calls": 0,
+  "question_rows": 15,
+  "exact_candidate_rows": 15,
+  "source_markdown_hashes_verified": 3,
+  "positive_quotes_visible_in_exact_candidate_chunk": 15,
+  "runtime384_pass": 15,
+  "maximum_pair_tokens": 203,
+  "distinct_question_rows_with_two_v61_negatives": 11,
+  "duplicate_rows_excluded": 4,
+  "controller_admission": false,
+  "train_admitted": false,
+  "train_ready": false,
+  "limitations": [
+    "The source-candidate revision is a candidate-only source edition; these checks do not alter its source/split admission gate.",
+    "Codex checked hashes, exact candidate rows, required quote visibility and runtime384 only; this is not an independent semantic review receipt.",
+    "Duplicate rows are retained in the audit output but excluded from the proposed question training pool.",
+    "The 25 questions in two unresolved-reference components remain quarantined."
+  ]
+}

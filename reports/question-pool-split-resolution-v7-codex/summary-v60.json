@@ -1,0 +1,18 @@
+{
+  "schema": "question-pool-negative-shortlist-v60-codex",
+  "as_of": "2026-11-01",
+  "reviewer": "Codex /root (local diagnostic shortlist and exact-duplicate review)",
+  "provider_calls": 0,
+  "candidate_source_pool_unique_chunks": 275,
+  "candidate_source_pool_provenance": "V56 verified exact source-admitted TRAIN shortlist union; 275 unique chunks; not the full 543 pool",
+  "question_rows_shortlisted": 11,
+  "candidate_rows": 132,
+  "exact_semantic_duplicate_dispositions": 4,
+  "question_rows_train_admitted": 0,
+  "limitations": [
+    "BM25 ranks candidates only; it does not decide negative labels.",
+    "The 275-candidate union is a subset of the 543 admitted source chunks, so shortlist recall is not certified.",
+    "Every selected negative must be Codex-reviewed against all required facts, then pair384 and token visibility rechecked.",
+    "The 15 question rows remain outside the controller and TRAIN; 25 split-quarantined rows are not in this shortlist."
+  ]
+}
