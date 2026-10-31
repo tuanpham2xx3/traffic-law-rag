@@ -941,3 +941,38 @@ dependencies, and explicit body dispositions. After coverage review, reconcile
 the 178 controller dispositions and complete the protected split, independent
 validation/test, and train-readiness checks. Do not run 9router or promote any
 Silver/source-relative verdict into TRAIN.
+
+
+## Checkpoint: Codex-only source coverage batches 0-8 (2026-11-01)
+
+Continued with Codex only; no 9router/provider calls. Manually inspected v10
+source packets 7-8 against the pinned traffic-law source text. The added scope
+contains 13 atomic facts across 12 source bodies: driver-license training
+requirements and all listed upgrade paths, including the full trailer-class
+list, plus the minimum education condition for upgrades to D1/D2/D. The fact
+wording preserves the actors, classes, and conditions in the source. No current
+legal-force or effective-date conclusion is implied.
+
+The cumulative v13 derivative covers batches 0-8: 53 supported facts over 54
+bodies. Two bodies remain explicit non-fact dispositions (one locator and one
+cross-law dependency); the remaining 52 are complete-local. Independent
+verification passed for exact batch/unit/body IDs, packet and source hashes,
+fact hashes, source quote presence, dependency quotes, and aggregate progress.
+Current bounded tally: 82 supported, 2 excluded nonnormative, 1 unsupported,
+and 528 unreviewed of 613; 85/613 (13.87%) have a disposition. Body tally: 77
+complete-local, 3 excluded, 1 unresolved, 1 excluded dependency, and 473
+unreviewed of 555. Whole-corpus denominator is unverified. No TRAIN admission
+or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v13-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v13-codex/verify_v13.py`;
+the hash/ID/source/progress gate passed. This manual review used zero provider
+calls.
+
+Next locked action: continue Codex-only source review starting at v10 batch 9,
+in a new hash-pinned child revision. Preserve exact evidence and keep every
+source-relative result outside TRAIN. Only after all 613 bounded units are
+reviewed may the workflow reconcile the separate 178 pending controller
+dispositions, establish whole-corpus coverage, validate protected splits, and
+evaluate train-readiness. Do not call 9router or treat this checkpoint as
+training approval.
