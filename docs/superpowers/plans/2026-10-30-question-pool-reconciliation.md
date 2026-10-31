@@ -2572,13 +2572,43 @@ Verification commands all passed:
   and 96/96 fact quotes accounted for; neither audit grants full passage
   approval or TRAIN admission.
 
+### V71 checkpoint: Codex-only negative rejudgment and exact pair-token audit (2026-11-01)
+
+No 9Router/provider calls. Rejudged the 75 negative pairs in the V67 package
+whose historical reviewer was a provider. Each was checked against its own
+query and required facts; no verdict change was warranted, and no negative
+contains an exact normalized quote for its own required fact. A candidate that
+is positive for a different question was not treated as a false negative by
+that fact alone. The rejudgment is Codex provenance, not a new provider result.
+
+Recomputed all 198 query/passage token counts with the pinned reranker tokenizer
+(SHA-256 `344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7`):
+198/198 match recorded counts, none exceed 384, maximum 331. This confirms only
+pair-length reproducibility under that tokenizer; it does not certify full
+passage fidelity or source approval. The required-fact quote check remains the
+earlier V69 result: 93/96 have strong OCR support and 3/96 were visually
+confirmed on the pinned PDF page. No source gate, controller disposition, split
+or TRAIN row changed; the controller remains 595/661 with 66 pending.
+
+Artifacts: `reports/question-pool-label-token-split-v71/`
+(`build_v71.py`, `verify_v71.py`, 75 Codex rejudgments, 198 pair-token audit
+rows, summary and hash manifest).
+
+Verification:
+- `py -X utf8 reports/question-pool-label-token-split-v71/verify_v71.py` — PASS.
+- `py -X utf8 reports/question-pool-label-token-split-v70/verify_v70.py` — PASS.
+- `py -X utf8 reports/question-pool-independent-negative-remine-v1/verify_v67.py` — PASS.
+- `py -X utf8 reports/question-pool-positive-source-audit-v1/verify_v1.py` — PASS.
+- `py -X utf8 reports/question-pool-independent-negative-remine-v1/verify_positive_quote_audit_v1.py` — PASS.
+
 ### Next locked action
 
-Independently rejudge all 132 negative passages against their exact query and
-current required facts, checking source PDF alignment for the low-match cases;
-then audit all 66 positive passages and their 96 supporting quotes against the
-same PDF edition. Preserve any valid negative, replace only a verified false
-negative from a current eligible source, and quarantine unresolved source text.
-Write `LABEL_TOKEN_SPLIT` receipts only after source excerpt, semantic, pair384,
-and protected-split evidence are all bound to the same row revision. Keep the
-controller at 595/661 until those checks pass; do not train or promote early.
+Audit full positive passage fidelity for the 66 remaining question rows against
+their exact pinned PDF pages, rather than relying only on required-fact quote
+support. Keep source approval, current controller admission, and TRAIN blocked
+unless the whole visible passage and source edition satisfy their independent
+gates. If local evidence cannot establish a passage faithfully, preserve it as
+pending/quarantined and continue with independently resolvable rows. Then bind
+the exact source, semantic, pair384 and protected-split receipts to each row;
+recompute controller state only after all 66 have dispositions. No training or
+model promotion before the complete 661-row and independent evaluation gates.
