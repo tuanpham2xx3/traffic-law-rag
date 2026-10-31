@@ -1416,3 +1416,35 @@ gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
 Next locked action: continue source-grounded review at v10 batch 39 in a new
 hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
 source-review decisions into TRAIN.
+
+## V29 checkpoint: Codex-only source coverage batches 0-40 (2026-11-01)
+
+Reviewed v10 batches 39-40: 15 facts across 12 bodies in ND-156-2024,
+Articles 5-9. Visually checked signed-PDF printed pages 3-4 against the
+hash-pinned source. Article 5(1)'s plate categories are supported by the exact
+Law 36/2024 Article 36(2)(c)-(d) dependency chunks. Article 8(2) remains a
+coverage gap because the bounded source packet contains no resolved target
+chunks for the external Property Auction Law provisions. Article 9(3) is
+dispositioned as an appendix locator, not an independent procedure fact.
+All 15 fact units are source-supported; no claim is made that the bounded
+scope establishes current legal validity.
+
+The V29 verifier passed packet/body/fact hashes, exact direct-source fragments,
+all 15 complete PDF quote/body matches, printed-page and PDF-hash pins, the two
+Article 36 dependency chunks, retained Article 8(2) gap, Article 9(3) locator
+disposition, and cumulative counters. Current revision: 258 facts (253
+supported, 5 unsupported) across 246 bodies (233 complete-local, 8 gaps, 3
+excluded locators, 2 excluded dependencies). Cumulative bounded tally: 282
+supported, 6 unsupported, and 323 unreviewed of 613; 290/613 (47.31%) have a
+disposition, including two non-normative exclusions. Body tally: 258
+complete-local, 8 gaps, 5 excluded, 1 unresolved, 2 excluded dependencies,
+and 281 unreviewed of 555. Whole-corpus denominator remains unverified. No
+provider calls, TRAIN admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v29-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v29-codex/verify_v29.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: continue source-grounded review at v10 batch 41 in a new
+hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
+source-review decisions into TRAIN.
