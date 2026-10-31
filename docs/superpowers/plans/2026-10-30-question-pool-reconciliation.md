@@ -1626,3 +1626,32 @@ gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
 Next locked action: continue source-grounded review at v10 batch 53 in a new
 hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
 source-review decisions into TRAIN.
+
+## V36 checkpoint: Codex-only source coverage batches 0-54 (2026-11-01)
+
+Reviewed v10 batches 53-54: 12 source-relative facts across 12 bodies in
+ND-176-2024 Articles 5-6. Visually checked the pinned signed PDF, printed page
+4, including Article 5 items 12-18 and the beginning of Article 6 items 1-5.
+The repeated phrase in Article 5 item 13 is retained because it appears in the
+source. The Markdown edition remains unapproved globally; only selected
+clauses/pages were checked. No current-validity conclusion is made.
+
+The V36 verifier passed packet/body/fact hashes, exact direct-source fragments,
+all 12 full PDF quote/body matches, PDF hash/page pins, dependency targets and
+cumulative counters. Current revision: 349 facts (344 supported, 5
+unsupported) across 330 bodies (315 complete-local, 9 gaps, 4 excluded
+locators, 2 excluded dependencies). Cumulative bounded tally: 373 supported,
+6 unsupported, and 232 unreviewed of 613; 381/613 (62.15%) have a disposition,
+including two non-normative exclusions. Body tally: 340 complete-local, 9 gaps,
+6 excluded, 1 unresolved, 2 excluded dependencies, and 197 unreviewed of 555.
+Whole-corpus denominator remains unverified. No provider calls, TRAIN
+admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v36-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v36-codex/verify_v36.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: continue source-grounded Codex review at v10 batch 55 in a
+new hash-pinned revision. Preserve unsupported facts and body gaps; do not
+promote source-review decisions into TRAIN.
+
