@@ -1563,7 +1563,7 @@ hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
 source-review decisions into TRAIN.
 
 
-Current locked action: continue source-grounded review at v10 batch 51 in a new hash-pinned revision.
+Current locked action: continue source-grounded review at v10 batch 53 in a new hash-pinned revision.
 
 
 ## V34 checkpoint: Codex-only source coverage batches 0-50 (2026-11-01)
@@ -1593,6 +1593,36 @@ Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remai
 Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v34-codex/verify_v34.py`;
 gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
 
-Next locked action: continue source-grounded review at v10 batch 51 in a new
+Next locked action: continue source-grounded review at v10 batch 53 in a new
+hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
+source-review decisions into TRAIN.
+
+
+## V35 checkpoint: Codex-only source coverage batches 0-52 (2026-11-01)
+
+Reviewed v10 batches 51-52: 12 source-relative facts across 12 bodies in
+ND-176-2024 Articles 4-5. Visually checked the pinned PDF printed pages 2-4.
+Article 4(3) crosses printed pages 2-3; its evidence stores both page numbers
+rather than attributing the full paragraph to one page. Article 5 expenditure
+items 1-10 are on page 3 and item 11 begins on page 4. The Markdown source
+edition remains unapproved globally; only selected clauses/pages were checked.
+No current-validity conclusion is made.
+
+The V35 verifier passed packet/body/fact hashes, exact direct-source fragments,
+all 12 full PDF quote/body matches, PDF hash/page pins including the two-page
+span, and cumulative counters. Current revision: 337 facts (332 supported, 5
+unsupported) across 318 bodies (303 complete-local, 9 gaps, 4 excluded
+locators, 2 excluded dependencies). Cumulative bounded tally: 361 supported,
+6 unsupported, and 244 unreviewed of 613; 369/613 (60.20%) have a disposition,
+including two non-normative exclusions. Body tally: 328 complete-local, 9 gaps,
+6 excluded, 1 unresolved, 2 excluded dependencies, and 209 unreviewed of 555.
+Whole-corpus denominator remains unverified. No provider calls, TRAIN
+admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v35-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v35-codex/verify_v35.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: continue source-grounded review at v10 batch 53 in a new
 hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
 source-review decisions into TRAIN.
