@@ -2429,3 +2429,67 @@ No provider calls or data admissions occurred.
    Then refresh dependent stage receipts against the new decision hash and
    resume from the first invalidated stage. Do not train or promote before the
    complete 661-row reconciliation and frozen validation/test gates pass.
+
+
+## V68 checkpoint: local PDF page audit for negative-package V67 (2026-11-01)
+
+Continued Codex-only as requested; no 9Router or other provider calls. V67's
+two-negative structural gate remains passed for 66/66 exact-positive rows, but
+its source approval/controller/TRAIN gates remain false.
+
+The first PDF comparison used greedy ordered-token recall across each entire
+chunk passage and the OCR text of its mapped page(s). The score was a useful
+triage signal but was not a valid passage-fidelity verdict: chunks may combine
+multiple clauses, span page boundaries, include headings/context, or contain
+tables. In particular, the 42 rows below 0.75 must not be described as 42 OCR
+errors. The 42 rows resolve to 18 unique pages in 8 source PDFs. Codex visually
+inspected all 18 rendered page images. Each is a nonblank legal-document page
+whose page identity/context is plausible for the mapped source. This check
+does not certify exact passage transcription or the full OCR edition.
+
+Artifacts in `reports/question-pool-independent-negative-remine-v1/`:
+`pdf-page-ocr-v1.jsonl`, `pdf-passage-matches-v1.jsonl`,
+`build_pdf_check_v1.py`, `visual_review_pdf_v1.py`,
+`verify_pdf_visual_review_v1.py`, `pdf-visual-review-v1.jsonl`,
+`summary-pdf-visual-review-v1.json` and `manifest-pdf-visual-review-v1.json`.
+The visual receipt pins source PDF hashes, page render pixel hashes, OCR hashes,
+and the rendered image bytes. Verifier rerendered all 18 pages and reproduced
+their pixel hashes exactly.
+
+Verification commands and results:
+- `py -X utf8 reports/question-pool-independent-negative-remine-v1/verify_pdf_visual_review_v1.py` — PASS, 18/18 page images hash-bound and rerender-identical.
+- `py -X utf8 reports/question-pool-independent-negative-remine-v1/verify_v2.py` — PASS, 49/49 Codex negative dispositions with source/hash/token/family checks.
+- `py -X utf8 reports/question-pool-independent-negative-remine-v1/verify_v67.py` — PASS, 66/66 structural two-negative rows.
+
+No source approval, current-controller receipt, or TRAIN admission was made.
+Historical 483/661 controller dispositions, 178 pending and `train_ready=false`
+remain unchanged. No change to pinned historical editions or Gold/heldout
+protection.
+
+The V65 next action was rechecked read-only against the pinned 138-row source
+audit: the 72 exact-positive admission gaps are 71 rows whose current exact
+decision says `canonical_article_pending_split`, plus one positive chunk absent
+from the selected source edition and requiring edition review. The other 66
+rows have exact TRAIN decisions in the source audit but are not automatically
+admitted to the new package. This confirms the blocked step is source/split
+admission evidence, not the two-negative count; none of these flags was changed.
+
+### Next locked actions
+
+1. Continue the V65-locked source-admission work: resolve the 72 exact-positive
+   source-admission gaps in the existing 138-row source gate using immutable
+   source bytes and exact current split/Gold witnesses. For the 71
+   `canonical_article_pending_split` rows, obtain current canonical article,
+   source group, split and Gold-blocked-registry witnesses before any new
+   admission; for the one absent chunk, inspect a new pinned source edition.
+   Keep the 25 unresolved external-reference questions quarantined.
+2. Treat V67 negative-package rows as proposals only. Join them only after the
+   matching current source-admission, fact-revision, positive, negative,
+   tokenizer, split and protected-scope receipts are independently verified.
+3. Do not promote the 42 low token-recall rows as OCR failures or as clean
+   passages on that score alone. If exact text fidelity is needed, add a
+   passage-local comparison revision and manually inspect only conflicts that
+   remain after page/chunk alignment.
+4. Recompute the complete controller only after gates are pinned; no training
+   or model promotion before all 661 dispositions and the locked independent
+   validation/test protocol pass.
