@@ -1448,3 +1448,32 @@ gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
 Next locked action: continue source-grounded review at v10 batch 41 in a new
 hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
 source-review decisions into TRAIN.
+
+## V30 checkpoint: Codex-only source coverage batches 0-42 (2026-11-01)
+
+Reviewed v10 batches 41-42: 12 facts across 12 bodies, covering ND-156-2024
+Article 9(4)-(5) and ND-158-2024 Article 29. Visually inspected the signed
+ND-156 PDF printed page 3 and the ND-158 PDF printed pages 40-41. The ND-158
+Markdown is an unapproved OCR overlay; these reviewed passages were checked
+against the pinned PDF itself. The Article 29 heading-only body is explicitly
+excluded as a locator, while its substantive clauses remain separate fact
+units. The source-relative facts do not establish current legal validity.
+
+The V30 verifier passed packet/body/fact hashes, exact direct-source fragments,
+all 12 complete PDF quote/body matches, both source PDF hashes and page pins,
+the Article 29 locator disposition, and cumulative counters. Current revision:
+270 facts (265 supported, 5 unsupported) across 258 bodies (244 complete-local,
+8 gaps, 4 excluded locators, 2 excluded dependencies). Cumulative bounded
+tally: 294 supported, 6 unsupported, and 311 unreviewed of 613; 302/613
+(49.27%) have a disposition, including two non-normative exclusions. Body
+tally: 269 complete-local, 8 gaps, 6 excluded, 1 unresolved, 2 excluded
+dependencies, and 269 unreviewed of 555. Whole-corpus denominator remains
+unverified. No provider calls, TRAIN admission, or dataset promotion.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v30-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v30-codex/verify_v30.py`;
+gate `PASS_HASH_IDS_FRAGMENT_QUOTES_PDF_HASH_DEPENDENCIES_PROGRESS`.
+
+Next locked action: continue source-grounded review at v10 batch 43 in a new
+hash-pinned revision. Preserve unsupported facts and body gaps; do not promote
+source-review decisions into TRAIN.
