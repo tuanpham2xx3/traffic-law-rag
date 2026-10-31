@@ -869,3 +869,75 @@ Next action: commit the v10 hash-pinned execution package, then run it serially.
 Each Gemini response must have exact model alias, complete stop/EOF, strict JSON,
 all IDs and exact source quote checks before the next batch. No training or
 Gold/heldout promotion.
+
+
+## Checkpoint: local Codex source review replaces provider route (2026-10-31)
+
+User selected continuing with Codex instead of 9router. No new provider request
+was sent. The prior two Gemini silent/incomplete attempts remain immutable and
+are latency failures, not quota-exhaustion evidence. The bounded 9router
+campaign is not resumed under this decision.
+
+Created a separate derived review at
+`reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v11-codex/`.
+Codex manually reviewed v10 batches 0-2 against the pinned clean source
+`C:/PROJECT/GP-corpus-clean-v2/data/laws/workspace_v2/documents/normative/LAW-DUONGBO-2024.md`
+and source-bound chunk records. It verified 17 atomic facts across 18 bodies:
+17 supported, 17 body dispositions `complete_local`, and one Article 83
+introductory locator excluded as a standalone fact. Cross-references in Article
+54 were resolved to exact source chunks in the same article; the Article 83
+heading/intro was used only as a dependency for its first duty. The review is
+Codex-authored, not Gemini-authored.
+
+The generated artifact and progress hashes verify against the v11 manifest.
+Bounded coverage is now 46 supported, 2 excluded nonnormative, 1 unsupported,
+and 564 unreviewed of 613 (49/613 reviewed, 7.99%). Body status: 42 complete
+local, 3 excluded, 1 unresolved, 509 unreviewed of 555. No whole-corpus
+denominator is established; `train_ready`, TRAIN admission, and dataset
+promotion remain false. This checkpoint closes only the three manually
+reviewed batches.
+
+Next: continue Codex source review in small packet groups, with exact source
+quotes, resolved same-document dependencies, and explicit locator/non-normative
+exclusions. Do not use 9router, do not change source or Gold/heldout records,
+and do not promote any review to TRAIN. Reconcile the full coverage ledger and
+the separate 178 pending question dispositions only after all bounded source
+packets have an auditable verdict; then complete protected split, independent
+validation/test, and the train-readiness gate.
+
+
+## Checkpoint: Codex-only source coverage batches 0-6 (2026-11-01)
+
+Per the user's instruction, no 9router request was made in this checkpoint.
+Gemini api-608/api-609 remain incomplete latency attempts and do not establish
+quota exhaustion. The cumulative historical reservation ledger was counted as
+610 request receipts / 11,092,017 reserved tokens; this checkpoint added zero.
+
+Codex manually reviewed batches 0-6 from the immutable v10 packet set against
+the exact source files and source-bound chunks in `GP-corpus-clean-v2`. The
+reviewer is recorded as Codex, not Gemini. Result: 40 source-supported atomic
+facts over 42 bodies; one introductory locator was excluded as a standalone
+fact; one residual cross-law inspection duty is retained as an unresolved
+dependency, not promoted to a fact. Same-article dependencies and heading
+context were cited explicitly. Source files used: `LAW-DUONGBO-2024.md`,
+`LAW-TTATGTDB-2024-P1.md`, and `LAW-TTATGTDB-2024-P2.md`.
+
+The independent receipt/hash and exact-ID verifier passed. Current bounded
+coverage is 69 supported, 2 excluded nonnormative, 1 unsupported, and 541
+unreviewed of 613. Thus 72/613 (11.75%) have a disposition; 69/613 (11.26%)
+are supported. Body status is 65 complete-local, 3 excluded, 1 unresolved, 1
+excluded dependency, and 485 unreviewed of 555. The whole-corpus denominator
+remains unverified; controller is still 483/661 with 178 pending. No TRAIN
+admission or promotion is allowed.
+
+Artifacts and hashes are in
+`reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v12-codex/`.
+Graphify AST refresh completed at 22,275 nodes / 71,541 edges / 696 communities;
+semantic document extraction was not run and no provider key was used.
+
+Next locked action: continue Codex-only source review for batches 7-87 using a
+new immutable child revision, preserving exact source quotes, reference
+dependencies, and explicit body dispositions. After coverage review, reconcile
+the 178 controller dispositions and complete the protected split, independent
+validation/test, and train-readiness checks. Do not run 9router or promote any
+Silver/source-relative verdict into TRAIN.

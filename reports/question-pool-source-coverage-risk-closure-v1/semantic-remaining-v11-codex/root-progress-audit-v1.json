@@ -1,0 +1,77 @@
+{
+  "schema": "question-pool-risk-closure-progress-v4",
+  "as_of": "2026-10-31",
+  "controller": {
+    "questions": 661,
+    "verified_dispositions": 483,
+    "pending": 178,
+    "verified_percent": 73.07,
+    "train_ready": false
+  },
+  "negatives": {
+    "eligible": 138,
+    "two_verified_negatives": 138,
+    "gate": "PASS_MINIMUM_ONLY"
+  },
+  "coverage": {
+    "bounded_units": 613,
+    "bodies": 555,
+    "families": 92,
+    "supported_units": 46,
+    "excluded_non_normative": 2,
+    "unsupported": 1,
+    "unreviewed_units": 564,
+    "reviewed_units": 49,
+    "complete_local_bodies": 42,
+    "excluded_bodies": 3,
+    "unresolved_bodies": 1,
+    "unreviewed_bodies": 509,
+    "whole_corpus_denominator_verified": false,
+    "promotion": false,
+    "train_admitted": false,
+    "supported_percent_of_bounded_units": 7.5,
+    "reviewed_percent_of_bounded_units": 7.99,
+    "unreviewed_percent_of_bounded_units": 92.01,
+    "complete_local_percent_of_bodies": 7.57
+  },
+  "api607": {
+    "request_id": "api-607-3c6fa5c8186b677d",
+    "wire_alias": "gemini-3.8-flash-n",
+    "finish": "stop",
+    "eof_without_done": true,
+    "seconds": 68.53,
+    "reported_tokens": 10961,
+    "recovery": "verified derived revision; one source-relative unit only"
+  },
+  "preflights": {
+    "v7": "stale before provider call; zero request",
+    "v8": "stale before provider call; zero request",
+    "v9": "stopped by prompt hash mismatch before provider call; zero new reservation",
+    "v10": "PASS",
+    "prior_requests": 608,
+    "planned_requests": 88,
+    "projected_requests": 696,
+    "projected_reserved_tokens": 12603079,
+    "retry_slots": 4,
+    "packet_prompt_hash_gate": "88/88 PASS"
+  },
+  "tests": {
+    "focused": "115 passed in 19.77s",
+    "transport": "11 passed",
+    "graphify": "PASS; 21817 nodes, 71242 edges, 761 communities"
+  },
+  "next_action": "Execute v10 serially. Each response is saved before the next request; a failed batch stops the revision and must be handled with one bounded smaller retry child, preserving raw bytes and reservation.",
+  "source_coverage_manual_codex_v1": {
+    "batches": [
+      0,
+      1,
+      2
+    ],
+    "bodies_reviewed": 18,
+    "units_reviewed": 17,
+    "reviewer": "Codex /root (manual source-grounded review)",
+    "review_artifact": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v11-codex\\batches-000-002-review.json",
+    "train_admitted": false,
+    "dataset_promotion": false
+  }
+}
