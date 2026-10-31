@@ -978,6 +978,33 @@ evaluate train-readiness. Do not call 9router or treat this checkpoint as
 training approval.
 
 
+## Checkpoint: Codex-only source coverage batches 0-12 (2026-11-01)
+
+Continued at batches 11-12 with Codex only. Reviewed 14 additional atomic facts
+across 12 bodies in LAW-TTATGTDB Articles 8 and 80. The facts cover the
+remaining listed international-cooperation activity and Ministry of Public
+Security duties, accident-scene duties and exceptions, bystander duties,
+emergency transport of injured people, and preservation of evidence/deceased
+persons. Checked actors, exceptions, conditions, and the article-80 clause
+references against the pinned source text; all 14 are source-supported.
+
+The v15 independent hash/ID/source/progress gate passed. Cumulative bounded
+tally: 111 supported, 2 unsupported, 2 excluded nonnormative, and 498
+unreviewed of 613; 115/613 (18.76%) have a disposition. Body tally: 100
+complete-local, 1 gap, 3 excluded, 1 unresolved, 1 excluded dependency, and
+449 unreviewed of 555. Whole-corpus denominator remains unverified. The
+batch-9 unsupported fact remains quarantined; nothing was admitted to TRAIN or
+promoted.
+
+Artifacts: `reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v15-codex/`.
+Run `py -3 reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v15-codex/verify_v15.py`;
+gate passed with zero provider calls.
+
+Next locked action: continue Codex-only review at v10 batch 13 in a new
+hash-pinned revision. Retain the unsupported fact/body gap from batch 9 pending
+a new fact revision and rejudge; do not edit old revisions or call 9router.
+
+
 ## Checkpoint: Codex-only source coverage batches 0-10 (2026-11-01)
 
 Continued without 9router. Manually checked v10 batches 9-10 against the

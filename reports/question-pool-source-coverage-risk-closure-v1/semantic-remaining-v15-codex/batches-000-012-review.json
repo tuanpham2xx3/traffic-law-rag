@@ -1,0 +1,2588 @@
+{
+  "schema": "codex-source-coverage-review-v1",
+  "review_revision": "semantic-remaining-v15-codex",
+  "input_packet": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v10\\packets.jsonl",
+  "input_packet_sha256": "cb0ffacd415d6708d0f991190362b9e956d76f618bcacd69540de12d33f50405",
+  "packet_hashes": {
+    "0": "4f9bccc07ad060326c52317ae5dca9c46d9f742a6c878f0bdd4f66d8a517799a",
+    "1": "0ef364146d554b354f5fc0f7dab5c07590d6c3df27a3f2dae3fafeeebf51537b",
+    "2": "cfb0ce269709f0cd3eb394066b8d98dd735237ec30f0df2720afd093198f1e31",
+    "3": "657b79ed9b2ddcf0aea7178f94cb790e876b2b08394bd30623b39ad0d88623db",
+    "4": "e4d9dc75d6e8fce4e70db6204c25d483b4a848eb87ae645ff47b9b0ec8e4bf9c",
+    "5": "0a934033c159b36285f9b63d99c7f3f30326e98b84f4bb7e06d80315d02d984b",
+    "6": "8b86bef59774498c4f79edaa19ae154524e01d0c30b93d1c3bbaf631a29ff67b",
+    "7": "71944f510f434120301597c4c854074dd5bb1e9055122750e6f4b5735c8dd5d5",
+    "8": "077c75a9f82a53ff5de81216a1c76d6b889ff847ee08036b467bb7ca1692529b",
+    "9": "27b960ad69a1ca5dd95f9c551b3e1ae7ded0c7295bc76907319124047df4776b",
+    "10": "3d828f67812bf0e19ea15541dae08bbf479db74ae78d3a4e64476a832c5fd5e5",
+    "11": "ad49371c4cc6b743416d94c360f99073a69b47cd925d932d9adfa9e9c7e8dfc4",
+    "12": "0b964902ce187119ed05ac1984f4a1b9d9880d96a2cb880c771f8a086f0327a3"
+  },
+  "bindings_path": "reports\\question-pool-coverage-receipt-ledger-v1\\units.silver.jsonl",
+  "bindings_sha256": "0d007ff2d3660ed9846b431ec35dc4e887aa479ad860496579bc431fdf3d3b16",
+  "scope_bindings_path": "reports\\question-pool-coverage-receipt-ledger-v1\\source-bindings.jsonl",
+  "scope_bindings_sha256": "3c756865656b9057d53ad9fe7be27cfd7f77d90213e04e10abb35f828de7b019",
+  "source_documents": {
+    "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md": "53dd9568a330dcc96ecf5b1e5fe4811bbe9ed17465f9e826d37d0fba6f507330",
+    "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md": "c0bda841a69888b25e9545818a33eeafda84c7eead5ee5828276706718a3dd91",
+    "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md": "9deee0f10f1656a6c21501ead4526abbc7b1875a4055d2d7fd53ad367b3cfba3"
+  },
+  "source_location": "LAW-DUONGBO-2024.md Articles 54, 64, 71, 83; LAW-TTATGTDB-2024-P1.md Articles 3, 6, 8, 60, 68, and 80; LAW-TTATGTDB-2024-P2.md Articles 47 and 49",
+  "reviewer": "Codex /root (manual source-grounded review)",
+  "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "unit_count": 83,
+  "body_count": 78,
+  "unit_verdicts": {
+    "supported": 83
+  },
+  "body_verdicts": {
+    "complete_local": 75,
+    "gap": 1,
+    "excluded_locator": 1,
+    "excluded_dependency": 1
+  },
+  "units": [
+    {
+      "unit_id": "dd74c4e708f40f5dea7183318ed82013856c3e2f",
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:96cf47ba5f76bb0c45d6a254",
+      "body_sha256": "e734867138a54e04a4203bbda1b287da83e7bd1caef4ae9eac28fbbb261ae3a9",
+      "fact": "Thông tin thay đổi trên đường cao tốc phục vụ người tham gia giao thông đường bộ có thể được đăng tải trên radio, báo điện tử và các phương tiện truyền thông khác được phép hoạt động.",
+      "fact_sha256": "8c061c2dc742c5271646898815d0eb1ba35936b9b7fdd550a45dbc5f0b414521",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_4::diem_a::0527",
+        "quote": "a) Thông tin quy định tại khoản 3 Điều này có thể được đăng tải trên radio, báo điện tử và các phương tiện truyền thông khác được phép hoạt động;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương III ĐƯỜNG BỘ CAO TỐC",
+        "Điều 54. Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "56bac36914dd1f889ac46525ffa29d2c1255e947",
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:0fb95b58e28eaa78a090367e",
+      "body_sha256": "0c00c2de8b47701786c542e7d9dc13958f6e18b5f357de43c8b8552cb008d9be",
+      "fact": "Thông tin điều chỉnh tổ chức giao thông trong một thời gian nhất định phục vụ sửa chữa, bảo trì công trình hoặc bảo đảm trật tự, an toàn giao thông đường bộ trên đường cao tốc phải được thực hiện trên biển báo hiệu đường bộ, biển báo hiệu tạm thời.",
+      "fact_sha256": "7b7c18fbdae766805b907f588d5447456ae7d0f8b9326b8b59e71ab9c3568c03",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_4::diem_b::0528",
+        "quote": "b) Thông tin tại điểm a khoản 3 Điều này phải được thực hiện trên biển báo hiệu đường bộ, biển báo hiệu tạm thời;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương III ĐƯỜNG BỘ CAO TỐC",
+        "Điều 54. Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc"
+      ],
+      "dependency_evidence": [
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_3::diem_a::0523",
+          "context_quote": "3. Thông tin thay đổi bao gồm:",
+          "quote": "a) Thông tin điều chỉnh tổ chức giao thông trong một thời gian nhất định phục vụ sửa chữa, bảo trì công trình; thực hiện bảo đảm trật tự, an toàn giao thông đường bộ;",
+          "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+        }
+      ],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "4354f86c9a9edd215b3c8df4277cd8d3a09219f1",
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:726bca16770b7ec2614e76cd",
+      "body_sha256": "b08e853dc97f3eea363c65eb20a7c05bd8dfda2ddc79ce9b859111290ae8526f",
+      "fact": "Hệ thống biển báo điện tử đã lắp đặt trên các tuyến đường cao tốc có thể hiển thị một số thông tin thay đổi quy định tại khoản 3 Điều 54 Luật Đường bộ 2024.",
+      "fact_sha256": "56181e0774dfe6d58cf945dec541917d21a5964202c302283a0ed3362eccd3a6",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_4::diem_c::0529",
+        "quote": "c) Hệ thống biển báo điện tử đã lắp đặt trên các tuyến đường có thể hiển thị một số thông tin quy định tại khoản 3 Điều này;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương III ĐƯỜNG BỘ CAO TỐC",
+        "Điều 54. Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "a13e38215beb570572c50adafa7af55ec84688d7",
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:877fdab786dc263703837f66",
+      "body_sha256": "bcf896a1fbd8b44e5cf8d2357bb76cb4b3892147cdf9b23d1c4f70c2ad7bce23",
+      "fact": "Thông tin thay đổi do người quản lý, sử dụng đường cao tốc cung cấp theo hình thức trực tiếp, điện thoại, thư điện tử và các nền tảng mạng công nghệ thông tin cho người tham gia giao thông đường bộ và các đối tượng liên quan.",
+      "fact_sha256": "09cc1f0a65e16f5960aadc4a12f5e9b27746a650443c1ac56045c71af44b83d4",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_4::diem_d::0530",
+        "quote": "d) Thông tin do người quản lý, sử dụng đường cao tốc cung cấp theo hình thức trực tiếp, điện thoại, thư điện tử và các nền tảng mạng công nghệ thông tin cho người tham gia giao thông đường bộ và các đối tượng liên quan.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương III ĐƯỜNG BỘ CAO TỐC",
+        "Điều 54. Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "74dc22747d4193a29e1ebc7f85d552f7cc03739a",
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:792b89ca07ae1b3d1365fed6",
+      "body_sha256": "c8f0a29bc1a81fdd0ca60c7a737546c9081b408d9b3d72c2514ec241f34fe693",
+      "fact": "Người quản lý, sử dụng đường cao tốc có trách nhiệm cung cấp thông tin cố định và các thông tin thay đổi quy định tại các điểm a, b và c khoản 3 Điều 54 Luật Đường bộ 2024 cho trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, Cảnh sát giao thông và các phương tiện truyền thông được phép hoạt động.",
+      "fact_sha256": "babfa19cf48449a400fafe57c7ecb756229dc77da1f4201d8024205270a9a12b",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_a::0531",
+        "quote": "a) Người quản lý, sử dụng đường cao tốc có trách nhiệm cung cấp các thông tin quy định tại khoản 2, các điểm a, b và c khoản 3 Điều này cho trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, Cảnh sát giao thông và các phương tiện truyền thông quy định tại điểm a khoản 4 Điều này;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương III ĐƯỜNG BỘ CAO TỐC",
+        "Điều 54. Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc"
+      ],
+      "dependency_evidence": [
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_2::0522",
+          "context_quote": null,
+          "quote": "2. Thông tin cố định trên đường cao tốc bao gồm các thông tin trên các công trình báo hiệu đường bộ, trừ thông tin quy định tại điểm d khoản 3 Điều này.",
+          "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_3::diem_a::0523",
+          "context_quote": "3. Thông tin thay đổi bao gồm:",
+          "quote": "a) Thông tin điều chỉnh tổ chức giao thông trong một thời gian nhất định phục vụ sửa chữa, bảo trì công trình; thực hiện bảo đảm trật tự, an toàn giao thông đường bộ;",
+          "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_3::diem_b::0524",
+          "context_quote": "3. Thông tin thay đổi bao gồm:",
+          "quote": "b) Thông tin về tình hình giao thông trên đường cao tốc; thông tin về vị trí, thời gian xảy ra tai nạn giao thông đường bộ, ùn tắc giao thông, sự cố công trình, sự cố cháy, nổ, vị trí sửa chữa, bảo trì công trình;",
+          "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_3::diem_c::0525",
+          "context_quote": "3. Thông tin thay đổi bao gồm:",
+          "quote": "c) Thông tin thời tiết, sự kiện thiên tai ảnh hưởng đến giao thông;",
+          "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+        }
+      ],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "c951072047288f008aa4c1a64793d313bef68a52",
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:706d13e734c1e0e2a1e520be",
+      "body_sha256": "40f45dbd901cb2510743994d6d687ff9edc841e1f91f1a9fca70ba1f7e1fe5d6",
+      "fact": "Cảnh sát giao thông cung cấp thông tin về tình hình tai nạn giao thông đường bộ, chỉ huy điều hành giao thông cho trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, người quản lý, sử dụng đường cao tốc và các phương tiện truyền thông được phép hoạt động.",
+      "fact_sha256": "6084d39b4fb70078142fd0f11789f53ecd19b0ee6ceb41f66f451fef7d165391",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_b::0532",
+        "quote": "b) Cảnh sát giao thông cung cấp thông tin về tình hình tai nạn giao thông đường bộ, chỉ huy điều hành giao thông cho trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, người quản lý, sử dụng đường cao tốc và các phương tiện truyền thông quy định tại điểm a khoản 4 Điều này;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương III ĐƯỜNG BỘ CAO TỐC",
+        "Điều 54. Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc"
+      ],
+      "dependency_evidence": [
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_4::diem_a::0527",
+          "context_quote": "4. Hình thức hiển thị thông tin thay đổi phục vụ người tham gia giao thông đường bộ được quy định như sau:",
+          "quote": "a) Thông tin quy định tại khoản 3 Điều này có thể được đăng tải trên radio, báo điện tử và các phương tiện truyền thông khác được phép hoạt động;",
+          "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+        }
+      ],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "ccb461f0d6b302eab66630b8e2f799878ef304ff",
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:b33149285f481155e4f155a9",
+      "body_sha256": "1d366d94ae879d99544a56fd0696c1355c916a13842a7817cb02588ee2c81b4c",
+      "fact": "Tổ chức được giao bảo trì đường cao tốc cung cấp thông tin tình hình giao thông, tai nạn giao thông đường bộ, tình trạng hư hỏng, sự cố công trình, các vị trí đang thực hiện bảo trì và các thông tin cần thiết khác cho trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, Cảnh sát giao thông, người quản lý, sử dụng đường cao tốc.",
+      "fact_sha256": "ab6f28389168c09249c9969faef1effc1840e2854a5d98b55a6c9055e96579a1",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_c::0533",
+        "quote": "đang thực hiện bảo trì và các thông tin cần thiết khác cho trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, Cảnh sát giao thông, người quản lý, sử dụng đường cao tốc;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương III ĐƯỜNG BỘ CAO TỐC",
+        "Điều 54. Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "090a69393e491968b12a0545c3b4bbd63d334e6e",
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:c578cf846a93658804e823b7",
+      "body_sha256": "dd07d4fe1ed0e597219aff86541b56edc59264902f319fecf9d33cb4ec2b8e53",
+      "fact": "Việc cung cấp thông tin của người quản lý, sử dụng đường cao tốc, Cảnh sát giao thông và tổ chức được giao bảo trì đường cao tốc phải bảo đảm chính xác, kịp thời, được lưu giữ, bảo quản tại trung tâm quản lý, điều hành giao thông tuyến đường cao tốc.",
+      "fact_sha256": "49a39b8caee4bf9158a16c68e96a8d246ac62ab9eede029b31123374145b158f",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_d::0534",
+        "quote": "d) Việc cung cấp thông tin tại các điểm a, b và c khoản này phải bảo đảm chính xác, kịp thời, được lưu giữ, bảo quản tại trung tâm quản lý, điều hành giao thông tuyến đường cao tốc.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương III ĐƯỜNG BỘ CAO TỐC",
+        "Điều 54. Thông tin phục vụ quản lý, sử dụng, vận hành, khai thác đường cao tốc"
+      ],
+      "dependency_evidence": [
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_a::0531",
+          "context_quote": "5. Việc cung cấp, tiếp nhận, khai thác, sử dụng thông tin được quy định như sau:",
+          "quote": "a) Người quản lý, sử dụng đường cao tốc có trách nhiệm cung cấp các thông tin quy định tại khoản 2, các điểm a, b và c khoản 3 Điều này cho trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, Cảnh sát giao thông và các phương tiện truyền thông quy định tại điểm a khoản 4 Điều này;",
+          "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_b::0532",
+          "context_quote": "5. Việc cung cấp, tiếp nhận, khai thác, sử dụng thông tin được quy định như sau:",
+          "quote": "b) Cảnh sát giao thông cung cấp thông tin về tình hình tai nạn giao thông đường bộ, chỉ huy điều hành giao thông cho trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, người quản lý, sử dụng đường cao tốc và các phương tiện truyền thông quy định tại điểm a khoản 4 Điều này;",
+          "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+        },
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_c::0533",
+          "context_quote": "5. Việc cung cấp, tiếp nhận, khai thác, sử dụng thông tin được quy định như sau:",
+          "quote": "đang thực hiện bảo trì và các thông tin cần thiết khác cho trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, Cảnh sát giao thông, người quản lý, sử dụng đường cao tốc;",
+          "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+        }
+      ],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "f2343b852578ab040b45adb29e55ccb805c1158f",
+      "body_id": "LAW-DUONGBO-2024::dieu_64::coverage_batch_1|sourcebody:665f5596ad13b3aa52d26fa3",
+      "body_sha256": "931e4bb80706644691d389f8cc57e6826108b5f6a37e06e6b4bdeb76198a7935",
+      "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền từ chối xếp hàng hóa lên phương tiện khi phương tiện đó không đúng thỏa thuận.",
+      "fact_sha256": "c4e3dc04e9e86638be5341e61deabf989f6eca6e1ccbd63ee049f38ab6c6fd28",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_64::khoan_1::diem_a::0623",
+        "quote": "a) Từ chối xếp hàng hóa lên phương tiện khi phương tiện đó không đúng thỏa thuận;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+        "Điều 64. Quyền và nghĩa vụ của người thuê vận tải hàng hóa bằng xe ô tô"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "0fb6171ba271a3e92a28046bb36a0a5ef9cdc8a0",
+      "body_id": "LAW-DUONGBO-2024::dieu_64::coverage_batch_1|sourcebody:ef802c9823e83aada7baeb4e",
+      "body_sha256": "9f64406cdf4354bb6e2e62187db829382854b5892acc1d18834940cbeef67e0a",
+      "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền yêu cầu người kinh doanh vận tải hàng hóa bằng xe ô tô giao hàng hóa đúng thời gian, địa điểm và nội dung khác theo thỏa thuận.",
+      "fact_sha256": "ef2e9bf512249d13db22b5933c7f94a1075bcb602bac6c453e6eed9ebf48f4c1",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_64::khoan_1::diem_b::0624",
+        "quote": "b) Yêu cầu người kinh doanh vận tải hàng hoá bằng xe ô tô giao hàng hóa đúng thời gian, địa điểm và nội dung khác theo thỏa thuận;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+        "Điều 64. Quyền và nghĩa vụ của người thuê vận tải hàng hóa bằng xe ô tô"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "1f4703104c7771cab143574aa635efaefc7dcf6b",
+      "body_id": "LAW-DUONGBO-2024::dieu_64::coverage_batch_1|sourcebody:1948ccdf98ea3cdd740f2546",
+      "body_sha256": "409fc2726cfd662c7506d7a41defaa9f8a4359047be0340b56888377c4b5a1db",
+      "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền yêu cầu người kinh doanh vận tải hàng hóa bằng xe ô tô bồi thường thiệt hại theo quy định của pháp luật.",
+      "fact_sha256": "f447b0d100b844bdff98a187729aa8855cafaaf47530db3c6939748038e29224",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_64::khoan_1::diem_c::0625",
+        "quote": "c) Yêu cầu người kinh doanh vận tải hàng hóa bằng xe ô tô bồi thường thiệt hại theo quy định của pháp luật.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+        "Điều 64. Quyền và nghĩa vụ của người thuê vận tải hàng hóa bằng xe ô tô"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "ccd73f1eafc47650883e64d9ee62ad08b2e2030d",
+      "body_id": "LAW-DUONGBO-2024::dieu_64::coverage_batch_1|sourcebody:1525adce281016a5bbeb14f0",
+      "body_sha256": "097497585bbd56f481614eed9889cd525fdd8ffc2e544d214406c5a341fdbad8",
+      "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có nghĩa vụ có đầy đủ giấy tờ hợp pháp về hàng hóa và cung cấp cho người kinh doanh vận tải trước khi thực hiện vận chuyển; đóng gói hàng hóa đúng quy cách, ghi ký hiệu, mã hiệu hàng hóa đầy đủ, rõ ràng; giao hàng hóa cho người kinh doanh vận tải đúng thời gian, địa điểm và nội dung khác theo thỏa thuận.",
+      "fact_sha256": "3c3d81d50141f461d549aef92067538765eb4b1e0d386f8a16cc572beb2aa25d",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_64::khoan_2::diem_a::0626",
+        "quote": "a) Có đầy đủ giấy tờ hợp pháp về hàng hóa và cung cấp cho người kinh doanh vận tải trước khi thực hiện vận chuyển; đóng gói hàng hóa đúng quy cách, ghi ký hiệu, mã hiệu hàng hóa đầy đủ, rõ ràng; giao hàng hóa cho người kinh doanh vận tải đúng thời gian, địa điểm và nội dung khác theo thỏa thuận;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+        "Điều 64. Quyền và nghĩa vụ của người thuê vận tải hàng hóa bằng xe ô tô"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "8a2fac0bdc0a6e5256b3e9a153372a238aee9b58",
+      "body_id": "LAW-DUONGBO-2024::dieu_64::coverage_batch_1|sourcebody:83c07174bbf0c4df08e7eb98",
+      "body_sha256": "3a9713d2b2c5669ce427dfc7cb95d3314ad6da51a8312cbfa2e3620a7686e632",
+      "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có nghĩa vụ không được yêu cầu hoặc xếp hàng hóa vượt quá khối lượng hàng hóa chuyên chở cho phép tham gia giao thông, vượt quá tải trọng, khổ giới hạn của đường bộ hoặc quá kích thước giới hạn cho phép xếp hàng của xe, trừ trường hợp có giấy phép lưu hành theo quy định của pháp luật.",
+      "fact_sha256": "5098f8ba45564bb40984d893a5ba79c55b6d1b64b2ff0eaab59374b869c55b9c",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_64::khoan_2::diem_b::0627",
+        "quote": "b) Không được yêu cầu hoặc xếp hàng hóa vượt quá khối lượng hàng hóa chuyên chở cho phép tham gia giao thông, vượt quá tải trọng, khổ giới hạn của đường bộ hoặc quá kích thước giới hạn cho phép xếp hàng của xe, trừ trường hợp có giấy phép lưu hành theo quy định của pháp luật;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+        "Điều 64. Quyền và nghĩa vụ của người thuê vận tải hàng hóa bằng xe ô tô"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "d695aa8bb07e54a86a277ad610bbf1b904293b76",
+      "body_id": "LAW-DUONGBO-2024::dieu_64::coverage_batch_1|sourcebody:a8b813f2aebd000fd3502409",
+      "body_sha256": "a4ca91eb00de70d8810e3c58f90014d6049473db72985b9891b29d6296ac890c",
+      "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có nghĩa vụ thanh toán đủ tiền cước và chi phí phát sinh cho người kinh doanh vận tải hàng hóa.",
+      "fact_sha256": "7b1f5f5ffc7f57b209e63a7bd5ede1c3416184fbfc34a868f0f016b98075bb89",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_64::khoan_2::diem_c::0628",
+        "quote": "c) Thanh toán đủ tiền cước và chi phí phát sinh cho người kinh doanh vận tải hàng hóa;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+        "Điều 64. Quyền và nghĩa vụ của người thuê vận tải hàng hóa bằng xe ô tô"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "34e4fdf00f2720da973a3aca932a58ef83d28bb9",
+      "body_id": "LAW-DUONGBO-2024::dieu_64::coverage_batch_1|sourcebody:7476f5c32ccc8aa5b3171b4d",
+      "body_sha256": "50ab690d79b4e6944e797527a6f2c4c7ba72d7cae05263032fa3fd6232a6fd80",
+      "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có nghĩa vụ cử người áp tải hàng hóa trong quá trình vận tải đối với loại hàng hóa bắt buộc phải có người áp tải.",
+      "fact_sha256": "83f54f6809c5202ef817242750a177b1c5b356f6a7898de241f54acb09f2fb7e",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_64::khoan_2::diem_d::0629",
+        "quote": "d) Cử người áp tải hàng hóa trong quá trình vận tải đối với loại hàng hóa bắt buộc phải có người áp tải.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+        "Điều 64. Quyền và nghĩa vụ của người thuê vận tải hàng hóa bằng xe ô tô"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "525000ace35b19ef591602d1c014908ea7a62735",
+      "body_id": "LAW-DUONGBO-2024::dieu_71::coverage_batch_1|sourcebody:144ab5ace9bf2815035c1241",
+      "body_sha256": "60b9ebee38472a1192864d57ddce383466cefb1e3d2a07752126148b24d827e0",
+      "fact": "Dịch vụ hỗ trợ vận tải đường bộ bao gồm kinh doanh dịch vụ bến xe, trạm dừng nghỉ, bãi đỗ xe, đại lý vận tải hàng hóa, đại lý bán vé, dịch vụ thu gom hàng, dịch vụ chuyển tải, dịch vụ kho bãi hàng hoá, dịch vụ xếp, dỡ hàng hoá trên phương tiện tham gia giao thông đường bộ, dịch vụ cho thuê phương tiện giao thông cơ giới đường bộ, dịch vụ cứu hộ giao thông đường bộ, dịch vụ phần mềm hỗ trợ kết nối vận tải bằng xe ô tô.",
+      "fact_sha256": "a6d8321257bd1428c16ffcfdd1d575da082d977c592d767360b35ae041305871",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_71::0661",
+        "quote": "Dịch vụ hỗ trợ vận tải đường bộ bao gồm: kinh doanh dịch vụ bến xe, trạm dừng nghỉ, bãi đỗ xe, đại lý vận tải hàng hóa, đại lý bán vé, dịch vụ thu gom hàng, dịch vụ chuyển tải, dịch vụ kho bãi hàng hoá, dịch vụ xếp, dỡ hàng hoá trên phương tiện tham gia giao thông đường bộ, dịch vụ cho thuê phương tiện giao thông cơ giới đường bộ, dịch vụ cứu hộ giao thông đường bộ, dịch vụ phần mềm hỗ trợ kết nối vận tải bằng xe ô tô.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+        "Điều 71. Dịch vụ hỗ trợ vận tải đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "082e7f0a4f0e3c7a5c85e9f44c6d66b0447f145f",
+      "body_id": "LAW-DUONGBO-2024::dieu_83::coverage_batch_1|sourcebody:7be0c7851da297f93d79e63d",
+      "body_sha256": "81085975b987d56e31733ee1403240f041f42e3d2ad58c7542a54975b39b9d57",
+      "fact": "Thanh tra đường bộ có nhiệm vụ thanh tra, kiểm tra, xử lý vi phạm pháp luật về kết cấu hạ tầng đường bộ; vận tải đường bộ tại đơn vị vận tải, bến xe, bãi đỗ xe, trạm dừng nghỉ, đơn vị thực hiện dịch vụ hỗ trợ vận tải.",
+      "fact_sha256": "dc60efb5d7623fecc09b4e755c575b311b640426bc1aa0981356b095096b5908",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_83::khoan_1::0739",
+        "quote": "1. Thanh tra, kiểm tra, xử lý vi phạm pháp luật về kết cấu hạ tầng đường bộ;\nvận tải đường bộ tại đơn vị vận tải, bến xe, bãi đỗ xe, trạm dừng nghỉ, đơn vị thực hiện dịch vụ hỗ trợ vận tải;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương V QUẢN LÝ NHÀ NƯỚC VỀ HOẠT ĐỘNG ĐƯỜNG BỘ",
+        "Điều 83. Thanh tra đường bộ"
+      ],
+      "dependency_evidence": [
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_83::0738",
+          "context_quote": "## Điều 83. Thanh tra đường bộ",
+          "quote": "Thanh tra đường bộ có nhiệm vụ sau đây:",
+          "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+        }
+      ],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "1a93478ce01071ee0448cc3991a4c9e998846975",
+      "body_id": "LAW-DUONGBO-2024::dieu_83::coverage_batch_1|sourcebody:283264d658b07d5f1124abe9",
+      "body_sha256": "e5fba2707a874eafd60d0edbbc7e99387e0b218cf617fdc710069cb0dc18c2ce",
+      "fact": "Thanh tra đường bộ có nhiệm vụ thanh tra, kiểm tra, xử lý vi phạm pháp luật về hoạt động đào tạo, sát hạch, cấp giấy phép lái xe cơ giới đường bộ, hoạt động kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe cơ giới, trừ hoạt động đào tạo, sát hạch, cấp giấy phép lái xe, kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe của lực lượng Quân đội nhân dân, Công an nhân dân làm nhiệm vụ quốc phòng, an ninh theo quy định của pháp luật về trật tự, an toàn giao thông đường bộ.",
+      "fact_sha256": "64b67b7b370daecbe5a91ef0e0ebd30f7b3d339eb1124dad073cbcdd8e0d2271",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-DUONGBO-2024::dieu_83::khoan_2::0740",
+        "quote": "2. Thanh tra, kiểm tra, xử lý vi phạm pháp luật về hoạt động đào tạo, sát hạch, cấp giấy phép lái xe cơ giới đường bộ, hoạt động kiểm định an toàn kỹ thuật và\nbảo vệ môi trường đối với xe cơ giới, trừ hoạt động đào tạo, sát hạch, cấp giấy phép lái xe, kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe của lực lượng Quân đội nhân dân, Công an nhân dân làm nhiệm vụ quốc phòng, an ninh theo quy định của pháp luật về trật tự, an toàn giao thông đường bộ;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+      },
+      "heading_context_evidence": [
+        "Chương V QUẢN LÝ NHÀ NƯỚC VỀ HOẠT ĐỘNG ĐƯỜNG BỘ",
+        "Điều 83. Thanh tra đường bộ"
+      ],
+      "dependency_evidence": [
+        {
+          "chunk_id": "LAW-DUONGBO-2024::dieu_83::0738",
+          "context_quote": "## Điều 83. Thanh tra đường bộ",
+          "quote": "Thanh tra đường bộ có nhiệm vụ sau đây:",
+          "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-DUONGBO-2024.md"
+        }
+      ],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "e4b733ef2a786ca29927ef997cf175b5714c6321",
+      "body_id": "LAW-TTATGTDB-2024::dieu_3::coverage_batch_1|sourcebody:092f0f595515ecabda686eaf",
+      "body_sha256": "9d80a2f0038ddb45123374908efeed467b0ca340486b66fd389c48b622cfba72",
+      "fact": "Việc bảo đảm trật tự, an toàn giao thông đường bộ phải tuân thủ Hiến pháp, pháp luật Việt Nam và điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên.",
+      "fact_sha256": "a07036ff5574e89138286135e69aae00148ff93a78963398bdff12aad1bb1958",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_3::khoan_1::0019",
+        "quote": "1. Tuân thủ Hiến pháp, pháp luật Việt Nam và điều ước quốc tế mà nước\nCộng hòa xã hội chủ nghĩa Việt Nam là thành viên.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 3. Nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "7812dbdcc7bc5c3d94c75c26ece1ce93146be3ba",
+      "body_id": "LAW-TTATGTDB-2024::dieu_3::coverage_batch_1|sourcebody:80e7cb6ac4fb0b298076a16a",
+      "body_sha256": "8a7613bc946614b3751056c33fe0f3cc09536f526bcc21dee246710d7d48cb76",
+      "fact": "Bảo đảm trật tự, an toàn giao thông đường bộ phải bảo đảm giao thông đường bộ được trật tự, an toàn, thông suốt, góp phần phát triển kinh tế - xã hội, bảo đảm quốc phòng, an ninh và bảo vệ môi trường; phòng ngừa vi phạm pháp luật về trật tự, an toàn giao thông đường bộ, tai nạn giao thông đường bộ và ùn tắc giao thông; bảo vệ tính mạng, sức khỏe, tài sản của cá nhân và tài sản của cơ quan, tổ chức.",
+      "fact_sha256": "3cca52c385dff788b5b361a3aafc3ad8a9b1a88d0ee7069d608d8f9cac74ac21",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_3::khoan_2::0020",
+        "quote": "2. Bảo đảm giao thông đường bộ được trật tự, an toàn, thông suốt, góp phần phát triển kinh tế - xã hội, bảo đảm quốc phòng, an ninh và bảo vệ môi trường;\nphòng ngừa vi phạm pháp luật về trật tự, an toàn giao thông đường bộ, tai nạn giao thông đường bộ và ùn tắc giao thông; bảo vệ tính mạng, sức khỏe, tài sản của cá nhân và tài sản của cơ quan, tổ chức.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 3. Nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "12b394a394fde82835b7f9b9948c33f2732075e2",
+      "body_id": "LAW-TTATGTDB-2024::dieu_3::coverage_batch_1|sourcebody:31ce71bfdd6a5848a9b643be",
+      "body_sha256": "185d23a6313ea7c492fbaa88f1279d235c08e2d27ee8168b4d41a87d453a0f89",
+      "fact": "Bảo đảm trật tự, an toàn giao thông đường bộ là trách nhiệm của cơ quan, tổ chức, cá nhân.",
+      "fact_sha256": "e5d270c5f46636efd0e1f8049856ecde52b9de51f1b581d40543f75d725ddd0a",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_3::khoan_3::0021",
+        "quote": "3. Bảo đảm trật tự, an toàn giao thông đường bộ là trách nhiệm của cơ quan, tổ chức, cá nhân.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 3. Nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "88da092ebb57afe6bfee6b097b3e130e3d847733",
+      "body_id": "LAW-TTATGTDB-2024::dieu_3::coverage_batch_1|sourcebody:732f55588141164c6ba683ea",
+      "body_sha256": "541440f0613f2ba1295314a02a7274ce9c84761d968358b31d268bdb5d37b3ed",
+      "fact": "Người tham gia giao thông đường bộ phải chấp hành các quy định của pháp luật về trật tự, an toàn giao thông đường bộ và quy định khác của pháp luật có liên quan, có trách nhiệm giữ an toàn cho mình và cho người khác.",
+      "fact_sha256": "09b2041bfc6e82140ff23d13106f9b7f01c30dc316ce43ea3e44a1ee05da2a95",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_3::khoan_4::0022",
+        "quote": "4. Người tham gia giao thông đường bộ phải chấp hành các quy định của pháp luật về trật tự, an toàn giao thông đường bộ và quy định khác của pháp luật có liên quan, có trách nhiệm giữ an toàn cho mình và cho người khác.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 3. Nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "7354cc710c86438dab60a21f239147737f62eb62",
+      "body_id": "LAW-TTATGTDB-2024::dieu_3::coverage_batch_1|sourcebody:b31ca86c01982dd092901e70",
+      "body_sha256": "e3754b8da244b7bc05461d0882f83539cada833c6890977453e9b9eb7828697a",
+      "fact": "Mọi hành vi vi phạm pháp luật về trật tự, an toàn giao thông đường bộ phải được phát hiện, ngăn chặn kịp thời và phải bị xử lý nghiêm minh theo quy định của pháp luật.",
+      "fact_sha256": "d654afcadfdd1d0789db012e8dee75617ec8b2d2d0fa8d012b7ba30a35788b15",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_3::khoan_5::0023",
+        "quote": "5. Mọi hành vi vi phạm pháp luật về trật tự, an toàn giao thông đường bộ phải được phát hiện, ngăn chặn kịp thời và phải bị xử lý nghiêm minh theo quy định của pháp luật.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 3. Nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "ffb1525d75a94c9c163db0db5fd58a20dff7deb4",
+      "body_id": "LAW-TTATGTDB-2024::dieu_3::coverage_batch_1|sourcebody:902c25f874d6727ee73f9302",
+      "body_sha256": "34a40bcdfa798d1150505809977baed3d4b50f449986cfc7e253c9f40f69ad9d",
+      "fact": "Hoạt động bảo đảm trật tự, an toàn giao thông đường bộ phải công khai, minh bạch và thuận lợi cho người dân.",
+      "fact_sha256": "ac02250c640a346a25b7ca749445ca911845d050798df091acffa20d2839f24a",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_3::khoan_6::0024",
+        "quote": "6. Hoạt động bảo đảm trật tự, an toàn giao thông đường bộ phải công khai, minh bạch và thuận lợi cho người dân.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 3. Nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "b56c3ffa4841d915a5dd2d3574523364fa33262e",
+      "body_id": "LAW-TTATGTDB-2024::dieu_3::coverage_batch_1|sourcebody:8eb825789ae00c7c43614b41",
+      "body_sha256": "f5037aeda4073f29abfb30c360771d56052dc08f2e91eaf495820ce101940ade",
+      "fact": "Công tác bảo đảm trật tự, an toàn giao thông đường bộ được thực hiện thống nhất trên cơ sở phân công, phân cấp, phù hợp với chức năng, nhiệm vụ và sự phối hợp chặt chẽ giữa các cơ quan, tổ chức, cá nhân có liên quan.",
+      "fact_sha256": "86ecea749930424f0cf5900f0340764c3966c1ae94c376ee66f34c1068e993d3",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_3::khoan_7::0025",
+        "quote": "7. Công tác bảo đảm trật tự, an toàn giao thông đường bộ được thực hiện thống nhất trên cơ sở phân công, phân cấp, phù hợp với chức năng, nhiệm vụ và sự phối hợp chặt chẽ giữa các cơ quan, tổ chức, cá nhân có liên quan.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 3. Nguyên tắc bảo đảm trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "7b0b46b656a7e705bb6dc319960dd39d4323d5aa",
+      "body_id": "LAW-TTATGTDB-2024::dieu_47::coverage_batch_1|sourcebody:f0b57f4ee485563cb7d7b490",
+      "body_sha256": "1af7f18fa9a37ba60ad8c62af8d5503b517b131d5f2dd4c9327e2757480456cd",
+      "fact": "Việc sử dụng xe mô tô, xe gắn máy, xe thô sơ để vận chuyển hành khách, hàng hóa phải kiểm tra điều kiện bảo đảm an toàn của xe trước khi tham gia giao thông đường bộ.",
+      "fact_sha256": "e4f2cfc04067ee90d7e48d4cb67500acb5bf770d45071370327aaee189779913",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_a::0239",
+        "quote": "a) Kiểm tra điều kiện bảo đảm an toàn của xe trước khi tham gia giao thông đường bộ;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương III PHƯƠNG TIỆN THAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 47. Bảo đảm trật tự, an toàn giao thông đường bộ trong vận chuyển hành khách, hàng hóa bằng xe mô tô, xe gắn máy, xe thô sơ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "9aa6b744af50251ef9dfc4894b57818cb63f7b88",
+      "body_id": "LAW-TTATGTDB-2024::dieu_47::coverage_batch_1|sourcebody:5de07a2dc26d1d5afd53bd4a",
+      "body_sha256": "05b5b2dee31477caa3a44de6e05919e6a3f38957934067e5525b67ab339bd932",
+      "fact": "Khi sử dụng xe mô tô, xe gắn máy, xe thô sơ để vận chuyển hàng hóa, người lái xe phải mang đủ giấy tờ theo quy định của pháp luật.",
+      "fact_sha256": "4f030766891b235f93eac34b984e05383f1c182aca4edc5012dec2526ddaaa63",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_b::0240",
+        "quote": "b) Khi vận chuyển hàng hóa, người lái xe phải mang đủ giấy tờ theo quy định của pháp luật;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương III PHƯƠNG TIỆN THAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 47. Bảo đảm trật tự, an toàn giao thông đường bộ trong vận chuyển hành khách, hàng hóa bằng xe mô tô, xe gắn máy, xe thô sơ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "d2cac0546d0929fd88ef79a787c2ba85961288ca",
+      "body_id": "LAW-TTATGTDB-2024::dieu_47::coverage_batch_1|sourcebody:92246df0e79d7b98c7d172a1",
+      "body_sha256": "938a84e439ddc14c183e30cb05da2283d318195232f03b0066f406c47e294d2a",
+      "fact": "Việc sử dụng xe mô tô, xe gắn máy, xe thô sơ để vận chuyển hành khách, hàng hóa phải kiểm tra việc sắp xếp hàng hóa bảo đảm an toàn và không chở quá số người, chở hành lý, hàng hóa vượt quá khối lượng cho phép hoặc vượt quá khổ giới hạn của xe.",
+      "fact_sha256": "27e1b70d669e8c4de3620d5a4fb7b0e30f500a0470e563d0ffb250d02e8ea109",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_c::0241",
+        "quote": "c) Kiểm tra việc sắp xếp hàng hóa bảo đảm an toàn; không chở quá số người, chở hành lý, hàng hóa vượt quá khối lượng cho phép hoặc vượt quá khổ giới hạn của xe;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương III PHƯƠNG TIỆN THAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 47. Bảo đảm trật tự, an toàn giao thông đường bộ trong vận chuyển hành khách, hàng hóa bằng xe mô tô, xe gắn máy, xe thô sơ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "bba358156d9d6207e2f06118fa48dc5c317657e2",
+      "body_id": "LAW-TTATGTDB-2024::dieu_47::coverage_batch_1|sourcebody:8d71c5f248989ae0a2c16bbe",
+      "body_sha256": "1cc12eb7fdc16f186d184040d79eac5fbdb3d755876fb83b047a143a178d1b35",
+      "fact": "Hàng hóa vận chuyển trên xe mô tô, xe gắn máy, xe thô sơ phải được sắp xếp gọn gàng và chằng buộc chắc chắn, bảo đảm không gây nguy hiểm cho người và phương tiện tham gia giao thông đường bộ, không cản trở tầm nhìn của người lái xe, không được che khuất đèn, biển số xe.",
+      "fact_sha256": "df76e75f56e55f3da2de27c4eaec9a87376bd744a63604e96d9f0ab1c1aa0d82",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_d::0242",
+        "quote": "d) Hàng hóa vận chuyển trên xe phải được sắp xếp gọn gàng và chằng buộc chắc chắn, bảo đảm không gây nguy hiểm cho người và phương tiện tham gia giao thông đường bộ; không cản trở tầm nhìn của người lái xe; không được che khuất đèn, biển số xe;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương III PHƯƠNG TIỆN THAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 47. Bảo đảm trật tự, an toàn giao thông đường bộ trong vận chuyển hành khách, hàng hóa bằng xe mô tô, xe gắn máy, xe thô sơ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "5b09ecafc9ee2e508ffbac1bf32a957f209bb34b",
+      "body_id": "LAW-TTATGTDB-2024::dieu_47::coverage_batch_1|sourcebody:256f4f233c8dd4c09c40d1d5",
+      "body_sha256": "e07cf53690ca90c898fc32c700a42f7cefe6787ba8ddf0fd0a3679d9e35bd431",
+      "fact": "Khi sử dụng xe mô tô, xe gắn máy, xe thô sơ để vận chuyển hàng rời, vật liệu xây dựng, phế thải thì không được để rơi vãi xuống đường hoặc gây ra tiếng ồn, bụi bẩn trong suốt quá trình vận chuyển trên đường.",
+      "fact_sha256": "fe98498f9941af8e711870d7b434a73baf77d6928f509f3a1765f826f71413ea",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_dd::0243",
+        "quote": "đ) Khi vận chuyển hàng rời, vật liệu xây dựng, phế thải không để rơi vãi xuống đường hoặc gây ra tiếng ồn, bụi bẩn trong suốt quá trình vận chuyển trên đường;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương III PHƯƠNG TIỆN THAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 47. Bảo đảm trật tự, an toàn giao thông đường bộ trong vận chuyển hành khách, hàng hóa bằng xe mô tô, xe gắn máy, xe thô sơ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "6ac2cdddd1e6de60aadbde2ca1a861a43af679b9",
+      "body_id": "LAW-TTATGTDB-2024::dieu_47::coverage_batch_1|sourcebody:49b57eda6384677dee213ae4",
+      "body_sha256": "ed622b5483dbb464b5d97fb0307d11104d37c924c4ff3addf7374cdbeec53aee",
+      "fact": "Khi vận chuyển hàng hóa bằng xe mô tô, xe gắn máy, xe thô sơ mà hàng hóa xếp vượt phía trước và phía sau xe thì ban ngày phải có báo hiệu màu đỏ tại điểm đầu và điểm cuối cùng của hàng hóa, ban đêm hoặc khi trời tối phải có đèn hoặc báo hiệu cho người tham gia giao thông đường bộ để nhận biết.",
+      "fact_sha256": "a1d3233e39faecb2686ee03f15df697b4dc78ed2510077f0a0f6ff59de5614b8",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_e::0244",
+        "quote": "e) Khi vận chuyển hàng hóa xếp vượt phía trước và phía sau xe thì ban ngày phải có báo hiệu màu đỏ tại điểm đầu và điểm cuối cùng của hàng hóa, ban đêm hoặc khi trời tối phải có đèn hoặc báo hiệu cho người tham gia giao thông đường bộ để nhận biết.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương III PHƯƠNG TIỆN THAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 47. Bảo đảm trật tự, an toàn giao thông đường bộ trong vận chuyển hành khách, hàng hóa bằng xe mô tô, xe gắn máy, xe thô sơ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "0e0d57621e9f46124f558670cc8c1e28deacb135",
+      "body_id": "LAW-TTATGTDB-2024::dieu_47::coverage_batch_1|sourcebody:c3e6b6d330f8699110b528cc",
+      "body_sha256": "787ca05d2a5bac9d64702a208ff22a852f962319f92cfc5bac86f5da9de0eac7",
+      "fact": "Ủy ban nhân dân cấp tỉnh quy định về sử dụng xe mô tô, xe gắn máy, xe thô sơ để kinh doanh vận chuyển hành khách, hàng hóa tại địa phương.",
+      "fact_sha256": "195da5e4898126c301146b6d59f5bc0ce76ac69078798fd0f16bd10b58e71f34",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_2::0245",
+        "quote": "2. Ủy ban nhân dân cấp tỉnh quy định về sử dụng xe mô tô, xe gắn máy, xe thô sơ để kinh doanh vận chuyển hành khách, hàng hóa tại địa phương.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương III PHƯƠNG TIỆN THAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 47. Bảo đảm trật tự, an toàn giao thông đường bộ trong vận chuyển hành khách, hàng hóa bằng xe mô tô, xe gắn máy, xe thô sơ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "b4b04eab156ac9ae93fea7ae270b380a7a9b41f1",
+      "body_id": "LAW-TTATGTDB-2024::dieu_49::coverage_batch_1|sourcebody:7746971599ff976689b69a21",
+      "body_sha256": "c8f4513f1b5c9fd578e3ed4d9611746052cc9378ad6ec8656b184a1da4983cf4",
+      "fact": "Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải mang đủ giấy tờ theo quy định của pháp luật.",
+      "fact_sha256": "33026ea8a105ab74bbb5607e4840afd1a64481555283a7cb3f7b9679c09385ec",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_a::0252",
+        "quote": "a) Mang đủ giấy tờ theo quy định của pháp luật;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương III PHƯƠNG TIỆN THAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 49. Bảo đảm trật tự, an toàn giao thông đường bộ đối với xe ô tô vận chuyển hàng hóa"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "bb7df6393c60f0a9ad5aa55eda42a064b4534679",
+      "body_id": "LAW-TTATGTDB-2024::dieu_49::coverage_batch_1|sourcebody:4af76a20e37581f654ab7c6f",
+      "body_sha256": "4b4699f09b776022279a0c838f7bc371720abefba2a57cd8d5d850558a539549",
+      "fact": "Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải kiểm tra các điều kiện bảo đảm an toàn của xe trước khi tham gia giao thông đường bộ.",
+      "fact_sha256": "a2805298656a6f8fa0ca941beba58746de826b0d817345155e80852f35be864e",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_b::0253",
+        "quote": "b) Kiểm tra các điều kiện bảo đảm an toàn của xe trước khi tham gia giao thông đường bộ;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương III PHƯƠNG TIỆN THAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 49. Bảo đảm trật tự, an toàn giao thông đường bộ đối với xe ô tô vận chuyển hàng hóa"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "785fda56eea2e75f6d9000f3708fc5a2d8e302fc",
+      "body_id": "LAW-TTATGTDB-2024::dieu_49::coverage_batch_1|sourcebody:12577a7533b991286d5da647",
+      "body_sha256": "dc30bc4848d530d5d0f1050eaa35154dd3cbc55b4915cf8f1fe2a2aee84d4d52",
+      "fact": "Khi vận chuyển hàng hóa bằng xe ô tô, người lái xe phải kiểm tra việc sắp xếp hàng hóa bảo đảm an toàn và không chở hàng hóa vượt quá khối lượng cho phép hoặc vượt quá khổ giới hạn của xe.",
+      "fact_sha256": "55c8e301eb4f71b51990f30721e098ba2c218a6bee5a20a1dc3267a9a3ae5e55",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_c::0254",
+        "quote": "c) Kiểm tra việc sắp xếp hàng hóa bảo đảm an toàn; không chở hàng hóa vượt quá khối lượng cho phép hoặc vượt quá khổ giới hạn của xe;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương III PHƯƠNG TIỆN THAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 49. Bảo đảm trật tự, an toàn giao thông đường bộ đối với xe ô tô vận chuyển hàng hóa"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "3116965b7ce739810fc6ebb1f0697af12c49d181",
+      "body_id": "LAW-TTATGTDB-2024::dieu_49::coverage_batch_1|sourcebody:7f31e152f6f2190bb97cd335",
+      "body_sha256": "0b36e64bf037162c60dcc4c6fafaf6e934215efcd99d9c9208d6f33498a20ebf",
+      "fact": "Khi vận chuyển hàng hóa bằng xe ô tô, hàng hóa vận chuyển trên xe phải được sắp xếp gọn gàng, chằng buộc chắc chắn, bảo đảm an toàn theo quy định của Bộ trưởng Bộ Giao thông vận tải.",
+      "fact_sha256": "43cec5b58591d7bdb1e8490e561fb0fe9c9433f0724de58e4e8739e2824eaea9",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_d::0255",
+        "quote": "d) Hàng hóa vận chuyển trên xe phải được sắp xếp gọn gàng, chằng buộc chắc chắn, bảo đảm an toàn theo quy định của Bộ trưởng Bộ Giao thông vận tải;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương III PHƯƠNG TIỆN THAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 49. Bảo đảm trật tự, an toàn giao thông đường bộ đối với xe ô tô vận chuyển hàng hóa"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "b73aa38f449883a2fc643aa84de4be927a2aa933",
+      "body_id": "LAW-TTATGTDB-2024::dieu_49::coverage_batch_1|sourcebody:6473ec78a08863aa4c30789b",
+      "body_sha256": "41ab8d45fc85d0e5504ef67edd97296336f29ab6bbed069d70831949e7a90fae",
+      "fact": "Khi vận chuyển hàng hóa bằng xe ô tô là hàng rời, vật liệu xây dựng, phế thải thì phải che đậy kín, không để rơi vãi xuống đường, gây ra tiếng ồn hoặc bụi bẩn trong suốt quá trình vận chuyển trên đường và chiều cao tối đa của hàng hóa phải thấp hơn mép trên thành thùng xe tối thiểu 10 cm.",
+      "fact_sha256": "c2148d3a3dbfbadb87c661d0b49a90450dc7f328869a0c6c6ad2f69ff2b2887d",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_dd::0256",
+        "quote": "đ) Khi vận chuyển hàng rời, vật liệu xây dựng, phế thải phải che đậy kín, không để rơi vãi xuống đường, gây ra tiếng ồn hoặc bụi bẩn trong suốt quá trình vận chuyển trên đường và chiều cao tối đa của hàng hóa phải thấp hơn mép trên thành thùng xe tối thiểu 10 cm;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương III PHƯƠNG TIỆN THAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 49. Bảo đảm trật tự, an toàn giao thông đường bộ đối với xe ô tô vận chuyển hàng hóa"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "fea0ddf2ee1579ebe794ddb624d5638830055376",
+      "body_id": "LAW-TTATGTDB-2024::dieu_49::coverage_batch_1|sourcebody:8443a710d24594d8190bd343",
+      "body_sha256": "49b4ac99bb71f48de1410b80eeff2d431aba8ddec0576f8ebacce9e7e30ae866",
+      "fact": "Khi vận chuyển hàng hóa bằng xe ô tô mà xếp hàng hóa vượt phía trước và phía sau xe thì ban ngày phải có báo hiệu màu đỏ tại điểm đầu và điểm cuối cùng của hàng hóa, ban đêm hoặc khi trời tối phải có đèn hoặc báo hiệu cho người tham gia giao thông đường bộ để nhận biết.",
+      "fact_sha256": "5b76e1510e382c47a621d6a1dc5eb46af810f78d2dec88cb2fdfade85026ecae",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_e::0257",
+        "quote": "e) Khi vận chuyển hàng hóa xếp vượt phía trước và phía sau xe thì ban ngày phải có báo hiệu màu đỏ tại điểm đầu và điểm cuối cùng của hàng hóa, ban đêm hoặc khi trời tối phải có đèn hoặc báo hiệu cho người tham gia giao thông đường bộ để nhận biết.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương III PHƯƠNG TIỆN THAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 49. Bảo đảm trật tự, an toàn giao thông đường bộ đối với xe ô tô vận chuyển hàng hóa"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "bc9ec84d35244768a675cf25dc1daf73a57c5611",
+      "body_id": "LAW-TTATGTDB-2024::dieu_49::coverage_batch_1|sourcebody:e4fb6ee5ebc9f7b7a3ba3386",
+      "body_sha256": "48b9818271c3401bdc953dc3654449cbc17d95cc43cd01a446d990dc82726b10",
+      "fact": "Lực lượng Cảnh sát giao thông chịu trách nhiệm tổ chức tuần tra, kiểm soát, xử lý vi phạm pháp luật về trật tự, an toàn giao thông đường bộ đối với xe ô tô vận chuyển hàng hóa quá tải lưu hành trên đường bộ.",
+      "fact_sha256": "981a244cf781ed560eb72093affa9f537c7635d65125a271f7b8f3f1422b5d6f",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_2::0258",
+        "quote": "2. Lực lượng Cảnh sát giao thông chịu trách nhiệm tổ chức tuần tra, kiểm soát, xử lý vi phạm pháp luật về trật tự, an toàn giao thông đường bộ đối với xe ô tô vận chuyển hàng hóa quá tải lưu hành trên đường bộ.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương III PHƯƠNG TIỆN THAM GIA GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 49. Bảo đảm trật tự, an toàn giao thông đường bộ đối với xe ô tô vận chuyển hàng hóa"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "096332e47652d65c245a1e43f1ee3f2ce315c554",
+      "body_id": "LAW-TTATGTDB-2024::dieu_6::coverage_batch_1|sourcebody:c04e22bae5645a60473f8b07",
+      "body_sha256": "e968debf62eda831fad461477c7b6f66564133c1462412a7bfd3dc0412dad456",
+      "fact": "Kiến thức pháp luật về trật tự, an toàn giao thông đường bộ được giáo dục cho trẻ em của cơ sở giáo dục mầm non, học sinh của cơ sở giáo dục phổ thông và cơ sở giáo dục nghề nghiệp.",
+      "fact_sha256": "dbf313d020829dfa9e4fe3fce4851a98b48b7d25883accedf3c864323fa43252",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_6::khoan_1::0041",
+        "quote": "1. Giáo dục kiến thức pháp luật về trật tự, an toàn giao thông đường bộ cho trẻ em của cơ sở giáo dục mầm non (sau đây gọi là trẻ em mầm non), học sinh của cơ sở giáo dục phổ thông, cơ sở giáo dục nghề nghiệp.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 6. Giáo dục kiến thức pháp luật về trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "b7247e2517dda21103e7670b1bf86b982b954577",
+      "body_id": "LAW-TTATGTDB-2024::dieu_6::coverage_batch_1|sourcebody:84c47413e714fa6fe27a7dd9",
+      "body_sha256": "591f6439cdd31c74ce574c47c742190786ddca48a193eff6a9bfb04ff58021a5",
+      "fact": "Lực lượng Cảnh sát giao thông có trách nhiệm chủ trì, phối hợp với cơ quan quản lý trường trung học phổ thông, cơ sở giáo dục nghề nghiệp tổ chức hướng dẫn kỹ năng lái xe gắn máy an toàn cho học sinh tại cơ sở giáo dục đó.",
+      "fact_sha256": "f79ec0a388de1aa130976990b276e07a06017d7b4d190b9eeb5075521823ba2a",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_6::khoan_2::0042",
+        "quote": "2. Lực lượng Cảnh sát giao thông có trách nhiệm chủ trì, phối hợp với cơ quan quản lý trường trung học phổ thông, cơ sở giáo dục nghề nghiệp tổ chức hướng dẫn kỹ năng lái xe gắn máy an toàn cho học sinh tại cơ sở giáo dục đó.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 6. Giáo dục kiến thức pháp luật về trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "55a7889a8ee8f1ce0f54be7c5c416c9dd671b058",
+      "body_id": "LAW-TTATGTDB-2024::dieu_6::coverage_batch_1|sourcebody:89539dce01859b70e5f0a94d",
+      "body_sha256": "bfd5975c43270be5aebbf0fc390b4f858ad10d5e12d8fa5ce0f6e165ccd67ca1",
+      "fact": "Bộ Giáo dục và Đào tạo, Bộ Lao động, Thương binh và Xã hội, trong phạm vi nhiệm vụ, quyền hạn của mình, chủ trì, phối hợp với Bộ Công an và Bộ, cơ quan ngang Bộ có liên quan xây dựng, tích hợp, lồng ghép kiến thức pháp luật về trật tự, an toàn giao thông đường bộ vào chương trình giảng dạy trong cơ sở giáo dục mầm non, cơ sở giáo dục phổ thông, cơ sở giáo dục nghề nghiệp phù hợp với từng cấp học, ngành học.",
+      "fact_sha256": "92c0abf30ef39f6fc85d0dd64fffe3dcd1a424ca6ea1cfb42660253f047e9039",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_6::khoan_3::0043",
+        "quote": "an toàn giao thông đường bộ vào chương trình giảng dạy trong cơ sở giáo dục mầm non, cơ sở giáo dục phổ thông, cơ sở giáo dục nghề nghiệp phù hợp với từng cấp học, ngành học.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 6. Giáo dục kiến thức pháp luật về trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "1c62904578c887b282f47ac4369e4917c1a9cef9",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:800faa133d8b11e85547e40d",
+      "body_sha256": "57877a5cbbe225a91260acc0e3c9135a06f3f3ec4b4dfe0beb183cf602454284",
+      "fact": "Người có nhu cầu được cấp giấy phép lái xe phải được đào tạo nội dung lý thuyết và thực hành theo chương trình đào tạo quy định cho từng hạng giấy phép lái xe.",
+      "fact_sha256": "4b303ff5888c0b79e42f1103a75248d19e42ca8e8ed622517dc76be37ac8c193",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_1::0375",
+        "quote": "1. Người có nhu cầu được cấp giấy phép lái xe phải được đào tạo nội dung lý thuyết và thực hành theo chương trình đào tạo quy định cho từng hạng giấy phép lái xe.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "1370d283cc285c43c4a1fe136f062cd549169ddd",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:a5420349861e3c91a3610875",
+      "body_sha256": "c637bf957bd7c73551803b99aca9edb9aef82f361b581d0640724b55f2b08162",
+      "fact": "Người học lái xe phải được đào tạo tại các cơ sở đào tạo lái xe hoặc các hình thức đào tạo lái xe khác để cấp mới hoặc nâng hạng giấy phép lái xe.",
+      "fact_sha256": "c6ba30cfde0a56680959ecadc411cfff3ac4929a1097716b0efd75224b9b81c8",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_2::0376",
+        "quote": "2. Người học lái xe phải được đào tạo tại các cơ sở đào tạo lái xe hoặc các hình thức đào tạo lái xe khác để cấp mới hoặc nâng hạng giấy phép lái xe.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "d0c29e7b61436ce0c8858b90528423561a0089d2",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:a9483ae4b3c40b3d18e49f95",
+      "body_sha256": "e20cafa0efcf3e12036151ce9a4435fd3dabbc6ef4c8f2f79d2b9ffc216b272e",
+      "fact": "Việc đào tạo để nâng hạng giấy phép lái xe được thực hiện đối với trường hợp nâng hạng giấy phép lái xe từ hạng B lên hạng C1 hoặc lên hạng C hoặc lên hạng D1 hoặc lên hạng D2.",
+      "fact_sha256": "3f9c750e6ea36a1defc2f86a7eb169b038c45e92891008c75fe51f5aae3c32a8",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_3::diem_a::0377",
+        "quote": "a) Nâng hạng giấy phép lái xe từ hạng B lên hạng C1 hoặc lên hạng C hoặc lên hạng D1 hoặc lên hạng D2;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "1ff61a409b406f3d8d7f97eccb59417e879d6d87",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:a10c69d66f8a1d4a2706d0cb",
+      "body_sha256": "0780778e5d5b761bbfea1f6b79a327c99be59e23915fedd8b3fe9d784e98e235",
+      "fact": "Việc đào tạo để nâng hạng giấy phép lái xe được thực hiện đối với trường hợp nâng hạng giấy phép lái xe từ hạng C1 lên hạng C hoặc lên hạng D1 hoặc lên hạng D2.",
+      "fact_sha256": "d4b452d3013dc5c857d9913aa0b3233d5d5d568ffc18383449a2bfe3f35144ec",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_3::diem_b::0378",
+        "quote": "b) Nâng hạng giấy phép lái xe từ hạng C1 lên hạng C hoặc lên hạng D1 hoặc\nlên hạng D2;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "8b34aa1f4b869a5238beecf5d93fd69ce380f7c2",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:709e67412dea6a09107ce7bc",
+      "body_sha256": "db6e2b072952c6b11194a658c8f2d226383f34a0d1354490d0213975a454031f",
+      "fact": "Việc đào tạo để nâng hạng giấy phép lái xe được thực hiện đối với trường hợp nâng hạng giấy phép lái xe từ hạng C lên hạng D1 hoặc lên hạng D2 hoặc lên hạng D.",
+      "fact_sha256": "1290848d71d3e8a6832e4a83bd26592d5d50cd7c26f66b35459d25be729e3675",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_3::diem_c::0379",
+        "quote": "c) Nâng hạng giấy phép lái xe từ hạng C lên hạng D1 hoặc lên hạng D2 hoặc\nlên hạng D;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "065ee2b0ab5edb74f1bf32cc071ea67132d2438e",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:7fea4b0e4808e371ef14da77",
+      "body_sha256": "9ca3d4ad12b7ab1ddd591188fa088db307983fa22c4dd811bb8fd77d5bfd4eb9",
+      "fact": "Việc đào tạo để nâng hạng giấy phép lái xe được thực hiện đối với trường hợp nâng hạng giấy phép lái xe từ hạng D1 lên hạng D2 hoặc lên hạng D.",
+      "fact_sha256": "657db76f72c78a4e6f5bc46b601b836ee0be736f78b3c0267903386e68667464",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_3::diem_d::0380",
+        "quote": "d) Nâng hạng giấy phép lái xe từ hạng D1 lên hạng D2 hoặc lên hạng D;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "db1191c85969b1e64bc4705318a1e7663e145323",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:bfd5e5f8bd30b577ca12a15c",
+      "body_sha256": "51e0a5445fd4434743bb0f0113770ef30fe995e333d9a264dea6978f66f33f58",
+      "fact": "Việc đào tạo để nâng hạng giấy phép lái xe được thực hiện đối với trường hợp nâng hạng giấy phép lái xe từ hạng D2 lên hạng D.",
+      "fact_sha256": "660aea23cc5e37dd37b5987a530b468488bdabeaaf65470b4da776a642131a17",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_3::diem_dd::0381",
+        "quote": "đ) Nâng hạng giấy phép lái xe từ hạng D2 lên hạng D;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "8ca39fcc2b4fde4b0070198ce1ad12ddc1c81821",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:43084a282639386b05c0292b",
+      "body_sha256": "e00fba32b845971b10ff48b05b51fd2cde3e83b700da2261b631c69b001cd5fd",
+      "fact": "Việc đào tạo để nâng hạng giấy phép lái xe được thực hiện đối với trường hợp nâng hạng giấy phép lái xe từ hạng B lên hạng BE, từ hạng C1 lên hạng C1E, từ hạng C lên hạng CE, từ hạng D1 lên hạng D1E, từ hạng D2 lên hạng D2E, từ hạng D lên hạng DE.",
+      "fact_sha256": "03cbaa4e3b7c188a95247355e3b99e91fee07423d5ebbbea7660f7fcc489f535",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_3::diem_e::0382",
+        "quote": "e) Nâng hạng giấy phép lái xe từ hạng B lên hạng BE, từ hạng C1 lên hạng C1E, từ hạng C lên hạng CE, từ hạng D1 lên hạng D1E, từ hạng D2 lên hạng D2E, từ hạng D lên hạng DE.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "b4ec67c74c80c8040fd91daacf03c81925ee5fc9",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:eaad946ede66f9140e3e303f",
+      "body_sha256": "9815ea2dd86488571134a01480d2b5a5eb91eb2174502eb316515932c231ebe0",
+      "fact": "Người có nhu cầu được đào tạo nâng hạng giấy phép lái xe phải có giấy phép lái xe còn hiệu lực và phải có đủ thời gian lái xe an toàn quy định cho từng hạng giấy phép lái xe.",
+      "fact_sha256": "575172c4660cf6812097c6b6db9a8a397cc29e1ce96f995ea11c4009d609108a",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_4::0383",
+        "quote": "4. Người có nhu cầu được đào tạo nâng hạng giấy phép lái xe khi giấy phép lái xe còn hiệu lực, phải có đủ thời gian lái xe an toàn quy định cho từng hạng giấy phép lái xe; đối với việc nâng hạng giấy phép lái xe lên hạng D1, D2, D thì người có nhu cầu được đào tạo còn phải có trình độ từ trung học cơ sở trở lên.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "161ac5259d81b4b6cc89660065d7cf92cbfcfd62",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:eaad946ede66f9140e3e303f",
+      "body_sha256": "9815ea2dd86488571134a01480d2b5a5eb91eb2174502eb316515932c231ebe0",
+      "fact": "Đối với việc nâng hạng giấy phép lái xe lên hạng D1, D2, D thì người có nhu cầu được đào tạo còn phải có trình độ từ trung học cơ sở trở lên.",
+      "fact_sha256": "1fb83f8ee68708081407d031915e9f2dcf36f945d6edccc07a8c544b43ec2522",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_4::0383",
+        "quote": "4. Người có nhu cầu được đào tạo nâng hạng giấy phép lái xe khi giấy phép lái xe còn hiệu lực, phải có đủ thời gian lái xe an toàn quy định cho từng hạng giấy phép lái xe; đối với việc nâng hạng giấy phép lái xe lên hạng D1, D2, D thì người có nhu cầu được đào tạo còn phải có trình độ từ trung học cơ sở trở lên.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "31bd01b1bd083504b9f084639dad9fda433e8f78",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:550c787ab557b65ad4890cd2",
+      "body_sha256": "fda7ae23a8027456455fa6a5f90e2f4c1326d7f318227538532eb60330040f22",
+      "fact": "Giấy phép lái xe các hạng C, D1, D2, D, BE, C1E, CE, D1E, D2E, DE phải được đào tạo bằng hình thức đào tạo nâng hạng theo các điều kiện quy định tại khoản 3 và khoản 4 Điều 60.",
+      "fact_sha256": "65cddf5a6f2d86a580757c1f7d20db0e7e322774b8a38ee7f44d42d05bddf0ad",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_5::0384",
+        "quote": "5. Giấy phép lái xe các hạng C, D1, D2, D, BE, C1E, CE, D1E, D2E, DE phải được đào tạo bằng hình thức đào tạo nâng hạng theo các điều kiện quy định tại khoản 3 và khoản 4 Điều này.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "96a976658fde029d79da7ab0231484138304378f",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:cb13e386cfc235ca414be541",
+      "body_sha256": "4c070dd2cd42193315e844cdc9320760fe59b79ec7790596df3a53415a4f4154",
+      "fact": "Cơ sở đào tạo lái xe ô tô phải đáp ứng các điều kiện do Chính phủ quy định; có giáo trình, giáo án; thực hiện đào tạo theo đúng hình thức, nội dung và chương trình quy định cho từng hạng giấy phép lái xe.",
+      "fact_sha256": "145d55e71e0b45cb1e9a3e2b293d3f64e241ca7b27ccdb078a59c913c10f535f",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_6::0385",
+        "quote": "6. Cơ sở đào tạo lái xe ô tô phải đáp ứng các điều kiện do Chính phủ quy định;\ncó giáo trình, giáo án; thực hiện đào tạo theo đúng hình thức, nội dung và chương trình quy định cho từng hạng giấy phép lái xe.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "18ecb3bb38bb7de3a2617c43bf1f42ce63003a1d",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:d590af7f0d23317c2a2ac79e",
+      "body_sha256": "ff75d7125523dbc3118972c7bcca7a471dbb95ad37c2faa51af37e7f31685d0b",
+      "fact": "Chính phủ quy định chi tiết các hình thức đào tạo lái xe khác quy định tại khoản 2 Điều 60; quy định trình tự, thủ tục kiểm tra, đánh giá để cấp, cấp lại và thu hồi giấy phép xe tập lái; quy định tiêu chuẩn của giáo viên dạy lái xe; quy định việc cấp, cấp lại và thu hồi giấy chứng nhận giáo viên dạy lái xe; quy định việc cấp, cấp lại và thu hồi giấy phép đào tạo lái xe.",
+      "fact_sha256": "1097f40db25f834026ef7acf5d7c2466b9caccac816563cff3d72b4f14c3c9ca",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_7::0386",
+        "quote": "thu hồi giấy phép xe tập lái; quy định tiêu chuẩn của giáo viên dạy lái xe; quy định việc cấp, cấp lại và thu hồi giấy chứng nhận giáo viên dạy lái xe; quy định việc cấp, cấp lại và thu hồi giấy phép đào tạo lái xe.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "d6f5308c41a8f916048cbd150987fb6f50ce45d9",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:6f66826bc6579ced0ce01ac9",
+      "body_sha256": "3a256774f887a7d37d213c7dc6c2a1b1d9c00a32f9a55e25bc45e2e407976d3f",
+      "fact": "Bộ trưởng Bộ Giao thông vận tải quy định hình thức, nội dung, chương trình đào tạo lái xe, thời gian lái xe an toàn cho từng hạng giấy phép lái xe quy định tại khoản 4 Điều 60 và quy định tiêu chuẩn của cơ sở đào tạo lái xe mô tô.",
+      "fact_sha256": "948f63f745a6767cf867c9694f75b0cf22a8d676b1404c68ccc92de3137b01d5",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_8::0387",
+        "quote": "8. Bộ trưởng Bộ Giao thông vận tải quy định hình thức, nội dung, chương trình đào tạo lái xe, thời gian lái xe an toàn cho từng hạng giấy phép lái xe quy định tại khoản 4 Điều này và quy định tiêu chuẩn của cơ sở đào tạo lái xe mô tô; đối với cơ sở đào tạo, tổ chức đào tạo lái xe cho lực lượng quân đội, công an làm nhiệm vụ quốc phòng, an ninh do Bộ trưởng Bộ Quốc phòng, Bộ trưởng Bộ Công an quy định.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "55f689625ffba4e82656736a705cc85c662c342a",
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:6f66826bc6579ced0ce01ac9",
+      "body_sha256": "3a256774f887a7d37d213c7dc6c2a1b1d9c00a32f9a55e25bc45e2e407976d3f",
+      "fact": "Bộ trưởng Bộ Quốc phòng, Bộ trưởng Bộ Công an quy định đối với cơ sở đào tạo, tổ chức đào tạo lái xe cho lực lượng quân đội, công an làm nhiệm vụ quốc phòng, an ninh.",
+      "fact_sha256": "94b5bd74ec44002104f2c331509d37c310692908101c0c10952ed7951ea0f69a",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_8::0387",
+        "quote": "8. Bộ trưởng Bộ Giao thông vận tải quy định hình thức, nội dung, chương trình đào tạo lái xe, thời gian lái xe an toàn cho từng hạng giấy phép lái xe quy định tại khoản 4 Điều này và quy định tiêu chuẩn của cơ sở đào tạo lái xe mô tô; đối với cơ sở đào tạo, tổ chức đào tạo lái xe cho lực lượng quân đội, công an làm nhiệm vụ quốc phòng, an ninh do Bộ trưởng Bộ Quốc phòng, Bộ trưởng Bộ Công an quy định.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+        "Điều 60. Đào tạo lái xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "7e64aeb06a0ae6251abc769f58f3f793fefad9bf",
+      "body_id": "LAW-TTATGTDB-2024::dieu_68::coverage_batch_1|sourcebody:7debac071e525c5d23b0f27e",
+      "body_sha256": "938d1cb441fdf1ca26308fe24892d9da0e45f9ca1d1522c64087af3c11730ff1",
+      "fact": "Khi thực hiện nhiệm vụ tuần tra, kiểm soát, chỉ huy, điều khiển giao thông đường bộ, giải quyết tai nạn giao thông đường bộ, trong trường hợp cấp bách để bảo vệ an ninh quốc gia, bảo đảm trật tự, an toàn xã hội hoặc để ngăn chặn hậu quả thiệt hại cho xã hội đang xảy ra hoặc có nguy cơ xảy ra, người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường được huy động người, phương tiện, thiết bị dân sự và người đang sử dụng, điều khiển phương tiện, thiết bị đó.",
+      "fact_sha256": "716fae67c6a8c07145c2427260b1d12d53cdc1498c4cdc162448bb09257540fd",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_68::khoan_1::0463",
+        "quote": "1. Khi thực hiện nhiệm vụ tuần tra, kiểm soát, chỉ huy, điều khiển giao thông đường bộ, giải quyết tai nạn giao thông đường bộ, trong trường hợp cấp bách để bảo vệ an ninh quốc gia, bảo đảm trật tự, an toàn xã hội hoặc để ngăn chặn hậu quả thiệt hại cho xã hội đang xảy ra hoặc có nguy cơ xảy ra, người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường được huy động người, phương tiện, thiết bị dân sự và người đang sử dụng, điều khiển phương tiện, thiết bị đó.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương V TUẦN TRA, KIỂM SOÁT VỀ TRẬT TỰ,",
+        "Điều 68. Huy động người, phương tiện, thiết bị dân sự trong trường hợp cấp bách"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "5f1334c694398517c744c0e7f50690684de857fc",
+      "body_id": "LAW-TTATGTDB-2024::dieu_68::coverage_batch_1|sourcebody:0daf21c165b05a5ffa1e3de0",
+      "body_sha256": "992fd2c407321a0600407c59bf95423c3499e92fd06b024db0a144b79e675cc6",
+      "fact": "Người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường huy động người, phương tiện, thiết bị dân sự có trách nhiệm hoàn trả ngay sau khi trường hợp cấp bách chấm dứt.",
+      "fact_sha256": "a6da914ff64c5592a973986a249f60e06ab60f663256af3e736b9b3eed9eeb02",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_68::khoan_2::0464",
+        "quote": "cấp bách chấm dứt. Trường hợp người, phương tiện, thiết bị dân sự được huy động làm nhiệm vụ bị thiệt hại thì được hưởng chế độ, chính sách, đền bù; đơn vị có người huy động có trách nhiệm giải quyết việc đền bù theo quy định của pháp luật.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương V TUẦN TRA, KIỂM SOÁT VỀ TRẬT TỰ,",
+        "Điều 68. Huy động người, phương tiện, thiết bị dân sự trong trường hợp cấp bách"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "d9a271385a81d893ab285c605ac9951cc5026f44",
+      "body_id": "LAW-TTATGTDB-2024::dieu_68::coverage_batch_1|sourcebody:0daf21c165b05a5ffa1e3de0",
+      "body_sha256": "992fd2c407321a0600407c59bf95423c3499e92fd06b024db0a144b79e675cc6",
+      "fact": "Người, phương tiện, thiết bị dân sự được huy động làm nhiệm vụ nếu bị thiệt hại thì được hưởng chế độ, chính sách, đền bù theo quy định của pháp luật.",
+      "fact_sha256": "66a5dbe73b18b87ffe5afe272461f70f475642dfcd7d2a8db841ee13e8ffe478",
+      "verdict": "unsupported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_68::khoan_2::0464",
+        "quote": "cấp bách chấm dứt. Trường hợp người, phương tiện, thiết bị dân sự được huy động làm nhiệm vụ bị thiệt hại thì được hưởng chế độ, chính sách, đền bù; đơn vị có người huy động có trách nhiệm giải quyết việc đền bù theo quy định của pháp luật.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương V TUẦN TRA, KIỂM SOÁT VỀ TRẬT TỰ,",
+        "Điều 68. Huy động người, phương tiện, thiết bị dân sự trong trường hợp cấp bách"
+      ],
+      "dependency_evidence": [],
+      "reason": "The current fact wording attaches 'theo quy định của pháp luật' to the beneficiary entitlement, while the source attaches that qualifier to the unit's duty to resolve compensation. This exact generated fact is therefore not supported as phrased and needs a separate fact revision. Do not infer legal force beyond this source check.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "b3a52a143ea874f697dde676e333afe82767b2c7",
+      "body_id": "LAW-TTATGTDB-2024::dieu_68::coverage_batch_1|sourcebody:0daf21c165b05a5ffa1e3de0",
+      "body_sha256": "992fd2c407321a0600407c59bf95423c3499e92fd06b024db0a144b79e675cc6",
+      "fact": "Đơn vị có người huy động có trách nhiệm giải quyết việc đền bù theo quy định của pháp luật trong trường hợp người, phương tiện, thiết bị dân sự được huy động làm nhiệm vụ bị thiệt hại.",
+      "fact_sha256": "df928c09a3c5b66f133bee5bfac0caab9703cb92cc6aa9c44c2aa926f7e5e1ef",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_68::khoan_2::0464",
+        "quote": "cấp bách chấm dứt. Trường hợp người, phương tiện, thiết bị dân sự được huy động làm nhiệm vụ bị thiệt hại thì được hưởng chế độ, chính sách, đền bù; đơn vị có người huy động có trách nhiệm giải quyết việc đền bù theo quy định của pháp luật.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương V TUẦN TRA, KIỂM SOÁT VỀ TRẬT TỰ,",
+        "Điều 68. Huy động người, phương tiện, thiết bị dân sự trong trường hợp cấp bách"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "71c216a4e32d47a6af1aa3527bbc28b0775a4ad3",
+      "body_id": "LAW-TTATGTDB-2024::dieu_68::coverage_batch_1|sourcebody:5941a85f99e977d0acd5239e",
+      "body_sha256": "7ac59ed6027a87b40b141110815d2ac72033611ca8e8a48f28bf4d1524c40b91",
+      "fact": "Cơ quan, tổ chức, cá nhân được huy động có trách nhiệm chấp hành quyết định, yêu cầu của Cảnh sát giao thông theo quy định tại khoản 1 Điều 68 Luật Trật tự, an toàn giao thông đường bộ.",
+      "fact_sha256": "4de13572af44938f0326599f4564485654da5861d0603aec8b1c3e920358709e",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_68::khoan_3::0465",
+        "quote": "3. Cơ quan, tổ chức, cá nhân được huy động có trách nhiệm chấp hành quyết định, yêu cầu của Cảnh sát giao thông theo quy định tại khoản 1 Điều này.\nTrong trường hợp cấp bách theo quy định tại khoản 1 Điều này, người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường đề nghị tổ chức, cá nhân nước ngoài hỗ trợ, giúp đỡ để thực hiện nhiệm vụ theo quy định của pháp luật Việt Nam và điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương V TUẦN TRA, KIỂM SOÁT VỀ TRẬT TỰ,",
+        "Điều 68. Huy động người, phương tiện, thiết bị dân sự trong trường hợp cấp bách"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "da828548a71dc2e0f1abbb05fc752fd117372c40",
+      "body_id": "LAW-TTATGTDB-2024::dieu_68::coverage_batch_1|sourcebody:5941a85f99e977d0acd5239e",
+      "body_sha256": "7ac59ed6027a87b40b141110815d2ac72033611ca8e8a48f28bf4d1524c40b91",
+      "fact": "Trong trường hợp cấp bách theo quy định tại khoản 1 Điều 68 Luật Trật tự, an toàn giao thông đường bộ, người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường đề nghị tổ chức, cá nhân nước ngoài hỗ trợ, giúp đỡ để thực hiện nhiệm vụ theo quy định của pháp luật Việt Nam và điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên.",
+      "fact_sha256": "7b2c2bacf5ee29c7c690723a99582d89c7ff1e3d0cb738261806a16374b05773",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_68::khoan_3::0465",
+        "quote": "3. Cơ quan, tổ chức, cá nhân được huy động có trách nhiệm chấp hành quyết định, yêu cầu của Cảnh sát giao thông theo quy định tại khoản 1 Điều này.\nTrong trường hợp cấp bách theo quy định tại khoản 1 Điều này, người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường đề nghị tổ chức, cá nhân nước ngoài hỗ trợ, giúp đỡ để thực hiện nhiệm vụ theo quy định của pháp luật Việt Nam và điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương V TUẦN TRA, KIỂM SOÁT VỀ TRẬT TỰ,",
+        "Điều 68. Huy động người, phương tiện, thiết bị dân sự trong trường hợp cấp bách"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "4ffecd9ee5052a5e001fd41448cb9b2f6f60aa58",
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:c5179a74a0ebc53b7563ed4c",
+      "body_sha256": "cd6b3e6b8ef5470ed875e89ae2e6113178deb32b46d726b4eb002b3472bee8fc",
+      "fact": "Việc thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ phải trên cơ sở tuân thủ pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên, tôn trọng các nguyên tắc cơ bản của pháp luật quốc tế, bảo đảm độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc, bảo vệ lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân.",
+      "fact_sha256": "f6340bab66bb8111acb3bd39e152a4ef3513fa9de8306996d7ddd702df5d1e60",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_1::0058",
+        "quote": "xã hội chủ nghĩa Việt Nam là thành viên; tôn trọng các nguyên tắc cơ bản của pháp luật quốc tế; bảo đảm độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc; bảo vệ lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 8. Hợp tác quốc tế về trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "60403693a68c19e8bd279b351b71a28955db686f",
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:cd0e6d844e4baf89bcc464de",
+      "body_sha256": "762333d9083105d1bf1ceb7445a55ffd0c277adf6f6fd4a3c30c2b0bc5a14a92",
+      "fact": "Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm ký kết điều ước quốc tế, thỏa thuận quốc tế có liên quan đến trật tự, an toàn giao thông đường bộ.",
+      "fact_sha256": "75b45d17c847fd1cd901283d444c9c7eb7d429561095a23e8a014001d3774f61",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_2::diem_a::0059",
+        "quote": "a) Ký kết điều ước quốc tế, thỏa thuận quốc tế có liên quan đến trật tự, an toàn giao thông đường bộ;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 8. Hợp tác quốc tế về trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "9e6b3cc0ede7dab7b6143221b0d03ef46ffa31c7",
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:3c8ed701c1a9227cb76b992e",
+      "body_sha256": "dca48a8fd42e78f447cfb569646a4caaf4db1dcb767c65c84d6432f395c6cb30",
+      "fact": "Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm trao đổi thông tin, chuyển giao công nghệ có liên quan đến trật tự, an toàn giao thông đường bộ.",
+      "fact_sha256": "87935ab542ff7ea7a6949afdc782a222339d08a02e5f1e0db367d5707eb9091f",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_2::diem_b::0060",
+        "quote": "b) Trao đổi thông tin, chuyển giao công nghệ có liên quan đến trật tự, an toàn giao thông đường bộ;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 8. Hợp tác quốc tế về trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "b0232cb324696e45bb9c58e2ddb917f31ed7b8d3",
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:ef6c71ff4c1fe62ed91a2ba8",
+      "body_sha256": "8d0e3e1b22ff8d788a52b303376fe2d2bada2dcfd6aa57c97d9adbfe6f61eb2a",
+      "fact": "Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm đào tạo, tập huấn, nâng cao năng lực cho lực lượng bảo đảm trật tự, an toàn giao thông đường bộ.",
+      "fact_sha256": "1baf0b4b86b62fe4c18a01d29b6bc723cb577b759fabfe12fb75d3fd1542d3ab",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_2::diem_c::0061",
+        "quote": "c) Đào tạo, tập huấn, nâng cao năng lực cho lực lượng bảo đảm trật tự, an toàn giao thông đường bộ;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 8. Hợp tác quốc tế về trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "903e30fc0f185ae568149dc1598ab8e544f8e9a4",
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:ceeafe81ea9170039222a240",
+      "body_sha256": "d62fa81e22113644a3628478b12adf1bf50371acb08d6e24320cdd8bda5be85d",
+      "fact": "Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm tăng cường điều kiện vật chất để bảo đảm trật tự, an toàn giao thông đường bộ.",
+      "fact_sha256": "b1e97efc65a4fac6b27c4c1708003dfe567220cddc2185e941aeaea0a94c32c8",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_2::diem_d::0062",
+        "quote": "d) Tăng cường điều kiện vật chất để bảo đảm trật tự, an toàn giao thông đường bộ;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 8. Hợp tác quốc tế về trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "d5e31a9290ad3d5164fc5bff91e31d7cd5eeb5f0",
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:89e2c522c290f98422d7b360",
+      "body_sha256": "a17c35145850017e863f40c980c830981af93d934dd9606131044e0cfb8dc7f1",
+      "fact": "Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm giải quyết tai nạn giao thông đường bộ.",
+      "fact_sha256": "82c5b8055a304964dd7a06b980a7744c6a61e2ff7dbf29ddd96e4157215f39dd",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_2::diem_dd::0063",
+        "quote": "đ) Giải quyết tai nạn giao thông đường bộ;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 8. Hợp tác quốc tế về trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "3bb7911596872f7dc34ce9949bc13e7d4e2d27a2",
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:cc7a8769cd94ea3a2447a800",
+      "body_sha256": "ae68ecea04047188144bce505707eddcf368c864242742c5b88a2a9325af6805",
+      "fact": "Nội dung hợp tác quốc tế về trật tự, an toàn giao thông đường bộ bao gồm thực hiện nội dung hợp tác quốc tế khác theo quy định của pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên.",
+      "fact_sha256": "722ee7e21eb4d8df055c072496c798a68b855c05199d3adb7f66aa30c0c302ca",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_2::diem_e::0064",
+        "quote": "e) Thực hiện nội dung hợp tác quốc tế khác theo quy định của pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 8. Hợp tác quốc tế về trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "f1650d46a1c7024cbd7eca38b94e5be4ff8e6ee1",
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:d0c175966e3ea7148ba9478a",
+      "body_sha256": "cd27b8f3cf7185117046764ea6aed5fcc6cadd82200a1aa63488317e586ef294",
+      "fact": "Bộ Công an chủ trì, phối hợp với các Bộ, ngành liên quan giúp Chính phủ đàm phán, ký kết điều ước quốc tế, thỏa thuận quốc tế hoặc đề xuất cấp có thẩm quyền ký kết điều ước quốc tế, thỏa thuận quốc tế về trật tự, an toàn giao thông đường bộ.",
+      "fact_sha256": "5d4dfad674f9340fe75a27e6c21ef7cb4be8d3327e1eead14b146622b1fa6194",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_3::0065",
+        "quote": "3. Bộ Công an chủ trì, phối hợp với các Bộ, ngành liên quan giúp Chính phủ đàm phán, ký kết điều ước quốc tế, thỏa thuận quốc tế hoặc đề xuất cấp có thẩm quyền ký kết điều ước quốc tế, thỏa thuận quốc tế về trật tự, an toàn giao thông đường bộ; chủ trì, phối hợp với các Bộ, ngành liên quan thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 8. Hợp tác quốc tế về trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "264fa9bbe82ba2b18ec11460287dc76d31b12985",
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:d0c175966e3ea7148ba9478a",
+      "body_sha256": "cd27b8f3cf7185117046764ea6aed5fcc6cadd82200a1aa63488317e586ef294",
+      "fact": "Bộ Công an chủ trì, phối hợp với các Bộ, ngành liên quan thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ.",
+      "fact_sha256": "30c5d5d79e618eefa7fa3280519f00208bbf4122c308f1c5fae9bff8a3a16e01",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_3::0065",
+        "quote": "3. Bộ Công an chủ trì, phối hợp với các Bộ, ngành liên quan giúp Chính phủ đàm phán, ký kết điều ước quốc tế, thỏa thuận quốc tế hoặc đề xuất cấp có thẩm quyền ký kết điều ước quốc tế, thỏa thuận quốc tế về trật tự, an toàn giao thông đường bộ; chủ trì, phối hợp với các Bộ, ngành liên quan thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P1.md"
+      },
+      "heading_context_evidence": [
+        "Chương I NHỮNG QUY ĐỊNH CHUNG",
+        "Điều 8. Hợp tác quốc tế về trật tự, an toàn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "0cbfbdce52bcd9fd5f7adae99fd9a5cef195951c",
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:30af8dd7d37e3658f5a5dfd4",
+      "body_sha256": "3b9c9e3a6cda87494dc4fd39d6d1a199d0e24fed839000b3170815b67595835d",
+      "fact": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ và người liên quan đến vụ tai nạn giao thông đường bộ có trách nhiệm dừng ngay phương tiện, cảnh báo nguy hiểm, giữ nguyên hiện trường, trợ giúp người bị nạn và báo tin cho cơ quan Công an, cơ sở khám bệnh, chữa bệnh hoặc Ủy ban nhân dân nơi gần nhất.",
+      "fact_sha256": "b603eefe7673c41d9e461369ea972e013ac46ce667ce3cab545b9de45d1df02e",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_a::0539",
+        "quote": "a) Dừng ngay phương tiện, cảnh báo nguy hiểm, giữ nguyên hiện trường, trợ giúp người bị nạn và báo tin cho cơ quan Công an, cơ sở khám bệnh, chữa bệnh hoặc Ủy ban nhân dân nơi gần nhất;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương VII GIẢI QUYẾT TAI NẠN GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 80. Trách nhiệm của người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan và người có mặt tại hiện trường vụ tai nạn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "f603ff07862dadeac2aabe0defa6c20d68d46bb4",
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:2c4c9de7a779c0e1de34e586",
+      "body_sha256": "6c0345aa9f8dddbf42f1b52658e469af6a90d6cfb36b83cb7057a3cfa748f4e5",
+      "fact": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ và người liên quan đến vụ tai nạn giao thông đường bộ có trách nhiệm ở lại hiện trường cho đến khi người của cơ quan Công an đến, trừ trường hợp phải đi cấp cứu, đưa người bị nạn đi cấp cứu hoặc xét thấy bị đe dọa đến tính mạng, sức khỏe nhưng phải đến trình báo ngay cơ quan Công an hoặc Ủy ban nhân dân nơi gần nhất.",
+      "fact_sha256": "745bfae327b571fb1f65b28f3d3470f4c2e2afc53145ae0bba8109af04c6d172",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_b::0540",
+        "quote": "b) Ở lại hiện trường vụ tai nạn giao thông đường bộ cho đến khi người của cơ quan Công an đến, trừ trường hợp phải đi cấp cứu, đưa người bị nạn đi cấp cứu hoặc xét thấy bị đe dọa đến tính mạng, sức khỏe nhưng phải đến trình báo ngay cơ quan Công an, Ủy ban nhân dân nơi gần nhất;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương VII GIẢI QUYẾT TAI NẠN GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 80. Trách nhiệm của người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan và người có mặt tại hiện trường vụ tai nạn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "c543875669d903f026ad0af376cde983fe5bcf54",
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:2702deb971e55140dc545735",
+      "body_sha256": "7c24ca9cc2c140f18d734102e85bb6fc962888a547652ece84d6c39ce6045073",
+      "fact": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ và người liên quan đến vụ tai nạn giao thông đường bộ có trách nhiệm cung cấp thông tin xác định danh tính về bản thân, người liên quan đến vụ tai nạn giao thông đường bộ và thông tin liên quan của vụ tai nạn giao thông đường bộ cho cơ quan có thẩm quyền.",
+      "fact_sha256": "d6c32af773848072cd9182f28cd9a9145985e60246077ef56be0ae979294daa4",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_c::0541",
+        "quote": "c) Cung cấp thông tin xác định danh tính về bản thân, người liên quan đến vụ tai nạn giao thông đường bộ và thông tin liên quan của vụ tai nạn giao thông đường bộ cho cơ quan có thẩm quyền.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương VII GIẢI QUYẾT TAI NẠN GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 80. Trách nhiệm của người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan và người có mặt tại hiện trường vụ tai nạn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "db843a682a67dd4c351d07c3433a3da0560540a9",
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:9b2a14a20920e461e75d7d18",
+      "body_sha256": "65b057416c381d933536bb15818037507474f5af361d37227a5eef05d973e53d",
+      "fact": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ có trách nhiệm giúp đỡ, cứu chữa kịp thời người bị nạn.",
+      "fact_sha256": "f7d63a1e9ff8613b0db882a567bbda1e4e8a1690512d4e8d23b47f3b6163a01f",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_2::diem_a::0542",
+        "quote": "a) Giúp đỡ, cứu chữa kịp thời người bị nạn;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương VII GIẢI QUYẾT TAI NẠN GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 80. Trách nhiệm của người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan và người có mặt tại hiện trường vụ tai nạn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "74f3e2410227f552c838c1114eb281b8d1cb7123",
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:4a79c840d62658b46deee481",
+      "body_sha256": "8c7dc6e9520cf1e7d609c2a2784520d2fc8cc1462859896d4f2ff52d6e3cbe04",
+      "fact": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ có trách nhiệm báo tin ngay cho cơ quan Công an, cơ sở khám bệnh, chữa bệnh hoặc Ủy ban nhân dân nơi gần nhất.",
+      "fact_sha256": "9f5d5a5993278751e3917da0c0aa3d879758cc04f4e9eaa9592f4fb3311ef18a",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_2::diem_b::0543",
+        "quote": "b) Báo tin ngay cho cơ quan Công an, cơ sở khám bệnh, chữa bệnh hoặc Ủy ban nhân dân nơi gần nhất;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương VII GIẢI QUYẾT TAI NẠN GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 80. Trách nhiệm của người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan và người có mặt tại hiện trường vụ tai nạn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "66b909e82294c9c686c8e48b75db6b87508d52f8",
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:f4892f94536761a1d9a2b78a",
+      "body_sha256": "5c8d9bd02045ea80ade616eba38083b0f6f640159e1f838332bcabdb3d883911",
+      "fact": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ có trách nhiệm tham gia bảo vệ hiện trường.",
+      "fact_sha256": "040eecaf4e20bb6389e3ceca1afe7f7fc23b435fe56664a675ac9b6fb5ab125a",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_2::diem_c::0544",
+        "quote": "c) Tham gia bảo vệ hiện trường;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương VII GIẢI QUYẾT TAI NẠN GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 80. Trách nhiệm của người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan và người có mặt tại hiện trường vụ tai nạn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "6c00e6740d316bb37c68aa0f3a21ccea7e387608",
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:869f22e36e23f5e6b3ff4a9c",
+      "body_sha256": "1ff4bd2e5f5a5c818b7b91512edb2fb8aa10b5602d7d164a9b798d5b673473d7",
+      "fact": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ có trách nhiệm tham gia bảo vệ tài sản của người bị nạn.",
+      "fact_sha256": "fba06b9206afe628686b01cf11d1e50c149fae70c4bffbd1941bf09f492606ab",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_2::diem_d::0545",
+        "quote": "d) Tham gia bảo vệ tài sản của người bị nạn;",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương VII GIẢI QUYẾT TAI NẠN GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 80. Trách nhiệm của người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan và người có mặt tại hiện trường vụ tai nạn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "796ca197359c164a3548ca49c479778c606addd3",
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:24b9f03b8cf485f960fa3d74",
+      "body_sha256": "7bb9506c4c3bc7a095ee6cf7009d607cecd27debcfb57437ca44b1eab5e38a99",
+      "fact": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ có trách nhiệm cung cấp thông tin liên quan về vụ tai nạn theo yêu cầu của cơ quan có thẩm quyền.",
+      "fact_sha256": "01e3400ae44f4ee0d59d0589bbd74e6e7bcdfb509d90492edb61f052409fd53c",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_2::diem_dd::0546",
+        "quote": "đ) Cung cấp thông tin liên quan về vụ tai nạn theo yêu cầu của cơ quan có thẩm quyền.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương VII GIẢI QUYẾT TAI NẠN GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 80. Trách nhiệm của người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan và người có mặt tại hiện trường vụ tai nạn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "bcd9d74ed82ab9d24580ad6f775e32c2225c1d97",
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:cda3c8305a1279a223618b3a",
+      "body_sha256": "5411ed64ce230afef8c3ed7cdf567ca9f36e65e3f0f1f8a693a4501cd6fc0747",
+      "fact": "Người điều khiển phương tiện gây tai nạn, người liên quan và người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ chỉ được sử dụng phương tiện liên quan đến vụ tai nạn để đưa nạn nhân đi cấp cứu trong trường hợp không có phương tiện nào khác, đồng thời phải xác định vị trí phương tiện, vị trí nạn nhân tại hiện trường và không được làm thay đổi, mất dấu vết liên quan đến vụ tai nạn.",
+      "fact_sha256": "c3f9cd8c24e4e495f3914067bd5608c785fde44cbb295a3c4ed07f3dea3fe144",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_3::0547",
+        "quote": "3. Người được quy định tại khoản 1 và khoản 2 Điều này chỉ được sử dụng phương tiện liên quan đến vụ tai nạn giao thông đường bộ để đưa nạn nhân đi cấp cứu trong trường hợp không có phương tiện nào khác nhưng phải xác định vị trí phương tiện, vị trí nạn nhân tại hiện trường, không được làm thay đổi, mất dấu vết liên quan đến vụ tai nạn giao thông đường bộ. Trường hợp có người chết phải giữ nguyên hiện trường và che đậy thi thể.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương VII GIẢI QUYẾT TAI NẠN GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 80. Trách nhiệm của người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan và người có mặt tại hiện trường vụ tai nạn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "a3253d55637fd128e590b8c138452dd6a695b315",
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:cda3c8305a1279a223618b3a",
+      "body_sha256": "5411ed64ce230afef8c3ed7cdf567ca9f36e65e3f0f1f8a693a4501cd6fc0747",
+      "fact": "Trường hợp vụ tai nạn giao thông đường bộ có người chết, người điều khiển phương tiện gây ra tai nạn, người liên quan và người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ phải giữ nguyên hiện trường và che đậy thi thể.",
+      "fact_sha256": "f191ef68a2cc126bf0ae724c7f67965db84cb5c57b08654960f6fcb935ef497d",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_3::0547",
+        "quote": "3. Người được quy định tại khoản 1 và khoản 2 Điều này chỉ được sử dụng phương tiện liên quan đến vụ tai nạn giao thông đường bộ để đưa nạn nhân đi cấp cứu trong trường hợp không có phương tiện nào khác nhưng phải xác định vị trí phương tiện, vị trí nạn nhân tại hiện trường, không được làm thay đổi, mất dấu vết liên quan đến vụ tai nạn giao thông đường bộ. Trường hợp có người chết phải giữ nguyên hiện trường và che đậy thi thể.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương VII GIẢI QUYẾT TAI NẠN GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 80. Trách nhiệm của người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan và người có mặt tại hiện trường vụ tai nạn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "6ae26d84eb6bd3e3c0495c728e102626f22dab8d",
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:e2c3ea0614021ac2d7bc5450",
+      "body_sha256": "7b514d97dee3cda4d6d1748b2e05c14e5b74b568d55d8a9cc618056a1f7f9c1d",
+      "fact": "Người điều khiển phương tiện tham gia giao thông đường bộ khác khi đi qua nơi xảy ra vụ tai nạn giao thông đường bộ có trách nhiệm chở người bị thương đi cấp cứu, trừ xe ưu tiên và xe chở người được hưởng quyền ưu đãi, miễn trừ ngoại giao.",
+      "fact_sha256": "d372a9bf37966ec102b71f648ffec5bd3a428d7d8cc4530dd7522520311b8231",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_4::0548",
+        "quote": "4. Người điều khiển phương tiện tham gia giao thông đường bộ khác khi đi qua nơi xảy ra vụ tai nạn giao thông đường bộ có trách nhiệm chở người bị thương đi cấp cứu. Xe ưu tiên, xe chở người được hưởng quyền ưu đãi, miễn trừ ngoại giao không bắt buộc thực hiện quy định tại khoản này.",
+        "source_md": "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\documents\\normative\\LAW-TTATGTDB-2024-P2.md"
+      },
+      "heading_context_evidence": [
+        "Chương VII GIẢI QUYẾT TAI NẠN GIAO THÔNG ĐƯỜNG BỘ",
+        "Điều 80. Trách nhiệm của người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan và người có mặt tại hiện trường vụ tai nạn giao thông đường bộ"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Cross-referenced content was resolved to exact chunks in the same article; scope, actor, conditions, and cited information were checked. This is source-relative only, not current-law or training approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    }
+  ],
+  "bodies": [
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:96cf47ba5f76bb0c45d6a254",
+      "body_sha256": "e734867138a54e04a4203bbda1b287da83e7bd1caef4ae9eac28fbbb261ae3a9",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:0fb95b58e28eaa78a090367e",
+      "body_sha256": "0c00c2de8b47701786c542e7d9dc13958f6e18b5f357de43c8b8552cb008d9be",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:726bca16770b7ec2614e76cd",
+      "body_sha256": "b08e853dc97f3eea363c65eb20a7c05bd8dfda2ddc79ce9b859111290ae8526f",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:877fdab786dc263703837f66",
+      "body_sha256": "bcf896a1fbd8b44e5cf8d2357bb76cb4b3892147cdf9b23d1c4f70c2ad7bce23",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:792b89ca07ae1b3d1365fed6",
+      "body_sha256": "c8f0a29bc1a81fdd0ca60c7a737546c9081b408d9b3d72c2514ec241f34fe693",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:706d13e734c1e0e2a1e520be",
+      "body_sha256": "40f45dbd901cb2510743994d6d687ff9edc841e1f91f1a9fca70ba1f7e1fe5d6",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:b33149285f481155e4f155a9",
+      "body_sha256": "1d366d94ae879d99544a56fd0696c1355c916a13842a7817cb02588ee2c81b4c",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_54::coverage_batch_1|sourcebody:c578cf846a93658804e823b7",
+      "body_sha256": "dd07d4fe1ed0e597219aff86541b56edc59264902f319fecf9d33cb4ec2b8e53",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_64::coverage_batch_1|sourcebody:665f5596ad13b3aa52d26fa3",
+      "body_sha256": "931e4bb80706644691d389f8cc57e6826108b5f6a37e06e6b4bdeb76198a7935",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_64::coverage_batch_1|sourcebody:ef802c9823e83aada7baeb4e",
+      "body_sha256": "9f64406cdf4354bb6e2e62187db829382854b5892acc1d18834940cbeef67e0a",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_64::coverage_batch_1|sourcebody:1948ccdf98ea3cdd740f2546",
+      "body_sha256": "409fc2726cfd662c7506d7a41defaa9f8a4359047be0340b56888377c4b5a1db",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_64::coverage_batch_1|sourcebody:1525adce281016a5bbeb14f0",
+      "body_sha256": "097497585bbd56f481614eed9889cd525fdd8ffc2e544d214406c5a341fdbad8",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_64::coverage_batch_1|sourcebody:83c07174bbf0c4df08e7eb98",
+      "body_sha256": "3a9713d2b2c5669ce427dfc7cb95d3314ad6da51a8312cbfa2e3620a7686e632",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_64::coverage_batch_1|sourcebody:a8b813f2aebd000fd3502409",
+      "body_sha256": "a4ca91eb00de70d8810e3c58f90014d6049473db72985b9891b29d6296ac890c",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_64::coverage_batch_1|sourcebody:7476f5c32ccc8aa5b3171b4d",
+      "body_sha256": "50ab690d79b4e6944e797527a6f2c4c7ba72d7cae05263032fa3fd6232a6fd80",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_71::coverage_batch_1|sourcebody:144ab5ace9bf2815035c1241",
+      "body_sha256": "60b9ebee38472a1192864d57ddce383466cefb1e3d2a07752126148b24d827e0",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_83::coverage_batch_1|sourcebody:b0bb1c0ffa147a041c79298b",
+      "body_sha256": "0c03c70c739ec0abd2ffb4d9e22b2669d8dcb963989c8b263a50609751d60e6e",
+      "verdict": "excluded_locator",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "Article heading and introductory enumeration phrase; no standalone normative fact is asserted here.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_83::coverage_batch_1|sourcebody:7be0c7851da297f93d79e63d",
+      "body_sha256": "81085975b987d56e31733ee1403240f041f42e3d2ad58c7542a54975b39b9d57",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_83::coverage_batch_1|sourcebody:283264d658b07d5f1124abe9",
+      "body_sha256": "e5fba2707a874eafd60d0edbbc7e99387e0b218cf617fdc710069cb0dc18c2ce",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-DUONGBO-2024::dieu_83::coverage_batch_1|sourcebody:998707cd7748cba27789c760",
+      "body_sha256": "1458aa2590317e4de291c625fc6c9a5f32be648e024bd61c30c84bb8a5a50bc8",
+      "verdict": "excluded_dependency",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "Residual duty points to other inspection law without identifying the incorporated rules; retain as a dependency, not a standalone trainable fact.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_3::coverage_batch_1|sourcebody:092f0f595515ecabda686eaf",
+      "body_sha256": "9d80a2f0038ddb45123374908efeed467b0ca340486b66fd389c48b622cfba72",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_3::coverage_batch_1|sourcebody:80e7cb6ac4fb0b298076a16a",
+      "body_sha256": "8a7613bc946614b3751056c33fe0f3cc09536f526bcc21dee246710d7d48cb76",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_3::coverage_batch_1|sourcebody:31ce71bfdd6a5848a9b643be",
+      "body_sha256": "185d23a6313ea7c492fbaa88f1279d235c08e2d27ee8168b4d41a87d453a0f89",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_3::coverage_batch_1|sourcebody:732f55588141164c6ba683ea",
+      "body_sha256": "541440f0613f2ba1295314a02a7274ce9c84761d968358b31d268bdb5d37b3ed",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_3::coverage_batch_1|sourcebody:b31ca86c01982dd092901e70",
+      "body_sha256": "e3754b8da244b7bc05461d0882f83539cada833c6890977453e9b9eb7828697a",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_3::coverage_batch_1|sourcebody:902c25f874d6727ee73f9302",
+      "body_sha256": "34a40bcdfa798d1150505809977baed3d4b50f449986cfc7e253c9f40f69ad9d",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_3::coverage_batch_1|sourcebody:8eb825789ae00c7c43614b41",
+      "body_sha256": "f5037aeda4073f29abfb30c360771d56052dc08f2e91eaf495820ce101940ade",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_47::coverage_batch_1|sourcebody:f0b57f4ee485563cb7d7b490",
+      "body_sha256": "1af7f18fa9a37ba60ad8c62af8d5503b517b131d5f2dd4c9327e2757480456cd",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_47::coverage_batch_1|sourcebody:5de07a2dc26d1d5afd53bd4a",
+      "body_sha256": "05b5b2dee31477caa3a44de6e05919e6a3f38957934067e5525b67ab339bd932",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_47::coverage_batch_1|sourcebody:92246df0e79d7b98c7d172a1",
+      "body_sha256": "938a84e439ddc14c183e30cb05da2283d318195232f03b0066f406c47e294d2a",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_47::coverage_batch_1|sourcebody:8d71c5f248989ae0a2c16bbe",
+      "body_sha256": "1cc12eb7fdc16f186d184040d79eac5fbdb3d755876fb83b047a143a178d1b35",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_47::coverage_batch_1|sourcebody:256f4f233c8dd4c09c40d1d5",
+      "body_sha256": "e07cf53690ca90c898fc32c700a42f7cefe6787ba8ddf0fd0a3679d9e35bd431",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_47::coverage_batch_1|sourcebody:49b57eda6384677dee213ae4",
+      "body_sha256": "ed622b5483dbb464b5d97fb0307d11104d37c924c4ff3addf7374cdbeec53aee",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_47::coverage_batch_1|sourcebody:c3e6b6d330f8699110b528cc",
+      "body_sha256": "787ca05d2a5bac9d64702a208ff22a852f962319f92cfc5bac86f5da9de0eac7",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_49::coverage_batch_1|sourcebody:7746971599ff976689b69a21",
+      "body_sha256": "c8f4513f1b5c9fd578e3ed4d9611746052cc9378ad6ec8656b184a1da4983cf4",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_49::coverage_batch_1|sourcebody:4af76a20e37581f654ab7c6f",
+      "body_sha256": "4b4699f09b776022279a0c838f7bc371720abefba2a57cd8d5d850558a539549",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_49::coverage_batch_1|sourcebody:12577a7533b991286d5da647",
+      "body_sha256": "dc30bc4848d530d5d0f1050eaa35154dd3cbc55b4915cf8f1fe2a2aee84d4d52",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_49::coverage_batch_1|sourcebody:7f31e152f6f2190bb97cd335",
+      "body_sha256": "0b36e64bf037162c60dcc4c6fafaf6e934215efcd99d9c9208d6f33498a20ebf",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_49::coverage_batch_1|sourcebody:6473ec78a08863aa4c30789b",
+      "body_sha256": "41ab8d45fc85d0e5504ef67edd97296336f29ab6bbed069d70831949e7a90fae",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_49::coverage_batch_1|sourcebody:8443a710d24594d8190bd343",
+      "body_sha256": "49b4ac99bb71f48de1410b80eeff2d431aba8ddec0576f8ebacce9e7e30ae866",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_49::coverage_batch_1|sourcebody:e4fb6ee5ebc9f7b7a3ba3386",
+      "body_sha256": "48b9818271c3401bdc953dc3654449cbc17d95cc43cd01a446d990dc82726b10",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_6::coverage_batch_1|sourcebody:c04e22bae5645a60473f8b07",
+      "body_sha256": "e968debf62eda831fad461477c7b6f66564133c1462412a7bfd3dc0412dad456",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_6::coverage_batch_1|sourcebody:84c47413e714fa6fe27a7dd9",
+      "body_sha256": "591f6439cdd31c74ce574c47c742190786ddca48a193eff6a9bfb04ff58021a5",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_6::coverage_batch_1|sourcebody:89539dce01859b70e5f0a94d",
+      "body_sha256": "bfd5975c43270be5aebbf0fc390b4f858ad10d5e12d8fa5ce0f6e165ccd67ca1",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:800faa133d8b11e85547e40d",
+      "body_sha256": "57877a5cbbe225a91260acc0e3c9135a06f3f3ec4b4dfe0beb183cf602454284",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:a5420349861e3c91a3610875",
+      "body_sha256": "c637bf957bd7c73551803b99aca9edb9aef82f361b581d0640724b55f2b08162",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:a9483ae4b3c40b3d18e49f95",
+      "body_sha256": "e20cafa0efcf3e12036151ce9a4435fd3dabbc6ef4c8f2f79d2b9ffc216b272e",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:a10c69d66f8a1d4a2706d0cb",
+      "body_sha256": "0780778e5d5b761bbfea1f6b79a327c99be59e23915fedd8b3fe9d784e98e235",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:709e67412dea6a09107ce7bc",
+      "body_sha256": "db6e2b072952c6b11194a658c8f2d226383f34a0d1354490d0213975a454031f",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:7fea4b0e4808e371ef14da77",
+      "body_sha256": "9ca3d4ad12b7ab1ddd591188fa088db307983fa22c4dd811bb8fd77d5bfd4eb9",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:bfd5e5f8bd30b577ca12a15c",
+      "body_sha256": "51e0a5445fd4434743bb0f0113770ef30fe995e333d9a264dea6978f66f33f58",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:43084a282639386b05c0292b",
+      "body_sha256": "e00fba32b845971b10ff48b05b51fd2cde3e83b700da2261b631c69b001cd5fd",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:eaad946ede66f9140e3e303f",
+      "body_sha256": "9815ea2dd86488571134a01480d2b5a5eb91eb2174502eb316515932c231ebe0",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:550c787ab557b65ad4890cd2",
+      "body_sha256": "fda7ae23a8027456455fa6a5f90e2f4c1326d7f318227538532eb60330040f22",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:cb13e386cfc235ca414be541",
+      "body_sha256": "4c070dd2cd42193315e844cdc9320760fe59b79ec7790596df3a53415a4f4154",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:d590af7f0d23317c2a2ac79e",
+      "body_sha256": "ff75d7125523dbc3118972c7bcca7a471dbb95ad37c2faa51af37e7f31685d0b",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_60::coverage_batch_1|sourcebody:6f66826bc6579ced0ce01ac9",
+      "body_sha256": "3a256774f887a7d37d213c7dc6c2a1b1d9c00a32f9a55e25bc45e2e407976d3f",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_68::coverage_batch_1|sourcebody:7debac071e525c5d23b0f27e",
+      "body_sha256": "938d1cb441fdf1ca26308fe24892d9da0e45f9ca1d1522c64087af3c11730ff1",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_68::coverage_batch_1|sourcebody:0daf21c165b05a5ffa1e3de0",
+      "body_sha256": "992fd2c407321a0600407c59bf95423c3499e92fd06b024db0a144b79e675cc6",
+      "verdict": "gap",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "At least one fact in this body is not supported as phrased; keep the body out of promotion until a fact-revision is authored and rejudged.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_68::coverage_batch_1|sourcebody:5941a85f99e977d0acd5239e",
+      "body_sha256": "7ac59ed6027a87b40b141110815d2ac72033611ca8e8a48f28bf4d1524c40b91",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:c5179a74a0ebc53b7563ed4c",
+      "body_sha256": "cd6b3e6b8ef5470ed875e89ae2e6113178deb32b46d726b4eb002b3472bee8fc",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:cd0e6d844e4baf89bcc464de",
+      "body_sha256": "762333d9083105d1bf1ceb7445a55ffd0c277adf6f6fd4a3c30c2b0bc5a14a92",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:3c8ed701c1a9227cb76b992e",
+      "body_sha256": "dca48a8fd42e78f447cfb569646a4caaf4db1dcb767c65c84d6432f395c6cb30",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:ef6c71ff4c1fe62ed91a2ba8",
+      "body_sha256": "8d0e3e1b22ff8d788a52b303376fe2d2bada2dcfd6aa57c97d9adbfe6f61eb2a",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:ceeafe81ea9170039222a240",
+      "body_sha256": "d62fa81e22113644a3628478b12adf1bf50371acb08d6e24320cdd8bda5be85d",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:89e2c522c290f98422d7b360",
+      "body_sha256": "a17c35145850017e863f40c980c830981af93d934dd9606131044e0cfb8dc7f1",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:cc7a8769cd94ea3a2447a800",
+      "body_sha256": "ae68ecea04047188144bce505707eddcf368c864242742c5b88a2a9325af6805",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_8::coverage_batch_1|sourcebody:d0c175966e3ea7148ba9478a",
+      "body_sha256": "cd27b8f3cf7185117046764ea6aed5fcc6cadd82200a1aa63488317e586ef294",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:30af8dd7d37e3658f5a5dfd4",
+      "body_sha256": "3b9c9e3a6cda87494dc4fd39d6d1a199d0e24fed839000b3170815b67595835d",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:2c4c9de7a779c0e1de34e586",
+      "body_sha256": "6c0345aa9f8dddbf42f1b52658e469af6a90d6cfb36b83cb7057a3cfa748f4e5",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:2702deb971e55140dc545735",
+      "body_sha256": "7c24ca9cc2c140f18d734102e85bb6fc962888a547652ece84d6c39ce6045073",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:9b2a14a20920e461e75d7d18",
+      "body_sha256": "65b057416c381d933536bb15818037507474f5af361d37227a5eef05d973e53d",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:4a79c840d62658b46deee481",
+      "body_sha256": "8c7dc6e9520cf1e7d609c2a2784520d2fc8cc1462859896d4f2ff52d6e3cbe04",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:f4892f94536761a1d9a2b78a",
+      "body_sha256": "5c8d9bd02045ea80ade616eba38083b0f6f640159e1f838332bcabdb3d883911",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:869f22e36e23f5e6b3ff4a9c",
+      "body_sha256": "1ff4bd2e5f5a5c818b7b91512edb2fb8aa10b5602d7d164a9b798d5b673473d7",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:24b9f03b8cf485f960fa3d74",
+      "body_sha256": "7bb9506c4c3bc7a095ee6cf7009d607cecd27debcfb57437ca44b1eab5e38a99",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:cda3c8305a1279a223618b3a",
+      "body_sha256": "5411ed64ce230afef8c3ed7cdf567ca9f36e65e3f0f1f8a693a4501cd6fc0747",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "LAW-TTATGTDB-2024::dieu_80::coverage_batch_1|sourcebody:e2c3ea0614021ac2d7bc5450",
+      "body_sha256": "7b514d97dee3cda4d6d1748b2e05c14e5b74b568d55d8a9cc618056a1f7f9c1d",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    }
+  ],
+  "limitations": [
+    "Only batches 0-12 have been reviewed in this derivative revision.",
+    "The review is bounded to the pinned source text and chunk bindings; it does not verify legal force/current validity, whole-corpus coverage, split safety, or TRAIN readiness."
+  ]
+}
