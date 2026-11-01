@@ -310,3 +310,12 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
   protected-scope evidence as not certified.
 - Fast-lane checkpoint report:
   `reports/question-pool-train-v1-fast-lane/final-summary.json`.
+
+
+## Reranker validation/parity correction (2026-11-01)
+
+- The 17-case question-pool train-v1 validation is legacy regression only, not independent model-selection validation: 12 queries overlap old model-v2 TRAIN, 2 overlap old model-v2 validation, and all 17 relevant chunks were in old-v2 TRAIN candidate pools. Never call it independent or use its score to select/reject a model. Keep Gold/test sealed.
+- The v2 FP32 ONNX matches checkpoint-183 `model.safetensors` within `1e-5` on 850 identical runtime-tokenizer pairs. The existing INT8 artifact has measurable ranking/metric drift. A per-channel INT8 experiment preserved relevant-passage rank on these 17 legacy cases but is only an engineering diagnostic, not a selected model. Keep the experiment temporary; no production promotion without independent validation and resource/parity gates.
+- The first independent-family audit found only an 11-question directional pilot across three legal article families (only three strict relation-component-fresh). This is too small for release/model selection; expand family-level coverage and keep full source groups atomic.
+- Learning-curve-v2 was initialized from the generic Hugging Face base model rather than the verified fine-tuned checkpoint, and used the exposed legacy validation. Treat its metrics as diagnostic only; neither reject nor promote based on them.
+- Record provider calls as 0, reviewer as Codex, and test as unopened for this continuation.

@@ -1,0 +1,124 @@
+{
+  "schema": "question-pool-train-v1-v2-parity-diagnostic-v3",
+  "decision": "NOT_READY_FOR_MODEL_SELECTION",
+  "reason_codes": [
+    "legacy_validation_overlaps_old_model_v2_train_and_validation",
+    "int8_quantization_changes_scores_and_irrelevant_top10_order",
+    "independent_validation_sample_too_small_for_selection"
+  ],
+  "data_scope": {
+    "validation_cases": 17,
+    "candidate_pairs": 850,
+    "validation_is_independent": false,
+    "validation_role": "legacy regression and quantization engineering only",
+    "gold_test_opened": false,
+    "provider_calls": 0
+  },
+  "lineage": {
+    "checkpoint_183_sha256": "e6abec10d64d0a4d1516711a0fa06b1bfa6002c3ba750a213fa275185f9fd489",
+    "checkpoint_244_sha256": "7e7863dea94bddde96487cdb7997e9eba00410af246ca93da5b7e8830f31697a",
+    "model_fp32_sha256": "d51a72c6ed74ad9e6c17451af271965f7c8a558266c1b1451aac334ad0c2fc8f",
+    "model_int8_existing_sha256": "6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052",
+    "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+    "checkpoint183_to_fp32_onnx": {
+      "same_tokenizer_ids_and_attention_masks": true,
+      "pairs_compared": 850,
+      "max_abs_logit_delta": 9.5367431640625e-06,
+      "mean_abs_logit_delta": 2.0322554251726935e-06,
+      "all_pairs_under_1e-5": true,
+      "checkpoint_weights_missing_or_unexpected": 0
+    }
+  },
+  "metrics": {
+    "fp32": {
+      "cases": 17,
+      "candidate_count": 850,
+      "hit10": 17,
+      "mrr10": 0.9215686274509803,
+      "ndcg10": 0.9176637725555846,
+      "first_relevant_ranks": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        6
+      ]
+    },
+    "existing_int8": {
+      "cases": 17,
+      "candidate_count": 850,
+      "hit10": 17,
+      "mrr10": 0.9137254901960784,
+      "ndcg10": 0.9070423993616581,
+      "first_relevant_ranks": [
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    "experimental_per_channel_int8": {
+      "cases": 17,
+      "candidate_count": 850,
+      "hit10": 17,
+      "mrr10": 0.9215686274509803,
+      "ndcg10": 0.9176637725555846,
+      "first_relevant_ranks": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        6
+      ],
+      "strict_top10_order_exact_vs_fp32": 0,
+      "max_abs_logit_delta_vs_fp32": 0.9587817192077637,
+      "mean_abs_logit_delta_vs_fp32": 0.20856152649311457,
+      "artifact_temp_only": true,
+      "artifact_sha256": "41f02a421e43192a330516b103c201662bfb22d3356f4a8805a0f14246a4f5e8",
+      "artifact_bytes": 118444677
+    }
+  },
+  "interpretation": "The FP32 ONNX corresponds to checkpoint 183 within 1e-5 over all 850 identical runtime pairs. Existing INT8 shows lower MRR/nDCG and changed ordering; per-channel INT8 preserves the relevant passage rank on these 17 legacy cases, while exact top-10 order still differs. This engineering result cannot select a model because the evaluation cases are exposed to old training data and represent only a few source families. The temporary per-channel model is not promoted or committed.",
+  "supersedes_diagnostic_v2": {
+    "path": "reports/question-pool-train-v1-v2-parity-diagnostic-v2/report.json",
+    "sha256": "e75ebde69c84f2415e5bebd9c1b5b936dee62887ed1d51f6132e50851a84eb5b",
+    "note": "Earlier same-turn diagnostic; this v3 adds full 850-pair checkpoint-to-FP32 parity and corrected per-channel summary."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "question-pool-train-v1-v2-parity-diagnostic-manifest-v1",
+  "outputs": {
+    "report.json": "b7ee76550d70982329545cc7254b5645ee37f5f3903583a67e057122ebef658b"
+  },
+  "inputs": {
+    "validation.jsonl": "c89ea3182c995c8ab4f125895996358741bf25d2c728d5ed3fdd28595b85fdd0",
+    "baseline-per-query.jsonl": "768c84156b008ba8eb806aaf65df261245d77c0aead6cc0babcdf43d8b82e5b3",
+    "dataset-manifest.json": "49dba40e4f99f4549c2a187764a0bd93bff5168d9113e2573305daafec7771b9",
+    "checkpoint183/model.safetensors": "e6abec10d64d0a4d1516711a0fa06b1bfa6002c3ba750a213fa275185f9fd489",
+    "model.onnx": "d51a72c6ed74ad9e6c17451af271965f7c8a558266c1b1451aac334ad0c2fc8f",
+    "model-int8.onnx": "6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052",
+    "tokenizer.json": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+    "per-channel-experiment-sha256": "41f02a421e43192a330516b103c201662bfb22d3356f4a8805a0f14246a4f5e8",
+    "diagnostic-v2-report.json": "e75ebde69c84f2415e5bebd9c1b5b936dee62887ed1d51f6132e50851a84eb5b"
+  },
+  "checks": {
+    "validation_and_test_not_opened_for_labeling": true,
+    "test_contents_opened": false,
+    "provider_calls": 0,
+    "candidate_promoted": false,
+    "reviewer": "Codex"
+  }
+}
