@@ -214,3 +214,6 @@ The plan is done when Task 8 emits a verified release/reject decision and the
 full manifest chain passes, or when a named STOP gate records the exact missing
 evidence and next locked action. A partial review, smoke test or intermediate
 checkpoint is not completion.
+
+
+Task 4 preflight (2026-11-01): local tokenizer audit of all 113 authored positive query/passage pairs found 0 missing exact required-fact quotes and 0 pairs above 384 tokens (max 265). This only clears positive visibility; no negative labels or train admission are inferred. Relation inventory has 12 family-level frozen-validation components and 18 family-level frozen-test components with nonempty corpus passages and no direct Gold member; these are candidates for a separate holdout source review, not admitted evaluation questions yet. Current five training source groups remain train-only. Provider calls 0. Next action: create a read-only, hash-pinned source/group candidate audit for those heldout components, then mine/adjudicate TRAIN negatives without changing historical split assignments.
