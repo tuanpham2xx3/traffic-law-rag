@@ -1,0 +1,83 @@
+{
+  "schema": "merge100-crosswalk-review-summary-v1",
+  "reviewed_rows": 22,
+  "directly_source_evidenced_rows": 22,
+  "classification_counts": {
+    "exact_unit_mapping": 18,
+    "no_bounded_unit_gap_proposal": 4
+  },
+  "mapping_relation_counts": {
+    "union": 2,
+    "scoped_subset": 6,
+    "exact_scoped_unit": 7,
+    "gap_proposal": 2,
+    "scoped_summary": 1,
+    "shared_consequent_across_three_scopes": 1,
+    "gap_proposal_structural_family_issue": 2,
+    "exact_scoped_unit_with_verified_context": 1
+  },
+  "resolved_scoped_mapping_rows": 18,
+  "mapped_distinct_bounded_unit_ids": 22,
+  "full_unit_coverage_question_rows": 10,
+  "scoped_subset_or_shared_consequent_rows": 8,
+  "fact_revision_required_rows": 0,
+  "ambiguous_multi_unit_rows": 0,
+  "classification_unresolved_rows": 0,
+  "gap_proposal_rows": 4,
+  "structural_family_issue_rows": 2,
+  "blockers": [
+    {
+      "question_id": "unified37-pilot50-038",
+      "reason": "bounded_ledger_gap",
+      "structural_source_issue": false
+    },
+    {
+      "question_id": "unified37-b02-b-006",
+      "reason": "bounded_ledger_gap",
+      "structural_source_issue": false
+    },
+    {
+      "question_id": "unified37-b02-a-030",
+      "reason": "bounded_ledger_gap",
+      "structural_source_issue": true
+    },
+    {
+      "question_id": "unified37-b02-a-031",
+      "reason": "bounded_ledger_gap",
+      "structural_source_issue": true
+    }
+  ],
+  "provider_calls": 0,
+  "reviewer": "Codex /root/merge100_semantics",
+  "gold_test_contents_opened": false,
+  "source_editions_edited": false,
+  "silver_ledger_appended": false,
+  "global_train_admission": false,
+  "whole_corpus_denominator_verified": false,
+  "inputs": [
+    {
+      "path": "tmp/merge100-root/coverage-crosswalk-unresolved.jsonl",
+      "sha256": "3f0d0ada051636153713c3e08f02584b498061fde9b49868adfbd441925c8ca9"
+    },
+    {
+      "path": "reports/question-pool-coverage-stage-v1/coverage-by-unit.jsonl",
+      "sha256": "3c56e9df250b829643af8337c0db853fafad47a66c51a5a9ad56be8b16237a1f"
+    },
+    {
+      "path": "reports/question-pool-coverage-stage-v1/manifest.json",
+      "sha256": "456093f40947dd40a66ba66afadf9d72fc36904703b0ddfb1f43531eb645db3a"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "crosswalk-review.jsonl",
+      "sha256": "dcc1ec5052b8c9749576ae9af0503cbc84a44b5660c4ddbae1e37e8c617f7c5e"
+    }
+  ],
+  "limitations": [
+    "18 rows map to explicit bounded units; eight are scoped subsets/summaries/shared consequents and do not certify complete coverage of every mapped unit.",
+    "Four gaps concern the bounded613 ledger, not proof of missing whole-corpus law or unsupported source facts.",
+    "Controller hashes are passed through from the parent input; known source question row/artifact hashes are separately pinned for root reconciliation.",
+    "Two AppendixI notes inherited Article29 labels; source family/group lineage must be resolved before TRAIN."
+  ]
+}

@@ -1,0 +1,47 @@
+import json
+from pathlib import Path
+
+from tools.eval.verify_question_pilot50 import digest
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORT = ROOT / "reports/unified37-question-reconciliation-166-v4"
+
+
+def _jsonl(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def test_reconciliation_v2_artifacts_are_pinned_and_not_train_admitted():
+    manifest = json.loads((REPORT / "manifest.json").read_text(encoding="utf-8"))
+    for pin in manifest["artifacts"]:
+        assert digest(REPORT / pin["path"]) == pin["sha256"]
+    for pin in manifest["inputs"]:
+        assert digest(ROOT / pin["path"]) == pin["sha256"]
+    summary = json.loads((REPORT / "summary.json").read_text(encoding="utf-8"))
+    assert summary["question_ids"] == 166
+    assert summary["merged100_global_train_admitted"] is False
+    assert summary["gold_test_question_text_opened"] is False
+    assert manifest["provider_calls"] == 0
+
+
+def test_manual_crosswalk_keeps_gap_proposals_and_scoped_units_distinct():
+    rows = _jsonl(REPORT / "merged100-bounded-unit-crosswalk.jsonl")
+    assert len(rows) == 100
+    by_id = {r["question_id"]: r for r in rows}
+    for qid in ("unified37-pilot50-038", "unified37-b02-b-006"):
+        assert by_id[qid]["unit_crosswalk_disposition"] == "GAP_PROPOSAL_NOT_A_LEDGER_ADMISSION"
+        assert by_id[qid]["manual_crosswalk_review"]["ledger_mutated"] is False
+    partial = [r for r in rows if r["unit_crosswalk_disposition"] == "ROOT_REVIEWED_BOUNDED_UNIT_MAPPING_SCOPED_PARTIAL"]
+    assert len(partial) == 8
+    assert all(r["manual_crosswalk_review"]["train_admission"] is False for r in partial)
+
+
+def test_nd156_appendix_notes_do_not_keep_article29_family_or_train_witness():
+    rows = _jsonl(REPORT / "merged100-bounded-unit-crosswalk.jsonl")
+    by_id = {r["question_id"]: r for r in rows}
+    for qid in ("unified37-b02-a-030", "unified37-b02-a-031"):
+        row = by_id[qid]
+        assert row["canonical_family"] == "ND-156-2024::dieu_29"  # immutable parent label retained
+        assert row["unit_crosswalk_disposition"] == "BLOCKED_STRUCTURAL_FAMILY_MISMATCH_APPENDIX_I_NOTE"
+        assert row["manual_crosswalk_review"]["train_admission"] is False
+        assert row["manual_crosswalk_review"]["evidence"]["source_context"].startswith("Phụ lục I")

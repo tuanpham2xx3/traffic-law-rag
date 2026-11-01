@@ -62,3 +62,6 @@ tools/data/question_pool_worker_route.py -text whitespace=cr-at-eol
 tests/test_question_pool_worker_route.py -text whitespace=cr-at-eol
 .env.example -text whitespace=cr-at-eol
 docs/question-pool-worker-route.md -text whitespace=cr-at-eol
+
+# Unified37 reconciliation receipts are byte-pinned by their manifests.
+reports/unified37-question-reconciliation-166-*/** -text whitespace=cr-at-eol
