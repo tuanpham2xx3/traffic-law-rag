@@ -50,12 +50,14 @@
 - Consumes: fast-lane controller/receipts, pinned source inventory, current base chunks.
 - Produces: `rebind-v1.jsonl`, `rebind-summary.json`, `manifest.json` and `verify_rebind.py`.
 
-- [ ] Write failing tests for exact body/hash match, 77 text-equal hash changes, missing chunk, text drift and duplicate chunk ID.
-- [ ] Implement a read-only join keyed by `source_unit_id + body_sha256 + chunk_id`; preserve old and new hash in every rebind row.
-- [ ] Classify each row as `exact_current`, `hash_revision_required`, or `blocked_text_drift`; never auto-fix source text.
-- [ ] Verify all 120 bodies resolve; expected initial branch is 43 exact + 77 hash revision unless current inputs changed.
-- [ ] If any text drift exists, emit `STOP_NOT_MET_SOURCE_REBIND` and quarantine only affected rows; otherwise materialize the new pinned revision.
-- [ ] Commit the source rebind revision.
+- [x] Write failing tests for exact body/hash match, 77 text-equal hash changes, missing chunk, text drift and duplicate chunk ID.
+- [x] Implement a read-only join keyed by `source_unit_id + body_sha256 + chunk_id`; preserve old and new hash in every rebind row.
+- [x] Classify each row as `exact_current`, `hash_revision_required`, or a specific blocked state; never auto-fix source text.
+- [x] Verify all 120 bodies resolve: 43 exact + 77 hash revisions, 0 text drift, 0 missing chunks.
+- [x] No text drift exists; materialized the new hash-pinned derivative. TRAIN admission remains 0.
+- [x] Commit the source rebind revision.
+
+Task 1 receipt (2026-11-01): `pytest tests/test_question_pool_train_v1_rebind.py -q` → 7 passed. Rebind gate `PASS_SOURCE_REBIND`; read-only verifier `PASS_REBIND_VERIFY`; report `reports/question-pool-train-v1-rebind-v1/`; provider calls 0. Rebind rows SHA-256 `9e968861a6dcb6cfaa49b7755458877913b6d3d2782c94e39b232c7ea2d9d402`.
 
 ### Task 2: Reconcile source groups, Gold and split admission
 
