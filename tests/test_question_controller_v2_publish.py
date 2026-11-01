@@ -52,8 +52,9 @@ def _fixture(root, gate_count=2):
     rows_path.write_text("".join(json.dumps(r, sort_keys=True, separators=(",", ":")) + "\n"
                                    for r in batch["lifecycle_rows"]), encoding="utf-8")
     summary_path = rev / "summary.json"
-    summary_path.write_text("{}\n", encoding="utf-8")
+    summary_path.write_text(json.dumps({"question_count": len(batch["lifecycle_rows"])}) + "\n", encoding="utf-8")
     manifest = {"schema": "question-controller-merged100-manifest-v1",
+                "question_count": len(batch["lifecycle_rows"]),
                 "outputs": {rows_path.name: hashlib.sha256(rows_path.read_bytes()).hexdigest(),
                             summary_path.name: hashlib.sha256(summary_path.read_bytes()).hexdigest()}}
     (rev / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
@@ -156,6 +157,82 @@ def test_publish_rejects_prepublication_manifest_drift(tmp_path):
     (rev / "questions.lifecycle-prepublication.jsonl").write_text("drift\n", encoding="utf-8")
     with pytest.raises(ValueError, match="input_manifest_hash_mismatch"):
         publish_current_controller(rev, {"entries": [], "current_controller_count": 0})
+
+
+def test_publish_and_verify_support_a_150_question_controller(tmp_path):
+    rev = _fixture(tmp_path, gate_count=2)
+    first = publish_current_controller(rev, {"schema": "registry", "entries": [],
+                                               "current_controller_count": 0})
+    source_path = tmp_path / first["pointer"]["controller_path"]
+    source_rows = [json.loads(line) for line in source_path.read_text(encoding="utf-8").splitlines()]
+    for row in source_rows:
+        if row["train_admitted"] is True:
+            row["assessment_status"] = "carried_forward_current_controller"
+    for index in range(50):
+        parent = {"id": f"extra-{index:03d}"}
+        source_rows.append({
+            "id": parent["id"],
+            "parent_question_sha256": _hash(parent),
+            "assessment_status": "not_revalidated_in_current_controller_revision",
+            "gate_results": {name: False for name in (
+                "source", "unit", "labels", "pair384", "split_witness",
+                "protected_scope", "controller_admission")},
+            "source_valid": False,
+            "gate_valid": False,
+            "train_admitted": False,
+            "disposition": "BLOCKED",
+            "blockers": ["not_reviewed"],
+        })
+    rev = rev.parent / "merged150-r2"
+    rev.mkdir()
+    rows_path = rev / "questions.lifecycle-prepublication.jsonl"
+    rows_path.write_text("".join(json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n" for row in source_rows), encoding="utf-8")
+    summary_path = rev / "summary.json"
+    summary_path.write_text(json.dumps({"question_count": 150}) + "\n", encoding="utf-8")
+    manifest = {"question_count": 150,
+                "outputs": {rows_path.name: hashlib.sha256(rows_path.read_bytes()).hexdigest(),
+                            summary_path.name: hashlib.sha256(summary_path.read_bytes()).hexdigest()}}
+    (rev / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+    result = publish_current_controller(
+        rev, json.loads((tmp_path / first["pointer"]["registry_path"]).read_text(encoding="utf-8")),
+        revision="current-merged150-r2",
+    )
+
+    assert result["summary"]["question_count"] == 150
+    assert result["summary"]["train_admitted"] == 2
+    assert result["summary"]["carried_forward_count"] == 2
+    assert result["summary"]["blocked"] == 148
+    assert verify_current_controller(tmp_path)["verified"] is True
+
+
+def test_publish_preserves_rows_carried_from_a_verified_current_controller(tmp_path):
+    rev1 = _fixture(tmp_path, gate_count=2)
+    first = publish_current_controller(rev1, {"schema": "registry", "entries": [],
+                                               "current_controller_count": 0})
+    old_dir = tmp_path / "reports/question-pool-controller-v2/merged100-r1/current-r1"
+    rows = [json.loads(line) for line in (old_dir / "questions.lifecycle.jsonl").read_text(encoding="utf-8").splitlines()]
+    for row in rows:
+        if row["train_admitted"] is True:
+            row["assessment_status"] = "carried_forward_current_controller"
+    rev2 = rev1.parent / "merged100-r2"
+    rev2.mkdir()
+    lifecycle_path = rev2 / "questions.lifecycle-prepublication.jsonl"
+    lifecycle_path.write_text("".join(json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n" for row in rows), encoding="utf-8")
+    summary_path = rev2 / "summary.json"
+    summary_path.write_text(json.dumps({"question_count": 100}) + "\n", encoding="utf-8")
+    manifest = {"question_count": 100, "outputs": {
+        lifecycle_path.name: hashlib.sha256(lifecycle_path.read_bytes()).hexdigest(),
+        summary_path.name: hashlib.sha256(summary_path.read_bytes()).hexdigest(),
+    }}
+    (rev2 / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    old_registry = json.loads((tmp_path / first["pointer"]["registry_path"]).read_text(encoding="utf-8"))
+
+    result = publish_current_controller(rev2, old_registry, revision="current-merged100-r2")
+
+    assert result["summary"]["train_admitted"] == 2
+    assert result["summary"]["carried_forward_count"] == 2
+    assert verify_current_controller(tmp_path)["verified"] is True
 
 
 def test_readonly_verifier_detects_pair_dataset_hash_drift(tmp_path):

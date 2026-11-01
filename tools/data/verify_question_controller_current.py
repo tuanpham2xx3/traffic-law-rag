@@ -24,7 +24,7 @@ def _canonical_hash(row: dict[str, Any]) -> str:
 
 
 def verify_current_controller(root: Path) -> dict[str, Any]:
-    """Verify pointer, registry, 100 lifecycle rows, admitted rows and pair export."""
+    """Verify pointer, declared lifecycle rows, admitted rows and pair export."""
     root = root.resolve()
     pointer_path = root / "reports/question-pool-controller-v2/current-controller.json"
     issues: list[str] = []
@@ -76,8 +76,9 @@ def verify_current_controller(root: Path) -> dict[str, Any]:
     counts: dict[str, Any] = {}
     if "controller" in paths and paths["controller"].is_file() and pointer_hash_ok.get("controller"):
         rows = _jsonl(paths["controller"])
-        if len(rows) != 100 or len({row.get("id") for row in rows}) != 100:
-            issues.append("controller_must_have_100_unique_rows")
+        declared_count = (pointer.get("counts") or {}).get("question_count")
+        if type(declared_count) is not int or len(rows) != declared_count or len({row.get("id") for row in rows}) != declared_count:
+            issues.append("controller_question_count_or_unique_ids_mismatch")
         for row in rows:
             row_issues = verify_question_row(row)
             if row_issues:

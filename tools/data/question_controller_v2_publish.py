@@ -130,8 +130,13 @@ def _verify_parent_manifest(revision_dir: Path) -> list[dict[str, Any]]:
         if not path.is_file() or _sha(path.read_bytes()) != expected:
             raise ValueError(f"input_manifest_hash_mismatch:{name}")
     rows = _read_jsonl(revision_dir / ROWS_NAME)
-    if len(rows) != 100 or len({row.get("id") for row in rows}) != 100:
-        raise ValueError("prepublication_controller_must_have_100_unique_rows")
+    expected_count = manifest.get("question_count")
+    if type(expected_count) is not int or expected_count < 1:
+        summary = json.loads((revision_dir / SUMMARY_NAME).read_text(encoding="utf-8"))
+        expected_count = summary.get("question_count")
+    if (type(expected_count) is not int or expected_count < 1 or len(rows) != expected_count
+            or len({row.get("id") for row in rows}) != expected_count):
+        raise ValueError("prepublication_question_count_or_unique_ids_invalid")
     issues = {row.get("id"): verify_question_row(row) for row in rows}
     if any(issues.values()):
         raise ValueError(f"prepublication_lifecycle_invalid:{issues}")
@@ -141,7 +146,7 @@ def _verify_parent_manifest(revision_dir: Path) -> list[dict[str, Any]]:
 def publish_current_controller(revision_dir: Path, registry: dict[str, Any], *,
                                revision: str = "current-merged100-r1") -> dict[str, Any]:
     """Publish one immutable controller revision and move its predecessor to history."""
-    if not re.fullmatch(r"current-merged100-r[1-9][0-9]*", revision):
+    if not re.fullmatch(r"current-merged[1-9][0-9]*-r[1-9][0-9]*", revision):
         raise ValueError("controller_revision_invalid")
     revision_number = int(revision.rsplit("-", 1)[-1][1:])
     entries = registry.get("entries")
@@ -170,6 +175,18 @@ def publish_current_controller(revision_dir: Path, registry: dict[str, Any], *,
             row["disposition"] = "TRAIN_ADMITTED"
             row["blockers"] = []
             row["controller_admission_basis"] = "published_current_controller_after_all_pilot_quality_gates"
+        elif row.get("assessment_status") == "carried_forward_current_controller":
+            if (row.get("train_admitted") is not True or row.get("disposition") != "TRAIN_ADMITTED"
+                    or row.get("blockers") != []
+                    or any(row.get("gate_results", {}).get(name) is not True for name in (
+                        "source", "unit", "labels", "pair384", "split_witness", "protected_scope",
+                        "controller_admission"))):
+                raise ValueError(f"carried_forward_row_not_previously_admitted:{row.get('id')}")
+            row["gate_results"]["controller_admission"] = True
+            row["train_admitted"] = True
+            row["disposition"] = "TRAIN_ADMITTED"
+            row["blockers"] = []
+            row["controller_admission_basis"] = "carried_forward_from_verified_predecessor_controller"
         else:
             row["gate_results"]["controller_admission"] = False
             row["train_admitted"] = False
@@ -185,9 +202,11 @@ def publish_current_controller(revision_dir: Path, registry: dict[str, Any], *,
     train_pairs, pair_provenance = _build_train_pairs(train_rows)
     reviewed_count = sum(row.get("assessment_status") == "pilot_quality_gates_verified"
                          for row in published)
+    carried_forward_count = sum(row.get("assessment_status") == "carried_forward_current_controller"
+                                and row.get("train_admitted") is True for row in published)
     reviewed_blocked_count = sum(row.get("assessment_status") == "source_reviewed_blocked"
                                  for row in published)
-    unreviewed_count = len(published) - reviewed_count - reviewed_blocked_count
+    unreviewed_count = len(published) - reviewed_count - reviewed_blocked_count - carried_forward_count
     summary = {
         "schema": "question-controller-current-summary-v1",
         "revision": revision,
@@ -195,11 +214,13 @@ def publish_current_controller(revision_dir: Path, registry: dict[str, Any], *,
         **summarize_terminal_rows(published),
         "current_controller_published": True,
         "source_reviewed_blocked_count": reviewed_blocked_count,
+        "carried_forward_count": carried_forward_count,
         "unreviewed_blocked_count": unreviewed_count,
         "provider_calls": 0,
         "gold_test_text_opened": False,
         "limitations": [
-            f"Only {reviewed_count} rows were revalidated and admitted in this controller revision.",
+            f"{reviewed_count} rows were newly revalidated and admitted in this controller revision.",
+            f"{carried_forward_count} rows were carried forward from the verified predecessor controller.",
             f"{reviewed_blocked_count} reviewed rows remain blocked by explicit source/unit/evidence gates.",
             f"{unreviewed_count} rows remain blocked as not revalidated in this controller revision.",
             "Source checks cover cited PDF page spans only and do not certify whole-document approval or current legal validity.",
@@ -248,7 +269,7 @@ def publish_current_controller(revision_dir: Path, registry: dict[str, Any], *,
             entry["reason"] = f"Superseded by {revision}; original artifact bytes remain immutable."
     registry_entries_new += [
         {"artifact_path": relative(rows_path), "role": "controller", "status": "CURRENT",
-         "reason": "The only current 100-row lifecycle controller; only gate-valid pilot rows are admitted."},
+         "reason": f"The only current {len(published)}-row lifecycle controller; only admitted rows pass all gates."},
         {"artifact_path": relative(train_path), "role": "training_dataset", "status": "DERIVATIVE",
          "reason": "Question-level rows admitted by the current controller."},
         {"artifact_path": relative(pairs_path), "role": "training_pair_dataset", "status": "DERIVATIVE",
