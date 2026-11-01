@@ -18,7 +18,8 @@ from tools.data.question_pool_train_v1_rebind import (
 
 
 WAVE_DIR = ROOT / "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-wave24-train-admission-v2"
-DEFAULT_OUTPUT = ROOT / "reports/question-pool-train-v1-split-v1"
+DEFAULT_OUTPUT = ROOT / "reports/question-pool-train-v1-split-v3"
+RELATION_MAP_DIR = ROOT / "reports/question-pool-train-v1-relation-map-v2"
 
 
 def _unique_index(rows: Iterable[dict], key, error_name: str) -> dict:
@@ -41,6 +42,7 @@ def build_split_audit(
     *,
     review_states: dict[str, str],
     unmapped_gold_chunk_count: int,
+    relation_map_summary: dict | None = None,
 ) -> tuple[list[dict], list[dict], dict, dict]:
     controller_rows = list(controller_rows)
     rebind_rows = list(rebind_rows)
@@ -48,6 +50,13 @@ def build_split_audit(
     v72_decisions = list(v72_decisions)
     v72_registry = list(v72_registry)
     source_block_rows = list(source_block_rows)
+    relation_map_summary = relation_map_summary or {}
+    relation_closure_complete = (
+        relation_map_summary.get("relation_closure_complete") is True
+        if relation_map_summary else True
+    )
+    relation_map_gate = relation_map_summary.get("mapping_gate")
+    relation_map_overlap = relation_map_summary.get("candidate_gold_component_overlap_count", 0)
 
     rebind_by_key = _unique_index(
         rebind_rows,
@@ -79,15 +88,14 @@ def build_split_audit(
 
     candidate_families = {row.get("canonical_family") for row in controller_rows}
     direct_gold_families = candidate_families & gold_families
-    quarantined_source_families = {
+    historical_quarantined_source_families = {
         family for family in candidate_families
         if "quarantined_source" in decisions_by_family.get(family, set())
     }
-    quarantined_scope_families = {
+    historical_quarantined_scope_families = {
         family for family in candidate_families
         if "quarantined_scope" in decisions_by_family.get(family, set())
     }
-    quarantine_union = quarantined_source_families | quarantined_scope_families
 
     candidate_component_ids: set[str] = set()
     candidate_component_by_family: dict[str, set[str]] = defaultdict(set)
@@ -145,13 +153,17 @@ def build_split_audit(
             component_id = current.get("component_id") if current else None
             if component_id in candidate_gold_component_overlap:
                 blockers.append("gold_component_overlap")
-            if family in quarantine_union:
-                blockers.append("quarantined_source_scope")
             family_blocks = blocked_by_family.get(family, [])
             if family_blocks:
                 blockers.append("source_block_ledger_exclusion")
             if unmapped_gold_chunk_count:
                 blockers.append("protected_registry_incomplete")
+            if relation_map_gate and relation_map_gate != "PASS_FAMILY_MAP_ONLY":
+                blockers.append("protected_family_mapping_incomplete")
+            if relation_map_overlap:
+                blockers.append("conservative_relation_gold_component_overlap")
+            if not relation_closure_complete:
+                blockers.append("relation_closure_incomplete")
 
             admitted = not blockers
             row = {
@@ -213,16 +225,20 @@ def build_split_audit(
         })
 
     body_count_by_family = Counter(row.get("canonical_family") for row in controller_rows)
-    quarantine_source_bodies = sum(body_count_by_family[family] for family in quarantined_source_families)
-    quarantine_scope_bodies = sum(body_count_by_family[family] for family in quarantined_scope_families)
-    quarantine_union_bodies = sum(body_count_by_family[family] for family in quarantine_union)
+    historical_quarantine_source_bodies = sum(
+        body_count_by_family[family] for family in historical_quarantined_source_families
+    )
+    historical_quarantine_scope_bodies = sum(
+        body_count_by_family[family] for family in historical_quarantined_scope_families
+    )
     direct_source_block_body_count = sum(body_count_by_family[family] for family in set(blocked_by_family) & candidate_families)
     protected_status = "clear" if (
         not direct_gold_families
         and not candidate_gold_component_overlap
-        and not quarantine_union
+        and not relation_map_overlap
         and not (set(blocked_by_family) & candidate_families)
         and not unmapped_gold_chunk_count
+        and relation_closure_complete
     ) else "not_certified"
     protected = {
         "schema": "question-pool-train-v1-protected-scope-audit-v1",
@@ -233,18 +249,21 @@ def build_split_audit(
         "direct_gold_family_overlap": sorted(direct_gold_families),
         "candidate_gold_component_overlap_count": len(candidate_gold_component_overlap),
         "candidate_gold_component_overlap": sorted(candidate_gold_component_overlap),
-        "quarantined_source_family_count": len(quarantined_source_families),
-        "quarantined_source_body_count": quarantine_source_bodies,
-        "quarantined_scope_family_count": len(quarantined_scope_families),
-        "quarantined_scope_body_count": quarantine_scope_bodies,
-        "quarantine_union_family_count": len(quarantine_union),
-        "quarantine_union_body_count": quarantine_union_bodies,
+        "relation_map_gate": relation_map_summary.get("mapping_gate"),
+        "relation_map_candidate_gold_overlap_count": relation_map_overlap,
+        "relation_closure_status": "complete" if relation_closure_complete else "incomplete_conservative_graph",
+        "historical_question_quarantine_source_family_count": len(historical_quarantined_source_families),
+        "historical_question_quarantine_source_body_count": historical_quarantine_source_bodies,
+        "historical_question_quarantine_scope_family_count": len(historical_quarantined_scope_families),
+        "historical_question_quarantine_scope_body_count": historical_quarantine_scope_bodies,
         "source_block_ledger_candidate_family_count": len(set(blocked_by_family) & candidate_families),
         "source_block_ledger_candidate_body_count": direct_source_block_body_count,
         "source_block_ledger_candidate_row_count": sum(len(blocked_by_family[f]) for f in candidate_families),
         "gold_source_reference_count": len(gold_source_chunk_ids),
         "gold_source_reference_without_exact_split_row_count": gold_chunk_reference_missing_count,
         "gold_unique_source_chunk_without_exact_split_row_count": gold_unique_chunk_missing_count,
+        "gold_source_family_mapping_missing_count": unmapped_gold_chunk_count,
+        "gold_source_relation_chunk_index_missing_count": relation_map_summary.get("gold_chunk_missing_from_relation_chunk_index_count"),
         "quarantine_is_not_proof_of_gold_leakage": True,
         "direct_gold_overlap_is_not_inferred_from_quarantine": True,
         "issues": [],
@@ -253,8 +272,10 @@ def build_split_audit(
         protected["issues"].append("candidate_family_directly_reserved_for_gold")
     if candidate_gold_component_overlap:
         protected["issues"].append("candidate_component_overlaps_mapped_gold_component")
-    if quarantine_union:
-        protected["issues"].append("candidate_family_relation_scope_is_quarantined")
+    if relation_map_overlap:
+        protected["issues"].append("candidate_component_overlaps_conservative_relation_gold_component")
+    if not relation_closure_complete:
+        protected["issues"].append("relation_graph_incomplete_for_legal_amendment_scope")
     if set(blocked_by_family) & candidate_families:
         protected["issues"].append("candidate_family_has_source_block_ledger_exclusion")
     if unmapped_gold_chunk_count:
@@ -287,11 +308,15 @@ def build_split_audit(
         "blocked_body_count": sum(not row["train_admitted"] for row in out_rows),
         "source_rebind_reference_count": len(rebind_rows),
         "protected_scope_status": protected_status,
+        "relation_map_gate": relation_map_summary.get("mapping_gate"),
+        "relation_closure_status": protected["relation_closure_status"],
+        "gold_source_family_mapping_missing_count": unmapped_gold_chunk_count,
         "provider_calls": 0,
-        "reviewer": "Luna",
+        "reviewer": "Codex",
         "next_locked_action": (
-            "Resolve exact candidate article/document relation closure and map every protected Gold source chunk to a current component; "
-            "then create a new hash-pinned source-group/split revision and rejudge affected rows. Do not train or author Task 3 questions before PASS_SPLIT_ADMISSION."
+            "Resolve current source-block ledger exclusions against hash-pinned relation and admission evidence; complete candidate/Gold document and article relation closure, "
+            "reconcile current split and source-group assignments, and resolve blocked source reviews. Create a new hash-pinned source-group/split revision and rejudge affected rows. "
+            "Do not train or author Task 3 questions before PASS_SPLIT_ADMISSION."
             if gate != "PASS_SPLIT_ADMISSION" else "Proceed to Task 3 using only admitted answer units."
         ),
     }
@@ -363,6 +388,7 @@ def run_split(root: Path, corpus_root: Path, rebind_dir: Path, output: Path) -> 
     corpus_root = corpus_root.resolve()
     rebind_dir = rebind_dir.resolve()
     output = output.resolve()
+    relation_map_dir = RELATION_MAP_DIR.resolve()
     if output.exists():
         raise FileExistsError(output)
 
@@ -370,6 +396,11 @@ def run_split(root: Path, corpus_root: Path, rebind_dir: Path, output: Path) -> 
     rebind_verification = verify_rebind_output(rebind_dir, root)
     if rebind_verification.get("gate") != "PASS_REBIND_VERIFY":
         raise ValueError("source_rebind_verification_failed:" + json.dumps(rebind_verification, ensure_ascii=False))
+    from tools.data.question_pool_train_v1_relation_map import verify_output as verify_relation_map_output
+    relation_map_verification = verify_relation_map_output(relation_map_dir, root)
+    if relation_map_verification.get("gate") != "PASS_RELATION_MAP_VERIFY":
+        raise ValueError("relation_map_verification_failed:" + json.dumps(relation_map_verification, ensure_ascii=False))
+    relation_map_summary = _read_json(relation_map_dir / "summary.json")
 
     controller_path = FAST_LANE / "controller-v1.jsonl"
     fast_manifest_path = FAST_LANE / "manifest-v1.json"
@@ -393,7 +424,7 @@ def run_split(root: Path, corpus_root: Path, rebind_dir: Path, output: Path) -> 
                 rebind_manifest_path, split_path, split_manifest_path, v72_decisions_path,
                 v72_manifest_path, registry_path, source_block_path,
                 source_block_manifest_path, source_universe_path, inventory_path, queue_path,
-                base_chunks_path]
+                base_chunks_path, relation_map_dir / "manifest.json", relation_map_dir / "summary.json"]
     missing = [str(path) for path in required if not path.is_file()]
     if missing:
         raise FileNotFoundError("required_input_missing:" + ",".join(missing))
@@ -445,18 +476,14 @@ def run_split(root: Path, corpus_root: Path, rebind_dir: Path, output: Path) -> 
     review_state_rows = reduce_state(controller, receipts)
     review_states = {row["source_unit_id"]: row.get("state", "unknown") for row in review_state_rows}
 
-    split_ids = {row.get("chunk_id") for row in current_split_rows}
-    registry_by_id = {row["id"]: row for row in registry}
-    gold_source_ids = [
-        registry_by_id.get(decision.get("id"), {}).get("source_chunk_id")
-        for decision in v72_decisions if decision.get("decision") == "gold_reserved"
-    ]
-    gold_source_ids = [source_id for source_id in gold_source_ids if isinstance(source_id, str) and source_id]
-    unmapped_gold_chunk_count = len(set(gold_source_ids) - split_ids)
+    unmapped_gold_chunk_count = relation_map_summary.get("gold_chunk_missing_family_mapping_count")
+    if not isinstance(unmapped_gold_chunk_count, int):
+        raise ValueError("relation_map_missing_gold_family_mapping_count")
 
     rows, components, protected, summary = build_split_audit(
         controller, rebind_rows, current_split_rows, v72_decisions, registry, source_block_rows,
         review_states=review_states, unmapped_gold_chunk_count=unmapped_gold_chunk_count,
+        relation_map_summary=relation_map_summary,
     )
     verifier_errors = verify_split_audit(rows, components, protected, summary)
     if verifier_errors:
@@ -464,12 +491,6 @@ def run_split(root: Path, corpus_root: Path, rebind_dir: Path, output: Path) -> 
     prior_v72 = fast_audit.get("current_v72_family_audit", {})
     comparisons = {
         "direct_gold_family_overlap_count": prior_v72.get("exact_gold_reserved_family_overlap_count"),
-        "quarantined_source_family_count": prior_v72.get("quarantined_source_overlap_family_count"),
-        "quarantined_source_body_count": prior_v72.get("quarantined_source_overlap_body_count"),
-        "quarantined_scope_family_count": prior_v72.get("quarantined_scope_overlap_family_count"),
-        "quarantined_scope_body_count": prior_v72.get("quarantined_scope_overlap_body_count"),
-        "quarantine_union_family_count": prior_v72.get("quarantine_source_scope_union_family_count"),
-        "quarantine_union_body_count": prior_v72.get("quarantine_source_scope_union_body_count"),
         "candidate_gold_component_overlap_count": prior_v72.get("candidate_gold_component_overlap_count"),
         "gold_source_reference_without_exact_split_row_count": prior_v72.get("gold_reserved_source_reference_rows_without_exact_split_row_count"),
         "gold_unique_source_chunk_without_exact_split_row_count": prior_v72.get("gold_reserved_unique_source_chunks_without_exact_split_row_count"),
@@ -494,7 +515,10 @@ def run_split(root: Path, corpus_root: Path, rebind_dir: Path, output: Path) -> 
                    rebind_manifest_path, split_path, split_manifest_path, v72_decisions_path,
                    v72_manifest_path, registry_path, source_block_path,
                    source_block_manifest_path, source_universe_path, inventory_path, queue_path,
-                   base_chunks_path]
+                   base_chunks_path, relation_map_dir / "manifest.json", relation_map_dir / "summary.json",
+                   relation_map_dir / "gold-family-mappings.json", relation_map_dir / "candidate-family-mappings.json",
+                   Path(__file__), Path(__file__).with_name("question_pool_train_v1_relation_map.py"),
+                   Path(__file__).with_name("verify_question_pool_train_v1_split.py")]
     inputs = {}
     for path in input_paths:
         try:
@@ -509,7 +533,7 @@ def run_split(root: Path, corpus_root: Path, rebind_dir: Path, output: Path) -> 
     manifest = {
         "schema": "question-pool-train-v1-split-manifest-v1",
         "gate": summary["gate"],
-        "reviewer": "Luna",
+        "reviewer": "Codex",
         "provider_calls": 0,
         "train_admitted": summary["train_admitted"],
         "inputs": inputs,

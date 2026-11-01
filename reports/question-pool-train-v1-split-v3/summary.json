@@ -1,0 +1,27 @@
+{
+  "schema": "question-pool-train-v1-split-summary-v1",
+  "gate": "STOP_NOT_MET_PROTECTED_SCOPE",
+  "controller_body_count": 120,
+  "candidate_family_count": 16,
+  "component_count": 8,
+  "review_state_counts": {
+    "blocked": 6,
+    "verified": 114
+  },
+  "current_split_body_counts": {
+    "quarantine": 116,
+    "train": 4
+  },
+  "eligible_source_supported_body_count": 114,
+  "train_admitted": 0,
+  "blocked_body_count": 120,
+  "source_rebind_reference_count": 120,
+  "protected_scope_status": "not_certified",
+  "relation_map_gate": "PASS_FAMILY_MAP_ONLY",
+  "relation_closure_status": "incomplete_conservative_graph",
+  "gold_source_family_mapping_missing_count": 0,
+  "provider_calls": 0,
+  "reviewer": "Codex",
+  "next_locked_action": "Resolve current source-block ledger exclusions against hash-pinned relation and admission evidence; complete candidate/Gold document and article relation closure, reconcile current split and source-group assignments, and resolve blocked source reviews. Create a new hash-pinned source-group/split revision and rejudge affected rows. Do not train or author Task 3 questions before PASS_SPLIT_ADMISSION.",
+  "verifier": "PASS_SPLIT_AUDIT_INTEGRITY"
+}

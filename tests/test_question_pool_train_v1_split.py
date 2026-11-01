@@ -41,7 +41,8 @@ def test_quarantine_is_not_reported_as_gold_leakage_or_train_admission():
     assert protected["protected_scope_status"] == "not_certified"
     assert rows[0]["train_admitted"] is False
     assert rows[0]["proposed_split"] == "quarantine"
-    assert "quarantined_source_scope" in rows[0]["blockers"]
+    assert "quarantined_source_scope" not in rows[0]["blockers"]
+    assert protected["historical_question_quarantine_source_family_count"] == 1
     assert verify_split_audit(rows, components, protected, summary) == []
 
 
@@ -79,6 +80,69 @@ def test_clean_admitted_component_can_pass_without_protected_overlap():
     assert rows[0]["train_admitted"] is True
     assert protected["protected_scope_status"] == "clear"
     assert verify_split_audit(rows, components, protected, summary) == []
+
+
+def test_conservative_family_map_does_not_certify_complete_relation_closure():
+    args = list(_fixture())
+    args[3] = []
+    args[4] = []
+    args[5] = []
+    args[2][0]["train_admitted"] = True
+    args[2][0]["source_group_id"] = "group:law:1"
+    rows, components, protected, summary = build_split_audit(
+        *args, review_states={"sourcebody:1": "verified"},
+        unmapped_gold_chunk_count=0,
+        relation_map_summary={
+            "mapping_gate": "PASS_FAMILY_MAP_ONLY",
+            "candidate_gold_component_overlap_count": 0,
+            "relation_closure_complete": False,
+        },
+    )
+
+    assert summary["gate"] == "STOP_NOT_MET_PROTECTED_SCOPE"
+    assert summary["train_admitted"] == 0
+    assert protected["relation_closure_status"] == "incomplete_conservative_graph"
+    assert verify_split_audit(rows, components, protected, summary) == []
+
+
+def test_historical_question_quarantine_does_not_quarantine_source_unit():
+    args = list(_fixture())
+    args[5] = []
+    args[2][0]["train_admitted"] = True
+    args[2][0]["source_group_id"] = "group:law:1"
+    rows, components, protected, summary = build_split_audit(
+        *args, review_states={"sourcebody:1": "verified"},
+        unmapped_gold_chunk_count=0,
+    )
+
+    assert summary["gate"] == "PASS_SPLIT_ADMISSION"
+    assert rows[0]["train_admitted"] is True
+    assert "quarantined_source_scope" not in rows[0]["blockers"]
+    assert protected["historical_question_quarantine_source_family_count"] == 1
+    assert verify_split_audit(rows, components, protected, summary) == []
+
+
+def test_stop_receipt_names_actual_blockers_and_next_action():
+    args = list(_fixture())
+    args[3] = []
+    args[4] = []
+    args[5] = [{"id": "block1", "canonical_family": "LAW::dieu_1"}]
+    rows, _, _, summary = build_split_audit(
+        *args, review_states={"sourcebody:1": "verified"},
+        unmapped_gold_chunk_count=0,
+        relation_map_summary={
+            "mapping_gate": "PASS_FAMILY_MAP_ONLY",
+            "candidate_gold_component_overlap_count": 0,
+            "relation_closure_complete": False,
+        },
+    )
+
+    assert summary["reviewer"] == "Codex"
+    assert "source-block ledger" in summary["next_locked_action"]
+    assert "relation closure" in summary["next_locked_action"]
+    assert "78 Gold" not in summary["next_locked_action"]
+    assert summary["train_admitted"] == 0
+    assert "source_block_ledger_exclusion" in rows[0]["blockers"]
 
 
 def test_direct_gold_family_overlap_blocks_admission():

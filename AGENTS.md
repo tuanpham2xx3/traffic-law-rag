@@ -271,6 +271,7 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
   new source-unit fact revision passes verification. A quote absent from the
   bounded ledger but present in a hash-pinned selected source is a gap proposal,
   not an automatic ledger append or TRAIN promotion.
+- Keep Gold identity mapping separate from exact membership in a current split index. A missing exact split/chunk-decision row is not a missing Gold family mapping when the chunk exists in the pinned base corpus, its canonical document/article matches the registry claim, and that family maps to a protected relation component. Report each count separately; this mapping still does not admit TRAIN or certify complete legal relation closure.
 - In the 2026-11-01 coverage checkpoint, 605/613 bounded unit facts were
   source-supported and 8 need fact revision; among 96 facts in 66 current V72
   train questions, 92 map to supported units, 2 map to revision-pending units,

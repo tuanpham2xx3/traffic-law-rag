@@ -52,7 +52,7 @@ def verify_output(output: Path, root: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
-    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[2] / "reports/question-pool-train-v1-split-v1")
+    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[2] / "reports/question-pool-train-v1-split-v3")
     args = parser.parse_args()
     result = verify_output(args.output, args.root)
     print(json.dumps(result, ensure_ascii=False, indent=2))
