@@ -20,6 +20,14 @@ Move the pinned 100-question source-relative pool through exact source, bounded-
 3. Publish a new controller revision only if all gates for a row pass. Otherwise preserve the row as blocked and keep current r6 authoritative.
 4. After this pool is stable, evaluate the separate train-readiness gates: independent validation/test, source-family coverage, and training/parity/resource checks. Admission to TRAIN is not evidence that training has run.
 
+## Target size and split policy
+
+- Do not cap the project at 200 questions. Working target: **200–250 distinct TRAIN questions** after source and label gates. Since r6 has 98 TRAIN rows, this means roughly 102–152 additional admitted questions if the eligible source propositions support them; do not fabricate questions to hit the count.
+- Count validation and test separately from TRAIN. Keep the existing independent validation set and protected Gold/test data out of training; verify their exact hashes and current split status before use. Create a separate locked test set only from source groups not used by TRAIN or validation.
+- Assign each `source_group_id` and relation component to exactly one split before authoring questions. Keep amendment-connected instruments together. Do not random-split individual questions, passages, paraphrases, or chunks across TRAIN/validation/test.
+- Audit coverage at three levels: physical PDF part, legal instrument/relation group, and distinct answer proposition. The 24 PDFs with no direct question are not an automatic quota: prioritize substantive road-law sources, amendment sources, then fees/procedures; treat form-only/appendix material only when it contains useful answerable rules. Report eligible versus excluded PDFs and why.
+- Reassess the 200–250 TRAIN target after proposition inventory and split feasibility. If there are not enough independent source groups for leakage-safe validation/test, reduce the target or report the gate as unmet; never relax group separation to reach a headline count.
+
 ## Stop condition
 
 This r6 review batch is complete at **48 admitted + 2 explicitly blocked**. Do not claim 50/50 admission. The two blockers can move only through the source-unit and appendix-family revisions above; do not remove their gates to reach a round number.

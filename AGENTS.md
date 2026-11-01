@@ -427,3 +427,11 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
 - The remaining 50 were source-reviewed: 48 passed all source/unit/label/token/exact-split/protected-scope gates. `unified37-b02-b-006` stays blocked because its source quote is absent from the bounded Silver unit ledger; treat as a gap proposal and do not silently append/mutate Silver. `unified37-b02-a-031` stays blocked because its ND-156 passage is structurally mis-familyed as Article 29 while physically in Appendix I; do not reuse the Article 29 witness.
 - Existing PDF/Markdown source files were not re-OCRed or edited. PDF page images were rendered only for visual source verification. Current r6 receipt/manifest records `ocr_rerun=false`; Gold/test contents remained unopened; provider calls 0; no model training/promotion occurred.
 - Verification: authoritative current-controller verifier PASS; targeted tests 27 passed. Exact artifacts and next actions are in `reports/question-pool-controller-v2/PLAN.md`. Keep r6 current until each blocked row receives a new hash-pinned source/unit or appendix-family revision and independently passes every gate.
+
+
+## User decision ? train-pool size and leakage-safe splits (2026-11-02)
+
+- Do not cap the train pool at 200. Working target is 200?250 distinct, source-supported TRAIN questions, subject to proposition inventory and split feasibility; r6 has 98, so the tentative increment is 102?152, not a quota to fabricate.
+- Keep validation and test counts separate from TRAIN. Keep protected Gold/test data out of TRAIN; verify exact hashes/split status before use.
+- Split by `source_group_id` and relation component before question authoring; amendment-connected instruments stay together. Never random-split question rows/paraphrases/chunks from the same source group across TRAIN/validation/test.
+- Measure coverage by physical PDF part, legal instrument/relation group, and distinct answer proposition. The 24 PDFs with no direct r6 question need scope classification; do not force questions from form-only/appendix PDFs. See `reports/question-pool-controller-v2/PLAN.md`.
