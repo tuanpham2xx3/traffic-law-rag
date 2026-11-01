@@ -377,3 +377,10 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
 - Relation-map recognizes explicit `phu_luc_<Roman|Arabic numeral>` families, but this is identity parsing only; missing component decisions still fail closed. Regression test confirms no TRAIN admission.
 - Validation40 baseline nDCG@10=.9815464877; locked +.02 target becomes 1.0015464877, mathematically impossible. Preserve as regression; do not lower retrospectively. Independent test40 not found. Gold/test question text remains unopened.
 - Unit/candidate rejudge v1 reviewed 7 questions/27 candidates (7 full, 20 none; labels unchanged); 5 consolidated proposals map 6 facts; Silver 613 unchanged, admissions 0, provider calls 0.
+
+
+## Durable parser checkpoint — ND-156 appendix split (2026-11-01)
+
+- Root cause: the legal Markdown splitter kept the last ArticleSegment open through trailing appendices, so Appendix I Notes 1/2 received Article 29 chunk families. Splitter now recognizes explicit Roman/Arabic `Phụ lục N` headings, closes the article segment, preserves table/page blocks, and carries “Ghi chú:” into each numbered note chunk. Candidate output: `reports/unified37-nd156-appendix-family-v1/`; no base/runtime mutation or TRAIN admission.
+- ND-156 candidate build: 221 chunks, 29 articles, six appendix families. Notes map to `ND-156-2024::phu_luc_i::0135` and `::0136`; both exact source quote bindings point to physical page17/printed page4. Pinned base has 5,030 chunks/19 docs and no ND-156, so this output is only a candidate extension.
+- The old Article 29 witness is invalid for the new family. Exact split/protected-scope registry proof is still absent; keep both questions pending. Parser/splitter tests were 26 passed at the initial checkpoint and 40 passed after adding appendix-only, relation-map, rejudge, and reconciliation coverage. A read-only parse of all 37 unified Markdown sources completed with 37/37 parsed, 0 exceptions, 0 duplicate chunk IDs, 10 documents with 3,579 appendix chunks total. It reports 34 existing preamble warnings; this audit did not modify or suppress them.

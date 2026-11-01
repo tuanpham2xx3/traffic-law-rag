@@ -42,6 +42,7 @@ RE_ARTICLE = re.compile(
     re.I,
 )
 RE_ARTICLE_NO = re.compile(rf"(?:{ARTICLE_WORD})\s+(\d+)", re.I)
+RE_APPENDIX = re.compile(r"^(?:#{1,6}\s*)?Ph\u1ee5 l\u1ee5c\s+([IVXLCDM]+|\d+)\b", re.I)
 
 RE_CHAPTER = re.compile(
     r"^(?:#\s+)?(?:Chương|Phần|ChÆ°Æ¡ng|Pháº§n|Chuong|Phan)\s+((?:[IVXLCDM]+|\d+)(?:\s+.*)?)$", re.I
@@ -58,10 +59,11 @@ PARAGRAPH_WORD_LIMIT = 350
 @dataclass
 class ArticleSegment:
     article_heading: str
-    article_no: str
+    article_no: str | None
     chapter: str | None
     section: str | None
     blocks: list[BodyBlock] = field(default_factory=list)
+    appendix: str | None = None
 
 
 def _word_count(text: str) -> int:
@@ -92,6 +94,7 @@ def _enrich(meta: dict[str, Any], path: ArticlePath, text: str) -> str:
         path.chapter,
         path.section,
         path.article,
+        path.appendix,
         path.clause and f"Khoản {path.clause}",
         path.point and f"Điểm {path.point}",
         path.table,
@@ -106,13 +109,20 @@ def _chunk_id(doc_id: str, path: ArticlePath, ordinal: int) -> str:
     if path.article:
         article_no = re.search(r"\d+", path.article)
         parts.append(f"dieu_{article_no.group(0) if article_no else _ascii_slug(path.article)}")
+    elif path.appendix:
+        appendix_no = re.search(
+            r"(?:ph\u1ee5\s+l\u1ee5c\s+)?([IVXLCDM]+|\d+)", path.appendix, re.I
+        )
+        parts.append(
+            f"phu_luc_{appendix_no.group(1).lower() if appendix_no else _ascii_slug(path.appendix)}"
+        )
     if path.clause:
         parts.append(f"khoan_{_ascii_slug(path.clause)}")
     if path.point:
         parts.append(f"diem_{_ascii_slug(path.point)}")
     if path.table:
         parts.append(_ascii_slug(path.table))
-    if not any([path.article, path.clause, path.point, path.table]):
+    if not any([path.article, path.appendix, path.clause, path.point, path.table]):
         parts.append("section_or_paragraph")
     parts.append(f"{ordinal:04d}")
     return "::".join(parts)
@@ -214,6 +224,10 @@ def _chunks_for_article(
     source_md: Path,
     start_ordinal: int,
 ) -> tuple[list[Chunk], int]:
+    if segment.appendix:
+        return _chunks_for_appendix(
+            segment, meta=meta, source_md=source_md, start_ordinal=start_ordinal
+        )
     chunks: list[Chunk] = []
     ordinal = start_ordinal
     heading_chain = [h for h in [segment.chapter, segment.section, segment.article_heading] if h]
@@ -270,6 +284,86 @@ def _chunks_for_article(
     return chunks, ordinal
 
 
+def _chunks_for_appendix(
+    segment: ArticleSegment,
+    *,
+    meta: dict[str, Any],
+    source_md: Path,
+    start_ordinal: int,
+) -> tuple[list[Chunk], int]:
+    """Keep appendix blocks under their own source family and page span."""
+    chunks: list[Chunk] = []
+    ordinal = start_ordinal
+    appendix_path = ArticlePath(
+        chapter=segment.chapter,
+        section=segment.section,
+        appendix=segment.appendix,
+    )
+    heading_chain = [
+        value for value in (segment.chapter, segment.section, segment.article_heading)
+        if value
+    ]
+    if segment.blocks:
+        title_lines = _block_text(segment.blocks[0]).splitlines()[1:]
+        heading_chain.extend(title_lines[:2])
+    else:
+        title_lines = []
+
+    pending_note_heading: BodyBlock | None = None
+    for index, block in enumerate(segment.blocks):
+        text = _block_text(block).strip()
+        path = ArticlePath(**appendix_path.as_dict())
+        if index == 0:
+            level = "appendix_header"
+            output_text = text
+        elif re.match(r"^Ghi\s+chú\s*:\s*$", text.splitlines()[0], re.I):
+            pending_note_heading = block
+            continue
+        else:
+            first = text.splitlines()[0].strip() if text else ""
+            if pending_note_heading and RE_CLAUSE.match(first):
+                output_text = _join_blocks([pending_note_heading, block])
+                level = "appendix_note"
+            else:
+                output_text = text
+                if any(line.lstrip().startswith("|") for line in text.splitlines()):
+                    level = "table"
+                    path.table = _table_name(text) or (title_lines[0] if title_lines else "Appendix table")
+                else:
+                    level = "appendix"
+        chunks.append(
+            _make_chunk(
+                meta=meta,
+                source_md=source_md,
+                path=path,
+                heading_chain=heading_chain,
+                level=level,
+                text=output_text,
+                ordinal=ordinal,
+                page_start=block.page_start,
+                page_end=block.page_end,
+            )
+        )
+        ordinal += 1
+
+    if pending_note_heading:
+        chunks.append(
+            _make_chunk(
+                meta=meta,
+                source_md=source_md,
+                path=ArticlePath(**appendix_path.as_dict()),
+                heading_chain=heading_chain,
+                level="appendix_note_heading",
+                text=_block_text(pending_note_heading),
+                ordinal=ordinal,
+                page_start=pending_note_heading.page_start,
+                page_end=pending_note_heading.page_end,
+            )
+        )
+        ordinal += 1
+    return chunks, ordinal
+
+
 def chunk_markdown_file(path: Path, *, repo_root: Path | None = None) -> tuple[list[Chunk], list[str], int]:
     parsed = parse_markdown_file(path)
     blocks = body_blocks_with_pages(parsed.body)
@@ -284,12 +378,27 @@ def chunk_markdown_file(path: Path, *, repo_root: Path | None = None) -> tuple[l
         chapter_match = RE_CHAPTER.match(first)
         section_match = RE_SECTION.match(first)
         article_match = RE_ARTICLE.match(first)
+        appendix_match = RE_APPENDIX.match(first)
         if chapter_match and not RE_CHAPTER_REFERENCE.match(first):
             chapter = first.lstrip("# ").strip()
             section = None
             continue
         if section_match:
             section = first.lstrip("# ").strip()
+            continue
+        if appendix_match:
+            if current is not None:
+                segments.append(current)
+            appendix_heading = first.lstrip("# ").strip()
+            appendix_number = appendix_match.group(1).upper()
+            current = ArticleSegment(
+                article_heading=appendix_heading,
+                article_no=None,
+                chapter=chapter,
+                section=section,
+                blocks=[block],
+                appendix=f"Phụ lục {appendix_number}",
+            )
             continue
         if article_match:
             if current is not None:
@@ -344,9 +453,10 @@ def chunk_markdown_file(path: Path, *, repo_root: Path | None = None) -> tuple[l
     for segment in segments:
         article_chunks, ordinal = _chunks_for_article(segment, meta=parsed.metadata, source_md=source_for_chunk, start_ordinal=ordinal)
         chunks.extend(article_chunks)
+    article_count = sum(segment.article_no is not None for segment in segments)
     if not segments:
         warnings.append(f"{path}:no_articles_found")
-    return chunks, warnings, len(segments)
+    return chunks, warnings, article_count
 
 
 def write_jsonl(path: Path, chunks: list[Chunk]) -> None:

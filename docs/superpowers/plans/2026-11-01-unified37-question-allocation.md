@@ -218,3 +218,13 @@ PASS khi mọi100 hàng có disposition được kiểm và derivative chỉ gi�
 5. Combine 200/40/40 only after label, quote, pair384, exact split, family/component, and protected-scope gates pass; then run baseline and learning curve.
 
 Status remains `PENDING_NOT_TRAIN_READY`. No corpus/production changes. The corrupted-encoding tail has been replaced by this UTF-8 checkpoint.
+
+## Follow-up checkpoint — ND-156 appendix family parser — 2026-11-01
+
+- Đã sửa `traffic_corpus/chunking/splitter.py`: gặp heading `Phụ lục I–VI`, splitter đóng article đang mở, đặt family riêng, giữ table/page blocks, và gắn “Ghi chú:” vào từng note chunk. Test hồi quy chứng minh Điều 29 không còn chứa nội dung phụ lục.
+- Candidate riêng `reports/unified37-nd156-appendix-family-v1/`: 221 chunks (29 điều và 6 appendix families); 9/43/11/12/2/16 chunks lần lượt cho Phụ lục I–VI. Hai quote Ghi chú 1/2 khớp duy nhất với `ND-156-2024::phu_luc_i::0135` và `::0136`, physical PDF page 17 / printed page 4.
+- Base corpus được pin ở `C:/PROJECT/GP-corpus-clean-v2/data/laws/workspace_v2/build/base/corpus_v1_chunks.jsonl`: 5,030 chunks/19 docs, chưa có ND-156; không có runtime/base mutation. Candidate này chưa phải runtime index.
+- Còn một warning preamble ở trang 1 của văn bản; nội dung đầu văn bản được giữ thành chunk, không bị xóa. Kiểm tra `tests/test_chunking_unit.py` + `tests/test_phase10_traffic_splitter.py`: 26 passed.
+- Split/protected-scope chưa được chứng minh cho family mới. Hai câu vẫn pending; không dùng witness Điều 29 cũ, không sửa source question, không admission.
+- Bước kế: tạo relation/component và exact split/protected witnesses cho family/chunks mới từ registries đã pin. Nếu witness không tạo được, giữ hai câu pending. Chỉ sau đó mới xem xét đưa candidate corpus vào một edition mới của runtime; không đụng base corpus hiện hành.
+- Kiểm tra hồi quy mở rộng: `py -3.12 -m pytest tests/test_chunking_unit.py tests/test_phase10_traffic_splitter.py tests/test_question_pool_train_v1_relation_map.py tests/test_build_question_pool_unit_rejudge_v1.py tests/test_reconcile_question_pool_166.py -q` → 40 passed. Read-only parse toàn bộ `data/laws/unified37/v1/sources/markdown` → 37/37 tài liệu parse, 0 exception, 0 duplicate chunk ID; 10 tài liệu có 3,579 chunk phụ lục. Có 34 warning preamble, được giữ nguyên; lần audit này không sửa/xóa warning hay nội dung.
