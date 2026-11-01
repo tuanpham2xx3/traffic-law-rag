@@ -1,0 +1,24 @@
+{
+  "schema": "question-pool-train-v1-fast-lane-summary-v1",
+  "status": "PENDING",
+  "scope_body_count": 120,
+  "verified_body_count": 0,
+  "progress_percent": 0.0,
+  "state_counts": {
+    "pending": 120
+  },
+  "batch_size": 10,
+  "batch_count": 12,
+  "checkpoint_targets": [
+    20,
+    60,
+    120
+  ],
+  "throughput_gate_after_verified": 20,
+  "minimum_throughput_bodies_per_hour": 15,
+  "progress_denominator": "verified_body_count / 120 fast-lane substantive bodies",
+  "provider_calls": 0,
+  "train_ready": false,
+  "source_queue": "reports/question-pool-source-universe-reconciliation-v1/train-candidate-review-queue-v1.jsonl",
+  "source_queue_sha256": "54818926206f79b2d8ce1e3c19ae04bde70c0522b42886e2ff7253fb5c0ebc80"
+}
