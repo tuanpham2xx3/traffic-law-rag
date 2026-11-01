@@ -7,6 +7,7 @@ from tools.eval.question_pool_train_v1_baseline import (
     compute_ranking_metrics,
     decompose_ranking_failures,
     validate_eval_role,
+    build_selection_contract,
 )
 
 
@@ -66,3 +67,19 @@ def test_only_validation_role_can_be_used_for_model_selection() -> None:
     assert validate_eval_role("validation") == "validation"
     with pytest.raises(BaselineGateError, match="unsupported_eval_role"):
         validate_eval_role("train")
+
+
+@pytest.mark.parametrize("baseline,expected_gate", [
+    (0.9815, "STOP_NOT_MET_VALIDATION_HEADROOM"),
+    (0.98, "PASS_SELECTION_TARGET_FEASIBILITY"),
+    (0.8, "PASS_SELECTION_TARGET_FEASIBILITY"),
+])
+def test_selection_contract_detects_unreachable_target_without_lowering_it(baseline, expected_gate):
+    contract = build_selection_contract({
+        "conditional_reranking_top10": {"ndcg": baseline, "recall": 1.0},
+        "candidate_retrieval": {"20": {"recall": 1.0}},
+        "case_count": 40, "scope": "source-relative", "baseline_model_sha256": "a" * 64,
+    })
+    assert contract["feasibility_gate"] == expected_gate
+    assert contract["minimum_absolute_improvement"] == 0.02
+    assert contract["minimum_candidate_value"] == pytest.approx(baseline + 0.02)

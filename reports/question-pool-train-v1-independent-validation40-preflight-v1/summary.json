@@ -1,0 +1,34 @@
+{
+  "gate": "PASS_INDEPENDENT_VALIDATION40_PREFLIGHT",
+  "case_count": 40,
+  "relation_component_count": 40,
+  "document_count": 8,
+  "minimum_case_count": 40,
+  "minimum_document_count": 8,
+  "candidate_pools_frozen": true,
+  "gold_test_contents_opened": false,
+  "provider_calls": 0,
+  "candidate_count": 2000,
+  "runtime_pair_token_max": 149,
+  "runtime_quote_visible_count": 40,
+  "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+  "document_distribution": {
+    "LAW-DUONGBO-2024": 20,
+    "LAW-TTATGTDB-2024": 12,
+    "ND-165-2024": 1,
+    "ND-166-2024": 3,
+    "TT-11-2024-BGTVT": 1,
+    "TT-40-2025-BXD": 1,
+    "TT-47-2024-BGTVT": 1,
+    "ND-238-2026": 1
+  },
+  "source_independence": "Pinned source-relation closure recomputed; old model-v2 all-candidate train/validation exposure and protected/prior evaluation/current train components excluded",
+  "limits": [
+    "40 direct single-intent cases; not a full-domain or conversational benchmark",
+    "One verified positive per case; unjudged alternatives are unlabeled",
+    "No whole-PDF fidelity recertification or current-law validity certification"
+  ],
+  "reviewer": "Codex /root",
+  "test_contents_opened": false,
+  "train_promoted": false
+}

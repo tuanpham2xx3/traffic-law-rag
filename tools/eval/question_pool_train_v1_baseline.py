@@ -152,12 +152,16 @@ def decompose_ranking_failures(
 def build_selection_contract(summary: dict[str, Any]) -> dict[str, Any]:
     baseline = summary["conditional_reranking_top10"]
     minimum_delta = 0.02
+    target = baseline["ndcg"] + minimum_delta
     return {
         "schema": "question-pool-train-v1-model-selection-contract-v1",
         "primary_metric": "validation conditional reranker nDCG@10",
         "baseline_value": baseline["ndcg"],
         "minimum_absolute_improvement": minimum_delta,
-        "minimum_candidate_value": baseline["ndcg"] + minimum_delta,
+        "minimum_candidate_value": target,
+        "metric_maximum": 1.0,
+        "feasibility_gate": "STOP_NOT_MET_VALIDATION_HEADROOM" if target > 1.0 else "PASS_SELECTION_TARGET_FEASIBILITY",
+        "candidate_selection_allowed": target <= 1.0,
         "non_regression_gates": {
             "candidate_recall_at_20": summary["candidate_retrieval"]["20"]["recall"],
             "reranked_recall_at_10": baseline["recall"],

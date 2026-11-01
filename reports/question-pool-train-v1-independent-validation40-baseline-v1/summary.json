@@ -1,0 +1,70 @@
+{
+  "baseline_model_sha256": "6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052",
+  "baseline_tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+  "candidate_retrieval": {
+    "10": {
+      "denominator": 40,
+      "hits": 40,
+      "mrr": 0.8574999999999999,
+      "ndcg": 0.8921693397129433,
+      "recall": 1.0,
+      "retrieval_misses": 0
+    },
+    "20": {
+      "denominator": 40,
+      "hits": 40,
+      "mrr": 0.8574999999999999,
+      "ndcg": 0.8921693397129433,
+      "recall": 1.0,
+      "retrieval_misses": 0
+    },
+    "50": {
+      "denominator": 40,
+      "hits": 40,
+      "mrr": 0.8574999999999999,
+      "ndcg": 0.8921693397129433,
+      "recall": 1.0,
+      "retrieval_misses": 0
+    }
+  },
+  "case_count": 40,
+  "conditional_reranking_denominator": 40,
+  "conditional_reranking_top10": {
+    "denominator": 40,
+    "hits": 40,
+    "mrr": 0.975,
+    "ndcg": 0.9815464876785729,
+    "recall": 1.0,
+    "retrieval_misses": 0
+  },
+  "end_to_end_latency_p50_ms": 1884.1896000085399,
+  "end_to_end_latency_p95_ms": 2988.652500003809,
+  "end_to_end_top10": {
+    "denominator": 40,
+    "hits": 40,
+    "mrr": 0.975,
+    "ndcg": 0.9815464876785729,
+    "recall": 1.0,
+    "retrieval_misses": 0
+  },
+  "eval_role": "validation",
+  "failure_decomposition": {
+    "reranker_misses_after_retrieval": [],
+    "retrieval_misses": [],
+    "topk_regressions": []
+  },
+  "legal_validity_certified": false,
+  "provider_calls": 0,
+  "reranker_applied_cases": 40,
+  "reranker_fallback_cases": 0,
+  "reranker_latency_p50_ms": 1748.4904999873834,
+  "reranker_latency_p95_ms": 2605.5718999996316,
+  "retrieval_misses_at_50": [],
+  "retriever": "bm25_safe_router",
+  "rss_sampling": "process RSS sampled every 25 ms during evaluation; high-water sample, not system-wide RAM",
+  "sampled_peak_rss_mb": 657.1484375,
+  "schema": "question-pool-train-v1-validation-reranker-baseline-v1",
+  "scope": "source-relative pinned validation only; no test data; candidate and conditional reranking metrics are separated",
+  "sealed_test_gold_contents_opened": false,
+  "unique_relevant_chunk_count": 40
+}

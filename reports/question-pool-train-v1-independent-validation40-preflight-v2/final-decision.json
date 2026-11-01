@@ -1,0 +1,50 @@
+{
+  "schema": "independent-validation40-final-decision-v2",
+  "requested_trial": "40 simple independent source-relative validation questions",
+  "trial_gate": "PASS_INDEPENDENT_VALIDATION40_PREFLIGHT",
+  "model_improvement_gate": "STOP_NOT_MET_VALIDATION_HEADROOM",
+  "cases": 40,
+  "relation_components": 40,
+  "canonical_documents": 8,
+  "candidate_pairs_frozen": 2000,
+  "runtime_quotes_visible": 40,
+  "runtime_pair_token_max": 149,
+  "runtime_pair_token_limit": 384,
+  "baseline_ndcg_at_10": 0.9815464876785729,
+  "locked_minimum_absolute_improvement": 0.02,
+  "required_candidate_ndcg_at_10": 1.001546487678573,
+  "maximum_ndcg": 1.0,
+  "new_training_run_started": false,
+  "new_model_selected": false,
+  "production_changed": false,
+  "provider_calls": 0,
+  "gold_test_contents_opened": false,
+  "reviewers": ["Codex /root", "Codex /root/review_validation40"],
+  "independent_review": {
+    "scope": "40 query/fact/source records and integrity scripts",
+    "important_finding": "case04 broad handover-conditions query exceeded fact scope",
+    "resolution": "narrowed query in immutable derivative v2; source bytes unchanged",
+    "additional_hardening": "provider_calls must be exact integer zero; boolean false rejected",
+    "remaining_scope_limits": "direct single-intent only; 32/40 cases from two laws; one judged positive each"
+  },
+  "verification": {
+    "command": "py -3.12 -m pytest tests/test_question_pool_train_v1_independent_validation.py tests/test_question_pool_train_v1_baseline.py tests/test_question_pool_train_v1_dataset.py -q",
+    "passed": 36,
+    "failed": 0,
+    "output_hashes_rechecked": 18,
+    "immutable_editions_rechecked": 6,
+    "python_compileall": "PASS"
+  },
+  "code_sha256": {
+    "tools/data/build_independent_validation40.py": "0d0b6db520561643fe3af3c616982bdefcfd1502adc231d0b1f006abe7d4c33e",
+    "tools/data/question_pool_train_v1_independent_validation.py": "76a99d6882d71140ae250588b4b9de382d59b6849768cadd57cf1f51d9a9a874",
+    "tools/eval/question_pool_train_v1_baseline.py": "753f539f9cde51b08a593e480cfeadd9c9632f36343d13500bb504305769c125",
+    "tools/eval/verify_independent_validation40.py": "10b29a60ce0c3acaf840af7a21571bf9b2701679b7a90d5edbaedbff302e62b7"
+  },
+  "artifact_sha256": {
+    "case_v2_manifest": "b1c63b4c8685c3915fca524a50e434f281b9bac5376f07613cda13a87887637b",
+    "baseline_v2_manifest": "90c88dc6b909fc8e03cee51c9563abad182c562c73a66c43bd3e5918402c88fa",
+    "result_markdown": "aa9807c330034ea7e5d13ef55b957b30bdb88871df0b83d4d7cf63cd4bbb0651"
+  },
+  "next_locked_action": "Keep the current model. Retain validation40 as an independent easy-regression anchor; any future improvement-selection experiment requires a prospective harder protocol and feasible target frozen before new candidate scores. Never train on validation40 or lower the locked delta after seeing results."
+}
