@@ -1,0 +1,134 @@
+{
+  "current_controller_count": 0,
+  "entries": [
+    {
+      "artifact_path": "reports/question-pool-coverage-receipt-ledger-v1/units.silver.jsonl",
+      "artifact_sha256": "0d007ff2d3660ed9846b431ec35dc4e887aa479ad860496579bc431fdf3d3b16",
+      "reason": "Parent ledger613; never rewrite in this migration.",
+      "role": "immutable_parent",
+      "status": "IMMUTABLE_PARENT"
+    },
+    {
+      "artifact_path": "reports/question-pool-label-token-split-v72/combined-decisions-v72.jsonl",
+      "artifact_sha256": "f88cb02a56b0d4a9b0bfd3261e7f9de607e4d171e35399202ce9e802d1528928",
+      "reason": "Current V72 decision parent; active row count remains 66 in its own controller.",
+      "role": "immutable_parent",
+      "status": "IMMUTABLE_PARENT"
+    },
+    {
+      "artifact_path": "reports/unified37-merged100-v3/questions.jsonl",
+      "artifact_sha256": "e0f007fa33a669a59bc3d73710051b3365ecdf63c97df1404bc9d757d87fd095",
+      "reason": "Pinned 100 parent rows; do not overwrite.",
+      "role": "immutable_parent",
+      "status": "IMMUTABLE_PARENT"
+    },
+    {
+      "artifact_path": "reports/unified37-question-reconciliation-166-v5/summary.json",
+      "artifact_sha256": "d66cb8657e877ea3f9296bf7aae0127e7c79b19425f00a8885c5d3c78f448323",
+      "reason": "Prior summary is superseded; never count its pass flags.",
+      "role": "legacy_report",
+      "status": "INVALIDATED_DO_NOT_USE"
+    },
+    {
+      "artifact_path": "reports/unified37-question-reconciliation-166-v6/summary.json",
+      "artifact_sha256": "e22fd0d035fa64acf4a64447895b66d28ba6488ef721b7dc664c333823dd3d93",
+      "reason": "Prior summary is superseded; never count its pass flags.",
+      "role": "legacy_report",
+      "status": "INVALIDATED_DO_NOT_USE"
+    },
+    {
+      "artifact_path": "reports/unified37-question-reconciliation-166-v7/merged100-bounded-unit-crosswalk.jsonl",
+      "artifact_sha256": "d64d32261838663ed1c0581f68aac3209e7846c3734158ca38e4106fd74cf41d",
+      "reason": "Read-only source/unit review input; not TRAIN admission.",
+      "role": "historical_review",
+      "status": "HISTORICAL"
+    },
+    {
+      "artifact_path": "reports/unified37-question-reconciliation-166-v7/question-status.jsonl",
+      "artifact_sha256": "2a482a60339f3a8302a23326e551891efcf392ca06d68e493fc34b564cfa20a9",
+      "reason": "Read-only status input; not a current controller.",
+      "role": "historical_review",
+      "status": "HISTORICAL"
+    },
+    {
+      "artifact_path": "reports/unified37-question-source-unit-proposals-v3/unit-proposals.jsonl",
+      "artifact_sha256": "c6d1cfd3d7ed736b497480905c8fb616c0a2cbede59579fb24beb9107fbb85ee",
+      "reason": "Source-supported proposals remain proposals until derivative unit gate.",
+      "role": "historical_proposals",
+      "status": "HISTORICAL"
+    },
+    {
+      "artifact_path": "reports/unified37-nd156-appendix-family-v1/candidate-corpus.jsonl",
+      "artifact_sha256": "f85a43c0f73c5dbedc91e76a0392362131fa9dacc24fc95351ba7b18ddf7b07d",
+      "reason": "Parser family correction candidate; old question labels require rejudge.",
+      "role": "historical_parser_candidate",
+      "status": "HISTORICAL"
+    },
+    {
+      "artifact_path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-wave24-train-admission-v2/split-decisions.json",
+      "artifact_sha256": "b298cc29624f44037b55321c46cf6da58b17a1ad4f3926de6d324351ddcda93c",
+      "reason": "Exact witness input; verify row tuple, not booleans alone.",
+      "role": "split_witness_parent",
+      "status": "IMMUTABLE_PARENT"
+    },
+    {
+      "artifact_path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-wave24-train-admission-v2/protected-scope-audit.json",
+      "artifact_sha256": "fe02effdea99d381f8c96bf55cdf5685c1d93a545c16d10a43020ab5fa871bd4",
+      "reason": "Protected-scope evidence input; absence of a family alone is not proof.",
+      "role": "protected_scope_parent",
+      "status": "IMMUTABLE_PARENT"
+    },
+    {
+      "artifact_path": "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-wave24-train-admission-v2/component-registry.json",
+      "artifact_sha256": "2d284900213124f2a63deb0ba9dcf3ca9a3042d190f75ca821bd0b3edd909cd2",
+      "reason": "Source-group/component metadata input.",
+      "role": "relation_component_parent",
+      "status": "IMMUTABLE_PARENT"
+    },
+    {
+      "artifact_path": "reports/question-pool-train-v1-relation-map-v2/gold-family-mappings.json",
+      "artifact_sha256": "a6ff0110ac2f8a64276d6d793df08a8b99d6e9398bc65fd815ce73ebc1a58d9f",
+      "reason": "Gold identity metadata only; Gold/test question text stays sealed.",
+      "role": "gold_family_registry",
+      "status": "IMMUTABLE_PARENT"
+    },
+    {
+      "artifact_path": "reports/question-pool-source-coverage-risk-closure-v1/source-block-ledger.jsonl",
+      "artifact_sha256": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+      "reason": "Gold/source-block identity metadata only.",
+      "role": "source_block_registry",
+      "status": "IMMUTABLE_PARENT"
+    },
+    {
+      "artifact_path": "data/laws/raw/LAW-TTATGTDB-2024_bundle/ND-156-2024.pdf",
+      "artifact_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+      "reason": "Page 17 image inspected for the Appendix I note; PDF hash pinned.",
+      "role": "source_pdf",
+      "status": "IMMUTABLE_PARENT"
+    },
+    {
+      "artifact_path": "data/laws/unified37/v1/sources/markdown/ND-156-2024.md",
+      "artifact_sha256": "449502bfaa28031464b94c8ead26b5b9485237919a4b337ec1a761629e2524a2",
+      "reason": "OCR/text source parent; parser family error does not change source bytes.",
+      "role": "source_markdown",
+      "status": "IMMUTABLE_PARENT"
+    },
+    {
+      "artifact_path": "data/laws/unified37/v1/sources/markdown/ND-67-2023.md",
+      "artifact_sha256": "4a599e5ee23a4d6d71b74ec435f2b1db1454a61778e34a373268044310817cde",
+      "reason": "OCR/text source parent for ND-67 source units.",
+      "role": "source_markdown",
+      "status": "IMMUTABLE_PARENT"
+    },
+    {
+      "artifact_path": "data/laws/unified37/v1/sources/markdown/ND-184-2025-PART1.md",
+      "artifact_sha256": "6b9b6ae22fb9a03ce55b05b9e3f9b77e923bcdc2064267a2d53e0c76490e7224",
+      "reason": "OCR/text source parent for amendment source units.",
+      "role": "source_markdown",
+      "status": "IMMUTABLE_PARENT"
+    }
+  ],
+  "provider_calls": 0,
+  "revision": "artifact-registry-v1",
+  "schema": "question-controller-artifact-registry-v1"
+}
