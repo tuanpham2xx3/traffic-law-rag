@@ -369,3 +369,11 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
 
 
 - Merge100 crosswalk v7 (2026-11-01): exact quote/chunk match is only source evidence, not full unit-scope evidence. Review each required fact against bounded-unit propositions; narrow multi-unit candidate sets to the relevant units and label exact/full, scoped subset, or union. Preserve inherited hashes as pass-through and separately pin the exact current question-row hash; hash raw UTF-8 fact/quote bytes using a clearly named field. Bind review receipts to the hash of the persisted full artifact bytes, not an in-memory subset. On Windows, hash after writing or force LF; keep hash-pinned report directories `-text`. V5/V6 artifacts are invalidated trial receipts; v7 is the current 100-row review. Root review confirmed 78 additional rows; all 100 have source quote checks, 96 unit mappings, 4 gap/family blockers, but zero TRAIN admissions and zero Silver mutations. Six V3 fact proposals are source-supported only, not current-law certified.
+
+
+## Durable checkpoint — question-pool lineage/evaluation (2026-11-01)
+
+- ND-156 Notes 1/2 are in Appendix I; physical PDF page 17 shows the notes and Article 29 ends on page 13. Never reuse the Article 29 family/chunk witness. Audit `reports/unified37-question-lineage-audit-v1/audit.json`: eligible138 has no exact Appendix-I family/chunk; absence of the new family from registries does not prove heldout safety. Keep the two rows pending runtime revision, exact split witness, and protected-scope binding.
+- Relation-map recognizes explicit `phu_luc_<Roman|Arabic numeral>` families, but this is identity parsing only; missing component decisions still fail closed. Regression test confirms no TRAIN admission.
+- Validation40 baseline nDCG@10=.9815464877; locked +.02 target becomes 1.0015464877, mathematically impossible. Preserve as regression; do not lower retrospectively. Independent test40 not found. Gold/test question text remains unopened.
+- Unit/candidate rejudge v1 reviewed 7 questions/27 candidates (7 full, 20 none; labels unchanged); 5 consolidated proposals map 6 facts; Silver 613 unchanged, admissions 0, provider calls 0.

@@ -1,0 +1,78 @@
+{
+  "decision": {
+    "current_law_certified": false,
+    "exact_appendix_i_split_witness": "NOT_FOUND",
+    "gold_test_question_text_opened": false,
+    "old_article29_witness_reuse": "INVALID",
+    "protected_scope": "NOT_CLEARED_FOR_NEW_FAMILY",
+    "provider_calls": 0,
+    "train_admitted": 0
+  },
+  "inputs_sha256": {
+    "data/laws/raw/LAW-TTATGTDB-2024_bundle/ND-156-2024.pdf": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+    "data/laws/unified37/v1/sources/markdown/ND-156-2024.md": "449502bfaa28031464b94c8ead26b5b9485237919a4b337ec1a761629e2524a2",
+    "reports/question-pool-source-coverage-risk-closure-v1/dataset-source-eligible138.jsonl": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "reports/question-pool-source-coverage-risk-closure-v1/source-block-ledger.jsonl": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "reports/question-pool-train-v1-split-v4/protected-scope-audit.json": "97b07d5ead8d9cb3b5e102dd5f704fd642e4f90d838f1fcaab4b6fa2e194a3ce",
+    "reports/question-pool-train-v1-split-v4/source-relation-closure.json": "13c4cbe3b1d6b3e9330fc8c0fd2b20057930c55d26391b4d1ab93441c8bbe698",
+    "reports/unified37-question-unit-rejudge-v1/source-family-rebindings.jsonl": "1040e5ee4476567ce1b349a43f0e670efd6e19cc3c6ed6fbe1181f29eb93ebb7"
+  },
+  "reason": "The frozen admission inventory has Article-family witnesses for ND-156 but no Appendix I canonical family/chunk. The old Article 29 witness cannot cover a newly rebound Appendix I chunk. Protected-family inventories do not explicitly contain ND-156; because the new family is absent, absence is not positive admission evidence. Build a versioned runtime chunk/family and regenerate exact split and protected-scope witnesses before reconsidering these rows.",
+  "registry_findings": {
+    "appendix_chunk_exact_matches": 0,
+    "appendix_family_exact_matches": 0,
+    "eligible138_row_count": 138,
+    "protected_gold_explicit_nd156_family_matches": 0,
+    "protected_gold_family_count": 283,
+    "relation_closure_contains_nd156_family": false,
+    "rows_in_same_document_group": 23,
+    "source_block_rows_for_document": 0
+  },
+  "review_date": "2026-11-01",
+  "reviewer": "Codex /root",
+  "schema": "question-pool-nd156-appendix-lineage-audit-v1",
+  "scope": {
+    "question_ids": [
+      "unified37-b02-a-030",
+      "unified37-b02-a-031"
+    ],
+    "target_canonical_family": "ND-156-2024::phu_luc_i",
+    "target_document_group": "source-doc-group::ND-156-2024"
+  },
+  "source_rebindings": [
+    {
+      "exact_split_witness_rechecked": false,
+      "new_canonical_family": "ND-156-2024::phu_luc_i",
+      "new_chunk_id": null,
+      "old_canonical_family": "ND-156-2024::dieu_29",
+      "old_positive_chunk_id": "ND-156-2024::dieu_29::khoan_1::0133",
+      "old_split_witness_invalidated_for_rebound_chunk": true,
+      "pdf_physical_page": 17,
+      "pdf_printed_page": 4,
+      "proposed_source_group_id": "source-doc-group::ND-156-2024",
+      "protected_scope_rechecked": false,
+      "question_id": "unified37-b02-a-030",
+      "source_image_visually_verified": true,
+      "source_locator": "Phụ lục I / bảng tiêu chí / Ghi chú 1",
+      "status": "SOURCE_FAMILY_CONFIRMED_RUNTIME_CHUNK_AND_SPLIT_WITNESS_PENDING",
+      "train_admitted": false
+    },
+    {
+      "exact_split_witness_rechecked": false,
+      "new_canonical_family": "ND-156-2024::phu_luc_i",
+      "new_chunk_id": null,
+      "old_canonical_family": "ND-156-2024::dieu_29",
+      "old_positive_chunk_id": "ND-156-2024::dieu_29::khoan_2::0134",
+      "old_split_witness_invalidated_for_rebound_chunk": true,
+      "pdf_physical_page": 17,
+      "pdf_printed_page": 4,
+      "proposed_source_group_id": "source-doc-group::ND-156-2024",
+      "protected_scope_rechecked": false,
+      "question_id": "unified37-b02-a-031",
+      "source_image_visually_verified": true,
+      "source_locator": "Phụ lục I / bảng tiêu chí / Ghi chú 2",
+      "status": "SOURCE_FAMILY_CONFIRMED_RUNTIME_CHUNK_AND_SPLIT_WITNESS_PENDING",
+      "train_admitted": false
+    }
+  ]
+}

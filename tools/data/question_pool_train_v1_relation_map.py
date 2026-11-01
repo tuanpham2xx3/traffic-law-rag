@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 from typing import Iterable
@@ -22,16 +23,24 @@ def _doc_alias(value: str) -> str:
     return value
 
 
+def _is_family_token(value: str) -> bool:
+    # Article families retain the historical prefix rule. Appendix families
+    # use an explicit Roman or Arabic numeral and reject arbitrary suffixes.
+    return value.startswith("dieu_") or re.fullmatch(
+        r"phu_luc_(?:[0-9]+|[ivxlcdm]+)", value, flags=re.IGNORECASE
+    ) is not None
+
+
 def _family_from_chunk_id(chunk_id: str) -> tuple[str, str] | None:
     parts = chunk_id.split("::")
-    if len(parts) < 2 or not parts[1].startswith("dieu_"):
+    if len(parts) < 2 or not _is_family_token(parts[1]):
         return None
     return _doc_alias(parts[0]), parts[1]
 
 
 def _family_parts(family: str) -> tuple[str, str] | None:
     parts = family.split("::")
-    if len(parts) != 2 or not parts[1].startswith("dieu_"):
+    if len(parts) != 2 or not _is_family_token(parts[1]):
         return None
     return _doc_alias(parts[0]), parts[1]
 

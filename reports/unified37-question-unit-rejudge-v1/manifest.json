@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "ND-156-2024-physical-page-13.png": "9cc062dd805e3191c735c1d9b1decaef4ad546b49a384b14b09b6d77e604588f",
+    "ND-156-2024-physical-page-14.png": "ddfc0c1908a8dc8e4c8efce0777a8f8e06fab85ef525ace57c942c4ab21d99f2",
+    "ND-156-2024-physical-page-17.png": "23607526a82ad0d7526602a0ae7a7f9088dffca6cd5c28df915d583016d40614",
+    "bounded-unit-revision-proposals.jsonl": "5fbaae5f4acfcdafd4214e963e089eef54e12f8a8b867019b672a1f225f26fa9",
+    "candidate-label-rejudgments.jsonl": "64469203ee4236e4ddd5e290206a05dacb38d86f4875bf5563347e15db7b892c",
+    "question-fact-mapping-rejudgments.jsonl": "a2752d003fe361fd04578ca49e30e4d652614bb8a9fd6197a8a2aaf5793a8afc",
+    "source-family-rebindings.jsonl": "1040e5ee4476567ce1b349a43f0e670efd6e19cc3c6ed6fbe1181f29eb93ebb7",
+    "summary.json": "ac661cde345f8ce8c220ba0445648db94c5a3b41d58fa603b48ac3720ba0a106"
+  },
+  "counts": {
+    "candidate_labels_rejudged": 27,
+    "question_fact_mapping_rows": 6,
+    "questions_rejudged": 7,
+    "source_family_rebindings": 2,
+    "source_unit_revision_proposals": 5
+  },
+  "gate": "PASS_SOURCE_AND_CANDIDATE_REJUDGE_PENDING_LEDGER_SPLIT_ADMISSION",
+  "gold_test_opened": false,
+  "inputs": {
+    "data/laws/raw/LAW-TTATGTDB-2024_bundle/ND-156-2024.pdf": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+    "data/laws/unified37/v1/sources/markdown/ND-156-2024.md": "449502bfaa28031464b94c8ead26b5b9485237919a4b337ec1a761629e2524a2",
+    "data/laws/unified37/v1/sources/markdown/ND-218-2026-PART1.md": "c24052dfac136da745280ee085ad7b88d815033d2510bba2348d4ae88fdb3b48",
+    "data/laws/unified37/v1/sources/markdown/ND-67-2023.md": "4a599e5ee23a4d6d71b74ec435f2b1db1454a61778e34a373268044310817cde",
+    "reports/question-pool-coverage-receipt-ledger-v1/units.silver.jsonl": "0d007ff2d3660ed9846b431ec35dc4e887aa479ad860496579bc431fdf3d3b16",
+    "reports/question-pool-coverage-stage-v1/question-fact-unit-mapping.jsonl": "0fbfebba59502561c37e3108761b8c98d445148b1395ac8a1a2fcaf6d5c27263",
+    "reports/question-pool-label-token-split-v72/combined-decisions-v72.jsonl": "f88cb02a56b0d4a9b0bfd3261e7f9de607e4d171e35399202ce9e802d1528928",
+    "reports/question-pool-label-token-split-v72/proofs/1c974e4d8978f09b5609f996.json": "40dcb393db7bb292e4a92c5635b32fca254f1419bec8261f04ff42ffb1a64ca4",
+    "reports/question-pool-label-token-split-v72/proofs/7cb88e1a95e51b311155adeb.json": "9d62bf8c18bf87a20b3fe8910641e7a460fbd3d2f2875f14c91f6b76dd17ceb2",
+    "reports/question-pool-label-token-split-v72/proofs/cb27c2d80424e73d7f9c24ff.json": "04ca4c548b527f0ff714affc80fc7c2b38e849816848422aa1788d3c0ccd6386",
+    "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-wave24-train-admission-v2/train.jsonl": "f8011dad3e7ed866b4bbe855f4f037e549cfb6509bdd6aa5a4e9b576ac2a037d",
+    "reports/unified37-merged100-v3/manifest.json": "69478c56bb1e257cbfedd423a4fc2670d2680935d99f748c011832d79de88f9f",
+    "reports/unified37-merged100-v3/questions.jsonl": "e0f007fa33a669a59bc3d73710051b3365ecdf63c97df1404bc9d757d87fd095",
+    "reports/unified37-question-reconciliation-166-v7/manifest.json": "342242abe088f065e8a7cf5e40a72f22aff5ff7a60eb3fc6ebe5df8ca85eade0",
+    "reports/unified37-question-source-unit-proposals-v3/manifest.json": "0fe4900096b72171f23bcc037cd797c5a0ee68cae37630abd2ddc30b41308589",
+    "reports/unified37-question-source-unit-proposals-v3/unit-proposals.jsonl": "c6d1cfd3d7ed736b497480905c8fb616c0a2cbede59579fb24beb9107fbb85ee"
+  },
+  "provider_calls": 0,
+  "schema": "question-pool-unit-rejudge-manifest-v1",
+  "silver_ledger_mutated": false,
+  "train_admissions": 0
+}

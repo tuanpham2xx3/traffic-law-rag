@@ -1,6 +1,11 @@
 import json
 
-from tools.data.question_pool_train_v1_relation_map import build_relation_map, verify_output
+from tools.data.question_pool_train_v1_relation_map import (
+    _family_from_chunk_id,
+    _family_parts,
+    build_relation_map,
+    verify_output,
+)
 from tools.data.question_pool_train_v1_rebind import sha256_bytes
 
 
@@ -25,6 +30,34 @@ def test_gold_chunk_without_chunk_decision_maps_through_verified_source_family()
     assert result["summary"]["candidate_gold_component_overlap_count"] == 0
     assert result["summary"]["admission_gate"] == "NOT_AN_ADMISSION_GATE"
     assert result["gold_mappings"][0]["family_map_status"] == "verified_family_fallback"
+
+
+def test_appendix_family_identity_is_supported_without_admitting_train():
+    family = "ND-156-2024::phu_luc_i"
+    chunk_id = family + "::bang_1::ghi_chu_1::0001"
+
+    assert _family_from_chunk_id(chunk_id) == ("ND-156-2024", "phu_luc_i")
+    assert _family_parts(family) == ("ND-156-2024", "phu_luc_i")
+    assert _family_from_chunk_id("ND-156-2024-P1::phu_luc_2::0001") == (
+        "ND-156-2024", "phu_luc_2"
+    )
+    assert _family_from_chunk_id("ND-156-2024::random_family::0001") is None
+
+    result = build_relation_map(
+        gold_rows=[],
+        base_chunks={},
+        candidate_families={family},
+        family_decisions={},
+        relation_edges=[],
+    )
+    assert result["candidate_mappings"] == [{
+        "canonical_family": family,
+        "relation_component_id": None,
+        "family_disposition": None,
+        "train_admitted_by_relation_artifact": False,
+    }]
+    assert result["summary"]["mapping_gate"] == "STOP_NOT_MET_FAMILY_MAP"
+    assert result["summary"]["train_admitted"] == 0
 
 
 def test_gold_source_family_must_match_chunk_document_and_article():

@@ -191,14 +191,30 @@ PASS khi mọi100 hàng có disposition được kiểm và derivative chỉ gi�
 - Continue with independent unit-scope review and a new bounded-ledger derivative; the original 613-unit ledger remains unchanged. Keep the two Appendix I questions blocked for source image and parser-family repair.
 
 
-## Checkpoint: merged100 source-unit crosswalk closure ? 2026-11-01
+## Checkpoint: merged100 source-unit crosswalk closure — 2026-11-01
 
-Revision hi?n h?nh: `reports/unified37-question-reconciliation-166-v7/` (hash-pinned). Root Codex ?? r? th?m 78/78 c?u ngo?i review22: quote ngu?n kh?p tr?c ti?p trong source revision v? positive passage; 65 ?nh x? m?t unit, 8 c?n union nhi?u unit, 5 l? scoped subset. T?ng merged100 c? 100/100 crosswalk ?? review; 96 c? mapping unit ngu?n h? tr?, 4 v?n l? gap/family issue t? review22. Kh?ng s?a question/source, kh?ng append Silver, kh?ng admit TRAIN, provider calls=0, Gold/test v?n ??ng.
+- Current crosswalk: `reports/unified37-question-reconciliation-166-v7/`; 100/100 rows reviewed, 96 mapped to source units, 4 gap/family blockers. Of the 78 newly reviewed rows, 65 map to one unit, 8 need a union, 5 are scoped subsets. No question/source edits and no TRAIN admission.
+- Six V3 proposals have exact source-quote checks after page-marker removal and whitespace normalization. V5/V6 are invalidated; V7 is current. Original Silver ledger of 613 rows remains unchanged.
 
-S?u proposal fact v3 ???c root ??i chi?u l?i v?i clause ngu?n: 6/6 ???c source-relative support x?c nh?n; v?n l? proposal, ch?a nh?p ledger ho?c rejudge. V5 b? invalidated v? review hash ch? bao 78 d?ng v? digest field d?ng semantics kh?ng th?ng nh?t; V6 b? invalidated v? LF?CRLF l?m persisted-byte hash l?ch. Gi? c? hai nguy?n tr?ng l?m receipts; ch? d?ng V7.
+## Checkpoint: unit/candidate rejudge and Appendix I lineage — 2026-11-01
 
-Ki?m tra: `py -3.12 -m pytest tests/test_build_merge100_crosswalk_v7.py tests/test_reconcile_question_pool_166.py -q` ? 6 passed; `build_question_pool_unit_revisions --verify` ? 6 proposals, 0 admission; `build_merge100_crosswalk_v7 --verify` ? 100 reviewed, 78 new, 0 admission; reconciliation v2 v?n `PENDING_NOT_TRAIN_READY`.
+- Derivative: `reports/unified37-question-unit-rejudge-v1/`; verify with `py -3.12 -m tools.data.build_question_pool_unit_rejudge_v1 --verify`. Rejudged 7 questions and 27 candidates: 7 full, 20 none, 0 partial, 0 uncertain; no old label changed, no query/fact/positive edit, no ledger append, no admission. Six fact mappings are consolidated into 5 proposals so the two facts in `authoring-v3-12` do not create duplicate bounded units.
+- PDF images confirm `unified37-b02-a-030` and `...031` are Notes 1 and 2 in Appendix I; Article 29 ends on physical page 13.
+- Lineage audit: `reports/unified37-question-lineage-audit-v1/audit.json`. Eligible138 has 0 exact Appendix-I family/chunks; 23 rows share the document group but are not witnesses for the new family. Source-block ledger and relation closure have no explicit ND-156 entry; protected audit has 283 families but no explicit ND-156 family. Since the new family is absent, this does not prove no heldout relation and does not admit TRAIN. Keep both questions pending a runtime chunk/family revision, exact split witness, and protected-scope binding; do not call this leakage.
+- Relation-map now recognizes `phu_luc_<Roman|Arabic numeral>` families, but this only fixes identity parsing; missing component decision still returns `STOP_NOT_MET_FAMILY_MAP`, `train_admitted=0`. Tests: relation-map 5 passed; rejudge + reconciliation 8 passed. Graphify incremental update completed; it warned that 9 SQL files lack `tree_sitter_sql` and one C++ header in `.venv-cloak-test` was partly extracted; unrelated to dataset gates.
+- Gold/test question text unopened; provider calls 0; no TRAIN admission or current-law certification.
 
-C?n kh?a: V72 c? 4 fact/unit issues qua 3 c?u; ND-156 Appendix I c?n 2 family/split mismatch; ch?a c? independent test40; validation40 kh?ng th? ch?n model do headroom +0.02 v??t tr?n nDCG 1.0; exact split witness/protected-scope ph?i ch?y l?i.
+## Evaluation readiness — 2026-11-01
 
-Vi?c k? ti?p: d?ng bounded-unit derivative m?i t? 6 proposal v3 sau review n?y (kh?ng thay ledger 613 c?), c?p nh?t mapping/rejudge nh?n b? ?nh h??ng; x? l? ND-156 Appendix I b?ng source/family/split revision ri?ng; sau ?? ki?m exact witness v? protected registry, r?i t?o validation/test ??c l?p. Kh?ng ???c g?i 100 c?u l? TRAIN-ready.
+- Validation40 exists: 40 questions, 40 relation components, 8 documents. Baseline v2: nDCG@10 0.9815464877, MRR 0.975, candidate recall@10 1.0. Locked preflight gain +0.02 implies nDCG 1.0015464877, above the maximum 1.0. Preserve it as a regression anchor; do not lower the threshold retrospectively.
+- No independent test40 found. Keep the existing validation as regression, pre-register a prospective validation with feasible headroom, and build a disjoint test40 only after exact split/protected-registry proof. Do not open Gold/test text.
+
+## Next locked steps
+
+1. Build a versioned runtime chunk/family for the Appendix I notes; regenerate relation/component, exact split, and protected-scope witnesses. Keep pending if evidence is insufficient.
+2. Create a bounded-unit derivative from the 5 reviewed proposals; preserve the 613-row parent ledger and rejudge affected mappings. A proposal PASS alone never admits TRAIN.
+3. Resolve the remaining 4 merged100 blockers and 4 fact/unit issues across 3 V72 questions using current hashes/controller and exact split witnesses.
+4. Build independent test40 and prospective validation under a pre-registered protocol.
+5. Combine 200/40/40 only after label, quote, pair384, exact split, family/component, and protected-scope gates pass; then run baseline and learning curve.
+
+Status remains `PENDING_NOT_TRAIN_READY`. No corpus/production changes. The corrupted-encoding tail has been replaced by this UTF-8 checkpoint.
