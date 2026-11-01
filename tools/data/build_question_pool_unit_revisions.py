@@ -13,7 +13,7 @@ V72 = ROOT / "reports/question-pool-coverage-stage-v1"
 V72_CONTROLLER = ROOT / "reports/question-pool-label-token-split-v72"
 MERGE = ROOT / "reports/unified37-merged100-v3"
 CROSSWALK = ROOT / "reports/unified37-question-reconciliation-166-v4"
-OUT = ROOT / "reports/unified37-question-source-unit-proposals-v1"
+OUT = ROOT / "reports/unified37-question-source-unit-proposals-v2"
 
 
 def j(path: Path):
@@ -129,16 +129,24 @@ def build() -> dict:
             if qid == "amendment-wave-012":
                 new_fact = "Nếu không gia hạn thời gian lưu hành cho phương tiện Trung Quốc, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do."
                 why = "Giữ đúng yêu cầu trả lời bằng văn bản và nêu lý do; không gán thời hạn 01 ngày áp dụng cho trường hợp từ chối vì câu nguồn chỉ gắn thời hạn đó với việc gia hạn."
+                scoped_quote = '''1. Sửa đổi điểm b khoản 4 như sau:
+"b) Trong thời hạn 01 ngày làm việc, kể từ khi nhận đủ hồ sơ hợp lệ theo
+quy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành tại Việt
+Nam cho phương tiện cho phương tiện của Trung Quốc. Cơ quan có thẩm quyền
+thực hiện việc gia hạn bằng văn bản và trả lại Giấy phép vận tải đường bộ quốc
+tế giữa Việt Nam và Trung Quốc cho tổ chức, đơn vị kinh doanh vận tải. Trường
+hợp không gia hạn, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do;".'''
             elif qid == "authoring-wave-02":
                 new_fact = "Người duy nhất đăng ký được xác định là người trúng đấu giá; người này nhận thông báo và biên bản trúng đấu giá trước thời điểm tổ chức cuộc đấu giá."
                 why = "Bỏ hàm ý đồng thời không có trong nguồn; giữ đúng chủ thể, kết quả và mốc nhận thông báo trước thời điểm tổ chức cuộc đấu giá."
+                scoped_quote = m["exact_quote"]
             else:
                 raise ValueError("unexpected_fact_revision_question:" + qid)
             if m["mapped_unit_semantic_verdict"] != "unsupported" or not m["mapped_unit_id"]:
                 raise ValueError("expected_unsupported_bounded_unit:" + qid)
             proposals.append(proposal(
                 qid=qid, fact_index=m["fact_index"], family=m["source_family"], doc=m["selected_positive_chunk_id"].split("::")[0],
-                source_quote=m["exact_quote"], question_fact=m["required_fact"], proposed_fact=new_fact,
+                source_quote=scoped_quote, question_fact=m["required_fact"], proposed_fact=new_fact,
                 kind="NARROW_EXISTING_BOUNDED_UNIT_FACT_REVISION", rationale=why,
                 old_unit_id=m["mapped_unit_id"], input_row_hash=m["question_row_sha256"],
             ))
@@ -146,9 +154,13 @@ def build() -> dict:
             doc = m["source_family"].split("::", 1)[0]
             if doc.endswith("-PART1") or doc.endswith("-PART2"):
                 doc = doc.rsplit("-PART", 1)[0]
+            if qid == "authoring-v3-12":
+                scoped_quote = '''2. Tổ chức hành nghề đấu giá tài sản có trách nhiệm thu, quản lý, sử dụng tiền bán hồ sơ theo quy định tại khoản 3 Điều 66 và điểm d khoản 2 Điều 78 Luật Đấu giá tài sản năm 2016 (được sửa đổi, bổ sung năm 2024).'''
+            else:
+                scoped_quote = m["exact_quote"]
             proposals.append(proposal(
                 qid=qid, fact_index=m["fact_index"], family=m["source_family"], doc=doc,
-                source_quote=m["exact_quote"], question_fact=m["required_fact"], proposed_fact=m["required_fact"],
+                source_quote=scoped_quote, question_fact=m["required_fact"], proposed_fact=m["required_fact"],
                 kind="NEW_BOUNDED_UNIT_GAP_PROPOSAL", rationale="Exact source quote is present in the selected positive, but no exact bounded-ledger unit exists. Proposal only; verify unit scope and lineage before adding to a new ledger revision.",
                 input_row_hash=m["question_row_sha256"],
             ))
@@ -164,7 +176,13 @@ def build() -> dict:
         srcpath = ROOT / review["source_evidence"]["markdown_path"]
         if digest(srcpath) != review["source_evidence"]["markdown_sha256"]:
             raise ValueError("merged_gap_source_drift:" + qid)
-        source_quote = facts[0]["source_quote"]
+        if qid == "unified37-b02-b-006":
+            source_quote = '''1. Phạm vi bảo hiểm
+Doanh nghiệp bảo hiểm có trách nhiệm bồi thường cho những thiệt hại sau:
+
+a) Thiệt hại ngoài hợp đồng về sức khỏe, tính mạng và tài sản đối với người thứ ba do xe cơ giới tham gia giao thông, hoạt động gây ra.'''
+        else:
+            source_quote = facts[0]["source_quote"]
         proposals.append(proposal(
             qid=qid, fact_index=0, family=review["canonical_family_as_received"],
             doc=review["source_evidence"]["markdown_path"].rsplit("/", 1)[-1][:-3],
@@ -178,7 +196,7 @@ def build() -> dict:
     OUT.mkdir(parents=True)
     write_jsonl(OUT / "unit-proposals.jsonl", proposals)
     summary = {
-        "schema": "question-pool-source-unit-proposals-summary-v1",
+        "schema": "question-pool-source-unit-proposals-summary-v2",
         "gate": "PASS_SOURCE_BOUND_PROPOSALS_NOT_LEDGER_ADMITTED",
         "proposal_count": len(proposals),
         "v72_fact_revision_proposals": sum(p["proposal_kind"] == "NARROW_EXISTING_BOUNDED_UNIT_FACT_REVISION" for p in proposals),
@@ -205,7 +223,7 @@ def build() -> dict:
         {"path": "reports/unified37-question-reconciliation-166-v4/manual-crosswalk-review-summary.json", "sha256": digest(CROSSWALK / "manual-crosswalk-review-summary.json")},
     ]
     artifacts = [{"path": p.name, "sha256": digest(p)} for p in sorted(OUT.iterdir()) if p.is_file()]
-    write_json(OUT / "manifest.json", {"schema": "question-pool-source-unit-proposals-manifest-v1", "gate": summary["gate"], "provider_calls": 0, "inputs": inputs, "artifacts": artifacts})
+    write_json(OUT / "manifest.json", {"schema": "question-pool-source-unit-proposals-manifest-v2", "gate": summary["gate"], "provider_calls": 0, "inputs": inputs, "artifacts": artifacts})
     return verify()
 
 

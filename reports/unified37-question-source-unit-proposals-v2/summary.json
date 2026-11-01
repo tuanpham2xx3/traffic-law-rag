@@ -1,0 +1,18 @@
+{
+  "bounded_unit_gap_proposals": 4,
+  "gate": "PASS_SOURCE_BOUND_PROPOSALS_NOT_LEDGER_ADMITTED",
+  "gold_test_opened": false,
+  "ledger_appends": 0,
+  "limitations": [
+    "These proposals do not change V72, the immutable 613-unit Silver ledger, or merged100 candidate bytes.",
+    "Two ND-156 Appendix I rows remain excluded because their family identity is wrong and the source edition is not image-confirmed.",
+    "Proposal verification is source-text fidelity only, not current-law certification or global split admission."
+  ],
+  "next_action": "Independently review the six proposal facts, create a separate hash-pinned bounded-ledger revision only after fact/unit scope review, then rejudge affected rows and split lineage. Resolve ND-156 Appendix I identity separately after image/source approval.",
+  "proposal_count": 6,
+  "provider_calls": 0,
+  "schema": "question-pool-source-unit-proposals-summary-v2",
+  "source_quotes_exactly_verified": 6,
+  "train_admissions": 0,
+  "v72_fact_revision_proposals": 2
+}

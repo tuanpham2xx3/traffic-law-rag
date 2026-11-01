@@ -48,8 +48,9 @@ def test_nd156_appendix_notes_do_not_keep_article29_family_or_train_witness():
 
 
 def test_source_unit_proposals_are_quote_bound_and_do_not_mutate_ledgers():
-    from tools.data.build_question_pool_unit_revisions import OUT as PROPOSALS
+    from tools.data.build_question_pool_unit_revisions import ROOT as PROJECT_ROOT
 
+    PROPOSALS = PROJECT_ROOT / "reports/unified37-question-source-unit-proposals-v2"
     manifest = json.loads((PROPOSALS / "manifest.json").read_text(encoding="utf-8"))
     for pin in manifest["artifacts"]:
         assert digest(PROPOSALS / pin["path"]) == pin["sha256"]
@@ -61,3 +62,7 @@ def test_source_unit_proposals_are_quote_bound_and_do_not_mutate_ledgers():
     assert sum(r["proposal_kind"] == "NEW_BOUNDED_UNIT_GAP_PROPOSAL" for r in rows) == 4
     assert all(r["source_quote_verified_exact_after_page_marker_and_whitespace_normalization"] for r in rows)
     assert all(r["silver_ledger_appended"] is False and r["train_admitted"] is False for r in rows)
+    by_id = {r["question_id"]: r for r in rows}
+    assert "phương tiện của Trung Quốc" in by_id["amendment-wave-012"]["source_quote"]
+    assert "Doanh nghiệp bảo hiểm có trách nhiệm bồi thường" in by_id["unified37-b02-b-006"]["source_quote"]
+    assert "Tổ chức hành nghề đấu giá tài sản có trách nhiệm thu, quản lý, sử dụng" in by_id["authoring-v3-12"]["source_quote"]
