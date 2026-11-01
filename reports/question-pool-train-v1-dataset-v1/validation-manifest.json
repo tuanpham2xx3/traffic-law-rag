@@ -1,0 +1,47 @@
+{
+  "inputs": {
+    "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\build\\base\\corpus_v1_chunks.jsonl": "b57c93aabcf57fca9c89fade67f76c99b4b68f3543d73bf2c2263320e79448c5",
+    "C:\\PROJECT\\GP\\evals\\gold\\dev.yaml": "ae57fa65c67a1c83b10d70a4217b7c5c82d297be47319c8968781b26b9b07280",
+    "C:\\PROJECT\\GP\\reports\\question-pool-train-v1-dataset-v1\\train.jsonl": "997f9db33a135b83eacbe34770287092e5076135d3821580f54417a69fb2efff",
+    "C:\\PROJECT\\GP\\reports\\question-pool-train-v1-holdout-source-v1\\manifest.json": "f8b5026994222db8ca2fe1f2de7a05cfa37b8ee736d9e1ce6b289c76bbed72cc",
+    "C:\\PROJECT\\GP\\reports\\question-pool-train-v1-holdout-source-v1\\source-rebind.jsonl": "8a8e26ae227443bb6353bda54f40e558b04d37b661243f90cc3c15626d155973",
+    "C:\\PROJECT\\GP\\reports\\question-pool-train-v1-split-v4\\component-registry.json": "8ea05075968d13104db0a61f185166241e9a4bad87d3251b78f4042e7406cba0",
+    "C:\\PROJECT\\GP\\reports\\reranker-source-correction-20261027\\relations-v2\\family-decisions.json": "c5175bb4559cfe971e5620be5f57c9c8ff04e2139e9378c276668ec79aed1608",
+    "C:\\PROJECT\\GP\\reports\\reranker-source-correction-20261027\\relations-v2\\relation-edges.json": "a52993d34e0cd144587a97f94c94a80e2933abb78ff80db0c059128280e7c080",
+    "C:\\PROJECT\\GP\\reports\\synthetic-500-20261025\\split-manifest.json": "9313ee0302fcaf932624ef983bce0c5d5b24e8bd2f13bf6b39be8ab82ea491de",
+    "C:\\PROJECT\\GP\\tools\\data\\build_question_pool_train_v1_validation.py": "a4ba06dd7eff2c865481ee86047d69ba385031b89848f7518c7ec256a5f2494d",
+    "C:\\PROJECT\\GP\\tools\\data\\question_pool_train_v1_split_v4.py": "cacd579027f51d054b4b04c4aace0156e3db497771e71b6452fe65949e5cf96b"
+  },
+  "outputs": {
+    "validation-summary.json": "2921c2c58ccc89d023fe138c04bcea3a9c7c72cdf269e99733c0203b77bd6ea9",
+    "validation.jsonl": "c89ea3182c995c8ab4f125895996358741bf25d2c728d5ed3fdd28595b85fdd0"
+  },
+  "schema": "question-pool-train-v1-validation-manifest-v1",
+  "sealed_test_reference": {
+    "contents_opened": false,
+    "path": "evals\\gold\\test.yaml",
+    "sha256": "67ce3570dcb94333944e7c74e6c4d611e84ad79c40f5cca4c12a0dd6e0001ad4",
+    "source_split_manifest_sha256": "9313ee0302fcaf932624ef983bce0c5d5b24e8bd2f13bf6b39be8ab82ea491de"
+  },
+  "summary": {
+    "excluded_gold_dev_cases": {
+      "no_relevant_chunk_ids": 3,
+      "source_chunk_not_in_current_corpus": 50
+    },
+    "gate": "PASS_VALIDATION_SOURCE_REBIND_TEST_REMAINS_SEALED",
+    "legal_validity_certified": false,
+    "provider_calls": 0,
+    "relevant_chunk_references": 25,
+    "reviewer": "Codex /root",
+    "schema": "question-pool-train-v1-validation-summary-v1",
+    "test_gold_contents_opened": false,
+    "test_gold_path": "evals\\gold\\test.yaml",
+    "test_gold_sha256": "67ce3570dcb94333944e7c74e6c4d611e84ad79c40f5cca4c12a0dd6e0001ad4",
+    "test_source_overlap": 0,
+    "train_overlap": 0,
+    "unique_relevant_chunks": 23,
+    "unresolved_source_references": 0,
+    "validation_questions": 17,
+    "validation_source_components": 8
+  }
+}

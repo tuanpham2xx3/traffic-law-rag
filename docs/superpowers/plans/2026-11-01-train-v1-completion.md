@@ -119,14 +119,14 @@ Task 3 receipt (2026-11-01): `reports/question-pool-train-v1-questions-v3/` cont
 - Consumes: Task 3 questions, admitted corpus chunks and protected registries.
 - Produces: immutable `train.jsonl`, `validation.jsonl`, `test.jsonl`, pair audit, split audit and manifest.
 
-- [ ] Write failing tests for answer-bearing negative, partial-as-negative, unknown candidate, group leakage, Gold leakage, duplicate pair and >384-token evidence.
-- [ ] Mine candidates independently for each query; label all visible answer-bearing passages positive/partial before accepting negatives.
-- [ ] Require at least 2 verified negatives per draft question; report 4–6 as target, not a fabricated guarantee.
-- [ ] Split by locked source group/component so related laws and amendments cannot cross TRAIN/validation/test.
-- [ ] Verify exact tokenizer pair length ≤384 and evidence visibility.
-- [ ] Freeze validation/test before model selection; pin every source, fact, label and split hash.
-- [ ] Gate branch: PASS goes to baseline; insufficient labels returns affected questions to mining; lineage/leakage returns to Task 2.
-- [ ] Commit dataset v1.
+- [x] Write failing tests for answer-bearing negative, partial-as-negative, unknown candidate, group leakage, Gold leakage, duplicate pair and >384-token evidence.
+- [x] Mine candidates independently for each query; label all visible answer-bearing passages positive/partial before accepting negatives; unlisted candidates remain unlabeled.
+- [x] Require at least 2 verified negatives per draft question; report 4–6 as target, not a fabricated guarantee.
+- [x] Split by locked source group/component so related laws and amendments cannot cross TRAIN/validation/test.
+- [x] Verify exact tokenizer pair length ≤384 and evidence visibility.
+- [x] Freeze validation/test reference before model selection; pin every source, fact, label and split hash; keep test contents sealed.
+- [x] Gate branch: PASS goes to baseline; insufficient labels returns affected questions to mining; lineage/leakage returns to Task 2.
+- [x] Commit dataset v1 and the hash-bound semantic candidate audit.
 
 ### Task 5: Record retrieval/reranker baseline and learning curve
 
@@ -145,6 +145,10 @@ Task 3 receipt (2026-11-01): `reports/question-pool-train-v1-questions-v3/` cont
 - [ ] Run learning-curve slices 25/50/75/100% of TRAIN using fixed validation.
 - [x] Lock model-selection metric and minimum improvement before training; store raw per-query output.
 - [x] Commit baseline and training decision receipt (this checkpoint commit; model-training decision remains gated on candidate audit and learning curve).
+
+Task 4 receipt (2026-11-01): Dataset v1 verifier → `PASS_DATASET_ARTIFACT_INTEGRITY_AND_VALIDATION`; 93 questions, 82 binary pair-ready questions, 246 train pairs (82 positive + 164 verified negative), 11 partial-only questions quarantined from binary TRAIN, 31 partial pairs retained separately. Two negative adjudications exist for each of the 93 draft questions (186 total); only negatives paired with 82 full-positive questions enter `train.jsonl`. Pair audit: 299 rows, max 265 tokens, 0 over 384. Frozen source-relative validation has 17 cases; sealed Gold test reference SHA-256 `67ce3570dcb94333944e7c74e6c4d611e84ad79c40f5cca4c12a0dd6e0001ad4` remains unopened; no independent test source group is admitted in this wave. This is not legal-validity certification.
+
+Top-50 semantic candidate audit v3 covers all 93 authored questions with 205 persisted dispositions (86 positive, 68 partial, 51 unlabeled); unlisted candidates remain unlabeled, never negative. Reconciliation verifier → `PASS_RECONCILIATION_VERIFY`: 158 decisions point to exact verified TRAIN-admitted source units, 39 are not exact admitted units, 8 are protected-family candidates. Under the existing exact-quote + source-admission + 384-token contract, 81 top-50 candidate pairs qualify as binary positives across 81 questions; 31 partial pairs across 11 questions remain separate; 42 semantic-vs-exact label mismatches are not promoted. `train_v1_0069` has a real BM25 top-50 miss. Original pair-ready count remains 82/93 because authored positives are pinned in the immutable dataset; the candidate-pool hit is 81/82, not 82/82. `py -3.12 -m pytest -q tests/test_question_pool_train_v1_candidate_semantic_audit.py tests/test_question_pool_train_v1_baseline.py tests/test_question_pool_train_v1_dataset.py` → 30 passed. Validation and dataset verifiers pass; provider calls 0; no Gold/test contents opened. Artifacts: `reports/question-pool-train-v1-candidate-semantic-audit-v3/`; read-only verifier: `tools/data/verify_question_pool_train_v1_candidate_semantic_audit.py`.
 
 ### Task 6: Train and select the reranker
 

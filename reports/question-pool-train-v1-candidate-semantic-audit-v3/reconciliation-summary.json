@@ -1,0 +1,54 @@
+{
+  "current_binary_pair_eligible_count": 81,
+  "current_partial_pair_preserved_count": 31,
+  "decision_files": [
+    "tranche-a-decisions.jsonl",
+    "tranche-b-decisions.jsonl",
+    "tranche-c-decisions.jsonl"
+  ],
+  "expected_question_count": 93,
+  "gate": "PASS_REVIEW_ARTIFACT_INTEGRITY",
+  "input_sha256": {
+    "admitted_units": "cceea6d7d0951864ca7e59853ce6064f90815439391bc9a79a5075016d4d434b",
+    "candidate_pools": "6fbf13331d32045ae6809e1a93302685539ca2db6d69182f564625b16dcb4424",
+    "components": "8ea05075968d13104db0a61f185166241e9a4bad87d3251b78f4042e7406cba0",
+    "corpus_chunks": "b57c93aabcf57fca9c89fade67f76c99b4b68f3543d73bf2c2263320e79448c5",
+    "questions": "d428affc42e03b9a0f2685cb91a0df937a61e801baf4c7ec900ac541d132e5e3",
+    "tokenizer": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+    "tranche_a:candidate_pools_jsonl_sha256": "6fbf13331d32045ae6809e1a93302685539ca2db6d69182f564625b16dcb4424",
+    "tranche_a:corpus_v1_chunks_jsonl_sha256": "b57c93aabcf57fca9c89fade67f76c99b4b68f3543d73bf2c2263320e79448c5",
+    "tranche_a:questions_jsonl_sha256": "d428affc42e03b9a0f2685cb91a0df937a61e801baf4c7ec900ac541d132e5e3",
+    "tranche_b:candidate_pools_sha256": "6fbf13331d32045ae6809e1a93302685539ca2db6d69182f564625b16dcb4424",
+    "tranche_b:corpus_sha256": "b57c93aabcf57fca9c89fade67f76c99b4b68f3543d73bf2c2263320e79448c5",
+    "tranche_b:questions_sha256": "d428affc42e03b9a0f2685cb91a0df937a61e801baf4c7ec900ac541d132e5e3"
+  },
+  "interpretation": "This reconciliation verifies only the reviewed candidate subset. Unlisted top-50 candidates remain unlabeled, not negative. Semantic dispositions are not promoted to TRAIN; binary eligibility additionally requires the exact quote contract, exact current train admission and pair length <=384.",
+  "legal_validity_certified": false,
+  "provider_calls": 0,
+  "questions_with_current_binary_pair_candidate": 81,
+  "questions_with_current_partial_pair": 11,
+  "reconciled_decisions_sha256": "a3ab31a47ed74ecf78f7a7a71991a9117843cc99f4084fdbb605b7e6e6f67ce7",
+  "review_decision_count": 205,
+  "review_source": "Codex semantic review tranches A/B/C",
+  "reviewed_question_count": 93,
+  "schema": "question-pool-train-v1-semantic-audit-reconciliation-v1",
+  "sealed_test_gold_contents_opened": false,
+  "semantic_disposition_counts": {
+    "partial": 68,
+    "positive": 86,
+    "unlabeled": 51
+  },
+  "semantic_vs_strict_label_mismatch_count": 42,
+  "source_admission_counts": {
+    "not_admitted_exact_source_match": 39,
+    "protected_family": 8,
+    "train_admitted_verified": 158
+  },
+  "strict_quote_label_counts": {
+    "partial": 31,
+    "positive": 81,
+    "unlabeled": 93
+  },
+  "token_overflow_count": 0,
+  "train_promoted": 0
+}
