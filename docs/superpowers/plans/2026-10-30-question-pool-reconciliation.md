@@ -2662,3 +2662,72 @@ PDF-visual verifiers also passed. V72 is committed as its own checkpoint.
 5. After a coverage PASS, run `GAP_FILL` only for confirmed missing units; then
    freeze independent validation/test, run evaluation and learning-curve gates.
    Never train or promote a model before those gates pass.
+
+#### COVERAGE checkpoint V1 (2026-11-01) — bounded artifacts PASS; stage remains pending
+
+- Built `reports/question-pool-coverage-stage-v1/` with a deterministic builder,
+  hash-pinned manifest, per-unit coverage, taxonomy matrix, current-V72
+  question/fact mapping, explicit Codex overlay for missing reviews, revision
+  proposals, and a verifier. Run:
+  `py -X utf8 reports/question-pool-coverage-stage-v1/build_coverage.py`
+  then `py -X utf8 reports/question-pool-coverage-stage-v1/verify_coverage.py`.
+- Verifier result: `PASS_BOUNDED_ARTIFACT_INTEGRITY_ONLY`; 613 bounded Silver
+  units, 581 unit IDs in explicit V39–V53 reviews plus 32 manually reviewed
+  against exact hash-verified Silver quotes. Reconciled disposition: 605
+  source-supported bounded unit facts; 8 unsupported facts retained as
+  revision-required. Existing Silver ledger remains unchanged.
+- V72 remains authoritative for active membership: 66 `train` decisions from
+  661 dispositions, not the older registry's 132
+  `retained_current_train_not_recertified` state. Those 66 rows contain 96 required facts; all 96 exact
+  quotes are visible in their selected positive passages. Mapping: 92 to
+  supported bounded units, 2 to units whose wider fact needs a revision, and 2
+  confirmed gaps in the bounded ledger. The last two are `authoring-v3-12`,
+  ND-156-2024 Điều 8 khoản 2; the source Markdown hash equals the pinned source
+  revision and both exact quotes are present. Gap rows remain proposals only.
+- Historical V53 aggregate counters were not used as the explicit review
+  denominator: deduplicated V39–V53 per-unit review artifacts contain 581 IDs,
+  while V53 summary text claims all 613 reviewed. The 32-unit Codex overlay
+  closes the per-ID gap without rewriting historical receipts.
+- `verify_v72.py` also passes: 66/66 current positive bindings, protected-split
+  checks, 198/198 tokenizer pairs <=384 and zero pending V72 dispositions.
+  Provider calls: 0; training rows added: 0; `controller_train_ready=false`.
+- This does **not** pass the whole-corpus coverage gate: the pinned Silver
+  ledger has `denominator=null` and `semantic_denominator_verified=false`.
+  Continue Task 5 with a complete hash-pinned core+expansion source inventory;
+  keep `coverage-final-unit-ledger.jsonl` and the historical CoverageGate pin
+  immutable. Then create new fact/unit revisions for the 8 unsupported rows,
+  rebind the two affected active question facts, and stage the two confirmed
+  gaps separately. Only proceed to GAP_FILL after all denominator and mapping
+  gates pass.
+
+#### COVERAGE checkpoint V2 (2026-11-01) — structural reconciliation corrected; semantic work pending
+
+- Re-ran the deterministic source-universe builder and verifier after auditing
+  the earlier wording. The inventory is **reconciled against** Silver, not fully
+  linked: **531/10,403** inventory bodies exactly match by family/body hash
+  (5.10% structural identity); **607/613** Silver units link to inventory and
+  the other 6 have separately verified source file/span hashes. The 5.10% is
+  explicitly not legal-content coverage.
+- Reconciled the 278 source bodies marked `train_source_review_candidate`:
+  130 exact bodies already occur in bounded Silver; 148 do not (28 article
+  heading/context bodies and 120 substantive bodies pending proposition
+  review). They span 31 families; 18 have some Silver match and 13 have none.
+  Exact absence is not itself a confirmed gap. A 278-row, source/hash-pinned
+  review queue now exists at
+  `reports/question-pool-source-universe-reconciliation-v1/train-candidate-review-queue-v1.jsonl`;
+  every row remains `not_reviewed` and `not_admitted_by_this_artifact`.
+- The complete packet queue remains 586 article-scope jobs / 5,412 bodies;
+  semantic answer-unit denominator is still unverified. Keep COVERAGE pending,
+  preserve pinned inputs and do not proceed to GAP_FILL or TRAIN.
+- Provider calls: 0. The user selected Codex-only work; future review must record
+  Codex provenance and retain source/hash evidence.
+- Verifiers passed after regeneration:
+  `py -X utf8 reports/question-pool-source-universe-reconciliation-v1/build_universe.py`,
+  `py -X utf8 reports/question-pool-source-universe-reconciliation-v1/verify_universe.py`,
+  `py -X utf8 reports/question-pool-coverage-stage-v1/build_coverage.py`, and
+  `py -X utf8 reports/question-pool-coverage-stage-v1/verify_coverage.py`.
+- Next locked action: review the 120 substantive unmatched candidate bodies in
+  source-family batches, beginning with the body excerpts and source records in
+  the queue. Extract zero or more atomic answer units with exact quotes; label
+  headings as inherited context only; check scope, split/protected lineage, and
+  overlap against bounded Silver. Do not count any candidate until reviewed.

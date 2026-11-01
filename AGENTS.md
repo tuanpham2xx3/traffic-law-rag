@@ -249,9 +249,47 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
   Missing/mismatched wire, incomplete completion or failed parse must remove the
   response before any label adjudication. Current route timeout is at most90s.
 
+## Coverage ledger reconciliation (2026-11-01)
+
+- Use `reports/question-pool-label-token-split-v72/combined-decisions-v72.jsonl`
+  as the current question controller: only rows with `decision == "train"` are
+  active TRAIN questions. The reconciliation registry's historical
+  `retained_current_train_not_recertified` count of 132 is not current TRAIN
+  membership; V72 has 66 current train decisions. Always compare exact IDs and
+  hashes before reporting active counts.
+- Do not inherit an aggregate review count when per-unit artifacts disagree.
+  V53's summary says 613 reviewed, but explicit deduplicated V39–V53 review
+  artifacts contain 581 distinct unit IDs. The missing 32 were reviewed in a
+  Codex overlay under `reports/question-pool-coverage-stage-v1/`; preserve the
+  old reports and describe this as a new derivative.
+- The Silver receipt ledger has 613 bounded extracted units but
+  `denominator=null` and `semantic_denominator_verified=false`. It is not a
+  whole-corpus denominator. Keep it immutable, never rewrite its historical
+  pin; use a separate revision/derivative for additions or fact corrections.
+- A required-fact quote visible in an active positive passage does not clear an
+  unsupported broader Silver fact. Keep that mapping revision-pending until a
+  new source-unit fact revision passes verification. A quote absent from the
+  bounded ledger but present in a hash-pinned selected source is a gap proposal,
+  not an automatic ledger append or TRAIN promotion.
+- In the 2026-11-01 coverage checkpoint, 605/613 bounded unit facts were
+  source-supported and 8 need fact revision; among 96 facts in 66 current V72
+  train questions, 92 map to supported units, 2 map to revision-pending units,
+  and 2 are confirmed missing from the bounded ledger. These results do not
+  certify whole-corpus coverage, current legal validity, or train readiness.
+
 ## Question-pool continuation decision (2026-11-01)
 
 - The user selected Codex-only processing for the remaining question-pool work; do not make new 9Router/provider calls. Historical model receipts may be retained only with their true route/provenance, and Codex rejudgments must name Codex as reviewer.
 - V55 audit showed the current negative source gate had accepted `split=train` without requiring `train_admitted=true`. The guard now enforces exact positive admission truth. Do not lower or bypass this gate to restore counts; create a new source-bound derivative and rejudge affected negatives.
 - Passage-to-page token recall is a triage signal, not an OCR-error verdict. Keep page identity, required-fact quote support, exact passage fidelity, and whole-source approval as separate checks; a visible page or high token score alone cannot certify the whole passage or source edition.
 - Never interpret an absent nested `train_admitted` field as `false`, and never conflate source-document frontmatter status with an exact current chunk split. Count each property from its actual field. Reconciliation must bind the exact current row/hash, positive chunk, current split decision, component/group witness, Gold/protected registry and source/page evidence; preserve old flags as historical metadata. This prevents false quarantine and false counts while keeping whole-document approval and current-law status separate.
+- Structural source matching must be described exactly: the 10,403-body inventory
+  has 531 exact family/body matches (5.10%) to bounded Silver, while 607 of 613
+  Silver rows link to some inventory row and six external source references are
+  separately hash-verified. These denominators differ; do not state that the
+  whole inventory is linked, and never call 5.10% legal answer-unit coverage.
+- Of 278 `train_source_review_candidate` bodies, 130 exactly match bounded Silver
+  and 148 do not; the latter include 28 article headings and 120 substantive
+  bodies awaiting proposition review. Exact absence is a review queue signal,
+  not proof of a missing answer unit. The deterministic queue in
+  `reports/question-pool-source-universe-reconciliation-v1/` is not admission.
