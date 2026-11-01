@@ -45,3 +45,19 @@ def test_nd156_appendix_notes_do_not_keep_article29_family_or_train_witness():
         assert row["unit_crosswalk_disposition"] == "BLOCKED_STRUCTURAL_FAMILY_MISMATCH_APPENDIX_I_NOTE"
         assert row["manual_crosswalk_review"]["train_admission"] is False
         assert row["manual_crosswalk_review"]["evidence"]["source_context"].startswith("Phụ lục I")
+
+
+def test_source_unit_proposals_are_quote_bound_and_do_not_mutate_ledgers():
+    from tools.data.build_question_pool_unit_revisions import OUT as PROPOSALS
+
+    manifest = json.loads((PROPOSALS / "manifest.json").read_text(encoding="utf-8"))
+    for pin in manifest["artifacts"]:
+        assert digest(PROPOSALS / pin["path"]) == pin["sha256"]
+    for pin in manifest["inputs"]:
+        assert digest(ROOT / pin["path"]) == pin["sha256"]
+    rows = _jsonl(PROPOSALS / "unit-proposals.jsonl")
+    assert len(rows) == 6
+    assert sum(r["proposal_kind"] == "NARROW_EXISTING_BOUNDED_UNIT_FACT_REVISION" for r in rows) == 2
+    assert sum(r["proposal_kind"] == "NEW_BOUNDED_UNIT_GAP_PROPOSAL" for r in rows) == 4
+    assert all(r["source_quote_verified_exact_after_page_marker_and_whitespace_normalization"] for r in rows)
+    assert all(r["silver_ledger_appended"] is False and r["train_admitted"] is False for r in rows)
