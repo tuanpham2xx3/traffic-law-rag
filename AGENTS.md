@@ -319,3 +319,11 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
 - The first independent-family audit found only an 11-question directional pilot across three legal article families (only three strict relation-component-fresh). This is too small for release/model selection; expand family-level coverage and keep full source groups atomic.
 - Learning-curve-v2 was initialized from the generic Hugging Face base model rather than the verified fine-tuned checkpoint, and used the exposed legacy validation. Treat its metrics as diagnostic only; neither reject nor promote based on them.
 - Record provider calls as 0, reviewer as Codex, and test as unopened for this continuation.
+
+
+## Independent validation source-universe checkpoint (2026-11-01)
+
+- `reports/question-pool-train-v1-independent-validation-universe-v1/` is only a structurally filtered candidate-family inventory. Its 60 rows are not authored validation questions, not domain-approved, not TRAIN/validation-admitted, and do not establish corpus coverage.
+- The family-level filter used old model-v2 train/validation candidate and labeled passage families, full pinned source-relation closure, Gold protection, prior test/validation groups, and current TRAIN. Keep the 60 families in 59 components atomic.
+- Before using a candidate, review its exact passage and page/hash, road-law domain, useful answer content, amendment/repeal scope and source quality; require independently authored query/facts/quote and frozen top-50 candidates.
+- Current minimum independent validation target is 40 questions from 40 distinct relation components across at least 8 confirmed in-domain documents; prefer 50 when all pass review. Use paired bootstrap confidence intervals. If target cannot be met, record `STOP_NOT_MET_INDEPENDENT_VALIDATION_SIZE`; do not select a model.
