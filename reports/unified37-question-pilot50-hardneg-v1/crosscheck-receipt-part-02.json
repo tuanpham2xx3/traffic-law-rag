@@ -1,0 +1,46 @@
+{
+  "reviewer": "Codex /root/hardneg_c",
+  "provider_calls": 0,
+  "questions": 17,
+  "candidates": 34,
+  "label_counts": {
+    "negative": 34,
+    "positive": 0,
+    "partial": 0,
+    "unlabeled": 0
+  },
+  "near_topic_false": 2,
+  "near_topic_failures": [
+    {
+      "question_id": "unified37-pilot-b01-018",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_33::khoan_2::0282"
+    },
+    {
+      "question_id": "unified37-pilot-b01-023",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205"
+    }
+  ],
+  "alternatives": [
+    {
+      "question_id": "unified37-pilot-b01-018",
+      "chunk_id": "ND-184-2025-PART1::dieu_27::khoan_3::diem_b::0362",
+      "passage_sha256": "31412816a0103c61b6f618c3e49d8238ee7b1f35a385cf3ca42b6a67a9f7fc0c",
+      "proposed_label": "negative",
+      "near_topic": true,
+      "reason": "Managing the training and certification databases differs from enumerating data fields.",
+      "status": "proposal_only_not_replaced_in_frozen_packet"
+    },
+    {
+      "question_id": "unified37-pilot-b01-023",
+      "chunk_id": "TT-17-2026-BXD-PART2::dieu_8::khoan_2::0022",
+      "passage_sha256": "508562a4b72ef6fa0c4c0ac8d2282758016b9ac07d686ceaab0dfe0018579e8e",
+      "proposed_label": "negative",
+      "near_topic": true,
+      "reason": "Reissue decision timing differs from where and how an application is received when the issuer closes.",
+      "status": "proposal_only_not_replaced_in_frozen_packet"
+    }
+  ],
+  "input_sha256": "c9850e32b1865345261e9999ddc2d1003a167bc1c050d8dd62e36aa1154566de",
+  "output_sha256": "3e326bee09a8e9ec13f791ad767d5da9a4e81eb7490cfb9158d43a84002e0ef8",
+  "scope": "Blind semantic cross-review only; no first review read, source edits or TRAIN promotion."
+}

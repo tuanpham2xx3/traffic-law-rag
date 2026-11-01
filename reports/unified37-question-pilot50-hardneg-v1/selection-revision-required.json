@@ -1,0 +1,98 @@
+{
+  "gate": "REVISE_HARD_NEGATIVE_SELECTION",
+  "failed_selected_pairs": 11,
+  "affected_questions": 10,
+  "failures": [
+    {
+      "question_id": "unified37-pilot-b01-005",
+      "chunk_id": "ND-156-2024::dieu_9::khoan_2::0034",
+      "label": "partial",
+      "near_topic": true,
+      "reason": "Đoạn lựa chọn cùng tổ chức đấu giá nêu rõ Trang thông tin đấu giá trực tuyến, hỗ trợ loại trang phải có; chưa nêu an toàn, an ninh mạng khi kết nối.",
+      "hardness_reason": "Đoạn lựa chọn cùng tổ chức đấu giá nêu rõ Trang thông tin đấu giá trực tuyến, hỗ trợ loại trang phải có; chưa nêu an toàn, an ninh mạng khi kết nối."
+    },
+    {
+      "question_id": "unified37-pilot-b01-005",
+      "chunk_id": "ND-156-2024::dieu_13::khoan_1::0054",
+      "label": "partial",
+      "near_topic": true,
+      "reason": "Trang thông tin đấu giá trực tuyến của tổ chức được nêu trực tiếp, hỗ trợ loại trang trong yêu cầu; không nêu điều kiện an toàn, an ninh mạng khi kết nối hệ thống.",
+      "hardness_reason": "Trang thông tin đấu giá trực tuyến của tổ chức được nêu trực tiếp, hỗ trợ loại trang trong yêu cầu; không nêu điều kiện an toàn, an ninh mạng khi kết nối hệ thống."
+    },
+    {
+      "question_id": "unified37-pilot-b01-014",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "negative",
+      "near_topic": false,
+      "reason": "Lưu dữ liệu bồi dưỡng, kiểm tra và cấp chứng chỉ 03 năm không có danh mục trường người điều khiển xe; chỉ cùng từ chứng chỉ, chưa có phân biệt dữ liệu cá nhân đủ gần.",
+      "hardness_reason": "Lưu dữ liệu bồi dưỡng, kiểm tra và cấp chứng chỉ 03 năm không có danh mục trường người điều khiển xe; chỉ cùng từ chứng chỉ, chưa có phân biệt dữ liệu cá nhân đủ gần."
+    },
+    {
+      "question_id": "unified37-pilot-b01-016",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_81::khoan_5::0554",
+      "label": "negative",
+      "near_topic": false,
+      "reason": "Nghĩa vụ doanh nghiệp bảo hiểm đến hiện trường phối hợp giải quyết chỉ là phản ứng khi tai nạn, không có chỉ số thiệt hại; chủ đề tai nạn chung chưa tạo đối chiếu đủ sát.",
+      "hardness_reason": "Nghĩa vụ doanh nghiệp bảo hiểm đến hiện trường phối hợp giải quyết chỉ là phản ứng khi tai nạn, không có chỉ số thiệt hại; chủ đề tai nạn chung chưa tạo đối chiếu đủ sát."
+    },
+    {
+      "question_id": "unified37-pilot-b01-018",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_33::khoan_2::0282",
+      "label": "negative",
+      "near_topic": false,
+      "reason": "Repeal of a prior training/licensing regulation, without any database field content. No constituent of the required fact is established for the specific subject and action of this query.",
+      "hardness_reason": "Repeal of a prior training/licensing regulation, without any database field content. The topical words are insufficient to make this a substantive confusable alternative."
+    },
+    {
+      "question_id": "unified37-pilot-b01-023",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "negative",
+      "near_topic": false,
+      "reason": "Certificate data retention for three years, rather than reissue application procedure. No constituent of the required fact is established for the specific subject and action of this query.",
+      "hardness_reason": "Certificate data retention for three years, rather than reissue application procedure. The topical words are insufficient to make this a substantive confusable alternative."
+    },
+    {
+      "question_id": "unified37-pilot50-043",
+      "chunk_id": "ND-67-2023::dieu_12::khoan_8::0089",
+      "label": "negative",
+      "near_topic": false,
+      "reason": "Compensation ceiling and voluntary-cover exception do not establish which duplicate compulsory policy controls or refunds.",
+      "hardness_reason": "Only broad compensation and contract association; limit of liability is not a distinction within duplicate-policy treatment."
+    },
+    {
+      "question_id": "unified37-pilot50-044",
+      "chunk_id": "TT-12-2025-BCA-PART1::dieu_38::khoan_2::0341",
+      "label": "negative",
+      "near_topic": false,
+      "reason": "Retake registration with same agency during infrastructure transition gives no archive duty for organizing decisions.",
+      "hardness_reason": "Exam retake registration is a different administrative topic; shared exam vocabulary does not make decision-storage confusion substantive."
+    },
+    {
+      "question_id": "unified37-pilot50-045",
+      "chunk_id": "TT-12-2025-BCA-PART1::dieu_38::khoan_3::0342",
+      "label": "negative",
+      "near_topic": false,
+      "reason": "Retained successful exam results before transition do not establish declaration for voluntary lower-class licence exchange.",
+      "hardness_reason": "Shared licence-class terms are too broad: exam-result retention after failure is not a close alternative to exchange declarations."
+    },
+    {
+      "question_id": "unified37-pilot50-049",
+      "chunk_id": "TT-19-2026-BXD-PART1::dieu_6::khoan_5::0019",
+      "label": "negative",
+      "near_topic": false,
+      "reason": "Reuse of survey and reinforcement reports for similar vehicles gives no appendix number for application form.",
+      "hardness_reason": "Only broad permit-process association: engineering-survey reuse is not a closely confusable application-template requirement."
+    },
+    {
+      "question_id": "unified37-pilot50-050",
+      "chunk_id": "TT-19-2026-BXD-PART1::dieu_6::khoan_1::diem_a::0008",
+      "label": "negative",
+      "near_topic": false,
+      "reason": "Required application forms in appendices I and II do not establish output permit formats or paper-copy entitlement.",
+      "hardness_reason": "Same permit documents but an application-template number is not a close competing rule about electronic or paper results."
+    }
+  ],
+  "provider_calls": 0,
+  "train_admitted": false,
+  "next_revision": "reports/unified37-question-pilot50-hardneg-v2"
+}

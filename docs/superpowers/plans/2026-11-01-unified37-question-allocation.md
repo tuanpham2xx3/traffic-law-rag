@@ -2,6 +2,12 @@
 
 ## Quyết định hiện tại
 
+**Điều chỉnh phạm vi theo yêu cầu thu gọn 2xx câu của người dùng:** mốc controller hiện hành là **280 câu tổng = 200 TRAIN + 40 validation + 40 test**. Đây là số câu hỏi duy nhất trong dataset hoạt động, không phải số cặp query–passage. 50 câu pilot đã hoàn thiện nằm trong phần TRAIN dự kiến, không cộng thêm 50 lên 280; hiện vẫn chưa nhận TRAIN chính thức. Mốc 550/70/100 = 720 ở các đoạn lịch sử bên dưới đã được thay thế về số lượng, không còn là yêu cầu để kết thúc đợt dựng dataset gọn.
+
+Mục tiêu thu gọn là rà kỹ và hoàn thành bộ đánh giá khả thi; không tuyên bố 280 là số lượng tối ưu hoặc chắc chắn tăng điểm. Phân nhóm nguồn trước rồi mới chọn câu, ưu tiên đơn vị đáp án khác nội dung và phủ taxonomy. Không chia đều máy móc theo PDF/Điều. Báo coverage và khoảng trống thực tế; không tuyên bố phủ hết 37 file. 40 validation cũ chỉ tính vào 40 hiện hành nếu phù hợp protocol cân bằng mới; không được chuyển vào TRAIN. Test/Gold lịch sử tiếp tục được bảo vệ, không mở nội dung để thiết kế TRAIN hay chọn mẫu dễ theo điểm model. Nếu capacity nguồn/split không đủ, xuất thiếu theo topic/group thay vì dùng paraphrase cho đủ số.
+
+Bước sau pilot: kiểm kê và tái xét câu lịch sử bằng ID/hash; phân bổ 200/40/40 theo nhóm nguồn đã khóa; đánh giá learning curve trên TRAIN/validation trước khi mở test cuối. Chỉ đạt done dataset khi đủ số thực sự được nhận, nhãn/nguồn/token/split pass và có baseline cùng protocol; đợt hiện tại chỉ đóng nghiệm thu pilot nâng cấp.
+
 Phạm vi:37 file/33 văn bản tại `data/laws/unified37/v1/`. Đây là kế hoạch tiếp nối source unification; không mở lại nguồn cũ hoặc coi việc copy đủ file là đủ điều kiện TRAIN. Codex thực hiện; provider calls0. Người dùng đã cho phép tự quyết và tiếp tục công việc thông thường; không hỏi xác nhận lại từng checkpoint.
 
 Đã đọc và đối chiếu: `2026-11-01-train-v1-completion.md`, `2026-10-30-question-pool-reconciliation.md`, `2026-10-30-amendment-train-readiness.md`, `2026-11-01-unified37-corpus.md`. Quyết định trong file này áp dụng cho phân bổ câu hỏi mới; không viết lại các split/artifact lịch sử. Chỉ sinh sau khi nguồn và nhóm đánh giá của từng đơn vị đã rõ.
@@ -93,11 +99,28 @@ Haiworker soạn draft trên scopekhôngchồng nhau để tiếtkiệm thờigi
 
 Chưa đưa câu nào của pilotvàoTRAIN chínhthức; provider0, testquestionsunopened.50draft khôngđồngnghĩa50accepted. Easy cross-topic negatives được ghiđúng, không gọi hard-negative mining. Bước nghiệmthu50 cần bảnreviewđộc lập đúngcanonicalrowhash cùng nguồn/split/token đãkiểm.
 
+## Tăng chất lượng pilot50 — negative gần chủ đề
 
-## K?t qu? checkpoint pilot50 ? 2026-11-01
+Người dùng cho phép bổ sung để bộ 50 đạt chất lượng tốt hơn. Giữ edition pilot50-v1 bất biến; tạo `reports/unified37-question-pilot50-hardneg-v1/`. Codex-only, provider calls = 0. Mục tiêu mỗi câu có ít nhất 4 negative khác nội dung, gồm 2 negative cũ và ít nhất 2 negative gần chủ đề đã được kiểm chứng. Đây là độ khó được đánh giá từ nội dung; thứ hạng lexical chỉ dùng tìm ứng viên, không được gọi là production retrieval hay chứng minh độ khó.
 
-?? nghi?m thu pilot **50 c?u m?i, 2 l? ? 25** b?ng verifier ch? ??c v? receipt review ??c l?p. K?t qu?: `PASS_PILOT50_SOURCE_LABEL_TOKEN_REVIEW`; ngu?n h? tr? 50/50, review pass 50/50, kh?ng c?n pending; 50 positive + 100 negative = 150 c?p, max **252/384 token**. Pool v? tokenizer kh?p hash ?? pin; m?i quote ???c ki?m tr?n ngu?n ?? kh?a; split witness l? TRAIN ch?nh x?c v? kh?ng ch?ng 40 component validation m?i ho?c protected Gold. Provider calls 0; n?i dung test kh?ng m?.
+1. Kiểm lại các hash của pilot, source pool, split/protected registry và tokenizer. Freeze tối đa 6 ứng viên gần chủ đề/câu từ source pool đã khóa; mỗi passage phải khớp nguồn, được exact TRAIN admission và nằm trong pair384.
+2. Chia review 3 nhóm câu độc lập. Từng cặp lưu query/fact revision, passage/hash, support indices, full/partial/none/uncertain, lý do, căn cứ độ khó và Codex reviewer. Không gán negative tự động từ rank hoặc thiếu quote.
+3. Với câu chưa đủ 2 negative gần chủ đề, mở thêm ứng viên từ cùng pool; giữ positive/partial/unlabeled riêng. Không sửa luật hoặc query để làm negative dễ đạt.
+4. Tạo bản questions mới bằng cách giữ nguyên query/facts/positive đã duyệt, thêm các negative đã review. Kiểm lại nguồn/split/token, exact review hashes và tính đa dạng theo passage; regression kiểm sai fact revision, partial bị nhận negative và protected overlap.
+5. So sánh trước/sau về số negative/câu, độ đa dạng và độ gần nội dung. Không dùng điểm model để tự chấp nhận nhãn, không tuyên bố training gain khi chưa train/evaluate.
+6. PASS khi đủ 50 câu, mỗi câu >=4 negative với >=2 gần chủ đề được chứng minh, không nhãn còn tranh chấp bị nhập, 0 nguồn/split/token lỗi; manifest, UI, báo cáo và commit hoàn tất. Nếu quét hết pool an toàn vẫn thiếu thì `STOP_NOT_MET_VERIFIED_HARD_NEGATIVE_CAPACITY`, nêu chính xác câu thiếu và lý do; không hạ gate để đủ số. Final TRAIN admission và whole top-50 relevance vẫn là gate riêng của dataset tổng.
 
-Batch02 v1 ???c gi? b?t bi?n v?i 6 verdict `revise`; batch02-v2 b? sung heading ngu?n ch?nh x?c v? s?a ph?m vi c?u h?i. Kh?ng ghi ?? revision c?. Focused tests: `py -3.12 -m pytest tests/test_question_pilot50_gate.py tests/test_question_pool_train_v1_dataset.py tests/test_unified37_relation_bindings.py -q` ? **37 passed**. Receipt cu?i: `reports/unified37-question-pilot50-v1/verification-v1.json`; manifest/hash pins: `reports/unified37-question-pilot50-v1/manifest-v1.json`; b?n xem nhanh: `reports/unified37-question-pilot50-v1/review.html` (?? d?ng l?i t? c?ng c?u h?i, chu?n h?a CR hi?n th?; kh?ng ??i nh?n/ngu?n).
 
-**Gi?i h?n:** 50 c?u ??t pilot source/label/token/review gate, nh?ng v?n l? draft ch?a nh?n TRAIN ch?nh th?c; ch?a ch?y train model. Negative hi?n ch? y?u d? v? ?t ?a d?ng; novelty l? Codex review so v?i c?c m?u TRAIN ?? ki?m tra, kh?ng ph?i m?u s? ng? ngh?a to?n corpus. Kh?ng tuy?n b? coverage to?n37 ngu?n, hi?u l?c ph?p l? hi?n h?nh, ho?c full top-50 retrieval relevance. Checkpoint n?y ho?n t?t scope pilot50; h?nh ??ng k? ti?p l? t?o revision ri?ng cho mining negative kh? v? global dataset-admission/top-50 relevance audit tr??c khi g?p v?o TRAIN.
+## Kết quả checkpoint pilot50 gốc — 2026-11-01
+
+Pilot 50 câu gốc đạt `PASS_PILOT50_SOURCE_LABEL_TOKEN_REVIEW`: 50 câu có nguồn và review độc lập, 50 positive + 100 negative, max 252/384 token; 37 test pass. Commit `4cafea6c`. Receipt và manifest tại `reports/unified37-question-pilot50-v1/`. Bộ gốc chưa được nhận TRAIN chính thức. Checkpoint này sửa lại phần ghi chú bị mất dấu do encoding khi ghi qua shell; artifact gốc không đổi.
+
+## Nghiệm thu nâng cấp negative — 2026-11-01
+
+Edition hiện hành của pilot nâng cấp: `reports/unified37-question-pilot50-hardneg-v3/`; gate `PASS_PILOT50_REVIEWED_NEAR_TOPIC_NEGATIVES`. Đủ **50 câu, 50 positive + 200 negative = 250 cặp**; mỗi câu có 4 negative, trong đó 2 negative gần chủ đề đã qua hai reviewer Codex khác nhau. Max **351/384 token**. Negative khác nội dung trên toàn pilot tăng **8 → 81**; không thay query, required facts hoặc positive gốc. Provider calls 0; test contents không mở; chưa train hoặc nhập TRAIN tổng.
+
+Ba worker rà ban đầu 301 cặp ứng viên. Kiểm chéo bắt 2 partial bị chọn negative và 9 negative quá rộng: edition hardneg-v1 giữ kết quả fail. Hardneg-v2 thay 11 cặp, đạt 10/11 lần kiểm mới; cặp kê khai đấu giá so với đổi GPLX còn quá xa nên không nhận. Hardneg-v3 dùng đúng điểm b khoản 1 Điều 21 TT12 về GPLX bị hỏng. Source pool cũ không căn chỉnh được vì parser kế thừa phần mở đầu khoản rồi ghép với điểm không liền nhau; đây là lỗi cấu trúc context, không phải OCR sai nội dung. Overlay mới kiểm hash, offset, thứ tự cùng Điều/khoản và marker trang 15; giữ chunk/source-group/split witness cũ, chỉ tạo binding runtime mới. Hai phần nguồn được xác minh và cặp mới qua review độc lập.
+
+Giữ 3 positive bổ sung, 11 partial và 24 unlabeled trong ledger; không đẩy chúng vào negative để đủ số. Các cặp không đổi được tái dùng review chỉ khi query/facts/passage và provenance cũ khớp chính xác; không giả là lượt model mới. Source/split/protected/token gates pass. Regression: `py -3.12 -m pytest tests/test_question_pilot50_hardneg.py tests/test_question_pilot50_gate.py tests/test_question_pool_train_v1_dataset.py tests/test_unified37_relation_bindings.py -q` → **53 passed**.
+
+Giới hạn còn lại: độ khó là đánh giá gần chủ đề và tình huống dễ nhầm, chưa phải thứ hạng đo bằng production retriever hoặc bằng chứng tăng MRR sau train. Toàn bộ top-50 relevance và global dataset admission vẫn là gate riêng. Đợt nâng cấp này dừng sau manifest/UI/báo cáo/commit; bước khóa tiếp theo là kiểm admission khi gộp dataset tổng, không mở lại sinh câu hoặc thay production trong đợt này.
