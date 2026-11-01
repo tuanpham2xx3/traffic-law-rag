@@ -1,0 +1,202 @@
+# TRAIN v1 Completion Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Hoàn thiện luồng từ 120 body fast-lane đã review đến dataset reranker, model candidate và benchmark cuối có thể tái lập.
+
+**Architecture:** Luồng gồm các stage bất biến, mỗi stage xuất derivative kèm manifest và gate receipt. Controller chỉ chuyển stage khi verifier của stage hiện tại PASS; khi fail, nó quay về đúng nhánh sửa lỗi và không làm downstream.
+
+**Tech Stack:** Python 3, JSON/JSONL, pytest, tokenizer pair-384, Sentence Transformers/CrossEncoder, ONNX Runtime, Git.
+
+**Spec:** `docs/superpowers/specs/2026-11-01-train-v1-completion-design.md`
+
+## Global Constraints
+
+- Bắt đầu từ commit `bc10532b`; không sửa artifact lịch sử.
+- Mọi revision mới phải pin hash input/output và có verifier chỉ đọc.
+- Không gọi 9Router/provider cho việc adjudication còn lại; reviewer ghi đúng là Luna hoặc Codex theo người thực hiện.
+- `split=train` không thay thế `train_admitted=true`.
+- Gold/heldout/protected không được đi vào TRAIN ở bất kỳ vai trò nào.
+- Validation dùng chọn model; test khóa tới đánh giá cuối.
+- Pair runtime dùng tokenizer hiện hành với giới hạn 384 token.
+- Chưa PASS dataset gate thì không train; chưa PASS parity thì không benchmark model ONNX.
+
+## Review Focus
+
+- Text giống nhưng `content_hash` khác: rebind đúng revision, không sửa OCR và không ghi đè hash cũ.
+- Family không trùng Gold nhưng component có quan hệ Gold: phải quarantine cả component theo registry hiện hành.
+- Candidate hỗ trợ một phần required facts: giữ `partial`, không ép thành positive/negative.
+- Positive nằm ngoài cửa sổ 384 token: không được tính là visible positive.
+- Test/heldout bị dùng trong mining hoặc threshold tuning: verifier phải fail closed.
+
+## Existing implementation references
+
+- Rebind pattern: `tools/data/amendment_eval_rebind.py` and `tests/test_amendment_eval_rebind.py`.
+- Admission guard: `tools/data/question_pool_admission_guard.py`; extend by revision, do not weaken its fail-closed checks.
+- Existing training pattern: `reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/colab-training-v1/`.
+- Runtime ONNX adapter: `traffic_rag/runtime/onnx_reranker.py`; parity must use its real tokenizer/input contract.
+- Existing retrieval reporters under `tools/eval/` should be reused where their metric definitions match; new wrappers must preserve raw per-query output.
+
+---
+
+### Task 1: Rebind source identity revision
+
+**Files:**
+- Create: `tools/data/question_pool_train_v1_rebind.py`
+- Create: `tests/test_question_pool_train_v1_rebind.py`
+- Create: `reports/question-pool-train-v1-rebind-v1/`
+
+**Interfaces:**
+- Consumes: fast-lane controller/receipts, pinned source inventory, current base chunks.
+- Produces: `rebind-v1.jsonl`, `rebind-summary.json`, `manifest.json` and `verify_rebind.py`.
+
+- [ ] Write failing tests for exact body/hash match, 77 text-equal hash changes, missing chunk, text drift and duplicate chunk ID.
+- [ ] Implement a read-only join keyed by `source_unit_id + body_sha256 + chunk_id`; preserve old and new hash in every rebind row.
+- [ ] Classify each row as `exact_current`, `hash_revision_required`, or `blocked_text_drift`; never auto-fix source text.
+- [ ] Verify all 120 bodies resolve; expected initial branch is 43 exact + 77 hash revision unless current inputs changed.
+- [ ] If any text drift exists, emit `STOP_NOT_MET_SOURCE_REBIND` and quarantine only affected rows; otherwise materialize the new pinned revision.
+- [ ] Commit the source rebind revision.
+
+### Task 2: Reconcile source groups, Gold and split admission
+
+**Files:**
+- Create: `tools/data/question_pool_train_v1_split.py`
+- Create: `tests/test_question_pool_train_v1_split.py`
+- Create: `reports/question-pool-train-v1-split-v1/`
+
+**Interfaces:**
+- Consumes: Task 1 rebind, current split decisions, component registry, V72 controller, Gold/heldout/protected registries.
+- Produces: `component-registry.json`, `split-decisions.json`, `protected-scope-audit.json`, manifest and verifier.
+
+- [ ] Write failing tests for direct Gold family, Gold-related component, missing Gold witness, stale split, absent `train_admitted`, and clean component.
+- [ ] Build components from current amendment/source relations; do not inherit an older quarantine reason as a current verdict without witnesses.
+- [ ] Audit every one of the 16 candidate families against exact Gold family, chunk and component scope.
+- [ ] Admit only source-supported rows whose component is clear, whose source group is fixed, and whose current row/hash matches Task 1.
+- [ ] Rejudge rows affected by component or family changes; do not reuse historical negative verdicts.
+- [ ] Gate branch: all eligible rows resolved and protected scope clear means `PASS_SPLIT_ADMISSION`; unresolved relationships mean `STOP_NOT_MET_PROTECTED_SCOPE` with exact rows and next action.
+- [ ] Commit the split revision.
+
+### Task 3: Author and verify question pool
+
+**Files:**
+- Create: `tools/data/question_pool_train_v1_author.py`
+- Create: `tests/test_question_pool_train_v1_author.py`
+- Create: `reports/question-pool-train-v1-questions-v1/`
+
+**Interfaces:**
+- Consumes: Task 2 admitted answer units only.
+- Produces: question records with query, facts/quotes, positive/partial candidates, source/page/version, style/topic and provenance.
+
+- [ ] Write failing tests for missing subject, broader fact than quote, incomplete list question, unresolved cross-reference and duplicate paraphrase.
+- [ ] Generate zero or more natural questions per admitted answer unit; excluded/blocked units create no question.
+- [ ] Validate every required fact against exact visible quote and legal subject/scope.
+- [ ] Deduplicate by semantic proposition and normalized intent; paraphrase variants do not increase coverage.
+- [ ] Produce coverage by proposition, family, topic and style; do not report document-count balance as semantic coverage.
+- [ ] Gate branch: clean source-grounded questions mean `PASS_QUESTION_POOL`; otherwise revise/drop only affected questions and rerun.
+- [ ] Commit the verified question pool.
+
+### Task 4: Mine labels and freeze dataset
+
+**Files:**
+- Create: `tools/data/question_pool_train_v1_dataset.py`
+- Create: `tests/test_question_pool_train_v1_dataset.py`
+- Create: `reports/question-pool-train-v1-dataset-v1/`
+
+**Interfaces:**
+- Consumes: Task 3 questions, admitted corpus chunks and protected registries.
+- Produces: immutable `train.jsonl`, `validation.jsonl`, `test.jsonl`, pair audit, split audit and manifest.
+
+- [ ] Write failing tests for answer-bearing negative, partial-as-negative, unknown candidate, group leakage, Gold leakage, duplicate pair and >384-token evidence.
+- [ ] Mine candidates independently for each query; label all visible answer-bearing passages positive/partial before accepting negatives.
+- [ ] Require at least 2 verified negatives per draft question; report 4–6 as target, not a fabricated guarantee.
+- [ ] Split by locked source group/component so related laws and amendments cannot cross TRAIN/validation/test.
+- [ ] Verify exact tokenizer pair length ≤384 and evidence visibility.
+- [ ] Freeze validation/test before model selection; pin every source, fact, label and split hash.
+- [ ] Gate branch: PASS goes to baseline; insufficient labels returns affected questions to mining; lineage/leakage returns to Task 2.
+- [ ] Commit dataset v1.
+
+### Task 5: Record retrieval/reranker baseline and learning curve
+
+**Files:**
+- Create: `tools/eval/question_pool_train_v1_baseline.py`
+- Create: `tests/test_question_pool_train_v1_baseline.py`
+- Create: `reports/question-pool-train-v1-baseline-v1/`
+
+**Interfaces:**
+- Consumes: frozen Task 4 dataset and current production retriever/reranker.
+- Produces: candidate retrieval, conditional reranking and end-to-end metrics reported separately.
+
+- [ ] Write failing tests that count retrieval miss separately from reranker miss and reject test-set tuning.
+- [ ] Run baseline on TRAIN diagnostic and validation; keep test sealed.
+- [ ] Report Recall@10/@20, MRR@10, nDCG@10, all-hit, latency p50/p95 and peak RAM with denominators.
+- [ ] Run learning-curve slices 25/50/75/100% of TRAIN using fixed validation.
+- [ ] Lock model-selection metric and minimum improvement before training; store raw per-query output.
+- [ ] Commit baseline and training decision receipt.
+
+### Task 6: Train and select the reranker
+
+**Files:**
+- Create: `notebooks/train_reranker_v1.ipynb` or revise the existing pinned Colab notebook.
+- Create: `reports/question-pool-train-v1-model-v1/`
+
+**Interfaces:**
+- Consumes: Task 4 TRAIN/validation and Task 5 selection contract.
+- Produces: checkpoints, training log, validation metrics, selected checkpoint and model manifest.
+
+- [ ] Run environment preflight and save package/GPU versions.
+- [ ] Train on TRAIN only; use validation only for checkpoint and threshold selection.
+- [ ] Compare against baseline using the locked metric and per-query deltas.
+- [ ] Gate branch: improvement without material regression selects candidate; otherwise emit `REJECT_MODEL_CANDIDATE` and keep production model.
+- [ ] Export tokenizer and model with exact hashes; keep oversized weights outside Git when repository policy requires it.
+
+### Task 7: Export ONNX/INT8 and verify parity
+
+**Files:**
+- Create: `tools/eval/verify_reranker_onnx_parity.py`
+- Create: `tests/test_reranker_onnx_parity.py`
+- Create: `reports/question-pool-train-v1-onnx-v1/`
+
+**Interfaces:**
+- Consumes: Task 6 selected model and frozen parity sample.
+- Produces: ONNX/INT8 artifact, score/ranking parity, CPU latency/RAM report and manifest.
+
+- [ ] Write failing tests for wrong input names, tokenizer mismatch, score drift, ranking inversion and missing manifest hash.
+- [ ] Export using the model architecture’s supported task; do not infer task name from an old notebook.
+- [ ] Compare PyTorch, ONNX FP32 and INT8 on identical query-passage pairs.
+- [ ] Gate branch: parity and CPU thresholds PASS proceeds; otherwise fix export/quantization or reject candidate without touching production.
+- [ ] Commit exporter, verifier and reports.
+
+### Task 8: Final validation, open test once, and release decision
+
+**Files:**
+- Create: `tools/eval/question_pool_train_v1_final.py`
+- Create: `tests/test_question_pool_train_v1_final.py`
+- Create: `reports/question-pool-train-v1-final-v1/`
+
+**Interfaces:**
+- Consumes: Task 4 frozen test, Task 5 baseline and Task 7 deployable candidate.
+- Produces: final metrics, regression list, release/rollback manifest and decision.
+
+- [ ] Write failing tests that prevent repeated test opening, missing denominator and metric mixing.
+- [ ] Freeze selected model/threshold, then open test exactly once.
+- [ ] Report candidate versus baseline for retrieval, reranking and end-to-end metrics separately, plus latency and RAM.
+- [ ] Run regression slices for multi-fact, numeric, subject/vehicle, amendment and natural-language cases.
+- [ ] Gate branch: quality PASS emits `RELEASE_CANDIDATE`; quality fail emits `REJECT_MODEL_CANDIDATE`; resource-only fail preserves artifact and recommends a larger runtime.
+- [ ] Create rollback instructions and a final manifest pinning all stage manifests.
+- [ ] Commit final decision and reports.
+
+## Controller rules for Luna
+
+1. Resume from the first unchecked task and record each command, artifact, metric and gate in the plan ledger.
+2. Never execute a downstream task when its consumed gate is not PASS.
+3. Routine test failures trigger diagnose → regression test → fix → rerun; they are not stop conditions.
+4. Stop only at `RELEASE_CANDIDATE`, `REJECT_MODEL_CANDIDATE`, or a named `STOP_NOT_MET_*` whose required evidence cannot be produced from the repository.
+5. After each task, commit only scoped files. Leave unrelated dirty files untouched.
+6. Final report must state exact counts and denominators; “100% reviewed” must never be presented as “100% train-ready”.
+
+## Done condition
+
+The plan is done when Task 8 emits a verified release/reject decision and the
+full manifest chain passes, or when a named STOP gate records the exact missing
+evidence and next locked action. A partial review, smoke test or intermediate
+checkpoint is not completion.

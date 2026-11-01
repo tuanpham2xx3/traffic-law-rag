@@ -18,6 +18,7 @@
 - Current V72 family join: all 16 candidate families are quarantined as source/scope; direct exact-family overlap with `gold_reserved` is 0. Protected-scope clearance is still not certified. Quarantine is not proof of Gold leakage.
 - Final gate: `STOP_NOT_MET_CURRENT_SPLIT`. No dataset rows were added and no baseline was run on these bodies.
 - Detailed receipt: `reports/question-pool-train-v1-fast-lane/final-summary.json`; machine audit: `reports/question-pool-train-v1-fast-lane/checkpoints/audit-v1.json`.
+- Continuation from this STOP gate is defined in `docs/superpowers/plans/2026-11-01-train-v1-completion.md`; Luna should start at Task 1 there and must not treat this fast-lane checkpoint as project completion.
 - The initial review-wave files `receipts/batch-001.jsonl` and `receipts/batch-002.jsonl` group 20 and 40 bodies respectively. The canonical controller-batch receipt partition is `receipts/controller-batches/batch-001.jsonl` through `batch-012.jsonl` (10 each).
 
 ## Global Constraints
