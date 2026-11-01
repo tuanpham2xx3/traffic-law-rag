@@ -293,3 +293,19 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
   bodies awaiting proposition review. Exact absence is a review queue signal,
   not proof of a missing answer unit. The deterministic queue in
   `reports/question-pool-source-universe-reconciliation-v1/` is not admission.
+
+## TRAIN v1 fast-lane review lessons (2026-11-01)
+
+- Report review completion separately from source-supported bodies and TRAIN
+  admission. A batch can have 100% final dispositions while some bodies are
+  blocked, and a source-supported answer unit is still not a TRAIN row.
+- If body text matches a pinned inventory but the current chunk `content_hash`
+  differs, describe it as unresolved source-identity/hash revision. Do not call
+  it an OCR text error or silently reuse the old hash; rebind in a new pinned
+  derivative and rerun the source/split gates.
+- A `quarantine` decision or missing current source-group closure blocks
+  admission but does not by itself prove Gold/heldout leakage. Compare exact
+  current family, chunk, component and Gold registry evidence; label incomplete
+  protected-scope evidence as not certified.
+- Fast-lane checkpoint report:
+  `reports/question-pool-train-v1-fast-lane/final-summary.json`.

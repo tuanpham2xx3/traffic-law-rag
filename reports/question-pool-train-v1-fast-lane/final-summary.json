@@ -1,0 +1,47 @@
+{
+  "schema": "question-pool-train-v1-fast-lane-final-summary-v1",
+  "status": "STOP_NOT_MET_CURRENT_SPLIT",
+  "semantic_review": {
+    "scope_body_count": 120,
+    "reviewed_disposition_count": 120,
+    "review_completion_percent": 100.0,
+    "source_supported_body_count": 114,
+    "source_supported_body_percent": 95.0,
+    "blocked_body_count": 6,
+    "answer_unit_count": 125,
+    "provider_calls": 0,
+    "reviewer": "Codex /root"
+  },
+  "source_integrity": {
+    "pinned_inventory_body_matches": "120/120",
+    "exact_text_matches_in_current_workspace_base_chunks": "120/120",
+    "source_record_content_hash_matches_current_base_chunks": "43/120",
+    "same_text_but_content_hash_differs": "77/120",
+    "interpretation": "Text and pinned inventory body hashes match. The 77 metadata content-hash differences need a hash-pinned rebind revision before dataset admission."
+  },
+  "train_admission": {
+    "current_split_train_admitted_bodies": 0,
+    "current_split_quarantine_bodies": 116,
+    "current_split_train_but_not_admitted_bodies": 4,
+    "candidate_bodies_with_direct_gold_family_overlap": 0,
+    "candidate_families_in_v72_quarantine_source_or_scope": {
+      "count": 16,
+      "denominator": 16
+    },
+    "source_block_ledger_family_overlap_bodies": 84,
+    "gold_protected_scope_status": "not_certified",
+    "status": "STOP_NOT_MET_CURRENT_SPLIT",
+    "reason": "No candidate body has an exact current train_admitted split. Direct exact-family Gold overlap is zero, but source-group/protected clearance remains incomplete; quarantine is not evidence of Gold leakage.",
+    "unique_gold_reserved_source_chunks_without_exact_split_row_count": 78
+  },
+  "baseline": {
+    "status": "NOT_RUN",
+    "reason": "The new source bodies are not admitted to a train split; no dataset or retrieval baseline was frozen."
+  },
+  "next_locked_action": "Create a new hash-pinned source-group/split revision for these 16 families; reconcile source-record content hashes, current Gold/heldout components and quarantine closure. Rejudge affected rows, then build questions/pairs and run baseline only after exact TRAIN admission.",
+  "audit_report": "reports/question-pool-train-v1-fast-lane/checkpoints/audit-v1.json",
+  "source_queue_sha256": "54818926206f79b2d8ce1e3c19ae04bde70c0522b42886e2ff7253fb5c0ebc80",
+  "controller_sha256": "b96a1d09b5170e5301e221b6c1fc9394e70cd3eef37f04aed552f8d30a976f1e",
+  "source_inventory_sha256": "65ffdc4dece7bc2d1ce1f9689b22606b5e207fd9568310e82035061a14e64cdf",
+  "current_split_sha256": "b298cc29624f44037b55321c46cf6da58b17a1ad4f3926de6d324351ddcda93c"
+}
