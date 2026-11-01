@@ -143,3 +143,27 @@ Theo yêu cầu tiếp tục của người dùng, dựng thêm 50 câu source-r
 - `graphify update .` hoàn tất; graph mới có23.841 node,75.802 edge,794 communities. Tool cảnh báo thiếu `tree_sitter_sql` cho9 file SQL và một file header trong `.venv-cloak-test` có syntax parse issue; không ảnh hưởng batch câu hỏi. Graphify label LLM chưa chạy.
 
 Đợt dựng lô này đã đạt PASS và artifact được kiểm hash. Tiếp theo commit đúng scope gồm edition v2, disposition v1, helper, plan và AGENTS. Không nhập lô này vào TRAIN tổng; bước downstream tiếp theo vẫn là global split/admission review.
+
+## Gộp hai lô100 — kiểm trước khi nhận TRAIN
+
+Người dùng chốt thực hiện gộp `unified37-question-pilot50-hardneg-v3` và `unified37-question-next50-v2`. Codex-only, provider0. Các edition đầu vào bất biến; tạo derivative mới. Không mở câu hỏi Gold/test. Tập đang xét là100 câu dự kiến TRAIN, chưa thay controller V72 hoặc thêm vào model production.
+
+1. **INPUT_BYTES:** kiểm manifest local và Git blob. Nếu Git đổi CRLF/LF, chỉ phục hồi từ working bytes khi hash khớp pin; thêm thuộc tính `-text`, giữ commit cũ làm lịch sử. Không sửa manifest để bỏ lỗi. Checkpoint đầu phát hiện11 provenance blob của next50-v2 bị Git normalize ở commit54df9cb3; working bytes khớp pin, đang khôi phục Git transport.
+2. **MERGE_SCOPE:** gộp ID/hash bất biến, rà100 query/facts/positive; tìm trùng nguyên câu, trùng proposition và overlap thành phần riêng. Shared chunk không tự chứng minh trùng. Câu trùng thực thì giữ bản đầy đủ hơn theo source/review, loại bản thừa có disposition; không sinh câu bù trong đợt audit.
+3. **GLOBAL_SOURCE_SPLIT:** kiểm tất cả positive/negative với exact witness hiện hành, group/component, registry bảo vệ Gold/test/validation40. Kiểm cùng passage theo đúng query/fact revision; nhãn khác trên query khác không tự là xung đột. Thiếu witness/closure -> blocked cụ thể, không gọi leakage nếu chưa có evidence.
+4. **COVERAGE:** báo số câu theo topic, source family/component, văn bản; đếm query và đơn vị proposition/overlap riêng. Không gọi tỷ lệ văn bản là độ phủ nội dung toàn37 file. Xuất khoảng trống theo taxonomy để dùng cho phân bổ sau.
+5. **RECEIPT:** derivative chứa dataset ứng viên đã loại duplicate/blocked nếu có, ledger dispositions, nguồn pin/review, report và HTML100 để xem; source/hash/token/label/split gates, regression và Git transport check pass rồi commit.
+
+PASS khi mọi100 hàng có disposition được kiểm và derivative chỉ giữ hàng đạt, mọi pair<=384, >=2 negative khác nội dung/câu, không partial làm negative, không protected overlap còn mở, evidence/hash và kết quả đã ghi/commit. Nếu admission không thể chứng nhận từ registry hiện có thì đóng `STOP_NOT_MET_GLOBAL_ADMISSION_EVIDENCE` cho phần đó nhưng vẫn hoàn tất audit/coverage/receipt; không hạ gate hoặc coi100 câu đủ để train. Không tự đưa vào TRAIN tổng khi chưa có validation/test và baseline cùng giao thức của dataset280.
+
+### Checkpoint hoàn tất audit gộp100 (2026-11-01)
+
+- Derivative hiện hành: `reports/unified37-merged100-v3/`; lệnh tái kiểm `py -3.12 -m tools.data.question_merge100 --verify`. Gồm review HTML, báo cáo, câu hỏi, disposition, kiểm cấu trúc và bundle audit có pin nguồn/review.
+- Kết quả:100 câu,100 positive+388 negative; mỗi câu ít nhất2 negative khác nội dung; max376/384 token. Nguồn/split488/488 PASS; không overlap Gold283/validation40; không mâu thuẫn nhãn cùng query/fact revision/passage. Không mở Gold/test và không gọi provider.
+- Rà trùng:93 cặp triage thủ công (73 khác biệt,20 overlap một phần), không phát hiện duplicate hoàn toàn trong tập triage; không coi đây là chứng minh unique tuyệt đối. Giữ cả100 câu.
+- Sửa derivative:3 câu đổi scope/fact và rejudge đủ15 pair;5 metadata topic/intent/style được khôi phục từ query/fact nguyên vẹn. Câu NĐ158 Điều44 giữ page điều khoản59, ghi runtime heading-context58–59; đây là kiểm tra markdown/hash, chưa mở ảnh PDF.
+- Coverage của 100:6/9 topic,13/33 văn bản canonical,8 source groups; thiếu quy tắc đường bộ, xử phạt/điểm, hạ tầng/khai thác. Đây là phân bổ mẫu, không phải coverage toàn corpus/proposition.
+- Git transport: sau commit54df9cb3,11 artifact ở mỗi next50 edition có blob CRLF/LF lệch manifest; working bytes vốn khớp pin. Đã thêm `-text`, khôi phục và kiểm Git index: next50-v1 38/38, v2 40/40 khớp. v1 vẫn bị invalidated; đây chỉ sửa transport bytes, không phục hồi nhãn PASS của v1.
+- Kiểm thử: `py -3.12 -m pytest tests/test_question_merge100.py -q` →4 passed; exporter build và verify100/100,30 artifact hash. `train_admitted:false`, `current_law_certified:false`; đây chưa phải dataset train-ready.
+- Đối chiếu số lượng: V72 hiện có66 ID TRAIN; 100 ID của derivative không trùng các ID đó. Nếu cả166 được revalidate và admitted thì còn34 slot tới mục tiêu200 TRAIN, không phải100. Trạng thái 100 câu hiện tại vẫn là source-relative candidate, chưa admitted.
+- Tiếp theo: revalidate/reconcile ID166 theo controller hiện hành trước khi nhận TRAIN; chỉ khi pass mới chốt capacity còn34. Độc lập freeze validation40/test40 theo protected source group và chạy baseline cùng protocol. Không sinh câu bù trong checkpoint audit này.

@@ -1,0 +1,29 @@
+{
+  "gate": "PASS_MERGE100_SOURCE_RELATIVE_AUDIT",
+  "questions_retained": 100,
+  "duplicates_removed": 0,
+  "positive_pairs": 100,
+  "negative_pairs": 388,
+  "maximum_pair_tokens": 376,
+  "minimum_negatives_per_question": 2,
+  "source_split_pairs_audited": 488,
+  "semantic_triage_pairs_reviewed": 93,
+  "semantic_corrections": 3,
+  "metadata_repairs": 5,
+  "primary_topics_with_questions": 6,
+  "primary_topics_total": 9,
+  "train_admitted": false,
+  "source_relative_only": true,
+  "current_law_certified": false,
+  "provider_calls": 0,
+  "gold_test_contents_opened": false,
+  "question_count_reconciliation": {
+    "current_v72_active_train_ids": 66,
+    "merged100_ids_distinct_from_v72": 100,
+    "distinct_ids_before_revalidation": 166,
+    "target_train_questions": 200,
+    "additional_train_slots_if_all_166_are_revalidated_and_admitted": 34,
+    "partial_proposition_overlap_pairs_in_merged100": 20
+  },
+  "next_locked_action": "Reconcile V72 66 and these100 IDs under the current split/semantic contract; only if all are revalidated and admitted, source34 additional TRAIN questions for the 200 target. Separately freeze40 validation/40 test under protected source groups and run the same-protocol baseline."
+}

@@ -281,6 +281,27 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
   and 2 are confirmed missing from the bounded ledger. These results do not
   certify whole-corpus coverage, current legal validity, or train readiness.
 
+## Question-pool merge checkpoint (2026-11-01)
+
+- For hash-pinned CRLF provenance artifacts, checking working-tree bytes is not
+  enough: also compare each manifest hash to the Git index blob before commit.
+  Use a scoped `-text` attribute and restore only bytes already matching the
+  frozen manifest. Keep the historical commit and any invalidated edition's
+  disposition; do not rewrite its manifest to hide a transport mismatch.
+- Validate metadata text (`topic`, `intent`, `style`) for replacement/corrupt
+  characters alongside query and facts. If metadata is damaged but query/facts
+  remain intact, record a derived repair bound to the exact parent hash.
+- For source-relative questions about a scoped regime, require that scope in the
+  query/fact and in the runtime passage. If a heading crosses a page boundary,
+  preserve the legal clause's own page and separately record the verified
+  runtime context page span; do not claim PDF-image verification unless images
+  were actually checked.
+- The 2026-11-01 merged100 derivative is a source-relative audit candidate, not
+  TRAIN admission: 100 IDs are distinct from the 66 current V72 IDs, so 166 is
+  only a provisional distinct-ID count. If all166 later pass revalidation and
+  admission under the 200-TRAIN target, 34 slots remain. Partial proposition
+  overlap and whole-corpus coverage must be reported separately.
+
 ## Question-pool continuation decision (2026-11-01)
 
 - The user selected Codex-only processing for the remaining question-pool work; do not make new 9Router/provider calls. Historical model receipts may be retained only with their true route/provenance, and Codex rejudgments must name Codex as reviewer.
