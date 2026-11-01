@@ -53,11 +53,15 @@ Không mặc định chia nguyên nhóm văn bản vào TRAIN nếu registry c�
 
 ## Phân bổ nội dung và số lượng
 
-Không đặt ngay tổng500/1000. Trước hết xây danh sách answer units đủ nghĩa cho toàn37 nguồn, gồm phạmvi, subject, điều kiện, ngoại lệ, sốliệu/đơnvị và quan hệ sửađổi. Thống kê đủĐiều có nội dung hữuích, rồi bổ sung theo sốproposition độc lập/độphứctạp; không chia đều mỗiĐiều hoặc mỗiPDF.
+**Khôi phục mốc kế hoạch đã chốt từ2026-10-28:** mục tiêu550 câuTRAIN phủ ít nhất350 proposition/aspect độc lập, tối thiểu70 validation và100 test; tổng mục tiêu720 câu. Căn cứ `docs/superpowers/plans/2026-10-28-balanced-legal-reranker-dataset.md` phầnGoal/Task3 và `docs/superpowers/specs/2026-10-28-balanced-legal-reranker-dataset-design.md` phầnEvaluation. Trả lời trước nói chưa có tổng dự tính là bỏ sót kế hoạch này; checkpoint2026-11-01 khôi phục nó, không sửa artifact cũ đã pin.
+
+720 là tổng mục tiêu dataset, không phải720 câu mới cộng thêm mọi câu lịch sử. Câu cũ chỉ được tính sau đối chiếuID/hash, chốngtrùng, scope và split hiệnhành; không cộng thô66+82+40 để báo tiếnđộ. 50pilot là hai lô đầu của phần cần tạo, không cộng thêm50 lên720. 40validation đơný hiệntại giữ riêng như regressionanchor; chưa mặcđịnhđủ40/70 của validation cân bằng/độkhó mới, chỉ tính nếu protocol mới xácminhphùhợp trướcchọnmodel.
+
+Trước phânactualquota phải xây danh sách answer units đủ nghĩa cho toàn37 nguồn, gồm phạmvi, subject, điều kiện, ngoại lệ, sốliệu/đơnvị và quan hệ sửađổi. Thống kê đủĐiều có nội dung hữuích, rồi bổ sung theo sốproposition độc lập/độphứctạp; không chia đều mỗiĐiều hoặc mỗiPDF. Mục tiêu550 có feasibilitygate: nếu >=350units nhưng thiếu550query hợp lệ thì chốt boundedN và báo thiếu cụthể; dưới350units ->STOP_NOT_MET_FEASIBILITY. Không sinhparaphrase đểlấp550.
 
 Taxonomy dùng cho phân bổ: quy tắc đường bộ; người lái/GPLX; phương tiện/đăngký; xử phạt/điểm; kiểmđịnh/an toàn kỹthuật; phí/lệphí/bảohiểm xe; vận tải; hạ tầng/khai thác đường; tuầntra/thủtục quảnlý. NĐ67 phải loại phần bảohiểm côngtrình ngoài domain. Topic mô tả nội dung, không dùng docID làm topic.
 
-Sau inventory, chọn nhóm chưa gán để hướng tới khoảng70/15/15 theo sốanswerunits đủđiềukiện cho TRAIN/validation/test mới. Đây là mục tiêu cânđối, không cưỡngép thay splitđãkhóa. Báo sốthựctế và khoảnglệch do lịch sử; không camkết tỷlệ trước feasibility. Testmới chỉ được soạn/freeze ở nhóm đủđộc lập trước xem điểm model; giữtách testlịch sử.
+Sau inventory, phânnhóm chưa gán để đápứng550TRAIN/70validation/100test (khoảng76,4%/9,7%/13,9% theo sốcâu), nhưng splitquyếtđịnh theo nhómnguồn trước authoring, không random từngcâu đểcưỡngéptỷlệ. Giữ splitđãkhóa; báo sốthựctế và khoảnglệch do lịch sử. Testmới chỉ được soạn/freeze ở nhóm đủđộc lập trước xem điểm model; giữtách testlịch sử. Bảo đảmvalidation/test phủtaxonomy, có câu điều kiện/ngoạilệ/sốliệu vàrobustness thayvì chỉ câu đơnýdễ.
 
 Pilot tiếp theo tốiđa50 câu mới,2 lô25: ưu tiên nội dungchưađượcphủ, có sốliệu/ngoạilệ/chủthể; sốcâuTRAIN/validation của pilot lấy theo các nhóm nguồn thực sự đủđiềukiện. Nếu thiếu một tập thì không bịa để đủtỷlệ. Không dùng40 câuvalidation cũ để train. Paraphrase không tạo coverageunit mới.
 
@@ -78,3 +82,5 @@ Pilot tiếp theo tốiđa50 câu mới,2 lô25: ưu tiên nội dungchưađư�
 ## Checkpoint đọc plan2026-11-01
 
 Đã xácminh bộ37/33,8 nhóm amendmentregistry, protectedGold registry và40validation mới. Chưa tính đủsemantic denominator; chưa phânactualunit quota/tập mới, chưa sinh câu trongcheckpointnày. File này là controller cho giaiđoạn dựngcâu tiếp theo. Kếhoạchtrain cũ đang STOP do validationđơný gầntrần; khônghạngưỡng +0,02 sauxemđiểm. Providercalls0.
+
+**Sửa checkpoint sốlượng:** đã đọc lại plan/spec2026-10-28, khôi phục550TRAIN +70validation +100test =720câu mục tiêu vàfloor350units. Thay đềxuất70/15/15 trướcđó bằng đúngtargetgốc;50pilot làsubset. Chưa tuyênbố đãcó đủnguồn phânbổ720 hoặc đãtạo720. Bước sau là kiểmkê/groupassign để xuất bảngcapacity/thiếu theo topic vàsplit, táisửdụngcâucũ chỉsau revalidation. Providercalls0.
