@@ -1,0 +1,78 @@
+{
+  "schema": "question-pool-train-v1-split-manifest-v4",
+  "gate": "PASS_SPLIT_ADMISSION",
+  "reviewer": "Codex /root",
+  "provider_calls": 0,
+  "train_admitted": 113,
+  "legal_validity_certified": false,
+  "amendment_evidence": {
+    "source": "Luật số 118/2025/QH15, Điều 8 khoản 10",
+    "official_url": "https://vanban.chinhphu.vn/?classid=1&docid=216534&orggroupid=1&pageid=27160",
+    "official_attachment_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/luatso118.2025.pdf",
+    "crosscheck_url": "https://thuvienphapluat.vn/van-ban/Bo-may-hanh-chinh/Luat-sua-doi-10-Luat-co-lien-quan-den-an-ninh-trat-tu-2025-so-118-2025-QH15-682798.aspx",
+    "retrieved_on": "2026-11-01",
+    "effective_date": "2026-07-01",
+    "effects": {
+      "LAW-DUONGBO-2024::dieu_83": {
+        "effect": "repealed",
+        "legal_locator": "Điều 8 khoản 10",
+        "evidence": "Bãi bỏ Điều 83 Luật Đường bộ số 35/2024/QH15."
+      },
+      "LAW-DUONGBO-2024::dieu_4": {
+        "effect": "not_listed_as_amended",
+        "legal_locator": "Điều 8"
+      },
+      "LAW-TTATGTDB-2024::dieu_74": {
+        "effect": "not_listed_as_amended",
+        "legal_locator": "Điều 7"
+      },
+      "LAW-TTATGTDB-2024::dieu_76": {
+        "effect": "not_listed_as_amended",
+        "legal_locator": "Điều 7"
+      },
+      "LAW-TTATGTDB-2024::dieu_79": {
+        "effect": "not_listed_as_amended",
+        "legal_locator": "Điều 7"
+      },
+      "LAW-TTATGTDB-2024::dieu_81": {
+        "effect": "not_listed_as_amended",
+        "legal_locator": "Điều 7"
+      },
+      "LAW-TTATGTDB-2024::dieu_83": {
+        "effect": "not_listed_as_amended",
+        "legal_locator": "Điều 7"
+      }
+    },
+    "scope_limit": "This amendment check covers the exact articles addressed by Law 118/2025/QH15. It is not a certification of current validity for the corpus or of amendments outside the pinned corpus/evidence."
+  },
+  "inputs": {
+    "reports/question-pool-train-v1-fast-lane/manifest-v1.json": "f51a3eaa76989ef1334d03c253de8dce1b1c002cdf009d29fd816de9b2747603",
+    "reports/question-pool-train-v1-fast-lane/controller-v1.jsonl": "b96a1d09b5170e5301e221b6c1fc9394e70cd3eef37f04aed552f8d30a976f1e",
+    "reports/question-pool-train-v1-rebind-v1/manifest.json": "52cb95dc268d9e56d7fe05bfdfedc230fb533cf1000d768aa7a703d433b6568d",
+    "reports/question-pool-train-v1-rebind-v1/rebind-v1.jsonl": "9e968861a6dcb6cfaa49b7755458877913b6d3d2782c94e39b232c7ea2d9d402",
+    "reports/reranker-source-correction-20261027/relations-v2/manifest.json": "56eb05ac33890fb58c29e4a2eb9f13fe7996004c0992893ecd0da638fb19addf",
+    "reports/reranker-source-correction-20261027/relations-v2/family-decisions.json": "c5175bb4559cfe971e5620be5f57c9c8ff04e2139e9378c276668ec79aed1608",
+    "reports/reranker-source-correction-20261027/relations-v2/relation-edges.json": "a52993d34e0cd144587a97f94c94a80e2933abb78ff80db0c059128280e7c080",
+    "reports/reranker-source-correction-20261027/relations-v2/summary.json": "506a811c7e7260544762a5a3a72d4301c4dc5631487615ebf2f74cdd0de81732",
+    "reports/reranker-source-correction-20261027/relations-v2/chunk-decisions.json": "5bc8ba4baf3fe2dfd676218e92972e25f89b454df741352e2c5a74674b52d0c5",
+    "reports/question-pool-label-token-split-v72/manifest-v72.json": "68171862068bab5e53e00452ab96294b6c7c40077da7ab82e2a431b2b07afd1b",
+    "reports/question-pool-label-token-split-v72/combined-decisions-v72.jsonl": "f88cb02a56b0d4a9b0bfd3261e7f9de607e4d171e35399202ce9e802d1528928",
+    "reports/question-pool-reconciliation-v2/registry.jsonl": "58f30376655349d44ed31e41730ea18f4cf6608fd32b45f637cee08a6db0e0de",
+    "reports/question-pool-source-coverage-risk-closure-v1/final-manifest.json": "d03249a4f74b08242fffe73ab6e548f04cc18418cde4c0163ab4364cf6634328",
+    "reports/question-pool-source-coverage-risk-closure-v1/source-block-ledger.jsonl": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "reports/synthetic-500-20261025/split-manifest.json": "9313ee0302fcaf932624ef983bce0c5d5b24e8bd2f13bf6b39be8ab82ea491de",
+    "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-wave24-train-admission-v2/manifest.json": "6bdcb9b88dca0c7871671349718362adc8fff775ce01c1b432c1f12a706140c6",
+    "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-wave24-train-admission-v2/split-decisions.json": "b298cc29624f44037b55321c46cf6da58b17a1ad4f3926de6d324351ddcda93c",
+    "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\build\\base\\corpus_v1_chunks.jsonl": "b57c93aabcf57fca9c89fade67f76c99b4b68f3543d73bf2c2263320e79448c5",
+    "tools/data/question_pool_train_v1_split_v4.py": "cacd579027f51d054b4b04c4aace0156e3db497771e71b6452fe65949e5cf96b"
+  },
+  "outputs": {
+    "split-decisions.json": "8f7130d02c0f1f9bb3ab7794a97156f890ff784ab9d20aaa5f4b222137bf4d6e",
+    "component-registry.json": "8ea05075968d13104db0a61f185166241e9a4bad87d3251b78f4042e7406cba0",
+    "protected-scope-audit.json": "97b07d5ead8d9cb3b5e102dd5f704fd642e4f90d838f1fcaab4b6fa2e194a3ce",
+    "source-relation-closure.json": "13c4cbe3b1d6b3e9330fc8c0fd2b20057930c55d26391b4d1ab93441c8bbe698",
+    "external-amendment-evidence.json": "045c41506a71073594c8ef3b2c6ea931b3a8c6e0a6c7089c28492e67763dcb6a",
+    "admitted-source-units.jsonl": "cceea6d7d0951864ca7e59853ce6064f90815439391bc9a79a5075016d4d434b",
+    "summary.json": "d563210b7567cc880eea8dc6390d1b31672b054925b3744166d29b10b3def604"
+  }
+}
