@@ -68,3 +68,8 @@ def test_batch_rejects_pilot_without_all_quality_gates():
     pilot["gate_valid"] = False
     with pytest.raises(ValueError, match="pilot_row_not_gate_valid"):
         build_lifecycle_batch(parents, [pilot])
+
+
+def test_batch_pins_requested_controller_revision_on_every_row():
+    result = build_lifecycle_batch(_parent_rows(), [], revision="merged100-r2")
+    assert {row["controller_revision"] for row in result["lifecycle_rows"]} == {"merged100-r2"}

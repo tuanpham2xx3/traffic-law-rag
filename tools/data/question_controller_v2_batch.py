@@ -20,7 +20,8 @@ def _row_hash(row: dict[str, Any]) -> str:
 
 
 def build_lifecycle_batch(parent_rows: list[dict[str, Any]],
-                          pilot_rows: list[dict[str, Any]]) -> dict[str, Any]:
+                          pilot_rows: list[dict[str, Any]], *,
+                          revision: str = "merged100-r1") -> dict[str, Any]:
     """Pin all 100 parent identities; carry only verified pilot rows forward.
 
     Rows outside the reviewed pilot remain explicitly blocked as unreviewed.
@@ -60,7 +61,7 @@ def build_lifecycle_batch(parent_rows: list[dict[str, Any]],
         parent_hash = _row_hash(parent)
         if question_id in pilots_by_id:
             row = copy.deepcopy(pilots_by_id[question_id])
-            row["controller_revision"] = "merged100-r1"
+            row["controller_revision"] = revision
             row["parent_question_sha256"] = parent_hash
             row["gate_results"]["controller_admission"] = False
             row["train_admitted"] = False
@@ -70,7 +71,7 @@ def build_lifecycle_batch(parent_rows: list[dict[str, Any]],
         else:
             row = {
                 "id": question_id,
-                "controller_revision": "merged100-r1",
+                "controller_revision": revision,
                 "parent_question_sha256": parent_hash,
                 "assessment_status": "not_revalidated_in_current_controller_revision",
                 "gate_results": {name: False for name in (

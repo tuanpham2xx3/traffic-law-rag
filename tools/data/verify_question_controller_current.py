@@ -100,8 +100,19 @@ def verify_current_controller(root: Path) -> dict[str, Any]:
         provenance = _jsonl(provenance_path) if provenance_path.is_file() else []
         expected_pairs = []
         for row in admitted:
+            facts = row.get("required_facts") or []
             for candidate in row.get("candidates", []):
                 label_name = candidate.get("label")
+                if label_name == "partial":
+                    indices = candidate.get("supported_fact_indexes")
+                    if (candidate.get("verified") is not True or candidate.get("uncertain") is not False
+                            or candidate.get("fact_revision_sha256") != row.get("fact_revision_sha256")
+                            or not isinstance(indices, list) or not indices
+                            or any(type(index) is not int or index < 0 or index >= len(facts) for index in indices)
+                            or len(set(indices)) != len(indices) or len(indices) >= len(facts)
+                            or not isinstance(candidate.get("reason"), str) or not candidate["reason"].strip()):
+                        issues.append(f"admitted_partial_candidate_invalid:{row.get('id')}")
+                    continue
                 if label_name not in {"positive", "negative"}:
                     issues.append(f"admitted_candidate_label_invalid:{row.get('id')}")
                     continue

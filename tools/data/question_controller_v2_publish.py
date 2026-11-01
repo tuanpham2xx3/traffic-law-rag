@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -57,7 +58,9 @@ def _build_train_pairs(train_rows: list[dict[str, Any]]) -> tuple[list[dict[str,
         candidates = row.get("candidates") or []
         positives = [candidate for candidate in candidates if candidate.get("label") == "positive"]
         negatives = [candidate for candidate in candidates if candidate.get("label") == "negative"]
-        if len(positives) != 1 or len(negatives) < 2 or len(positives) + len(negatives) != len(candidates):
+        partials = [candidate for candidate in candidates if candidate.get("label") == "partial"]
+        if (len(positives) != 1 or len(negatives) < 2
+                or len(positives) + len(negatives) + len(partials) != len(candidates)):
             raise ValueError(f"train_candidate_label_counts_invalid:{row.get('id')}")
         positive = positives[0]
         if (positive.get("verified") is not True
@@ -80,6 +83,16 @@ def _build_train_pairs(train_rows: list[dict[str, Any]]) -> tuple[list[dict[str,
                 raise ValueError(f"train_negative_contract_invalid:{row.get('id')}")
             normalized = " ".join(unicodedata.normalize("NFC", passage).casefold().split())
             negative_content.add(normalized)
+        for candidate in partials:
+            indices = candidate.get("supported_fact_indexes")
+            if (candidate.get("verified") is not True or candidate.get("uncertain") is not False
+                    or candidate.get("fact_revision_sha256") != row.get("fact_revision_sha256")
+                    or not isinstance(indices, list) or not indices
+                    or any(type(index) is not int or index < 0 or index >= len(facts) for index in indices)
+                    or len(set(indices)) != len(indices) or len(indices) >= len(facts)
+                    or not isinstance(candidate.get("reason"), str) or not candidate["reason"].strip()
+                    or not isinstance(candidate.get("passage"), str) or not candidate["passage"].strip()):
+                raise ValueError(f"train_partial_candidate_contract_invalid:{row.get('id')}")
         if len(negative_content) < 2:
             raise ValueError(f"train_negative_content_not_distinct:{row.get('id')}")
 
@@ -125,15 +138,23 @@ def _verify_parent_manifest(revision_dir: Path) -> list[dict[str, Any]]:
     return rows
 
 
-def publish_current_controller(revision_dir: Path, registry: dict[str, Any]) -> dict[str, Any]:
-    """Publish gate-valid reviewed rows; leave every other lifecycle row blocked."""
+def publish_current_controller(revision_dir: Path, registry: dict[str, Any], *,
+                               revision: str = "current-merged100-r1") -> dict[str, Any]:
+    """Publish one immutable controller revision and move its predecessor to history."""
+    if not re.fullmatch(r"current-merged100-r[1-9][0-9]*", revision):
+        raise ValueError("controller_revision_invalid")
+    revision_number = int(revision.rsplit("-", 1)[-1][1:])
     entries = registry.get("entries")
     if not isinstance(entries, list):
         raise ValueError("artifact_registry_entries_invalid")
     actual_current = sum(row.get("role") == "controller" and row.get("status") == "CURRENT"
                          for row in entries if isinstance(row, dict))
-    if actual_current or registry.get("current_controller_count") != 0:
-        raise ValueError("current_controller_already_exists")
+    declared_count = registry.get("current_controller_count")
+    if revision_number == 1:
+        if actual_current or declared_count != 0:
+            raise ValueError("current_controller_already_exists")
+    elif actual_current != 1 or declared_count != 1:
+        raise ValueError("previous_current_controller_missing_or_ambiguous")
 
     rows = _verify_parent_manifest(revision_dir)
     published: list[dict[str, Any]] = []
@@ -162,23 +183,26 @@ def publish_current_controller(revision_dir: Path, registry: dict[str, Any]) -> 
     if not train_rows:
         raise ValueError("no_gate_valid_train_rows_to_publish")
     train_pairs, pair_provenance = _build_train_pairs(train_rows)
+    reviewed_count = sum(row.get("assessment_status") == "pilot_quality_gates_verified"
+                         for row in published)
+    blocked_count = len(published) - reviewed_count
     summary = {
         "schema": "question-controller-current-summary-v1",
-        "revision": "current-merged100-r1",
+        "revision": revision,
         "question_count": len(published),
         **summarize_terminal_rows(published),
         "current_controller_published": True,
         "provider_calls": 0,
         "gold_test_text_opened": False,
         "limitations": [
-            "Only five pilot rows were revalidated and admitted in this controller revision.",
-            "The other 95 rows remain blocked as not revalidated in this controller revision.",
+            f"Only {reviewed_count} rows were revalidated and admitted in this controller revision.",
+            f"The other {blocked_count} rows remain blocked as not revalidated in this controller revision.",
             "Source checks cover cited PDF page spans only and do not certify whole-document approval or current legal validity.",
         ],
     }
 
     repo_root = revision_dir.resolve().parents[2]
-    output_dir = revision_dir / "current-r1"
+    output_dir = revision_dir / f"current-r{revision_number}"
     output_dir.mkdir(parents=True, exist_ok=True)
     rows_path = output_dir / "questions.lifecycle.jsonl"
     train_path = output_dir / "train-admitted.jsonl"
@@ -192,11 +216,11 @@ def publish_current_controller(revision_dir: Path, registry: dict[str, Any]) -> 
     pair_provenance_path.write_bytes(_jsonl_bytes(pair_provenance))
     summary_path.write_bytes(_json_bytes(summary))
     receipt = [
-        "# Current question controller receipt — pilot5 admission",
+        f"# Current question controller receipt — {revision}",
         "",
         "## Result",
         "",
-        "Five reviewed questions are admitted to the current TRAIN dataset. The current controller has 100 lifecycle rows; the other 95 remain blocked because they were not revalidated in this revision.",
+        f"{summary['train_admitted']} reviewed questions are admitted to the current TRAIN dataset. The current controller has {summary['question_count']} lifecycle rows; {summary['blocked']} remain blocked because they were not revalidated in this revision.",
         "",
         f"- Questions: {summary['question_count']}; source-valid: {summary['source_valid']}; gate-valid: {summary['gate_valid']}; TRAIN-admitted: {summary['train_admitted']}; blocked: {summary['blocked']}.",
         f"- Training pairs: {len(train_pairs)} (positive: {sum(row['label'] == 1.0 for row in train_pairs)}, negative: {sum(row['label'] == 0.0 for row in train_pairs)}); maximum encoded pair: {max(item['pair_tokens'] for item in pair_provenance)}/384 tokens.",
@@ -205,14 +229,19 @@ def publish_current_controller(revision_dir: Path, registry: dict[str, Any]) -> 
         "",
         "## Limits",
         "",
-        "This admits data to the reranker training dataset; it does not train or promote a model. Source review covered the cited PDF page spans only, not whole-document OCR approval or current legal validity. The other 95 questions remain blocked and are not in the training export.",
+        "This admits data to the reranker training dataset; it does not train or promote a model. Source review covered the cited PDF page spans only, not whole-document OCR approval or current legal validity. Blocked questions are not in the training export.",
         "",
         "See `current-controller.json`, the controller manifest, and `train-pair-provenance.jsonl` for hashes and source lineage.",
     ]
     receipt_path.write_text("\n".join(receipt) + "\n", encoding="utf-8", newline="\n")
 
     relative = lambda path: path.resolve().relative_to(repo_root).as_posix()
-    registry_entries_new = list(entries) + [
+    registry_entries_new = copy.deepcopy(entries)
+    for entry in registry_entries_new:
+        if entry.get("role") == "controller" and entry.get("status") == "CURRENT":
+            entry["status"] = "HISTORICAL"
+            entry["reason"] = f"Superseded by {revision}; original artifact bytes remain immutable."
+    registry_entries_new += [
         {"artifact_path": relative(rows_path), "role": "controller", "status": "CURRENT",
          "reason": "The only current 100-row lifecycle controller; only gate-valid pilot rows are admitted."},
         {"artifact_path": relative(train_path), "role": "training_dataset", "status": "DERIVATIVE",
@@ -229,7 +258,7 @@ def publish_current_controller(revision_dir: Path, registry: dict[str, Any]) -> 
     current_registry = build_registry(registry_entries_new, root=repo_root)
     if current_registry["current_controller_count"] != 1:
         raise ValueError("current_controller_registry_count_not_one")
-    registry_dir = revision_dir.parent / "artifact-registry-current-r1"
+    registry_dir = revision_dir.parent / f"artifact-registry-current-r{revision_number}"
     registry_dir.mkdir(parents=True, exist_ok=True)
     registry_path = registry_dir / "registry.json"
     registry_path.write_bytes(_json_bytes(current_registry))
@@ -239,7 +268,7 @@ def publish_current_controller(revision_dir: Path, registry: dict[str, Any]) -> 
 
     pointer = {
         "schema": "question-controller-current-pointer-v1",
-        "revision": "current-merged100-r1",
+        "revision": revision,
         "controller_path": relative(rows_path),
         "controller_sha256": _sha(rows_path.read_bytes()),
         "train_dataset_path": relative(train_path),
@@ -259,7 +288,7 @@ def publish_current_controller(revision_dir: Path, registry: dict[str, Any]) -> 
     pointer_path.write_bytes(_json_bytes(pointer))
     manifest = {
         "schema": "question-controller-current-manifest-v1",
-        "revision": "current-merged100-r1",
+        "revision": revision,
         "input_manifest_sha256": _sha((revision_dir / "manifest.json").read_bytes()),
         "outputs": {
             relative(rows_path): _sha(rows_path.read_bytes()),

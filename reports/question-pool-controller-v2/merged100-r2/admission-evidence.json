@@ -1,0 +1,892 @@
+{
+  "derived_appendix_witnesses": [
+    {
+      "appendix_candidate_corpus_sha256": "f85a43c0f73c5dbedc91e76a0392362131fa9dacc24fc95351ba7b18ddf7b07d",
+      "canonical_family": "ND-156-2024::phụ_lục_iii",
+      "chunk_id": "ND-156-2024::phu_luc_iii::0184",
+      "component_id": "new::ND-156-2024::phụ_lục_iii",
+      "fact_revision_sha256": "17889a8a20b7720ad9973b4593e44f8d612593507c0144015e5923660c61d08b",
+      "parent_split_sha256": "b298cc29624f44037b55321c46cf6da58b17a1ad4f3926de6d324351ddcda93c",
+      "physical_page": 32,
+      "question_id": "unified37-pilot-b01-004",
+      "reviewer": "Codex /root",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "source_markdown_sha256": "449502bfaa28031464b94c8ead26b5b9485237919a4b337ec1a761629e2524a2",
+      "source_pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "corrected_appendix_chunk_bound_to_uniform_train_source_group",
+      "witness_sha256": "d9c3d583808f9b2d504ab5780143b604771c1385a340b9538f5207cc5fd956bc"
+    }
+  ],
+  "gold_test_text_opened": false,
+  "protected_scope_evidence": {
+    "amendment-doc-group::ND-135-2021": {
+      "basis": {
+        "all_audit_rows_clear": true,
+        "gold_identity_hits": [],
+        "protected_audit_rows": 8,
+        "source_block_identity_hits": []
+      },
+      "overlap": [],
+      "protected_scope_clear": true,
+      "registry_checks": [
+        "protected_scope_audit",
+        "gold_family_registry",
+        "source_block_registry"
+      ],
+      "registry_hashes": {
+        "gold_family_registry": "a6ff0110ac2f8a64276d6d793df08a8b99d6e9398bc65fd815ce73ebc1a58d9f",
+        "protected_scope_audit": "fe02effdea99d381f8c96bf55cdf5685c1d93a545c16d10a43020ab5fa871bd4",
+        "source_block_registry": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a"
+      },
+      "source_group_id": "amendment-doc-group::ND-135-2021"
+    },
+    "amendment-doc-group::TT-14-2025-BXD": {
+      "basis": {
+        "all_audit_rows_clear": true,
+        "gold_identity_hits": [],
+        "protected_audit_rows": 18,
+        "source_block_identity_hits": []
+      },
+      "overlap": [],
+      "protected_scope_clear": true,
+      "registry_checks": [
+        "protected_scope_audit",
+        "gold_family_registry",
+        "source_block_registry"
+      ],
+      "registry_hashes": {
+        "gold_family_registry": "a6ff0110ac2f8a64276d6d793df08a8b99d6e9398bc65fd815ce73ebc1a58d9f",
+        "protected_scope_audit": "fe02effdea99d381f8c96bf55cdf5685c1d93a545c16d10a43020ab5fa871bd4",
+        "source_block_registry": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a"
+      },
+      "source_group_id": "amendment-doc-group::TT-14-2025-BXD"
+    },
+    "source-doc-group::ND-156-2024": {
+      "basis": {
+        "gold_identity_hits": [],
+        "protected_audit_exact_component_rows": 0,
+        "source_block_identity_hits": [],
+        "source_document_id": "ND-156-2024",
+        "source_group_train_rows": 164
+      },
+      "overlap": [],
+      "protected_scope_clear": true,
+      "registry_checks": [
+        "gold_family_registry",
+        "source_block_registry"
+      ],
+      "registry_hashes": {
+        "gold_family_registry": "a6ff0110ac2f8a64276d6d793df08a8b99d6e9398bc65fd815ce73ebc1a58d9f",
+        "protected_scope_audit": "fe02effdea99d381f8c96bf55cdf5685c1d93a545c16d10a43020ab5fa871bd4",
+        "source_block_registry": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a"
+      },
+      "source_group_id": "source-doc-group::ND-156-2024"
+    }
+  },
+  "provider_calls": 0,
+  "relation_registry": {
+    "new::ND-151-2024::dieu_11": {
+      "component_id": "new::ND-151-2024::dieu_11",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "amendment-doc-group::ND-135-2021",
+      "split": "train"
+    },
+    "new::ND-156-2024::dieu_10": {
+      "component_id": "new::ND-156-2024::dieu_10",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::ND-156-2024::dieu_14": {
+      "component_id": "new::ND-156-2024::dieu_14",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::ND-156-2024::dieu_16": {
+      "component_id": "new::ND-156-2024::dieu_16",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::ND-156-2024::dieu_18": {
+      "component_id": "new::ND-156-2024::dieu_18",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::ND-156-2024::dieu_19": {
+      "component_id": "new::ND-156-2024::dieu_19",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::ND-156-2024::dieu_21": {
+      "component_id": "new::ND-156-2024::dieu_21",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::ND-156-2024::dieu_24": {
+      "component_id": "new::ND-156-2024::dieu_24",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::ND-156-2024::dieu_25": {
+      "component_id": "new::ND-156-2024::dieu_25",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::ND-156-2024::dieu_26": {
+      "component_id": "new::ND-156-2024::dieu_26",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::ND-156-2024::dieu_3": {
+      "component_id": "new::ND-156-2024::dieu_3",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::ND-156-2024::dieu_6": {
+      "component_id": "new::ND-156-2024::dieu_6",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::ND-156-2024::dieu_7": {
+      "component_id": "new::ND-156-2024::dieu_7",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::ND-156-2024::dieu_8": {
+      "component_id": "new::ND-156-2024::dieu_8",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::ND-156-2024::dieu_9": {
+      "component_id": "new::ND-156-2024::dieu_9",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::ND-156-2024::phụ_lục_iii": {
+      "component_id": "new::ND-156-2024::phụ_lục_iii",
+      "revision": "corrected-appendix-source-group-r1",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train"
+    },
+    "new::TT-14-2025-BXD::dieu_27": {
+      "component_id": "new::TT-14-2025-BXD::dieu_27",
+      "revision": "pinned-split-parent-v2",
+      "source_group_id": "amendment-doc-group::TT-14-2025-BXD",
+      "split": "train"
+    }
+  },
+  "report": {
+    "derived_appendix_witnesses": [
+      {
+        "appendix_candidate_corpus_sha256": "f85a43c0f73c5dbedc91e76a0392362131fa9dacc24fc95351ba7b18ddf7b07d",
+        "canonical_family": "ND-156-2024::phụ_lục_iii",
+        "chunk_id": "ND-156-2024::phu_luc_iii::0184",
+        "component_id": "new::ND-156-2024::phụ_lục_iii",
+        "fact_revision_sha256": "17889a8a20b7720ad9973b4593e44f8d612593507c0144015e5923660c61d08b",
+        "parent_split_sha256": "b298cc29624f44037b55321c46cf6da58b17a1ad4f3926de6d324351ddcda93c",
+        "physical_page": 32,
+        "question_id": "unified37-pilot-b01-004",
+        "reviewer": "Codex /root",
+        "source_group_id": "source-doc-group::ND-156-2024",
+        "source_markdown_sha256": "449502bfaa28031464b94c8ead26b5b9485237919a4b337ec1a761629e2524a2",
+        "source_pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+        "split": "train",
+        "train_admitted": true,
+        "witness_basis": "corrected_appendix_chunk_bound_to_uniform_train_source_group",
+        "witness_sha256": "d9c3d583808f9b2d504ab5780143b604771c1385a340b9538f5207cc5fd956bc"
+      }
+    ],
+    "exact_split_rows": 50,
+    "gold_test_text_opened": false,
+    "limitations": [
+      "This is a five-row pilot derivative, not a published authoritative controller.",
+      "The source Markdown editions remain unapproved; only the cited PDF pages were visually checked."
+    ],
+    "protected_clear_group_count": 3,
+    "protected_group_count": 3,
+    "provider_calls": 0,
+    "rows": 10,
+    "schema": "question-controller-pilot5-admission-v1",
+    "source_registry_hashes": {
+      "block": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+      "component": "2d284900213124f2a63deb0ba9dcf3ca9a3042d190f75ca821bd0b3edd909cd2",
+      "gold": "a6ff0110ac2f8a64276d6d793df08a8b99d6e9398bc65fd815ce73ebc1a58d9f",
+      "protected": "fe02effdea99d381f8c96bf55cdf5685c1d93a545c16d10a43020ab5fa871bd4",
+      "split": "b298cc29624f44037b55321c46cf6da58b17a1ad4f3926de6d324351ddcda93c"
+    },
+    "status": "PILOT_PRECONTROLLER_GATE_COMPLETE",
+    "train_admitted": 0
+  },
+  "split_witnesses": [
+    {
+      "canonical_family": "ND-156-2024::dieu_6",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_2::0024",
+      "component_id": "new::ND-156-2024::dieu_6",
+      "fact_revision_sha256": "829fca2e40846c77960b290e994f55638ca01e790b4d37793aed815f2025f200",
+      "parent_split_row_sha256": "159e57fc2a22918fb288ca141cffc233a95dddf1bcc96d679121baffaedf9408",
+      "question_id": "unified37-pilot-b01-002",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "b4939d9b17b88f4efcb2e2ad69dbd8fc4141247c238ed3ab7dd36004f93b37fd"
+    },
+    {
+      "canonical_family": "ND-151-2024::dieu_11",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "component_id": "new::ND-151-2024::dieu_11",
+      "fact_revision_sha256": "829fca2e40846c77960b290e994f55638ca01e790b4d37793aed815f2025f200",
+      "parent_split_row_sha256": "1bbd224d875934c5b8789f8ad7d2328d3e27301f635c6fc9de8951524b04fd20",
+      "question_id": "unified37-pilot-b01-002",
+      "source_group_id": "amendment-doc-group::ND-135-2021",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "a95e256ccea06bbf42eff3d4befc2d86f76799f84ae8543715bcc9b8450d8018"
+    },
+    {
+      "canonical_family": "TT-14-2025-BXD::dieu_27",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "component_id": "new::TT-14-2025-BXD::dieu_27",
+      "fact_revision_sha256": "829fca2e40846c77960b290e994f55638ca01e790b4d37793aed815f2025f200",
+      "parent_split_row_sha256": "abc6b16ccd950f70160d6485181ae8e04994e6db77bac91f293c3911ea38c17e",
+      "question_id": "unified37-pilot-b01-002",
+      "source_group_id": "amendment-doc-group::TT-14-2025-BXD",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "01b5c77466ce8b5dbcec579f5eb67249f251810bdcfabcf7686d6580348bec7a"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_6",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "component_id": "new::ND-156-2024::dieu_6",
+      "fact_revision_sha256": "829fca2e40846c77960b290e994f55638ca01e790b4d37793aed815f2025f200",
+      "parent_split_row_sha256": "f64528d20aa4f9c488286237ea3330bcdf295d72a2d9c69bf1edbf813e43e4ef",
+      "question_id": "unified37-pilot-b01-002",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "7edd471d5da01ad25a28b826992c77c5225b0554174f07d816ffa1ca4bbf920d"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_7",
+      "chunk_id": "ND-156-2024::dieu_7::khoan_2::0028",
+      "component_id": "new::ND-156-2024::dieu_7",
+      "fact_revision_sha256": "829fca2e40846c77960b290e994f55638ca01e790b4d37793aed815f2025f200",
+      "parent_split_row_sha256": "b288fc566f5adba4085ff1d2ce88c7f8ae839bbe2830ecb8f3adfa83e02728f8",
+      "question_id": "unified37-pilot-b01-002",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "6778e3d6dffb45434e66eed16d9b3792f96b3677cd495275174323bcc4ba0873"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_8",
+      "chunk_id": "ND-156-2024::dieu_8::khoan_1::0030",
+      "component_id": "new::ND-156-2024::dieu_8",
+      "fact_revision_sha256": "17889a8a20b7720ad9973b4593e44f8d612593507c0144015e5923660c61d08b",
+      "parent_split_row_sha256": "f173646143477c46f71460aae44bae3291a3ccbea0162dfee34ff5a13ba1cc89",
+      "question_id": "unified37-pilot-b01-004",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "22e05a9a24a688f4a0cf2a395519d883647958fcb0122ac86bc7963e1c44232d"
+    },
+    {
+      "canonical_family": "ND-151-2024::dieu_11",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "component_id": "new::ND-151-2024::dieu_11",
+      "fact_revision_sha256": "17889a8a20b7720ad9973b4593e44f8d612593507c0144015e5923660c61d08b",
+      "parent_split_row_sha256": "1bbd224d875934c5b8789f8ad7d2328d3e27301f635c6fc9de8951524b04fd20",
+      "question_id": "unified37-pilot-b01-004",
+      "source_group_id": "amendment-doc-group::ND-135-2021",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "8f0f83963cce19b774cb9a91abb648c46ee6a4c31ed06d412cb89c709af6d433"
+    },
+    {
+      "canonical_family": "TT-14-2025-BXD::dieu_27",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "component_id": "new::TT-14-2025-BXD::dieu_27",
+      "fact_revision_sha256": "17889a8a20b7720ad9973b4593e44f8d612593507c0144015e5923660c61d08b",
+      "parent_split_row_sha256": "abc6b16ccd950f70160d6485181ae8e04994e6db77bac91f293c3911ea38c17e",
+      "question_id": "unified37-pilot-b01-004",
+      "source_group_id": "amendment-doc-group::TT-14-2025-BXD",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "6c33a23b9168cd10505413d443cfbf9e6a863f9e1d43a19d20ca2cd6fdea7e53"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_7",
+      "chunk_id": "ND-156-2024::dieu_7::khoan_2::0028",
+      "component_id": "new::ND-156-2024::dieu_7",
+      "fact_revision_sha256": "17889a8a20b7720ad9973b4593e44f8d612593507c0144015e5923660c61d08b",
+      "parent_split_row_sha256": "b288fc566f5adba4085ff1d2ce88c7f8ae839bbe2830ecb8f3adfa83e02728f8",
+      "question_id": "unified37-pilot-b01-004",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "738a55b2f5677e176b44ebb4ad32da014384d982fc55e7325abbdb616261a7f0"
+    },
+    {
+      "appendix_candidate_corpus_sha256": "f85a43c0f73c5dbedc91e76a0392362131fa9dacc24fc95351ba7b18ddf7b07d",
+      "canonical_family": "ND-156-2024::phụ_lục_iii",
+      "chunk_id": "ND-156-2024::phu_luc_iii::0184",
+      "component_id": "new::ND-156-2024::phụ_lục_iii",
+      "fact_revision_sha256": "17889a8a20b7720ad9973b4593e44f8d612593507c0144015e5923660c61d08b",
+      "parent_split_sha256": "b298cc29624f44037b55321c46cf6da58b17a1ad4f3926de6d324351ddcda93c",
+      "physical_page": 32,
+      "question_id": "unified37-pilot-b01-004",
+      "reviewer": "Codex /root",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "source_markdown_sha256": "449502bfaa28031464b94c8ead26b5b9485237919a4b337ec1a761629e2524a2",
+      "source_pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "corrected_appendix_chunk_bound_to_uniform_train_source_group",
+      "witness_sha256": "d9c3d583808f9b2d504ab5780143b604771c1385a340b9538f5207cc5fd956bc"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_9",
+      "chunk_id": "ND-156-2024::dieu_9::khoan_1::0033",
+      "component_id": "new::ND-156-2024::dieu_9",
+      "fact_revision_sha256": "c07eb4e477d979e3ec110c9f2d3112e925944f71ba6dd106e02c74cf869ccfb7",
+      "parent_split_row_sha256": "5b1e49a9636c1321068b4d222c504963b41b053a92e60f9cb40edc8250c1c416",
+      "question_id": "unified37-pilot-b01-005",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "471366b177243a0b7e76db4f0cadc89b61d692c324ef3ea031d11dfb4a1c9753"
+    },
+    {
+      "canonical_family": "ND-151-2024::dieu_11",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "component_id": "new::ND-151-2024::dieu_11",
+      "fact_revision_sha256": "c07eb4e477d979e3ec110c9f2d3112e925944f71ba6dd106e02c74cf869ccfb7",
+      "parent_split_row_sha256": "1bbd224d875934c5b8789f8ad7d2328d3e27301f635c6fc9de8951524b04fd20",
+      "question_id": "unified37-pilot-b01-005",
+      "source_group_id": "amendment-doc-group::ND-135-2021",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "c1360ba50f80ea0e37b0cf6f625feb0f16e3ce06794e8d8ff26869230cbaa0f1"
+    },
+    {
+      "canonical_family": "TT-14-2025-BXD::dieu_27",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "component_id": "new::TT-14-2025-BXD::dieu_27",
+      "fact_revision_sha256": "c07eb4e477d979e3ec110c9f2d3112e925944f71ba6dd106e02c74cf869ccfb7",
+      "parent_split_row_sha256": "abc6b16ccd950f70160d6485181ae8e04994e6db77bac91f293c3911ea38c17e",
+      "question_id": "unified37-pilot-b01-005",
+      "source_group_id": "amendment-doc-group::TT-14-2025-BXD",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "63f428e01b775b8a0212abbcf1aee6ac09d7c8b715882ea206e8b484769d1c39"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_9",
+      "chunk_id": "ND-156-2024::dieu_9::khoan_4::diem_a::0036",
+      "component_id": "new::ND-156-2024::dieu_9",
+      "fact_revision_sha256": "c07eb4e477d979e3ec110c9f2d3112e925944f71ba6dd106e02c74cf869ccfb7",
+      "parent_split_row_sha256": "d91be8a268c6693e830a67fdb20ef246abc8f03398f170aa11acd0bc2d87fe36",
+      "question_id": "unified37-pilot-b01-005",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "115c979578ae9652f4975c6238134e7e752b6509ff702d8c5512d8cbcc8376ba"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_3",
+      "chunk_id": "ND-156-2024::dieu_3::khoan_6::0014",
+      "component_id": "new::ND-156-2024::dieu_3",
+      "fact_revision_sha256": "c07eb4e477d979e3ec110c9f2d3112e925944f71ba6dd106e02c74cf869ccfb7",
+      "parent_split_row_sha256": "5dd45b572eda50cc32ee69060dd82e575393b625a52063c3e33c9710ba7f46b8",
+      "question_id": "unified37-pilot-b01-005",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "3f69df900ebbf7206abda7c8a02b36e7273eec79ce148e3b07d7a6c62f4cc8d8"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_9",
+      "chunk_id": "ND-156-2024::dieu_9::khoan_5::0039",
+      "component_id": "new::ND-156-2024::dieu_9",
+      "fact_revision_sha256": "8f999af6a4eab52a9a6d13020d95f1eaa0d46d4727f6210498eed3eadeb7701e",
+      "parent_split_row_sha256": "3adf3256b5c0a012dc9bba3bff4e4dd95123decf256af8bc136627d19fd2bb8d",
+      "question_id": "unified37-pilot-b01-006",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "81f9169d4911e1273e6703610fecde497c4d868150babd74dbfbc95720dd1e04"
+    },
+    {
+      "canonical_family": "ND-151-2024::dieu_11",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "component_id": "new::ND-151-2024::dieu_11",
+      "fact_revision_sha256": "8f999af6a4eab52a9a6d13020d95f1eaa0d46d4727f6210498eed3eadeb7701e",
+      "parent_split_row_sha256": "1bbd224d875934c5b8789f8ad7d2328d3e27301f635c6fc9de8951524b04fd20",
+      "question_id": "unified37-pilot-b01-006",
+      "source_group_id": "amendment-doc-group::ND-135-2021",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "cedcce1920530913fd281e45f32a95e053b7da694e72b95a23f326a2a7367bb4"
+    },
+    {
+      "canonical_family": "TT-14-2025-BXD::dieu_27",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "component_id": "new::TT-14-2025-BXD::dieu_27",
+      "fact_revision_sha256": "8f999af6a4eab52a9a6d13020d95f1eaa0d46d4727f6210498eed3eadeb7701e",
+      "parent_split_row_sha256": "abc6b16ccd950f70160d6485181ae8e04994e6db77bac91f293c3911ea38c17e",
+      "question_id": "unified37-pilot-b01-006",
+      "source_group_id": "amendment-doc-group::TT-14-2025-BXD",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "59607e8af7033790e89fafc5ee48b8d424e9a48997c8b6803f969837307d5c9a"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_9",
+      "chunk_id": "ND-156-2024::dieu_9::khoan_1::0033",
+      "component_id": "new::ND-156-2024::dieu_9",
+      "fact_revision_sha256": "8f999af6a4eab52a9a6d13020d95f1eaa0d46d4727f6210498eed3eadeb7701e",
+      "parent_split_row_sha256": "5b1e49a9636c1321068b4d222c504963b41b053a92e60f9cb40edc8250c1c416",
+      "question_id": "unified37-pilot-b01-006",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "960d5d8518a5f0173a64be9984dd4f2bbb2a07f7133eae5ab5f90816279fe6bb"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_10",
+      "chunk_id": "ND-156-2024::dieu_10::khoan_1::0041",
+      "component_id": "new::ND-156-2024::dieu_10",
+      "fact_revision_sha256": "8f999af6a4eab52a9a6d13020d95f1eaa0d46d4727f6210498eed3eadeb7701e",
+      "parent_split_row_sha256": "7eb634d10d7927250554d3b164a1eed7bc459ed23105ab51b8cfe2ae6279138b",
+      "question_id": "unified37-pilot-b01-006",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "dcbc3c2c83cc7ece6279d8f5bc13e06df7aa6170036d38df8dcb9fcdb4783129"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_14",
+      "chunk_id": "ND-156-2024::dieu_14::khoan_1::diem_a::0059",
+      "component_id": "new::ND-156-2024::dieu_14",
+      "fact_revision_sha256": "fc1f49f5129dddae3ff1243f148446835bf4e8f3f0052262caf3d58cacf2ce29",
+      "parent_split_row_sha256": "8af4a9ba7ce1b19ad13273fee5c007c319290346eedbbb548c147fd1e129e6aa",
+      "question_id": "unified37-pilot-b01-007",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "2dd1f059bbff5b48b27f29faa1a52a2fc093bae14d3a6073b9acf6eff4599fa6"
+    },
+    {
+      "canonical_family": "ND-151-2024::dieu_11",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "component_id": "new::ND-151-2024::dieu_11",
+      "fact_revision_sha256": "fc1f49f5129dddae3ff1243f148446835bf4e8f3f0052262caf3d58cacf2ce29",
+      "parent_split_row_sha256": "1bbd224d875934c5b8789f8ad7d2328d3e27301f635c6fc9de8951524b04fd20",
+      "question_id": "unified37-pilot-b01-007",
+      "source_group_id": "amendment-doc-group::ND-135-2021",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "4c7ebbdaed8e93ab6e089b2436b936981e231548363d8e3aaf9481e603cf4d05"
+    },
+    {
+      "canonical_family": "TT-14-2025-BXD::dieu_27",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "component_id": "new::TT-14-2025-BXD::dieu_27",
+      "fact_revision_sha256": "fc1f49f5129dddae3ff1243f148446835bf4e8f3f0052262caf3d58cacf2ce29",
+      "parent_split_row_sha256": "abc6b16ccd950f70160d6485181ae8e04994e6db77bac91f293c3911ea38c17e",
+      "question_id": "unified37-pilot-b01-007",
+      "source_group_id": "amendment-doc-group::TT-14-2025-BXD",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "5897d18365ff190729b35e358d6e5d12b4acb69c851d38109d9cb9d1388c81da"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_14",
+      "chunk_id": "ND-156-2024::dieu_14::khoan_5::0067",
+      "component_id": "new::ND-156-2024::dieu_14",
+      "fact_revision_sha256": "fc1f49f5129dddae3ff1243f148446835bf4e8f3f0052262caf3d58cacf2ce29",
+      "parent_split_row_sha256": "a7d36b9ead85b487bfbc0147b10cbb6f5a51692bf3e40863a8f92cc8b3e1afcc",
+      "question_id": "unified37-pilot-b01-007",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "69c47ca73edb79acf84a27055d3a3546613904f16ce6378905ee56282c6f6d00"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_14",
+      "chunk_id": "ND-156-2024::dieu_14::khoan_2::0064",
+      "component_id": "new::ND-156-2024::dieu_14",
+      "fact_revision_sha256": "fc1f49f5129dddae3ff1243f148446835bf4e8f3f0052262caf3d58cacf2ce29",
+      "parent_split_row_sha256": "8376ba9254e996f995ad7449f59b9b257530d3ae3d83f356d8970933503f6da8",
+      "question_id": "unified37-pilot-b01-007",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "c9540d21c86a004b6420d9fceeca0c19464d799ecd1cf8287699e91a85015a21"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_14",
+      "chunk_id": "ND-156-2024::dieu_14::khoan_5::0067",
+      "component_id": "new::ND-156-2024::dieu_14",
+      "fact_revision_sha256": "8802556bb4f9cb159a85775e3b628424b3f8bb9d76992ab86491820f5c2d9ca1",
+      "parent_split_row_sha256": "a7d36b9ead85b487bfbc0147b10cbb6f5a51692bf3e40863a8f92cc8b3e1afcc",
+      "question_id": "unified37-pilot-b01-008",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "4ebd7ec0b0d927a7004c21d27492c2d769b9d11a19a810358f2c786a02747af1"
+    },
+    {
+      "canonical_family": "ND-151-2024::dieu_11",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "component_id": "new::ND-151-2024::dieu_11",
+      "fact_revision_sha256": "8802556bb4f9cb159a85775e3b628424b3f8bb9d76992ab86491820f5c2d9ca1",
+      "parent_split_row_sha256": "1bbd224d875934c5b8789f8ad7d2328d3e27301f635c6fc9de8951524b04fd20",
+      "question_id": "unified37-pilot-b01-008",
+      "source_group_id": "amendment-doc-group::ND-135-2021",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "3bb78811ed99980b25dbeccfc67fda6aea424fee14727f5df1086fb51de5717a"
+    },
+    {
+      "canonical_family": "TT-14-2025-BXD::dieu_27",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "component_id": "new::TT-14-2025-BXD::dieu_27",
+      "fact_revision_sha256": "8802556bb4f9cb159a85775e3b628424b3f8bb9d76992ab86491820f5c2d9ca1",
+      "parent_split_row_sha256": "abc6b16ccd950f70160d6485181ae8e04994e6db77bac91f293c3911ea38c17e",
+      "question_id": "unified37-pilot-b01-008",
+      "source_group_id": "amendment-doc-group::TT-14-2025-BXD",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "95174f9bcf0c4095abeaf1ed02cf12ee08dddfd0e8768a1b6558974cc795c35b"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_14",
+      "chunk_id": "ND-156-2024::dieu_14::khoan_3::0065",
+      "component_id": "new::ND-156-2024::dieu_14",
+      "fact_revision_sha256": "8802556bb4f9cb159a85775e3b628424b3f8bb9d76992ab86491820f5c2d9ca1",
+      "parent_split_row_sha256": "3ded8f0422c27eb2901934b1b3856f7c9646185951cc5e40e2456b549e6308c1",
+      "question_id": "unified37-pilot-b01-008",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "5b6788427a34f0fac17217c61d79431ad21fcd0c861aadc743df89f81b8bb6b6"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_14",
+      "chunk_id": "ND-156-2024::dieu_14::khoan_6::0068",
+      "component_id": "new::ND-156-2024::dieu_14",
+      "fact_revision_sha256": "8802556bb4f9cb159a85775e3b628424b3f8bb9d76992ab86491820f5c2d9ca1",
+      "parent_split_row_sha256": "ce6f6985489273ca2e8977677dbe66b23a7cac800a695bd966f3d306519fc48e",
+      "question_id": "unified37-pilot-b01-008",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "3862ef0b35afea1549f2904d9a4fc757c914d800cf9c483e429069f3f623a379"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_16",
+      "chunk_id": "ND-156-2024::dieu_16::khoan_2::0081",
+      "component_id": "new::ND-156-2024::dieu_16",
+      "fact_revision_sha256": "c14517fcf92bf58e9bab92cc0394a72fb886f8821f7b6f495050e8cf5a571d97",
+      "parent_split_row_sha256": "33b442221d48282eb49c5d7a8834db5660c1ec426fb36f7543364ba1e6f4332c",
+      "question_id": "unified37-pilot-b01-009",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "c96ef4ad62a78e4fbabccada71dc67b52d3acd6181bb2051dd1af3fe3bed7f7c"
+    },
+    {
+      "canonical_family": "ND-151-2024::dieu_11",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "component_id": "new::ND-151-2024::dieu_11",
+      "fact_revision_sha256": "c14517fcf92bf58e9bab92cc0394a72fb886f8821f7b6f495050e8cf5a571d97",
+      "parent_split_row_sha256": "1bbd224d875934c5b8789f8ad7d2328d3e27301f635c6fc9de8951524b04fd20",
+      "question_id": "unified37-pilot-b01-009",
+      "source_group_id": "amendment-doc-group::ND-135-2021",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "9980dad8ac1bd25f6e8d85287f361789bbe039c7e19ab719b0dad7b43f2910f0"
+    },
+    {
+      "canonical_family": "TT-14-2025-BXD::dieu_27",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "component_id": "new::TT-14-2025-BXD::dieu_27",
+      "fact_revision_sha256": "c14517fcf92bf58e9bab92cc0394a72fb886f8821f7b6f495050e8cf5a571d97",
+      "parent_split_row_sha256": "abc6b16ccd950f70160d6485181ae8e04994e6db77bac91f293c3911ea38c17e",
+      "question_id": "unified37-pilot-b01-009",
+      "source_group_id": "amendment-doc-group::TT-14-2025-BXD",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "c4b86813bea226520d190d287b83264baa434d0850ca471e862ec53e09441d3c"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_16",
+      "chunk_id": "ND-156-2024::dieu_16::khoan_1::0080",
+      "component_id": "new::ND-156-2024::dieu_16",
+      "fact_revision_sha256": "c14517fcf92bf58e9bab92cc0394a72fb886f8821f7b6f495050e8cf5a571d97",
+      "parent_split_row_sha256": "0ec79bbec36643ce4056499695473c59b7041c7c01e74645aba63968ccaeb213",
+      "question_id": "unified37-pilot-b01-009",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "56a3b1a28c4f7f50fec861fee00b4c7fef44246f010abea0fa3b8b26b8b4b7c1"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_25",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_3::0116",
+      "component_id": "new::ND-156-2024::dieu_25",
+      "fact_revision_sha256": "c14517fcf92bf58e9bab92cc0394a72fb886f8821f7b6f495050e8cf5a571d97",
+      "parent_split_row_sha256": "8383dce5438409187fb3dd02903fb226ef1b63fc500b9564d3861c34861d80ec",
+      "question_id": "unified37-pilot-b01-009",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "b3530bcda7145bdf7bad28ed76796282a79f1b3a317b0efba958cafbcf01d9f8"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_21",
+      "chunk_id": "ND-156-2024::dieu_21::khoan_2::0096",
+      "component_id": "new::ND-156-2024::dieu_21",
+      "fact_revision_sha256": "3652282f1d2e80b76c3c07937a46da85a976959271d6616ccc54e26ceb07cb32",
+      "parent_split_row_sha256": "23fad8fb506a8a4a993482e3aeb4b54fb89f54099d416b4546fa5590477e9eb9",
+      "question_id": "unified37-pilot-b01-010",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "92a5e784e57504db8d19110e9748a70f1e6d56f1478b7e3f5075fb8d0b893cd7"
+    },
+    {
+      "canonical_family": "ND-151-2024::dieu_11",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "component_id": "new::ND-151-2024::dieu_11",
+      "fact_revision_sha256": "3652282f1d2e80b76c3c07937a46da85a976959271d6616ccc54e26ceb07cb32",
+      "parent_split_row_sha256": "1bbd224d875934c5b8789f8ad7d2328d3e27301f635c6fc9de8951524b04fd20",
+      "question_id": "unified37-pilot-b01-010",
+      "source_group_id": "amendment-doc-group::ND-135-2021",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "459835a3c5d7b90005884bb82a998a540030f401123209535b6ce6c37c3e0805"
+    },
+    {
+      "canonical_family": "TT-14-2025-BXD::dieu_27",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "component_id": "new::TT-14-2025-BXD::dieu_27",
+      "fact_revision_sha256": "3652282f1d2e80b76c3c07937a46da85a976959271d6616ccc54e26ceb07cb32",
+      "parent_split_row_sha256": "abc6b16ccd950f70160d6485181ae8e04994e6db77bac91f293c3911ea38c17e",
+      "question_id": "unified37-pilot-b01-010",
+      "source_group_id": "amendment-doc-group::TT-14-2025-BXD",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "ceb66e3a5705c8bbb49bd3be576ed6567070f19681c59db7661d22af5eb82025"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_14",
+      "chunk_id": "ND-156-2024::dieu_14::khoan_3::0065",
+      "component_id": "new::ND-156-2024::dieu_14",
+      "fact_revision_sha256": "3652282f1d2e80b76c3c07937a46da85a976959271d6616ccc54e26ceb07cb32",
+      "parent_split_row_sha256": "3ded8f0422c27eb2901934b1b3856f7c9646185951cc5e40e2456b549e6308c1",
+      "question_id": "unified37-pilot-b01-010",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "16f60d13eff25e556563fc9825d05e1b6f629eb0fd009d34fb7593998f868128"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_18",
+      "chunk_id": "ND-156-2024::dieu_18::khoan_1::0084",
+      "component_id": "new::ND-156-2024::dieu_18",
+      "fact_revision_sha256": "3652282f1d2e80b76c3c07937a46da85a976959271d6616ccc54e26ceb07cb32",
+      "parent_split_row_sha256": "7454c965ae7276d0ce7c789687244e79f9dddc6ee9564b18ecdd08619a2a169d",
+      "question_id": "unified37-pilot-b01-010",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "632b7278d2ce848f841ce380ef4f9c1137bf18c3228468461b014ea7541ee6f5"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_25",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "component_id": "new::ND-156-2024::dieu_25",
+      "fact_revision_sha256": "3d7c67f94d896cf8e394ec840e684016ee9250b632b055e55d8764c11f8fb895",
+      "parent_split_row_sha256": "8a3d0b5e51971f7ab501fb804b78016a2f1b85d55d856073f011b7332617f7ae",
+      "question_id": "unified37-pilot-b01-011",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "0ece410d163c4d317e35bcd84e8113f0131a215faa116ded32cc5b24b6f5f459"
+    },
+    {
+      "canonical_family": "ND-151-2024::dieu_11",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "component_id": "new::ND-151-2024::dieu_11",
+      "fact_revision_sha256": "3d7c67f94d896cf8e394ec840e684016ee9250b632b055e55d8764c11f8fb895",
+      "parent_split_row_sha256": "1bbd224d875934c5b8789f8ad7d2328d3e27301f635c6fc9de8951524b04fd20",
+      "question_id": "unified37-pilot-b01-011",
+      "source_group_id": "amendment-doc-group::ND-135-2021",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "420025ce0d9a30989bbb5ec7218dec6423a1a88b8891e04bc6a3fd5a91777807"
+    },
+    {
+      "canonical_family": "TT-14-2025-BXD::dieu_27",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "component_id": "new::TT-14-2025-BXD::dieu_27",
+      "fact_revision_sha256": "3d7c67f94d896cf8e394ec840e684016ee9250b632b055e55d8764c11f8fb895",
+      "parent_split_row_sha256": "abc6b16ccd950f70160d6485181ae8e04994e6db77bac91f293c3911ea38c17e",
+      "question_id": "unified37-pilot-b01-011",
+      "source_group_id": "amendment-doc-group::TT-14-2025-BXD",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "33eb40a2773c289275b9d094d5cb0c27762d7ca81606b34b587ec6d1b8e3cd27"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_25",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_3::0116",
+      "component_id": "new::ND-156-2024::dieu_25",
+      "fact_revision_sha256": "3d7c67f94d896cf8e394ec840e684016ee9250b632b055e55d8764c11f8fb895",
+      "parent_split_row_sha256": "8383dce5438409187fb3dd02903fb226ef1b63fc500b9564d3861c34861d80ec",
+      "question_id": "unified37-pilot-b01-011",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "b50da65dc3343a842ae71a75bb574ae0fb5c69edf745555c05fbe69d79a839ca"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_25",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_1::0114",
+      "component_id": "new::ND-156-2024::dieu_25",
+      "fact_revision_sha256": "3d7c67f94d896cf8e394ec840e684016ee9250b632b055e55d8764c11f8fb895",
+      "parent_split_row_sha256": "2db01451e0f4ccdc7f187aceb857c767dae8d6f55363abeba6eab08f8da56d27",
+      "question_id": "unified37-pilot-b01-011",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "2b1a2f9c8ae7847d7622ed6e2383d0d10039eeab29a116891c1fddd52f9877b4"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_26",
+      "chunk_id": "ND-156-2024::dieu_26::khoan_3::diem_a::0121",
+      "component_id": "new::ND-156-2024::dieu_26",
+      "fact_revision_sha256": "a1327558da11044b9cb2d13f606b4ee5991f7b9c9d88f6de22fa3caea3a7bb64",
+      "parent_split_row_sha256": "831df87a55cdbf947b062dc5aa6c4195a90663b1cfcc717149affbf20699d51f",
+      "question_id": "unified37-pilot-b01-012",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "275becb7e59be409a0ab0e0dc7717ff26a332d030c3f61edfde335c244c7e6a2"
+    },
+    {
+      "canonical_family": "ND-151-2024::dieu_11",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "component_id": "new::ND-151-2024::dieu_11",
+      "fact_revision_sha256": "a1327558da11044b9cb2d13f606b4ee5991f7b9c9d88f6de22fa3caea3a7bb64",
+      "parent_split_row_sha256": "1bbd224d875934c5b8789f8ad7d2328d3e27301f635c6fc9de8951524b04fd20",
+      "question_id": "unified37-pilot-b01-012",
+      "source_group_id": "amendment-doc-group::ND-135-2021",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "ab3e9658c7a4f02bc48ab5fc79a3503eb5235b82e57a32f1d9c3796a4c996510"
+    },
+    {
+      "canonical_family": "TT-14-2025-BXD::dieu_27",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "component_id": "new::TT-14-2025-BXD::dieu_27",
+      "fact_revision_sha256": "a1327558da11044b9cb2d13f606b4ee5991f7b9c9d88f6de22fa3caea3a7bb64",
+      "parent_split_row_sha256": "abc6b16ccd950f70160d6485181ae8e04994e6db77bac91f293c3911ea38c17e",
+      "question_id": "unified37-pilot-b01-012",
+      "source_group_id": "amendment-doc-group::TT-14-2025-BXD",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "6ff10e851e4c79b60a723b7c89defdc87bbbf64b2714335c81c867a404c62948"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_24",
+      "chunk_id": "ND-156-2024::dieu_24::khoan_1::0106",
+      "component_id": "new::ND-156-2024::dieu_24",
+      "fact_revision_sha256": "a1327558da11044b9cb2d13f606b4ee5991f7b9c9d88f6de22fa3caea3a7bb64",
+      "parent_split_row_sha256": "1666251a9ad5b41f1fe35fabd45041a8009f87e8b883ebbf289c0f2390716e76",
+      "question_id": "unified37-pilot-b01-012",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "83a51b4376ddd8163d55ea5c2e9b4d9235df823ef439aa30b88bc96820f55795"
+    },
+    {
+      "canonical_family": "ND-156-2024::dieu_19",
+      "chunk_id": "ND-156-2024::dieu_19::0086",
+      "component_id": "new::ND-156-2024::dieu_19",
+      "fact_revision_sha256": "a1327558da11044b9cb2d13f606b4ee5991f7b9c9d88f6de22fa3caea3a7bb64",
+      "parent_split_row_sha256": "4ea733655d4a24c6cb436aeccd637ae50741319a9206b89a723eae6b148ba7f1",
+      "question_id": "unified37-pilot-b01-012",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true,
+      "witness_basis": "exact_current_parent_split_row",
+      "witness_sha256": "b747f3551afbe9374df4834eebf85475e782fc8eeb34835efb09cf08677e855d"
+    }
+  ]
+}

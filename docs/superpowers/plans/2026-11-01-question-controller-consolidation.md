@@ -186,3 +186,16 @@ Plan chỉ được dừng khi Tasks 1–8 hoàn tất và current controller c�
 ## User-directed pilot admission checkpoint (2026-11-01)
 
 The user requested that the five reviewed pilot questions be added to TRAIN. Published `current-merged100-r1` with the five gate-valid pilot rows admitted and the other 95 rows explicitly blocked as not revalidated in this controller revision. This satisfies the immediate five-question admission request but does not complete semantic migration/review of the other 95 rows; do not mark the broader 100-question migration plan complete on this basis. Model training and promotion were not performed.
+
+
+## Next-ten admission checkpoint (2026-11-01)
+
+The next ten rows were source-reviewed and admitted in a new immutable controller revision, `current-merged100-r2`. The five r1 rows remain admitted; r1 is registered historical and its bytes were preserved. Current pointer verification passes with 100 unique lifecycle rows, 15 source-valid/gate-valid/TRAIN-admitted, and 85 blocked as `not_revalidated_in_current_controller_revision`.
+
+- New reviewed IDs: `unified37-pilot-b01-002`, `-004` through `-012` (10 rows; `-003` was already admitted in r1).
+- Export: 69 pairs (15 positive, 54 negative), max 201/384 encoded tokens. Six candidates across the new ten are `partial` and are excluded from negative and pair exports.
+- Source/split admission evidence: 50 exact candidate witnesses, 3/3 protected groups clear, provider calls 0, Gold/test text unopened. Page 32 of the pinned ND-156 PDF was visually checked: the candidate previously classified under Article 29 is an Appendix III sample; r2 uses a derived Appendix III family/witness. This is a structural-family correction, not an OCR correction.
+- The r2 admission-evidence original remains unchanged. Its metadata-only correction v1 had a corrupted Appendix III display string. Use correction v3, which pins v1's hash and records the correct `ND-156-2024::phụ_lục_iii` string without changing gate decisions; the intermediate malformed v2 attempt is retained as `.invalidated` provenance, outside JSON discovery.
+- Verification: current-controller verifier passed; relevant six-module test suite passed 21 tests. Full repository test collection remains blocked by the unrelated missing module `traffic_rag.runtime.role_aware_numeric_guard_v2`. Graphify update completed: 14,725 nodes, 44,811 edges, 499 communities; 9 SQL files were skipped because `tree_sitter_sql` is not installed.
+
+This completes the user's immediate “next 10” request only. It does not complete the 100-row semantic migration, train or promote a reranker, certify whole-document OCR, or establish current legal validity. The next action is the following ten candidate rows under the same source/split/protected-evidence gates; do not infer admission from counts or reuse stale family witnesses.

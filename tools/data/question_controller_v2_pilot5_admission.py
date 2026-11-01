@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.data.question_controller_v2_admission import admit_question
+from tools.data.question_controller_v2_appendix_witness import derive_appendix_witness
 
 
 SPLIT_PATH = "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-wave24-train-admission-v2/split-decisions.json"
@@ -170,32 +171,20 @@ def build_admission_derivative(root: Path, rows: list[dict[str, Any]]) -> tuple[
                 witness["witness_sha256"] = _canonical_hash(witness)
                 split_index[witness_key] = witness
                 continue
-            if chunk_id not in {"ND-156-2024::phu_luc_i::0135", "ND-156-2024::phu_luc_iv::0194"}:
+            if chunk_id not in appendix:
                 raise PilotAdmissionError(f"exact_split_witness_missing:{question['id']}:{chunk_id}")
             parsed = appendix[chunk_id]
-            family = f"ND-156-2024::{parsed['article_path']['appendix'].casefold().replace(' ', '_')}"
-            group = "source-doc-group::ND-156-2024"
-            siblings = [r for r in source_split_rows if r.get("source_group_id") == group]
-            if not siblings or any(r.get("split") != "train" or r.get("train_admitted") is not True for r in siblings):
-                raise PilotAdmissionError("appendix_source_group_split_not_uniform_train")
-            parent = {"chunk_id": chunk_id, "canonical_family": family,
-                      "source_group_id": group, "component_id": f"new::{family}",
-                      "split": "train", "train_admitted": True}
-            witness = {"question_id": question["id"],
-                       "fact_revision_sha256": question["fact_revision_sha256"],
-                       **parent,
-                       "witness_basis": "new_exact_chunk_bound_to_uniform_train_source_group",
-                       "parent_split_sha256": expected["split"],
-                       "source_markdown_sha256": "449502bfaa28031464b94c8ead26b5b9485237919a4b337ec1a761629e2524a2",
-                       "source_pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
-                       "parser_candidate_sha256": _sha(appendix_path.read_bytes()),
-                       "physical_page": parsed["page_start"],
-                       "reviewer": "Codex /root"}
-            witness["witness_sha256"] = _canonical_hash(witness)
+            witness, parent = derive_appendix_witness(
+                chunk_id=chunk_id, question_id=question["id"],
+                fact_revision_sha256=question["fact_revision_sha256"],
+                appendix_rows=appendix_rows, source_split_rows=source_split_rows,
+                parent_split_sha256=expected["split"],
+                appendix_corpus_sha256=APPENDIX_CORPUS_SHA256,
+                source_markdown_sha256="449502bfaa28031464b94c8ead26b5b9485237919a4b337ec1a761629e2524a2",
+                source_pdf_sha256="377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+                reviewer="Codex /root")
             split_index[witness_key] = witness
-            relation_registry[parent["component_id"]] = {
-                "component_id": parent["component_id"], "source_group_id": group,
-                "split": "train", "revision": "pilot5-appendix-split-r1"}
+            relation_registry[parent["component_id"]] = parent
             derived_witnesses.append(witness)
 
     result_rows = [admit_question(row, split_index, relation_registry, protected_registry) for row in rows]
@@ -208,7 +197,7 @@ def build_admission_derivative(root: Path, rows: list[dict[str, Any]]) -> tuple[
             row["blockers"].append("protected_scope_unverified")
         row["blockers"] = sorted(set(row["blockers"]))
     report = {
-        "schema": "question-controller-pilot5-admission-v1",
+        "schema": "question-controller-source-admission-v1",
         "rows": len(result_rows),
         "exact_split_rows": len(split_index),
         "derived_appendix_witnesses": derived_witnesses,
@@ -219,7 +208,7 @@ def build_admission_derivative(root: Path, rows: list[dict[str, Any]]) -> tuple[
         "gold_test_text_opened": False,
         "train_admitted": 0,
         "status": "PILOT_PRECONTROLLER_GATE_COMPLETE",
-        "limitations": ["This is a five-row pilot derivative, not a published authoritative controller.",
+        "limitations": [f"This is a {len(result_rows)}-row source admission derivative, not a published authoritative controller.",
                         "The source Markdown editions remain unapproved; only the cited PDF pages were visually checked."]
     }
     return result_rows, {"report": report, "split_index": split_index,
