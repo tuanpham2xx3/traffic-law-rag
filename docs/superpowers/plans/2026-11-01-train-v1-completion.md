@@ -139,12 +139,12 @@ Task 3 receipt (2026-11-01): `reports/question-pool-train-v1-questions-v3/` cont
 - Consumes: frozen Task 4 dataset and current production retriever/reranker.
 - Produces: candidate retrieval, conditional reranking and end-to-end metrics reported separately.
 
-- [ ] Write failing tests that count retrieval miss separately from reranker miss and reject test-set tuning.
-- [ ] Run baseline on TRAIN diagnostic and validation; keep test sealed.
-- [ ] Report Recall@10/@20, MRR@10, nDCG@10, all-hit, latency p50/p95 and peak RAM with denominators.
+- [x] Write failing tests that count retrieval miss separately from reranker miss and reject test-set tuning.
+- [x] Run baseline on TRAIN diagnostic and validation; keep test sealed.
+- [x] Report Recall@10/@20, MRR@10, nDCG@10, all-hit, latency p50/p95 and sampled peak RSS with denominators.
 - [ ] Run learning-curve slices 25/50/75/100% of TRAIN using fixed validation.
-- [ ] Lock model-selection metric and minimum improvement before training; store raw per-query output.
-- [ ] Commit baseline and training decision receipt.
+- [x] Lock model-selection metric and minimum improvement before training; store raw per-query output.
+- [x] Commit baseline and training decision receipt (this checkpoint commit; model-training decision remains gated on candidate audit and learning curve).
 
 ### Task 6: Train and select the reranker
 
@@ -220,3 +220,18 @@ Task 4 preflight (2026-11-01): local tokenizer audit of all 113 authored positiv
 
 
 Task 4 existing TRAIN base reconciliation (2026-11-01): correction to the earlier ?0 train-ready questions? wording. The V72 controller has 66 active TRAIN decisions. All 66 current rows were reconciled by proof SHA, canonical row digest, `current_split=train`, `train_admitted=true`, and the five proof checks (labels, pair384, protected split, semantic, source); 0 reconciliation errors. They contain 66 positive and 132 independently reviewed negative pairs, exactly 2 negatives/query. The pinned V72 pair audit has 198/198 rows within the 384-token limit (max 331) using tokenizer SHA `344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7`. This is the existing active TRAIN base, not the 93 new questions authored in Task 3. The new 93 are still not pair-labeled. V72?s 96 required facts remain separately subject to the coverage-ledger limitation recorded in AGENTS.md (92 supported, 2 revision-pending, 2 ledger-missing); do not erase that limitation or describe the full 66 as legal-validity-certified. Provider calls 0.
+
+
+## 2026-11-01 checkpoint ? pair eligibility and baseline
+
+**Decision:** the new 93-question set has **82/93 (88.17%) pair-ready under the current dataset gate**: 82 source-positive pairs plus 164 reviewed cross-scope negatives (two per question), 246 pairs total. The remaining 11 have partial evidence only. This is not 82 fully audited/admitted TRAIN questions: the top-50 candidate pool is not fully adjudicated, overlay candidate split admission is unverified, and one query has no full positive in top-50. Keep these counts separate from V72's 66 active TRAIN questions / 198 pairs; do not sum as deduplicated membership.
+
+**Verification:** `py -3.12 -m pytest -q tests/test_question_pool_train_v1_baseline.py tests/test_question_pool_train_v1_dataset.py` ? 20 passed. Dataset verifier ? `PASS_DATASET_ARTIFACT_INTEGRITY_AND_VALIDATION` (93 questions, 82 pair-ready, 246 pairs, manifest `49dba40e4f99f4549c2a187764a0bd93bff5168d9113e2573305daafec7771b9`). Validation verifier ? `PASS_VALIDATION_SOURCE_REBIND_TEST_REMAINS_SEALED` (17 queries; Gold test unopened).
+
+**Baseline:** validation on 17 independent dev questions using local reranker v2 (model SHA `6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052`; tokenizer SHA `344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7`): BM25 Recall@10 15/17 (88.24%), Recall@20 17/17, MRR@10 0.72255, nDCG@10 0.72197. Conditional reranking/end-to-end top-10: 17/17, MRR@10 0.95588, nDCG@10 0.94696; no fallback or top-k regression. End-to-end latency p50 828 ms / p95 4,715 ms; sampled process peak RSS 642.10 MB (25 ms sampling). This is a small validation baseline for the local artifact; Daytona/production hash is unverified and these metrics do not certify legal validity or generalization.
+
+**TRAIN-only diagnostic (not selection evidence):** 82 pair-ready queries on the same local artifact: candidate Recall@10 76/82 (92.68%), @20 80/82 (97.56%), @50 81/82 (98.78%); reranked top-10 76/82 (92.68%), MRR@10 0.74341, nDCG@10 0.78789. One full-positive retrieval miss at @50. Do not use this diagnostic to claim validation quality.
+
+**Artifacts:** `reports/question-pool-train-v1-candidate-semantic-audit-v2/` contains a 23-decision Codex overlay over 22 questions (6 positive, 12 partial, 5 negative); it is a selected-candidate derivative, not a complete top-50 adjudication and is not integrated into immutable dataset v1. `reports/question-pool-train-v1-baseline-v1/` stores baseline per-query output, summaries, selection contract, and a separate hash-pinned TRAIN diagnostic. Provider calls: 0.
+
+**Next locked action:** finish top-50 semantic adjudication for all 93 questions, verify every candidate's exact current source-group/split admission, repair/rewrite retrieval misses, and run pair/token/label gates before declaring the new set TRAIN-admitted. Keep the validation set frozen. Only then run learning-curve slices (25/50/75/100%) against the fixed validation and proceed to training. Gold/test stays sealed.

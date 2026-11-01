@@ -1,0 +1,19 @@
+{
+  "baseline_model_sha256": "6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052",
+  "baseline_value": 0.9469575501741733,
+  "minimum_absolute_improvement": 0.02,
+  "minimum_candidate_value": 0.9669575501741733,
+  "non_regression_gates": {
+    "candidate_recall_at_20": 1.0,
+    "require_no_validation_case_top10_regression": true,
+    "require_zero_reranker_fallbacks": true,
+    "reranked_recall_at_10": 1.0
+  },
+  "primary_metric": "validation conditional reranker nDCG@10",
+  "schema": "question-pool-train-v1-model-selection-contract-v1",
+  "sealed_test_gold_contents_opened": false,
+  "test_policy": "Keep sealed during model selection; open once only after candidate and release manifest are frozen.",
+  "threshold_basis": "Conservative project decision for this small fixed validation set; not a published universal threshold.",
+  "validation_case_count": 17,
+  "validation_scope": "source-relative pinned validation only; no test data; candidate and conditional reranking metrics are separated"
+}

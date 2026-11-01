@@ -1,0 +1,17 @@
+{
+  "schema": "question-pool-train-v1-train-diagnostic-manifest-v1",
+  "scope": "TRAIN diagnostic only; not validation/test/model selection",
+  "inputs": {
+    "train_sha256": "997f9db33a135b83eacbe34770287092e5076135d3821580f54417a69fb2efff",
+    "train_manifest_sha256": "49dba40e4f99f4549c2a187764a0bd93bff5168d9113e2573305daafec7771b9",
+    "corpus_sha256": "b57c93aabcf57fca9c89fade67f76c99b4b68f3543d73bf2c2263320e79448c5",
+    "model_sha256": "6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052",
+    "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7"
+  },
+  "outputs": {
+    "train-diagnostic.jsonl": "512a07f1d9cd5889e8e66bff2a1729d0a359389c5074c2ff7b8ffc0655703906",
+    "train-diagnostic-summary.json": "baf33415cc6e37cb5c8918313d7e9459c3d94262e463cbc98a4748b5452f7ec6"
+  },
+  "sealed_test_gold_contents_opened": false,
+  "provider_calls": 0
+}
