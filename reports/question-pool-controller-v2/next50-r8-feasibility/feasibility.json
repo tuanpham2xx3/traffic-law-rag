@@ -1,0 +1,418 @@
+{
+  "schema": "question-pool-next50-feasibility-v1",
+  "revision": "next50-r8-feasibility",
+  "as_of": "2026-11-02",
+  "current_controller_revision": "current-merged150-r7",
+  "current_train_questions": 148,
+  "requested_new_questions": 50,
+  "provider_calls": 0,
+  "gold_test_contents_opened": false,
+  "semantic_denominator_verified": false,
+  "input_hashes": {
+    "coverage_r2": "sha256:0cecb2654c2604cefb741f71d0d48577693e1b406891469b53a5c227ed132abf",
+    "source_candidate_queue": "sha256:54818926206f79b2d8ce1e3c19ae04bde70c0522b42886e2ff7253fb5c0ebc80",
+    "source_body_inventory": "sha256:252e6f313151991208557da4bec4d94a98030f3ba3cb942de7535b6ec42df681",
+    "author_questions_v3": "sha256:d428affc42e03b9a0f2685cb91a0df937a61e801baf4c7ec900ac541d132e5e3",
+    "current_parent_r7": "sha256:17d1c8f8181275734cb5828808d26d92bd61d129cca0a16ee9588b509d4c3473"
+  },
+  "remaining_previously_authored_drafts": {
+    "count": 43,
+    "positive_shape_counts": {
+      "5_positives": 2,
+      "2_positives": 6,
+      "3_positives": 3,
+      "one_positive": 32
+    },
+    "positive_document_counts": {
+      "ND-166-2024": 39,
+      "LAW-TTATGTDB-2024-P2": 3,
+      "LAW-DUONGBO-2024": 1
+    },
+    "status": "drafts_only; not current train admissions"
+  },
+  "structural_candidate_queue": {
+    "input_rows": 278,
+    "distinct_candidate_source_units": 278,
+    "status": "not_semantically_reviewed; not question-ready",
+    "substantive_body_candidates": 250,
+    "article_heading_context_candidates": 28
+  },
+  "quota_capacity_upper_bound": {
+    "selected_distinct_source_bodies": 22,
+    "counts_by_part": {
+      "LAW-TTATGTDB-2024-P1": 5,
+      "TT-40-2025-BXD": 2,
+      "LAW-DUONGBO-2024": 5,
+      "TT-11-2024-BGTVT": 2,
+      "LAW-TTATGTDB-2024-P2": 3,
+      "ND-166-2024": 5
+    },
+    "counts_by_instrument": {
+      "LAW-TTATGTDB-2024": 8,
+      "TT-40-2025-BXD": 2,
+      "LAW-DUONGBO-2024": 5,
+      "TT-11-2024-BGTVT": 2,
+      "ND-166-2024": 5
+    },
+    "counts_by_article": {
+      "LAW-TTATGTDB-2024::dieu_3": 2,
+      "LAW-TTATGTDB-2024::dieu_6": 2,
+      "LAW-TTATGTDB-2024::dieu_8": 1,
+      "TT-40-2025-BXD::dieu_3": 2,
+      "LAW-DUONGBO-2024::dieu_39": 2,
+      "LAW-DUONGBO-2024::dieu_4": 2,
+      "LAW-DUONGBO-2024::dieu_40": 1,
+      "TT-11-2024-BGTVT::dieu_4": 2,
+      "LAW-TTATGTDB-2024::dieu_47": 2,
+      "LAW-TTATGTDB-2024::dieu_49": 1,
+      "ND-166-2024::dieu_11": 2,
+      "ND-166-2024::dieu_13": 2,
+      "ND-166-2024::dieu_22": 1
+    },
+    "rejected_by_first_applicable_cap": {
+      "article_wave_cap": 78,
+      "part_wave_cap": 102,
+      "instrument_wave_cap": 76
+    },
+    "interpretation": "This is only a structural upper bound before source, semantic, quote, fact, negative, pair384, exact split witness, protected-scope and controller gates. It is not a count of questions or TRAIN admissions.",
+    "selected_candidate_kind": "substantive_body_candidate_only",
+    "selected_review_queue_sha256": "sha256:c249fb17db346bc71a36e4183c2d0a75023bc482bd3b500fad89c92617afb69d"
+  },
+  "zero_train_parts_classification": [
+    {
+      "physical_pdf_part_id": "08-VBHN-BTC-2023",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "protected": 29
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "protected-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "LAW-TTATGTDB-2024-P1",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "source_group_pending": 48,
+        "protected": 158,
+        "train_source_review_candidate": 21
+      },
+      "train_source_review_candidate_count": 21,
+      "train_candidate_families": [
+        "LAW-TTATGTDB-2024::dieu_3",
+        "LAW-TTATGTDB-2024::dieu_6",
+        "LAW-TTATGTDB-2024::dieu_8"
+      ],
+      "classification": "source-review-queue-present",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "ND-165-2024",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "protected": 683
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "protected-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "ND-168-2024",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "protected": 1103
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "protected-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "ND-218-2026-PART2",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "no-substantive-train-candidate-in-current-inventory",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "ND-238-2026",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "protected": 133
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "protected-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "ND-241-2026",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "protected": 221
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "protected-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "TT-105-2026-BCA",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "protected": 33
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "protected-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "TT-13-2025-BCA-P1",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "protected": 181
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "protected-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "TT-14-2025-BXD-PART1",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "no-substantive-train-candidate-in-current-inventory",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "TT-155-2025-BTC",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "split_pending": 35
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "split-pending-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "TT-17-2026-BXD-PART1",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "no-substantive-train-candidate-in-current-inventory",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "TT-238-2016-TT-BTC",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "protected": 26
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "protected-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "TT-40-2025-BXD",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "source_group_pending": 5,
+        "protected": 4,
+        "train_source_review_candidate": 11
+      },
+      "train_source_review_candidate_count": 11,
+      "train_candidate_families": [
+        "TT-40-2025-BXD::dieu_3"
+      ],
+      "classification": "source-review-queue-present",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "TT-47-2024-BGTVT",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "protected": 272
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "protected-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "TT-51-2025-BCA",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "protected": 16
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "protected-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "TT-55-2022-TT-BTC",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "protected": 24
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "protected-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "TT-65-2024-BCA",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "protected": 58
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "protected-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "TT-73-2024-BCA",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "split_pending": 214
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "split-pending-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    },
+    {
+      "physical_pdf_part_id": "TT-79-2024-BCA",
+      "current_train_count": 0,
+      "structural_status_counts": {
+        "non_article_context": 1,
+        "protected": 349
+      },
+      "train_source_review_candidate_count": 0,
+      "train_candidate_families": [],
+      "classification": "protected-only",
+      "appendix_or_form_status": "not_assessed",
+      "relation_scope": "not_assessed",
+      "exact_question_split_witness": "not_established_for_new_question"
+    }
+  ],
+  "decision": "STOP_NOT_MET_50_CURRENT_SOURCE_GROUP_AND_QUOTA_CAPACITY_INSUFFICIENT",
+  "reason": "50 cannot be made from current reviewed admissions. Current source-group membership plus exact source-unit admission yields 63 candidate bodies, but the frozen caps select only 10 bodies; these still require semantic review and question authoring. The 43 leftover drafts contain only 6 one-fact/one-positive questions within caps, and those still need current negative and controller gates. Expanding beyond these requires a new, hash-pinned train-source-group/split revision for additional source groups after protected Gold/validation/test audit.",
+  "next_action": "Complete semantic source review and author from the 10 bodies / 6 drafts; in parallel extend source-group admission safely from split-pending inventory. Do not publish a 50-question controller wave until 50 distinct source-supported questions pass all gates, or publish a smaller wave without relaxing caps.",
+  "current_group_review": {
+    "active_r7_train_groups": 5,
+    "distinct_structural_source_bodies_with_exact_v4_unit_admission_and_active_group_family": 63,
+    "quota_selected_source_bodies": 10,
+    "selected_counts_by_part": {
+      "LAW-DUONGBO-2024": 2,
+      "LAW-TTATGTDB-2024-P2": 3,
+      "ND-166-2024": 5
+    },
+    "selected_counts_by_instrument": {
+      "LAW-DUONGBO-2024": 2,
+      "LAW-TTATGTDB-2024": 3,
+      "ND-166-2024": 5
+    },
+    "selected_counts_by_article": {
+      "LAW-DUONGBO-2024::dieu_4": 2,
+      "LAW-TTATGTDB-2024::dieu_76": 1,
+      "LAW-TTATGTDB-2024::dieu_79": 2,
+      "ND-166-2024::dieu_11": 2,
+      "ND-166-2024::dieu_13": 2,
+      "ND-166-2024::dieu_22": 1
+    },
+    "selected_queue_sha256": "sha256:007a0be7190d9517cf1ccceb3db95c36e76ee7d247d5b2262997ed56b203498d",
+    "selected_rows_status": "source bodies for semantic review only; not question drafts and not controller admissions"
+  },
+  "remaining_authored_question_drafts": {
+    "count": 43,
+    "single_fact_single_positive_count": 32,
+    "quota_selectable_single_fact_drafts": 6,
+    "selected_counts_by_part": {
+      "LAW-TTATGTDB-2024-P2": 1,
+      "ND-166-2024": 5
+    },
+    "selected_counts_by_instrument": {
+      "LAW-TTATGTDB-2024": 1,
+      "ND-166-2024": 5
+    },
+    "selected_counts_by_article": {
+      "LAW-TTATGTDB-2024::dieu_76": 1,
+      "ND-166-2024::dieu_11": 2,
+      "ND-166-2024::dieu_24": 2,
+      "ND-166-2024::dieu_3": 1
+    },
+    "status": "drafts only; current controller must re-review semantic/source/negative/pair gates"
+  }
+}
