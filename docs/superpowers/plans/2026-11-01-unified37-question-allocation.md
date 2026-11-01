@@ -189,3 +189,16 @@ PASS khi mọi100 hàng có disposition được kiểm và derivative chỉ gi�
 - V1 proposal artifact remains immutable. V2 at `reports/unified37-question-source-unit-proposals-v2/` supersedes it for review because its quotes include local context that disambiguates repeated phrases and supplies the grammatical subject. The ND-218 refusal clause now includes the Chinese-vehicle scope; ND-156 fee responsibility includes the complete clause; ND-67 insurance-scope proposal includes the lead-in identifying the insurer as responsible.
 - V2 checks exact normalized source spans, retaining page marker removal and whitespace collapse only. This resolves source-text identity/scope for the six proposals, but does not append the Silver ledger or admit TRAIN. Run `py -3.12 -m tools.data.build_question_pool_unit_revisions --verify` and the reconciliation regression.
 - Continue with independent unit-scope review and a new bounded-ledger derivative; the original 613-unit ledger remains unchanged. Keep the two Appendix I questions blocked for source image and parser-family repair.
+
+
+## Checkpoint: merged100 source-unit crosswalk closure ? 2026-11-01
+
+Revision hi?n h?nh: `reports/unified37-question-reconciliation-166-v7/` (hash-pinned). Root Codex ?? r? th?m 78/78 c?u ngo?i review22: quote ngu?n kh?p tr?c ti?p trong source revision v? positive passage; 65 ?nh x? m?t unit, 8 c?n union nhi?u unit, 5 l? scoped subset. T?ng merged100 c? 100/100 crosswalk ?? review; 96 c? mapping unit ngu?n h? tr?, 4 v?n l? gap/family issue t? review22. Kh?ng s?a question/source, kh?ng append Silver, kh?ng admit TRAIN, provider calls=0, Gold/test v?n ??ng.
+
+S?u proposal fact v3 ???c root ??i chi?u l?i v?i clause ngu?n: 6/6 ???c source-relative support x?c nh?n; v?n l? proposal, ch?a nh?p ledger ho?c rejudge. V5 b? invalidated v? review hash ch? bao 78 d?ng v? digest field d?ng semantics kh?ng th?ng nh?t; V6 b? invalidated v? LF?CRLF l?m persisted-byte hash l?ch. Gi? c? hai nguy?n tr?ng l?m receipts; ch? d?ng V7.
+
+Ki?m tra: `py -3.12 -m pytest tests/test_build_merge100_crosswalk_v7.py tests/test_reconcile_question_pool_166.py -q` ? 6 passed; `build_question_pool_unit_revisions --verify` ? 6 proposals, 0 admission; `build_merge100_crosswalk_v7 --verify` ? 100 reviewed, 78 new, 0 admission; reconciliation v2 v?n `PENDING_NOT_TRAIN_READY`.
+
+C?n kh?a: V72 c? 4 fact/unit issues qua 3 c?u; ND-156 Appendix I c?n 2 family/split mismatch; ch?a c? independent test40; validation40 kh?ng th? ch?n model do headroom +0.02 v??t tr?n nDCG 1.0; exact split witness/protected-scope ph?i ch?y l?i.
+
+Vi?c k? ti?p: d?ng bounded-unit derivative m?i t? 6 proposal v3 sau review n?y (kh?ng thay ledger 613 c?), c?p nh?t mapping/rejudge nh?n b? ?nh h??ng; x? l? ND-156 Appendix I b?ng source/family/split revision ri?ng; sau ?? ki?m exact witness v? protected registry, r?i t?o validation/test ??c l?p. Kh?ng ???c g?i 100 c?u l? TRAIN-ready.

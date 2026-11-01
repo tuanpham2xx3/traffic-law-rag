@@ -13,7 +13,7 @@ V72 = ROOT / "reports/question-pool-coverage-stage-v1"
 V72_CONTROLLER = ROOT / "reports/question-pool-label-token-split-v72"
 MERGE = ROOT / "reports/unified37-merged100-v3"
 CROSSWALK = ROOT / "reports/unified37-question-reconciliation-166-v4"
-OUT = ROOT / "reports/unified37-question-source-unit-proposals-v2"
+OUT = ROOT / "reports/unified37-question-source-unit-proposals-v3"
 
 
 def j(path: Path):
@@ -156,11 +156,16 @@ hợp không gia hạn, cơ quan có thẩm quyền trả lời bằng văn bả
                 doc = doc.rsplit("-PART", 1)[0]
             if qid == "authoring-v3-12":
                 scoped_quote = '''2. Tổ chức hành nghề đấu giá tài sản có trách nhiệm thu, quản lý, sử dụng tiền bán hồ sơ theo quy định tại khoản 3 Điều 66 và điểm d khoản 2 Điều 78 Luật Đấu giá tài sản năm 2016 (được sửa đổi, bổ sung năm 2024).'''
+                if m["fact_index"] == 1:
+                    explicit_fact = "Việc thu, quản lý, sử dụng tiền bán hồ sơ đấu giá của tổ chức hành nghề đấu giá tài sản thực hiện theo khoản 3 Điều 66 và điểm d khoản 2 Điều 78 Luật Đấu giá tài sản năm 2016 (được sửa đổi, bổ sung năm 2024)."
+                else:
+                    explicit_fact = m["required_fact"]
             else:
                 scoped_quote = m["exact_quote"]
+                explicit_fact = m["required_fact"]
             proposals.append(proposal(
                 qid=qid, fact_index=m["fact_index"], family=m["source_family"], doc=doc,
-                source_quote=scoped_quote, question_fact=m["required_fact"], proposed_fact=m["required_fact"],
+                source_quote=scoped_quote, question_fact=m["required_fact"], proposed_fact=explicit_fact,
                 kind="NEW_BOUNDED_UNIT_GAP_PROPOSAL", rationale="Exact source quote is present in the selected positive, but no exact bounded-ledger unit exists. Proposal only; verify unit scope and lineage before adding to a new ledger revision.",
                 input_row_hash=m["question_row_sha256"],
             ))
@@ -183,10 +188,13 @@ Doanh nghiệp bảo hiểm có trách nhiệm bồi thường cho những thi�
 a) Thiệt hại ngoài hợp đồng về sức khỏe, tính mạng và tài sản đối với người thứ ba do xe cơ giới tham gia giao thông, hoạt động gây ra.'''
         else:
             source_quote = facts[0]["source_quote"]
+        explicit_fact = facts[0]["text"]
+        if qid == "unified37-pilot50-038":
+            explicit_fact = "Hành động cố ý gây thiệt hại của chủ xe cơ giới, người lái xe hoặc người bị thiệt hại là trường hợp loại trừ trách nhiệm bảo hiểm; doanh nghiệp bảo hiểm không có trách nhiệm bồi thường."
         proposals.append(proposal(
             qid=qid, fact_index=0, family=review["canonical_family_as_received"],
             doc=review["source_evidence"]["markdown_path"].rsplit("/", 1)[-1][:-3],
-            source_quote=source_quote, question_fact=facts[0]["text"], proposed_fact=facts[0]["text"],
+            source_quote=source_quote, question_fact=facts[0]["text"], proposed_fact=explicit_fact,
             kind="NEW_BOUNDED_UNIT_GAP_PROPOSAL", rationale="Manual crosswalk confirms no bounded unit for this exact source-backed fact; preserve as proposal, not a ledger append.",
             source_hash_expected=review["source_evidence"]["markdown_sha256"], input_row_hash=review["input_row_sha256"],
         ))
@@ -196,7 +204,7 @@ a) Thiệt hại ngoài hợp đồng về sức khỏe, tính mạng và tài s
     OUT.mkdir(parents=True)
     write_jsonl(OUT / "unit-proposals.jsonl", proposals)
     summary = {
-        "schema": "question-pool-source-unit-proposals-summary-v2",
+        "schema": "question-pool-source-unit-proposals-summary-v3",
         "gate": "PASS_SOURCE_BOUND_PROPOSALS_NOT_LEDGER_ADMITTED",
         "proposal_count": len(proposals),
         "v72_fact_revision_proposals": sum(p["proposal_kind"] == "NARROW_EXISTING_BOUNDED_UNIT_FACT_REVISION" for p in proposals),
@@ -223,7 +231,7 @@ a) Thiệt hại ngoài hợp đồng về sức khỏe, tính mạng và tài s
         {"path": "reports/unified37-question-reconciliation-166-v4/manual-crosswalk-review-summary.json", "sha256": digest(CROSSWALK / "manual-crosswalk-review-summary.json")},
     ]
     artifacts = [{"path": p.name, "sha256": digest(p)} for p in sorted(OUT.iterdir()) if p.is_file()]
-    write_json(OUT / "manifest.json", {"schema": "question-pool-source-unit-proposals-manifest-v2", "gate": summary["gate"], "provider_calls": 0, "inputs": inputs, "artifacts": artifacts})
+    write_json(OUT / "manifest.json", {"schema": "question-pool-source-unit-proposals-manifest-v3", "gate": summary["gate"], "provider_calls": 0, "inputs": inputs, "artifacts": artifacts})
     return verify()
 
 

@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "path": "summary.json",
+      "sha256": "ce7042294c07f9ce040c3f34a1e9bb853bbbbc039a6c5080631af44299c34356"
+    },
+    {
+      "path": "unit-proposals.jsonl",
+      "sha256": "c6d1cfd3d7ed736b497480905c8fb616c0a2cbede59579fb24beb9107fbb85ee"
+    }
+  ],
+  "gate": "PASS_SOURCE_BOUND_PROPOSALS_NOT_LEDGER_ADMITTED",
+  "inputs": [
+    {
+      "path": "reports/question-pool-coverage-stage-v1/manifest.json",
+      "sha256": "456093f40947dd40a66ba66afadf9d72fc36904703b0ddfb1f43531eb645db3a"
+    },
+    {
+      "path": "reports/question-pool-coverage-stage-v1/question-fact-unit-mapping.jsonl",
+      "sha256": "0fbfebba59502561c37e3108761b8c98d445148b1395ac8a1a2fcaf6d5c27263"
+    },
+    {
+      "path": "reports/question-pool-label-token-split-v72/manifest-v72.json",
+      "sha256": "68171862068bab5e53e00452ab96294b6c7c40077da7ab82e2a431b2b07afd1b"
+    },
+    {
+      "path": "reports/unified37-merged100-v3/manifest.json",
+      "sha256": "69478c56bb1e257cbfedd423a4fc2670d2680935d99f748c011832d79de88f9f"
+    },
+    {
+      "path": "reports/unified37-question-reconciliation-166-v4/manual-crosswalk-review-22.jsonl",
+      "sha256": "8f037ccfe9f2cb4715baa87cf1d2f0be7576bd38edd4592199ab4e3f5c787672"
+    },
+    {
+      "path": "reports/unified37-question-reconciliation-166-v4/manual-crosswalk-review-summary.json",
+      "sha256": "eb40efb7bfdf95576eb0c28cb0e004c6f6f90a6de936ad91ebbc097223a7a0b2"
+    }
+  ],
+  "provider_calls": 0,
+  "schema": "question-pool-source-unit-proposals-manifest-v3"
+}

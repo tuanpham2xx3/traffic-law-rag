@@ -1,0 +1,57 @@
+{
+  "artifacts": [
+    {
+      "path": "manual-crosswalk-review-100.jsonl",
+      "sha256": "55e632f21989d6d4be0b09cd7ff193cd326375de5c00df51cf9dfd2fa5a25e8d"
+    },
+    {
+      "path": "merged100-bounded-unit-crosswalk.jsonl",
+      "sha256": "d64d32261838663ed1c0581f68aac3209e7846c3734158ca38e4106fd74cf41d"
+    },
+    {
+      "path": "proposal-fact-review-v3.jsonl",
+      "sha256": "84ef4724b31642b7a8311805e7348114f85f1ff31a46db1b625112ed1d25fb6c"
+    },
+    {
+      "path": "question-status.jsonl",
+      "sha256": "2a482a60339f3a8302a23326e551891efcf392ca06d68e493fc34b564cfa20a9"
+    },
+    {
+      "path": "report.md",
+      "sha256": "917f065ea75ad30776dabeb99cf9a8a23bad172fcf7415513f70c5dd5858377e"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "494c53a2b6ac25587d4bbcbd8fe484999e87af9525d9fbc4ba24d0c303932e0b"
+    }
+  ],
+  "gate": "PENDING_NOT_TRAIN_READY",
+  "inputs": [
+    {
+      "path": "reports/unified37-merged100-v3/manifest.json",
+      "sha256": "69478c56bb1e257cbfedd423a4fc2670d2680935d99f748c011832d79de88f9f"
+    },
+    {
+      "path": "reports/unified37-question-reconciliation-166-v4/manifest.json",
+      "sha256": "a756a5047bc451d68acaa051684a3d4dec46833396614fa6014a8b3406e1be37"
+    },
+    {
+      "path": "reports/question-pool-coverage-stage-v1/manifest.json",
+      "sha256": "456093f40947dd40a66ba66afadf9d72fc36904703b0ddfb1f43531eb645db3a"
+    },
+    {
+      "path": "reports/unified37-question-source-unit-proposals-v3/manifest.json",
+      "sha256": "0fe4900096b72171f23bcc037cd797c5a0ee68cae37630abd2ddc30b41308589"
+    },
+    {
+      "path": "reports/unified37-question-reconciliation-166-v5/manifest.json",
+      "sha256": "5fcfc8411132d24bcb4d7c0aec4d818fe58c3488023acd6b1fb93a3ceb8da527"
+    },
+    {
+      "path": "reports/unified37-question-reconciliation-166-v6/manifest.json",
+      "sha256": "fdd6759027cdf239e2cbc4ab93afe5387d744b9807ac2de8608d6204afa976a1"
+    }
+  ],
+  "provider_calls": 0,
+  "schema": "unified37-question-reconciliation-166-manifest-v7"
+}
