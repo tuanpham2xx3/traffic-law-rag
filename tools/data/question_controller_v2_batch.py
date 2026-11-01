@@ -21,7 +21,8 @@ def _row_hash(row: dict[str, Any]) -> str:
 
 def build_lifecycle_batch(parent_rows: list[dict[str, Any]],
                           pilot_rows: list[dict[str, Any]], *,
-                          revision: str = "merged100-r1") -> dict[str, Any]:
+                          revision: str = "merged100-r1",
+                          blocked_review_rows: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Pin all 100 parent identities; carry only verified pilot rows forward.
 
     Rows outside the reviewed pilot remain explicitly blocked as unreviewed.
@@ -55,6 +56,32 @@ def build_lifecycle_batch(parent_rows: list[dict[str, Any]],
             raise BatchControllerError(f"pilot_must_be_prepublication:{question_id}")
         pilots_by_id[question_id] = source
 
+    blocked_by_id: dict[str, dict[str, Any]] = {}
+    for source in blocked_review_rows or []:
+        if not isinstance(source, dict):
+            raise BatchControllerError("blocked_review_row_invalid")
+        question_id = source.get("id")
+        parent = parents_by_id.get(question_id)
+        if (parent is None or source.get("parent_question_sha256") != _row_hash(parent)
+                or question_id in pilots_by_id or question_id in blocked_by_id):
+            raise BatchControllerError(f"blocked_review_row_invalid:{question_id}")
+        gates = source.get("gate_results")
+        blockers = source.get("blockers")
+        if (not isinstance(gates, dict) or any(type(gates.get(name)) is not bool for name in
+                ("source", "unit", "labels", "pair384", "split_witness", "protected_scope",
+                 "controller_admission"))
+                or all(gates[name] for name in ("source", "unit", "labels", "pair384",
+                                                 "split_witness", "protected_scope"))
+                or gates.get("controller_admission") is not False
+                or source.get("train_admitted") is not False
+                or source.get("disposition") != "BLOCKED"
+                or source.get("assessment_status") != "source_reviewed_blocked"
+                or not isinstance(blockers, list) or not blockers
+                or any(not isinstance(item, str) or not item.strip()
+                       or item == "awaiting_controller_publication" for item in blockers)):
+            raise BatchControllerError(f"blocked_review_row_invalid:{question_id}")
+        blocked_by_id[question_id] = source
+
     lifecycle_rows: list[dict[str, Any]] = []
     for parent in parent_rows:
         question_id = parent["id"]
@@ -68,6 +95,10 @@ def build_lifecycle_batch(parent_rows: list[dict[str, Any]],
             row["disposition"] = "BLOCKED"
             row["blockers"] = ["awaiting_controller_publication"]
             row["assessment_status"] = "pilot_quality_gates_verified"
+        elif question_id in blocked_by_id:
+            row = copy.deepcopy(blocked_by_id[question_id])
+            row["controller_revision"] = revision
+            row["parent_question_sha256"] = parent_hash
         else:
             row = {
                 "id": question_id,
@@ -93,7 +124,8 @@ def build_lifecycle_batch(parent_rows: list[dict[str, Any]],
         "schema": "question-controller-merged100-batch-summary-v1",
         "question_count": len(lifecycle_rows),
         "pilot_gate_valid_count": len(pilots_by_id),
-        "unreviewed_blocked_count": len(lifecycle_rows) - len(pilots_by_id),
+        "reviewed_blocked_count": len(blocked_by_id),
+        "unreviewed_blocked_count": len(lifecycle_rows) - len(pilots_by_id) - len(blocked_by_id),
         **counts,
         "controller_published": False,
         "provider_calls": 0,

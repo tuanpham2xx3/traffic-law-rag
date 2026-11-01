@@ -185,18 +185,23 @@ def publish_current_controller(revision_dir: Path, registry: dict[str, Any], *,
     train_pairs, pair_provenance = _build_train_pairs(train_rows)
     reviewed_count = sum(row.get("assessment_status") == "pilot_quality_gates_verified"
                          for row in published)
-    blocked_count = len(published) - reviewed_count
+    reviewed_blocked_count = sum(row.get("assessment_status") == "source_reviewed_blocked"
+                                 for row in published)
+    unreviewed_count = len(published) - reviewed_count - reviewed_blocked_count
     summary = {
         "schema": "question-controller-current-summary-v1",
         "revision": revision,
         "question_count": len(published),
         **summarize_terminal_rows(published),
         "current_controller_published": True,
+        "source_reviewed_blocked_count": reviewed_blocked_count,
+        "unreviewed_blocked_count": unreviewed_count,
         "provider_calls": 0,
         "gold_test_text_opened": False,
         "limitations": [
             f"Only {reviewed_count} rows were revalidated and admitted in this controller revision.",
-            f"The other {blocked_count} rows remain blocked as not revalidated in this controller revision.",
+            f"{reviewed_blocked_count} reviewed rows remain blocked by explicit source/unit/evidence gates.",
+            f"{unreviewed_count} rows remain blocked as not revalidated in this controller revision.",
             "Source checks cover cited PDF page spans only and do not certify whole-document approval or current legal validity.",
         ],
     }
@@ -220,7 +225,7 @@ def publish_current_controller(revision_dir: Path, registry: dict[str, Any], *,
         "",
         "## Result",
         "",
-        f"{summary['train_admitted']} reviewed questions are admitted to the current TRAIN dataset. The current controller has {summary['question_count']} lifecycle rows; {summary['blocked']} remain blocked because they were not revalidated in this revision.",
+        f"{summary['train_admitted']} questions are admitted to the current TRAIN dataset. The current controller has {summary['question_count']} lifecycle rows; {reviewed_blocked_count} reviewed rows are blocked by gates and {unreviewed_count} are not revalidated in this revision.",
         "",
         f"- Questions: {summary['question_count']}; source-valid: {summary['source_valid']}; gate-valid: {summary['gate_valid']}; TRAIN-admitted: {summary['train_admitted']}; blocked: {summary['blocked']}.",
         f"- Training pairs: {len(train_pairs)} (positive: {sum(row['label'] == 1.0 for row in train_pairs)}, negative: {sum(row['label'] == 0.0 for row in train_pairs)}); maximum encoded pair: {max(item['pair_tokens'] for item in pair_provenance)}/384 tokens.",

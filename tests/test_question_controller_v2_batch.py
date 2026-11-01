@@ -73,3 +73,33 @@ def test_batch_rejects_pilot_without_all_quality_gates():
 def test_batch_pins_requested_controller_revision_on_every_row():
     result = build_lifecycle_batch(_parent_rows(), [], revision="merged100-r2")
     assert {row["controller_revision"] for row in result["lifecycle_rows"]} == {"merged100-r2"}
+
+
+def test_batch_preserves_explicitly_reviewed_blocked_rows_with_real_gate_failure():
+    parents = _parent_rows()
+    blocked = _pilot_row(parents[0])
+    blocked["gate_results"]["unit"] = False
+    blocked["gate_valid"] = False
+    blocked["assessment_status"] = "source_reviewed_blocked"
+    blocked["blockers"] = ["bounded_unit_mapping_not_certified"]
+
+    result = build_lifecycle_batch(parents, [], revision="merged100-r3",
+                                   blocked_review_rows=[blocked])
+    first = result["lifecycle_rows"][0]
+    assert first["assessment_status"] == "source_reviewed_blocked"
+    assert first["gate_results"]["unit"] is False
+    assert first["blockers"] == ["bounded_unit_mapping_not_certified"]
+    assert first["train_admitted"] is False
+    assert result["summary"]["reviewed_blocked_count"] == 1
+
+
+def test_batch_rejects_reviewed_blocked_row_without_specific_blocker():
+    parents = _parent_rows()
+    blocked = _pilot_row(parents[0])
+    blocked["gate_results"]["unit"] = False
+    blocked["gate_valid"] = False
+    blocked["assessment_status"] = "source_reviewed_blocked"
+    blocked["blockers"] = []
+
+    with pytest.raises(ValueError, match="blocked_review_row_invalid"):
+        build_lifecycle_batch(parents, [], blocked_review_rows=[blocked])
