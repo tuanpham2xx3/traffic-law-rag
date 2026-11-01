@@ -254,6 +254,8 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
 
 ## Coverage ledger reconciliation (2026-11-01)
 
+- Question-controller reporting rule (2026-11-01): never report a source/crosswalk mapping count as a passed or TRAIN-ready question count. Only the single current controller may report `train_admitted`; report `source_valid`, `gate_valid`, `train_admitted`, and `blocked` separately. Historical/invalidated artifacts are evidence only and must not contribute to current metrics. A parser/family or fact revision invalidates downstream unit/label/split witnesses until a hash-pinned derivative re-establishes them.
+
 - Use `reports/question-pool-label-token-split-v72/combined-decisions-v72.jsonl`
   as the current question controller: only rows with `decision == "train"` are
   active TRAIN questions. The reconciliation registry's historical
