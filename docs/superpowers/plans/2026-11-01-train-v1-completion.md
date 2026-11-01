@@ -70,13 +70,15 @@ Task 1 receipt (2026-11-01): `pytest tests/test_question_pool_train_v1_rebind.py
 - Consumes: Task 1 rebind, current split decisions, component registry, V72 controller, Gold/heldout/protected registries.
 - Produces: `component-registry.json`, `split-decisions.json`, `protected-scope-audit.json`, manifest and verifier.
 
-- [ ] Write failing tests for direct Gold family, Gold-related component, missing Gold witness, stale split, absent `train_admitted`, and clean component.
-- [ ] Build components from current amendment/source relations; do not inherit an older quarantine reason as a current verdict without witnesses.
-- [ ] Audit every one of the 16 candidate families against exact Gold family, chunk and component scope.
-- [ ] Admit only source-supported rows whose component is clear, whose source group is fixed, and whose current row/hash matches Task 1.
-- [ ] Rejudge rows affected by component or family changes; do not reuse historical negative verdicts.
-- [ ] Gate branch: all eligible rows resolved and protected scope clear means `PASS_SPLIT_ADMISSION`; unresolved relationships mean `STOP_NOT_MET_PROTECTED_SCOPE` with exact rows and next action.
-- [ ] Commit the split revision.
+- [x] Write failing tests for direct Gold family, Gold-related component, missing Gold witness, stale split, absent `train_admitted`, missing split row, invalid admission type, and clean component.
+- [ ] Build components from a complete current amendment/source-relation closure; do not infer cross-document independence from missing split rows or inherit an older quarantine reason without witnesses.
+- [x] Audit all 16 candidate families against exact Gold family, chunk and currently mapped component scope.
+- [x] Admit only source-supported rows whose component is clear, whose source group is fixed, and whose current row/hash matches Task 1. Result: 0 rows admitted because the conditions are not met.
+- [x] No rows were promoted or had family/component identity changed, so no historical label was reused or required rejudgment in this revision.
+- [x] Gate branch emitted `STOP_NOT_MET_PROTECTED_SCOPE`; exact missing evidence and next action are recorded below.
+- [x] Commit the split audit revision (the STOP result is committed; it is not a training dataset).
+
+Task 2 receipt (2026-11-01): `py -3.12 -m pytest tests/test_question_pool_train_v1_rebind.py tests/test_question_pool_train_v1_split.py -q` → 17 passed. Read-only verifier: `PASS_SPLIT_VERIFY`; source split gate: `STOP_NOT_MET_PROTECTED_SCOPE`. Audit: 120 bodies / 16 families / 8 current components; 114 source-reviewed, 6 blocked; current rows 116 quarantine + 4 `split=train` but `train_admitted=false`; admitted 0. Direct Gold family overlap 0 and mapped component overlap 0. The current split has no exact rows for 78 unique Gold chunks (105 references). Follow-up checked the pinned base corpus: all 78 chunks exist there, across ND-165-2024 (37), ND-168-2024 (24), ND-241-2026 (9), and TT-13-2025-BCA-P1 (8); those four Gold documents currently have no mapped components in the wave split. This is a mapping/closure gap, not evidence of Gold leakage. The source-block ledger intersects 10 candidate families / 84 bodies / 40 rows; source/scope quarantine union covers 16 families / 120 bodies. Provider calls 0. **Locked next action:** build and hash-pin exact document/article relation closure for the candidate and Gold documents, map the 78 existing Gold chunks to protected components, then create a new split revision and rerun this gate. Do not author Task 3 questions, mine labels, or train until `PASS_SPLIT_ADMISSION`.
 
 ### Task 3: Author and verify question pool
 
