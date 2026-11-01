@@ -1,0 +1,54 @@
+{
+  "schema": "unified37-batch02-v2-author-receipt",
+  "reviewer": "Codex /root/inventory37_tables",
+  "provider_calls": 0,
+  "questions": 25,
+  "positive_labels": 25,
+  "negative_labels": 50,
+  "train_admitted": false,
+  "prior_revision_path": "reports\\unified37-question-pilot50-v1\\batch02\\questions.jsonl",
+  "prior_revision_sha256": "509d7b986bc3d31f480667e08ffd9f30895884fc802c5144e585b0c42fb4f7d5",
+  "source_pool_sha256": "715d87d2017dcbc3c0060128626796768ae598627b5609882a854b11fe5b00a8",
+  "questions_sha256": "b60e3e5fced1810ff25068dc8890a9e54c57508b65de1b0781d91c84b0335983",
+  "changed_scope_ids": [
+    "unified37-pilot50-029",
+    "unified37-pilot50-030",
+    "unified37-pilot50-031",
+    "unified37-pilot50-032",
+    "unified37-pilot50-033",
+    "unified37-pilot50-034"
+  ],
+  "page_comment_binding_receipts": [
+    {
+      "id": "unified37-pilot50-038",
+      "source_mdpath": "data\\laws\\unified37\\v1\\sources\\markdown\\ND-67-2023.md",
+      "source_mdhash": "4a599e5ee23a4d6d71b74ec435f2b1db1454a61778e34a373268044310817cde",
+      "source_quote_sha256": "027ad79fb174d67654091c6114ea78ca2d09c3fb967597ceaf4018c6df73fe58",
+      "transformation": "remove_only_recognized_tc_page_comments_then_whitespace_normalization",
+      "legal_characters_changed": false,
+      "verified": true
+    },
+    {
+      "id": "unified37-pilot50-041",
+      "source_mdpath": "data\\laws\\unified37\\v1\\sources\\markdown\\ND-67-2023.md",
+      "source_mdhash": "4a599e5ee23a4d6d71b74ec435f2b1db1454a61778e34a373268044310817cde",
+      "source_quote_sha256": "343afd74245acb7ad523e8660f349094827b29ac4fef477f28d7a8adc18bb56c",
+      "transformation": "remove_only_recognized_tc_page_comments_then_whitespace_normalization",
+      "legal_characters_changed": false,
+      "verified": true
+    }
+  ],
+  "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+  "maximum_pair_tokens": 216,
+  "gate": {
+    "gate": "PASS_PILOT_SOURCE_LABEL_STRUCTURE",
+    "source_supported_questions": 25,
+    "pairs": 75,
+    "train_admitted": false,
+    "semantic_review_required": true,
+    "runtime_pair384_check_required": true,
+    "provider_calls": 0
+  },
+  "independent_semantic_review_pending": true,
+  "test_contents_opened": false
+}

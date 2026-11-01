@@ -1,0 +1,177 @@
+{
+  "schema": "unified37-question-pilot50-manifest-v1",
+  "status": "PILOT_REVIEWED_NOT_TRAIN_ADMITTED",
+  "scope": "50 new source-relative pilot questions in two immutable 25-question batches; batch02-v1 retained as superseded provenance; batch02-v2 is current.",
+  "gate": "PASS_PILOT50_SOURCE_LABEL_TOKEN_REVIEW",
+  "counts": {
+    "questions": 50,
+    "source_supported": 50,
+    "independent_review_pass": 50,
+    "pending_review": 0,
+    "positive_pairs": 50,
+    "negative_pairs": 100,
+    "total_pairs": 150,
+    "max_pair_tokens": 252,
+    "question_documents": {
+      "unknown": 50
+    },
+    "source_documents": {
+      "ND-151-2024-PART1": 6,
+      "ND-156-2024": 12,
+      "ND-158-2024-PART1": 8,
+      "ND-176-2024": 3,
+      "ND-236-2026-PART1": 1,
+      "ND-67-2023": 7,
+      "TT-12-2025-BCA-PART1": 2,
+      "TT-12-2025-BXD-PART1": 3,
+      "TT-14-2025-BXD-PART2": 4,
+      "TT-17-2026-BXD-PART2": 2,
+      "TT-19-2026-BXD-PART1": 2
+    },
+    "topics": {
+      "bảo hiểm trách nhiệm dân sự xe": 1,
+      "chiều cao xếp hàng": 1,
+      "giải quyết bồi thường xe": 1,
+      "giấy phép vận tải quốc tế": 5,
+      "hồ sơ giấy phép lưu hành": 1,
+      "hỗ trợ thông tin vi phạm": 1,
+      "khai thác tuyến vận tải": 3,
+      "khối lượng tổ hợp xe": 1,
+      "kết quả giấy phép lưu hành": 1,
+      "loại trừ bảo hiểm xe": 1,
+      "lưu trữ hồ sơ sát hạch": 1,
+      "người lái/GPLX": 10,
+      "phí/lệ phí/bảo hiểm xe": 6,
+      "phương tiện/đăng ký": 2,
+      "quản lý kinh phí an toàn giao thông": 2,
+      "thông báo tai nạn bảo hiểm": 1,
+      "thời hạn bảo hiểm xe": 1,
+      "trùng hợp đồng bảo hiểm xe": 1,
+      "tuần tra/thủ tục quản lý": 7,
+      "tạm ứng bồi thường xe": 1,
+      "tải trọng trục xe": 1,
+      "đổi giấy phép lái xe": 1
+    }
+  },
+  "integrity": {
+    "pool_sha256": "715d87d2017dcbc3c0060128626796768ae598627b5609882a854b11fe5b00a8",
+    "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+    "independent_review_sha256": "b42f49bc2ae532e3a559c5215b82bd0a31f8f58558aa7a6c862eb1938b1ad689",
+    "question_artifacts": [
+      {
+        "path": "reports/unified37-question-pilot50-v1/batch01/questions.jsonl",
+        "sha256": "a75bd715db0f00909b851383a3c4aa43a423da5245dba453da7392d2b6bd4ee6"
+      },
+      {
+        "path": "reports/unified37-question-pilot50-v1/batch02-v2/questions.jsonl",
+        "sha256": "b60e3e5fced1810ff25068dc8890a9e54c57508b65de1b0781d91c84b0335983"
+      }
+    ]
+  },
+  "review": {
+    "reviewer": "Codex /root/inventory37_relations",
+    "provider_calls": 0,
+    "test_question_contents_opened": false
+  },
+  "gates": {
+    "train_admitted": false,
+    "train_model_started": false,
+    "runtime_pair_limit": 384,
+    "protected_overlap": 0,
+    "all_questions_semantically_novel": false
+  },
+  "limitations": [
+    "Negative set is mainly easy/cross-topic, not production hard-negative mining.",
+    "Semantic novelty was reviewed against inspected prior TRAIN questions, not a whole-corpus semantic denominator.",
+    "This pilot does not certify current legal validity or whole-PDF fidelity.",
+    "Final dataset admission and complete top-50 candidate relevance remain separate gates."
+  ],
+  "artifacts": [
+    {
+      "path": "reports/unified37-question-pilot50-v1/contract.json",
+      "sha256": "409b3bf37461b530d04223f3c3777a2d826db3a459e57bcf5422a0b3126ce72d",
+      "bytes": 1846
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/source-pool.json",
+      "sha256": "715d87d2017dcbc3c0060128626796768ae598627b5609882a854b11fe5b00a8",
+      "bytes": 3852333
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/source-pool.md",
+      "sha256": "797356d0e9b7a26224e48e325123445643b3ca59413f933d89c2947e85730d46",
+      "bytes": 2343
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/batch01/questions.jsonl",
+      "sha256": "a75bd715db0f00909b851383a3c4aa43a423da5245dba453da7392d2b6bd4ee6",
+      "bytes": 300546
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/batch01/author-receipt.json",
+      "sha256": "4e1dd11dcb5a13fbb1d5ef7967b38dcb10f8c02615e3803fb82d3b97b6de5e41",
+      "bytes": 2616
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/batch01/author_batch.py",
+      "sha256": "5b07e40723ba63ee796ddf405ef3166058eed99e6203b205941c9e12442ddfdb",
+      "bytes": 18010
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/batch02/questions.jsonl",
+      "sha256": "509d7b986bc3d31f480667e08ffd9f30895884fc802c5144e585b0c42fb4f7d5",
+      "bytes": 233710
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/batch02/author-receipt.json",
+      "sha256": "3be1359deaf998ff8067bce81cdaaf8663487af2b6f5b4e8319b8f24863e1769",
+      "bytes": 2432
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/batch02/build_batch.py",
+      "sha256": "80467f9769c42818b500ad7597386b41bc6caccada51db9e96e7c053a4eb4e5e",
+      "bytes": 15035
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/batch02-v2/questions.jsonl",
+      "sha256": "b60e3e5fced1810ff25068dc8890a9e54c57508b65de1b0781d91c84b0335983",
+      "bytes": 245700
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/batch02-v2/author-receipt.json",
+      "sha256": "e5d3ac2744471f3842a644530755e3dcf6a02c0180a7c5e99ca2d69fc05b12bf",
+      "bytes": 2315
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/batch02-v2/build_revision.py",
+      "sha256": "2b87849fb44a2b8ed92aa47762a9bcaf4a3297085abc4f94fd4afc7d389ddd6c",
+      "bytes": 4915
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/independent-reviews.jsonl",
+      "sha256": "b42f49bc2ae532e3a559c5215b82bd0a31f8f58558aa7a6c862eb1938b1ad689",
+      "bytes": 95108
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/review-summary.json",
+      "sha256": "252abe0836dc53f19a6959ccd4f7c29e6e11bf72cd39a025891780d923dcc5bb",
+      "bytes": 3730
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/review.html",
+      "sha256": "2ee62b72e5c7b36cc6f73b86abd7c8230b94acfc0ea91c52b0a966d72f120244",
+      "bytes": 141846
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/verification-v1.json",
+      "sha256": "798aeb448f568543f6d0c996d9c85c44f32976e54fca7255250ed9552075f99c",
+      "bytes": 55665
+    },
+    {
+      "path": "reports/unified37-question-pilot50-v1/.gitattributes",
+      "sha256": "6b0948103808c5fc5ad5850ee93c229bb22a47b22a868f13a3a0172fc5437360",
+      "bytes": 61
+    }
+  ],
+  "presentation_note": "review.html regenerated from the same frozen questions; only raw CR line endings in rendered passage excerpts were normalized to LF for clean display. Question, label, source and review artifacts are unchanged."
+}

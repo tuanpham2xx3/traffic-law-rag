@@ -1,0 +1,74 @@
+{
+  "schema": "unified37-pilot50-independent-review-v1",
+  "reviewer": "Codex /root/inventory37_relations",
+  "provider_calls": 0,
+  "question_count": 50,
+  "verdict_counts": {
+    "pass": 50
+  },
+  "canonical_hash_contract": "SHA256 UTF8 json ensure_ascii=False sort_keys=True separators=(comma,colon)",
+  "review_artifact_sha256": "b42f49bc2ae532e3a559c5215b82bd0a31f8f58558aa7a6c862eb1938b1ad689",
+  "current_question_artifacts": [
+    {
+      "path": "reports\\unified37-question-pilot50-v1\\batch01\\questions.jsonl",
+      "sha256": "a75bd715db0f00909b851383a3c4aa43a423da5245dba453da7392d2b6bd4ee6"
+    },
+    {
+      "path": "reports\\unified37-question-pilot50-v1\\batch02-v2\\questions.jsonl",
+      "sha256": "b60e3e5fced1810ff25068dc8890a9e54c57508b65de1b0781d91c84b0335983"
+    }
+  ],
+  "superseded_v1_revisions": [
+    {
+      "question_id": "unified37-pilot50-029",
+      "question_sha256": "42e28e460ec8dffe72b8d857a701bd39e29992ff96ef15c698e5518b59c3d412",
+      "verdict": "revise",
+      "reason": "Missing visible country regime VN?TrungQu?c for029?033 or VN?L?o for034; exactheading and scopedquery repaired inbatch02-v2."
+    },
+    {
+      "question_id": "unified37-pilot50-030",
+      "question_sha256": "c43b3d94e70b203d7e6a224b9771bf7ee9e4fc60a0bb274ae6da70d3d2995c92",
+      "verdict": "revise",
+      "reason": "Missing visible country regime VN?TrungQu?c for029?033 or VN?L?o for034; exactheading and scopedquery repaired inbatch02-v2."
+    },
+    {
+      "question_id": "unified37-pilot50-031",
+      "question_sha256": "2adf02ae8bad42c6d7bdf74369d5e8755bebe8aa473ee6c75190cb03875054fe",
+      "verdict": "revise",
+      "reason": "Missing visible country regime VN?TrungQu?c for029?033 or VN?L?o for034; exactheading and scopedquery repaired inbatch02-v2."
+    },
+    {
+      "question_id": "unified37-pilot50-032",
+      "question_sha256": "6a6d188b678ba1ff438021ef2990b115ebcffb87045ab89a9a6bd78e5c157aae",
+      "verdict": "revise",
+      "reason": "Missing visible country regime VN?TrungQu?c for029?033 or VN?L?o for034; exactheading and scopedquery repaired inbatch02-v2."
+    },
+    {
+      "question_id": "unified37-pilot50-033",
+      "question_sha256": "08b3ba9b461238f2d374cd9d0b6b1bcc33b0acfba8fdb020497ff201e0cc69e3",
+      "verdict": "revise",
+      "reason": "Missing visible country regime VN?TrungQu?c for029?033 or VN?L?o for034; exactheading and scopedquery repaired inbatch02-v2."
+    },
+    {
+      "question_id": "unified37-pilot50-034",
+      "question_sha256": "802ff2352f2413898c2aafa48b4949feb17c3b9e83917abb5d9d304776bd94d9",
+      "verdict": "revise",
+      "reason": "Missing visible country regime VN?TrungQu?c for029?033 or VN?L?o for034; exactheading and scopedquery repaired inbatch02-v2."
+    }
+  ],
+  "independent_pair_token_count": 150,
+  "max_pair_tokens": 252,
+  "prior_semantic_novelty_inputs": [
+    "reports/question-pool-train-v1-questions-v3/questions.jsonl",
+    "reports/question-pool-label-token-split-v72/combined-decisions-v72.jsonl",
+    "reports/question-pool-reconciliation-v2/registry.jsonl",
+    "reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-wave24-train-admission-v2\\train.jsonl"
+  ],
+  "limitations": [
+    "Negatives mainly easy and low diversity:2 distinct negatives per query, not production-retrieval hard-negative claim.",
+    "No current-law certification or whole-PDF fidelity recertification.",
+    "Semantic novelty is Codex judgment against inspected prior train propositions, not a whole-corpus semantic denominator."
+  ],
+  "test_question_contents_opened": false,
+  "train_admitted": false
+}

@@ -84,3 +84,20 @@ Pilot tiếp theo tốiđa50 câu mới,2 lô25: ưu tiên nội dungchưađư�
 Đã xácminh bộ37/33,8 nhóm amendmentregistry, protectedGold registry và40validation mới. Chưa tính đủsemantic denominator; chưa phânactualunit quota/tập mới, chưa sinh câu trongcheckpointnày. File này là controller cho giaiđoạn dựngcâu tiếp theo. Kếhoạchtrain cũ đang STOP do validationđơný gầntrần; khônghạngưỡng +0,02 sauxemđiểm. Providercalls0.
 
 **Sửa checkpoint sốlượng:** đã đọc lại plan/spec2026-10-28, khôi phục550TRAIN +70validation +100test =720câu mục tiêu vàfloor350units. Thay đềxuất70/15/15 trướcđó bằng đúngtargetgốc;50pilot làsubset. Chưa tuyênbố đãcó đủnguồn phânbổ720 hoặc đãtạo720. Bước sau là kiểmkê/groupassign để xuất bảngcapacity/thiếu theo topic vàsplit, táisửdụngcâucũ chỉsau revalidation. Providercalls0.
+
+## Pilot50 đang thực hiện
+
+Artifact controller `reports/unified37-question-pilot50-v1/contract.json`; sourcepool hash `715d87d2017dcbc3c0060128626796768ae598627b5609882a854b11fe5b00a8`.113 admitted base passages đã được93 câu cũ dùng; không tạo paraphrase từ chúng để tăngcoverage. Expansion có578 exactTRAINchunk decisions;371bodycandidates còn sau lọc sơbộ,57families.371đều khớp editionhash;210khớp literalwhitespace và161cầncontextbinding. Chỉ dùngpositive/negative được kiểmtext thực; sourcefrontmatterunapproved giữ nguyên và không được đánhđồng với exactchunksplit.
+
+Haiworker soạn draft trên scopekhôngchồng nhau để tiếtkiệm thờigian; nghiệmthu và nhận dữliệu vẫn từnglô25. Không mởscalevượt50 trước khihai lôquađủgate. Batch01 đãsoạn25/75pairs, max252tokens; independentreview25scope/noveltyPASS sơbộ, chờreceipthash. Batch02v1 có25/75pairs nhưng reviewer bắt029–034 thiếucountryregime; đang tạo batch02-v2 với query/phạmvi và exactsourceheading trongpassage runtime. Đây là contextcontractrevision, phải kiểm384/rejudge, không thừa kếverdictv1. NĐ67 haiquote qua tc_pagemarker được kiểm bằng transform chỉ bỏ đúngcommentphântrang, không thaydấu/số/markup hoặcnghĩaluật.
+
+Chưa đưa câu nào của pilotvàoTRAIN chínhthức; provider0, testquestionsunopened.50draft khôngđồngnghĩa50accepted. Easy cross-topic negatives được ghiđúng, không gọi hard-negative mining. Bước nghiệmthu50 cần bảnreviewđộc lập đúngcanonicalrowhash cùng nguồn/split/token đãkiểm.
+
+
+## K?t qu? checkpoint pilot50 ? 2026-11-01
+
+?? nghi?m thu pilot **50 c?u m?i, 2 l? ? 25** b?ng verifier ch? ??c v? receipt review ??c l?p. K?t qu?: `PASS_PILOT50_SOURCE_LABEL_TOKEN_REVIEW`; ngu?n h? tr? 50/50, review pass 50/50, kh?ng c?n pending; 50 positive + 100 negative = 150 c?p, max **252/384 token**. Pool v? tokenizer kh?p hash ?? pin; m?i quote ???c ki?m tr?n ngu?n ?? kh?a; split witness l? TRAIN ch?nh x?c v? kh?ng ch?ng 40 component validation m?i ho?c protected Gold. Provider calls 0; n?i dung test kh?ng m?.
+
+Batch02 v1 ???c gi? b?t bi?n v?i 6 verdict `revise`; batch02-v2 b? sung heading ngu?n ch?nh x?c v? s?a ph?m vi c?u h?i. Kh?ng ghi ?? revision c?. Focused tests: `py -3.12 -m pytest tests/test_question_pilot50_gate.py tests/test_question_pool_train_v1_dataset.py tests/test_unified37_relation_bindings.py -q` ? **37 passed**. Receipt cu?i: `reports/unified37-question-pilot50-v1/verification-v1.json`; manifest/hash pins: `reports/unified37-question-pilot50-v1/manifest-v1.json`; b?n xem nhanh: `reports/unified37-question-pilot50-v1/review.html` (?? d?ng l?i t? c?ng c?u h?i, chu?n h?a CR hi?n th?; kh?ng ??i nh?n/ngu?n).
+
+**Gi?i h?n:** 50 c?u ??t pilot source/label/token/review gate, nh?ng v?n l? draft ch?a nh?n TRAIN ch?nh th?c; ch?a ch?y train model. Negative hi?n ch? y?u d? v? ?t ?a d?ng; novelty l? Codex review so v?i c?c m?u TRAIN ?? ki?m tra, kh?ng ph?i m?u s? ng? ngh?a to?n corpus. Kh?ng tuy?n b? coverage to?n37 ngu?n, hi?u l?c ph?p l? hi?n h?nh, ho?c full top-50 retrieval relevance. Checkpoint n?y ho?n t?t scope pilot50; h?nh ??ng k? ti?p l? t?o revision ri?ng cho mining negative kh? v? global dataset-admission/top-50 relevance audit tr??c khi g?p v?o TRAIN.

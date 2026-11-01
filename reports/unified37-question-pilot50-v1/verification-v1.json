@@ -1,0 +1,1244 @@
+{
+  "schema": "unified37-question-pilot50-verification-v1",
+  "gate": "PASS_PILOT50_SOURCE_LABEL_TOKEN_REVIEW",
+  "question_count": 50,
+  "source_supported": 50,
+  "independent_review_pass": 50,
+  "pending_review_ids": [],
+  "pair_count": 150,
+  "max_pair_tokens": 252,
+  "batch_reports": [
+    {
+      "gate": "PASS_PILOT_SOURCE_LABEL_STRUCTURE",
+      "source_supported_questions": 25,
+      "pairs": 75,
+      "train_admitted": false,
+      "semantic_review_required": true,
+      "runtime_pair384_check_required": true,
+      "provider_calls": 0,
+      "batch": "batch01",
+      "question_artifact_sha256": "a75bd715db0f00909b851383a3c4aa43a423da5245dba453da7392d2b6bd4ee6"
+    },
+    {
+      "gate": "PASS_PILOT_SOURCE_LABEL_STRUCTURE",
+      "source_supported_questions": 25,
+      "pairs": 75,
+      "train_admitted": false,
+      "semantic_review_required": true,
+      "runtime_pair384_check_required": true,
+      "provider_calls": 0,
+      "batch": "batch02-v2",
+      "question_artifact_sha256": "b60e3e5fced1810ff25068dc8890a9e54c57508b65de1b0781d91c84b0335983"
+    }
+  ],
+  "token_rows": [
+    {
+      "question_id": "unified37-pilot-b01-001",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "label": "positive",
+      "tokens": 113,
+      "query_sha256": "602eb6d45df0a78b70c7837007bca72355ffed7a9d6178482c0d62bbe8f34215",
+      "passage_sha256": "d52476b7d1478c6c234d3cf072e5a116fc1fd736abb0af3faf7f0f5538e91f66"
+    },
+    {
+      "question_id": "unified37-pilot-b01-001",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "label": "negative",
+      "tokens": 130,
+      "query_sha256": "602eb6d45df0a78b70c7837007bca72355ffed7a9d6178482c0d62bbe8f34215",
+      "passage_sha256": "d21bd19fcbd9101a6fe2a8448bf47cd3d1997b0338a51f3ebc68a04226b4a295"
+    },
+    {
+      "question_id": "unified37-pilot-b01-001",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "negative",
+      "tokens": 126,
+      "query_sha256": "602eb6d45df0a78b70c7837007bca72355ffed7a9d6178482c0d62bbe8f34215",
+      "passage_sha256": "4e8fc2ce7f6a26ae3962eaaca6a080071d7789d35dc14cac1eb05c7883cfe512"
+    },
+    {
+      "question_id": "unified37-pilot-b01-002",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_2::0024",
+      "label": "positive",
+      "tokens": 115,
+      "query_sha256": "0841893257e7d69ac96be0b963cb30f1e975c98818ab097d749748339487dc47",
+      "passage_sha256": "fc36085bb4f9f0d596c5c7c42b9851158296c531d96d4a1604ce591bd0b73313"
+    },
+    {
+      "question_id": "unified37-pilot-b01-002",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "label": "negative",
+      "tokens": 129,
+      "query_sha256": "0841893257e7d69ac96be0b963cb30f1e975c98818ab097d749748339487dc47",
+      "passage_sha256": "d21bd19fcbd9101a6fe2a8448bf47cd3d1997b0338a51f3ebc68a04226b4a295"
+    },
+    {
+      "question_id": "unified37-pilot-b01-002",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "negative",
+      "tokens": 125,
+      "query_sha256": "0841893257e7d69ac96be0b963cb30f1e975c98818ab097d749748339487dc47",
+      "passage_sha256": "4e8fc2ce7f6a26ae3962eaaca6a080071d7789d35dc14cac1eb05c7883cfe512"
+    },
+    {
+      "question_id": "unified37-pilot-b01-003",
+      "chunk_id": "ND-156-2024::dieu_7::khoan_1::0027",
+      "label": "positive",
+      "tokens": 161,
+      "query_sha256": "bdf3edf657d7cde754661caa486b18beaf55f5efd487076d00dbfaaf624c0f95",
+      "passage_sha256": "ff9c1331088e6b0f3d51f7e8996fba1710af175238523992fd1b300fab1ac1d0"
+    },
+    {
+      "question_id": "unified37-pilot-b01-003",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "label": "negative",
+      "tokens": 132,
+      "query_sha256": "bdf3edf657d7cde754661caa486b18beaf55f5efd487076d00dbfaaf624c0f95",
+      "passage_sha256": "d21bd19fcbd9101a6fe2a8448bf47cd3d1997b0338a51f3ebc68a04226b4a295"
+    },
+    {
+      "question_id": "unified37-pilot-b01-003",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "negative",
+      "tokens": 128,
+      "query_sha256": "bdf3edf657d7cde754661caa486b18beaf55f5efd487076d00dbfaaf624c0f95",
+      "passage_sha256": "4e8fc2ce7f6a26ae3962eaaca6a080071d7789d35dc14cac1eb05c7883cfe512"
+    },
+    {
+      "question_id": "unified37-pilot-b01-004",
+      "chunk_id": "ND-156-2024::dieu_8::khoan_1::0030",
+      "label": "positive",
+      "tokens": 114,
+      "query_sha256": "de123f62e18a3aec477004a3e97853f6d505417996df13c0a4193a9da5a91f15",
+      "passage_sha256": "3a0c2d2dfc61ed8d24f494f081831576c14187e80b70f08bc88c13642b741a21"
+    },
+    {
+      "question_id": "unified37-pilot-b01-004",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "label": "negative",
+      "tokens": 135,
+      "query_sha256": "de123f62e18a3aec477004a3e97853f6d505417996df13c0a4193a9da5a91f15",
+      "passage_sha256": "d21bd19fcbd9101a6fe2a8448bf47cd3d1997b0338a51f3ebc68a04226b4a295"
+    },
+    {
+      "question_id": "unified37-pilot-b01-004",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "negative",
+      "tokens": 131,
+      "query_sha256": "de123f62e18a3aec477004a3e97853f6d505417996df13c0a4193a9da5a91f15",
+      "passage_sha256": "4e8fc2ce7f6a26ae3962eaaca6a080071d7789d35dc14cac1eb05c7883cfe512"
+    },
+    {
+      "question_id": "unified37-pilot-b01-005",
+      "chunk_id": "ND-156-2024::dieu_9::khoan_1::0033",
+      "label": "positive",
+      "tokens": 130,
+      "query_sha256": "b5532e618286e7f2c0b2ab2a4bb1d8fb8dfd83cebdbbe81b1d4e08f7662f68e3",
+      "passage_sha256": "d5918c274e4bb3b16e0513638bc5312ae166be661be995fbbe712c82e797b396"
+    },
+    {
+      "question_id": "unified37-pilot-b01-005",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "label": "negative",
+      "tokens": 142,
+      "query_sha256": "b5532e618286e7f2c0b2ab2a4bb1d8fb8dfd83cebdbbe81b1d4e08f7662f68e3",
+      "passage_sha256": "d21bd19fcbd9101a6fe2a8448bf47cd3d1997b0338a51f3ebc68a04226b4a295"
+    },
+    {
+      "question_id": "unified37-pilot-b01-005",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "negative",
+      "tokens": 138,
+      "query_sha256": "b5532e618286e7f2c0b2ab2a4bb1d8fb8dfd83cebdbbe81b1d4e08f7662f68e3",
+      "passage_sha256": "4e8fc2ce7f6a26ae3962eaaca6a080071d7789d35dc14cac1eb05c7883cfe512"
+    },
+    {
+      "question_id": "unified37-pilot-b01-006",
+      "chunk_id": "ND-156-2024::dieu_9::khoan_5::0039",
+      "label": "positive",
+      "tokens": 125,
+      "query_sha256": "6ce6a5c168bbb584bb319a0b67c385479578eb7058e7f7b1ce269cdc717a983a",
+      "passage_sha256": "995079f24f01a9adc9650422f2d14269f87e1542662c6731903eb790181595d5"
+    },
+    {
+      "question_id": "unified37-pilot-b01-006",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "label": "negative",
+      "tokens": 125,
+      "query_sha256": "6ce6a5c168bbb584bb319a0b67c385479578eb7058e7f7b1ce269cdc717a983a",
+      "passage_sha256": "d21bd19fcbd9101a6fe2a8448bf47cd3d1997b0338a51f3ebc68a04226b4a295"
+    },
+    {
+      "question_id": "unified37-pilot-b01-006",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "negative",
+      "tokens": 121,
+      "query_sha256": "6ce6a5c168bbb584bb319a0b67c385479578eb7058e7f7b1ce269cdc717a983a",
+      "passage_sha256": "4e8fc2ce7f6a26ae3962eaaca6a080071d7789d35dc14cac1eb05c7883cfe512"
+    },
+    {
+      "question_id": "unified37-pilot-b01-007",
+      "chunk_id": "ND-156-2024::dieu_14::khoan_1::diem_a::0059",
+      "label": "positive",
+      "tokens": 170,
+      "query_sha256": "599166db2ca75749f449318b09598df19d7d10e91511f0b5c85c98ce28868904",
+      "passage_sha256": "fc869b6bfeba054b0c9b3d171039502926f730ed2db2e5e51dec49cb5e32076f"
+    },
+    {
+      "question_id": "unified37-pilot-b01-007",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "label": "negative",
+      "tokens": 131,
+      "query_sha256": "599166db2ca75749f449318b09598df19d7d10e91511f0b5c85c98ce28868904",
+      "passage_sha256": "d21bd19fcbd9101a6fe2a8448bf47cd3d1997b0338a51f3ebc68a04226b4a295"
+    },
+    {
+      "question_id": "unified37-pilot-b01-007",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "negative",
+      "tokens": 127,
+      "query_sha256": "599166db2ca75749f449318b09598df19d7d10e91511f0b5c85c98ce28868904",
+      "passage_sha256": "4e8fc2ce7f6a26ae3962eaaca6a080071d7789d35dc14cac1eb05c7883cfe512"
+    },
+    {
+      "question_id": "unified37-pilot-b01-008",
+      "chunk_id": "ND-156-2024::dieu_14::khoan_5::0067",
+      "label": "positive",
+      "tokens": 132,
+      "query_sha256": "57098f14cc1131dfc3016d1bc78958450624a624d9db517ed765747601047b55",
+      "passage_sha256": "a39455f7045bbad2935ce591fb8502155ec5c635034e627ce0eb3b6dce25e6e9"
+    },
+    {
+      "question_id": "unified37-pilot-b01-008",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "label": "negative",
+      "tokens": 131,
+      "query_sha256": "57098f14cc1131dfc3016d1bc78958450624a624d9db517ed765747601047b55",
+      "passage_sha256": "d21bd19fcbd9101a6fe2a8448bf47cd3d1997b0338a51f3ebc68a04226b4a295"
+    },
+    {
+      "question_id": "unified37-pilot-b01-008",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "negative",
+      "tokens": 127,
+      "query_sha256": "57098f14cc1131dfc3016d1bc78958450624a624d9db517ed765747601047b55",
+      "passage_sha256": "4e8fc2ce7f6a26ae3962eaaca6a080071d7789d35dc14cac1eb05c7883cfe512"
+    },
+    {
+      "question_id": "unified37-pilot-b01-009",
+      "chunk_id": "ND-156-2024::dieu_16::khoan_2::0081",
+      "label": "positive",
+      "tokens": 142,
+      "query_sha256": "879fe31050e27fc351eed235dbacb9b2e42eac6b09598a147ca02b345139fcd1",
+      "passage_sha256": "989079af95098be784de7efa3c9959ff16ca81e0934cdbcfe1f5623e7c60f463"
+    },
+    {
+      "question_id": "unified37-pilot-b01-009",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "label": "negative",
+      "tokens": 135,
+      "query_sha256": "879fe31050e27fc351eed235dbacb9b2e42eac6b09598a147ca02b345139fcd1",
+      "passage_sha256": "d21bd19fcbd9101a6fe2a8448bf47cd3d1997b0338a51f3ebc68a04226b4a295"
+    },
+    {
+      "question_id": "unified37-pilot-b01-009",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "negative",
+      "tokens": 131,
+      "query_sha256": "879fe31050e27fc351eed235dbacb9b2e42eac6b09598a147ca02b345139fcd1",
+      "passage_sha256": "4e8fc2ce7f6a26ae3962eaaca6a080071d7789d35dc14cac1eb05c7883cfe512"
+    },
+    {
+      "question_id": "unified37-pilot-b01-010",
+      "chunk_id": "ND-156-2024::dieu_21::khoan_2::0096",
+      "label": "positive",
+      "tokens": 96,
+      "query_sha256": "b367c5ac8d58b34c4f4d4da467b8d8f58c43c39be072284b7cbfbbed5cdffc92",
+      "passage_sha256": "fe1a00577d0c93acb86c19db5b77c38ded3ad1d83cbc8facd575ff5481c78196"
+    },
+    {
+      "question_id": "unified37-pilot-b01-010",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "label": "negative",
+      "tokens": 131,
+      "query_sha256": "b367c5ac8d58b34c4f4d4da467b8d8f58c43c39be072284b7cbfbbed5cdffc92",
+      "passage_sha256": "d21bd19fcbd9101a6fe2a8448bf47cd3d1997b0338a51f3ebc68a04226b4a295"
+    },
+    {
+      "question_id": "unified37-pilot-b01-010",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "negative",
+      "tokens": 127,
+      "query_sha256": "b367c5ac8d58b34c4f4d4da467b8d8f58c43c39be072284b7cbfbbed5cdffc92",
+      "passage_sha256": "4e8fc2ce7f6a26ae3962eaaca6a080071d7789d35dc14cac1eb05c7883cfe512"
+    },
+    {
+      "question_id": "unified37-pilot-b01-011",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "label": "positive",
+      "tokens": 128,
+      "query_sha256": "ff70ee1175e70b3d90447eb768fb1f209975e5f3a3913dcbf45b5d57c5b04b6f",
+      "passage_sha256": "741e45955143d88ca2734ae2225120ddeb10e76f8c0ac8014b28d8440696c66b"
+    },
+    {
+      "question_id": "unified37-pilot-b01-011",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "label": "negative",
+      "tokens": 138,
+      "query_sha256": "ff70ee1175e70b3d90447eb768fb1f209975e5f3a3913dcbf45b5d57c5b04b6f",
+      "passage_sha256": "d21bd19fcbd9101a6fe2a8448bf47cd3d1997b0338a51f3ebc68a04226b4a295"
+    },
+    {
+      "question_id": "unified37-pilot-b01-011",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "negative",
+      "tokens": 134,
+      "query_sha256": "ff70ee1175e70b3d90447eb768fb1f209975e5f3a3913dcbf45b5d57c5b04b6f",
+      "passage_sha256": "4e8fc2ce7f6a26ae3962eaaca6a080071d7789d35dc14cac1eb05c7883cfe512"
+    },
+    {
+      "question_id": "unified37-pilot-b01-012",
+      "chunk_id": "ND-156-2024::dieu_26::khoan_3::diem_a::0121",
+      "label": "positive",
+      "tokens": 150,
+      "query_sha256": "082d3565c3dd9143c7e02defdb12293e1f7911861347c1c4125d5cc9a75e75cb",
+      "passage_sha256": "40c6e7cbcc867472dd1e633b4ea9f98d1b3328b417693a7d7891d47101fa7f6d"
+    },
+    {
+      "question_id": "unified37-pilot-b01-012",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "label": "negative",
+      "tokens": 141,
+      "query_sha256": "082d3565c3dd9143c7e02defdb12293e1f7911861347c1c4125d5cc9a75e75cb",
+      "passage_sha256": "d21bd19fcbd9101a6fe2a8448bf47cd3d1997b0338a51f3ebc68a04226b4a295"
+    },
+    {
+      "question_id": "unified37-pilot-b01-012",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "negative",
+      "tokens": 137,
+      "query_sha256": "082d3565c3dd9143c7e02defdb12293e1f7911861347c1c4125d5cc9a75e75cb",
+      "passage_sha256": "4e8fc2ce7f6a26ae3962eaaca6a080071d7789d35dc14cac1eb05c7883cfe512"
+    },
+    {
+      "question_id": "unified37-pilot-b01-013",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_3::0087",
+      "label": "positive",
+      "tokens": 129,
+      "query_sha256": "969dab81fc61b226b224626660348ce38f6ede59bd31df882161d5e8d3faf3e8",
+      "passage_sha256": "d21bd19fcbd9101a6fe2a8448bf47cd3d1997b0338a51f3ebc68a04226b4a295"
+    },
+    {
+      "question_id": "unified37-pilot-b01-013",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "label": "negative",
+      "tokens": 112,
+      "query_sha256": "969dab81fc61b226b224626660348ce38f6ede59bd31df882161d5e8d3faf3e8",
+      "passage_sha256": "d52476b7d1478c6c234d3cf072e5a116fc1fd736abb0af3faf7f0f5538e91f66"
+    },
+    {
+      "question_id": "unified37-pilot-b01-013",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "label": "negative",
+      "tokens": 119,
+      "query_sha256": "969dab81fc61b226b224626660348ce38f6ede59bd31df882161d5e8d3faf3e8",
+      "passage_sha256": "741e45955143d88ca2734ae2225120ddeb10e76f8c0ac8014b28d8440696c66b"
+    },
+    {
+      "question_id": "unified37-pilot-b01-014",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_7::0092",
+      "label": "positive",
+      "tokens": 177,
+      "query_sha256": "b8f2622630d1e8c67c21fcae68b14cecb8dc497c6bedfd016471b63f166abfa5",
+      "passage_sha256": "b51480bf4175c0f00877f34fe5fdbf0282c064ae2c0a1dee12e29910f8f70043"
+    },
+    {
+      "question_id": "unified37-pilot-b01-014",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "label": "negative",
+      "tokens": 111,
+      "query_sha256": "b8f2622630d1e8c67c21fcae68b14cecb8dc497c6bedfd016471b63f166abfa5",
+      "passage_sha256": "d52476b7d1478c6c234d3cf072e5a116fc1fd736abb0af3faf7f0f5538e91f66"
+    },
+    {
+      "question_id": "unified37-pilot-b01-014",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "label": "negative",
+      "tokens": 118,
+      "query_sha256": "b8f2622630d1e8c67c21fcae68b14cecb8dc497c6bedfd016471b63f166abfa5",
+      "passage_sha256": "741e45955143d88ca2734ae2225120ddeb10e76f8c0ac8014b28d8440696c66b"
+    },
+    {
+      "question_id": "unified37-pilot-b01-015",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_11::0110",
+      "label": "positive",
+      "tokens": 132,
+      "query_sha256": "7cdff9a8733b5fbc869a6c99244eb40cc36c8b28f96c96ccc3e38e0cad699d6f",
+      "passage_sha256": "63d83e32be39cfba335662f8584d333813ed8cf593d7da37e977a993257b5476"
+    },
+    {
+      "question_id": "unified37-pilot-b01-015",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "label": "negative",
+      "tokens": 113,
+      "query_sha256": "7cdff9a8733b5fbc869a6c99244eb40cc36c8b28f96c96ccc3e38e0cad699d6f",
+      "passage_sha256": "d52476b7d1478c6c234d3cf072e5a116fc1fd736abb0af3faf7f0f5538e91f66"
+    },
+    {
+      "question_id": "unified37-pilot-b01-015",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "label": "negative",
+      "tokens": 120,
+      "query_sha256": "7cdff9a8733b5fbc869a6c99244eb40cc36c8b28f96c96ccc3e38e0cad699d6f",
+      "passage_sha256": "741e45955143d88ca2734ae2225120ddeb10e76f8c0ac8014b28d8440696c66b"
+    },
+    {
+      "question_id": "unified37-pilot-b01-016",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_12::diem_a::0111",
+      "label": "positive",
+      "tokens": 126,
+      "query_sha256": "57da77f6ebbcf329b3dd3269281e8be74a37991bf4226fb8a4ee717e23315e23",
+      "passage_sha256": "97fa8c3a15d7fb0ab90606f617ff436e0b97e6f0b5753f2cc3a5b5d50d5cb988"
+    },
+    {
+      "question_id": "unified37-pilot-b01-016",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "label": "negative",
+      "tokens": 112,
+      "query_sha256": "57da77f6ebbcf329b3dd3269281e8be74a37991bf4226fb8a4ee717e23315e23",
+      "passage_sha256": "d52476b7d1478c6c234d3cf072e5a116fc1fd736abb0af3faf7f0f5538e91f66"
+    },
+    {
+      "question_id": "unified37-pilot-b01-016",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "label": "negative",
+      "tokens": 119,
+      "query_sha256": "57da77f6ebbcf329b3dd3269281e8be74a37991bf4226fb8a4ee717e23315e23",
+      "passage_sha256": "741e45955143d88ca2734ae2225120ddeb10e76f8c0ac8014b28d8440696c66b"
+    },
+    {
+      "question_id": "unified37-pilot-b01-017",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_13::0119",
+      "label": "positive",
+      "tokens": 177,
+      "query_sha256": "8648527eca9aef5fd02eebca1e239fe04f4638421f3aaee2def50704fcdb6e2f",
+      "passage_sha256": "10a39f9d7540b10544f74584274bac9d563bb0bd14daacb054acd79e3cf57cfa"
+    },
+    {
+      "question_id": "unified37-pilot-b01-017",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "label": "negative",
+      "tokens": 113,
+      "query_sha256": "8648527eca9aef5fd02eebca1e239fe04f4638421f3aaee2def50704fcdb6e2f",
+      "passage_sha256": "d52476b7d1478c6c234d3cf072e5a116fc1fd736abb0af3faf7f0f5538e91f66"
+    },
+    {
+      "question_id": "unified37-pilot-b01-017",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "label": "negative",
+      "tokens": 120,
+      "query_sha256": "8648527eca9aef5fd02eebca1e239fe04f4638421f3aaee2def50704fcdb6e2f",
+      "passage_sha256": "741e45955143d88ca2734ae2225120ddeb10e76f8c0ac8014b28d8440696c66b"
+    },
+    {
+      "question_id": "unified37-pilot-b01-018",
+      "chunk_id": "ND-151-2024-PART1::dieu_11::khoan_6::diem_a::0090",
+      "label": "positive",
+      "tokens": 252,
+      "query_sha256": "6442791c59e6cb1833bc7542effdbd3edb8f6a430a3198f5b44ca750a7c53a19",
+      "passage_sha256": "9681422d59be4a02fa9a1dcc53bceff67765d7f415c3639cbfe5b2fe4a166c34"
+    },
+    {
+      "question_id": "unified37-pilot-b01-018",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "label": "negative",
+      "tokens": 115,
+      "query_sha256": "6442791c59e6cb1833bc7542effdbd3edb8f6a430a3198f5b44ca750a7c53a19",
+      "passage_sha256": "d52476b7d1478c6c234d3cf072e5a116fc1fd736abb0af3faf7f0f5538e91f66"
+    },
+    {
+      "question_id": "unified37-pilot-b01-018",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "label": "negative",
+      "tokens": 122,
+      "query_sha256": "6442791c59e6cb1833bc7542effdbd3edb8f6a430a3198f5b44ca750a7c53a19",
+      "passage_sha256": "741e45955143d88ca2734ae2225120ddeb10e76f8c0ac8014b28d8440696c66b"
+    },
+    {
+      "question_id": "unified37-pilot-b01-019",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_16::khoan_1::diem_a::0106",
+      "label": "positive",
+      "tokens": 182,
+      "query_sha256": "eadabb1eeb7696bd510c9aa3a0ded9147a06ee65f130fbea58dd2f9910062fad",
+      "passage_sha256": "7aa5c0721edf88ad69d3c4e65247dff8fdce28cc5702a1d81b57fca822656123"
+    },
+    {
+      "question_id": "unified37-pilot-b01-019",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "label": "negative",
+      "tokens": 128,
+      "query_sha256": "eadabb1eeb7696bd510c9aa3a0ded9147a06ee65f130fbea58dd2f9910062fad",
+      "passage_sha256": "d52476b7d1478c6c234d3cf072e5a116fc1fd736abb0af3faf7f0f5538e91f66"
+    },
+    {
+      "question_id": "unified37-pilot-b01-019",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "label": "negative",
+      "tokens": 135,
+      "query_sha256": "eadabb1eeb7696bd510c9aa3a0ded9147a06ee65f130fbea58dd2f9910062fad",
+      "passage_sha256": "741e45955143d88ca2734ae2225120ddeb10e76f8c0ac8014b28d8440696c66b"
+    },
+    {
+      "question_id": "unified37-pilot-b01-020",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_16::khoan_3::diem_a::0112",
+      "label": "positive",
+      "tokens": 167,
+      "query_sha256": "aaa65ee6ff68d9545065cd6e61caf83328175c8607c33fc55bbed988619be3e9",
+      "passage_sha256": "ea151ad0458cb414580efaaac89ab837354d3165794dd52c2e231b42e2b43589"
+    },
+    {
+      "question_id": "unified37-pilot-b01-020",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "label": "negative",
+      "tokens": 130,
+      "query_sha256": "aaa65ee6ff68d9545065cd6e61caf83328175c8607c33fc55bbed988619be3e9",
+      "passage_sha256": "d52476b7d1478c6c234d3cf072e5a116fc1fd736abb0af3faf7f0f5538e91f66"
+    },
+    {
+      "question_id": "unified37-pilot-b01-020",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "label": "negative",
+      "tokens": 137,
+      "query_sha256": "aaa65ee6ff68d9545065cd6e61caf83328175c8607c33fc55bbed988619be3e9",
+      "passage_sha256": "741e45955143d88ca2734ae2225120ddeb10e76f8c0ac8014b28d8440696c66b"
+    },
+    {
+      "question_id": "unified37-pilot-b01-021",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_3::0205",
+      "label": "positive",
+      "tokens": 135,
+      "query_sha256": "ba452c243ac59de07650203e216ebbbadfc0d159ee5606cc31929b5b62d720cb",
+      "passage_sha256": "4e8fc2ce7f6a26ae3962eaaca6a080071d7789d35dc14cac1eb05c7883cfe512"
+    },
+    {
+      "question_id": "unified37-pilot-b01-021",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "label": "negative",
+      "tokens": 122,
+      "query_sha256": "ba452c243ac59de07650203e216ebbbadfc0d159ee5606cc31929b5b62d720cb",
+      "passage_sha256": "d52476b7d1478c6c234d3cf072e5a116fc1fd736abb0af3faf7f0f5538e91f66"
+    },
+    {
+      "question_id": "unified37-pilot-b01-021",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "label": "negative",
+      "tokens": 129,
+      "query_sha256": "ba452c243ac59de07650203e216ebbbadfc0d159ee5606cc31929b5b62d720cb",
+      "passage_sha256": "741e45955143d88ca2734ae2225120ddeb10e76f8c0ac8014b28d8440696c66b"
+    },
+    {
+      "question_id": "unified37-pilot-b01-022",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_4::diem_a::0206",
+      "label": "positive",
+      "tokens": 134,
+      "query_sha256": "11b19f94054f2c6645b854083314f46a7d6dd6d4972fb0b9dcf7531e15d1315e",
+      "passage_sha256": "c99364f96171b2710c42424c57d01f892d1bebe73bb39e71818efa5d7666dda1"
+    },
+    {
+      "question_id": "unified37-pilot-b01-022",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "label": "negative",
+      "tokens": 115,
+      "query_sha256": "11b19f94054f2c6645b854083314f46a7d6dd6d4972fb0b9dcf7531e15d1315e",
+      "passage_sha256": "d52476b7d1478c6c234d3cf072e5a116fc1fd736abb0af3faf7f0f5538e91f66"
+    },
+    {
+      "question_id": "unified37-pilot-b01-022",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "label": "negative",
+      "tokens": 122,
+      "query_sha256": "11b19f94054f2c6645b854083314f46a7d6dd6d4972fb0b9dcf7531e15d1315e",
+      "passage_sha256": "741e45955143d88ca2734ae2225120ddeb10e76f8c0ac8014b28d8440696c66b"
+    },
+    {
+      "question_id": "unified37-pilot-b01-023",
+      "chunk_id": "TT-17-2026-BXD-PART2::dieu_8::khoan_1::0021",
+      "label": "positive",
+      "tokens": 207,
+      "query_sha256": "e7bc4018f1d3b345553f48718cf1e14fc542ad3b07b3e524cdb3e3868ca90472",
+      "passage_sha256": "688592c3de4b7ce19a6f3f0458c4a0d688bc1a9615398b50827eee07581f7d17"
+    },
+    {
+      "question_id": "unified37-pilot-b01-023",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "label": "negative",
+      "tokens": 127,
+      "query_sha256": "e7bc4018f1d3b345553f48718cf1e14fc542ad3b07b3e524cdb3e3868ca90472",
+      "passage_sha256": "d52476b7d1478c6c234d3cf072e5a116fc1fd736abb0af3faf7f0f5538e91f66"
+    },
+    {
+      "question_id": "unified37-pilot-b01-023",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "label": "negative",
+      "tokens": 134,
+      "query_sha256": "e7bc4018f1d3b345553f48718cf1e14fc542ad3b07b3e524cdb3e3868ca90472",
+      "passage_sha256": "741e45955143d88ca2734ae2225120ddeb10e76f8c0ac8014b28d8440696c66b"
+    },
+    {
+      "question_id": "unified37-pilot-b01-024",
+      "chunk_id": "TT-17-2026-BXD-PART2::dieu_8::khoan_3::0023",
+      "label": "positive",
+      "tokens": 227,
+      "query_sha256": "9487537b5ca5b098c0968a0f808f47aaa5aea5bcc08ed9a159c60cad966ee970",
+      "passage_sha256": "71bf6b9b0873de14c7a311d2cba06e0a73bd1cd27f55c7d56f93539e13f26eb1"
+    },
+    {
+      "question_id": "unified37-pilot-b01-024",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "label": "negative",
+      "tokens": 124,
+      "query_sha256": "9487537b5ca5b098c0968a0f808f47aaa5aea5bcc08ed9a159c60cad966ee970",
+      "passage_sha256": "d52476b7d1478c6c234d3cf072e5a116fc1fd736abb0af3faf7f0f5538e91f66"
+    },
+    {
+      "question_id": "unified37-pilot-b01-024",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "label": "negative",
+      "tokens": 131,
+      "query_sha256": "9487537b5ca5b098c0968a0f808f47aaa5aea5bcc08ed9a159c60cad966ee970",
+      "passage_sha256": "741e45955143d88ca2734ae2225120ddeb10e76f8c0ac8014b28d8440696c66b"
+    },
+    {
+      "question_id": "unified37-pilot-b01-025",
+      "chunk_id": "ND-236-2026-PART1::dieu_17::khoan_3::0092",
+      "label": "positive",
+      "tokens": 166,
+      "query_sha256": "4e5da1a0d340745aafe64019d02a0036d648d1b190fbadc35aa6fb58dc74f656",
+      "passage_sha256": "67a318fd99309729dce8dcf16c17e7b654c1283e3529e65f1462f31814dc5c72"
+    },
+    {
+      "question_id": "unified37-pilot-b01-025",
+      "chunk_id": "ND-156-2024::dieu_6::khoan_1::0023",
+      "label": "negative",
+      "tokens": 129,
+      "query_sha256": "4e5da1a0d340745aafe64019d02a0036d648d1b190fbadc35aa6fb58dc74f656",
+      "passage_sha256": "d52476b7d1478c6c234d3cf072e5a116fc1fd736abb0af3faf7f0f5538e91f66"
+    },
+    {
+      "question_id": "unified37-pilot-b01-025",
+      "chunk_id": "ND-156-2024::dieu_25::khoan_2::0115",
+      "label": "negative",
+      "tokens": 136,
+      "query_sha256": "4e5da1a0d340745aafe64019d02a0036d648d1b190fbadc35aa6fb58dc74f656",
+      "passage_sha256": "741e45955143d88ca2734ae2225120ddeb10e76f8c0ac8014b28d8440696c66b"
+    },
+    {
+      "question_id": "unified37-pilot50-026",
+      "chunk_id": "ND-176-2024::dieu_2::khoan_1::diem_a::0004",
+      "label": "positive",
+      "tokens": 111,
+      "query_sha256": "f2fbeaedf1bf21d0f0d72fd2271397262d0b56898c423f71281119ab9d8c41df",
+      "passage_sha256": "b2dadd168cecc502d226acbf6ecb1da1db1c72884a858945ec768bf4e91ef64e"
+    },
+    {
+      "question_id": "unified37-pilot50-026",
+      "chunk_id": "ND-67-2023::dieu_6::khoan_2::diem_a::0041",
+      "label": "negative",
+      "tokens": 134,
+      "query_sha256": "f2fbeaedf1bf21d0f0d72fd2271397262d0b56898c423f71281119ab9d8c41df",
+      "passage_sha256": "d66fba671c17fa74ef00bb99cfc804468ef227cfc000d332d2f796f2335ee78d"
+    },
+    {
+      "question_id": "unified37-pilot50-026",
+      "chunk_id": "ND-158-2024-PART1::dieu_44::khoan_2::0480",
+      "label": "negative",
+      "tokens": 131,
+      "query_sha256": "f2fbeaedf1bf21d0f0d72fd2271397262d0b56898c423f71281119ab9d8c41df",
+      "passage_sha256": "95716b55d8728eab2dfe41867e4f663f777f53c3e56c690bdc81766161a1be46"
+    },
+    {
+      "question_id": "unified37-pilot50-027",
+      "chunk_id": "ND-176-2024::dieu_4::khoan_1::0010",
+      "label": "positive",
+      "tokens": 177,
+      "query_sha256": "33456736a39f79865eaa38f845f2fb50097a1a48985ead0e1f5fa43b3460a5f7",
+      "passage_sha256": "fa2c66f18b3b3133210d9f03dc658e052f6909c10c522d6065beb1332613ba55"
+    },
+    {
+      "question_id": "unified37-pilot50-027",
+      "chunk_id": "ND-67-2023::dieu_6::khoan_2::diem_a::0041",
+      "label": "negative",
+      "tokens": 140,
+      "query_sha256": "33456736a39f79865eaa38f845f2fb50097a1a48985ead0e1f5fa43b3460a5f7",
+      "passage_sha256": "d66fba671c17fa74ef00bb99cfc804468ef227cfc000d332d2f796f2335ee78d"
+    },
+    {
+      "question_id": "unified37-pilot50-027",
+      "chunk_id": "ND-158-2024-PART1::dieu_44::khoan_2::0480",
+      "label": "negative",
+      "tokens": 137,
+      "query_sha256": "33456736a39f79865eaa38f845f2fb50097a1a48985ead0e1f5fa43b3460a5f7",
+      "passage_sha256": "95716b55d8728eab2dfe41867e4f663f777f53c3e56c690bdc81766161a1be46"
+    },
+    {
+      "question_id": "unified37-pilot50-028",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "positive",
+      "tokens": 137,
+      "query_sha256": "ab612eddc89039593f1ba3198337ed70f04797b00b5a104014703e26c02a5be9",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-028",
+      "chunk_id": "ND-67-2023::dieu_6::khoan_2::diem_a::0041",
+      "label": "negative",
+      "tokens": 134,
+      "query_sha256": "ab612eddc89039593f1ba3198337ed70f04797b00b5a104014703e26c02a5be9",
+      "passage_sha256": "d66fba671c17fa74ef00bb99cfc804468ef227cfc000d332d2f796f2335ee78d"
+    },
+    {
+      "question_id": "unified37-pilot50-028",
+      "chunk_id": "ND-158-2024-PART1::dieu_44::khoan_2::0480",
+      "label": "negative",
+      "tokens": 131,
+      "query_sha256": "ab612eddc89039593f1ba3198337ed70f04797b00b5a104014703e26c02a5be9",
+      "passage_sha256": "95716b55d8728eab2dfe41867e4f663f777f53c3e56c690bdc81766161a1be46"
+    },
+    {
+      "question_id": "unified37-pilot50-029",
+      "chunk_id": "ND-158-2024-PART1::dieu_44::khoan_2::0480",
+      "label": "positive",
+      "tokens": 206,
+      "query_sha256": "abf8624c4b3cebfdb56b3239ef1655035367487bc99954748ff944ba807edd70",
+      "passage_sha256": "f0d9df3b0fdade889d8993a1e6b813d716f23f36eb17c8af2a7af4ddd465ec15"
+    },
+    {
+      "question_id": "unified37-pilot50-029",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 147,
+      "query_sha256": "abf8624c4b3cebfdb56b3239ef1655035367487bc99954748ff944ba807edd70",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-029",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 125,
+      "query_sha256": "abf8624c4b3cebfdb56b3239ef1655035367487bc99954748ff944ba807edd70",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-030",
+      "chunk_id": "ND-158-2024-PART1::dieu_44::khoan_3::0481",
+      "label": "positive",
+      "tokens": 185,
+      "query_sha256": "b6ca68364ca3cc6e40aea63b53ad61bc730c0c15b08493dc7b700ed5b22e1ce1",
+      "passage_sha256": "bffc027400f7776bf9630fc19c512ba35d7444c7e86fc02308ed84b4128e7cf9"
+    },
+    {
+      "question_id": "unified37-pilot50-030",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 142,
+      "query_sha256": "b6ca68364ca3cc6e40aea63b53ad61bc730c0c15b08493dc7b700ed5b22e1ce1",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-030",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 120,
+      "query_sha256": "b6ca68364ca3cc6e40aea63b53ad61bc730c0c15b08493dc7b700ed5b22e1ce1",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-031",
+      "chunk_id": "ND-158-2024-PART1::dieu_44::khoan_4::0482",
+      "label": "positive",
+      "tokens": 177,
+      "query_sha256": "20430a846f3d2b6465373228aa9d66a65918d56309fcb348ce41944c42de28b6",
+      "passage_sha256": "43ba155be3f29debc02c89b0fe8f41dcd512f57e7385b25f06d08c3d1178294f"
+    },
+    {
+      "question_id": "unified37-pilot50-031",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 144,
+      "query_sha256": "20430a846f3d2b6465373228aa9d66a65918d56309fcb348ce41944c42de28b6",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-031",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 122,
+      "query_sha256": "20430a846f3d2b6465373228aa9d66a65918d56309fcb348ce41944c42de28b6",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-032",
+      "chunk_id": "ND-158-2024-PART1::dieu_44::khoan_6::0484",
+      "label": "positive",
+      "tokens": 202,
+      "query_sha256": "6bbf5988d3bd985873345c10207abed7f9738694187f5bc0f0456150fa1839e1",
+      "passage_sha256": "088982e9cc3c8506a04fd929c719b0efcbc332f40a8f61487f9a81429ad19840"
+    },
+    {
+      "question_id": "unified37-pilot50-032",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 143,
+      "query_sha256": "6bbf5988d3bd985873345c10207abed7f9738694187f5bc0f0456150fa1839e1",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-032",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 121,
+      "query_sha256": "6bbf5988d3bd985873345c10207abed7f9738694187f5bc0f0456150fa1839e1",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-033",
+      "chunk_id": "ND-158-2024-PART1::dieu_44::khoan_7::0485",
+      "label": "positive",
+      "tokens": 184,
+      "query_sha256": "d519d91a19c6a8c1471abb3bed69e4c26cfc76d1f05ca66ba3938f9fdce45672",
+      "passage_sha256": "24dbd7ad0399253bb66221363ab8662bbf7f9bf3adb732a48535574ab3927a20"
+    },
+    {
+      "question_id": "unified37-pilot50-033",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 140,
+      "query_sha256": "d519d91a19c6a8c1471abb3bed69e4c26cfc76d1f05ca66ba3938f9fdce45672",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-033",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 118,
+      "query_sha256": "d519d91a19c6a8c1471abb3bed69e4c26cfc76d1f05ca66ba3938f9fdce45672",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-034",
+      "chunk_id": "ND-158-2024-PART1::dieu_56::khoan_5::0607",
+      "label": "positive",
+      "tokens": 216,
+      "query_sha256": "86c76069f7f62b7abbf0d6d4bab03e9450da03f121f8bed544f28e6c0d550610",
+      "passage_sha256": "003562ce545979c8459fb453cbf5775b4afcb35daa47d91495247c72cbb1735f"
+    },
+    {
+      "question_id": "unified37-pilot50-034",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 146,
+      "query_sha256": "86c76069f7f62b7abbf0d6d4bab03e9450da03f121f8bed544f28e6c0d550610",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-034",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 124,
+      "query_sha256": "86c76069f7f62b7abbf0d6d4bab03e9450da03f121f8bed544f28e6c0d550610",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-035",
+      "chunk_id": "ND-158-2024-PART1::dieu_56::khoan_6::0608",
+      "label": "positive",
+      "tokens": 126,
+      "query_sha256": "cf6d1f83cdd837b7b92b875d1aa684c174f7a7a4141772ea0cb668026307d181",
+      "passage_sha256": "512894c52bdb8274f0f303c7781e6ec503d32c824ccbde0a16acd2cfce03f9b6"
+    },
+    {
+      "question_id": "unified37-pilot50-035",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 138,
+      "query_sha256": "cf6d1f83cdd837b7b92b875d1aa684c174f7a7a4141772ea0cb668026307d181",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-035",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 116,
+      "query_sha256": "cf6d1f83cdd837b7b92b875d1aa684c174f7a7a4141772ea0cb668026307d181",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-036",
+      "chunk_id": "ND-158-2024-PART1::dieu_56::khoan_7::0609",
+      "label": "positive",
+      "tokens": 177,
+      "query_sha256": "5d4ba3cce44a7c94b34c5cd3b9657f34e2849fb10ecf69a37ba952e9bc2fa407",
+      "passage_sha256": "02597d027be5054d1e2aeeaa112705a2e6e588df867a914d05949ac2e2fe6730"
+    },
+    {
+      "question_id": "unified37-pilot50-036",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 139,
+      "query_sha256": "5d4ba3cce44a7c94b34c5cd3b9657f34e2849fb10ecf69a37ba952e9bc2fa407",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-036",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 117,
+      "query_sha256": "5d4ba3cce44a7c94b34c5cd3b9657f34e2849fb10ecf69a37ba952e9bc2fa407",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-037",
+      "chunk_id": "ND-67-2023::dieu_6::khoan_2::diem_a::0041",
+      "label": "positive",
+      "tokens": 139,
+      "query_sha256": "fb05dbe2a5f760642dbe3a4251fd6f61c241819e7e610f5b122a7d4a1baed34a",
+      "passage_sha256": "d66fba671c17fa74ef00bb99cfc804468ef227cfc000d332d2f796f2335ee78d"
+    },
+    {
+      "question_id": "unified37-pilot50-037",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 142,
+      "query_sha256": "fb05dbe2a5f760642dbe3a4251fd6f61c241819e7e610f5b122a7d4a1baed34a",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-037",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 120,
+      "query_sha256": "fb05dbe2a5f760642dbe3a4251fd6f61c241819e7e610f5b122a7d4a1baed34a",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-038",
+      "chunk_id": "ND-67-2023::dieu_7::khoan_2::diem_a::0046",
+      "label": "positive",
+      "tokens": 114,
+      "query_sha256": "a690b2ce126fe04c5a9ebc71aab9e27373f6b33075a5e865cb2c49c7ee672723",
+      "passage_sha256": "d7a70eef99ffa980361fdc37c02dd924daf1f9cbd045a2e6f9058388847bf3c0"
+    },
+    {
+      "question_id": "unified37-pilot50-038",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 136,
+      "query_sha256": "a690b2ce126fe04c5a9ebc71aab9e27373f6b33075a5e865cb2c49c7ee672723",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-038",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 114,
+      "query_sha256": "a690b2ce126fe04c5a9ebc71aab9e27373f6b33075a5e865cb2c49c7ee672723",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-039",
+      "chunk_id": "ND-67-2023::dieu_9::khoan_1::diem_a::0058",
+      "label": "positive",
+      "tokens": 144,
+      "query_sha256": "a316557450a59ee9daabce6a7a441ac021aec4995f35f3ed19b1884c2e9b119d",
+      "passage_sha256": "b52e43c2b96bca5d6a08e21c1d3402e813b67a25fd5b7e654f587d5187015f1a"
+    },
+    {
+      "question_id": "unified37-pilot50-039",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 141,
+      "query_sha256": "a316557450a59ee9daabce6a7a441ac021aec4995f35f3ed19b1884c2e9b119d",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-039",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 119,
+      "query_sha256": "a316557450a59ee9daabce6a7a441ac021aec4995f35f3ed19b1884c2e9b119d",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-040",
+      "chunk_id": "ND-67-2023::dieu_12::khoan_2::0081",
+      "label": "positive",
+      "tokens": 180,
+      "query_sha256": "bc4efc77403cb5f33905a4247eb675618b0f6eb293b73f809f155b031696a4cd",
+      "passage_sha256": "4a17d445794a0a573b524377a9bd053ee7765e47d22c92bf8268d5174cb95240"
+    },
+    {
+      "question_id": "unified37-pilot50-040",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 137,
+      "query_sha256": "bc4efc77403cb5f33905a4247eb675618b0f6eb293b73f809f155b031696a4cd",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-040",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 115,
+      "query_sha256": "bc4efc77403cb5f33905a4247eb675618b0f6eb293b73f809f155b031696a4cd",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-041",
+      "chunk_id": "ND-67-2023::dieu_12::khoan_3::diem_a::0082",
+      "label": "positive",
+      "tokens": 197,
+      "query_sha256": "6b89eec5f4f7fd5f8f5e925e5d269563f4c85183bb3b9f8c1aa9ced778352396",
+      "passage_sha256": "35034af4806c5550b9aa81ea9d1572c40881ec46e466ba920c86207f981d455e"
+    },
+    {
+      "question_id": "unified37-pilot50-041",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 145,
+      "query_sha256": "6b89eec5f4f7fd5f8f5e925e5d269563f4c85183bb3b9f8c1aa9ced778352396",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-041",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 123,
+      "query_sha256": "6b89eec5f4f7fd5f8f5e925e5d269563f4c85183bb3b9f8c1aa9ced778352396",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-042",
+      "chunk_id": "ND-67-2023::dieu_12::khoan_4::0084",
+      "label": "positive",
+      "tokens": 117,
+      "query_sha256": "ed9cf52350ad873be669851f210f67ad67af6a7b1f9c828fd8a31704a899044f",
+      "passage_sha256": "1b4cdefadb0377cbb3e39e28c18a3f51083d0dae80304c14b11837e8827215af"
+    },
+    {
+      "question_id": "unified37-pilot50-042",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 135,
+      "query_sha256": "ed9cf52350ad873be669851f210f67ad67af6a7b1f9c828fd8a31704a899044f",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-042",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 113,
+      "query_sha256": "ed9cf52350ad873be669851f210f67ad67af6a7b1f9c828fd8a31704a899044f",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-043",
+      "chunk_id": "ND-67-2023::dieu_12::khoan_9::0090",
+      "label": "positive",
+      "tokens": 135,
+      "query_sha256": "a7d4c56641e6212d85786b5e482b7d5dae30b813ea092602748c1d24b823dfd4",
+      "passage_sha256": "25db4906e631ada751912150c07cd89ba52784fbb5e69d7d49324c7823c9383e"
+    },
+    {
+      "question_id": "unified37-pilot50-043",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 142,
+      "query_sha256": "a7d4c56641e6212d85786b5e482b7d5dae30b813ea092602748c1d24b823dfd4",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-043",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 120,
+      "query_sha256": "a7d4c56641e6212d85786b5e482b7d5dae30b813ea092602748c1d24b823dfd4",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-044",
+      "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_1::diem_a::0130",
+      "label": "positive",
+      "tokens": 121,
+      "query_sha256": "fccf0346bee728f034884b1848bed9790c34f800586e20b1441a24e1f0e4af88",
+      "passage_sha256": "0f919f022317bbc4b01be31930151e33086ee931f706f8a9f2c0edc10ae1fa10"
+    },
+    {
+      "question_id": "unified37-pilot50-044",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 145,
+      "query_sha256": "fccf0346bee728f034884b1848bed9790c34f800586e20b1441a24e1f0e4af88",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-044",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 123,
+      "query_sha256": "fccf0346bee728f034884b1848bed9790c34f800586e20b1441a24e1f0e4af88",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-045",
+      "chunk_id": "TT-12-2025-BCA-PART1::dieu_21::khoan_4::0179",
+      "label": "positive",
+      "tokens": 110,
+      "query_sha256": "97c7400fe5def2a184e78dc451b4fb210cc1f5df90c7099fc6859166feaca901",
+      "passage_sha256": "92d198b9bd7f8f59a797f43a014b4930e19ddff51ed976f2dfebfc5819f32416"
+    },
+    {
+      "question_id": "unified37-pilot50-045",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 136,
+      "query_sha256": "97c7400fe5def2a184e78dc451b4fb210cc1f5df90c7099fc6859166feaca901",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-045",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 114,
+      "query_sha256": "97c7400fe5def2a184e78dc451b4fb210cc1f5df90c7099fc6859166feaca901",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-046",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "positive",
+      "tokens": 117,
+      "query_sha256": "b9823a9a0a75d33e4396f0486bd7ebc5a288b532b2985e7817fa49117cceedc2",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-046",
+      "chunk_id": "ND-67-2023::dieu_6::khoan_2::diem_a::0041",
+      "label": "negative",
+      "tokens": 136,
+      "query_sha256": "b9823a9a0a75d33e4396f0486bd7ebc5a288b532b2985e7817fa49117cceedc2",
+      "passage_sha256": "d66fba671c17fa74ef00bb99cfc804468ef227cfc000d332d2f796f2335ee78d"
+    },
+    {
+      "question_id": "unified37-pilot50-046",
+      "chunk_id": "ND-158-2024-PART1::dieu_44::khoan_2::0480",
+      "label": "negative",
+      "tokens": 133,
+      "query_sha256": "b9823a9a0a75d33e4396f0486bd7ebc5a288b532b2985e7817fa49117cceedc2",
+      "passage_sha256": "95716b55d8728eab2dfe41867e4f663f777f53c3e56c690bdc81766161a1be46"
+    },
+    {
+      "question_id": "unified37-pilot50-047",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_15::khoan_2::diem_a::0088",
+      "label": "positive",
+      "tokens": 115,
+      "query_sha256": "e0b16e2416af8bcf763f7a880b56745eeb5c541079db6401effcb9a365ca3f33",
+      "passage_sha256": "95cdc09d82bc31d3e1ee3dd00629e69964caef13acbaf2002de50402952ecb73"
+    },
+    {
+      "question_id": "unified37-pilot50-047",
+      "chunk_id": "ND-67-2023::dieu_6::khoan_2::diem_a::0041",
+      "label": "negative",
+      "tokens": 138,
+      "query_sha256": "e0b16e2416af8bcf763f7a880b56745eeb5c541079db6401effcb9a365ca3f33",
+      "passage_sha256": "d66fba671c17fa74ef00bb99cfc804468ef227cfc000d332d2f796f2335ee78d"
+    },
+    {
+      "question_id": "unified37-pilot50-047",
+      "chunk_id": "ND-158-2024-PART1::dieu_44::khoan_2::0480",
+      "label": "negative",
+      "tokens": 135,
+      "query_sha256": "e0b16e2416af8bcf763f7a880b56745eeb5c541079db6401effcb9a365ca3f33",
+      "passage_sha256": "95716b55d8728eab2dfe41867e4f663f777f53c3e56c690bdc81766161a1be46"
+    },
+    {
+      "question_id": "unified37-pilot50-048",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_16::khoan_1::0099",
+      "label": "positive",
+      "tokens": 118,
+      "query_sha256": "71ba0b42cf8007173dc51c8b942da23259c168a4e79bcd27554e15f7ef962485",
+      "passage_sha256": "589640d0d37b2228bcc66f49a6bee4b1fcba90e39c962946ed407397078b110a"
+    },
+    {
+      "question_id": "unified37-pilot50-048",
+      "chunk_id": "ND-67-2023::dieu_6::khoan_2::diem_a::0041",
+      "label": "negative",
+      "tokens": 131,
+      "query_sha256": "71ba0b42cf8007173dc51c8b942da23259c168a4e79bcd27554e15f7ef962485",
+      "passage_sha256": "d66fba671c17fa74ef00bb99cfc804468ef227cfc000d332d2f796f2335ee78d"
+    },
+    {
+      "question_id": "unified37-pilot50-048",
+      "chunk_id": "ND-158-2024-PART1::dieu_44::khoan_2::0480",
+      "label": "negative",
+      "tokens": 128,
+      "query_sha256": "71ba0b42cf8007173dc51c8b942da23259c168a4e79bcd27554e15f7ef962485",
+      "passage_sha256": "95716b55d8728eab2dfe41867e4f663f777f53c3e56c690bdc81766161a1be46"
+    },
+    {
+      "question_id": "unified37-pilot50-049",
+      "chunk_id": "TT-19-2026-BXD-PART1::dieu_6::khoan_1::diem_a::0008",
+      "label": "positive",
+      "tokens": 128,
+      "query_sha256": "6c6f990d5f80a34886b4a12a5ca9fb2c0792fd7f6b0fde0bd57688bda61f02c9",
+      "passage_sha256": "1432badf9282c100c58bc16707b4831446669f28c8d76130b5dbbda256f8dfbf"
+    },
+    {
+      "question_id": "unified37-pilot50-049",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 145,
+      "query_sha256": "6c6f990d5f80a34886b4a12a5ca9fb2c0792fd7f6b0fde0bd57688bda61f02c9",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-049",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 123,
+      "query_sha256": "6c6f990d5f80a34886b4a12a5ca9fb2c0792fd7f6b0fde0bd57688bda61f02c9",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    },
+    {
+      "question_id": "unified37-pilot50-050",
+      "chunk_id": "TT-19-2026-BXD-PART1::dieu_6::khoan_4::0018",
+      "label": "positive",
+      "tokens": 118,
+      "query_sha256": "85d494cd115f7f929b765c702b665e919244c55a519a478c07b40551ab9afe73",
+      "passage_sha256": "c753021aec4bdac8b66c69efac8a8e5a0b3a3065a9442d36d6c97c31c7324c5e"
+    },
+    {
+      "question_id": "unified37-pilot50-050",
+      "chunk_id": "ND-176-2024::dieu_7::khoan_3::0051",
+      "label": "negative",
+      "tokens": 136,
+      "query_sha256": "85d494cd115f7f929b765c702b665e919244c55a519a478c07b40551ab9afe73",
+      "passage_sha256": "79b01ef882630ed68159925da92fc6a645161d23b19b3d867e35f0f1b08e229d"
+    },
+    {
+      "question_id": "unified37-pilot50-050",
+      "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_a::0080",
+      "label": "negative",
+      "tokens": 114,
+      "query_sha256": "85d494cd115f7f929b765c702b665e919244c55a519a478c07b40551ab9afe73",
+      "passage_sha256": "745bce30c1ecfc2bbb1f4237faad92052a4b263316f106645d1e447f448043ed"
+    }
+  ],
+  "pool_sha256": "715d87d2017dcbc3c0060128626796768ae598627b5609882a854b11fe5b00a8",
+  "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+  "independent_review_sha256": "b42f49bc2ae532e3a559c5215b82bd0a31f8f58558aa7a6c862eb1938b1ad689",
+  "provider_calls": 0,
+  "test_question_contents_opened": false,
+  "train_model_started": false,
+  "train_admitted": false,
+  "scope": "Verified pilot draft; final dataset admission and top50 candidate relevance completeness remain separate. No claim of whole37 corpus coverage."
+}
