@@ -181,3 +181,8 @@
 ## Plan Done Condition
 
 Plan chỉ được dừng khi Tasks 1–8 hoàn tất và current controller có đúng 100 lifecycle rows, hoặc khi một row gặp `STOP_NOT_MET` do thiếu evidence thật nhưng toàn bộ các row khác đã được xử lý và controller vẫn xuất trạng thái cuối cùng cho đủ 100. Không được dừng ở smoke test, pilot pass hay source mapping. Không sinh thêm câu và không train trong plan này.
+
+
+## User-directed pilot admission checkpoint (2026-11-01)
+
+The user requested that the five reviewed pilot questions be added to TRAIN. Published `current-merged100-r1` with the five gate-valid pilot rows admitted and the other 95 rows explicitly blocked as not revalidated in this controller revision. This satisfies the immediate five-question admission request but does not complete semantic migration/review of the other 95 rows; do not mark the broader 100-question migration plan complete on this basis. Model training and promotion were not performed.
