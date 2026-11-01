@@ -1,0 +1,367 @@
+{
+  "admission_manifest": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-wave24-train-admission-v2\\manifest.json",
+  "checks": {
+    "labels": true,
+    "pair384": true,
+    "protected_split": true,
+    "semantic": true,
+    "source": true
+  },
+  "current_train_row": {
+    "collection": "current_train132",
+    "line": 67,
+    "path": "reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-wave24-train-admission-v2\\train.jsonl",
+    "raw_row_sha256": "ac688bd5ab4505d360412cca33294afe0e9b3eb29cf4cead3143eaebcbe4da97"
+  },
+  "decision": "train",
+  "evidence_manifest": {
+    "C:\\PROJECT\\GP-corpus-clean-v2\\models\\legal-reranker-v2-int8\\tokenizer.json": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+    "C:\\PROJECT\\GP\\reports\\question-pool-independent-negative-remine-v1\\manifest-v67.json": "c0d68d2f8b47b825580a21940860ac89dadf0b5ad1dc7d2ebdaa345bbb3f9653",
+    "C:\\PROJECT\\GP\\reports\\question-pool-independent-negative-remine-v1\\negative-package-v67.jsonl": "e8985006ca749bd9629ab99291cb9fcb79da5b80505fb670c6a2e06f25576c4b",
+    "C:\\PROJECT\\GP\\reports\\question-pool-independent-negative-remine-v1\\pdf-page-ocr-v1.jsonl": "d63cfe89f7324242b63a588e4b3a4d4ecd26be86e209dc71aa6299494d576e30",
+    "C:\\PROJECT\\GP\\reports\\question-pool-independent-negative-remine-v1\\pdf-passage-matches-v1.jsonl": "7dc7ad9c0a727f52f12af74c690d3de0574b0f7533b21e67c6884f56e4366251",
+    "C:\\PROJECT\\GP\\reports\\question-pool-independent-negative-remine-v1\\pdf-visual-pages-v1\\15-bca.signed-p16.png": "bc25b90bcb1b3f2747f52e380f9e853b35af7591256634b08becab4016d153af",
+    "C:\\PROJECT\\GP\\reports\\question-pool-independent-negative-remine-v1\\pdf-visual-pages-v1\\156-nd.signed-p4.png": "0240f6b9a303ab4de87272babb4951845c0218719661f61f8623f68a864deeb2",
+    "C:\\PROJECT\\GP\\reports\\question-pool-independent-negative-remine-v1\\pdf-visual-pages-v1\\156-nd.signed-p8.png": "c53a55ee21981f6fd75e1f12687aa89f2cbf3e456f149cf837a0263651b78f98",
+    "C:\\PROJECT\\GP\\reports\\question-pool-independent-negative-remine-v1\\pdf-visual-pages-v1\\158_2024_nd-cp_18122024-signed-p41.png": "f1220fd346a20456c8f6526842e9676e4bd32cea4387898cf2f02ef2ee49d3df",
+    "C:\\PROJECT\\GP\\reports\\question-pool-independent-negative-remine-v1\\pdf-visual-pages-v1\\176-nd.signed-p2.png": "33bbb6fe5dc15576ba15f37dc614e82927621e6f99c65f44c9eda9ba6b749fc2",
+    "C:\\PROJECT\\GP\\reports\\question-pool-independent-negative-remine-v1\\pdf-visual-pages-v1\\176-nd.signed-p6.png": "89e71956501e30cb027bbbc9e908006e568855f958968a927511fb7c381ea0ab",
+    "C:\\PROJECT\\GP\\reports\\question-pool-independent-negative-remine-v1\\pdf-visual-pages-v1\\19-bxd.signed-p2.png": "d58d66de8b812d779c211f492f48c3884214451513b0334667999fcee4679fad",
+    "C:\\PROJECT\\GP\\reports\\question-pool-independent-negative-remine-v1\\pdf-visual-pages-v1\\19-bxd.signed-p3.png": "e4c190e32ef06d91dbf162fc8893b75cd03fa5e6d2bf7265a1cf24be6a3071e1",
+    "C:\\PROJECT\\GP\\reports\\question-pool-independent-negative-remine-v1\\positive-required-facts-pdf-audit-v1.jsonl": "2564aad9947415a764aef759a0605ae96f311788898c654faf935bdf3b618ec5",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v70\\combined-decisions-v70.jsonl": "e678ee0341d6af11ca550f59b7f6c4c9d9ba54ec8eb06fcc1aae00c11b774ad6",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v70\\manifest-v70.json": "301ffd32f428fe5760cf2c21160a09fab1fe69b9783f958126bcd63c5577fe6b",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v71\\codex-negative-rejudgments-v71.jsonl": "59984029eeb32ebded6f254376f6b263017e916b24184cfbf18db0bddc4a2d23",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v72\\build_v72.py": "739dd68da5e33cfa371ad8a9f86f2dd1e60cd720f9d365a87c99d8a90ee630b3",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v72\\codex-negative-rejudgments-v72.jsonl": "c8b1e112aa907b7fb0cd4889027496d8814358cbb4ee00414db33531862b91c9",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v72\\pair-token-audit-v72.jsonl": "b5b1bc58c7214b71e39bdfacf61ab1898267b097414241bec29bf6c2b09c4e0d",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v72\\pdf-visual-pages-v72\\12-bxd.signed-p8.png": "d64cb2259465e20e5b63b60e37d6bbd1ed2291ae44cf6315da4a715f37ac876d",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v72\\pdf-visual-pages-v72\\15-bca.signed-p12.png": "dd546c1f276174a9f3c1ca93f589e6424e9d997f298f5a8c004ccaa0a7f4cf48",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v72\\pdf-visual-pages-v72\\151-cp.signed-p9.png": "e8f203bb006e29391ef94fd8fa55d9fafb658902a8f4fbd3f4a9efdf29b152cd",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v72\\pdf-visual-pages-v72\\156-nd.signed-p12.png": "6492b293b128ddee03f2f6de3e2078580c3ac077e9f913989f9555a10a4a59de",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v72\\pdf-visual-pages-v72\\156-nd.signed-p6.png": "29fabbf0204550f3507ae93b07a928a5e0e22c64b41ed92d0e024616d863e3da",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v72\\pdf-visual-pages-v72\\17-bxd-p10.png": "39584ec7fe91d63139a9b9f7eded2be1e554a6a99ff498615e473c8fa4b83520",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v72\\pdf-visual-pages-v72\\19-bxd.signed-p2.png": "7c875b3955d51975a92efca4f6126de24e3052253abce0abe62099f4a0cd377e",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v72\\pdf-visual-pages-v72\\67-cp.signed-p7.png": "4ae2f01b20ee417d4ee1a29ed51f2028893a76973a0ce2a8532fc268e67eec83",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v72\\positive-source-rebind-v72.jsonl": "43f9928aa6d425af85a2f4df2cb441e4c94fee0e19688aff8763c61c33d8489f",
+    "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v72\\visual-review-v72.jsonl": "8d3856ca6e9b4fd0af35e648bf482359ab93757eb9a4a6680f67bbee5e0bdd26",
+    "C:\\PROJECT\\GP\\reports\\question-pool-reconciliation-v2\\registry.jsonl": "58f30376655349d44ed31e41730ea18f4cf6608fd32b45f637cee08a6db0e0de",
+    "C:\\PROJECT\\GP\\reports\\question-pool-source-coverage-risk-closure-v1\\coverage-final-unit-ledger.jsonl": "7e54967f27d06fa291af00c217019996e200b71186c49fd9113e960e7af3e432",
+    "C:\\PROJECT\\GP\\reports\\question-pool-source-coverage-risk-closure-v1\\dataset-source-eligible138.jsonl": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+    "C:\\PROJECT\\GP\\reports\\question-pool-source-coverage-risk-closure-v1\\source-block-ledger.jsonl": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "C:\\PROJECT\\GP\\reports\\question-pool-source-coverage-risk-closure-v1\\source-input-verification.json": "0ba333cfdc6bdb68299b99e553faec4f5f03661ae60c190c7a0f6a2c82f97404",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-train-admission-v2\\component-registry.json": "29c307dff1967255b01c0f1709fb2725b8fb8be4142090af883cdd00891c4536",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-train-admission-v2\\manifest.json": "eeedacca89c226962b817ce6ef527f46331b0fd30cc174041ee8e66d839f4991",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-train-admission-v2\\split-decisions.json": "f8c38f783f635691b742d44937485c2a6a6ab1bf9a879579972529b177db6e12",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-wave24-train-admission-v2\\component-registry.json": "2d284900213124f2a63deb0ba9dcf3ca9a3042d190f75ca821bd0b3edd909cd2",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-wave24-train-admission-v2\\manifest.json": "6bdcb9b88dca0c7871671349718362adc8fff775ce01c1b432c1f12a706140c6",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-wave24-train-admission-v2\\protected-scope-audit.json": "fe02effdea99d381f8c96bf55cdf5685c1d93a545c16d10a43020ab5fa871bd4",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-wave24-train-admission-v2\\split-decisions.json": "b298cc29624f44037b55321c46cf6da58b17a1ad4f3926de6d324351ddcda93c",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-wave24-train-admission-v2\\train.jsonl": "f8011dad3e7ed866b4bbe855f4f037e549cfb6509bdd6aa5a4e9b576ac2a037d"
+  },
+  "id": "authoring-v3-09",
+  "negative_rejudgments": [
+    {
+      "candidate_id": "authoring-v3-09::historical-rejudge::1",
+      "candidate_id_chunk": "ND-176-2024::dieu_5::khoan_6::0019",
+      "canonical_family": "ND-176-2024::dieu_5",
+      "current_controller_row_sha256": "45afb3f0dd4efc91d5c6e114a6bb8af1cfaf0e8f4ce28541bf1f84b74c08b80a",
+      "current_fact_revision_sha256": "cd1a3d3b376e8d75d8fbf31cc28c10b43f65d32645e01dd6e55447a41bfbeb8d",
+      "needs_external_context": false,
+      "passage": "6. Thực hiện công tác điều tra, giải quyết tai nạn giao thông; giải quyết vụ, việc vi phạm hành chính trong lĩnh vực trật tự, an toàn giao thông; khắc phục sự cố, phòng, chống ùn tắc, xử lý điểm tiềm ẩn tai nạn giao thông.",
+      "passage_sha256": "287fa789281c27b3bc33ddf158761a6719b279ae33aba55b403e55a49a23096c",
+      "pdf_pages_checked": [
+        3
+      ],
+      "prior_fact_revision_sha256": "8adb4a03b1b17375fd3d84a02327ceb56c6d915830d00ba2d049954f821361a0",
+      "prior_reviewer": "9router/ag/gemini-3.8-flash-high",
+      "provider_calls": 0,
+      "query": "Đấu giá biển số ô tô thực hiện trước khi Nghị định 156 có hiệu lực được xử lý thế nào nếu đã có hoặc chưa có quyết định xác nhận biển số trúng đấu giá?",
+      "query_sha256": "a8c112ab273c21e10f226ff85fc8265b1d58f7cb0b2528fa33e6eef26e15c6f8",
+      "question_id": "authoring-v3-09",
+      "required_fact_quotes": [
+        "đã được cấp Quyết định xác nhận biển số xe trúng đấu giá thì tiếp tục thực hiện theo quy định tại Nghị định số 39/2023/NĐ-CP ngày 26 tháng 6 năm 2023",
+        "trường hợp chưa được cấp Quyết định xác nhận biển số xe trúng đấu giá thì tiếp tục thực hiện theo Nghị định số 39/2023/NĐ-CP ngày 26 tháng 6 năm 2023 của Chính phủ và quy định tại điểm d khoản 1 Điều 38 của Luật Trật tự, an toàn giao thông đường bộ năm 2024."
+      ],
+      "required_facts": [
+        "Nếu đã được cấp quyết định xác nhận thì tiếp tục theo Nghị định 39/2023/NĐ-CP.",
+        "Nếu chưa được cấp quyết định xác nhận thì tiếp tục theo Nghị định 39/2023/NĐ-CP và điểm d khoản 1 Điều 38 Luật Trật tự, an toàn giao thông đường bộ 2024."
+      ],
+      "review_method": "codex_manual_rejudgment_v71; current query/fact text re-bound unchanged",
+      "review_reason": "The prior Codex negative decision is preserved only after exact query, required-fact text, candidate passage, and chunk identity were revalidated. No new semantic judgment is claimed for this rebind. This does not claim whole-document approval.",
+      "reviewer": "Codex /root",
+      "schema": "question-pool-codex-negative-rejudgment-v72",
+      "selected_excerpt_source_bound": true,
+      "source_approval": false,
+      "source_group_id": "source-doc-group::ND-176-2024",
+      "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v6\\raw\\nd-176-2024\\176-nd.signed.pdf",
+      "source_pdf_sha256": "23705e4c5feac319726879b4a976fcd41b31bb5850ec38594e29735a0e86889b",
+      "source_split_decision": {
+        "canonical_family": "ND-176-2024::dieu_5",
+        "chunk_id": "ND-176-2024::dieu_5::khoan_6::0019",
+        "component_id": "new::ND-176-2024::dieu_5",
+        "reason": "reviewed_expansion_authoring_v1",
+        "source_group_id": "source-doc-group::ND-176-2024",
+        "split": "train",
+        "train_admitted": true
+      },
+      "support": "none",
+      "supported_fact_indices": [],
+      "train_admitted": false,
+      "uncertain": false,
+      "verdict": "negative"
+    },
+    {
+      "candidate_id": "authoring-v3-09::source-safe-remine::0",
+      "candidate_id_chunk": "ND-158-2024-PART1::dieu_76::khoan_6::0763",
+      "canonical_family": "ND-158-2024::dieu_76",
+      "current_controller_row_sha256": "45afb3f0dd4efc91d5c6e114a6bb8af1cfaf0e8f4ce28541bf1f84b74c08b80a",
+      "current_fact_revision_sha256": "cd1a3d3b376e8d75d8fbf31cc28c10b43f65d32645e01dd6e55447a41bfbeb8d",
+      "needs_external_context": false,
+      "passage": "6. Biển hiệu “XE Ô TÔ VẬN TẢI KHÁCH DU LỊCH” đã cấp cho phương tiện của đơn vị kinh doanh vận tải hành khách trước ngày Nghị định này có hiệu lực thi hành theo quy định của Nghị định số 10/2020/NĐ-CP ngày 17 tháng 01 năm 2020 của Chính phủ quy định về kinh doanh và điều kiện kinh doanh vận tải bằng xe ô tô, Nghị định số 168/2017/NĐ-CP ngày 31 tháng 12 năm 2017 của Chính phủ quy định chi tiết một số điều của Luật Du lịch còn giá trị sử dụng thì được tiếp tục sử dụng cho đến khi hết giá trị sử dụng ghi trên biển hiệu hoặc đến khi thực hiện cấp lại.",
+      "passage_sha256": "51927342f3e10cf97caf14ed7b6556ea38e302c32b2b6e2f78bffe40d1c8a679",
+      "pdf_pages_checked": [
+        92
+      ],
+      "prior_fact_revision_sha256": "8adb4a03b1b17375fd3d84a02327ceb56c6d915830d00ba2d049954f821361a0",
+      "prior_reviewer": "9router/ag/gemini-3.8-flash-high",
+      "provider_calls": 0,
+      "query": "Đấu giá biển số ô tô thực hiện trước khi Nghị định 156 có hiệu lực được xử lý thế nào nếu đã có hoặc chưa có quyết định xác nhận biển số trúng đấu giá?",
+      "query_sha256": "a8c112ab273c21e10f226ff85fc8265b1d58f7cb0b2528fa33e6eef26e15c6f8",
+      "question_id": "authoring-v3-09",
+      "required_fact_quotes": [
+        "đã được cấp Quyết định xác nhận biển số xe trúng đấu giá thì tiếp tục thực hiện theo quy định tại Nghị định số 39/2023/NĐ-CP ngày 26 tháng 6 năm 2023",
+        "trường hợp chưa được cấp Quyết định xác nhận biển số xe trúng đấu giá thì tiếp tục thực hiện theo Nghị định số 39/2023/NĐ-CP ngày 26 tháng 6 năm 2023 của Chính phủ và quy định tại điểm d khoản 1 Điều 38 của Luật Trật tự, an toàn giao thông đường bộ năm 2024."
+      ],
+      "required_facts": [
+        "Nếu đã được cấp quyết định xác nhận thì tiếp tục theo Nghị định 39/2023/NĐ-CP.",
+        "Nếu chưa được cấp quyết định xác nhận thì tiếp tục theo Nghị định 39/2023/NĐ-CP và điểm d khoản 1 Điều 38 Luật Trật tự, an toàn giao thông đường bộ 2024."
+      ],
+      "review_method": "codex_manual_rejudgment_v71; current query/fact text re-bound unchanged",
+      "review_reason": "The prior Codex negative decision is preserved only after exact query, required-fact text, candidate passage, and chunk identity were revalidated. No new semantic judgment is claimed for this rebind. This does not claim whole-document approval.",
+      "reviewer": "Codex /root",
+      "schema": "question-pool-codex-negative-rejudgment-v72",
+      "selected_excerpt_source_bound": true,
+      "source_approval": false,
+      "source_group_id": "amendment-doc-group::ND-144-2025",
+      "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-158-2024\\158_2024_nd-cp_18122024-signed.pdf",
+      "source_pdf_sha256": "2c9a9e4dbaebf415b33980370b3c184b50d1edc4b220b7f473674527a1c47fe5",
+      "source_split_decision": {
+        "admission_revision": "source-relative-wave24-train-admission-v2",
+        "canonical_family": "ND-158-2024::dieu_76",
+        "chunk_id": "ND-158-2024-PART1::dieu_76::khoan_6::0763",
+        "component_id": "new::ND-158-2024::dieu_76",
+        "reason": "new_source_requires_labeling",
+        "source_group_id": "amendment-doc-group::ND-144-2025",
+        "split": "train",
+        "train_admitted": true
+      },
+      "support": "none",
+      "supported_fact_indices": [],
+      "train_admitted": false,
+      "uncertain": false,
+      "verdict": "negative"
+    }
+  ],
+  "pair_token_rows": [
+    {
+      "candidate_id": null,
+      "passage_sha256": "e1528d6f804e294ac8a0ff2be230721bec5afbcac832813b4b0251a5bd259bb8",
+      "query_sha256": "a8c112ab273c21e10f226ff85fc8265b1d58f7cb0b2528fa33e6eef26e15c6f8",
+      "question_id": "authoring-v3-09",
+      "recomputed_pair_tokens": 214,
+      "recorded_pair_tokens": 214,
+      "role": "positive",
+      "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+      "within_384": true
+    },
+    {
+      "candidate_id": "authoring-v3-09::historical-rejudge::1",
+      "passage_sha256": "287fa789281c27b3bc33ddf158761a6719b279ae33aba55b403e55a49a23096c",
+      "query_sha256": "a8c112ab273c21e10f226ff85fc8265b1d58f7cb0b2528fa33e6eef26e15c6f8",
+      "question_id": "authoring-v3-09",
+      "recomputed_pair_tokens": 103,
+      "recorded_pair_tokens": 103,
+      "role": "negative",
+      "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+      "within_384": true
+    },
+    {
+      "candidate_id": "authoring-v3-09::source-safe-remine::0",
+      "passage_sha256": "51927342f3e10cf97caf14ed7b6556ea38e302c32b2b6e2f78bffe40d1c8a679",
+      "query_sha256": "a8c112ab273c21e10f226ff85fc8265b1d58f7cb0b2528fa33e6eef26e15c6f8",
+      "question_id": "authoring-v3-09",
+      "recomputed_pair_tokens": 189,
+      "recorded_pair_tokens": 189,
+      "role": "negative",
+      "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+      "within_384": true
+    }
+  ],
+  "passed": true,
+  "positive_source_rebind": {
+    "canonical_family": "ND-156-2024::dieu_28",
+    "controller_row_sha256": "45afb3f0dd4efc91d5c6e114a6bb8af1cfaf0e8f4ce28541bf1f84b74c08b80a",
+    "current_component_registry_entry": {
+      "component_id": "new::ND-156-2024::dieu_28",
+      "families": [
+        "ND-156-2024::dieu_28"
+      ],
+      "gold_members": [],
+      "split": "train"
+    },
+    "current_exact_split_decision": {
+      "canonical_family": "ND-156-2024::dieu_28",
+      "chunk_id": "ND-156-2024::dieu_28::0127",
+      "component_id": "new::ND-156-2024::dieu_28",
+      "reason": "reviewed_expansion_authoring_v1",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true
+    },
+    "current_fact_revision_sha256": "cd1a3d3b376e8d75d8fbf31cc28c10b43f65d32645e01dd6e55447a41bfbeb8d",
+    "current_law_certified": false,
+    "current_required_facts": [
+      "Nếu đã được cấp quyết định xác nhận thì tiếp tục theo Nghị định 39/2023/NĐ-CP.",
+      "Nếu chưa được cấp quyết định xác nhận thì tiếp tục theo Nghị định 39/2023/NĐ-CP và điểm d khoản 1 Điều 38 Luật Trật tự, an toàn giao thông đường bộ 2024."
+    ],
+    "document_edition_approval": false,
+    "historical_frontmatter_status": "unapproved_overlay_draft",
+    "historical_package_exact_positive_train_decision": true,
+    "normalized_pdf_ocr_missing_tokens": [
+      "11",
+      "trung",
+      "38"
+    ],
+    "normalized_pdf_ocr_ordered_recall": 0.980892,
+    "ordered_token_recall": 0.980892,
+    "package_fact_revision_sha256": "8adb4a03b1b17375fd3d84a02327ceb56c6d915830d00ba2d049954f821361a0",
+    "package_fact_text_matches_current": true,
+    "page_map_verified_by_ocr": true,
+    "page_ocr_sha256": [
+      "ab85479c1cf9e02d42bd7e42d439abd89210c2e57163e3a8705015b5a502c0b3"
+    ],
+    "passage_text_source_hash_matches_current_chunk": true,
+    "pdf_pages": [
+      12
+    ],
+    "positive_chunk_id": "ND-156-2024::dieu_28::0127",
+    "positive_passage_sha256": "e1528d6f804e294ac8a0ff2be230721bec5afbcac832813b4b0251a5bd259bb8",
+    "query_sha256": "a8c112ab273c21e10f226ff85fc8265b1d58f7cb0b2528fa33e6eef26e15c6f8",
+    "question_id": "authoring-v3-09",
+    "required_fact_quote_rows": [
+      {
+        "controller_admission": false,
+        "disposition": "OCR_STRONG_ORDERED_SUPPORT_NOT_VERBATIM_CERTIFICATION",
+        "fact": "Nếu đã được cấp quyết định xác nhận thì tiếp tục theo Nghị định 39/2023/NĐ-CP.",
+        "fact_index": 0,
+        "ordered_token_recall": 1.0,
+        "page_ocr_sha256": [
+          "ab85479c1cf9e02d42bd7e42d439abd89210c2e57163e3a8705015b5a502c0b3"
+        ],
+        "page_render_pixel_sha256": [
+          "6004b96176d0846008bc4f7652c1aa2492c08873d1319b43a59ee4760d541280"
+        ],
+        "pdf_pages_checked": [
+          12
+        ],
+        "positive_chunk_id": "ND-156-2024::dieu_28::0127",
+        "positive_passage_sha256": "e1528d6f804e294ac8a0ff2be230721bec5afbcac832813b4b0251a5bd259bb8",
+        "provider_calls": 0,
+        "query_sha256": "a8c112ab273c21e10f226ff85fc8265b1d58f7cb0b2528fa33e6eef26e15c6f8",
+        "question_id": "authoring-v3-09",
+        "question_row_sha256": "45afb3f0dd4efc91d5c6e114a6bb8af1cfaf0e8f4ce28541bf1f84b74c08b80a",
+        "quote": "đã được cấp Quyết định xác nhận biển số xe trúng đấu giá thì tiếp tục thực hiện theo quy định tại Nghị định số 39/2023/NĐ-CP ngày 26 tháng 6 năm 2023",
+        "quote_sha256": "6c88b434cc3060a2d799b83cce1321c72d1b1b34c47c550f0980b86c4344bede",
+        "reviewer": "deterministic local OCR comparison",
+        "schema": "question-pool-positive-required-fact-pdf-audit-v1",
+        "source_approval": false,
+        "source_markdown": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-156-2024.md",
+        "source_markdown_sha256": "449502bfaa28031464b94c8ead26b5b9485237919a4b337ec1a761629e2524a2",
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v6\\raw\\nd-156-2024\\156-nd.signed.pdf",
+        "source_pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+        "train_admitted": false
+      },
+      {
+        "controller_admission": false,
+        "disposition": "OCR_STRONG_ORDERED_SUPPORT_NOT_VERBATIM_CERTIFICATION",
+        "fact": "Nếu chưa được cấp quyết định xác nhận thì tiếp tục theo Nghị định 39/2023/NĐ-CP và điểm d khoản 1 Điều 38 Luật Trật tự, an toàn giao thông đường bộ 2024.",
+        "fact_index": 1,
+        "ordered_token_recall": 0.966102,
+        "page_ocr_sha256": [
+          "ab85479c1cf9e02d42bd7e42d439abd89210c2e57163e3a8705015b5a502c0b3"
+        ],
+        "page_render_pixel_sha256": [
+          "6004b96176d0846008bc4f7652c1aa2492c08873d1319b43a59ee4760d541280"
+        ],
+        "pdf_pages_checked": [
+          12
+        ],
+        "positive_chunk_id": "ND-156-2024::dieu_28::0127",
+        "positive_passage_sha256": "e1528d6f804e294ac8a0ff2be230721bec5afbcac832813b4b0251a5bd259bb8",
+        "provider_calls": 0,
+        "query_sha256": "a8c112ab273c21e10f226ff85fc8265b1d58f7cb0b2528fa33e6eef26e15c6f8",
+        "question_id": "authoring-v3-09",
+        "question_row_sha256": "45afb3f0dd4efc91d5c6e114a6bb8af1cfaf0e8f4ce28541bf1f84b74c08b80a",
+        "quote": "trường hợp chưa được cấp Quyết định xác nhận biển số xe trúng đấu giá thì tiếp tục thực hiện theo Nghị định số 39/2023/NĐ-CP ngày 26 tháng 6 năm 2023 của Chính phủ và quy định tại điểm d khoản 1 Điều 38 của Luật Trật tự, an toàn giao thông đường bộ năm 2024.",
+        "quote_sha256": "2fd13b69b2b22d37cebd8059bf9aaa82cfa465ff36750a4329bc769987f158b0",
+        "reviewer": "deterministic local OCR comparison",
+        "schema": "question-pool-positive-required-fact-pdf-audit-v1",
+        "source_approval": false,
+        "source_markdown": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-156-2024.md",
+        "source_markdown_sha256": "449502bfaa28031464b94c8ead26b5b9485237919a4b337ec1a761629e2524a2",
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v6\\raw\\nd-156-2024\\156-nd.signed.pdf",
+        "source_pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+        "train_admitted": false
+      }
+    ],
+    "required_fact_quotes": [
+      "đã được cấp Quyết định xác nhận biển số xe trúng đấu giá thì tiếp tục thực hiện theo quy định tại Nghị định số 39/2023/NĐ-CP ngày 26 tháng 6 năm 2023",
+      "trường hợp chưa được cấp Quyết định xác nhận biển số xe trúng đấu giá thì tiếp tục thực hiện theo Nghị định số 39/2023/NĐ-CP ngày 26 tháng 6 năm 2023 của Chính phủ và quy định tại điểm d khoản 1 Điều 38 của Luật Trật tự, an toàn giao thông đường bộ năm 2024."
+    ],
+    "schema": "question-pool-positive-source-rebind-v72",
+    "selected_current_train_row_sha256": "ac688bd5ab4505d360412cca33294afe0e9b3eb29cf4cead3143eaebcbe4da97",
+    "selected_excerpt_source_bound": true,
+    "source_approval": false,
+    "source_gate_direct_gold_match": false,
+    "source_gate_eligible_row_sha256": "37951da3f3f087de606d36a770007476fd09c2d983c4186fa0e0cea02ff3c119",
+    "source_gate_latest_chunk_decision": {
+      "canonical_family": "ND-156-2024::dieu_28",
+      "chunk_id": "ND-156-2024::dieu_28::0127",
+      "component_id": "new::ND-156-2024::dieu_28",
+      "reason": "reviewed_expansion_authoring_v1",
+      "source_group_id": "source-doc-group::ND-156-2024",
+      "split": "train",
+      "train_admitted": true
+    },
+    "source_gate_protected_component_matches": [],
+    "source_group_id": "source-doc-group::ND-156-2024",
+    "source_markdown": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-156-2024.md",
+    "source_markdown_sha256": "449502bfaa28031464b94c8ead26b5b9485237919a4b337ec1a761629e2524a2",
+    "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v6\\raw\\nd-156-2024\\156-nd.signed.pdf",
+    "source_pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+    "source_scope_disposition": "PASS_SELECTED_PASSAGE_SOURCE_BINDING",
+    "train_admitted": false,
+    "visual_review": {
+      "image_path": "C:\\PROJECT\\GP\\reports\\question-pool-label-token-split-v72\\pdf-visual-pages-v72\\156-nd.signed-p12.png",
+      "image_sha256": "6492b293b128ddee03f2f6de3e2078580c3ac077e9f913989f9555a10a4a59de",
+      "page_pixel_sha256": "3e80e69b9f8cdc06f2f648bec04c319c699888cec5c020adb1448c7522dcc721",
+      "passage_content_visually_confirmed": true,
+      "passage_visible": true,
+      "pdf_page": 12,
+      "question_id": "authoring-v3-09",
+      "reason": "OCR_dropped_Articles_11_and_38_references",
+      "reviewer": "Codex /root",
+      "source_approval_scope": "selected passage/page only; not whole document or current legal effect",
+      "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v6\\raw\\nd-156-2024\\156-nd.signed.pdf",
+      "source_pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6"
+    }
+  },
+  "provider_calls": 0,
+  "reviewer": "Codex /root",
+  "row_sha256": "45afb3f0dd4efc91d5c6e114a6bb8af1cfaf0e8f4ce28541bf1f84b74c08b80a",
+  "schema": "question-pool-label-token-split-proof-v72",
+  "source_admission_manifest": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-wave24-train-admission-v2\\manifest.json",
+  "source_scope": "selected passage identity bound to current exact admitted chunk, source group, PDF hash/page and passage evidence; not whole-document OCR approval or current-law certification",
+  "train_row_dataset_mutated": false
+}

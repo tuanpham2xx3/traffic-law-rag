@@ -2612,3 +2612,53 @@ pending/quarantined and continue with independently resolvable rows. Then bind
 the exact source, semantic, pair384 and protected-split receipts to each row;
 recompute controller state only after all 66 have dispositions. No training or
 model promotion before the complete 661-row and independent evaluation gates.
+
+### V72 checkpoint (2026-11-01): finish 66 controller rows; proceed to coverage
+
+Codex-only; zero provider calls. V72 reconciled all 66 remaining current-train
+controller rows using the exact current selected row/hash, positive chunk, exact
+manifest-pinned TRAIN split, component witness, source-group/family, and
+Gold/protected-scope checks. Important correction to the previous progress
+message: the V67 positive records have `exact_positive_train_decision=true`;
+they do not contain a nested `train_admitted` field. Their historical source
+frontmatter counts are 57 `unapproved_overlay_draft` and 9
+`unapproved_normalized_pilot`. The earlier “54 nested false flags” claim was a
+field-reading mistake; it is rejected and must not be reused in later metrics.
+Whole-document approval and current-law certification remain false.
+
+For positive passage evidence, 50/66 have complete normalized OCR token-order
+coverage; the other 16 were checked against their pinned PDF pages, including
+all 8 low ordered-recall pages and the numeric/reference cases. This is selected
+passage/page binding, not blanket OCR or edition approval. Of 132 negative
+pairs, 75 provider-authored historical labels were manually rejudged as Codex
+in V71; 57 prior Codex reviews were only rebound after exact query/fact/passage
+identity checks, with no new semantic review claimed. All 198 pair lengths
+reproduce under the pinned tokenizer and are <=384 tokens (max 331).
+
+V72 records 66 new controller dispositions, bringing the controller to 661/661
+with zero pending and passing `SOURCE_REBIND`, `SEMANTIC_REVIEW`, and
+`LABEL_TOKEN_SPLIT`. It adds zero rows to any model training file and does not
+set `train_ready`. Artifacts and verifier: `reports/question-pool-label-token-
+split-v72/`; run `py -X utf8 reports/question-pool-label-token-split-v72/
+verify_v72.py`. The V70, V71, V67, positive-source, required-fact quote, and
+PDF-visual verifiers also passed. V72 is committed as its own checkpoint.
+
+#### Current next locked action: Task 5 `COVERAGE`
+
+1. Reconcile a single, hash-pinned denominator of normative answer units across
+   current core and expansion source editions. Keep source/chunk counts,
+   proposition counts, distinct units, and query variants as separate metrics.
+2. Use the current semantic taxonomy and source/Gold/protected registries to
+   disposition units as in-domain, form/admin, protected, uncertain, or
+   excluded; do not infer topic from document IDs or chapter names.
+3. Map each retained controller question to all exact, visible required-fact
+   units, reporting covered, uncovered, ambiguous, and protected units. A
+   question/query paraphrase is not an additional coverage unit.
+4. Build `coverage-by-unit.jsonl`, a subject/vehicle/action/condition/threshold/
+   exception matrix, and a denominator report with hashes and a verifier. Create
+   a `COVERAGE` stage receipt only if every denominator and question-to-unit
+   mapping has evidence. Otherwise record exact unresolved unit IDs and keep
+   `COVERAGE` pending; still continue any independently verifiable units.
+5. After a coverage PASS, run `GAP_FILL` only for confirmed missing units; then
+   freeze independent validation/test, run evaluation and learning-curve gates.
+   Never train or promote a model before those gates pass.
