@@ -1,0 +1,29 @@
+{
+  "schema": "question-pool-document-coverage-manifest-v1",
+  "inputs": {
+    "current_pointer": {
+      "path": "reports/question-pool-controller-v2/current-controller.json",
+      "sha256": "79270e580db662f76ce9c2e2129271e1d87e6afb2903259eaf845daf5aaf1414"
+    },
+    "train_dataset": {
+      "path": "reports/question-pool-controller-v2/merged150-r7/current-r7/train-admitted.jsonl",
+      "sha256": "dad0acc323fada86325c2a86da0b7b71b01f8c7592215d1e1a6acee664470bb5"
+    },
+    "structural_inventory": {
+      "path": "reports/question-pool-coverage-inventory-v2/summary.json",
+      "sha256": "3fe455fda36b8ac0f79bce83a73e5e5d975421d73839d8868729e45957e056f9"
+    },
+    "source_body_inventory": {
+      "path": "reports/question-pool-coverage-source-inventory-v2/summary.json",
+      "sha256": "ffdd0933b6ef1d2cf7ed0ac476545cbc23f08f04b81b9c3356bff2b59057c243"
+    }
+  },
+  "source_manifest_sha256": "177d95537d5e75fb230a803a8e3380f0f21e9e54e4d18f8351fcef058834a35b",
+  "outputs": {
+    "coverage.json": "3b4d92c2dcbfea371556460f61d0e2b00365dc20e39c9ba74b99152961b8d5a7",
+    "coverage.md": "e197d49682c690cf5f8e2606d7f5a7b3b62ab09e5ac31d1f137219772a1a44b7",
+    "index.html": "a270dbd4d23921ce6eec92e0c80b79aa2d1f871a5db5a4bbd40ce7a195aebe19"
+  },
+  "provider_calls": 0,
+  "gold_test_text_opened": false
+}

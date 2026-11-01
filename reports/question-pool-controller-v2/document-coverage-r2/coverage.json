@@ -1,0 +1,2138 @@
+{
+  "schema": "question-pool-document-coverage-v1",
+  "revision": "document-coverage-r2",
+  "current_controller_revision": "current-merged150-r7",
+  "current_controller_verified": true,
+  "train_question_count": 148,
+  "physical_pdf_parts_total": 37,
+  "physical_pdf_parts_with_train": 17,
+  "physical_pdf_parts_zero_train": 20,
+  "physical_pdf_part_coverage_ratio": 0.459459,
+  "canonical_instruments_total": 33,
+  "canonical_instruments_with_train": 17,
+  "canonical_instruments_zero_train": 16,
+  "source_manifest": {
+    "manifest_path": "data/laws/unified37/v1/source-manifest.json",
+    "manifest_sha256": "177d95537d5e75fb230a803a8e3380f0f21e9e54e4d18f8351fcef058834a35b",
+    "sources_path": "data/laws/unified37/v1/sources.jsonl",
+    "sources_sha256": "81149036823da51b47dad728fcb6c4315d6c1be6ce2792bc984d31f456f650f2",
+    "source_file_count_verified": 76,
+    "source_files_missing_from_bundle": [
+      {
+        "path": "sources/markdown/TT-12-2025-BXD-PART1.md",
+        "sha256": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/0b9924f28f47ce03ff2f841be06a641137af155fb1ec0a374cc07aa42ee69db5.pdf",
+        "sha256": "0b9924f28f47ce03ff2f841be06a641137af155fb1ec0a374cc07aa42ee69db5",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/11b29f74875710139ead0678db9b36f04d32429e9b8909cbec87604891924992.pdf",
+        "sha256": "11b29f74875710139ead0678db9b36f04d32429e9b8909cbec87604891924992",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/23705e4c5feac319726879b4a976fcd41b31bb5850ec38594e29735a0e86889b.pdf",
+        "sha256": "23705e4c5feac319726879b4a976fcd41b31bb5850ec38594e29735a0e86889b",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/24284b4b3080e62c6c805c033568a56b2437d95e135cfd6be07903f433216744.pdf",
+        "sha256": "24284b4b3080e62c6c805c033568a56b2437d95e135cfd6be07903f433216744",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/2c9a9e4dbaebf415b33980370b3c184b50d1edc4b220b7f473674527a1c47fe5.pdf",
+        "sha256": "2c9a9e4dbaebf415b33980370b3c184b50d1edc4b220b7f473674527a1c47fe5",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/2cf01a0cfffbed898e3ecf90c41db8e59c5ed12545424914bdf56b87cfff8bce.pdf",
+        "sha256": "2cf01a0cfffbed898e3ecf90c41db8e59c5ed12545424914bdf56b87cfff8bce",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3.pdf",
+        "sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6.pdf",
+        "sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/39b1de0315d85dd4ba33cc91c03a5c3480d0fcb204f52c0b77037b9785cb8048.pdf",
+        "sha256": "39b1de0315d85dd4ba33cc91c03a5c3480d0fcb204f52c0b77037b9785cb8048",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/3b8654f2e1dbd62d9265a3ea8689568b7cbc2237fe46d062558811796b1865cc.pdf",
+        "sha256": "3b8654f2e1dbd62d9265a3ea8689568b7cbc2237fe46d062558811796b1865cc",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/3d7126e1b44e6f983e2352cabdebe513511b7d267cc4e125cad9afc8c5ee3e30.pdf",
+        "sha256": "3d7126e1b44e6f983e2352cabdebe513511b7d267cc4e125cad9afc8c5ee3e30",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588.pdf",
+        "sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c.pdf",
+        "sha256": "4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/44db08af8ee88dadba01fca824eaeb7d1bfaf438822359db1784db9c48f33ecc.pdf",
+        "sha256": "44db08af8ee88dadba01fca824eaeb7d1bfaf438822359db1784db9c48f33ecc",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/4e7ee7a48c108f84d060395d643cf3d0337902d9cdf41640a600f154cd820835.pdf",
+        "sha256": "4e7ee7a48c108f84d060395d643cf3d0337902d9cdf41640a600f154cd820835",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/53e2fcf5c466ab98d4507ef4d3e5f300516d61a0ecddc5726cf98a74ab9ed11c.pdf",
+        "sha256": "53e2fcf5c466ab98d4507ef4d3e5f300516d61a0ecddc5726cf98a74ab9ed11c",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c.pdf",
+        "sha256": "55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/5a4887a8233b6545a5b38988c8f889e6d416258f52d60a8c91ba0ee93e6d69b5.pdf",
+        "sha256": "5a4887a8233b6545a5b38988c8f889e6d416258f52d60a8c91ba0ee93e6d69b5",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3.pdf",
+        "sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/64c50afe88122a43fd632955bc3b1a3bc15a235c5cf34157847c58b89099a557.pdf",
+        "sha256": "64c50afe88122a43fd632955bc3b1a3bc15a235c5cf34157847c58b89099a557",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/69d408cd8bece863487f240d82a413de5b3cd9e0e7c8fd7f7fdb8f710b50be66.pdf",
+        "sha256": "69d408cd8bece863487f240d82a413de5b3cd9e0e7c8fd7f7fdb8f710b50be66",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/6ec6583812e0db65512e04babd30e03c3bf48bf9752a59a88804ac32929552d3.pdf",
+        "sha256": "6ec6583812e0db65512e04babd30e03c3bf48bf9752a59a88804ac32929552d3",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/7b89809792cc3656209b272918a2cd85f5997b3f84caf85a45868646661c9d4a.pdf",
+        "sha256": "7b89809792cc3656209b272918a2cd85f5997b3f84caf85a45868646661c9d4a",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/7bb11b939d162499ab404aa41a940cce05dbf071d9cbae7a8898b00d4b4a48bd.pdf",
+        "sha256": "7bb11b939d162499ab404aa41a940cce05dbf071d9cbae7a8898b00d4b4a48bd",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/85daf36b0811c11299a0e05b28c4ba2afdd8f9216da1e8652136cf74d00b6933.pdf",
+        "sha256": "85daf36b0811c11299a0e05b28c4ba2afdd8f9216da1e8652136cf74d00b6933",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/86bf780099ad05f4ef276a621fbf96cf7a02b2679cb6e14bd738a9fcdd006105.pdf",
+        "sha256": "86bf780099ad05f4ef276a621fbf96cf7a02b2679cb6e14bd738a9fcdd006105",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/8765a3e0fd00faf3b38b21bbd9e9614b152ae2a6f9ffc8af47d836fb1e767f9c.pdf",
+        "sha256": "8765a3e0fd00faf3b38b21bbd9e9614b152ae2a6f9ffc8af47d836fb1e767f9c",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0.pdf",
+        "sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af.pdf",
+        "sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/aa06b8a5d0d71f6b44d5c64ff8ac4d4b5e5bd7b7348378e973ec0584fd3f61f3.pdf",
+        "sha256": "aa06b8a5d0d71f6b44d5c64ff8ac4d4b5e5bd7b7348378e973ec0584fd3f61f3",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d.pdf",
+        "sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/c1a4e03922df7fb76fb3f4341ee765d27ea62cf6550754c700bace59363a5642.pdf",
+        "sha256": "c1a4e03922df7fb76fb3f4341ee765d27ea62cf6550754c700bace59363a5642",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/d22c0dcb1c215caa02ed9694fcd0e3876a22e1c6d3d8474dda68a4a4a56b20a8.pdf",
+        "sha256": "d22c0dcb1c215caa02ed9694fcd0e3876a22e1c6d3d8474dda68a4a4a56b20a8",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/debf33ad3b4781c04c143b3b684aaace3e4ecc24110d87ca551ab1cd0221c9fc.pdf",
+        "sha256": "debf33ad3b4781c04c143b3b684aaace3e4ecc24110d87ca551ab1cd0221c9fc",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/e83b092fd1e93a63d3082424bd63e7ad99afcf39ba3729f6d82ce19fe8b33690.pdf",
+        "sha256": "e83b092fd1e93a63d3082424bd63e7ad99afcf39ba3729f6d82ce19fe8b33690",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564.pdf",
+        "sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "alternate_exact_hash_verified": true
+      },
+      {
+        "path": "sources/pdfs/f132e2e941d4b0d704b9790b65dc451c8642062624030cfc24f7c8186f5d7d21.pdf",
+        "sha256": "f132e2e941d4b0d704b9790b65dc451c8642062624030cfc24f7c8186f5d7d21",
+        "alternate_exact_hash_verified": true
+      }
+    ],
+    "bundle_integrity_status": "PARTIAL_WITH_EXACT_HASH_ALTERNATE",
+    "pdf_part_count": 37,
+    "instrument_count": 33,
+    "markdown_count": 37,
+    "files": [
+      {
+        "path": "documents.jsonl",
+        "sha256": "8a2d2ace5ed6052e633dfbe83d6f8adb509d5876b2fe2c6cfd429782dfa3217c",
+        "kind": "registry",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources.jsonl",
+        "sha256": "81149036823da51b47dad728fcb6c4315d6c1be6ce2792bc984d31f456f650f2",
+        "kind": "registry",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/08-VBHN-BTC-2023.md",
+        "sha256": "c96c98f6d47c2eea8f68171ff8914241c8571d5ef8460ee6db5a378a6687663a",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/LAW-DUONGBO-2024.md",
+        "sha256": "c0bda841a69888b25e9545818a33eeafda84c7eead5ee5828276706718a3dd91",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/LAW-TTATGTDB-2024-P1.md",
+        "sha256": "9deee0f10f1656a6c21501ead4526abbc7b1875a4055d2d7fd53ad367b3cfba3",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/LAW-TTATGTDB-2024-P2.md",
+        "sha256": "53dd9568a330dcc96ecf5b1e5fe4811bbe9ed17465f9e826d37d0fba6f507330",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/ND-151-2024-PART1.md",
+        "sha256": "d4a0e5e3b4664edd2fd3428b3fa01d007f079e3e22551b8a5656cefb86e76fd0",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/ND-156-2024.md",
+        "sha256": "449502bfaa28031464b94c8ead26b5b9485237919a4b337ec1a761629e2524a2",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/ND-158-2024-PART1.md",
+        "sha256": "f5f0fd0433d628bb29681df25f02830d5ba350720f491e839b313e2be932d4a4",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/ND-165-2024.md",
+        "sha256": "f80ee4238a93f52c9fb6fd80c625c3a037113e2b766155abe6c2d52549ee0d78",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/ND-166-2024.md",
+        "sha256": "96104f3e5138f94605324e4e34fddd1301b00c8b6227d01775e1d023bfa60562",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/ND-168-2024.md",
+        "sha256": "788e024aaaf9e332552b811466cd9e7b64a34cec8bf00ae9a7f322deb14e33b9",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/ND-176-2024.md",
+        "sha256": "082ff11ae9bd18fbc98fea95bc9fed038298ff2f53a208bb1392e0fc075112c4",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/ND-184-2025-PART1.md",
+        "sha256": "6b9b6ae22fb9a03ce55b05b9e3f9b77e923bcdc2064267a2d53e0c76490e7224",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/ND-218-2026-PART1.md",
+        "sha256": "c24052dfac136da745280ee085ad7b88d815033d2510bba2348d4ae88fdb3b48",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/ND-218-2026-PART2.md",
+        "sha256": "dbfcba730b348c329d9d6f35cbcf7c0c7975093fda9abf6c2c73579e91b1cf77",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/ND-236-2026-PART1.md",
+        "sha256": "9daab03448ceae7e0cb44a4f05abe09b2cb2b5716e5fae0cd449d26fc2f13403",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/ND-238-2026.md",
+        "sha256": "cc68fd75bcac4760d626398abf9185622c682b23a89ed7669f4208af707d8437",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/ND-241-2026.md",
+        "sha256": "02318c7a15794b6be1d1d54f0ace5686f461402bd9b6d78529580a4b5f4e9eeb",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/ND-67-2023.md",
+        "sha256": "4a599e5ee23a4d6d71b74ec435f2b1db1454a61778e34a373268044310817cde",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-105-2026-BCA.md",
+        "sha256": "bb9500120157f6fceaa2c9c9954d0bf60795dbf5cc93a855da8293ffe9595723",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-11-2024-BGTVT.md",
+        "sha256": "93be40d2c9a1a16a430f6e80855c3e2a169fe228a996fc7e76c75cf965b746e7",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-12-2025-BCA-PART1.md",
+        "sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-12-2025-BXD-PART1.md",
+        "sha256": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb",
+        "kind": "markdown_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/markdown/TT-13-2025-BCA-P1.md",
+        "sha256": "8726ef4a4c314054de0098f622a08877e6f9e75f6c35363e1a0e82177b48314d",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-14-2025-BXD-PART1.md",
+        "sha256": "03b79fe4605298bab6888cf92aad1dbd89028404e52f96c5728a3c64084458c6",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-14-2025-BXD-PART2.md",
+        "sha256": "15aa8a09f58cc643ba0935a8c872e3281ac8e7c2f61bd6701366675d9b330ee5",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-155-2025-BTC.md",
+        "sha256": "0108f2da9560aed87b52f2bd4b3289bbb82a87798909544a213ef3b16858f9fe",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-17-2026-BXD-PART1.md",
+        "sha256": "cac42b08417c2b4e5450503f252b795320cc8406291e8f1814f5e4a9784bc449",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-17-2026-BXD-PART2.md",
+        "sha256": "da5e7a51801d134673ac3298d9f612df331e3564cfbdd02028f2b86afce303ce",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-19-2026-BXD-PART1.md",
+        "sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-238-2016-TT-BTC.md",
+        "sha256": "047de1de2f867c502b2920a7b6dcbd29e3c2620a437acd21c67cb0922b3dc537",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-40-2025-BXD.md",
+        "sha256": "79a432a56faae1a8923b5c65a3b77382481e5898ff34b0aabf00717d46d8e881",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-47-2024-BGTVT.md",
+        "sha256": "70e2f5f14492ce07bab7be73e2ba31110b25c0f85d580bf3eaa7359ff9cbddfd",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-51-2025-BCA.md",
+        "sha256": "a92181a4e18676ca49828cd08458b39bea6cf7571c42a00c61548bb254aa930c",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-55-2022-TT-BTC.md",
+        "sha256": "9077d28974c4c8c5598f14e3e623547dfbd7251ad5ff2c72103eb91ef07a5f58",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-65-2024-BCA.md",
+        "sha256": "6817f5bab769650f9a26e31de884514a8319c3a5b2f70c84a2cc19d5865cedcf",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-73-2024-BCA.md",
+        "sha256": "950c2bcba8dbd1668ceba9f784ef1a572e5d49a25e74195db0c962f03bf371f4",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/markdown/TT-79-2024-BCA.md",
+        "sha256": "06e024108e45e696e1f58679ff68f20080e928418b2919ebf76dd920988f061e",
+        "kind": "markdown_source",
+        "status": "verified_in_bundle"
+      },
+      {
+        "path": "sources/pdfs/0b9924f28f47ce03ff2f841be06a641137af155fb1ec0a374cc07aa42ee69db5.pdf",
+        "sha256": "0b9924f28f47ce03ff2f841be06a641137af155fb1ec0a374cc07aa42ee69db5",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/11b29f74875710139ead0678db9b36f04d32429e9b8909cbec87604891924992.pdf",
+        "sha256": "11b29f74875710139ead0678db9b36f04d32429e9b8909cbec87604891924992",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/23705e4c5feac319726879b4a976fcd41b31bb5850ec38594e29735a0e86889b.pdf",
+        "sha256": "23705e4c5feac319726879b4a976fcd41b31bb5850ec38594e29735a0e86889b",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/24284b4b3080e62c6c805c033568a56b2437d95e135cfd6be07903f433216744.pdf",
+        "sha256": "24284b4b3080e62c6c805c033568a56b2437d95e135cfd6be07903f433216744",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/2c9a9e4dbaebf415b33980370b3c184b50d1edc4b220b7f473674527a1c47fe5.pdf",
+        "sha256": "2c9a9e4dbaebf415b33980370b3c184b50d1edc4b220b7f473674527a1c47fe5",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/2cf01a0cfffbed898e3ecf90c41db8e59c5ed12545424914bdf56b87cfff8bce.pdf",
+        "sha256": "2cf01a0cfffbed898e3ecf90c41db8e59c5ed12545424914bdf56b87cfff8bce",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3.pdf",
+        "sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6.pdf",
+        "sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/39b1de0315d85dd4ba33cc91c03a5c3480d0fcb204f52c0b77037b9785cb8048.pdf",
+        "sha256": "39b1de0315d85dd4ba33cc91c03a5c3480d0fcb204f52c0b77037b9785cb8048",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/3b8654f2e1dbd62d9265a3ea8689568b7cbc2237fe46d062558811796b1865cc.pdf",
+        "sha256": "3b8654f2e1dbd62d9265a3ea8689568b7cbc2237fe46d062558811796b1865cc",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/3d7126e1b44e6f983e2352cabdebe513511b7d267cc4e125cad9afc8c5ee3e30.pdf",
+        "sha256": "3d7126e1b44e6f983e2352cabdebe513511b7d267cc4e125cad9afc8c5ee3e30",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588.pdf",
+        "sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c.pdf",
+        "sha256": "4282ba2b733106f409535529557cfe1d2e6f81ee4248b08e05b63d3b91bf019c",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/44db08af8ee88dadba01fca824eaeb7d1bfaf438822359db1784db9c48f33ecc.pdf",
+        "sha256": "44db08af8ee88dadba01fca824eaeb7d1bfaf438822359db1784db9c48f33ecc",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/4e7ee7a48c108f84d060395d643cf3d0337902d9cdf41640a600f154cd820835.pdf",
+        "sha256": "4e7ee7a48c108f84d060395d643cf3d0337902d9cdf41640a600f154cd820835",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/53e2fcf5c466ab98d4507ef4d3e5f300516d61a0ecddc5726cf98a74ab9ed11c.pdf",
+        "sha256": "53e2fcf5c466ab98d4507ef4d3e5f300516d61a0ecddc5726cf98a74ab9ed11c",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c.pdf",
+        "sha256": "55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/5a4887a8233b6545a5b38988c8f889e6d416258f52d60a8c91ba0ee93e6d69b5.pdf",
+        "sha256": "5a4887a8233b6545a5b38988c8f889e6d416258f52d60a8c91ba0ee93e6d69b5",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3.pdf",
+        "sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/64c50afe88122a43fd632955bc3b1a3bc15a235c5cf34157847c58b89099a557.pdf",
+        "sha256": "64c50afe88122a43fd632955bc3b1a3bc15a235c5cf34157847c58b89099a557",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/69d408cd8bece863487f240d82a413de5b3cd9e0e7c8fd7f7fdb8f710b50be66.pdf",
+        "sha256": "69d408cd8bece863487f240d82a413de5b3cd9e0e7c8fd7f7fdb8f710b50be66",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/6ec6583812e0db65512e04babd30e03c3bf48bf9752a59a88804ac32929552d3.pdf",
+        "sha256": "6ec6583812e0db65512e04babd30e03c3bf48bf9752a59a88804ac32929552d3",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/7b89809792cc3656209b272918a2cd85f5997b3f84caf85a45868646661c9d4a.pdf",
+        "sha256": "7b89809792cc3656209b272918a2cd85f5997b3f84caf85a45868646661c9d4a",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/7bb11b939d162499ab404aa41a940cce05dbf071d9cbae7a8898b00d4b4a48bd.pdf",
+        "sha256": "7bb11b939d162499ab404aa41a940cce05dbf071d9cbae7a8898b00d4b4a48bd",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/85daf36b0811c11299a0e05b28c4ba2afdd8f9216da1e8652136cf74d00b6933.pdf",
+        "sha256": "85daf36b0811c11299a0e05b28c4ba2afdd8f9216da1e8652136cf74d00b6933",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/86bf780099ad05f4ef276a621fbf96cf7a02b2679cb6e14bd738a9fcdd006105.pdf",
+        "sha256": "86bf780099ad05f4ef276a621fbf96cf7a02b2679cb6e14bd738a9fcdd006105",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/8765a3e0fd00faf3b38b21bbd9e9614b152ae2a6f9ffc8af47d836fb1e767f9c.pdf",
+        "sha256": "8765a3e0fd00faf3b38b21bbd9e9614b152ae2a6f9ffc8af47d836fb1e767f9c",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0.pdf",
+        "sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af.pdf",
+        "sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/aa06b8a5d0d71f6b44d5c64ff8ac4d4b5e5bd7b7348378e973ec0584fd3f61f3.pdf",
+        "sha256": "aa06b8a5d0d71f6b44d5c64ff8ac4d4b5e5bd7b7348378e973ec0584fd3f61f3",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d.pdf",
+        "sha256": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/c1a4e03922df7fb76fb3f4341ee765d27ea62cf6550754c700bace59363a5642.pdf",
+        "sha256": "c1a4e03922df7fb76fb3f4341ee765d27ea62cf6550754c700bace59363a5642",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/d22c0dcb1c215caa02ed9694fcd0e3876a22e1c6d3d8474dda68a4a4a56b20a8.pdf",
+        "sha256": "d22c0dcb1c215caa02ed9694fcd0e3876a22e1c6d3d8474dda68a4a4a56b20a8",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/debf33ad3b4781c04c143b3b684aaace3e4ecc24110d87ca551ab1cd0221c9fc.pdf",
+        "sha256": "debf33ad3b4781c04c143b3b684aaace3e4ecc24110d87ca551ab1cd0221c9fc",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/e83b092fd1e93a63d3082424bd63e7ad99afcf39ba3729f6d82ce19fe8b33690.pdf",
+        "sha256": "e83b092fd1e93a63d3082424bd63e7ad99afcf39ba3729f6d82ce19fe8b33690",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564.pdf",
+        "sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "path": "sources/pdfs/f132e2e941d4b0d704b9790b65dc451c8642062624030cfc24f7c8186f5d7d21.pdf",
+        "sha256": "f132e2e941d4b0d704b9790b65dc451c8642062624030cfc24f7c8186f5d7d21",
+        "kind": "pdf_source",
+        "status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      }
+    ],
+    "source_approval": "not assessed",
+    "current_legal_validity": "not assessed"
+  },
+  "input_pins": {
+    "current_pointer": {
+      "path": "reports/question-pool-controller-v2/current-controller.json",
+      "sha256": "79270e580db662f76ce9c2e2129271e1d87e6afb2903259eaf845daf5aaf1414"
+    },
+    "train_dataset": {
+      "path": "reports/question-pool-controller-v2/merged150-r7/current-r7/train-admitted.jsonl",
+      "sha256": "dad0acc323fada86325c2a86da0b7b71b01f8c7592215d1e1a6acee664470bb5"
+    },
+    "structural_inventory": {
+      "path": "reports/question-pool-coverage-inventory-v2/summary.json",
+      "sha256": "3fe455fda36b8ac0f79bce83a73e5e5d975421d73839d8868729e45957e056f9"
+    },
+    "source_body_inventory": {
+      "path": "reports/question-pool-coverage-source-inventory-v2/summary.json",
+      "sha256": "ffdd0933b6ef1d2cf7ed0ac476545cbc23f08f04b81b9c3356bff2b59057c243"
+    }
+  },
+  "semantic_denominator": {
+    "structural_coverage_inventory_gate": "STOP_DENOMINATOR_NOT_VERIFIED",
+    "verified_denominator_units": 0,
+    "coverage_percent": null,
+    "source_body_inventory_gate": "CONTINUE_DENOMINATOR_SEMANTIC_REVIEW",
+    "verified_semantic_denominator": null,
+    "coverage_percent_source_body": null,
+    "interpretation": "PDF coverage counts presence of at least one admitted question only. No per-document proposition capacity or optimal lifetime quota can be inferred from structural chunk/body counts."
+  },
+  "quota_policy": {
+    "policy_id": "document-coverage-guardrails-v2",
+    "target_wave_size": 50,
+    "max_per_physical_pdf_part_per_wave": 5,
+    "max_per_canonical_instrument_per_wave": 8,
+    "max_per_article_family_per_wave": 2,
+    "provisional_cumulative_stop_per_physical_pdf_part": 40,
+    "cumulative_stop_basis": "20% of the lower working target of 200 TRAIN questions; exception requires an independently verified distinct-proposition capacity record and explicit review receipt",
+    "selection_order": [
+      "eligible source parts with zero admitted TRAIN questions",
+      "eligible source parts with the lowest current count",
+      "eligible source groups and legal articles with the lowest counts"
+    ],
+    "underfill_rule": "Do not relax quotas, reuse propositions, or synthesize paraphrases to fill a wave; publish fewer or stop if fewer candidates pass all gates.",
+    "eligibility_rule": "A zero-count part is a coverage gap, not proof of TRAIN eligibility. Require substantive road-law proposition, source and split witness, relation/protected checks, and runtime-pair gates.",
+    "denominator_status": "unverified; current structural inventories cannot justify an optimal lifetime quota per document"
+  },
+  "concentration": {
+    "top_document_parts": [
+      {
+        "physical_pdf_part_id": "ND-166-2024",
+        "canonical_instrument_id": "ND-166-2024",
+        "part_id": null,
+        "train_question_count": 32,
+        "train_share": 0.216216,
+        "article_family_count": 7,
+        "cumulative_soft_stop": false,
+        "next_wave_remaining_under_cumulative_stop": 8,
+        "current_coverage": "covered",
+        "source_train_admission_metadata": "not assessed",
+        "source_approval_metadata": "not assessed",
+        "legal_validity_metadata": "not assessed",
+        "markdown_asset_status": "verified_in_bundle",
+        "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "physical_pdf_part_id": "ND-156-2024",
+        "canonical_instrument_id": "ND-156-2024",
+        "part_id": null,
+        "train_question_count": 19,
+        "train_share": 0.128378,
+        "article_family_count": 11,
+        "cumulative_soft_stop": false,
+        "next_wave_remaining_under_cumulative_stop": 21,
+        "current_coverage": "covered",
+        "source_train_admission_metadata": "not assessed",
+        "source_approval_metadata": "not assessed",
+        "legal_validity_metadata": "not assessed",
+        "markdown_asset_status": "verified_in_bundle",
+        "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "physical_pdf_part_id": "ND-158-2024-PART1",
+        "canonical_instrument_id": "ND-158-2024",
+        "part_id": "PART1",
+        "train_question_count": 19,
+        "train_share": 0.128378,
+        "article_family_count": 4,
+        "cumulative_soft_stop": false,
+        "next_wave_remaining_under_cumulative_stop": 21,
+        "current_coverage": "covered",
+        "source_train_admission_metadata": "not assessed",
+        "source_approval_metadata": "not assessed",
+        "legal_validity_metadata": "not assessed",
+        "markdown_asset_status": "verified_in_bundle",
+        "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "physical_pdf_part_id": "LAW-TTATGTDB-2024-P2",
+        "canonical_instrument_id": "LAW-TTATGTDB-2024",
+        "part_id": "P2",
+        "train_question_count": 12,
+        "train_share": 0.081081,
+        "article_family_count": 3,
+        "cumulative_soft_stop": false,
+        "next_wave_remaining_under_cumulative_stop": 28,
+        "current_coverage": "covered",
+        "source_train_admission_metadata": "not assessed",
+        "source_approval_metadata": "not assessed",
+        "legal_validity_metadata": "not assessed",
+        "markdown_asset_status": "verified_in_bundle",
+        "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "physical_pdf_part_id": "ND-67-2023",
+        "canonical_instrument_id": "ND-67-2023",
+        "part_id": null,
+        "train_question_count": 11,
+        "train_share": 0.074324,
+        "article_family_count": 4,
+        "cumulative_soft_stop": false,
+        "next_wave_remaining_under_cumulative_stop": 29,
+        "current_coverage": "covered",
+        "source_train_admission_metadata": "not assessed",
+        "source_approval_metadata": "not assessed",
+        "legal_validity_metadata": "not assessed",
+        "markdown_asset_status": "verified_in_bundle",
+        "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "physical_pdf_part_id": "ND-151-2024-PART1",
+        "canonical_instrument_id": "ND-151-2024",
+        "part_id": "PART1",
+        "train_question_count": 9,
+        "train_share": 0.060811,
+        "article_family_count": 1,
+        "cumulative_soft_stop": false,
+        "next_wave_remaining_under_cumulative_stop": 31,
+        "current_coverage": "covered",
+        "source_train_admission_metadata": "not assessed",
+        "source_approval_metadata": "not assessed",
+        "legal_validity_metadata": "not assessed",
+        "markdown_asset_status": "verified_in_bundle",
+        "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "physical_pdf_part_id": "ND-176-2024",
+        "canonical_instrument_id": "ND-176-2024",
+        "part_id": null,
+        "train_question_count": 9,
+        "train_share": 0.060811,
+        "article_family_count": 4,
+        "cumulative_soft_stop": false,
+        "next_wave_remaining_under_cumulative_stop": 31,
+        "current_coverage": "covered",
+        "source_train_admission_metadata": "not assessed",
+        "source_approval_metadata": "not assessed",
+        "legal_validity_metadata": "not assessed",
+        "markdown_asset_status": "verified_in_bundle",
+        "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "physical_pdf_part_id": "TT-12-2025-BXD-PART1",
+        "canonical_instrument_id": "TT-12-2025-BXD",
+        "part_id": "PART1",
+        "train_question_count": 6,
+        "train_share": 0.040541,
+        "article_family_count": 3,
+        "cumulative_soft_stop": false,
+        "next_wave_remaining_under_cumulative_stop": 34,
+        "current_coverage": "covered",
+        "source_train_admission_metadata": "not assessed",
+        "source_approval_metadata": "not assessed",
+        "legal_validity_metadata": "not assessed",
+        "markdown_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original",
+        "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "physical_pdf_part_id": "TT-12-2025-BCA-PART1",
+        "canonical_instrument_id": "TT-12-2025-BCA",
+        "part_id": "PART1",
+        "train_question_count": 5,
+        "train_share": 0.033784,
+        "article_family_count": 3,
+        "cumulative_soft_stop": false,
+        "next_wave_remaining_under_cumulative_stop": 35,
+        "current_coverage": "covered",
+        "source_train_admission_metadata": "not assessed",
+        "source_approval_metadata": "not assessed",
+        "legal_validity_metadata": "not assessed",
+        "markdown_asset_status": "verified_in_bundle",
+        "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      },
+      {
+        "physical_pdf_part_id": "TT-14-2025-BXD-PART2",
+        "canonical_instrument_id": "TT-14-2025-BXD",
+        "part_id": "PART2",
+        "train_question_count": 5,
+        "train_share": 0.033784,
+        "article_family_count": 2,
+        "cumulative_soft_stop": false,
+        "next_wave_remaining_under_cumulative_stop": 35,
+        "current_coverage": "covered",
+        "source_train_admission_metadata": "not assessed",
+        "source_approval_metadata": "not assessed",
+        "legal_validity_metadata": "not assessed",
+        "markdown_asset_status": "verified_in_bundle",
+        "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+      }
+    ],
+    "duplicate_positive_chunk_ids": {
+      "ND-184-2025-PART1::dieu_27::khoan_3::diem_b::0362": [
+        "unified37-b02-a-039",
+        "unified37-b02-a-040"
+      ],
+      "ND-184-2025-PART1::dieu_27::khoan_5::0366": [
+        "unified37-b02-a-041",
+        "unified37-b02-a-042"
+      ]
+    },
+    "duplicate_positive_source_units": {
+      "sha256:f1fb19dd613f53d9d2a2213114882afb846c98217ad91cf7eccf00962f904be3": [
+        "unified37-b02-a-039",
+        "unified37-b02-a-040"
+      ],
+      "sha256:774ccf1cf7250391b8f486bd8d9ee290ad8880dfef7b06093d291de4e5204bea": [
+        "unified37-b02-a-041",
+        "unified37-b02-a-042"
+      ]
+    },
+    "interpretation": "Repeated chunk identity is a review flag, not proof that two questions have the same proposition. Inspect fact/question content before deduplicating."
+  },
+  "physical_pdf_parts": [
+    {
+      "physical_pdf_part_id": "08-VBHN-BTC-2023",
+      "canonical_instrument_id": "08-VBHN-BTC-2023",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "LAW-TTATGTDB-2024-P1",
+      "canonical_instrument_id": "LAW-TTATGTDB-2024",
+      "part_id": "P1",
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "ND-165-2024",
+      "canonical_instrument_id": "ND-165-2024",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "ND-168-2024",
+      "canonical_instrument_id": "ND-168-2024",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "ND-218-2026-PART2",
+      "canonical_instrument_id": "ND-218-2026",
+      "part_id": "PART2",
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "ND-238-2026",
+      "canonical_instrument_id": "ND-238-2026",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "ND-241-2026",
+      "canonical_instrument_id": "ND-241-2026",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-105-2026-BCA",
+      "canonical_instrument_id": "TT-105-2026-BCA",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-13-2025-BCA-P1",
+      "canonical_instrument_id": "TT-13-2025-BCA",
+      "part_id": "P1",
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-14-2025-BXD-PART1",
+      "canonical_instrument_id": "TT-14-2025-BXD",
+      "part_id": "PART1",
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-155-2025-BTC",
+      "canonical_instrument_id": "TT-155-2025-BTC",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-17-2026-BXD-PART1",
+      "canonical_instrument_id": "TT-17-2026-BXD",
+      "part_id": "PART1",
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-238-2016-TT-BTC",
+      "canonical_instrument_id": "TT-238-2016-TT-BTC",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-40-2025-BXD",
+      "canonical_instrument_id": "TT-40-2025-BXD",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-47-2024-BGTVT",
+      "canonical_instrument_id": "TT-47-2024-BGTVT",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-51-2025-BCA",
+      "canonical_instrument_id": "TT-51-2025-BCA",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-55-2022-TT-BTC",
+      "canonical_instrument_id": "TT-55-2022-TT-BTC",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-65-2024-BCA",
+      "canonical_instrument_id": "TT-65-2024-BCA",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-73-2024-BCA",
+      "canonical_instrument_id": "TT-73-2024-BCA",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-79-2024-BCA",
+      "canonical_instrument_id": "TT-79-2024-BCA",
+      "part_id": null,
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "article_family_count": 0,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 40,
+      "current_coverage": "zero_train_questions",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "ND-236-2026-PART1",
+      "canonical_instrument_id": "ND-236-2026",
+      "part_id": "PART1",
+      "train_question_count": 1,
+      "train_share": 0.006757,
+      "article_family_count": 1,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 39,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "LAW-DUONGBO-2024",
+      "canonical_instrument_id": "LAW-DUONGBO-2024",
+      "part_id": null,
+      "train_question_count": 2,
+      "train_share": 0.013514,
+      "article_family_count": 1,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 38,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "ND-218-2026-PART1",
+      "canonical_instrument_id": "ND-218-2026",
+      "part_id": "PART1",
+      "train_question_count": 3,
+      "train_share": 0.02027,
+      "article_family_count": 2,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 37,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-17-2026-BXD-PART2",
+      "canonical_instrument_id": "TT-17-2026-BXD",
+      "part_id": "PART2",
+      "train_question_count": 3,
+      "train_share": 0.02027,
+      "article_family_count": 2,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 37,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "ND-184-2025-PART1",
+      "canonical_instrument_id": "ND-184-2025",
+      "part_id": "PART1",
+      "train_question_count": 4,
+      "train_share": 0.027027,
+      "article_family_count": 1,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 36,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-11-2024-BGTVT",
+      "canonical_instrument_id": "TT-11-2024-BGTVT",
+      "part_id": null,
+      "train_question_count": 4,
+      "train_share": 0.027027,
+      "article_family_count": 1,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 36,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-19-2026-BXD-PART1",
+      "canonical_instrument_id": "TT-19-2026-BXD",
+      "part_id": "PART1",
+      "train_question_count": 4,
+      "train_share": 0.027027,
+      "article_family_count": 1,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 36,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-12-2025-BCA-PART1",
+      "canonical_instrument_id": "TT-12-2025-BCA",
+      "part_id": "PART1",
+      "train_question_count": 5,
+      "train_share": 0.033784,
+      "article_family_count": 3,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 35,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-14-2025-BXD-PART2",
+      "canonical_instrument_id": "TT-14-2025-BXD",
+      "part_id": "PART2",
+      "train_question_count": 5,
+      "train_share": 0.033784,
+      "article_family_count": 2,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 35,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "TT-12-2025-BXD-PART1",
+      "canonical_instrument_id": "TT-12-2025-BXD",
+      "part_id": "PART1",
+      "train_question_count": 6,
+      "train_share": 0.040541,
+      "article_family_count": 3,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 34,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "ND-151-2024-PART1",
+      "canonical_instrument_id": "ND-151-2024",
+      "part_id": "PART1",
+      "train_question_count": 9,
+      "train_share": 0.060811,
+      "article_family_count": 1,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 31,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "ND-176-2024",
+      "canonical_instrument_id": "ND-176-2024",
+      "part_id": null,
+      "train_question_count": 9,
+      "train_share": 0.060811,
+      "article_family_count": 4,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 31,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "ND-67-2023",
+      "canonical_instrument_id": "ND-67-2023",
+      "part_id": null,
+      "train_question_count": 11,
+      "train_share": 0.074324,
+      "article_family_count": 4,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 29,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "LAW-TTATGTDB-2024-P2",
+      "canonical_instrument_id": "LAW-TTATGTDB-2024",
+      "part_id": "P2",
+      "train_question_count": 12,
+      "train_share": 0.081081,
+      "article_family_count": 3,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 28,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "ND-156-2024",
+      "canonical_instrument_id": "ND-156-2024",
+      "part_id": null,
+      "train_question_count": 19,
+      "train_share": 0.128378,
+      "article_family_count": 11,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 21,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "ND-158-2024-PART1",
+      "canonical_instrument_id": "ND-158-2024",
+      "part_id": "PART1",
+      "train_question_count": 19,
+      "train_share": 0.128378,
+      "article_family_count": 4,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 21,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    },
+    {
+      "physical_pdf_part_id": "ND-166-2024",
+      "canonical_instrument_id": "ND-166-2024",
+      "part_id": null,
+      "train_question_count": 32,
+      "train_share": 0.216216,
+      "article_family_count": 7,
+      "cumulative_soft_stop": false,
+      "next_wave_remaining_under_cumulative_stop": 8,
+      "current_coverage": "covered",
+      "source_train_admission_metadata": "not assessed",
+      "source_approval_metadata": "not assessed",
+      "legal_validity_metadata": "not assessed",
+      "markdown_asset_status": "verified_in_bundle",
+      "pdf_asset_status": "missing_bundle_copy_exact_hash_found_at_pinned_original"
+    }
+  ],
+  "canonical_instruments": [
+    {
+      "canonical_instrument_id": "ND-166-2024",
+      "physical_pdf_parts": [
+        "ND-166-2024"
+      ],
+      "train_question_count": 32,
+      "train_share": 0.216216,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "ND-156-2024",
+      "physical_pdf_parts": [
+        "ND-156-2024"
+      ],
+      "train_question_count": 19,
+      "train_share": 0.128378,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "ND-158-2024",
+      "physical_pdf_parts": [
+        "ND-158-2024-PART1"
+      ],
+      "train_question_count": 19,
+      "train_share": 0.128378,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "LAW-TTATGTDB-2024",
+      "physical_pdf_parts": [
+        "LAW-TTATGTDB-2024-P1",
+        "LAW-TTATGTDB-2024-P2"
+      ],
+      "train_question_count": 12,
+      "train_share": 0.081081,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "ND-67-2023",
+      "physical_pdf_parts": [
+        "ND-67-2023"
+      ],
+      "train_question_count": 11,
+      "train_share": 0.074324,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "ND-151-2024",
+      "physical_pdf_parts": [
+        "ND-151-2024-PART1"
+      ],
+      "train_question_count": 9,
+      "train_share": 0.060811,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "ND-176-2024",
+      "physical_pdf_parts": [
+        "ND-176-2024"
+      ],
+      "train_question_count": 9,
+      "train_share": 0.060811,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "TT-12-2025-BXD",
+      "physical_pdf_parts": [
+        "TT-12-2025-BXD-PART1"
+      ],
+      "train_question_count": 6,
+      "train_share": 0.040541,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "TT-12-2025-BCA",
+      "physical_pdf_parts": [
+        "TT-12-2025-BCA-PART1"
+      ],
+      "train_question_count": 5,
+      "train_share": 0.033784,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "TT-14-2025-BXD",
+      "physical_pdf_parts": [
+        "TT-14-2025-BXD-PART1",
+        "TT-14-2025-BXD-PART2"
+      ],
+      "train_question_count": 5,
+      "train_share": 0.033784,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "ND-184-2025",
+      "physical_pdf_parts": [
+        "ND-184-2025-PART1"
+      ],
+      "train_question_count": 4,
+      "train_share": 0.027027,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "TT-11-2024-BGTVT",
+      "physical_pdf_parts": [
+        "TT-11-2024-BGTVT"
+      ],
+      "train_question_count": 4,
+      "train_share": 0.027027,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "TT-19-2026-BXD",
+      "physical_pdf_parts": [
+        "TT-19-2026-BXD-PART1"
+      ],
+      "train_question_count": 4,
+      "train_share": 0.027027,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "ND-218-2026",
+      "physical_pdf_parts": [
+        "ND-218-2026-PART1",
+        "ND-218-2026-PART2"
+      ],
+      "train_question_count": 3,
+      "train_share": 0.02027,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "TT-17-2026-BXD",
+      "physical_pdf_parts": [
+        "TT-17-2026-BXD-PART1",
+        "TT-17-2026-BXD-PART2"
+      ],
+      "train_question_count": 3,
+      "train_share": 0.02027,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "LAW-DUONGBO-2024",
+      "physical_pdf_parts": [
+        "LAW-DUONGBO-2024"
+      ],
+      "train_question_count": 2,
+      "train_share": 0.013514,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "ND-236-2026",
+      "physical_pdf_parts": [
+        "ND-236-2026-PART1"
+      ],
+      "train_question_count": 1,
+      "train_share": 0.006757,
+      "current_coverage": "covered"
+    },
+    {
+      "canonical_instrument_id": "08-VBHN-BTC-2023",
+      "physical_pdf_parts": [
+        "08-VBHN-BTC-2023"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "ND-165-2024",
+      "physical_pdf_parts": [
+        "ND-165-2024"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "ND-168-2024",
+      "physical_pdf_parts": [
+        "ND-168-2024"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "ND-238-2026",
+      "physical_pdf_parts": [
+        "ND-238-2026"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "ND-241-2026",
+      "physical_pdf_parts": [
+        "ND-241-2026"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "TT-105-2026-BCA",
+      "physical_pdf_parts": [
+        "TT-105-2026-BCA"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "TT-13-2025-BCA",
+      "physical_pdf_parts": [
+        "TT-13-2025-BCA-P1"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "TT-155-2025-BTC",
+      "physical_pdf_parts": [
+        "TT-155-2025-BTC"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "TT-238-2016-TT-BTC",
+      "physical_pdf_parts": [
+        "TT-238-2016-TT-BTC"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "TT-40-2025-BXD",
+      "physical_pdf_parts": [
+        "TT-40-2025-BXD"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "TT-47-2024-BGTVT",
+      "physical_pdf_parts": [
+        "TT-47-2024-BGTVT"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "TT-51-2025-BCA",
+      "physical_pdf_parts": [
+        "TT-51-2025-BCA"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "TT-55-2022-TT-BTC",
+      "physical_pdf_parts": [
+        "TT-55-2022-TT-BTC"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "TT-65-2024-BCA",
+      "physical_pdf_parts": [
+        "TT-65-2024-BCA"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "TT-73-2024-BCA",
+      "physical_pdf_parts": [
+        "TT-73-2024-BCA"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    },
+    {
+      "canonical_instrument_id": "TT-79-2024-BCA",
+      "physical_pdf_parts": [
+        "TT-79-2024-BCA"
+      ],
+      "train_question_count": 0,
+      "train_share": 0.0,
+      "current_coverage": "zero_train_questions"
+    }
+  ],
+  "article_families": [
+    {
+      "canonical_instrument_id": "ND-151-2024",
+      "physical_pdf_part_id": "ND-151-2024-PART1",
+      "canonical_family": "ND-151-2024::dieu_11",
+      "train_question_count": 9
+    },
+    {
+      "canonical_instrument_id": "ND-158-2024",
+      "physical_pdf_part_id": "ND-158-2024-PART1",
+      "canonical_family": "ND-158-2024::dieu_76",
+      "train_question_count": 8
+    },
+    {
+      "canonical_instrument_id": "ND-67-2023",
+      "physical_pdf_part_id": "ND-67-2023",
+      "canonical_family": "ND-67-2023::dieu_12",
+      "train_question_count": 7
+    },
+    {
+      "canonical_instrument_id": "ND-158-2024",
+      "physical_pdf_part_id": "ND-158-2024-PART1",
+      "canonical_family": "ND-158-2024::dieu_44",
+      "train_question_count": 6
+    },
+    {
+      "canonical_instrument_id": "ND-166-2024",
+      "physical_pdf_part_id": "ND-166-2024",
+      "canonical_family": "ND-166-2024::dieu_26",
+      "train_question_count": 6
+    },
+    {
+      "canonical_instrument_id": "ND-176-2024",
+      "physical_pdf_part_id": "ND-176-2024",
+      "canonical_family": "ND-176-2024::dieu_5",
+      "train_question_count": 6
+    },
+    {
+      "canonical_instrument_id": "LAW-TTATGTDB-2024",
+      "physical_pdf_part_id": "LAW-TTATGTDB-2024-P2",
+      "canonical_family": "LAW-TTATGTDB-2024::dieu_81",
+      "train_question_count": 5
+    },
+    {
+      "canonical_instrument_id": "ND-166-2024",
+      "physical_pdf_part_id": "ND-166-2024",
+      "canonical_family": "ND-166-2024::dieu_11",
+      "train_question_count": 5
+    },
+    {
+      "canonical_instrument_id": "ND-166-2024",
+      "physical_pdf_part_id": "ND-166-2024",
+      "canonical_family": "ND-166-2024::dieu_22",
+      "train_question_count": 5
+    },
+    {
+      "canonical_instrument_id": "ND-166-2024",
+      "physical_pdf_part_id": "ND-166-2024",
+      "canonical_family": "ND-166-2024::dieu_27",
+      "train_question_count": 5
+    },
+    {
+      "canonical_instrument_id": "ND-166-2024",
+      "physical_pdf_part_id": "ND-166-2024",
+      "canonical_family": "ND-166-2024::dieu_3",
+      "train_question_count": 5
+    },
+    {
+      "canonical_instrument_id": "LAW-TTATGTDB-2024",
+      "physical_pdf_part_id": "LAW-TTATGTDB-2024-P2",
+      "canonical_family": "LAW-TTATGTDB-2024::dieu_76",
+      "train_question_count": 4
+    },
+    {
+      "canonical_instrument_id": "ND-158-2024",
+      "physical_pdf_part_id": "ND-158-2024-PART1",
+      "canonical_family": "ND-158-2024::dieu_56",
+      "train_question_count": 4
+    },
+    {
+      "canonical_instrument_id": "ND-166-2024",
+      "physical_pdf_part_id": "ND-166-2024",
+      "canonical_family": "ND-166-2024::dieu_24",
+      "train_question_count": 4
+    },
+    {
+      "canonical_instrument_id": "ND-184-2025",
+      "physical_pdf_part_id": "ND-184-2025-PART1",
+      "canonical_family": "ND-184-2025::dieu_27",
+      "train_question_count": 4
+    },
+    {
+      "canonical_instrument_id": "TT-11-2024-BGTVT",
+      "physical_pdf_part_id": "TT-11-2024-BGTVT",
+      "canonical_family": "TT-11-2024-BGTVT::dieu_4",
+      "train_question_count": 4
+    },
+    {
+      "canonical_instrument_id": "TT-19-2026-BXD",
+      "physical_pdf_part_id": "TT-19-2026-BXD-PART1",
+      "canonical_family": "TT-19-2026-BXD::dieu_6",
+      "train_question_count": 4
+    },
+    {
+      "canonical_instrument_id": "LAW-TTATGTDB-2024",
+      "physical_pdf_part_id": "LAW-TTATGTDB-2024-P2",
+      "canonical_family": "LAW-TTATGTDB-2024::dieu_74",
+      "train_question_count": 3
+    },
+    {
+      "canonical_instrument_id": "ND-156-2024",
+      "physical_pdf_part_id": "ND-156-2024",
+      "canonical_family": "ND-156-2024::dieu_14",
+      "train_question_count": 3
+    },
+    {
+      "canonical_instrument_id": "ND-156-2024",
+      "physical_pdf_part_id": "ND-156-2024",
+      "canonical_family": "ND-156-2024::dieu_21",
+      "train_question_count": 3
+    },
+    {
+      "canonical_instrument_id": "TT-12-2025-BXD",
+      "physical_pdf_part_id": "TT-12-2025-BXD-PART1",
+      "canonical_family": "TT-12-2025-BXD::dieu_15",
+      "train_question_count": 3
+    },
+    {
+      "canonical_instrument_id": "TT-14-2025-BXD",
+      "physical_pdf_part_id": "TT-14-2025-BXD-PART2",
+      "canonical_family": "TT-14-2025-BXD::dieu_27",
+      "train_question_count": 3
+    },
+    {
+      "canonical_instrument_id": "LAW-DUONGBO-2024",
+      "physical_pdf_part_id": "LAW-DUONGBO-2024",
+      "canonical_family": "LAW-DUONGBO-2024::dieu_4",
+      "train_question_count": 2
+    },
+    {
+      "canonical_instrument_id": "ND-156-2024",
+      "physical_pdf_part_id": "ND-156-2024",
+      "canonical_family": "ND-156-2024::dieu_25",
+      "train_question_count": 2
+    },
+    {
+      "canonical_instrument_id": "ND-156-2024",
+      "physical_pdf_part_id": "ND-156-2024",
+      "canonical_family": "ND-156-2024::dieu_6",
+      "train_question_count": 2
+    },
+    {
+      "canonical_instrument_id": "ND-156-2024",
+      "physical_pdf_part_id": "ND-156-2024",
+      "canonical_family": "ND-156-2024::dieu_9",
+      "train_question_count": 2
+    },
+    {
+      "canonical_instrument_id": "ND-166-2024",
+      "physical_pdf_part_id": "ND-166-2024",
+      "canonical_family": "ND-166-2024::dieu_13",
+      "train_question_count": 2
+    },
+    {
+      "canonical_instrument_id": "ND-218-2026",
+      "physical_pdf_part_id": "ND-218-2026-PART1",
+      "canonical_family": "ND-218-2026::dieu_26",
+      "train_question_count": 2
+    },
+    {
+      "canonical_instrument_id": "ND-67-2023",
+      "physical_pdf_part_id": "ND-67-2023",
+      "canonical_family": "ND-67-2023::dieu_9",
+      "train_question_count": 2
+    },
+    {
+      "canonical_instrument_id": "TT-12-2025-BCA",
+      "physical_pdf_part_id": "TT-12-2025-BCA-PART1",
+      "canonical_family": "TT-12-2025-BCA::dieu_17",
+      "train_question_count": 2
+    },
+    {
+      "canonical_instrument_id": "TT-12-2025-BCA",
+      "physical_pdf_part_id": "TT-12-2025-BCA-PART1",
+      "canonical_family": "TT-12-2025-BCA::dieu_21",
+      "train_question_count": 2
+    },
+    {
+      "canonical_instrument_id": "TT-12-2025-BXD",
+      "physical_pdf_part_id": "TT-12-2025-BXD-PART1",
+      "canonical_family": "TT-12-2025-BXD::dieu_16",
+      "train_question_count": 2
+    },
+    {
+      "canonical_instrument_id": "TT-14-2025-BXD",
+      "physical_pdf_part_id": "TT-14-2025-BXD-PART2",
+      "canonical_family": "TT-14-2025-BXD::dieu_16",
+      "train_question_count": 2
+    },
+    {
+      "canonical_instrument_id": "TT-17-2026-BXD",
+      "physical_pdf_part_id": "TT-17-2026-BXD-PART2",
+      "canonical_family": "TT-17-2026-BXD::dieu_8",
+      "train_question_count": 2
+    },
+    {
+      "canonical_instrument_id": "ND-156-2024",
+      "physical_pdf_part_id": "ND-156-2024",
+      "canonical_family": "ND-156-2024::dieu_15",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "ND-156-2024",
+      "physical_pdf_part_id": "ND-156-2024",
+      "canonical_family": "ND-156-2024::dieu_16",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "ND-156-2024",
+      "physical_pdf_part_id": "ND-156-2024",
+      "canonical_family": "ND-156-2024::dieu_26",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "ND-156-2024",
+      "physical_pdf_part_id": "ND-156-2024",
+      "canonical_family": "ND-156-2024::dieu_3",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "ND-156-2024",
+      "physical_pdf_part_id": "ND-156-2024",
+      "canonical_family": "ND-156-2024::dieu_7",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "ND-156-2024",
+      "physical_pdf_part_id": "ND-156-2024",
+      "canonical_family": "ND-156-2024::dieu_8",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "ND-156-2024",
+      "physical_pdf_part_id": "ND-156-2024",
+      "canonical_family": "ND-156-2024::phụ_lục_i",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "ND-158-2024",
+      "physical_pdf_part_id": "ND-158-2024-PART1",
+      "canonical_family": "ND-158-2024::dieu_29",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "ND-176-2024",
+      "physical_pdf_part_id": "ND-176-2024",
+      "canonical_family": "ND-176-2024::dieu_2",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "ND-176-2024",
+      "physical_pdf_part_id": "ND-176-2024",
+      "canonical_family": "ND-176-2024::dieu_4",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "ND-176-2024",
+      "physical_pdf_part_id": "ND-176-2024",
+      "canonical_family": "ND-176-2024::dieu_7",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "ND-218-2026",
+      "physical_pdf_part_id": "ND-218-2026-PART1",
+      "canonical_family": "ND-218-2026::dieu_16",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "ND-236-2026",
+      "physical_pdf_part_id": "ND-236-2026-PART1",
+      "canonical_family": "ND-236-2026::dieu_17",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "ND-67-2023",
+      "physical_pdf_part_id": "ND-67-2023",
+      "canonical_family": "ND-67-2023::dieu_6",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "ND-67-2023",
+      "physical_pdf_part_id": "ND-67-2023",
+      "canonical_family": "ND-67-2023::dieu_7",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "TT-12-2025-BCA",
+      "physical_pdf_part_id": "TT-12-2025-BCA-PART1",
+      "canonical_family": "TT-12-2025-BCA::dieu_38",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "TT-12-2025-BXD",
+      "physical_pdf_part_id": "TT-12-2025-BXD-PART1",
+      "canonical_family": "TT-12-2025-BXD::dieu_14",
+      "train_question_count": 1
+    },
+    {
+      "canonical_instrument_id": "TT-17-2026-BXD",
+      "physical_pdf_part_id": "TT-17-2026-BXD-PART2",
+      "canonical_family": "TT-17-2026-BXD::dieu_2",
+      "train_question_count": 1
+    }
+  ],
+  "next_wave_selection_contract": {
+    "target": 50,
+    "hard_part_cap": 5,
+    "hard_instrument_cap": 8,
+    "hard_article_cap": 2,
+    "sort_rule": "After all source/split/Gold/proposition gates, order candidates by lowest current part count, then lowest instrument count, then lowest article count; use stable ID as tie-breaker.",
+    "fill_rule": "Do not relax quotas, reuse propositions, or synthesize paraphrases to fill a wave; publish fewer or stop if fewer candidates pass all gates.",
+    "zero_count_rule": "A zero-count part is a coverage gap, not proof of TRAIN eligibility. Require substantive road-law proposition, source and split witness, relation/protected checks, and runtime-pair gates.",
+    "no_authority_to_relax": true,
+    "candidate_contract_required_gate_booleans": [
+      "source_review",
+      "road_domain",
+      "exact_train_split_witness",
+      "protected_scope",
+      "distinct_proposition",
+      "semantic_labels",
+      "runtime_pair384"
+    ],
+    "candidate_contract_requires_sha256_for_each_gate_receipt": true,
+    "candidate_contract_requires_question_and_positive_passage_sha256": true
+  }
+}
