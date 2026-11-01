@@ -1,0 +1,113 @@
+{
+  "inputs": {
+    "C:/PROJECT/GP-corpus-clean-v2/models/legal-reranker-v2-int8/tokenizer.json": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+    "C:/PROJECT/GP/reports/reranker-balanced-v1/source-expansion-v1/S1-discovery-v4/raw/nd-184-2025/184-nd.signed.pdf": "39b1de0315d85dd4ba33cc91c03a5c3480d0fcb204f52c0b77037b9785cb8048",
+    "C:/PROJECT/GP/reports/reranker-balanced-v1/source-expansion-v1/S1-discovery-v6/raw/nd-67-2023/67-cp.signed.pdf": "85daf36b0811c11299a0e05b28c4ba2afdd8f9216da1e8652136cf74d00b6933",
+    "data/laws/raw/LAW-TTATGTDB-2024_bundle/ND-156-2024.pdf": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+    "data/laws/unified37/v1/sources/markdown/ND-156-2024.md": "449502bfaa28031464b94c8ead26b5b9485237919a4b337ec1a761629e2524a2",
+    "data/laws/unified37/v1/sources/markdown/ND-184-2025-PART1.md": "6b9b6ae22fb9a03ce55b05b9e3f9b77e923bcdc2064267a2d53e0c76490e7224",
+    "data/laws/unified37/v1/sources/markdown/ND-67-2023.md": "4a599e5ee23a4d6d71b74ec435f2b1db1454a61778e34a373268044310817cde",
+    "reports/question-pool-coverage-receipt-ledger-v1/units.silver.jsonl": "0d007ff2d3660ed9846b431ec35dc4e887aa479ad860496579bc431fdf3d3b16",
+    "reports/question-pool-source-coverage-risk-closure-v1/source-block-ledger.jsonl": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+    "reports/question-pool-train-v1-relation-map-v2/gold-family-mappings.json": "a6ff0110ac2f8a64276d6d793df08a8b99d6e9398bc65fd815ce73ebc1a58d9f",
+    "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-wave24-train-admission-v2/component-registry.json": "2d284900213124f2a63deb0ba9dcf3ca9a3042d190f75ca821bd0b3edd909cd2",
+    "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-wave24-train-admission-v2/protected-scope-audit.json": "fe02effdea99d381f8c96bf55cdf5685c1d93a545c16d10a43020ab5fa871bd4",
+    "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-wave24-train-admission-v2/split-decisions.json": "b298cc29624f44037b55321c46cf6da58b17a1ad4f3926de6d324351ddcda93c",
+    "reports/unified37-merged100-v3/questions.jsonl": "e0f007fa33a669a59bc3d73710051b3365ecdf63c97df1404bc9d757d87fd095",
+    "reports/unified37-nd156-appendix-family-v1/candidate-corpus.jsonl": "f85a43c0f73c5dbedc91e76a0392362131fa9dacc24fc95351ba7b18ddf7b07d",
+    "reports/unified37-question-source-unit-proposals-v3/unit-proposals.jsonl": "c6d1cfd3d7ed736b497480905c8fb616c0a2cbede59579fb24beb9107fbb85ee"
+  },
+  "new_unit_count": 10,
+  "outputs": {
+    "units.derivative.jsonl": "9ea4baf4777e2fc4f311c9e24c8c9e085ab20bf060fa1092759550375c07d8c2"
+  },
+  "parent_ledger_sha256": "0d007ff2d3660ed9846b431ec35dc4e887aa479ad860496579bc431fdf3d3b16",
+  "parent_unit_count": 613,
+  "proposal_count": 10,
+  "provider_calls": 0,
+  "revision": "bounded-ledger-r1",
+  "schema": "question-controller-bounded-ledger-derivative-manifest-v1",
+  "source_image_reviews": [
+    {
+      "method": "PDF_PAGE_IMAGE_REVIEW",
+      "pdf_path": "data/laws/raw/LAW-TTATGTDB-2024_bundle/ND-156-2024.pdf",
+      "pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+      "physical_page": 3,
+      "reviewer": "Codex /root",
+      "verified": true
+    },
+    {
+      "method": "PDF_PAGE_IMAGE_REVIEW",
+      "pdf_path": "data/laws/raw/LAW-TTATGTDB-2024_bundle/ND-156-2024.pdf",
+      "pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+      "physical_page": 3,
+      "reviewer": "Codex /root",
+      "verified": true
+    },
+    {
+      "method": "PDF_PAGE_IMAGE_REVIEW",
+      "pdf_path": "data/laws/raw/LAW-TTATGTDB-2024_bundle/ND-156-2024.pdf",
+      "pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+      "physical_page": 3,
+      "reviewer": "Codex /root",
+      "verified": true
+    },
+    {
+      "method": "PDF_PAGE_IMAGE_REVIEW",
+      "pdf_path": "C:/PROJECT/GP/reports/reranker-balanced-v1/source-expansion-v1/S1-discovery-v4/raw/nd-184-2025/184-nd.signed.pdf",
+      "pdf_sha256": "39b1de0315d85dd4ba33cc91c03a5c3480d0fcb204f52c0b77037b9785cb8048",
+      "physical_page": 46,
+      "reviewer": "Codex /root",
+      "verified": true
+    },
+    {
+      "method": "PDF_PAGE_IMAGE_REVIEW",
+      "pdf_path": "data/laws/raw/LAW-TTATGTDB-2024_bundle/ND-156-2024.pdf",
+      "pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+      "physical_page": 3,
+      "reviewer": "Codex /root",
+      "verified": true
+    },
+    {
+      "method": "PDF_PAGE_IMAGE_REVIEW",
+      "pdf_path": "data/laws/raw/LAW-TTATGTDB-2024_bundle/ND-156-2024.pdf",
+      "pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+      "physical_page": 3,
+      "reviewer": "Codex /root",
+      "verified": true
+    },
+    {
+      "method": "PDF_PAGE_IMAGE_REVIEW",
+      "pdf_path": "data/laws/raw/LAW-TTATGTDB-2024_bundle/ND-156-2024.pdf",
+      "pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+      "physical_page": 3,
+      "reviewer": "Codex /root",
+      "verified": true
+    },
+    {
+      "method": "PDF_PAGE_IMAGE_REVIEW",
+      "pdf_path": "C:/PROJECT/GP/reports/reranker-balanced-v1/source-expansion-v1/S1-discovery-v6/raw/nd-67-2023/67-cp.signed.pdf",
+      "pdf_sha256": "85daf36b0811c11299a0e05b28c4ba2afdd8f9216da1e8652136cf74d00b6933",
+      "physical_page": 6,
+      "reviewer": "Codex /root",
+      "verified": true
+    },
+    {
+      "method": "PDF_PAGE_IMAGE_REVIEW",
+      "pdf_path": "data/laws/raw/LAW-TTATGTDB-2024_bundle/ND-156-2024.pdf",
+      "pdf_sha256": "377af2a5f5b5adad92b782c0246fbb8beae0476afe0662c1e5083ef7ab5e49b6",
+      "physical_page": 17,
+      "reviewer": "Codex /root",
+      "verified": true
+    },
+    {
+      "method": "PDF_PAGE_IMAGE_REVIEW",
+      "pdf_path": "C:/PROJECT/GP/reports/reranker-balanced-v1/source-expansion-v1/S1-discovery-v6/raw/nd-67-2023/67-cp.signed.pdf",
+      "pdf_sha256": "85daf36b0811c11299a0e05b28c4ba2afdd8f9216da1e8652136cf74d00b6933",
+      "physical_page": 5,
+      "reviewer": "Codex /root",
+      "verified": true
+    }
+  ],
+  "source_review_scope": "Only the cited page spans were visually checked; this does not promote the whole source edition."
+}
