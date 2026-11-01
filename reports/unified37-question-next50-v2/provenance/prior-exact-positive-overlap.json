@@ -1,0 +1,79 @@
+{
+  "schema": "question-batch02-prior-exact-positive-overlap-v1",
+  "scope": "exact positive chunk ID overlap only; semantic novelty is separately reviewer-audited",
+  "counts": {
+    "prior93": 93,
+    "wave24": 132,
+    "v72_train_ids": 66,
+    "pilot_questions": 50
+  },
+  "overlaps": [
+    {
+      "question_id": "unified37-b02-b-026",
+      "chunk_id": "ND-166-2024::dieu_24::khoan_2::0178",
+      "prior": [
+        [
+          "prior93",
+          "train_v1_0057",
+          "Sở Giao thông vận tải có thẩm quyền cấp mới, cấp lại, tạm đình chỉ và thu hồi những giấy chứng nhận nào?"
+        ]
+      ]
+    },
+    {
+      "question_id": "unified37-b02-b-028",
+      "chunk_id": "TT-14-2025-BXD-PART2::dieu_27::khoan_2::diem_a::0203",
+      "prior": [
+        [
+          "wave24",
+          "amendment-question-008",
+          "Theo điểm a khoản 2 Điều 27 Thông tư 14/2025/TT-BXD, Sở Xây dựng phải lưu tối thiểu bao lâu đối với dữ liệu thông tin được dẫn chiếu tại điểm a, b khoản 2 Điều 25?"
+        ],
+        [
+          "v72-current-train",
+          "amendment-question-008",
+          "Theo điểm a khoản 2 Điều 27 Thông tư 14/2025/TT-BXD, Sở Xây dựng phải lưu tối thiểu bao lâu đối với dữ liệu thông tin được dẫn chiếu tại điểm a, b khoản 2 Điều 25?"
+        ]
+      ]
+    },
+    {
+      "question_id": "unified37-b02-b-029",
+      "chunk_id": "TT-17-2026-BXD-PART2::dieu_2::khoan_2::diem_b::0007",
+      "prior": [
+        [
+          "wave24",
+          "amendment-wave-019",
+          "Theo điểm b trong phần sửa đổi khoản 4 Điều 6 tại Thông tư 17/2026/TT-BXD, riêng tỷ lệ thời gian học lý thuyết tối thiểu để được kiểm tra hoàn thành khóa là bao nhiêu?"
+        ],
+        [
+          "v72-current-train",
+          "amendment-wave-019",
+          "Theo điểm b trong phần sửa đổi khoản 4 Điều 6 tại Thông tư 17/2026/TT-BXD, riêng tỷ lệ thời gian học lý thuyết tối thiểu để được kiểm tra hoàn thành khóa là bao nhiêu?"
+        ]
+      ]
+    },
+    {
+      "question_id": "unified37-b02-b-030",
+      "chunk_id": "TT-17-2026-BXD-PART2::dieu_8::khoan_2::0022",
+      "prior": [
+        [
+          "wave24",
+          "amendment-wave-001",
+          "Theo phần sửa đổi tại Điều 8 Thông tư 17/2026/TT-BXD, khi từ chối cấp lại chứng chỉ, người đứng đầu cơ sở bồi dưỡng hoặc Sở Xây dựng phải phản hồi thế nào?"
+        ],
+        [
+          "v72-current-train",
+          "amendment-wave-001",
+          "Theo phần sửa đổi tại Điều 8 Thông tư 17/2026/TT-BXD, khi từ chối cấp lại chứng chỉ, người đứng đầu cơ sở bồi dưỡng hoặc Sở Xây dựng phải phản hồi thế nào?"
+        ]
+      ]
+    }
+  ],
+  "provider_calls": 0,
+  "test_question_contents_opened": false,
+  "prior_input_hashes": {
+    "reports/question-pool-train-v1-questions-v3/questions.jsonl": "d428affc42e03b9a0f2685cb91a0df937a61e801baf4c7ec900ac541d132e5e3",
+    "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-wave24-train-admission-v2/train.jsonl": "f8011dad3e7ed866b4bbe855f4f037e549cfb6509bdd6aa5a4e9b576ac2a037d",
+    "reports/question-pool-label-token-split-v72/combined-decisions-v72.jsonl": "f88cb02a56b0d4a9b0bfd3261e7f9de607e4d171e35399202ce9e802d1528928",
+    "reports/question-pool-reconciliation-v2/registry.jsonl": "58f30376655349d44ed31e41730ea18f4cf6608fd32b45f637cee08a6db0e0de"
+  }
+}

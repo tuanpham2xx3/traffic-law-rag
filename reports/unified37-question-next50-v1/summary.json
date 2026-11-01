@@ -1,0 +1,41 @@
+{
+  "schema": "unified37-question-next50-summary-v1",
+  "gate": "PASS_NEXT50_SOURCE_LABEL_TOKEN_REVIEW",
+  "questions": 50,
+  "positive_pairs": 50,
+  "negative_pairs": 194,
+  "minimum_negatives_per_question": 2,
+  "maximum_pair_tokens": 376,
+  "reviewed_candidate_pairs": 300,
+  "candidate_verdict_counts": {
+    "partial": 41,
+    "none": 256,
+    "uncertain": 1,
+    "full": 2
+  },
+  "positive_source_documents": {
+    "ND-218-2026-PART1": 3,
+    "ND-156-2024": 8,
+    "ND-151-2024-PART1": 3,
+    "ND-158-2024-PART1": 11,
+    "ND-67-2023": 5,
+    "TT-12-2025-BCA-PART1": 3,
+    "TT-12-2025-BXD-PART1": 3,
+    "TT-19-2026-BXD-PART1": 2,
+    "ND-176-2024": 6,
+    "ND-184-2025-PART1": 4,
+    "TT-14-2025-BXD-PART2": 1,
+    "TT-17-2026-BXD-PART2": 1
+  },
+  "source_relative_only": true,
+  "train_admitted": false,
+  "current_law_certified": false,
+  "provider_calls": 0,
+  "test_question_contents_opened": false,
+  "limitations": [
+    "Semantic labels are Codex Silver judgments, not a guarantee of legal correctness.",
+    "Exact current chunk TRAIN split witnesses do not themselves admit these new questions into global TRAIN.",
+    "Lexical mining is not production retrieval; no model gain is claimed.",
+    "Historical partial-review support indices are preserved verbatim in raw_review; selected negatives always support zero facts."
+  ]
+}

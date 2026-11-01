@@ -5,6 +5,9 @@
 
 ## Ghi nhớ trao đổi và thông báo sớm
 
+- Question batch next50 (2026-11-01): packet phải kiểm cả schema `required_fact` dạng đơn và `required_facts` dạng danh sách; thiếu facts là lỗi packet, không phải câu không có yêu cầu. Dừng gán nhãn và tạo revision packet mới. Negative thiếu một phần danh sách/điều kiện vẫn là partial nếu hỗ trợ bất kỳ thành phần đáp án nào. Kiểm chỉ số fact 0-based và dedup nội dung passage, không chỉ chunk ID; đoạn cùng nội dung khác số mục chỉ tính một negative. Giữ raw/review cũ và ghi rõ mọi chuẩn hóa trong derivative.
+- Question batch next50 source gate (2026-11-01): candidate pool admission booleans không thay exact split witness row. Khi witness thiếu hoặc không khớp, không cho vào positive/negative dù `exact_split_admission.train_admitted` báo true. Chọn lại từ ứng viên đã có review `none`, pin chính xác source/split/hash, giữ lần assemble sai dưới disposition `INVALIDATED_DO_NOT_USE`; không ghi đè hoặc giữ nhãn PASS.
+
 - Review amendment closure (2026-10-29): người dùng chỉ muốn duyệt các risk cao.
   Agent tự xử lý các mục thấp/trung bình bằng Gemini/9router và kiểm chứng nguồn;
   không đẩy toàn bộ warning vào hàng chờ thủ công. Mâu thuẫn số liệu, phạm vi,
