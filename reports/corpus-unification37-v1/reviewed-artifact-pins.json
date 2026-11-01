@@ -1,0 +1,20 @@
+{
+  "schema": "unified37-reviewed-artifact-pins-v1",
+  "reviewer": "Codex /root",
+  "provider_calls": 0,
+  "scope": "Frozen exact derivatives after source identity checks and semantic review; approval is source-relative, not TRAIN/current-law certification. New edits require a new reviewed revision.",
+  "reviewed_bundle_artifacts": {
+    "semantic/inherited-context-units-v1.jsonl": "cd9920597345b61651d82292ba9dcc082757796d463d0711fa178160d43c1228",
+    "tables/current-bindings-v1/bindings.jsonl": "f26be0262c9fc5b0ee77ffd2b76b3b70019e523028a6b8d0e50c0e1361e4b76c",
+    "tables/fee-context-v1/visual-receipts.jsonl": "6f66c57a0ac16e70fa0a8ecd95b736f86694b126f7541078468e05dee565e7eb",
+    "semantic/fee-context-units-v1.jsonl": "c6c7559f3de5955f2a0a328de64807572e7cfec117f0115c555b9b30f4c8dadd",
+    "semantic/verified-table-units-v1.jsonl": "76fad69e0d363b7d30437c8df7008e8e300e8340c9ea0cbc361b5507198ea77a"
+  },
+  "reviewed_external_artifacts": {
+    "reports/corpus-unification37-v1/visual/TT155-p6-review.json": "2e8138614ce67be6927fb752ec698b0ba73f6792cf5c1e37a8fe98c6af5f088a"
+  },
+  "independent_review_findings": [
+    "Prior verifier trusted mutable fee unit/category/notes and enriched inherited cells; coordinated record+statement changes could self-replay.",
+    "Final verifier now rejects changes to exact reviewed source-enrichment, semantic and receipt artifact hashes before replay; provenance retained for new revisions."
+  ]
+}

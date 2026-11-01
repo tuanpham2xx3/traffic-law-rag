@@ -1,0 +1,121 @@
+{
+  "inherited_closure_dispositions": {
+    "blocked_no_source_promotion": 533
+  },
+  "input_code_sha256": "3c7ae4164269b6d7a301d2de80e87f212f958815050de6cf95c3c92fa5132198",
+  "input_pins": [
+    {
+      "path": "data\\laws\\unified37\\v1\\relationships\\declared-document-relations.jsonl",
+      "sha256": "0393904b49dcda0128ef01ac1f28edfbb19587578c2fcbeb6f26d21e6bea53cb"
+    },
+    {
+      "path": "data\\laws\\unified37\\v1\\relationships\\discovery-mentions.jsonl",
+      "sha256": "28f509933275578cc830cda05a154976d51cd176e4c1ed65ac379bec1f2395e5"
+    },
+    {
+      "path": "data\\laws\\unified37\\v1\\relationships\\instrument-coverage.jsonl",
+      "sha256": "0a72195751e1aa6749131ee0e7c53d59fff63533711e6f57c5f1910d50452506"
+    },
+    {
+      "path": "data\\laws\\unified37\\v1\\relationships\\legacy-base-source-reviews.json",
+      "sha256": "a691435d4043c006d8a166796f62d9555e53fd041010482ce96ad347574d7b6d"
+    },
+    {
+      "path": "data\\laws\\unified37\\v1\\relationships\\legal-effects.jsonl",
+      "sha256": "3e3c5688ebccd5358976dadd5cf47d7c5939dc1ffcc6d580d5b6ee90da33dc8f"
+    },
+    {
+      "path": "data\\laws\\unified37\\v1\\relationships\\nodes.jsonl",
+      "sha256": "2e0890b4369cdfeb0125da1f6ad1645fa010d5375f6fdf2f36eec29f643b9869"
+    },
+    {
+      "path": "data\\laws\\unified37\\v1\\relationships\\source-scan-coverage.jsonl",
+      "sha256": "ad5c4f71d8a67735013afdc0aab52d19b039ec2b1795e76aeb6e8501da647c2d"
+    },
+    {
+      "path": "data\\laws\\unified37\\v1\\relationships\\summary.json",
+      "sha256": "49600e8c052f6c17efcc7ced3f4acbda30642a8ab7e5d5037ecf76da281f9035"
+    },
+    {
+      "path": "data\\laws\\unified37\\v1\\sources.jsonl",
+      "sha256": "81149036823da51b47dad728fcb6c4315d6c1be6ce2792bc984d31f456f650f2"
+    }
+  ],
+  "limitations": [
+    "Article heading check does not certify clause/point target locator.",
+    "PDF text match is separate from new visual image fidelity review.",
+    "Missing external source/target text is not an OCR-error verdict.",
+    "No punctuation/accent/d-đ/number normalization; unmatched quote may reflect different edition or OCR and requires diagnosis."
+  ],
+  "no_current_legal_validity_or_train_promotion": true,
+  "pdf_status_counts": {
+    "NOT_VERIFIED_BY_PDF_TEXT": 338,
+    "NO_UNIQUE_SOURCE_QUOTE_BINDING": 170,
+    "PASS_EXACT_SELECTED_PDF_TEXT_QUOTE": 25
+  },
+  "per_source_instrument": {
+    "ND-105-2025": {
+      "EXTERNAL_INSTRUMENT_NOT_IN_SELECTED37": 10
+    },
+    "ND-184-2025": {
+      "PASS_UNIQUE_CURRENT_MARKDOWN_QUOTE": 23,
+      "QUOTE_NOT_FOUND_CURRENT_MARKDOWN": 21
+    },
+    "ND-218-2026": {
+      "AMBIGUOUS_MULTIPLE_CURRENT_MATCHES": 5,
+      "PASS_UNIQUE_CURRENT_MARKDOWN_QUOTE": 268,
+      "QUOTE_NOT_FOUND_CURRENT_MARKDOWN": 5
+    },
+    "ND-220-2026": {
+      "EXTERNAL_INSTRUMENT_NOT_IN_SELECTED37": 61
+    },
+    "ND-236-2026": {
+      "PASS_UNIQUE_CURRENT_MARKDOWN_QUOTE": 16,
+      "QUOTE_NOT_FOUND_CURRENT_MARKDOWN": 42
+    },
+    "ND-319-2026": {
+      "EXTERNAL_INSTRUMENT_NOT_IN_SELECTED37": 8
+    },
+    "TT-108-2026-BCA": {
+      "EXTERNAL_INSTRUMENT_NOT_IN_SELECTED37": 1
+    },
+    "TT-117-2026-BTC": {
+      "EXTERNAL_INSTRUMENT_NOT_IN_SELECTED37": 2
+    },
+    "TT-13-2025-BCA": {
+      "PASS_UNIQUE_CURRENT_MARKDOWN_QUOTE": 14,
+      "QUOTE_NOT_FOUND_CURRENT_MARKDOWN": 10
+    },
+    "TT-17-2026-BXD": {
+      "PASS_UNIQUE_CURRENT_MARKDOWN_QUOTE": 29,
+      "QUOTE_NOT_FOUND_CURRENT_MARKDOWN": 3
+    },
+    "TT-19-2026-BXD": {
+      "PASS_UNIQUE_CURRENT_MARKDOWN_QUOTE": 13,
+      "QUOTE_NOT_FOUND_CURRENT_MARKDOWN": 2
+    }
+  },
+  "provider_calls": 0,
+  "records": 533,
+  "reviewer": "Codex deterministic whitespace-only binding audit",
+  "schema": "unified37-current-relation-bindings-v1",
+  "source_files": 37,
+  "source_quote_status_counts": {
+    "AMBIGUOUS_MULTIPLE_CURRENT_MATCHES": 5,
+    "EXTERNAL_INSTRUMENT_NOT_IN_SELECTED37": 82,
+    "PASS_UNIQUE_CURRENT_MARKDOWN_QUOTE": 363,
+    "QUOTE_NOT_FOUND_CURRENT_MARKDOWN": 83
+  },
+  "target_locator_status_counts": {
+    "ARTICLE_HEADING_MATCH_ONLY": 291,
+    "ARTICLE_HEADING_MISMATCH": 2,
+    "NO_UNIQUE_QUOTE_OR_ARTICLE_LOCATOR": 240
+  },
+  "target_quote_status_counts": {
+    "AMBIGUOUS_MULTIPLE_CURRENT_MATCHES": 13,
+    "EXTERNAL_INSTRUMENT_NOT_IN_SELECTED37": 29,
+    "NO_HISTORICAL_QUOTE_AVAILABLE": 138,
+    "PASS_UNIQUE_CURRENT_MARKDOWN_QUOTE": 293,
+    "QUOTE_NOT_FOUND_CURRENT_MARKDOWN": 60
+  }
+}
