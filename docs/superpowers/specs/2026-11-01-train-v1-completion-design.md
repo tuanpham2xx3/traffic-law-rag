@@ -35,6 +35,14 @@ nhánh xử lý khi gate không đạt.
 9. Validation chọn model; test chỉ mở một lần khi model và threshold đã khóa.
 10. Không huấn luyện hoặc benchmark model mới khi dataset gate chưa PASS.
 
+## Quy tắc chia part cho question pool
+
+- Chỉ chia part sau khi Task 2 đã freeze danh sách answer unit được admit.
+- Mỗi part có tối đa 25 câu hỏi canonical đã deduplicate; câu paraphrase gắn vào câu canonical và không tính thành câu riêng.
+- Part cuối có thể ít hơn 25. Tổng số part được tính từ số câu thực tế sau khi sinh và deduplicate, không suy ra từ 125 answer unit checkpoint.
+- Mỗi part phải có manifest/count riêng: answer unit đầu vào, câu thô sinh ra, câu canonical sau dedup, PASS, sửa, dropped/blocked và lý do. Không qua part kế tiếp cho đến khi disposition của part hiện tại đã được ghi đủ.
+- Không ép mỗi answer unit phải có câu; có thể sinh 0 hoặc nhiều câu nếu khác proposition/intent thực sự và không trùng coverage.
+
 ## State machine
 
 ```text

@@ -89,6 +89,9 @@
 
 - [ ] Write failing tests for missing subject, broader fact than quote, incomplete list question, unresolved cross-reference and duplicate paraphrase.
 - [ ] Generate zero or more natural questions per admitted answer unit; excluded/blocked units create no question.
+- [ ] Process the admitted units in review parts of at most 25 distinct questions each. Create the part manifest only after Task 2 admission is frozen; number parts sequentially and let the final part contain fewer than 25.
+- [ ] Do not assume 125 answer units means 125 questions or five guaranteed parts. First count admitted answer units, then generate and deduplicate questions; report actual admitted units, raw questions, deduplicated questions, passed questions, and blocked/dropped questions per part.
+- [ ] A paraphrase/wording variant stays attached to its canonical question and does not count toward the 25-question part size or coverage. A question that fails validation is fixed or dropped within its part before proceeding.
 - [ ] Validate every required fact against exact visible quote and legal subject/scope.
 - [ ] Deduplicate by semantic proposition and normalized intent; paraphrase variants do not increase coverage.
 - [ ] Produce coverage by proposition, family, topic and style; do not report document-count balance as semantic coverage.
@@ -193,6 +196,7 @@
 4. Stop only at `RELEASE_CANDIDATE`, `REJECT_MODEL_CANDIDATE`, or a named `STOP_NOT_MET_*` whose required evidence cannot be produced from the repository.
 5. After each task, commit only scoped files. Leave unrelated dirty files untouched.
 6. Final report must state exact counts and denominators; “100% reviewed” must never be presented as “100% train-ready”.
+7. For Task 3, finish and record each part (maximum 25 distinct canonical questions) before starting the next; the number of parts is determined by the post-admission, post-dedup count, not estimated from the 125 answer-unit checkpoint.
 
 ## Done condition
 
