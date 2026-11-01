@@ -1,0 +1,19 @@
+{
+  "disposition": "INVALIDATED_PREPUBLICATION_DIRECTORY_SETUP",
+  "files": [
+    {
+      "bytes": 655,
+      "path": "source-authoring/manifest.json",
+      "sha256": "04ec97ac14d0ce3ff80507ce9d78e778c5a1d04f035d4aecc7d8ee74ae81bf97"
+    },
+    {
+      "bytes": 19528,
+      "path": "source-authoring/questions.jsonl",
+      "sha256": "206d5bfe7d70cbd54c251ce5c9ec820dfa9a6327ae23976dbbb7e2e86a4dc24f"
+    }
+  ],
+  "provider_calls": 0,
+  "published": false,
+  "reason": "Preflight completed through candidate assembly, but the runner had already created its authoring subdirectory and then attempted to create the same revision directory again. No lifecycle/controller/pointer artifact was published; current r7 remains unchanged. Files are retained unchanged.",
+  "revision": "merged160-r8-attempt2"
+}

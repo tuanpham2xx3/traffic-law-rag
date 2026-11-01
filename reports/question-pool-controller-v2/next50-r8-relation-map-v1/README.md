@@ -1,0 +1,43 @@
+{
+  "generated": "2026-11-02",
+  "summary": {
+    "as_of": "2026-11-02",
+    "current_controller_revision": "current-merged150-r7",
+    "decision": "STOP_NOT_MET_RELATION_CLOSURE_FOR_NEW_50",
+    "families_present_in_pinned_relations_v2": 0,
+    "families_with_exact_r7_source_unit_witness": 0,
+    "families_with_integrated_v10_component_mapping": 213,
+    "families_with_known_protected_hit": 14,
+    "gold_test_question_text_opened": false,
+    "inputs": {
+      "reports/question-pool-controller-v2/merged150-r7/exact-split-witnesses.jsonl": "bb65fb451a5cd29652fe30356b88ea85198835601783d37d2cbb928e0d3137d5",
+      "reports/question-pool-controller-v2/merged150-r7/source-group-split-assignment.json": "65ca20481854b3b516d1d6f9893f0892c750e6d77c892958d4db6f78e6a5a29d",
+      "reports/question-pool-coverage-source-inventory-v2/source-body-inventory.jsonl": "65ffdc4dece7bc2d1ce1f9689b22606b5e207fd9568310e82035061a14e64cdf",
+      "reports/question-pool-label-token-split-v72/combined-decisions-v72.jsonl": "f88cb02a56b0d4a9b0bfd3261e7f9de607e4d171e35399202ce9e802d1528928",
+      "reports/question-pool-reconciliation-v2/registry.jsonl": "58f30376655349d44ed31e41730ea18f4cf6608fd32b45f637cee08a6db0e0de",
+      "reports/question-pool-source-coverage-risk-closure-v1/source-block-ledger.jsonl": "11c3ab6fc02d6430942daeca0d806423be22c28c527212e4c3f5f9cdea2fb06a",
+      "reports/question-pool-train-v1-relation-map-v2/gold-family-mappings.json": "a6ff0110ac2f8a64276d6d793df08a8b99d6e9398bc65fd815ce73ebc1a58d9f",
+      "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/integrated-v10/components.json": "687e1c099c9bb8eaeb585922049e15a0240aefb6f88d78c953c857ae2a826266",
+      "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/integrated-v10/summary.json": "6b90b368ab037946ccc276852b1855c7d1ccaeade97fd92b9423b4906aad5433",
+      "reports/reranker-source-correction-20261027/relations-v2/family-decisions.json": "c5175bb4559cfe971e5620be5f57c9c8ff04e2139e9378c276668ec79aed1608",
+      "reports/reranker-source-correction-20261027/relations-v2/summary.json": "506a811c7e7260544762a5a3a72d4301c4dc5631487615ebf2f74cdd0de81732"
+    },
+    "integrated_v10_edges_discovery_blocked": 100,
+    "integrated_v10_edges_total": 533,
+    "integrated_v10_edges_verified_scope": 433,
+    "integrated_v10_queue_remaining": 15,
+    "integrated_v10_scans_complete": false,
+    "integrated_v10_source_internal_conflicts": 1,
+    "mapped_canonical_families": 492,
+    "next_action": "Complete full-bundle incoming/outgoing amendment scan for the 15 instruments, reconcile every linked component against the pinned Gold/validation/test and source-block registries, then issue a hash-pinned split revision. Re-evaluate old authoring rows under the new source/fact/split revisions; admit only rows passing the current controller gates. Underfill if fewer than 50 pass.",
+    "provider_calls": 0,
+    "reason": "The current relation artifacts have incomplete instrument scans and discovery blockers; 15 target instruments have missing family mapping in relations-v2. Existing source-body candidate and historical admission flags do not provide exact current split witnesses. No new TRAIN question may be admitted from these mapped families until closure and exact source-unit witnesses are established.",
+    "relation_v2_family_count": 507,
+    "relation_v2_summary_gate": "PASS_CONSERVATIVE_RELATIONS_FOR_REJUDGE",
+    "revision": "next50-r8-relation-map-v1",
+    "schema": "question-pool-next50-relation-map-summary-v1",
+    "source_body_rows_structural_only": 4769,
+    "target_instruments": 15,
+    "train_admitted": 0
+  }
+}

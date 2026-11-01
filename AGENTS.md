@@ -258,6 +258,19 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
 
 - Question-controller reporting rule (2026-11-01): never report a source/crosswalk mapping count as a passed or TRAIN-ready question count. Only the single current controller may report `train_admitted`; report `source_valid`, `gate_valid`, `train_admitted`, and `blocked` separately. Historical/invalidated artifacts are evidence only and must not contribute to current metrics. A parser/family or fact revision invalidates downstream unit/label/split witnesses until a hash-pinned derivative re-establishes them.
 
+- Relation-map audit correction (2026-11-02): keep direct Gold-family matches,
+  Gold-connected-component hits, quarantine/scope flags, and source-block ledger
+  matches as four separate counts. `quarantined_scope` and a source-block row
+  are not themselves Gold evidence. None of these counts creates an exact
+  current split witness. When an aggregate crosswalk mislabels these categories,
+  preserve and invalidate that revision, create a corrected immutable revision,
+  and recompute the gate from the exact registries before selecting questions.
+- Crosswalk field audit (2026-11-02): for every family row, verify field types
+  and reconcile source-unit IDs, chunk-content hashes, source Markdown/PDF-part
+  mapping, and inventory eligibility labels to the pinned source-body inventory.
+  Never apply `list()` to a status string; a nonempty family rollup does not
+  prove its row-level crosswalk fields are populated or correctly typed.
+
 - Use `reports/question-pool-label-token-split-v72/combined-decisions-v72.jsonl`
   as the current question controller: only rows with `decision == "train"` are
   active TRAIN questions. The reconciliation registry's historical
@@ -467,3 +480,12 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
 - Of 20 zero-TRAIN PDF parts, only LAW-TTATGTDB P1 (21 bodies) and TT-40-2025-BXD (11) currently appear in the structural train-source-review queue. Most others are protected-only or lack train-source candidates; some are split-pending. Appendix/form and relation scope remain unassessed, so do not call them eligible or unavailable conclusively.
 - The 43 unused author drafts are still drafts, mostly ND-166, and cannot fill the wave by paraphrase. Preserve per-part/instrument/article caps and the cumulative ND-166 soft stop. First semantically review source bodies and establish question-level source/split/protected/fact/token witnesses; only then publish questions. Feasibility receipt is `reports/question-pool-controller-v2/next50-r8-feasibility/`.
 - Refined against the active r7 relation groups: 63 substantive source bodies have v4 exact source-unit admission and map to one of the five active r7 TRAIN components with no overlap to current positive units; frozen quotas select 10 for further semantic review. The 43 leftover authored rows contain 32 one-fact/one-positive drafts, but only 6 fit current caps; these still need re-review, negatives and pair384. Neither 10 nor 6 are admissions. New questions outside these groups need a separate hash-pinned relation/split revision and protected-scope audit before use.
+
+
+## Durable checkpoint — next50 partial r8 (2026-11-02)
+
+- Current controller is `current-merged160-r8`: **158 TRAIN / 160 lifecycle / 815 pairs** (158 positive, 657 negative), 2 prior blocked rows. The authoritative verifier and r7/r8/relation-map-v4 output hashes pass. R8 admitted only **10 of the requested 50**; report the wave as underfilled by 40, never as a completed 50.
+- The 10 new rows each have one source-supported required fact, one positive, five distinct negatives, exact current split witnesses, protected-scope evidence and pair384. New source parts: LAW-DUONGBO-2024 (2), LAW-TTATGTDB-2024 P2 (3), ND-166-2024 (5); max pair 269/384 tokens. Source PDF page bounds were checked but images were not visually reviewed. Provider calls 0; Gold/test question text unopened; no model training or current-law certification.
+- Relation crosswalk v4 maps 492 canonical families and its hashes reconcile, but 0/4,769 structural rows have exact current r7 source-unit witnesses; 11/15 relation obligations remain blocked and the crosswalk admits 0 questions. Structural mappings or the 22-body upper bound are not question/split evidence. The remaining 40 require new source units plus relation/protected closure and exact split witnesses; do not relax 5/part, 8/instrument, 2/article caps or paraphrase/reuse passages.
+- Runner: `py -3 -X utf8 -m tools.data.run_question_pool_controller_v2_r8_partial`. Invoke as a module from repo root; direct script invocation may omit the repo root from `sys.path`. Keep all user temp files untouched. The initial two prepublication attempts are preserved with invalidation receipts; only `merged160-r8-rebuild2` published.
+- Windows PowerShell text piped into Python must set `$OutputEncoding` and console output to UTF-8; verify query bytes/text before writing hash-pinned artifacts. Keep invalid preflight outputs immutable with explicit dispositions. Do all validation before mutating the current pointer.
