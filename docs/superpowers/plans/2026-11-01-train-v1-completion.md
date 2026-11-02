@@ -291,3 +291,12 @@ Task 4 existing TRAIN base reconciliation (2026-11-01): correction to the earlie
 **Verified artifact:** `reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-question-next50-followon-train-admission-v2/`; manifest verification has 0 errors. Supporting receipts: v5 draft, combined question review, and `source-relative-question-next50-followon-negative-review-agent-v5-rejudged-combined-v2/`. Admission harness regression tests: 3 passed; tests include the max-4 facts contract and target-query negative token counting. Provider calls: 0.
 
 **Next boundary:** this requested50-question batch is admitted. Do not start model training from this checkpoint alone. Before another batch or training run, reconcile proposition/topic coverage and the independent validation/test protocol; keep Gold/heldout sealed and report this package separately from active V72 membership.
+
+## 2026-11-02 topic lineage correction
+
+Read-only audit found all 58 missing top-level topics still present in positive.topic and the frozen source. Legacy counts: traffic_rules36, road_infrastructure15, fees5, inspection2. train-package-v1 serialization omitted topic/style from the outer row; subsequent merges retained this shape. Topic completeness was not an admission gate and topic_counts summarized new rows only. Earlier claim that these58 were not classified is withdrawn. No labels/data modified. Keep legacy taxonomy until an explicit reviewed mapping derivative reconciles it with the current taxonomy. Evidence: source-relative-question-topic-lineage-audit-v1.json beside the admission packages. Provider calls0.
+
+
+## 2026-11-02 topic restoration complete
+
+Metadata-only derivative source-relative-question-train232-topics-v1 restores58 missing outer topics from positive.topic. Reviewed58 legacy query intents; preserved original labels in topic_original and per-row provenance. Existing174 topics retained except insurance alias. Legacy traffic_rules was too broad and included licensing, procedures and administration; explicit ID-level intent mapping avoids blindly merging it. Result232 rows,0 missing topics,10 buckets. Training-pairs bytes identical, source/labels/splits unchanged; provider calls0. This does not recertify semantic taxonomy for all232. Manifest verification0 errors. Next use this derivative for distribution; any comprehensive rebalance requires consistent review of all232, not just restored58.
