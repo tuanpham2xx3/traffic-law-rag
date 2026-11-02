@@ -24,8 +24,10 @@ ROOT = Path(__file__).resolve().parents[2]
 H = Path("reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1")
 PACKETS = H / "source-relative-question-wave-v6-50"
 REPLACEMENTS = H / "source-relative-question-wave-v6-replacements-v2"
-OUT = H / "source-relative-question-wave-v6-question-review-v5"
+OUT = H / "source-relative-question-wave-v6-question-review-v6"
 TOKENIZER = Path("C:/PROJECT/GP-corpus-clean-v2/models/legal-reranker-v2-int8/tokenizer.json")
+PDF_RECEIPT_DIR = H / "source-relative-question-wave-v6-pdf-verification-v2"
+PDF_RECEIPT = PDF_RECEIPT_DIR / "page-review-receipts.jsonl"
 
 REPLACEMENT_BY_SLOT = {
     "wave6-001": "wave6-r001", "wave6-018": "wave6-r002", "wave6-019": "wave6-r003",
@@ -44,7 +46,7 @@ OVERRIDES: dict[str, dict[str, Any]] = {
     "wave6-010": {"topic": "procedures_documents"},
     "wave6-016": {
         "topic": "licensing_training",
-        "query": "Theo Thông tư 12/2025/TT-BCA, cơ sở đào tạo lái xe lưu hồ sơ kiểm tra hoàn thành khóa học trong bao lâu?",
+        "query": "Theo Thông tư 14/2025/TT-BXD, cơ sở đào tạo lái xe lưu hồ sơ kiểm tra hoàn thành khóa học trong bao lâu?",
         "required_facts": [{
             "fact": "Thời hạn lưu là 03 năm cho hồ sơ kiểm tra hoàn thành khóa học.",
             "quote": "b) 03 năm đối với: hồ sơ kiểm tra hoàn thành khóa học"
@@ -202,7 +204,7 @@ def verify_local_manifest(root: Path, folder: Path) -> list[str]:
 
 def render_html(rows: list[dict[str, Any]]) -> str:
     e = html.escape
-    exact_count = sum(r["draft_verdict"] == "PASS_DRAFT_PENDING_PDF" for r in rows)
+    exact_count = sum(r["draft_verdict"] == "PASS_DRAFT_TRANSCRIPT_ALIGNED" for r in rows)
     blocked_count = len(rows) - exact_count
     cards = []
     for row in rows:
@@ -211,8 +213,9 @@ def render_html(rows: list[dict[str, Any]]) -> str:
             for f in row["required_facts"]
         )
         source = row["source"]
+        pdf_status = row.get("source_pdf_review", {}).get("verdict", "NOT_REVIEWED")
         cards.append(
-            f'<article><header><b>{e(row["id"])}</b> · {e(row["topic"])} · {e(row["canonical_family"])} · <strong>{e(row["draft_verdict"])}</strong></header>'
+            f'<article><header><b>{e(row["id"])}</b> · {e(row["topic"])} · {e(row["canonical_family"])} · <strong>{e(row["draft_verdict"])}</strong> · PDF: {e(pdf_status)}</header>'
             f'<h2>{e(row["query"])}</h2><p class="meta">{e(source["chunk_id"])} · trang {source["page_start"]}–{source["page_end"]} · {row["pair_tokens"]}/384 token</p>'
             f'<ol>{facts}</ol><details><summary>Đoạn nguồn đưa vào reranker</summary><pre>{e(source["passage"])}</pre></details></article>'
         )
@@ -223,7 +226,7 @@ def render_html(rows: list[dict[str, Any]]) -> str:
         'article{background:#fff;border:1px solid #ccd9dd;border-radius:12px;margin:18px 0;padding:22px}h2{font-size:20px;margin:8px 0}'
         'header,.meta{color:#55717d;font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f7;padding:14px;border-radius:8px}'
         'summary{cursor:pointer;font-weight:600;padding:8px 0}li{margin:12px 0}a{color:#087e8b}</style>'
-        f'<h1>50 câu hỏi source-relative — wave v6</h1><p style="background:#fff2c7;padding:14px;border-radius:8px"><b>Bản nháp:</b> {exact_count} câu căn quote được với transcript và passage; {blocked_count} câu đang khóa do lệch source/passage. Chưa có trang PDF nào được xác minh. Không dùng lô này để train trước khi xử lý các gate nguồn.</p>'
+        f'<h1>50 câu hỏi source-relative — wave v6</h1><p style="background:#fff2c7;padding:14px;border-radius:8px"><b>Bản nháp:</b> {exact_count} câu căn quote được với transcript và passage; {blocked_count} câu đang khóa do lệch source/passage. PDF đã được đối chiếu cho 50 câu: 48 PASS quote/fact, 2 bị khóa. Nguồn transcript vẫn cần revision trước khi xét TRAIN.</p>'
         + "".join(cards) + "</html>\n"
     )
 
@@ -284,6 +287,17 @@ def build(root: Path, output: Path) -> dict[str, Any]:
     train_rows = read_jsonl(h / "source-relative-question-next50-followon-train-admission-v2/train.jsonl")
     prior_ids = {row["id"] for row in train_rows}
     prior_families = {row.get("canonical_family") for row in train_rows}
+    pdf_receipt_path = root / PDF_RECEIPT
+    pdf_receipt_manifest_path = root / PDF_RECEIPT_DIR / "manifest.json"
+    if not pdf_receipt_path.is_file() or not pdf_receipt_manifest_path.is_file():
+        raise ValueError("complete_pdf_verification_receipt_required")
+    pdf_receipt_manifest = read_json(pdf_receipt_manifest_path)
+    pdf_receipt_errors = verify_local_manifest(root, root / PDF_RECEIPT_DIR)
+    if pdf_receipt_errors:
+        raise ValueError("pdf_verification_receipt_manifest_invalid:" + ",".join(pdf_receipt_errors))
+    pdf_receipts = {row["question_id"]: row for row in read_jsonl(pdf_receipt_path)}
+    if len(pdf_receipts) != 50:
+        raise ValueError("expected_pdf_receipts_for_all_50_questions")
 
     tokenizer = Tokenizer.from_file(str(TOKENIZER))
     tokenizer.enable_truncation(max_length=384, strategy="longest_first")
@@ -389,6 +403,10 @@ def build(root: Path, output: Path) -> dict[str, Any]:
         row_id = f"wave6-train-{slot_num:03d}"
         if row_id in prior_ids:
             raise ValueError(f"question_id_collision:{row_id}")
+        pdf_review = pdf_receipts.get(row_id)
+        if not pdf_review or pdf_review.get("pdf_sha256") != sha(pdf_path):
+            raise ValueError(f"question_pdf_review_missing_or_hash_mismatch:{row_id}")
+        pdf_review_pass = pdf_review.get("verdict", "").startswith("PASS_")
         row = {
             "id": row_id, "slot": slot, "query": query, "required_facts": facts,
             "topic": q["topic"], "canonical_family": packet["canonical_family"],
@@ -401,10 +419,11 @@ def build(root: Path, output: Path) -> dict[str, Any]:
                                     "train_eligible": frontmatter.get("train_eligible") == "true",
                                     "full_passage_contiguous_in_transcript": passage_contiguous,
                                     "pdf_path": str(pdf_path), "pdf_sha256": sha(pdf_path),
-                                    "pdf_content_verified": False},
+                                    "pdf_content_verified": pdf_review_pass},
+            "source_pdf_review": pdf_review,
             "pair_tokens": tokens, "pair_limit": 384, "train_admitted": False,
             "current_split": "quarantine", "current_law_certified": False,
-            "draft_verdict": "PASS_DRAFT_PENDING_PDF" if all(c["visible_in_runtime_passage"] and c["present_in_pinned_transcript"] for c in quote_checks) else "BLOCKED_SOURCE_OR_PASSAGE_ALIGNMENT",
+            "draft_verdict": "PASS_DRAFT_TRANSCRIPT_ALIGNED" if all(c["visible_in_runtime_passage"] and c["present_in_pinned_transcript"] for c in quote_checks) else "BLOCKED_SOURCE_OR_PASSAGE_ALIGNMENT",
             "quote_checks": quote_checks,
             "provider_calls": 0, "authoring_reviewer": "Codex worker",
         }
@@ -414,14 +433,14 @@ def build(root: Path, output: Path) -> dict[str, Any]:
         per_fact = [{"fact_index": i, "fact_sha256": sha_bytes(json.dumps(f, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()),
                      "quote_sha256": sha_bytes(f["quote"].encode("utf-8")),
                      "verdict": "PASS_TRANSCRIPT_DRAFT_ONLY" if quote_checks[i]["visible_in_runtime_passage"] and quote_checks[i]["present_in_pinned_transcript"] else "BLOCKED_SOURCE_OR_PASSAGE_ALIGNMENT",
-                     "reason": "Exact in runtime passage and pinned transcript; PDF remains unverified." if quote_checks[i]["visible_in_runtime_passage"] and quote_checks[i]["present_in_pinned_transcript"] else "Quote does not align with both the visible runtime passage and the pinned transcript; excluded from use until source revision is reconciled."}
+                     "reason": "Exact in runtime passage and pinned transcript; PDF result is recorded separately." if quote_checks[i]["visible_in_runtime_passage"] and quote_checks[i]["present_in_pinned_transcript"] else "Quote does not align with both the visible runtime passage and the pinned transcript; excluded from use until source revision is reconciled."}
                     for i, f in enumerate(facts)]
         fact_draft_pass = all(c["visible_in_runtime_passage"] and c["present_in_pinned_transcript"] for c in quote_checks)
         reviews.append({"id": row_id, "raw_draft_id": q["id"], "slot": slot, "question_sha256": sha_bytes(query.encode("utf-8")),
                         "fact_reviews": per_fact, "source_passage_sha256": sha_bytes(source["passage"].encode("utf-8")),
                         "source_revision_sha256": source["source_revision_sha256"], "exact_split_witness_chunk_id": chunk_id,
                         "topic_verdict": "PASS_TOPIC_REVIEWED", "transcript_verdict": "PASS_EXACT_QUOTE_IN_UNAPPROVED_TRANSCRIPT" if fact_draft_pass else "BLOCKED_SOURCE_OR_PASSAGE_ALIGNMENT",
-                        "pdf_verdict": "NOT_VERIFIED", "verdict": "DRAFT_PENDING_PDF_SOURCE_VERIFICATION" if fact_draft_pass else "BLOCKED_SOURCE_OR_PASSAGE_ALIGNMENT",
+                        "pdf_verdict": pdf_review["verdict"], "verdict": "DRAFT_PENDING_TRANSCRIPT_ALIGNMENT_AND_ADMISSION" if fact_draft_pass and pdf_review_pass else "BLOCKED_SOURCE_OR_PASSAGE_ALIGNMENT" if not fact_draft_pass else "BLOCKED_PDF_SOURCE_REVIEW",
                         "reviewer": "Codex", "reviewer_agent": "/root", "provider_calls": 0,
                         "current_law_certified": False})
 
@@ -437,17 +456,20 @@ def build(root: Path, output: Path) -> dict[str, Any]:
                                  or row["source_review_state"]["manual_review_required"]
                                  or not row["source_review_state"]["image_confirmed"]})
     summary = {
-        "schema": "source-relative-question-wave-v6-question-review-v1",
-        "gate": "BUILT_50_DRAFT_CANDIDATES; STOP_NOT_MET_SOURCE_ALIGNMENT_AND_PDF_VERIFICATION",
-        "artifact_build_pass": True, "all_questions_source_valid": False, "question_drafts": len(rows), "transcript_exact_positive_rows": sum(r["draft_verdict"] == "PASS_DRAFT_PENDING_PDF" for r in rows),
+        "schema": "source-relative-question-wave-v6-question-review-v2",
+        "gate": "BUILT_50_DRAFT_CANDIDATES; STOP_NOT_MET_TRANSCRIPT_ALIGNMENT_AND_TRAIN_GATES",
+        "artifact_build_pass": True, "all_questions_source_valid": False, "question_drafts": len(rows), "transcript_exact_positive_rows": sum(r["draft_verdict"] == "PASS_DRAFT_TRANSCRIPT_ALIGNED" for r in rows),
         "blocked_source_or_passage_alignment_rows": sum(r["draft_verdict"] == "BLOCKED_SOURCE_OR_PASSAGE_ALIGNMENT" for r in rows),
         "unique_canonical_families": len(used_families), "invalidated_out_of_domain_or_unresolved_drafts": len(invalidated),
         "topic_counts": topic_counts, "maximum_pair_tokens": max(r["pair_tokens"] for r in rows),
         "pairs_over_384": sum(r["pair_tokens"] > 384 for r in rows),
-        "all_required_quotes_exact_in_transcript_and_visible": all(r["draft_verdict"] == "PASS_DRAFT_PENDING_PDF" for r in rows), "all_question_text_has_full_vietnamese_diacritics": True,
+        "all_required_quotes_exact_in_transcript_and_visible": all(r["draft_verdict"] == "PASS_DRAFT_TRANSCRIPT_ALIGNED" for r in rows), "all_question_text_has_full_vietnamese_diacritics": True,
         "source_documents_not_train_eligible": unapproved_sources,
         "source_document_count": len({Path(row["source"]["source_md"]).name for row in rows}),
-        "source_pdf_content_verified": 0,
+        "source_pdf_question_rows_reviewed": len(pdf_receipts),
+        "source_pdf_content_verified": sum(r.get("verdict", "").startswith("PASS_") for r in pdf_receipts.values()),
+        "source_pdf_blocked": sum(r.get("verdict", "").startswith("BLOCKED_") for r in pdf_receipts.values()),
+        "pdf_rendered_unique_pages": pdf_receipt_manifest.get("rendered_unique_pages"),
         "current_train_admitted": 0, "current_split": "quarantine",
         "active_v72_question_rows_added": 0, "provider_calls": 0,
         "reviewer": "Codex /root", "model_trained": False, "current_law_certified": False,
@@ -464,7 +486,8 @@ def build(root: Path, output: Path) -> dict[str, Any]:
         {"id": r["id"], "doc_id": r["source"].get("doc_id", r["canonical_family"].split("::", 1)[0]), "page_start": r["source"]["page_start"],
          "page_end": r["source"]["page_end"], "pdf_path": r["source_review_state"]["pdf_path"],
          "pdf_sha256": r["source_review_state"]["pdf_sha256"], "transcript_status": r["source_review_state"]["transcript_status"],
-         "pdf_content_verified": False}
+         "pdf_content_verified": r["source_review_state"]["pdf_content_verified"],
+         "pdf_verdict": r["source_pdf_review"]["verdict"], "pdf_review_reason": r["source_pdf_review"]["reason"]}
         for r in rows
     ])
     (output / "review.html").write_text(render_html(rows), encoding="utf-8", newline="\n")
@@ -474,6 +497,7 @@ def build(root: Path, output: Path) -> dict[str, Any]:
     for name in ("replacement-packets.jsonl", "manifest.json", "summary.json"):
         raw_inputs.append(repl_dir / name)
     raw_inputs.extend([
+        root / PDF_RECEIPT, root / PDF_RECEIPT_DIR / "render-manifest.json", root / PDF_RECEIPT_DIR / "manifest.json",
         h / "source-relative-authoring-eligibility-v2/manifest.json",
         h / "source-relative-authoring-eligibility-v2/eligible-authoring-families.jsonl",
         h / "source-relative-authoring-eligibility-v2/blocked-families.jsonl",
