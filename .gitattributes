@@ -69,3 +69,8 @@ reports/unified37-question-source-unit-proposals-*/** -text whitespace=cr-at-eol
 reports/unified37-question-unit-rejudge-*/** -text whitespace=cr-at-eol
 reports/unified37-question-lineage-audit-*/** -text whitespace=cr-at-eol
 reports/unified37-nd156-appendix-family-*/** -text whitespace=cr-at-eol
+
+# Source-relative next50 receipts pin the exact implementation bytes.
+tools/data/revise_source_relative_next50_followon_v5.py -text !eol whitespace=cr-at-eol
+tools/data/admit_source_relative_next50_followon_v2.py -text !eol whitespace=cr-at-eol
+tools/data/combine_source_relative_next50_followon_v5_negative_receipts.py -text !eol whitespace=cr-at-eol

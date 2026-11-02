@@ -1,0 +1,31 @@
+{
+  "schema": "source-relative-question-next50-followon-review-agent-v5-delta",
+  "reviewer": "/root/next50_replacement_candidates",
+  "source_draft": "source-relative-question-next50-followon-draft-v5/questions.jsonl",
+  "source_draft_sha256": "f6723a71bd540d0448d493b713572091d22705c942e7bcae863a78908699b7ea",
+  "parent_draft": "source-relative-question-next50-followon-draft-v4/questions.jsonl",
+  "parent_draft_sha256": "fe0e7dc01be9fec89c995cb46bf02994885e0c10333bcb2483dd08dbe677e970",
+  "changed_ids_verified_exactly_against_v4": [
+    "next50-086"
+  ],
+  "review_rows": 1,
+  "verdict_counts": {
+    "PASS": 1
+  },
+  "required_fact_units": 4,
+  "requested_aspects_covered": 4,
+  "visible_quote_count": 4,
+  "source_hash_accepted_exact_literal_chunk_pass": 1,
+  "split_witness_pass": 1,
+  "pair384_tokens": 269,
+  "pair384_pass": true,
+  "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+  "prior_train_family_overlap": 0,
+  "provider_calls": 0,
+  "train_admitted": false,
+  "current_law_certified": false,
+  "limitations": [
+    "This delta review only rejudges next50-086; all unchanged rows retain their existing version-specific review status.",
+    "PASS is not TRAIN admission or a current-law certification."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "source-relative-question-next50-followon-negative-v5-delta-v1",
+  "gate": "PASS_ZERO_SUPPORT_FOR_V5_GROUPED_FACTS",
+  "query_id": "next50-086",
+  "v5_question_revision": "source-relative-question-next50-followon-draft-v5",
+  "target_fact_count": 4,
+  "negative_candidates": 2,
+  "negative_candidate_ids": [
+    "next50-062",
+    "next50-094"
+  ],
+  "zero_support_verdicts": 2,
+  "partial_support_verdicts": 0,
+  "replacement_candidates_needed": 0,
+  "pair384_max_tokens": 107,
+  "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+  "provider_calls": 0,
+  "train_admitted": false,
+  "current_law_certified": false,
+  "reviewer": "Codex subagent /root/next50_negative_review",
+  "limitations": [
+    "These are the two existing cross-topic/easy candidates, not mined hard negatives.",
+    "No TRAIN admission is implied."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "source-relative-next50-followon-negative-rejudgment-v5-combined-v2",
+  "gate": "PASS_NEGATIVE_REJUDGMENT_AND_EXACT_ROW_BINDING",
+  "queries": 50,
+  "negative_rows": 100,
+  "zero_support_pairs": 100,
+  "fact_decisions": 186,
+  "corrupted_legacy_rationales_invalidated": 178,
+  "rejudged_rows": 100,
+  "topic_distribution_certified": false,
+  "provider_calls": 0,
+  "train_admitted": false,
+  "current_law_certified": false,
+  "limitations": [
+    "Cross-question negatives are manually checked but easy, not mined from production retrieval.",
+    "Historical malformed negative reasons remain preserved and are not used for these verdicts."
+  ],
+  "codex_rationale_overlay": [
+    "next50-086/next50-062 fact index 1 was clarified in this derivative; original delta is immutable."
+  ]
+}

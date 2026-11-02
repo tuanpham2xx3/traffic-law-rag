@@ -1,0 +1,90 @@
+{
+  "schema": "source-relative-next50-followon-negative-rejudge-v5-b",
+  "source_negative_review": "source-relative-question-next50-followon-negative-review-agent-v5-combined-v1/negative-reviews-v5.jsonl",
+  "source_negative_review_sha256": "18726e5dedb701e35c97a349afb8a163477027c67dec44335e4c9df802b8caf1",
+  "target_scope": "next50-076..next50-100 excluding next50-086 (separate v5 delta)",
+  "target_queries": 24,
+  "reviewed_pairs": 48,
+  "old_verdicts_or_rationales_inherited": 0,
+  "old_rationale_rows_with_question_mark_corruption": 48,
+  "verdict_counts": {
+    "VERIFIED_ZERO_FACT_NEGATIVE": 48
+  },
+  "fact_support_counts": {
+    "none": 102
+  },
+  "target_exact_hash_source_split_pass": 48,
+  "candidate_exact_hash_source_split_pass": 48,
+  "pair384_visible_count": 48,
+  "pair384_max_tokens": 251,
+  "tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+  "unique_candidate_passage_hashes": 29,
+  "duplicate_passage_hashes": {
+    "0ea7bdaf94d0aaae3899417a064a95084e953641c14659a56fc76eb04b11dd34": [
+      "next50-090",
+      "next50-090"
+    ],
+    "baf7a89899a1ad71f15764ccc9d3c9d1428ec96e05e422c6ab15f66a75ade8bc": [
+      "next50-095",
+      "next50-095"
+    ],
+    "8ed4c9f70d397928f297f8d0d557ddf99575f521c43748c394b73df72b68d540": [
+      "next50-064",
+      "next50-064",
+      "next50-064"
+    ],
+    "335ad741e68de2d05e0d35ed7af9e2a384af3cbc18c818a1021826582abd7b74": [
+      "next50-071",
+      "next50-071"
+    ],
+    "cb378a9451bfcfeb31c3816111eefeebb156a624151d25a164bdfd8c708385e9": [
+      "next50-057",
+      "next50-057"
+    ],
+    "12a3dd676c2382dd37c6546266ae3f2a73d97fbdc1ab380f295a405129ca98c7": [
+      "next50-089",
+      "next50-089",
+      "next50-089"
+    ],
+    "827c3b7a62c087cd4c2a2d3b844f341cec79ec15aaa18fb1221162d023096960": [
+      "next50-096",
+      "next50-096",
+      "next50-096"
+    ],
+    "fd8f3853b3be63b44d11ac2f55b6181f74614c269598f8ae6c1e21e28f1d0284": [
+      "next50-068",
+      "next50-068",
+      "next50-068"
+    ],
+    "2d7e802dea6de90f1414097e471fb1b4425d08f4c09c2aade62dc129fac9dba4": [
+      "next50-084",
+      "next50-084"
+    ],
+    "989b65fc77aa07d87aae6aba5afc9386488e36297713f43e57d0298bdd28a439": [
+      "next50-058",
+      "next50-058",
+      "next50-058"
+    ],
+    "e6ea990f9e36f728f7e4b3361401df6f37464439aec69af1b579a7fc918ccf88": [
+      "next50-073",
+      "next50-073",
+      "next50-073"
+    ],
+    "ccd771d52fb4b26725026f5a5682367812bb06205d2ac11b8cfaf29156b4fddc": [
+      "next50-067",
+      "next50-067"
+    ],
+    "fd3816d02deb597b6d4a1d266b43a41adbf8301fe9263a2f0c6482eaf7a01a72": [
+      "next50-085",
+      "next50-085"
+    ]
+  },
+  "provider_calls": 0,
+  "train_admitted": false,
+  "current_law_certified": false,
+  "limitations": [
+    "This receipt rejudges only 48 assigned pairs (24 queries); two pairs for next50-086 are excluded for separate v5 delta handling.",
+    "PASS zero-support labels do not imply candidate TRAIN admission; all quarantine witnesses are preserved as evidence.",
+    "These are cross-question negatives, not production-retriever mined hard negatives."
+  ]
+}
