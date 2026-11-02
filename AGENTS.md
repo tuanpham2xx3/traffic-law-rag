@@ -396,3 +396,8 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
 - The previous checkpoint statement that admission was 0/50 and negative review incomplete was true before this revision and is superseded by v2; preserve earlier V1 artifacts.
 
 - Follow-on v5 admission (2026-11-02): run the shared question validator before reviews and enforce 1–4 required facts per item; revise and re-review rows outside that contract. Compute every negative pair using the target query with the candidate passage, never the candidate question's own query. A PASS boolean is insufficient when per-fact rationales are corrupted: inspect persisted UTF-8 reasons, invalidate malformed receipts, and rejudge against exact facts and passage. Dataset admission is not model training. Keep V72 membership and current-law certification separate.
+
+
+## Vietnamese question diacritics (2026-11-02)
+
+- If a TRAIN question contains Vietnamese text without diacritics or informal unaccented spellings such as `ko`, correct it in a new hash-pinned derivative. Preserve the source edition and review artifacts. Update the query consistently in the question row, positive/negative candidate metadata, training pairs, and review UI; recompute query hashes and pair token/visibility checks with the pinned tokenizer. Record the original and revised query, reviewer and rationale. Do not silently normalize ambiguous legal identifiers, numbers, point/clause labels, negation, or scope. For the current 232-question package, Codex reviewed and corrected 11 queries; provider calls were 0. The corrected v2 derivative is not a new TRAIN admission or model-training result.
