@@ -4,6 +4,14 @@
 
 Build a source-relative TRAIN pool through exact source, bounded-unit, semantic-label, runtime-token, split-witness, and protected-scope gates. Keep Gold/validation/test isolated. TRAIN admission does not certify current legal validity, whole-corpus coverage, or model-training completion.
 
+## Post-r8 capacity reconciliation (2026-11-02)
+
+- Re-ran the authoritative verifier from the current pointer: **PASS**, 158 TRAIN / 160 lifecycle / 815 pairs; 2 blocked rows remain.
+- The r8 active-group source-review queue had 10 exact source units; all 10 are used by r8 and 0 remain. The 34 source-authored draft IDs left after accounting for r7 and r8 all map to ND-166-2024; r8 already consumed this wave's 5-question PDF-part cap for ND-166. They cannot fill this wave.
+- Relation expansion remains at **0/4,769 exact source-unit witnesses**, with **11/15 scoped obligations blocked** and zero admissions. The 492 family mappings and 22-body structural estimate are not admission evidence.
+- Receipt: `reports/question-pool-controller-v2/next50-r9-capacity/capacity.md` and `capacity.json`; its manifest records hashes of the current pointer and audited inputs. No questions were authored/admitted, provider calls were 0, and Gold/test question text stayed unopened.
+- **Current decision: `STOP_NOT_MET_FOR_50_NO_ADDITIONAL_CURRENT_SPLIT_SOURCE`.** Do not mark the next 50 complete. Resolve source/relation/protected-scope closure, then recalculate quotas and continue with newly witnessed sources.
+
 ## Latest checkpoint: merged160-r8 — partial next-50 wave (2026-11-02)
 
 - The r7 source and controller artifacts remain immutable. Current pointer is `reports/question-pool-controller-v2/current-controller.json` -> `current-merged160-r8`; authoritative verifier returns PASS with **158 TRAIN / 160 lifecycle rows / 815 pairs** (158 positive, 657 negative), 2 prior blocked rows, maximum pair **269/384 tokens**.
@@ -12,7 +20,7 @@ Build a source-relative TRAIN pool through exact source, bounded-unit, semantic-
 - The 10 questions are fresh single-fact derivatives linked to old draft IDs and hashes; old multi-fact verdicts were not reused. Review file: `reports/question-pool-controller-v2/merged160-r8-rebuild2/review.html`; lifecycle/manifest and authoring packet are in that directory. Runner: `py -3 -X utf8 -m tools.data.run_question_pool_controller_v2_r8_partial`.
 - The initial r8 build attempts remain preserved with `INVALIDATED_*` dispositions under `merged160-r8/` and `merged160-r8-rebuild1/`; neither changed the current pointer. The successful immutable prepublication revision is `merged160-r8-rebuild2/`.
 - The separate relation crosswalk v4 is structurally hash-verified, but has **0 exact r7 witnesses among 4,769 structural rows**, 11 of 15 scoped relation obligations still blocked, and 0 admissions. Do not treat its 492 family mappings or 22-body structural upper bound as questions or split evidence. The 22-body estimate also predates semantic/source/split admission and is not sufficient to fill the remaining 40.
-- Next locked action: expand the eligible source-unit inventory beyond the current 10 while resolving source/relation/protected-scope and exact split witnesses. Recompute remaining wave quotas against the 10 already admitted and all current positives; only then author/review more rows. If a full 50 cannot be supported under the frozen caps, retain the explicit underfill instead of reusing source units, paraphrasing for coverage, or relaxing gates.
+- Next locked action: resolve the 11 blocked source/relation obligations in a new hash-pinned revision, rebuild relation components and protected Gold/validation/test impact, then issue exact source-level split witnesses. Recompute quotas and review new answer units only after those gates pass. If fewer than 40 additional questions are supportable, preserve the underfill; do not reuse source units, paraphrase for coverage, or relax caps.
 
 ## Previous checkpoint: merged150-r7
 
@@ -66,12 +74,11 @@ Build a source-relative TRAIN pool through exact source, bounded-unit, semantic-
 
 ## Next work
 
-1. Before authoring the next questions, classify the 20 zero-count PDF parts by road-law substance, appendix/form status, relation/protected status, and exact TRAIN split eligibility. Then inventory distinct propositions and source witnesses. Do not use question count or chunk count as semantic coverage.
-2. The current source-authored pool contains only 93 drafts; r7 used 50. Check the remaining candidates for source-unit uniqueness, document balance, Gold/heldout overlap, and exact split witnesses. If fewer than 52 additional eligible propositions remain, author new questions from other admitted source groups rather than paraphrasing or reusing the same passages.
-3. Keep the 200–250 TRAIN count as a working target, not a quota. There are 52 more admissions to reach 200; add only independently supported propositions. Apply `document-coverage-r2` caps and prioritize eligible zero/low-count PDF parts before any additional ND-166 admissions.
-4. Preserve source-group isolation. Do not use Gold/test text or move an amendment-connected component between splits. Maintain at least two verified negatives per question; five is the current batch target, not a reason to label partial evidence negative.
+1. Resolve the 11 blocked obligations recorded in `next50-r8-relation-map-v4/summary.json` and `reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/final-acceptance-v13/queue-dispositions.json` from pinned source evidence. An incomplete local scan, an LLM verdict, or a family mapping alone cannot close an obligation.
+2. Rebuild relation components and protected-scope impact as a new immutable revision. Reconcile source blocks, Gold, validation and test without opening protected question text; issue exact source-unit split witnesses only after the component is safe.
+3. Recalculate question quotas after new split witnesses. Review distinct propositions and source text, preserve partial labels, require at least two verified negatives (five is the wave target), and enforce runtime pair384. Underfill if fewer than 40 further questions pass.
+4. Keep the 200–250 TRAIN count as a working target, not a quota. Current 158 TRAIN does not make the pool train-ready. After coverage and source gates, run independent validation/test, baseline/learning curve, export parity, and resource checks.
 5. Keep the two r6 blockers separate. For `unified37-b02-b-006`, prepare a hash-pinned question-scoped source-unit revision without mutating the Silver ledger. For `unified37-b02-a-031`, correct the Appendix I family mapping and rejudge with a new exact witness; never reuse the Article 29 witness.
-6. After TRAIN coverage is stable, run separate train-readiness gates: independent validation/test, baseline/learning curve, export parity, and resource checks. Do not call the current pool train-ready or claim a trained model.
 
 ## Target and split policy
 

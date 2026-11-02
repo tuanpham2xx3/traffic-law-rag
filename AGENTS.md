@@ -489,3 +489,10 @@ ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết đ
 - Relation crosswalk v4 maps 492 canonical families and its hashes reconcile, but 0/4,769 structural rows have exact current r7 source-unit witnesses; 11/15 relation obligations remain blocked and the crosswalk admits 0 questions. Structural mappings or the 22-body upper bound are not question/split evidence. The remaining 40 require new source units plus relation/protected closure and exact split witnesses; do not relax 5/part, 8/instrument, 2/article caps or paraphrase/reuse passages.
 - Runner: `py -3 -X utf8 -m tools.data.run_question_pool_controller_v2_r8_partial`. Invoke as a module from repo root; direct script invocation may omit the repo root from `sys.path`. Keep all user temp files untouched. The initial two prepublication attempts are preserved with invalidation receipts; only `merged160-r8-rebuild2` published.
 - Windows PowerShell text piped into Python must set `$OutputEncoding` and console output to UTF-8; verify query bytes/text before writing hash-pinned artifacts. Keep invalid preflight outputs immutable with explicit dispositions. Do all validation before mutating the current pointer.
+
+## Durable checkpoint — post-r8 capacity reconciliation (2026-11-02)
+
+- Current pointer is `current-merged160-r8`; read-only verifier PASS: 158 TRAIN / 160 lifecycle / 815 pairs; 2 blocked rows.
+- The 10-row active-group source-review queue is fully consumed by r8. The 34 remaining source-authored draft IDs after accounting for r7 and r8 all map to ND-166-2024, whose 5-per-PDF-part cap for this wave is already full. Do not add these drafts to the same wave.
+- Relation expansion still has 0/4,769 exact source-unit split witnesses and 11/15 scoped obligations blocked. No additional admission is supported. Receipt: `reports/question-pool-controller-v2/next50-r9-capacity/`.
+- Next locked action: resolve the remaining source/relation/protected-scope obligations in a new pinned revision, then rebuild components and exact split witnesses before more authoring. Keep caps and Gold/test isolation; underfill rather than reuse or paraphrase. Provider calls remain 0 for this pool.
