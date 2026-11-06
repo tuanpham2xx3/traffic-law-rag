@@ -1,403 +1,150 @@
-## graphify
-
-- Khi audit thấy dòng dẫn chiếu như “Điều42, Điều43…” bị nhận thành heading, phải kiểm canonical article/source-group/split và các mẫu đã dùng chunk đó; không chỉ sửa nhãn câu mới. Không khẳng định lỗi OCR nội dung nếu lỗi được xác minh là cấu trúc parser. Giữ edition cũ bất biến, tạo mapping/revision mới và rejudge dữ liệu ảnh hưởng trước khi bỏ khóa nguồn. Thiếu group không tự chứng minh heldout leakage: phải đối chiếu cả Gold-blocked registry.
-- Khi sửa nguồn làm một mẫu chuyển về family Gold/heldout, phải loại mẫu đó khỏi TRAIN dù quote vẫn đúng hoặc có thể tách nhiều positive. Bằng chứng xung đột family trong dataset không tự chứng minh model production đã được train bằng mẫu đó; phải kiểm lineage training riêng trước khi kết luận contamination của model. Không tái sử dụng tên/nhãn Điều cũ để giữ eligibility.
-
-## Ghi nhớ trao đổi và thông báo sớm
-
-- Question batch next50 (2026-11-01): packet phải kiểm cả schema `required_fact` dạng đơn và `required_facts` dạng danh sách; thiếu facts là lỗi packet, không phải câu không có yêu cầu. Dừng gán nhãn và tạo revision packet mới. Negative thiếu một phần danh sách/điều kiện vẫn là partial nếu hỗ trợ bất kỳ thành phần đáp án nào. Kiểm chỉ số fact 0-based và dedup nội dung passage, không chỉ chunk ID; đoạn cùng nội dung khác số mục chỉ tính một negative. Giữ raw/review cũ và ghi rõ mọi chuẩn hóa trong derivative.
-- Question batch next50 source gate (2026-11-01): candidate pool admission booleans không thay exact split witness row. Khi witness thiếu hoặc không khớp, không cho vào positive/negative dù `exact_split_admission.train_admitted` báo true. Chọn lại từ ứng viên đã có review `none`, pin chính xác source/split/hash, giữ lần assemble sai dưới disposition `INVALIDATED_DO_NOT_USE`; không ghi đè hoặc giữ nhãn PASS.
-
-- Review amendment closure (2026-10-29): người dùng chỉ muốn duyệt các risk cao.
-  Agent tự xử lý các mục thấp/trung bình bằng Gemini/9router và kiểm chứng nguồn;
-  không đẩy toàn bộ warning vào hàng chờ thủ công. Mâu thuẫn số liệu, phạm vi,
-  dẫn chiếu/hiệu lực hoặc bảng không xác minh được phải giữ blocked và gom riêng.
-  Chấp thuận review không biến mâu thuẫn nguồn thành một sửa luật được xác minh.
-- HTML nghiệm thu phải có ba phần OCR, TVPL và PDF gốc nhúng ngay trong mục.
-  Không gắn nhãn điều khoản sửa đổi hay text trích PDF là TVPL/OCR nếu không
-  đúng nguồn. Thiếu TVPL hoặc chưa căn chỉnh thì ghi rõ; vị trí PDF ứng viên
-  không được gọi là trang điều khoản đã xác minh. Giữ lựa chọn duyệt qua bản UI mới.
-- UI đối chiếu chỉ hiện trích đoạn khác nội dung, tô phần khác; toàn đoạn thu gọn.
-  Khác xuống dòng/whitespace/hoá-hóa/ngoặc kép trang trí không phải lỗi nội dung.
-  Cảnh báo logic dẫn chiếu trong nguồn phải tách rõ khỏi chênh lệch OCR–TVPL.
-  Chưa căn chỉnh cùng phạm vi thì ghi chưa so sánh, không coi toàn đoạn là lỗi.
-- Người dùng chốt: agent tự quyết lỗi chữ cơ bản có ngữ cảnh rõ; d/đ trong
-  ký hiệu điểm/khoản phải giữ nguyên cặp đối chiếu cho người dùng kiểm thủ công.
-  Không dùng sửa chính tả chung để đổi ký hiệu dẫn chiếu, số, đơn vị, phủ định.
-- Cập nhật phạm vi nghiệm thu: chỉ đưa d/đ trong ký hiệu pháp lý cho người dùng
-  ở một trang riêng. Agent tự duyệt/ghi disposition toàn bộ mục còn lại, kể cả
-  giữ nguyên và khóa khi chưa đủ chứng cứ; không chuyển chúng lại thành việc
-  người dùng phải duyệt. Giữ khóa không đồng nghĩa dữ liệu đã được sửa/clean.
-- Người dùng đã chốt điểm d tại NĐ151 Điều12 khoản8 và duyệt pass toàn bộ phụ
-  lục trong lượt nghiệm thu này. Không hỏi/đưa lại hàng chờ đó. Lưu approval
-  nguồn user, tách khỏi chứng nhận fidelity bằng máy hay hiệu lực pháp luật;
-  agent tiếp tục chịu trách nhiệm các quyết định khác và downstream provenance.
-
-- TVPL browser: người dùng yêu cầu giữ profile cố định để tự đăng nhập/xác minh.
-  Dùng profile dự án ngoài repo tại LOCALAPPDATA/GP/tvpl-browser-profile-v1;
-  không tự đóng cửa sổ đang chờ đăng nhập, không tạo profile tạm thay phiên đã
-  xác minh, không đưa cookies/token/profile vào Git hoặc báo cáo.
-
-- TVPL HTML→text: không dùng `BeautifulSoup.get_text()` với separator trên toàn
-  cây DOM vì separator sẽ bị chèn giữa các text node nội tuyến và làm vỡ từ
-  tiếng Việt. Chọn đúng legal body trước, rồi serialize block-aware: nối text
-  node nội tuyến, chỉ ngắt ở phần tử khối và giữ ranh giới hàng/cột bảng. Luôn
-  giữ raw HTML/hash, tạo revision mới, và kiểm toàn corpus rằng ngoài whitespace
-  cùng ký hiệu cột do serializer thêm thì nội dung không đổi.
-- TVPL OCR cross-check: người dùng chấp nhận dùng text TVPL làm căn cứ đối
-  chiếu và đề xuất sửa OCR. Ghi rõ nguồn TVPL và edition; không bắt mọi sửa
-  chính tả phải có thêm official quote. Khác biệt edition/số liệu/điều khoản,
-  bảng chưa rõ vẫn cần xác minh; việc này không tự chứng nhận hiệu lực hiện hành.
-- Khi xuất diff OCR–TVPL, tự lọc khác biệt hình thức như hoá/hóa, khoảng trắng
-  tách chữ và dấu chấm/ngoặc kép trang trí. Giữ raw diff để truy vết; không đẩy
-  chúng vào hàng chờ người dùng. Không lọc thay đổi số, toán tử, đơn vị hoặc
-  từ phủ định bằng cách xóa hết dấu/khoảng trắng một cách mù quáng.
-- Quyết định nguồn NĐ236 (2026-10-30): khi PDF chính thức và snapshot TVPL
-  cùng ghi một dẫn chiếu thì giữ nguyên đúng văn bản, không tự sửa theo suy
-  luận về chủ đề điều khoản. Nghi vấn nội tại không được một mình khóa nguồn
-  hoặc bị gọi là lỗi OCR; vẫn phải tách riêng việc xác minh hiệu lực hiện hành.
-
-- OCR intake: người dùng yêu cầu loại hết ký tự rác và kiểm lỗi Điều/khoản/số liệu/bảng trước khi giao HTML đối chiếu PDF–text để duyệt. Không xóa nội dung pháp luật chỉ để hết warning; trang chưa xác minh phải giữ blocked. Không gọi bản OCR thô là sạch 100%, và không ghi model review vào frontmatter nếu chưa thực sự review. Chỉ promote edition sau duyệt thủ công theo yêu cầu này.
-- Trang OCR/draft rỗng phải đối chiếu ảnh PDF trước khi ghi là trang trắng; đặc biệt kiểm chữ xoay ngang, trang bìa phụ lục và bảng. Verdict clean hoặc thao tác xóa toàn trang của model không chứng minh nguồn không có nội dung. Ghi disposition nguồn/hash/trang thật, khôi phục nội dung mất bằng revision mới.
-- Tải PDF từ Công báo: HTTP200 và magic PDF không chứng minh đó là toàn văn
-  pháp luật. Endpoint tải có thể trả PDF chụp trang web. Kiểm số/ký hiệu,
-  chuỗi Điều, nội dung đầu/cuối và số trang; ưu tiên link tệp đính kèm từ trang
-  văn bản. Bản tải nhầm phải giữ disposition bị loại và dùng revision mới.
-
-- Không gọi audit có side effect ghi/export lại manifest của stage đã bị downstream pin. Việc thêm thư mục con có thể làm recursive manifest đổi hash dù nhãn không đổi. Dùng verifier chỉ đọc để dựng lại raw/labels và so hash; nếu cần export mới thì tạo revision riêng. Khi khôi phục artifact bị ghi nhầm, chỉ phục hồi khi bytes dựng lại khớp hash đã pin trước sự cố; giữ bản bị ghi nhầm và provenance, không sửa hash downstream để bỏ gate.
-
-- Sau mỗi lần tổng kết/checkpoint, trước khi gửi báo cáo, tự đánh giá và lưu những ý quan trọng: quyết định đã chốt và lý do, yêu cầu/ràng buộc của người dùng, kết quả kèm bằng chứng, lỗi đã gặp và nguyên nhân được xác minh, bài học tránh tái diễn, blocker và hành động tiếp theo. Không cần chờ người dùng nhắc hoặc xin phép cho việc ghi chú thông thường.
-- Ghi quy tắc áp dụng lâu dài vào AGENTS.md; ghi trạng thái, lệnh, artifact, metric và việc tiếp theo vào plan đang dùng hoặc báo cáo liên quan. Ưu tiên cập nhật file hiện có, không tạo nhiều bản ghi trùng lặp hay chép nguyên lịch sử chat. Trước khi lưu, đối chiếu ghi chú cũ và sửa thông tin đã lỗi thời; giữ dấu vết thay đổi quyết định quan trọng.
-- Phân biệt rõ điều đã xác minh, giả thuyết và việc chưa kiểm tra. Không biến suy luận hoặc lời tổng kết trước thành sự thật nếu thiếu bằng chứng. Khi tiếp tục, dùng các ghi chú này để kiểm tra quyết định và ngăn lặp lỗi, không chỉ đọc rồi bỏ qua.
-- Timeout ở client không chứng minh mọi tài khoản provider đã hết quota. Kiểm log router và thời gian upstream, phân biệt tài khoản bị 429 với tài khoản còn hoạt động; giới hạn retry/budget, thử batch nhỏ hoặc deadline phù hợp. Nếu chuyển sang Codex duyệt, ghi reviewer và provenance thật, không giả response/API usage của Gemini.
-- Không coi lịch sử chat là bộ nhớ đầy đủ hoặc bảo đảm tự đọc được ở phiên sau. Khi người dùng chốt yêu cầu, sửa hiểu nhầm hoặc chỉ ra lỗi, cập nhật quy tắc bền vững vào AGENTS.md và kết quả/checkpoint vào plan đang dùng. Không lưu secret, API key hay token vào tài liệu.
-- Trước khi tiếp tục công việc, đọc AGENTS.md và plan/checkpoint mới nhất; đối chiếu artifact thực tế, không suy diễn rằng công việc trước đã hoàn thành.
-- Báo ngay khi phát hiện dữ liệu sai nhãn, thiếu tập đánh giá, hết budget hoặc gate không đạt: nêu lỗi, phạm vi ảnh hưởng, bước đang bị khóa và hướng xử lý. Không chờ người dùng hỏi, không chỉ báo sau khi đã tiêu tốn thêm tài nguyên. Thông báo không đồng nghĩa tự ngừng: tiếp tục phần việc độc lập đã được phép.
-- Dùng thuật ngữ dễ hiểu: candidate là đoạn ứng viên; positive là đoạn hỗ trợ đáp án; negative là đoạn không hỗ trợ đáp án. Phân biệt loại khỏi negative với loại khỏi toàn bộ dữ liệu.
-
-## Hợp đồng dữ liệu reranker — chốt ngày 2026-10-25
-
-- Payload gửi LLM duyệt ngữ nghĩa chỉ chứa query, facts/quotes, đoạn nhìn thấy,
-  ngữ cảnh nguồn và ID/hash cần thiết. Token IDs, offsets, sequence IDs giữ trong
-  artifact kiểm chứng local; không gửi lặp toàn bộ mảng vào prompt vì làm tăng
-  token mà không tăng căn cứ ngữ nghĩa. Đổi payload/prompt phải tạo revision mới,
-  giữ raw cũ và cộng dồn budget. Pilot phải có cả mẫu đúng và lỗi đã xác minh
-  (thiếu chủ thể, fact chỉ mô tả topic); chỉ thử mẫu đúng không kiểm được false-accept.
-- Khi LLM tạo proposition/fact, quote nguyên văn chưa chứng minh phần diễn giải
-  đúng: rà ký tự ngoài ngôn ngữ nguồn, đối tượng giấy tờ, phủ định, điều kiện và
-  quan hệ giữa các mục liệt kê. Heading sửa đổi chỉ là locator quan hệ; không
-  tự tính thành một đơn vị đáp án độc lập. Dẫn chiếu chưa giải quyết phải có
-  dependency rõ, không tăng độ phủ chỉ nhờ nhắc số Điều/khoản.
-- Chia nhỏ packet lớn theo đoạn nguồn có ranh giới đã xác minh; lưu raw wire,
-  finish_reason và usage cho các lượt mới để phân biệt cắt output với lỗi JSON.
-  Không tự kết luận hết quota từ lỗi parse. Khi người dùng yêu cầu tiếp tục đến
-  hết, hạn mức thử nghiệm do agent đặt là checkpoint kiểm soát chi phí, không
-  phải lý do tự bỏ các công việc độc lập còn được phép; ghi lại việc điều chỉnh
-  và cộng dồn usage, không reset lịch sử.
-
-Mỗi mẫu phải lưu câu hỏi tự nhiên, intent/topic/style, từng required fact cụ thể, các positive/partial/negative, mã văn bản và điều/khoản/điểm, chunk ID, trang PDF và URL nguồn khi xác minh được, phiên bản/hash nguồn, source group/split, verdict/lý do/người hoặc model duyệt và provenance. Không bịa metadata chưa xác minh.
-
-- Không dùng `doc_id`, tên văn bản hoặc số lượng chunk làm nhãn topic ngữ nghĩa hay bằng chứng dataset đại diện. Trước khi đặt quota phải kiểm kê toàn corpus ở cấp proposition/answer unit, freeze taxonomy và báo riêng coverage units với query variants. Topic round-robin chỉ là thứ tự chọn, không chứng minh cân bằng toàn dataset.
-- Không chia đều máy móc theo Điều. Ưu tiên phủ mỗi Điều có nội dung hữu ích trước, sau đó cấp thêm theo số proposition độc lập, độ phức tạp và nhu cầu đã đo. Paraphrase không tạo coverage mới; mốc số lượng phải qua feasibility gate và learning curve.
-- Đánh giá tách candidate retrieval, conditional reranking và end-to-end. Positive không vào candidate pool là retrieval miss, không được ghi thành reranker miss. Validation dùng chọn model; test khóa đến đánh giá cuối và không dùng để sửa tiếp cùng edition.
-
-- Candidate chứa đáp án dùng được làm positive sau kiểm chứng; không được gán negative chỉ vì không phải chunk positive ban đầu. Một câu hỏi có thể có nhiều positive.
-- Đoạn hỗ trợ một phần phải giữ nhãn partial riêng; uncertain/quá ít context thì unlabeled. Chỉ nhận negative khi hỗ trợ 0 required facts, không mơ hồ, không cần thêm context, và có lý do đối chiếu cụ thể. Không tự coi chunk chưa có nhãn là negative.
-- Kiểm sự liên quan cả phần mở đầu/heading được kế thừa: candidate khác điểm/khoản vẫn có thể chứa đáp án trong phần mở đầu.
-- Mỗi fact phải có quote nguyên văn chứng minh. Fact chung chung như “quy định mức thu” không đủ: phải ghi mức thu, điều kiện và đối tượng thực tế cần trả lời.
-- Quote đúng và nhìn thấy không đủ chứng minh fact đúng: phải kiểm nội dung fact thực sự trả lời câu hỏi. Nếu câu hỏi nêu cơ quan/chủ thể cụ thể, passage runtime phải đủ căn cứ xác định chủ thể đó; không lấy kiến thức ngoài hoặc metadata chưa đưa vào runtime để lấp chỗ thiếu.
-- Câu hỏi liệt kê chung “những loại nào”, “điều kiện gì”, “hồ sơ gồm gì” không được nhận đáp án chỉ từ một điểm nếu còn điểm khác hoặc ngoại lệ được yêu cầu. Rà full passage và các đoạn lân cận để phát hiện thiếu phạm vi, nhưng chỉ dùng phần model thực sự nhìn thấy làm evidence. Qua raw/hash/token gate không chứng minh câu hỏi đã đầy đủ về ngữ nghĩa; phát hiện false-accept trong pilot phải khóa wave và rà toàn pilot trước khi tiếp tục.
-- Không mặc định `heading_chain` đầy đủ hoặc đã được đưa vào runtime. Khi thấy mất phạm vi/chủ thể, đối chiếu heading với đoạn cha hoặc markdown/PDF gốc đã xác minh; không nối metadata bị cắt rồi tuyên bố đã sửa context. Đổi cách ghép passage phải dùng edition/contract mới và kiểm lại token visibility. Gate ngữ nghĩa mới chưa chạy trên baseline cũ phải ghi rõ chưa rà lại, không tự chứng nhận lại baseline chỉ vì hash/token vẫn pass.
-- Sau khi sửa/tách fact, vô hiệu verdict cũ theo fact revision và rejudge các nhãn liên quan. Negative xuất ra phải chứa fact strings, query và fact hash của cùng revision với verdict mới. Đếm độ đa dạng negative theo nội dung, không chỉ chunk ID.
-- Kiểm đúng query/passage mà runtime nhận, tokenizer và token limit theo manifest; hiện là pair 384 tokens với tokenizer v2. Evidence nằm ngoài vùng model thấy không đạt positive gate. Không giả query đã chuẩn hóa nếu chưa capture/kiểm chứng luồng live.
-- Tối thiểu 2 negative đã kiểm chứng/câu là gate local draft hiện tại; 4–6 là mục tiêu thử nghiệm, không phải kết quả đã đạt. Ghi rõ hard/easy và cách mining; không gọi TF-IDF diagnostic là production retrieval.
-- Không sửa số tiền, đối tượng hoặc điều khoản trong luật để bịa negative. Không nhận câu trùng ý chỉ để đủ số lượng; kiểm trùng và ghi hạn chế của phương pháp dedup.
-- Tách train/validation/test theo source group/quan hệ nguồn đã khóa. Không dùng Gold/heldout làm train positive hoặc negative; không sinh paraphrase để che thiếu độ phủ evaluation.
-- LLM judge PASS chỉ tạo nhãn Silver, không chứng nhận đúng 100%. Giữ raw response, packet/hash, reviewer và phiên bản; Codex duyệt phải ghi Codex, không giả kết quả Gemini/API.
-- Khi resume/freeze, không tin riêng cờ `qualified`, `accepted` hoặc `PASS` trong file tổng hợp: dựng lại quyết định từ packet/raw, model/prompt/revision hiện hành và đầy đủ ID nguồn. Boolean phải đúng kiểu (`"false"` không phải false, boolean không được dùng làm index). Artifact duyệt semantic và split/registry phải được kiểm hash, không được bỏ qua bằng một ghi chú duyệt cuối chung chung. Bộ đếm lỗi provider phải sống qua restart; chỉ reset theo kết quả thành công thật hoặc recovery có ghi bằng chứng.
-- Đủ 500 positive không đồng nghĩa train-ready. Chỉ mở train khi audit nhãn/nguồn/token/split đạt, có validation/test độc lập và baseline trên cùng giao thức đánh giá. Chỉ đưa model lên VPS sau khi validation, ONNX/INT8 parity và tài nguyên đạt gate; không thay production để thử dữ liệu chưa nghiệm thu.
-- Phân biệt hợp đồng reranker với dữ liệu sinh câu trả lời: mẫu reranker có query + required facts/quotes + passage vẫn có thể hợp lệ khi thiếu prose `answer`. Reviewer phải kiểm query/facts/scope và không từ chối chỉ vì `answer=null`; nếu có answer thì vẫn kiểm đầy đủ. Trước chạy hàng loạt phải thống kê field thiếu và thử packet đại diện từng schema. Khi sửa prompt/hợp đồng, tạo revision mới, giữ raw cũ và tính chung budget đã dùng; không âm thầm sửa verdict hoặc bịa answer để lấp field.
-
-## graphify — hướng dẫn sử dụng
-
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
-
-When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
-
-Rules:
-- For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
-- Dirty graphify-out/ files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
-- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
-- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-
-## Sub-agent delegation
-
-- Amendment authoring correction (2026-10-30): sửa đổi, bổ sung, thay thế và
-  bãi bỏ là nội dung corpus cần dùng, không phải lý do tự loại toàn văn bản.
-  Tách gate soạn câu hỏi theo nguyên văn nguồn, gate hợp nhất/hiệu lực hiện
-  hành và gate TRAIN/Gold/test. Cờ quan hệ `blocked_no_source_promotion` không
-  tự chứng minh mọi Điều của hai văn bản không dùng được; đối chiếu phạm vi
-  Điều và quarantine thật trước khi khóa. Vẫn giữ bảo vệ Gold/heldout.
-- Khi chọn câu hỏi từ văn bản đa lĩnh vực, kiểm nội dung proposition có thuộc
-  giao thông đường bộ; một câu/văn bản không tự chứng minh phủ đúng domain.
-  Ví dụ NĐ67 có cả bảo hiểm công trình, không lấy phần đó thay cho bảo hiểm
-  xe cơ giới chỉ để đạt diversity. Model có tên trong `/v1/models` chưa chứng
-  minh upstream gọi được; lỗi 404 không được gọi là hết quota.
-- Lỗi usage limit của một subagent không chứng minh toàn bộ tài khoản hay
-  luồng chính đã hết lượt. Kiểm trạng thái thực tế và tiếp quản phần độc lập
-  còn làm được. Nếu root duyệt nhãn do worker khác soạn, ghi reviewer Codex
-  `/root` và lý do/hash thật; không giả subagent đã duyệt thành công.
-- Người dùng chốt cho đợt hoàn thiện question pool hiện tại: không dùng 9Router;
-  Codex tự làm phần còn lại. Không gửi request tới worker/provider cho luồng
-  này trừ khi người dùng đổi quyết định. Ghi rõ Codex reviewer và provider
-  calls = 0 trong receipt; không gắn provenance Gemini/Claude cho việc Codex
-  tự kiểm.
-
-For every non-trivial task, always consider whether the work can be split into
-independent tracks and delegated to sub-agents before executing a long
-sequential workflow. Prefer delegation for parallel investigation, test
-triage, code review, documentation review, and independent implementation
-surfaces. Give each sub-agent a narrow scope, explicit files or questions, and
-a concrete deliverable; keep integration, conflict resolution, final testing,
-and user-facing conclusions in the main agent. If no callable sub-agent tool is
-available in the current session, state that constraint briefly and continue
-with the safest local parallelization available.
-
-## End-to-end execution rule
-
-When the user says `làm đi`, `tiếp tục`, `làm theo plan`, or equivalent, the
-agent must continue autonomously through the current approved plan and its
-next checkpoint. Do not ask for confirmation on choices already fixed by the
-plan. Record each checkpoint's command, artifact, metric, and gate result,
-then proceed to the next unfinished step.
-
-The agent may stop only for missing authority or secret, destructive or
-security-sensitive action, provider/quota budget exhaustion, a critical safety
-failure, or an actual plan contradiction requiring a new decision. A routine
-test failure is not a reason to stop: diagnose it, add a regression test, fix
-it, rerun the relevant suite, and continue.
-
-The agent must not claim `done` from a smoke test or partial result. It must
-finish at the plan's explicit PASS/STOP_NOT_MET condition, commit completed
-work, and provide one final Vietnamese report with completed steps, exact
-artifacts, metrics, remaining blockers, and the next locked action.
-
-## Điều kiện được ngừng làm việc
-
-Agent chỉ được tự ngừng một luồng công việc khi đã thỏa một trong hai điều
-kiện sau:
-
-1. **Hoàn thành:** tất cả checkpoint bắt buộc của plan đã đạt PASS, artifact
-   đã được tạo và kiểm tra, test/metric đã được ghi nhận, thay đổi đã commit
-   (nếu có), và không còn hạng mục bắt buộc nào trong plan.
-2. **Dừng có kiểm soát:** đạt điều kiện `STOP_NOT_MET` được plan định nghĩa,
-   hoặc gặp blocker thật sự gồm thiếu quyền/secret, hết quota/provider, rủi ro
-   phá hủy hoặc bảo mật cần người dùng quyết định, lỗi an toàn nghiêm trọng,
-   hay mâu thuẫn kế hoạch không thể tự giải quyết. Khi đó phải ghi rõ lệnh,
-   artifact, bằng chứng blocker và hành động tiếp theo bị khóa.
-
-Không được ngừng chỉ vì một smoke test pass, một phần việc hoàn tất, gặp lỗi
-test thông thường, cần hỏi lại lựa chọn đã được plan chốt, hoặc vì luồng dài.
-Lỗi thông thường phải được chẩn đoán, sửa, thêm regression test nếu cần, chạy
-lại và tiếp tục đến checkpoint kế tiếp.
-
-Nếu người dùng nói `làm đi`, `tiếp tục`, `làm theo plan`, hoặc tương đương,
-phải tiếp tục cho đến khi đạt một trong hai điều kiện trên; không được tự ý
-ngắt giữa các checkpoint và không hỏi xác nhận lại các quyết định đã khóa.
-
-
-## X?c minh model upstream
-
-- `BoundedClient` ghi model y?u c?u, kh?ng x?c nh?n upstream th?c nh?n. V?i lu?ng c?n model c? th?, l?u v? ki?m `wire.model` t? raw response tr??c khi d?ng ph?n quy?t; sai ho?c thi?u alias th? gi? unlabeled, ghi ??ng provenance v? d?ng c?c batch ti?p theo ?? tr?nh ti?u th?m l??t. Kh?ng coi `/v1/models` l? b?ng ch?ng route th?c t?.
-
-
-## Provider response recovery and checkpoints
-
-- Keep raw/request/wire immutable. Parse a response in a derived revision only when the body is exactly one outer ` ```json ... ``` ` fence with no preamble or trailing text, `finish_reason` confirms completion, the upstream alias is verified, packet/prompt hashes match, and schema validation passes. Save the parsed response, its hash, and the transformation; never rewrite raw bytes to turn a parse failure into PASS.
-- Persist a successful attempt before sending the next packet. Regression tests must cover fenced JSON, missing wire, persistence failure, and resume so a checkpoint error cannot lose a received result or silently send later packets.
-
-
-## Provider latency limit (user decision 2026-10-30)
-
-- For new worker requests, if no response is received within90 seconds, cancel
-  that local attempt, retain its request reservation and any raw/wire evidence,
-  record cancellation truthfully, and retry at most once with a smaller task.
-  Do not wait300 seconds again by default or infer quota exhaustion from silence.
-  This applies prospectively; do not rewrite historical timeout receipts.
-
-
-## Source-group revision precedence
-
-- When a draft/source inventory quarantine group differs from a newer frozen
-  admission, verify the actual train row, exact chunk split decision, current
-  component/document registry, manifests and protected-scope lineage. An older
-  pre-admission flag alone is not a current conflict. Rebind only in a new
-  hash-pinned derivative; keep original source bytes/family and historical flags.
-  A source-group rebind never reuses a historical negative verdict for a new
-  query: require exact current facts and visible passage, and recheck token and
-  global source/Gold gates before TRAIN admission.
-
-
-## Current question-pool provider route (2026-10-30)
-
-- New question-pool workers must use `tools.data.question_pool_worker_route.make_client`
-  and the project `.env` worker model/actual-alias configuration. Do not import
-  historical `question_pool_proposition_pilot.safe_sender` for provider calls.
-- Historical sender hardcodes an old HTTP model despite a different BoundedClient
-  requested-model receipt; this is a verified local payload mismatch, not evidence
-  of router fallback. Pinned historical sources/raw remain immutable and are not
-  supported entrypoints for new work. The new CLI rejects legacy execution.
-- Changing model requires its verified actual wire alias, not a silent fallback.
-  Missing/mismatched wire, incomplete completion or failed parse must remove the
-  response before any label adjudication. Current route timeout is at most90s.
-
-## Coverage ledger reconciliation (2026-11-01)
-
-- Question-controller reporting rule (2026-11-01): never report a source/crosswalk mapping count as a passed or TRAIN-ready question count. Only the single current controller may report `train_admitted`; report `source_valid`, `gate_valid`, `train_admitted`, and `blocked` separately. Historical/invalidated artifacts are evidence only and must not contribute to current metrics. A parser/family or fact revision invalidates downstream unit/label/split witnesses until a hash-pinned derivative re-establishes them.
-
-- Use `reports/question-pool-label-token-split-v72/combined-decisions-v72.jsonl`
-  as the current question controller: only rows with `decision == "train"` are
-  active TRAIN questions. The reconciliation registry's historical
-  `retained_current_train_not_recertified` count of 132 is not current TRAIN
-  membership; V72 has 66 current train decisions. Always compare exact IDs and
-  hashes before reporting active counts.
-- Do not inherit an aggregate review count when per-unit artifacts disagree.
-  V53's summary says 613 reviewed, but explicit deduplicated V39–V53 review
-  artifacts contain 581 distinct unit IDs. The missing 32 were reviewed in a
-  Codex overlay under `reports/question-pool-coverage-stage-v1/`; preserve the
-  old reports and describe this as a new derivative.
-- The Silver receipt ledger has 613 bounded extracted units but
-  `denominator=null` and `semantic_denominator_verified=false`. It is not a
-  whole-corpus denominator. Keep it immutable, never rewrite its historical
-  pin; use a separate revision/derivative for additions or fact corrections.
-- A required-fact quote visible in an active positive passage does not clear an
-  unsupported broader Silver fact. Keep that mapping revision-pending until a
-  new source-unit fact revision passes verification. A quote absent from the
-  bounded ledger but present in a hash-pinned selected source is a gap proposal,
-  not an automatic ledger append or TRAIN promotion.
-- Keep Gold identity mapping separate from exact membership in a current split index. A missing exact split/chunk-decision row is not a missing Gold family mapping when the chunk exists in the pinned base corpus, its canonical document/article matches the registry claim, and that family maps to a protected relation component. Report each count separately; this mapping still does not admit TRAIN or certify complete legal relation closure.
-- In the 2026-11-01 coverage checkpoint, 605/613 bounded unit facts were
-  source-supported and 8 need fact revision; among 96 facts in 66 current V72
-  train questions, 92 map to supported units, 2 map to revision-pending units,
-  and 2 are confirmed missing from the bounded ledger. These results do not
-  certify whole-corpus coverage, current legal validity, or train readiness.
-
-## Question-pool merge checkpoint (2026-11-01)
-
-- For hash-pinned CRLF provenance artifacts, checking working-tree bytes is not
-  enough: also compare each manifest hash to the Git index blob before commit.
-  Use a scoped `-text` attribute and restore only bytes already matching the
-  frozen manifest. Keep the historical commit and any invalidated edition's
-  disposition; do not rewrite its manifest to hide a transport mismatch.
-- Validate metadata text (`topic`, `intent`, `style`) for replacement/corrupt
-  characters alongside query and facts. If metadata is damaged but query/facts
-  remain intact, record a derived repair bound to the exact parent hash.
-- For source-relative questions about a scoped regime, require that scope in the
-  query/fact and in the runtime passage. If a heading crosses a page boundary,
-  preserve the legal clause's own page and separately record the verified
-  runtime context page span; do not claim PDF-image verification unless images
-  were actually checked.
-- The 2026-11-01 merged100 derivative is a source-relative audit candidate, not
-  TRAIN admission: 100 IDs are distinct from the 66 current V72 IDs, so 166 is
-  only a provisional distinct-ID count. If all166 later pass revalidation and
-  admission under the 200-TRAIN target, 34 slots remain. Partial proposition
-  overlap and whole-corpus coverage must be reported separately.
-
-## Question-pool continuation decision (2026-11-01)
-
-- The user selected Codex-only processing for the remaining question-pool work; do not make new 9Router/provider calls. Historical model receipts may be retained only with their true route/provenance, and Codex rejudgments must name Codex as reviewer.
-- V55 audit showed the current negative source gate had accepted `split=train` without requiring `train_admitted=true`. The guard now enforces exact positive admission truth. Do not lower or bypass this gate to restore counts; create a new source-bound derivative and rejudge affected negatives.
-- Passage-to-page token recall is a triage signal, not an OCR-error verdict. Keep page identity, required-fact quote support, exact passage fidelity, and whole-source approval as separate checks; a visible page or high token score alone cannot certify the whole passage or source edition.
-- Never interpret an absent nested `train_admitted` field as `false`, and never conflate source-document frontmatter status with an exact current chunk split. Count each property from its actual field. Reconciliation must bind the exact current row/hash, positive chunk, current split decision, component/group witness, Gold/protected registry and source/page evidence; preserve old flags as historical metadata. This prevents false quarantine and false counts while keeping whole-document approval and current-law status separate.
-- Structural source matching must be described exactly: the 10,403-body inventory
-  has 531 exact family/body matches (5.10%) to bounded Silver, while 607 of 613
-  Silver rows link to some inventory row and six external source references are
-  separately hash-verified. These denominators differ; do not state that the
-  whole inventory is linked, and never call 5.10% legal answer-unit coverage.
-- Of 278 `train_source_review_candidate` bodies, 130 exactly match bounded Silver
-  and 148 do not; the latter include 28 article headings and 120 substantive
-  bodies awaiting proposition review. Exact absence is a review queue signal,
-  not proof of a missing answer unit. The deterministic queue in
-  `reports/question-pool-source-universe-reconciliation-v1/` is not admission.
-
-## TRAIN v1 fast-lane review lessons (2026-11-01)
-
-- Report review completion separately from source-supported bodies and TRAIN
-  admission. A batch can have 100% final dispositions while some bodies are
-  blocked, and a source-supported answer unit is still not a TRAIN row.
-- If body text matches a pinned inventory but the current chunk `content_hash`
-  differs, describe it as unresolved source-identity/hash revision. Do not call
-  it an OCR text error or silently reuse the old hash; rebind in a new pinned
-  derivative and rerun the source/split gates.
-- A `quarantine` decision or missing current source-group closure blocks
-  admission but does not by itself prove Gold/heldout leakage. Compare exact
-  current family, chunk, component and Gold registry evidence; label incomplete
-  protected-scope evidence as not certified.
-- Fast-lane checkpoint report:
-  `reports/question-pool-train-v1-fast-lane/final-summary.json`.
-
-
-## Reranker validation/parity correction (2026-11-01)
-
-- The 17-case question-pool train-v1 validation is legacy regression only, not independent model-selection validation: 12 queries overlap old model-v2 TRAIN, 2 overlap old model-v2 validation, and all 17 relevant chunks were in old-v2 TRAIN candidate pools. Never call it independent or use its score to select/reject a model. Keep Gold/test sealed.
-- The v2 FP32 ONNX matches checkpoint-183 `model.safetensors` within `1e-5` on 850 identical runtime-tokenizer pairs. The existing INT8 artifact has measurable ranking/metric drift. A per-channel INT8 experiment preserved relevant-passage rank on these 17 legacy cases but is only an engineering diagnostic, not a selected model. Keep the experiment temporary; no production promotion without independent validation and resource/parity gates.
-- The first independent-family audit found only an 11-question directional pilot across three legal article families (only three strict relation-component-fresh). This is too small for release/model selection; expand family-level coverage and keep full source groups atomic.
-- Learning-curve-v2 was initialized from the generic Hugging Face base model rather than the verified fine-tuned checkpoint, and used the exposed legacy validation. Treat its metrics as diagnostic only; neither reject nor promote based on them.
-- Record provider calls as 0, reviewer as Codex, and test as unopened for this continuation.
-
-
-## Independent validation source-universe checkpoint (2026-11-01)
-
-- `reports/question-pool-train-v1-independent-validation-universe-v1/` is only a structurally filtered candidate-family inventory. Its 60 rows are not authored validation questions, not domain-approved, not TRAIN/validation-admitted, and do not establish corpus coverage.
-- The family-level filter used old model-v2 train/validation candidate and labeled passage families, full pinned source-relation closure, Gold protection, prior test/validation groups, and current TRAIN. Keep the 60 families in 59 components atomic.
-- Before using a candidate, review its exact passage and page/hash, road-law domain, useful answer content, amendment/repeal scope and source quality; require independently authored query/facts/quote and frozen top-50 candidates.
-- Current minimum independent validation target is 40 questions from 40 distinct relation components across at least 8 confirmed in-domain documents; prefer 50 when all pass review. Use paired bootstrap confidence intervals. If target cannot be met, record `STOP_NOT_MET_INDEPENDENT_VALIDATION_SIZE`; do not select a model.
-
-## Independent validation40 completion (2026-11-01)
-
-- Current cases are `reports/question-pool-train-v1-independent-validation40-v2/validation.jsonl`; v1 is superseded because independent Codex review found case04's broad conditions query exceeded its fact. V2 narrows only that query; keep v1 and its receipts immutable.
-- `reports/question-pool-train-v1-independent-validation40-preflight-v2/` verifies 40 cases, 40 distinct source-relation components, 8 canonical documents, exact source/hash/page binding, 40 visible runtime quotes (max pair149/384 tokens), and 2,000 pinned candidate identities. Provider calls 0; Gold/test contents unopened. This is source-relative validation, not new TRAIN admission or whole-PDF/current-law certification.
-- The 40-case set deliberately uses easy direct single-intent questions; 32/40 come from two laws. Do not present its scores as full-domain, conversational, or difficult-case performance. Each case has one verified positive; other pool passages remain unlabeled rather than negative.
-- Baseline v2 scores on this set: BM25 MRR@10 0.87417/nDCG@10 0.90467; existing INT8 reranking MRR@10 0.975/nDCG@10 0.98155, hit@10 40/40. No new model was trained or selected. The locked +0.02 nDCG selection delta would require 1.00155, so the improvement-selection branch emits `STOP_NOT_MET_VALIDATION_HEADROOM`. Never lower a locked threshold after viewing scores or infer a need to train from this saturated easy set.
-- Count unresolved facts and affected questions separately: four fact/coverage-ledger issues among 66 current TRAIN questions do not prove exactly four invalid questions or justify an automatic 66-minus-4 calculation. A ledger mapping gap is not by itself an unsupported source fact.
-
-## Canonical-family mismatch in appendix notes (2026-11-01)
-
-- If a passage is physically in an appendix/table/note but inherits an Article family from parser context, record it as a structural family mismatch, not OCR corruption. Keep the pinned source edition and prior question bytes unchanged; quarantine affected questions from TRAIN until a new appendix family/source-group revision, exact split witness, protected-lineage check, and label rejudgment are complete. An Article-level witness cannot be reused just because the same PDF/document is involved.
-- A source-relative question with an exact quote can still be useful when its broader Silver unit fact is unsupported. Create a hash-pinned narrower fact/unit revision proposal and rejudge the affected mapping; do not mark the old bounded-ledger row covered or mutate the pinned ledger silently.
-- When manually resolving coverage crosswalks, separate full-unit coverage from scoped subsets, summaries, unions, and shared consequences. A subset mapping must never count as full coverage of all facts in its bounded unit. Gap proposals remain outside the ledger and outside TRAIN until reviewed in a new derivative.
-- When a source phrase is repeated across clauses or its subject/condition is inherited from a lead-in, a short phrase match is insufficient for a coverage revision. Bind and hash the complete local clause/heading context needed to verify the fact, and confirm it remains visible in the selected passage. Do not broaden the required fact beyond that context.
-
-
-- Merge100 crosswalk v7 (2026-11-01): exact quote/chunk match is only source evidence, not full unit-scope evidence. Review each required fact against bounded-unit propositions; narrow multi-unit candidate sets to the relevant units and label exact/full, scoped subset, or union. Preserve inherited hashes as pass-through and separately pin the exact current question-row hash; hash raw UTF-8 fact/quote bytes using a clearly named field. Bind review receipts to the hash of the persisted full artifact bytes, not an in-memory subset. On Windows, hash after writing or force LF; keep hash-pinned report directories `-text`. V5/V6 artifacts are invalidated trial receipts; v7 is the current 100-row review. Root review confirmed 78 additional rows; all 100 have source quote checks, 96 unit mappings, 4 gap/family blockers, but zero TRAIN admissions and zero Silver mutations. Six V3 fact proposals are source-supported only, not current-law certified.
-
-
-## Durable checkpoint — question-pool lineage/evaluation (2026-11-01)
-
-- ND-156 Notes 1/2 are in Appendix I; physical PDF page 17 shows the notes and Article 29 ends on page 13. Never reuse the Article 29 family/chunk witness. Audit `reports/unified37-question-lineage-audit-v1/audit.json`: eligible138 has no exact Appendix-I family/chunk; absence of the new family from registries does not prove heldout safety. Keep the two rows pending runtime revision, exact split witness, and protected-scope binding.
-- Relation-map recognizes explicit `phu_luc_<Roman|Arabic numeral>` families, but this is identity parsing only; missing component decisions still fail closed. Regression test confirms no TRAIN admission.
-- Validation40 baseline nDCG@10=.9815464877; locked +.02 target becomes 1.0015464877, mathematically impossible. Preserve as regression; do not lower retrospectively. Independent test40 not found. Gold/test question text remains unopened.
-- Unit/candidate rejudge v1 reviewed 7 questions/27 candidates (7 full, 20 none; labels unchanged); 5 consolidated proposals map 6 facts; Silver 613 unchanged, admissions 0, provider calls 0.
-
-
-## Durable parser checkpoint — ND-156 appendix split (2026-11-01)
-
-- Root cause: the legal Markdown splitter kept the last ArticleSegment open through trailing appendices, so Appendix I Notes 1/2 received Article 29 chunk families. Splitter now recognizes explicit Roman/Arabic `Phụ lục N` headings, closes the article segment, preserves table/page blocks, and carries “Ghi chú:” into each numbered note chunk. Candidate output: `reports/unified37-nd156-appendix-family-v1/`; no base/runtime mutation or TRAIN admission.
-- ND-156 candidate build: 221 chunks, 29 articles, six appendix families. Notes map to `ND-156-2024::phu_luc_i::0135` and `::0136`; both exact source quote bindings point to physical page17/printed page4. Pinned base has 5,030 chunks/19 docs and no ND-156, so this output is only a candidate extension.
-- The old Article 29 witness is invalid for the new family. Exact split/protected-scope registry proof is still absent; keep both questions pending. Parser/splitter tests were 26 passed at the initial checkpoint and 40 passed after adding appendix-only, relation-map, rejudge, and reconciliation coverage. A read-only parse of all 37 unified Markdown sources completed with 37/37 parsed, 0 exceptions, 0 duplicate chunk IDs, 10 documents with 3,579 appendix chunks total. It reports 34 existing preamble warnings; this audit did not modify or suppress them.
-
-## Source-relative next50 checkpoint (2026-11-02)
-
-- V4 (`reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-question-next50-followon-draft-v4/`) passed independent semantic review 50/50 before the V5 row repair; provider calls 0. V1/V3 failures remain immutable. V5 is now the current reviewed follow-on draft; carry V4 verdicts only for rows whose raw hashes match exactly.
-- Admission correction: P1 core split alone did have 0/50 V4 exact witnesses, but the complete `train-split-v2` and its current source-relative expansion had exact rows for these families, initially quarantined as `new_source_requires_labeling`. Do not report this as absence of an exact witness across the full source-relative train scope.
-- Current admitted revision is `reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-question-next50-train-admission-v2/`. Codex independently reviewed 50 questions, 50 positive candidates, and 100 zero-fact negative candidates; source-relative reranker TRAIN package now contains 182 queries and 591 pairs (50 new positive +100 new verified negatives; prior 132 queries preserved). Exact split/source/hash, pair384 visibility, and protected-scope gates passed; Gold/heldout/validation/test overlap is 0. Manifest verification passed; provider calls 0. The shared `amendment_train_split.audit_split` receipt reports split-isolation only and hardcodes its own `train_admitted` field to false; admission is evidenced by the package summary/manifest, per-question rows, and exact split decisions.
-- This is a distinct source-relative reranker training-data revision. It does not add question rows to the active V72 question controller (0 rows added), train or promote a model, or certify current law. Topic allocation remains 6/9 buckets, with licensing/transport overrepresented; do not call this batch balanced. Negatives are verified cross-question passages, not production-mined hard negatives.
-- The previous checkpoint statement that admission was 0/50 and negative review incomplete was true before this revision and is superseded by v2; preserve earlier V1 artifacts.
-
-- Follow-on v5 admission (2026-11-02): run the shared question validator before reviews and enforce 1–4 required facts per item; revise and re-review rows outside that contract. Compute every negative pair using the target query with the candidate passage, never the candidate question's own query. A PASS boolean is insufficient when per-fact rationales are corrupted: inspect persisted UTF-8 reasons, invalidate malformed receipts, and rejudge against exact facts and passage. Dataset admission is not model training. Keep V72 membership and current-law certification separate.
-
-
-## Vietnamese question diacritics (2026-11-02)
-
-- If a TRAIN question contains Vietnamese text without diacritics or informal unaccented spellings such as `ko`, correct it in a new hash-pinned derivative. Preserve the source edition and review artifacts. Update the query consistently in the question row, positive/negative candidate metadata, training pairs, and review UI; recompute query hashes and pair token/visibility checks with the pinned tokenizer. Record the original and revised query, reviewer and rationale. Do not silently normalize ambiguous legal identifiers, numbers, point/clause labels, negation, or scope. For the current 232-question package, Codex reviewed and corrected 11 queries; provider calls were 0. The corrected v2 derivative is not a new TRAIN admission or model-training result.
+# CURRENT - TRAIN431 controlled learning curve handoff, 2026-11-05
+
+Read `reports/train431-learning-curve-v1/CURRENT.md` first. The only active path is the controlled S150/S300/S431 learning curve using `00-contract-v2` and `01-harness-preflight/bundle-v5`. The separate all-case/source-expansion branch is parked HOLD and must not block or alter this experiment. Luna owns the next execution stage. Do not use bundle-v4, do not reopen question authoring, and do not modify corpus, TRAIN, validation, or production.
+
+Current verifier: `py -3.12 -m tools.eval.verify_train431_learning_curve --bundle reports/train431-learning-curve-v1/01-harness-preflight/bundle-v5 --cpu-fixture reports/train431-learning-curve-v1/01-harness-preflight/cpu-fixture-v5.json`; expected `PASS_ROLE_AWARE_SELECTION_CONTRACT`, 70 role rows, optimizer_steps=0, test_labels_exported=false. Next stage is Colab GPU preflight, followed by exactly six candidates S150/S300/S431 x epoch1/2 and validation-only selection. Locked test remains unopened until `selection.json` is frozen. Stop only at `RETAIN_BASELINE`, `RESEARCH_ONLY`, `PASS_RELEASE_CANDIDATE`, or a concrete external-action blocker such as the user needing to run the prepared Colab notebook. Operational errors are fixed and resumed, not treated as terminal.
+
+# TRAIN432 readiness complete, 2026-11-05
+
+Read `reports/train432-ready-to-train-v1/CURRENT.md` first. Authority: `py -3.12 -m tools.data.train432_readiness_supervisor --json`; current review counts: `py -3.12 -m tools.data.train432_review_progress`. User authorized independent review. Do not make provider calls, optimizer steps or production changes unless a later request authorizes the next phase.
+
+Final readiness receipt is `reports/train432-ready-to-train-v1/15-final-acceptance-v1/STATUS.json`: READY_TO_TRAIN, 7/7. safeTRAIN431=431 questions/1349 pairs. Frozen evaluation=70 validation + 100 locked test, 50 candidates each; strict v4 review=8500/8500, zero uncertain and zero missing facts. Fresh CPU subprocess dry-run passed; Colab GPU not verified. No model training occurred.
+
+Final artifacts: `13-frozen-context-evaluation-v2`, `14-colab-bundle-v2`, `15-final-acceptance-v1`. Current reports and precise caveats are in CURRENT.md and BAO_CAO.md. Historical old05/06 snapshots are not authoritative. Original TRAIN432, Gold, and historical evaluation remain immutable.
+
+17 prior retrieval-evidence misses (16 context omissions + 1 ambiguous soft-topic router miss) are resolved in the frozen evaluation. Context corpus v3 has 13,674 chunks, including 1,267 exact table rows with headers/units. Global current-law/effect closure and broad legal correctness remain uncertified. Readiness is not a quality result. Next phase is the controlled S150/S300/S431 learning curve, validation selection, then one locked-test run; do not start optimizer steps during this readiness continuation.
+
+Next-phase plan: `docs/superpowers/plans/2026-11-05-train431-controlled-learning-curve.md`. It requires a P0 contract and P1 train/metric/test-lock harness before any optimizer run. Terminal states are `RETAIN_BASELINE`, `RESEARCH_ONLY`, or `PASS_RELEASE_CANDIDATE`; test is opened once only after validation selection is frozen.
+
+P0/P1 implementation is complete and role metadata was subsequently reviewed and frozen. The old bundle-v4 gate below is historical; the current immutable package is `reports/train431-learning-curve-v1/01-harness-preflight/bundle-v5/`, governed by `00-contract-v2`. Its verifier passes the role-aware selection contract. No test labels have been opened or exported.
+
+Question-role stratification plan: `docs/superpowers/plans/2026-11-05-train431-question-role-stratification.md`. It defines one immutable `process_role` per question plus separate topic, diagnostic, difficulty and legal-risk axes. Implement T0–T5 and reach `READY_FOR_STRATIFIED_TRAINING` before optimizer steps. Locked-test role metadata must stay sealed and test open count remains zero.
+
+## Earlier data-admission checkpoint (historical)
+\n## Earlier data-admission checkpoint (historical)
+
+Active admitted DATA: `reports/train432-missing12-source-relative-v1` ? 432 queries / 1341 pairs, 31/33 instruments. Added 50 questions, 50 positives and 100 independently reviewed zero-fact negatives across all ten missing unprotected instruments. Prior TRAIN382 bytes preserved. Read-only verifier PASS, errors empty; 28 focused tests PASS. Review: `reports/missing12-admitted50-review-v1/review.html`. Final report: `reports/train432-missing12-source-relative-v1/BAO_CAO.md`.
+
+TT11/TT73 remain protected. Independently verified bounded selected-fact residual disposition does not resolve global declarations: 36 retained residual ranges remain nonauthorable. 72 old evaluation families are exposed regression; new evaluation design required before model experimentation. No model trained/promoted/deployed. No provider calls. This checkpoint supersedes earlier zero-admission statements for this batch only.
+
+# Historical checkpoints below
+
+# Latest checkpoint - corrected TRAIN332 and bounded experiment (2026-11-03)
+
+**New bounded draft handoff:** Read `docs/superpowers/plans/2026-11-03-luna-draft50-handoff.md`. Release `reports/all33-luna-draft50-release-v1` verifies READY_FOR_LUNA_DRAFT50: 50 source-bound facts across 13 instruments. TT73 scopes removed; protected instruments remain quarantined. 56 nearest-neighbor receipts are self-review, not exhaustive certification. 31 focused tests pass. Luna generated50 question/answer drafts at `reports/luna-draft50-output-v2/questions.jsonl`; shape/token gate has zero errors. Follow-up runtime audit `reports/luna-draft50-train-readiness-audit-v1/` is HOLD_NOT_TRAIN_READY: 6 exact-quote chunk witnesses need review, 5 require manual alignment, 39 slots have no current runtime instrument, 0/50 reviewed negatives, 0 TRAIN-ready. No source/fact/split/label changes. Do not call draft readiness TRAIN readiness. Global all33 preflight remains STOP, with zero integrity errors. No TRAIN admissions, model run or promotion.
+
+Active corrected dataset: reports/train332-freeze-v1 (332 queries /1041 pairs); final acceptance report: reports/train332-final-acceptance-v1/BAO_CAO.md. Recovery-v4 corrected26 records, all1041 candidate source/split bindings, two appendix positives, old split-branch inconsistencies and the misbound wave8b-026 positive. All queries now have Vietnamese diacritics.33 runtime-mined zero-fact negatives replaced easy negatives after50 candidate reviews;17 were rejected/uncertain. Independent review read all33 admitted replacements; no zero-defect certification for all positives.
+
+Training was actually run locally for2 epochs. Validation MRR1.0 ->0.975; observed regression-test MRR0.972222 ->1.0 on18 evidence cases (30 total cases,10-candidate pools). Final decision RETAIN_CURRENT_BASELINE_VALIDATION_REGRESSION. No production deployment/promotion. Do not report100-percent broad accuracy, or count Recall@10/@20 from10 candidates as informative. Raw experiment hint was superseded by the tested conservative gate; original run retained unchanged.
+
+Coverage remains18/33 represented instruments; all33 are now dispositioned in reports/train33-eligibility-ledger-v4.13 missing core documents are fully Gold-blocked; TT11 has3 quarantine families but remains relation-protected; TT73 relation-protected. Do not bypass these locks to fill quota. Next coverage redesign: docs/superpowers/plans/2026-11-03-train-coverage-v2.md. It is recorded, NOT executed. It requires answer-unit/effect-level groups and a new evaluation split before authoring; any old Gold used for new training becomes exposed regression for that revision. Do not repeat tuning on the current small test.
+
+The original wave9 admission package remains a historical defective snapshot; use the corrected freeze for the completed bounded experiment, not its earlier PASS claim.
+
+# Superseding R26 next50 TRAIN-data admission checkpoint (2026-11-03)
+
+The next50 request is completed as DATA admission in `reports/train382-r26-source-relative-v1/`: 50 new queries,50 positives,100 independently reviewed zero-fact negatives; combined382 queries/1191 pairs. The prior332 queries/1041 pairs are preserved exactly. Read-only verifier: `py -3.12 -m tools.data.verify_all33_r26_train_admission`; expected PASS_SOURCE_RELATIVE_TRAIN_DATA_ADMISSION and errors=[]. Review HTML: `reports/all33-r26-admitted50-review-v1/review.html`.
+
+R24's authoring PASS was insufficient for admission: it omitted five prior semantic aliases. R25/R26 carries all five with exact quote-hash witnesses and quarantines connected protected components. Do not resume admission from R24. Confirmed old fact overlaps were replaced rather than counted as novel facts; the rơ-moóc claim was changed to height-rule criteria. R26 uses separately reviewed extra definitions in frozen TRAIN components. Independent review receipts under `reports/all33-r26-independent-review-v2/`:50 question PASS,100 negative PASS,50 unique negative source units,maxreuse3. No9router calls. Negatives are easy cross-topic, not production hard negatives. Similarity screening plus nearest-neighbor reading is not exhaustive semantic novelty certification. No legal-current/global-all33-coverage claim.
+
+This source-relative dataset revision may be used as training DATA. MODEL experiment remains unauthorized until a new evaluation design is ready: old Gold touched by this revision is exposed regression, not blind test. No model was trained/promoted/deployed. Historical TRAIN332 and historical bounded TRAIN382 experiments remain immutable and distinct from this R26 revision.
+
+# New next50 authored checkpoint (2026-11-03)
+
+`reports/all33-r24-next50-question-draft-v1/` contains 50 new question/answer drafts from r24 slots, 11 instruments, provider calls0. Source hash/offset/quote and PDF hash/page bounds pass; query max47, pair max322/384. `review.html` contains all50 with PDF links. Hashes reverified after generation.
+
+`reports/all33-r24-next50-question-audit-v1/` is HOLD_NOT_TRAIN_READY. Root read150 nearest TRAIN question/fact pairs after similarity screening all332. Five confirmed existing-TRAIN overlaps: 008→amendment-wave-016, 010→s500_0077, 017→wave-b-09, 023→authoring-wave-09, 037→wave-b-10. Do not count these as new facts.45 have no confirmed overlap among nearest three, not exhaustive certification. No reviewed negatives, no new TRAIN admission; active TRAIN remains332/1041. Draft permission does not certify protected semantic aliases or admission. Resolve overlaps through authorized facts, audit runtime positives, review negatives, then run admission verification. Do not promote by flipping flags.
+
+# Latest TRAIN332 audit checkpoint (2026-11-03)
+
+Current package source-relative-question-wave9-train-admission-v2 (332 queries / 1041 pairs) is HOLD_SEMANTIC_AND_CITATION_CORRECTION_REQUIRED. Read reports/train332-quality-audit-v3/DANH_GIA.md and summary.json before training or generating another wave. Earlier admission PASS is not a zero-defect semantic certification.
+
+Confirmed: wave9-019 wrong IDP actor (Phong Canh sat giao thong, not commune staff); wave9-036 and next50-015 appendix facts mislabelled as articles. Fix in a new derivative and rerun source/family/protected-scope/split gates. Corpus representation is 18/33 instruments: 58 queries from 4/18 base instruments, 274 from 14/15 expansion instruments. Fourteen base documents are outside the expansion allocator; TT73 is explicitly protected. Do not force protected documents into TRAIN.
+
+All 332 hashes match their true meaning (274 Markdown file hashes, 58 legacy chunk-text hashes). Do not mistake legacy source_sha256 for a file hash. 460/709 negatives are labelled easy cross-topic; 0 pairs exceed384 tokens. Audit did not retrain a model or mutate the source TRAIN package.
+
+# Next 50 question checkpoint — status after TRAIN admission v2
+
+Source-relative question review: **50/50 PASS**; 50 unique source families; overlap with the 74 earlier authored families: 0. Provider calls: 0; reviewer: Codex `/root`.
+
+The exact P1 core split did not contain the new-source rows (0/50), but the complete `train-split-v2` and its source-relative expansion had exact source/chunk witnesses. These rows were initially quarantined pending labels, then promoted in the separate source-relative admission v2 after exact-source, eligibility, protected-scope, pair384, positive, and negative reviews passed.
+
+## Current source-relative reranker TRAIN package
+
+- New questions admitted: **50**.
+- New verified positives: **50**.
+- New independently reviewed zero-fact negatives: **100** (two per question).
+- Prior train queries preserved: **132**; combined: **182 queries / 591 pairs**.
+- Exact source chunk rows promoted: **595** across 50 new families.
+- Pair384: 150 new candidates; truncation: 0.
+- Gold / heldout / validation / test overlap: **0 / 0 / 0 / 0**.
+- V72 active question controller updated: **no**; rows added: **0**.
+
+Admission package: [`source-relative-question-next50-train-admission-v2`](../source-relative-question-next50-train-admission-v2/report.md).
+
+## Limits and next step
+
+Topic coverage remains **6/9** planned buckets, with licensing and transport overrepresented. Do not present this batch as balanced. Negatives are verified cross-question passages, not production-retriever hard negatives. The dataset is admitted; the reranker model has **not** been retrained or promoted. Current-law validity is **not** certified. Next, freeze this data revision and run the controlled train/validation learning-curve experiment without touching locked evaluation data.
+
+
+## New source-relative 50-question draft checkpoint (2026-11-03)
+
+This is a separate draft wave built from nine pinned source editions; it does not alter the previously admitted 50-query package or the V72 controller.
+
+- Draft packet: `../source-relative-question-wave-v6-question-review-v6/`; review UI: `../source-relative-question-wave-v6-question-review-v6/review.html`.
+- 50 distinct family candidates were drafted; 17 out-of-domain/unresolved raw drafts were invalidated and replaced. Full Vietnamese diacritics pass; max query-passage pair is 211/384 tokens.
+- Source/runtime transcript exact alignment: 30/50. The other 20 remain blocked; do not admit them based on paraphrase or metadata.
+- PDF check: 50 rows reviewed, 48 quote/fact passes, 2 blocked; 49 rendered pages and 7 text-layer rows have hash-pinned evidence under `../source-relative-question-wave-v6-pdf-verification-v2/`. Both manifests verify with zero integrity errors.
+- Q016 citation corrected to TT-14-2025-BXD in this derivative. Q017 is blocked pending an OCR/source revision (`thiết kể` vs PDF p.37 `thiết kế`); Q050 is blocked because its fact/quote is from a different provision than the cited passage.
+- No negatives, split assignment, or TRAIN admission. New admissions=0; V72 remains 66. All nine source editions remain unapproved and quarantined. Provider calls=0; reviewer Codex.
+
+**Gate: STOP_NOT_MET for source alignment and TRAIN admission.** Next action is a new hash-pinned source/chunk correction for the 20 alignment mismatches and Q017, then rejudge affected rows; Q050 needs a corrected fact/query mapping. Do not train or count this batch as ready-to-train until exact source, label, protected-scope, negative, and split gates pass.
+
+# Superseding Wave7 admission harness checkpoint (2026-11-03)
+
+The stale Wave6 STOP above is historical. Its Q017/Q050 and alignment blockers were corrected in immutable derivatives, and the current admitted package is `reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/source-relative-question-wave7-train-admission-v2`.
+
+- Independent read-only gate: `py -3.12 -m tools.data.verify_wave7_train_admission`.
+- Expected result: 50 new TRAIN queries, 50 positives, 100 independently reviewed zero-fact negatives; combined 232 queries / 741 pairs; Gold/heldout/validation/test overlap all zero.
+- The verifier must validate pinned hashes, exact source/quote binding, fact coverage, label consistency, receipts, protected-scope audit and split isolation.
+- On any verifier failure: stop and report the exact invariant. Never auto-repair, rewrite, regenerate, loosen a gate, or mutate source/questions/receipts to make the command pass.
+- This admission is training-data readiness only. It does not mean a model was trained/promoted, broad accuracy is certified, or current-law validity is certified. Topic coverage is 8/9; `inspection_technical` remains absent.
+
+## Next 50-question request — hard preflight (2026-11-03)
+
+- Do not ask Luna or another author to draft a 50-question TRAIN wave yet. `reports/train33-eligibility-ledger-v4/summary.json` says `new_question_quota=0` under the current locked split, and all33 coverage plan Tasks 2–5 (answer units, relation closure, new split, allocation) are not built.
+- Run `py -3.12 -m tools.data.all33_wave_authoring_preflight --count 50` before any authoring. It is read-only and exits nonzero while prerequisites are absent or allocation has fewer than 50 explicit TRAIN slots.
+- Current result: `STOP_PREREQUISITES_INCOMPLETE`, 12 required artifacts absent, authorized slots 0. Do not turn the requested count into an allocation, use protected documents, or generate draft questions before the new split is frozen.
+- After Tasks 2–5 complete, create only the count and source/unit slots explicitly authorized by allocation. Then review and run the admission gate; failed rows remain quarantined and are not auto-repaired to PASS.
+
+## Superseding all33 implementation checkpoint (2026-11-03)
+
+Read `reports/all33-coverage-v2-r4/STATUS.md` before resuming. Active corrected TRAIN remains `reports/train332-freeze-v1` (332 queries /1041 pairs); Wave7 232 is historical. No new questions/admissions/model training in this implementation. Earlier statements that12 artifacts are missing are superseded.
+
+Built real structural inventory, component proposal, split proposal and slot proposal for37 files/33 instruments:15627 spans;5259 structurally eligible candidates;1013 components;2160 review slots over20 instruments. Independent audit checked all source spans with zero errors. These counts are not semantic atomic-fact coverage or authorized question quota.
+
+Preflight now verifies stage output/input hashes, semantic review flags, split freeze and slot/unit/component witnesses. Current intended result is `STOP_PREREQUISITE_GATE_FAILED`: all artifacts exist, but semantic unit/duplicate review, table-context integration and baseline training lineage are incomplete;0 authorized authoring slots. Do not flip flags or rewrite manifests to open the gate.
+
+Next: review atomic facts and road-law domain; screen existing TRAIN332 fact overlap; close semantic aliases; join verified table contexts; verify prior baseline training families; then freeze the new split and authorize reviewed slots. Proposed slots have not yet been screened against all332 facts.340 relation records lack full binding/localization; affected groups stay quarantined.87 old evaluation families proposed for TRAIN are explicitly exposed regression for the new revision.
+
+Extractor fixes cover mixed plain/Markdown headings, quoted amendment clauses with full lead-ins, and fee schedules/forms after the last Article. Revisions before r4 are historical trials. All build stages refuse output overwrites.
+
+## Active continuation checkpoint — source review and baseline lineage (2026-11-03)
+
+Latest status: `reports/all33-coverage-v2-r5/STATUS.md`. Inventory r5 fixes wrapped references such as `Phụ lục I kèm theo Nghị định này` being mistaken for an appendix heading; r4 is historical.37 files/33 instruments,15564 spans,7827 structural candidates; full source-span audit0 errors. These are not atomic-fact coverage counts.
+
+`reports/all33-source-scope-review-v1/` holds50 source-scope approvals from14 instruments,12 HOLD and8 reserve. Review is self-review, not independent. Three nearest TRAIN facts were read per candidate; do not claim exhaustive semantic dedup against all394 TRAIN facts. No authored questions, authorized slots or new TRAIN admissions. All50 source unit hashes carry unchanged into r5 and remain in proposed TRAIN in `reports/all33-lineage-repaired-split-v2/`.
+
+Recovered actual baseline provenance from `getlink:TRAIN_COLAB/traffic-rag-reranker-v2` using rclone. Exact Drive/local model SHA matches6e40bc...e0052. `reports/all33-baseline-lineage-v1/audit-v2/` verifies historical73 queries/975 pairs (99 positive,876 negative), original bundle and notebook training contract. Protected validation/test are parsed for chunk metadata only; their questions/facts are not exported. Legacy `table::DOC::...` chunks must protect the real DOC, never a pseudo instrument named `table`; unlocated chunks conservatively protect their instrument.
+
+Original r4 proposal had57 evaluation family overlaps with baseline training. Current lineage-repaired split-v2 has0 after conservative repair, plus5 explicitly reviewed shared-fact alias pairs. It is still a proposal: semantic closure is incomplete, split is not frozen, allocation not authorized. Preflight consumes and hashes the downstream receipts, so baseline lineage check now passes while unresolved gates stay closed.
+
+Next: exact scoped fact quotes/parent/actor for reviewed50; remaining semantic aliases and table/form context; denominator/allocation acceptance; freeze split before authoring. Do not flip flags, call50 scopes50 questions, or call the historical73-query model bundle the current332-query dataset.36 focused tests passed; current preflight is STOP_PREREQUISITE_GATE_FAILED with0 authorized slots.
+
+## Superseding missing12 continuation (2026-11-04)
+
+Read `reports/missing12-next50-CURRENT.md` FIRST for current versions. Unified source bundle is nowv2:37 files/33 instruments/15565 exact units. ND238 corrected sourcev2 additionally restores PDFp2 missing amendment item2 heading; mixed-effect itemsv3 rebinds all17 affected scopes to new offsets. Source-read50 foci across10 missing unprotected instruments have250 nearest required-fact records read against TRAIN382, with four source-bound focus refinements; this is NOT exhaustive novelty certification or50 questions. Explicit source/quoted-target locators:33 ordinary+17 amendment foci. `reports/missing12-fact-targets-v1` binds17/17 targets/justified parents. TT105 typed-effects verifier passes21 effects preserving2026/2027 exceptions.17 focused tests passed before final target export. New-wave slots/questions/admissions remain0; active TRAIN382/1191 unchanged and verifierPASS. Next: exact atomic scopes, protected/cross-focus aliases, complete scoped relation dispositions, frozen split/allocation and preflight BEFORE authoring. Do not use the many older reports as the current source bundle.
+
+Latest operative-item checkpoint: `reports/missing12-per-locator-anchors-v1/STATUS.md`. Reviewed22 mixed amendment items,86 locators (79 bound;7 appendix locators outside ledger),20 exact external relation scopes and74/74 per-locator old-phrase matches. ND241 appendixII was missing from the coarse list; now included. ND238 Article19 item12 had an OCR comma where BOTH original PDFs (ND238p13,ND168p73) show semicolon. One-character PDF-confirmed derivative: `reports/missing12-source-corrections-v1/ND-238-2026/`; rejudged items in `reports/missing12-mixed-effect-items-v2/`, original untouched. Ten focused tests pass. This does not close full declarations, certify effect semantics, grant slots or admit questions. TRAIN remains382/1191,new-wave admissions0. Do not erase punctuation or bypass appendix/external/protected obligations.
+
+Read `reports/missing12-circular-target-witnesses-v1/STATUS.md` before resuming the missing-instrument next50 plan. Active admitted DATA is `reports/train382-r26-source-relative-v1`, 382 queries/1191 pairs; its read-only verifier passed again with errors empty. New-wave admissions and authoring slots remain zero. TT65 PDF p4 confirms a missing Article6 clause4 heading; heading-only derivative and re-extracted units: `reports/missing12-source-corrections-v1/TT-65-2024-BCA/`, original untouched. TT105 Article5 corrected scopes are carried into circular witnesses. `py -3.12 -m tools.data.verify_missing12_target_witnesses` verifies 99 exact target ARTICLE witnesses (69 decree,30 circular), errors empty. These are not certified subeffects, authoring slots or questions. Seven circular witnesses touch protected TT73. Four focused tests pass. Remaining: operative subeffect/appendix/external relation closure, fact/novelty review against TRAIN382, protected alias carry, frozen split/allocation, then preflight before authoring. Do not open quota from article witness counts. Root heading corrections are self-reviewed, not independent certification. No model trained/promoted.

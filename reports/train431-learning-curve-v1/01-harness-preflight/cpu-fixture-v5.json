@@ -1,0 +1,58 @@
+{
+  "bundle_manifest_sha256": "2aa09b3e92d0010551c5b0eac52740e54819bba96eb730bc58c4ed7a3033c23a",
+  "bundle_test_labels_exported": false,
+  "candidate_count": 3500,
+  "configured_seed": 20261105,
+  "fixture_metric_names": [
+    "all_fact_coverage10",
+    "document_mismatch10",
+    "fact_recall10",
+    "fact_recall20",
+    "mrr10",
+    "ndcg10"
+  ],
+  "gate": "PASS_CPU_FIXTURE",
+  "model_trained": false,
+  "optimizer_steps": 0,
+  "query_count": 70,
+  "role_group_counts": {
+    "diagnostic_role": {
+      "actor_vehicle_scope": 50,
+      "atomic_fact_ranking": 3,
+      "condition_exception_polarity": 22,
+      "cross_reference_relation": 8,
+      "multi_fact_completeness": 12,
+      "natural_language_robustness": 19,
+      "numeric_or_threshold": 28,
+      "source_identity": 2
+    },
+    "difficulty": {
+      "D1": 2,
+      "D2": 46,
+      "D3": 22
+    },
+    "risk": {
+      "R2": 32,
+      "R3": 38
+    },
+    "style": {
+      "colloquial": 5,
+      "direct": 43,
+      "resolved_followup": 6,
+      "scenario": 8,
+      "unknown": 8
+    },
+    "topic": {
+      "inspection_technical": 5,
+      "licensing_points_training": 3,
+      "registration_plates": 2,
+      "sanctions_violations": 39,
+      "traffic_rules_safety": 18,
+      "transport_business": 3
+    }
+  },
+  "role_sidecar_sha256": "cd2b3645545226595b720991f2e9c2736f61646f5fcd49917e354364eb0fba97",
+  "schema": "train431-learning-curve-cpu-fixture-v1",
+  "topic_risk_groups_available": true,
+  "validation_sha256": "c789c849f14cc9bd9db88378ab73fbe95f1d66f5a5a71a1ca692c5533b6ede68"
+}
