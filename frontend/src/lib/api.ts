@@ -42,6 +42,7 @@ const EVENT_TYPES: RequestStage[] = [
 const TERMINAL_STATUSES = new Set(['completed', 'refused', 'failed', 'expired', 'cancelled', 'rejected'])
 const POLL_INTERVAL_MS = 1200
 const POLL_TIMEOUT_MS = 45000
+const SSE_IDLE_TIMEOUT_MS = 65000
 const FEEDBACK_CATEGORY_ALLOWLIST = new Set<FeedbackCategory>([
   'helpful',
   'incorrect',
@@ -605,26 +606,55 @@ export function subscribeToRequest(
     }
   }
 
+  let settled = false
+  let idleTimer: number | undefined
   const events = new EventSource(resolveApiUrl(eventUrl), { withCredentials: true })
+  const clearIdleTimer = () => {
+    if (idleTimer !== undefined) {
+      window.clearTimeout(idleTimer)
+      idleTimer = undefined
+    }
+  }
+  const failStream = (message: string) => {
+    if (settled) return
+    settled = true
+    clearIdleTimer()
+    events.close()
+    handlers.onError(message)
+  }
+  const resetIdleTimer = () => {
+    clearIdleTimer()
+    idleTimer = window.setTimeout(() => {
+      failStream('Hết thời gian chờ kết nối trực tiếp.')
+    }, SSE_IDLE_TIMEOUT_MS)
+  }
+
+  resetIdleTimer()
   events.addEventListener('status', (event) => {
+    if (settled) return
+    resetIdleTimer()
     try {
       const payload = normalizeProgressPayload(JSON.parse((event as MessageEvent).data || '{}') as AnswerPayload)
       const stage = normalizeStage(payload)
       if (stage) handlers.onStage(stage)
       if (isCompletePayload(payload)) {
-        handlers.onCompleted(payload)
+        settled = true
+        clearIdleTimer()
         events.close()
+        handlers.onCompleted(payload)
       }
     } catch {
-      handlers.onError('Không đọc được dữ liệu phản hồi trực tiếp.')
-      events.close()
+      failStream('Không đọc được dữ liệu phản hồi trực tiếp.')
     }
   })
   events.onerror = () => {
-    handlers.onError('Mat ket noi SSE hoac phien da het han.')
+    failStream('Mat ket noi SSE hoac phien da het han.')
+  }
+  return () => {
+    settled = true
+    clearIdleTimer()
     events.close()
   }
-  return () => events.close()
 }
 
 export async function submitFeedback(input: {
@@ -696,7 +726,7 @@ export async function resolveCitations(citationIds: string[]): Promise<Citation[
 }
 
 export function normalizeCitations(payload: AnswerPayload): Citation[] {
-  const raw = payload.citations ?? []
+  const raw = Array.isArray(payload.citations) ? payload.citations : []
   return raw.map((item, index) => {
     if (typeof item === 'string') {
       const display = displayTextFromCitationId(item)
@@ -909,7 +939,11 @@ function isClarificationState(payload: Pick<AnswerPayload, 'status' | 'stage'>):
 }
 
 function isCompletePayload(payload: AnswerPayload): boolean {
-  return TERMINAL_STATUSES.has(payload.status ?? '') || isClarificationState(payload)
+  return (
+    TERMINAL_STATUSES.has(payload.status ?? '') ||
+    TERMINAL_STATUSES.has(payload.stage ?? '') ||
+    isClarificationState(payload)
+  )
 }
 
 function resolveApiUrl(pathOrUrl: string): string {

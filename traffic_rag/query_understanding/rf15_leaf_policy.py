@@ -69,7 +69,11 @@ def _first_missing_material_slots(profiles: tuple[object, ...], query: str, *, s
             if not has_speed:
                 return ("speed_excess_kmh",)
         if getattr(profile, "minimum_alcohol_value", None) is not None:
-            if not _has_alcohol_value(query):
+            has_alcohol = (
+                (situation is not None and situation.alcohol_value is not None)
+                or _has_alcohol_value(query)
+            )
+            if not has_alcohol:
                 return ("alcohol_value", "alcohol_unit")
     return ()
 
@@ -92,8 +96,12 @@ def _has_alcohol_value(query: str) -> bool:
     folded = strip_vietnamese_accents(query)
     return (
         re.search(r"(?:nong do con|con)\s*\d+(?:[,.]\d+)?", folded) is not None
+        or re.search(
+            r"\d+(?:[,.]\d+)?\s*(?:mg|miligam)\s*/\s*(?:100\s*(?:ml|mililit)|(?:1\s*)?(?:l|lit))",
+            folded,
+        ) is not None
         or (
             "nong do con" in folded
-            and re.search(r"(?:vuot|duoi|tren|den)\s*\d+(?:[,.]\d+)?", folded) is not None
+            and re.search(r"(?:vuot(?:\s+qua)?|duoi|tren|tu|den)\s*\d+(?:[,.]\d+)?", folded) is not None
         )
     )

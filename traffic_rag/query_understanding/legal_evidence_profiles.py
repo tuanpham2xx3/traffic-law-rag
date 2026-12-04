@@ -247,7 +247,7 @@ def resolve_evidence_profile(
         comparison = profile_by_id("alcohol_car_low_high_comparison")
         if comparison and all(term in folded for term in comparison.query_terms):
             return comparison
-        if re.search(r"(?:khong chap hanh yeu cau|tu choi)\s+kiem tra\s+(?:ve\s+)?nong do con", folded):
+        if re.search(r"(?:khong chap hanh(?:\s+yeu cau)?|tu choi)\s+(?:kiem tra|do)\s+(?:ve\s+)?nong do con", folded):
             return profile_by_id("alcohol_car_test_refusal")
         # Legal-threshold questions use comparative phrases and spelled-out
         # units; preserve strict boundaries rather than guessing a measurement.
