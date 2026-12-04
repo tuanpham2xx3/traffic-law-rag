@@ -25,7 +25,13 @@ from traffic_rag.query_understanding.legal_evidence_profiles import (
     resolve_evidence_profile,
     target_chunk_ids_for,
 )
-from traffic_rag.runtime.onnx_reranker import OnnxCrossEncoderReranker, RerankerLike, rerank_with_fallback
+from traffic_rag.runtime.claim_evidence_union import extract_legal_location
+from traffic_rag.runtime.onnx_reranker import (
+    OnnxCrossEncoderReranker,
+    RerankerLike,
+    rerank_with_claim_union_fallback,
+    rerank_with_fallback,
+)
 
 
 RETRIEVER_BM25_SAFE_ROUTER = "bm25_safe_router"
@@ -147,6 +153,9 @@ class RuntimeRetrieverConfig:
     reranker_batch_size: int = 4
     reranker_max_latency_ms: float = 5000.0
     reranker_threads: int = 2
+    claim_evidence_union_enabled: bool = False
+    article_clause_expansion_enabled: bool = False
+    article_clause_pull_max_per_article: int = 3
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -182,6 +191,9 @@ def config_from_env(env: dict[str, str] | None = None) -> RuntimeRetrieverConfig
         reranker_batch_size=int(values.get("TRAFFIC_RAG_RERANKER_BATCH_SIZE", "4")),
         reranker_max_latency_ms=float(values.get("TRAFFIC_RAG_RERANKER_MAX_LATENCY_MS", "5000")),
         reranker_threads=int(values.get("TRAFFIC_RAG_RERANKER_THREADS", "2")),
+        claim_evidence_union_enabled=values.get("TRAFFIC_RAG_CLAIM_EVIDENCE_UNION_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"},
+        article_clause_expansion_enabled=values.get("TRAFFIC_RAG_ARTICLE_CLAUSE_EXPANSION_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"},
+        article_clause_pull_max_per_article=max(1, min(10, int(values.get("TRAFFIC_RAG_ARTICLE_CLAUSE_PULL_MAX", "3")))),
     )
 
 
@@ -1234,12 +1246,80 @@ def _merge_candidate_pool_rows(
     return merged
 
 
+def _expand_article_clause_candidates(
+    pool_rows: list[dict[str, Any]],
+    chunks_by_article: dict[str, list[dict[str, Any]]],
+    chunks_by_id: dict[str, dict[str, Any]],
+    *,
+    max_seed_articles: int = 3,
+    max_per_article: int = 3,
+    max_total_added: int = 8,
+    pool_limit: int = 50,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Pull missing statutory sibling clauses for articles already hit in top pool rows."""
+    seen_ids = {str(row.get("chunk_id") or "") for row in pool_rows if row.get("chunk_id")}
+    seeded_articles: list[str] = []
+    seeded_set: set[str] = set()
+    for row in pool_rows[:10]:
+        cid = str(row.get("chunk_id") or "")
+        chunk = chunks_by_id.get(cid) or row
+        art_key, _, app_key = extract_legal_location(chunk)
+        if app_key is not None or not art_key or art_key in seeded_set:
+            continue
+        seeded_set.add(art_key)
+        seeded_articles.append(art_key)
+        if len(seeded_articles) >= max_seed_articles:
+            break
+
+    added_rows: list[dict[str, Any]] = []
+    added_ids: list[str] = []
+    for art_key in seeded_articles:
+        added_for_article = 0
+        for chunk in chunks_by_article.get(art_key, []):
+            if len(added_rows) >= max_total_added or added_for_article >= max_per_article:
+                break
+            cid = str(chunk.get("chunk_id") or "")
+            if not cid or cid in seen_ids:
+                continue
+            seen_ids.add(cid)
+            added_rows.append(
+                {
+                    "chunk_id": cid,
+                    "doc_id": chunk.get("doc_id"),
+                    "score": None,
+                    "bm25_rank": None,
+                    "source_variant": "article_clause_pull",
+                }
+            )
+            added_ids.append(cid)
+            added_for_article += 1
+
+    if not added_rows:
+        return list(pool_rows), {
+            "applied": False,
+            "seeded_articles": seeded_articles,
+            "added_count": 0,
+            "added_chunk_ids": [],
+        }
+
+    # Keep at least the top-10 pool rows intact while staying bounded at pool_limit.
+    kept_limit = max(min(len(pool_rows), 10), pool_limit - len(added_rows))
+    expanded = list(pool_rows[:kept_limit]) + added_rows
+    return expanded[:pool_limit], {
+        "applied": True,
+        "seeded_articles": seeded_articles,
+        "added_count": len(added_rows),
+        "added_chunk_ids": added_ids,
+    }
+
+
 class RuntimeRetriever:
     def __init__(self, config: RuntimeRetrieverConfig | None = None, *, reranker: RerankerLike | None = None) -> None:
         self.config = config or config_from_env()
         self.config = self._with_safe_corpus_fallback(self.config)
         self._chunks: list[dict[str, Any]] | None = None
         self._chunks_by_id: dict[str, dict[str, Any]] | None = None
+        self._chunks_by_article: dict[str, list[dict[str, Any]]] | None = None
         self._index: dict[str, Any] | None = None
         self._reranker = reranker
 
@@ -1286,6 +1366,18 @@ class RuntimeRetriever:
         if self._chunks_by_id is None:
             self._chunks_by_id = {str(chunk["chunk_id"]): chunk for chunk in self.chunks}
         return self._chunks_by_id
+
+    @property
+    def chunks_by_article(self) -> dict[str, list[dict[str, Any]]]:
+        if self._chunks_by_article is None:
+            grouped: dict[str, list[dict[str, Any]]] = {}
+            for chunk in self.chunks:
+                art_key, _, app_key = extract_legal_location(chunk)
+                if app_key is not None or not art_key:
+                    continue
+                grouped.setdefault(art_key, []).append(chunk)
+            self._chunks_by_article = grouped
+        return self._chunks_by_article
 
     @property
     def index(self) -> dict[str, Any]:
@@ -1363,8 +1455,26 @@ class RuntimeRetriever:
                     "applied": True, "query_sha256": query_hash(anchor_query),
                     "bounded_k": candidate_pool_k,
                 }
+        if self.config.article_clause_expansion_enabled:
+            candidate_pool_rows, pull_meta = _expand_article_clause_candidates(
+                candidate_pool_rows,
+                self.chunks_by_article,
+                self.chunks_by_id,
+                max_per_article=self.config.article_clause_pull_max_per_article,
+                pool_limit=candidate_pool_k,
+            )
+            candidate_pool_filters = {**candidate_pool_filters, "article_clause_pull": pull_meta}
         candidate_pool_latency_ms = (time.perf_counter() - pool_started) * 1000
         reranker_metadata = {"enabled": self.config.reranker_enabled, "applied": False, "fallback": None, "latency_ms": 0.0}
+        claim_union_metadata: dict[str, Any] = {
+            "enabled": self.config.claim_evidence_union_enabled,
+            "applied": False,
+            "is_multi_claim": False,
+            "claims": [],
+            "claim_to_citations": {},
+            "stats": {},
+            "fallback": None,
+        }
         if self.config.reranker_enabled:
             try:
                 active_reranker = self.reranker
@@ -1372,15 +1482,37 @@ class RuntimeRetriever:
                 active_reranker = None
                 reranker_metadata["fallback"] = type(exc).__name__
             if active_reranker is not None:
-                rows, measured = rerank_with_fallback(
-                    query=query,
-                    rows=candidate_pool_rows[: self.config.reranker_candidate_k],
-                    chunks_by_id=self.chunks_by_id,
-                    reranker=active_reranker,
-                    top_k=self.config.top_k,
-                    max_latency_ms=self.config.reranker_max_latency_ms,
-                )
-                reranker_metadata.update(measured)
+                rerank_input_rows = candidate_pool_rows[: self.config.reranker_candidate_k]
+                if self.config.article_clause_expansion_enabled:
+                    in_window = {str(r.get("chunk_id") or "") for r in rerank_input_rows}
+                    extra_pulled = [
+                        r for r in candidate_pool_rows[self.config.reranker_candidate_k :]
+                        if r.get("source_variant") == "article_clause_pull" and str(r.get("chunk_id") or "") not in in_window
+                    ]
+                    if extra_pulled:
+                        rerank_input_rows = (rerank_input_rows + extra_pulled)[:candidate_pool_k]
+                if self.config.claim_evidence_union_enabled:
+                    rows, measured, union_meta = rerank_with_claim_union_fallback(
+                        query=query,
+                        rows=rerank_input_rows,
+                        chunks_by_id=self.chunks_by_id,
+                        reranker=active_reranker,
+                        top_k=self.config.top_k,
+                        max_latency_ms=self.config.reranker_max_latency_ms,
+                        enable_article_clause_expansion=self.config.article_clause_expansion_enabled,
+                    )
+                    reranker_metadata.update(measured)
+                    claim_union_metadata.update(union_meta)
+                else:
+                    rows, measured = rerank_with_fallback(
+                        query=query,
+                        rows=rerank_input_rows,
+                        chunks_by_id=self.chunks_by_id,
+                        reranker=active_reranker,
+                        top_k=self.config.top_k,
+                        max_latency_ms=self.config.reranker_max_latency_ms,
+                    )
+                    reranker_metadata.update(measured)
         ranking_started = time.perf_counter()
         ranked_chunks = []
         for rank, row in enumerate(rows, start=1):
@@ -1388,7 +1520,14 @@ class RuntimeRetriever:
             chunk = self.chunks_by_id.get(chunk_id) or {}
             scenario_metadata = {
                 key: row[key]
-                for key in ("scenario_issue_ids", "primary_issue_id", "source_rank", "source_variant")
+                for key in (
+                    "scenario_issue_ids",
+                    "primary_issue_id",
+                    "source_rank",
+                    "source_variant",
+                    "p4_selection_reason",
+                    "p4_admitted_by_claims",
+                )
                 if key in row
             }
             if "scenario_issue_ids" in row:
@@ -1455,6 +1594,7 @@ class RuntimeRetriever:
                 "filters_applied": candidate_pool_filters,
             },
             "reranker": reranker_metadata,
+            "claim_evidence_union": claim_union_metadata,
             "filters": filters,
             "error": None,
             "fallback": None,

@@ -139,6 +139,9 @@ class ProductionConfig:
     reranker_batch_size: int = 4
     reranker_max_latency_ms: float = 5000.0
     reranker_threads: int = 2
+    claim_evidence_union_enabled: bool = False
+    article_clause_expansion_enabled: bool = False
+    article_clause_pull_max_per_article: int = 3
     live_canary_enabled: bool = False
     live_canary_capture_enabled: bool = False
     live_canary_percent: float = 5.0
@@ -498,6 +501,23 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         ),
         reranker_threads=_int_between(
             "TRAFFIC_RAG_RERANKER_THREADS", values.get("TRAFFIC_RAG_RERANKER_THREADS"), default=2, minimum=1, maximum=8
+        ),
+        claim_evidence_union_enabled=_bool(
+            "TRAFFIC_RAG_CLAIM_EVIDENCE_UNION_ENABLED",
+            values.get("TRAFFIC_RAG_CLAIM_EVIDENCE_UNION_ENABLED"),
+            default=False,
+        ),
+        article_clause_expansion_enabled=_bool(
+            "TRAFFIC_RAG_ARTICLE_CLAUSE_EXPANSION_ENABLED",
+            values.get("TRAFFIC_RAG_ARTICLE_CLAUSE_EXPANSION_ENABLED"),
+            default=False,
+        ),
+        article_clause_pull_max_per_article=_int_between(
+            "TRAFFIC_RAG_ARTICLE_CLAUSE_PULL_MAX",
+            values.get("TRAFFIC_RAG_ARTICLE_CLAUSE_PULL_MAX"),
+            default=3,
+            minimum=1,
+            maximum=10,
         ),
         live_canary_enabled=_bool(
             "TRAFFIC_RAG_LIVE_CANARY_ENABLED",

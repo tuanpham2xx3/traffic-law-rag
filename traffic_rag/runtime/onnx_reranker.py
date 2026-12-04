@@ -8,6 +8,8 @@ from typing import Any, Protocol
 
 import numpy as np
 
+from traffic_rag.runtime.claim_evidence_union import UnionConfig, run_claim_evidence_union
+
 
 class RerankerLike(Protocol):
     def rerank(self, query: str, rows: list[dict[str, Any]], chunks_by_id: dict[str, dict[str, Any]], *, top_k: int) -> list[dict[str, Any]]: ...
@@ -87,3 +89,112 @@ def rerank_with_fallback(*, query: str, rows: list[dict[str, Any]], chunks_by_id
     if latency_ms > max_latency_ms:
         return rows[:top_k], {"applied": False, "fallback": "latency_budget_exceeded", "latency_ms": latency_ms}
     return ranked, {"applied": True, "fallback": None, "latency_ms": latency_ms}
+
+
+def rerank_with_claim_union_fallback(
+    *,
+    query: str,
+    rows: list[dict[str, Any]],
+    chunks_by_id: dict[str, dict[str, Any]],
+    reranker: RerankerLike,
+    top_k: int,
+    max_latency_ms: float,
+    enable_article_clause_expansion: bool = False,
+) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
+    """Run P4 claim-wise evidence union reranking with strict latency/error fallback."""
+    if not rows:
+        return (
+            [],
+            {"applied": False, "fallback": "empty_rows", "latency_ms": 0.0},
+            {"applied": False, "is_multi_claim": False, "claims": [], "claim_to_citations": {}, "stats": {}, "fallback": "empty_rows"},
+        )
+    scorer = getattr(reranker, "score", None)
+    if not callable(scorer):
+        ranked, measured = rerank_with_fallback(
+            query=query,
+            rows=rows,
+            chunks_by_id=chunks_by_id,
+            reranker=reranker,
+            top_k=top_k,
+            max_latency_ms=max_latency_ms,
+        )
+        return (
+            ranked,
+            measured,
+            {"applied": False, "fallback": "scorer_unavailable", "is_multi_claim": False, "claims": [], "claim_to_citations": {}, "stats": {}},
+        )
+
+    started = time.perf_counter()
+    rows_by_id: dict[str, tuple[int, dict[str, Any]]] = {}
+    blind_cands: list[dict[str, Any]] = []
+    for source_rank, row in enumerate(rows, start=1):
+        cid = str(row.get("chunk_id") or "").strip()
+        if not cid or cid in rows_by_id:
+            continue
+        rows_by_id[cid] = (source_rank, row)
+        chunk = chunks_by_id.get(cid) or {}
+        passage = _candidate_text(chunk) or cid
+        cand: dict[str, Any] = {"chunk_id": cid, "passage": passage}
+        doc_id = row.get("doc_id") or chunk.get("doc_id")
+        if doc_id:
+            cand["doc_id"] = doc_id
+        if isinstance(chunk.get("article_path"), dict):
+            cand["article_path"] = chunk["article_path"]
+        blind_cands.append(cand)
+
+    try:
+        result = run_claim_evidence_union(
+            query,
+            blind_cands,
+            scorer,
+            config=UnionConfig(top_k=top_k, enable_article_clause_expansion=enable_article_clause_expansion),
+        )
+    except Exception as exc:
+        latency_ms = (time.perf_counter() - started) * 1000
+        fallback_name = type(exc).__name__
+        return (
+            rows[:top_k],
+            {"applied": False, "fallback": fallback_name, "latency_ms": latency_ms},
+            {"applied": False, "fallback": fallback_name, "is_multi_claim": False, "claims": [], "claim_to_citations": {}, "stats": {}},
+        )
+
+    latency_ms = (time.perf_counter() - started) * 1000
+    if latency_ms > max_latency_ms:
+        return (
+            rows[:top_k],
+            {"applied": False, "fallback": "latency_budget_exceeded", "latency_ms": latency_ms},
+            {"applied": False, "fallback": "latency_budget_exceeded", "is_multi_claim": False, "claims": [], "claim_to_citations": {}, "stats": {}},
+        )
+
+    traces_by_id = {trace.chunk_id: trace for trace in result.traces}
+    ranked_rows: list[dict[str, Any]] = []
+    for cid in result.ordered_chunk_ids[:top_k]:
+        source_rank, orig_row = rows_by_id[cid]
+        trace = traces_by_id[cid]
+        updated = dict(orig_row)
+        updated.update(
+            source_rank=source_rank,
+            reranker_score=trace.global_score,
+            p4_selection_reason=trace.selection_reason,
+            p4_admitted_by_claims=list(trace.admitted_by_claims),
+        )
+        ranked_rows.append(updated)
+
+    claim_union_meta = {
+        "applied": True,
+        "fallback": None,
+        "version": result.decomposition.version,
+        "is_multi_claim": result.decomposition.is_multi_claim,
+        "claims": [
+            {
+                "claim_id": c.claim_id,
+                "focus_text": c.focus_text,
+                "retrieval_query": c.retrieval_query,
+                "split_reason": c.split_reason,
+            }
+            for c in result.decomposition.claims
+        ],
+        "claim_to_citations": {k: list(v) for k, v in result.claim_to_citations.items()},
+        "stats": dict(result.stats),
+    }
+    return ranked_rows, {"applied": True, "fallback": None, "latency_ms": latency_ms, "mode": "claim_evidence_union"}, claim_union_meta
