@@ -183,9 +183,12 @@ test.describe('live Gold RAG through deployed FE', () => {
         const uiSettlementStarted = Date.now()
         row.uiSettled = await page.waitForFunction(() => {
           const composerNode = document.querySelector('#composer')
-          const stop = [...document.querySelectorAll('button')].some(button =>
-            /^Dừng$/i.test((button.getAttribute('aria-label') ?? button.textContent ?? '').trim()),
-          )
+          const composerForm = document.querySelector('form.composer')
+          const stop = composerForm
+            ? [...composerForm.querySelectorAll('button')].some(button =>
+                /^Dừng$/i.test((button.getAttribute('aria-label') ?? button.textContent ?? '').trim()),
+              )
+            : false
           return composerNode instanceof HTMLTextAreaElement && !composerNode.disabled && !stop
         }, undefined, { timeout: 10_000 }).then(() => true).catch(() => false)
         row.uiSettlementMs = Date.now() - uiSettlementStarted
@@ -197,7 +200,7 @@ test.describe('live Gold RAG through deployed FE', () => {
         row.visibleCitationCount = await assistant.locator('.citation-row button').count()
         row.skeletonCount = await page.locator('.skeleton-line, [class*="skeleton"]').count()
         row.composerDisabled = await composer.isDisabled()
-        row.stopButtonVisible = await page.getByRole('button', { name: /^Dừng$/i }).isVisible().catch(() => false)
+        row.stopButtonVisible = await page.locator('form.composer').getByRole('button', { name: /^Dừng$/i }).isVisible().catch(() => false)
         row.consoleErrors = consoleErrors
         row.failedRequests = failedRequests
       } catch (error) {

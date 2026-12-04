@@ -808,6 +808,92 @@ describe('request status, errors, and feedback API', () => {
     expect(close).toHaveBeenCalledTimes(1)
   })
 
+  it('completes SSE when stage is terminal even without a terminal status field', async () => {
+    vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+    const listeners = new Map<string, (event: MessageEvent) => void>()
+    const close = vi.fn()
+    const EventSourceMock = vi.fn(function EventSourceMock(this: {
+      addEventListener: (type: string, listener: (event: MessageEvent) => void) => void
+      close: () => void
+      onerror: null
+    }) {
+      this.addEventListener = vi.fn((type: string, listener: (event: MessageEvent) => void) => {
+        listeners.set(type, listener)
+      })
+      this.close = close
+      this.onerror = null
+    })
+    vi.stubGlobal('EventSource', EventSourceMock)
+
+    const { subscribeToRequest } = await import('./api')
+    const completed: AnswerPayload[] = []
+    const onError = vi.fn()
+    subscribeToRequest('/v1/requests/request-stage-terminal/events', {
+      onStage: vi.fn(),
+      onCompleted: (payload) => completed.push(payload),
+      onError,
+    })
+
+    listeners.get('status')?.(new MessageEvent('status', {
+      data: JSON.stringify({
+        request_id: 'request-stage-terminal',
+        status: 'processing',
+        stage: 'refused',
+        answer: 'Tu choi.',
+      }),
+    }))
+
+    expect(completed).toHaveLength(1)
+    expect(completed[0].stage).toBe('refused')
+    expect(close).toHaveBeenCalledTimes(1)
+    expect(onError).not.toHaveBeenCalled()
+  })
+
+  it('triggers SSE error fallback on idle stream timeout and deduplicates callbacks', async () => {
+    vi.useFakeTimers()
+    try {
+      vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
+      const close = vi.fn()
+      const instances: Array<{
+        addEventListener: (type: string, listener: (event: MessageEvent) => void) => void
+        close: () => void
+        onerror: (() => void) | null
+      }> = []
+      const EventSourceMock = vi.fn(function EventSourceMock(this: {
+        addEventListener: (type: string, listener: (event: MessageEvent) => void) => void
+        close: () => void
+        onerror: (() => void) | null
+      }) {
+        this.addEventListener = vi.fn()
+        this.close = close
+        this.onerror = null
+        instances.push(this)
+      })
+      vi.stubGlobal('EventSource', EventSourceMock)
+
+      const { subscribeToRequest } = await import('./api')
+      const onError = vi.fn()
+      subscribeToRequest('/v1/requests/request-sse-timeout/events', {
+        onStage: vi.fn(),
+        onCompleted: vi.fn(),
+        onError,
+      })
+
+      vi.advanceTimersByTime(65_000)
+      instances[0]?.onerror?.()
+
+      expect(onError).toHaveBeenCalledTimes(1)
+      expect(close).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('returns an empty list when normalizeCitations receives a non-array citations value', async () => {
+    const { normalizeCitations: norm } = await import('./api')
+    expect(norm({ citations: 'unexpected-string' as unknown as string[] })).toEqual([])
+  })
+
   it('sends authenticated message-scoped feedback without forbidden identifiers', async () => {
     vi.stubEnv('VITE_TRAFFIC_RAG_API_BASE', 'https://api.example.test')
     const fetchMock = vi.fn().mockResolvedValue({ ok: true })

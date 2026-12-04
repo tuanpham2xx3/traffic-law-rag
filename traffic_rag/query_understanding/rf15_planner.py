@@ -210,11 +210,13 @@ def plan_situation(query: str, *, max_scenarios: int = 2, situation_override: Tr
         and any(term in folded for term in ("giay phep lai xe", "gplx", "bang lai"))
     ):
         return SituationPlan("proceed_with_caveat", situation, ("rental_license_reference",))
+    if any(term in folded for term in ("giay phep lai xe quoc te", "gplx quoc te", "bang lai quoc te", "cong uoc vien")):
+        return SituationPlan("proceed_with_caveat", situation, ("international_license_reference",))
     if any(term in folded for term in FOREIGN_JURISDICTION_TERMS):
         return SituationPlan("unsupported_scope", situation, ("foreign_jurisdiction_unsupported",))
     if _bare_legal_reference(folded):
         return SituationPlan("ask_clarification", situation, ("legal_document_missing",), clarification_question="Bạn vui lòng cho biết tên hoặc số hiệu văn bản (ví dụ Nghị định/Thông tư) cần tra.")
-    if any(term in folded for term in ("truoc nam", "sau nam", "nam 20", "truoc day", "thoi diem truoc day", "chuyen tiep", "thay the", "bai bo", "tu nam nao", "tu khi nao", "ap dung tu")):
+    if any(term in folded for term in ("truoc nam", "sau nam", "nam 20", "truoc day", "thoi diem truoc day", "chuyen tiep", "thay the", "bai bo", "tu nam nao", "tu khi nao", "ap dung tu", "con hieu luc", "het hieu luc", "mat hieu luc")):
         # Validity/transition wording is a retrieval hint, not a reason to
         # terminate before the corpus can supply the effective-date evidence.
         return SituationPlan("proceed_with_caveat", situation, ("validity_evidence_required",))

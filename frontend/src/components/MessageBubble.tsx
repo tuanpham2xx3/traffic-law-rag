@@ -308,15 +308,16 @@ function revealDuration(length: number): number {
 }
 
 function useAdaptiveReveal(content: string, enabled: boolean): { text: string; complete: boolean } {
-  const graphemes = useMemo(() => splitGraphemes(content), [content])
-  const [visibleCount, setVisibleCount] = useState(enabled ? 0 : graphemes.length)
+  const reducedMotion =
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const animate = enabled && !reducedMotion
+  const graphemes = useMemo(() => (animate ? splitGraphemes(content) : []), [animate, content])
+  const [visibleCount, setVisibleCount] = useState(0)
 
   useEffect(() => {
-    const reducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!enabled || reducedMotion) {
-      setVisibleCount(graphemes.length)
-      return
-    }
+    if (!animate) return
     setVisibleCount(0)
     if (graphemes.length === 0) return
     const tickMs = 32
@@ -330,7 +331,11 @@ function useAdaptiveReveal(content: string, enabled: boolean): { text: string; c
       })
     }, tickMs)
     return () => window.clearInterval(timer)
-  }, [enabled, graphemes])
+  }, [animate, graphemes])
+
+  if (!animate) {
+    return { text: content, complete: true }
+  }
 
   return {
     text: graphemes.slice(0, visibleCount).join(''),

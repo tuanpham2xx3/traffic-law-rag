@@ -56,7 +56,7 @@ def extract_quantities(value: str | NormalizedText) -> tuple[QuantityV2, ...]:
     protected = [match.span() for match in re.finditer(r"\b\d{1,4}\s*/\s*\d{4}\b", text)]
 
     interval_re = re.compile(
-        rf"\b(?P<lower_word>tren|hon|tu)\s+(?P<lower>{_NUM})\s+(?:den|toi|-)\s+(?P<upper>{_NUM})\s*(?P<unit>{_SPEED_UNIT})\b"
+        rf"\b(?P<lower_word>tren|hon|tu)\s+(?P<lower>{_NUM})\s*(?:{_SPEED_UNIT}\s*)?(?:den|toi|-)\s+(?P<upper>{_NUM})\s*(?P<unit>{_SPEED_UNIT})\b"
     )
     for match in interval_re.finditer(text):
         source = _span(normalized, match)
