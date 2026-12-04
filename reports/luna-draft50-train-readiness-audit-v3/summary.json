@@ -1,0 +1,53 @@
+{
+  "schema": "luna-draft50-train-readiness-audit-v3",
+  "status": "NOT_TRAIN_READY",
+  "draft": {
+    "rows": 50,
+    "source_bound": 50,
+    "shape_token_pass": 50,
+    "independent_question_fact_pass": 50,
+    "literal_question_mark_corruption_fixed": 12,
+    "malformed_internal_question_marks_remaining": 0,
+    "runtime_chunk_alignment_certified": false,
+    "negative_candidates_reviewed": 0,
+    "train_admitted": 0
+  },
+  "latest_questions": "reports/luna-draft50-output-v11/questions.jsonl",
+  "questions_sha256": "d59377d82f3d44e7600a349663cacf94b4d89a03d43c0907148132365a67cf39",
+  "independent_review": "reports/luna-draft50-output-v11/independent-question-review.json",
+  "independent_review_sha256": "b0a3e0e6442dae10c91c7276e1aa4475ba20bbe86a1486dd5b9f9f3eca1f9227",
+  "global_preflight": {
+    "status": "STOP_PREREQUISITE_GATE_FAILED",
+    "authorized_train_slots": 0,
+    "allocation_manifest_passed": false,
+    "coverage_targets_passed": false,
+    "atomic_unit_denominator_reviewed": false,
+    "semantic_component_closure_reviewed": false,
+    "split_frozen_for_authoring": false,
+    "baseline_training_lineage_verified": true
+  },
+  "semantic_review_progress": {
+    "structural_candidate_spans": 7827,
+    "self_reviewed": 94,
+    "eligible_atomic_now": 60,
+    "needs_atomization": 18,
+    "needs_context": 3,
+    "needs_table_review": 1,
+    "needs_relation_context": 1,
+    "quarantine_relation": 3,
+    "quarantine_source_quality": 3,
+    "excluded": 5,
+    "remaining_manually_screened_candidates": 445,
+    "independent_certification": false
+  },
+  "unresolved_relation_records": 340,
+  "train332_mutated": false,
+  "model_retrained_or_promoted": false,
+  "provider_calls": 0,
+  "report": "reports/luna-draft50-train-readiness-audit-v3/REPORT.md",
+  "limitations": [
+    "Question/fact review is not complete TRAIN admission.",
+    "The 94 semantic dispositions are Codex self-review, not independent legal certification.",
+    "No negatives, runtime-chunk alignment, global denominator closure, or split freeze are complete."
+  ]
+}

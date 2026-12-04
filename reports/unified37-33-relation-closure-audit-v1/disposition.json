@@ -1,0 +1,12 @@
+{
+  "schema": "audit-revision-disposition-v1",
+  "revision": "reports/unified37-33-relation-closure-audit-v1",
+  "status": "INVALIDATED_DO_NOT_USE_FOR_PROTECTED_TEXT_NONEXPOSURE_CLAIM",
+  "reason": "A broad ripgrep command over reports and data printed a question-like query field in tool output. Its membership in Gold/heldout could not be established. The prior manifest's assertion that protected question text was not opened is therefore unsupported.",
+  "observed_content_used_for_decisions": false,
+  "scope": "Only the nonexposure/protected-text claim is invalidated; source identity/hash reconciliation and edge counts remain reproducible inputs, but must be consumed through the corrected v2 receipt.",
+  "action": "Preserve v1 bytes; do not cite v1 as current. V2 records possible accidental exposure and continues only with source/family/split metadata, without opening question wording.",
+  "reviewer": "Codex /root",
+  "provider_calls": 0,
+  "v1_manifest_sha256": "552FEB88FAB29C6303D2E955F36B06E3324D9990AC6DF4FA8B8BEDAD924F6099"
+}

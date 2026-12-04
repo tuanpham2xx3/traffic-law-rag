@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4821,
+    "completion_tokens": 426,
+    "total_tokens": 5247,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1829
+    }
+  },
+  "response": {
+    "id": "job_f8e5fda9349da5e7",
+    "source_hash": "24f94ecb24f22a1cfb2c5b1bd4c5564208af2f05cc9c174cc072825be72cf193",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định căn cứ và nội dung Quy chế đấu giá do tổ chức hành nghề đấu giá tài sản ban hành."
+      }
+    ],
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Căn cứ kế hoạch tổ chức đấu giá, tổ chức hành nghề đấu giá tài sản ban hành Quy chế đấu giá gồm các nội dung: danh sách biển số xe đưa ra đấu giá; thời gian đấu giá; giá khởi điểm, bước giá; tài khoản thanh toán tiền đặt trước tham gia đấu giá; cách thức tham gia đấu giá.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "tổ chức hành nghề đấu giá tài sản",
+        "vehicle": "biển số xe",
+        "action": "ban hành Quy chế đấu giá",
+        "conditions": [
+          "Căn cứ kế hoạch tổ chức đấu giá"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Quy chế đấu giá biển số xe"
+      }
+    ],
+    "unresolved_scope": null,
+    "completeness_notes": "Đã trích xuất đầy đủ quy định tại Điều 12 về Quy chế đấu giá biển số xe."
+  },
+  "seconds": 20.51,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

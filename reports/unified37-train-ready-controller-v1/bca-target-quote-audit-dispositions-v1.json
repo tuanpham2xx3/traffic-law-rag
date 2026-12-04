@@ -1,0 +1,18 @@
+{
+  "schema": "bca-target-quote-audit-dispositions-v1",
+  "as_of": "2026-11-02",
+  "revisions": [
+    {
+      "artifact": "bca-target-quote-audit-v1",
+      "manifest_sha256": "0b809263bb7f66c2346da0bdcddde5a8b56be4b38aff8361984c9bcf91f99531",
+      "disposition": "INVALIDATED_DO_NOT_USE_FOR_CURRENT_COUNTS",
+      "reason": "Four rows with target provisions Ph? l?c I-IV had operation=replaces but were incorrectly classified as addition target payloads.",
+      "superseded_by": "bca-target-quote-audit-v2"
+    },
+    {
+      "artifact": "bca-target-quote-audit-v2",
+      "disposition": "CURRENT_REVISION",
+      "purpose": "Reclassifies added article/clause absence gates separately from replaced appendix payload gates."
+    }
+  ]
+}

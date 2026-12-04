@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4054,
+    "completion_tokens": 493,
+    "total_tokens": 4547
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0046::historical-rejudge::3",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản đề cập đến nội dung ghi lời khai của những người điều khiển phương tiện và những người liên quan trong vụ tai nạn chưa xác định dấu hiệu tội phạm, không chứa thông tin về hoạt động truy tìm phương tiện hay người điều khiển."
+      },
+      {
+        "id": "s500_0048::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn chỉ quy định về việc thanh toán khoản chênh lệch tiền lương phát sinh khi khách hàng yêu cầu kiểm định ngoài giờ làm việc hoặc ngày nghỉ/lễ, không đề cập đến nguyên tắc xác định các chi phí phát sinh thêm chung theo yêu cầu."
+      },
+      {
+        "id": "s500_0048::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn nói về trách nhiệm của Bộ Giáo dục và Đào tạo và các cơ quan trong việc tích hợp kiến thức an toàn giao thông vào chương trình giảng dạy, hoàn toàn không liên quan đến chi phí kiểm định xe."
+      },
+      {
+        "id": "s500_0048::historical-rejudge::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định thẩm quyền của Bộ trưởng Bộ Giao thông vận tải về đào tạo lái xe, không liên quan đến chi phí phát sinh khi kiểm định xe."
+      }
+    ]
+  },
+  "seconds": 1.77
+}

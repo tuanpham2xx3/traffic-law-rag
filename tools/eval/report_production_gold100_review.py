@@ -109,6 +109,10 @@ def aggregate(cases, payload, review_path='', adjudications=None, adjudication_p
                          'path': review_path, 'job': job.get('id'),
                          'provider': payload.get('provider'), 'model': payload.get('model'),
                          'prompt_sha256': job.get('prompt_sha256')}})
+        if job.get('carry_forward'):
+            rows[-1]['reviewer_provenance'] = job.get('original_reviewer_provenance', {})
+            rows[-1]['inherited_review'] = True
+            rows[-1]['original_review'] = job.get('original_review', original_review)
         if case['id'] in adjudicated:
             rows[-1]['original_review'] = original_review
             rows[-1]['original_reviewer_provenance'] = rows[-1]['reviewer_provenance']
@@ -153,7 +157,8 @@ def render(report):
                               'reviewer_provenance': row['reviewer_provenance']}, ensure_ascii=False, indent=2)
         if 'original_review' in row:
             details += '\n' + json.dumps({'original_review': row['original_review'],
-                                        'adjudication_provenance': row['adjudication_provenance']}, ensure_ascii=False, indent=2)
+                                        'adjudication_provenance': row.get('adjudication_provenance'),
+                                        'inherited_review': row.get('inherited_review', False)}, ensure_ascii=False, indent=2)
         blocks.append('<article><h2>' + escape(case['id']) + ' · ' + escape(row['status']) +
                       '</h2><p>' + escape(case.get('category', '')) + '</p><p>' +
                       escape(case.get('question', '')) + '</p><p>' +
@@ -171,12 +176,14 @@ def main():
     parser = argparse.ArgumentParser(); parser.add_argument('--draft-dir', type=Path, required=True)
     parser.add_argument('--adjudications', type=Path)
     parser.add_argument('--output-tag', choices=['adjudicated'])
+    parser.add_argument('--cases-file', type=Path)
+    parser.add_argument('--review-file', type=Path)
     args = parser.parse_args(); root = args.draft_dir
     if bool(args.adjudications) != bool(args.output_tag):
         raise ValueError('adjudications_require_output_tag')
-    source = root / 'provisional-gold100.json'
+    source = args.cases_file or root / 'provisional-gold100.json'
     preferred = root / 'review-local-pro-low-results.json'
-    review_path = preferred if preferred.exists() else root / 'review-local-38-high-results.json'
+    review_path = args.review_file or (preferred if preferred.exists() else root / 'review-local-38-high-results.json')
     cases = json.loads(source.read_text(encoding='utf-8'))
     payload = json.loads(review_path.read_text(encoding='utf-8')) if review_path.exists() else {}
     adjudications = json.loads(args.adjudications.read_text(encoding='utf-8')) if args.adjudications else None

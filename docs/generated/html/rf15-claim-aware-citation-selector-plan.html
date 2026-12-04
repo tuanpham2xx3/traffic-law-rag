@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RF15 Claim-Aware Citation Selector Implementation Plan</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="python-codebase-cleanup-plan.html">Python Codebase Cleanup Plan</a><a class="nav-link" href="python-import-index.html">Python Import Index</a><a class="nav-link" href="readme.html">Architecture Docs</a><a class="nav-link" href="remaining-folder-cleanup-plan.html">Remaining Folder Cleanup Plan</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="bm25-location-lock-owner-approval.html">BM25 Location-Lock Owner Approval Request</a><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="easy-native-ocr-batch-report-2026-09-06.html">Báo cáo OCR nhóm PDF dễ 2026-09-06</a><a class="nav-link" href="ingestion-readme.html">ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</a><a class="nav-link" href="nd168-ocr-official-consensus-report-2026-09-06.html">Báo cáo OCR ND-168-2024 đối chiếu nguồn chính thức</a><a class="nav-link" href="ocr-v2-overnight-batch-report-2026-09-07.html">Báo cáo OCR v2 — batch đêm 2026-09-07</a><a class="nav-link" href="ocr-v2-runbook.html">OCR v2 local runbook</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-hybrid-retrieval-design.html">Traffic-RAG hybrid retrieval design</a><a class="nav-link" href="traffic-rag-ke-hoach-pipeline-ocr-moi.html">Traffic-RAG - Ke hoach pipeline OCR moi</a><a class="nav-link" href="traffic-rag-ocr-paddle-gemini31-review-plan-2026-09-06.html">Traffic-RAG - Plan OCR Paddle + Gemini 3.1 review toàn corpus</a><a class="nav-link" href="traffic-rag-retrieval-eval-bm25-hardening-plan.html">Traffic-RAG - Retrieval Evaluation + BM25 Hardening</a><a class="nav-link" href="tt47-ocr-token-eval-report-2026-09-06.html">Báo cáo thử OCR và tiêu thụ token TT-47-2024-BGTVT</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="table-extraction-hardening-c8069501-plan.html">Kế hoạch: củng cố trích xuất bảng cho ingestion/</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a><a class="nav-link" href="traffic-rag-situation-parser-plan.html">Traffic-RAG - Situation Parser Candidate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="cit-01a-backend-citation-resolver.html">CIT-01A — Backend Citation Resolver and API</a><a class="nav-link" href="cit-01b-frontend-source-panel.html">CIT-01B — Frontend Source Panel Integration</a><a class="nav-link" href="cit-01c-r2-corpus-release-sync.html">CIT-01C — R2 Corpus Release and Sync</a><a class="nav-link" href="readme.html">CIT-01 — Public Legal Citation Detail</a><a class="nav-link" href="cit-02-citation-data-presentation-quality-plan.html">CIT-02 — Citation Data and Presentation Quality Campaign</a><a class="nav-link" href="cit-02-implementation-run-2026-07-04.html">CIT-02 implementation run — 2026-07-04</a><a class="nav-link" href="rf15-citation-recovery-improvement-plan.html">RF15 Citation Recovery Improvement Plan</a><a class="nav-link" href="rf15-claim-aware-citation-selector-plan.html" style="background:#fff;font-weight:700">RF15 Claim-Aware Citation Selector Implementation Plan</a><a class="nav-link" href="rf15-live-benchmark-remediation-plan.html">RF15 Live-Benchmark Remediation Plan</a><a class="nav-link" href="rf15-v2-300-benchmark-remediation-plan.html">RF15 v2 — Kế hoạch khắc phục benchmark 300 câu</a><a class="nav-link" href="rf15-v2-300-evidence-first-implementation-plan.html">RF15 v2 — Evidence-first implementation plan cho benchmark 300 câu</a><a class="nav-link" href="rf15-v2-lab-benchmark-fixture-request.html">RF15 v2 — Yêu cầu tạo fixture benchmark từ corpus pháp luật</a><a class="nav-link" href="rf15-v2-scope-firewall-contract-plan.html">RF15 v2 — Scope Firewall &amp; Executable Contract Plan</a><a class="nav-link" href="rf15_v2_taxonomy_and_review.html">RF15 v2 corpus fixture — taxonomy and review</a><a class="nav-link" href="rf2-gold-owner-review-checklist-2026-07-07.html">RF2 Gold Owner Review Checklist - 2026-07-07</a><a class="nav-link" href="rf2-real-corpus-sourcing-plan.html">RF2 Real-corpus Sourcing Plan</a><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a><a class="nav-link" href="traffic-rag-live-playwright-gold-pentest-plan-2026-09-05.html">Traffic RAG Live Playwright Gold Pentest Plan</a><a class="nav-link" href="traffic-rag-parser-v2-rebuild-test-score-plan-2026-09-06.html">Traffic RAG Parser V2 Rebuild, Test and Scoring Plan</a><a class="nav-link" href="traffic-rag-rf1-implementation-run-2026-07-07.html">RF1 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf1-rag-framework-architecture-campaign-plan.html">RF1 - RAG Framework Architecture Campaign Plan</a><a class="nav-link" href="traffic-rag-rf10-1-gemini-answer-benchmark-run-2026-07-09.html">RF10.1 Gemini Answer Benchmark Run</a><a class="nav-link" href="traffic-rag-rf10-2-answer-completeness-run-2026-07-09.html">RF10.2 Answer Completeness Triage Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-3-answer-planning-run-2026-07-09.html">RF10.3 Answer Planning Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4-scale-answer-benchmark-run-2026-07-09.html">RF10.4 Scale Answer Benchmark Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-gold-expansion-and-100-case-run-2026-07-09.html">RF10.4a Gold Expansion and 100-Case Answer Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-owner-reviewed-gold-run-2026-07-09.html">RF10.4a Owner-Reviewed Gold Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-5-reviewed-answer-triage-run-2026-07-09.html">RF10.5 Reviewed Answer Triage Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-apply-run-2026-07-09.html">RF10.5a Metadata Gold Cleanup Apply Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-review-2026-07-09.html">RF10.5a Metadata Gold Cleanup Review</a><a class="nav-link" href="traffic-rag-rf10-final-closure-2026-07-09.html">RF10 Final Closure</a><a class="nav-link" href="traffic-rag-rf10-parser-framework-graphiti-ablation-plan.html">RF10 Plan - Parser, Framework &amp; Graphiti Ablation Benchmark</a><a class="nav-link" href="traffic-rag-rf10-retrieval-decision-triage-run-2026-07-08.html">RF10-D Retrieval Decision</a><a class="nav-link" href="traffic-rag-rf11-0-legal-unit-index-plan.html">RF11.0 Legal Unit Index Plan</a><a class="nav-link" href="traffic-rag-rf11-deterministic-legal-evidence-citation-guard-plan.html">RF11 Deterministic Legal Evidence &amp; Citation Guard</a><a class="nav-link" href="traffic-rag-rf12-0-conversation-context-gate-plan.html">RF12.0 Conversation Context Gate Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-plan.html">RF12.1 Context-Limited Production E2E Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-run-2026-07-09.html">RF12.1 Context-Limited Production E2E Run</a><a class="nav-link" href="traffic-rag-rf12-2-all-flow-stability-freeze-2026-07-09.html">RF12.2-F All-Flow Stability Freeze</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-plan.html">RF12.2 Official All-Flow Stability Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-run-2026-07-09.html">RF12.2 Official All-Flow Stability Benchmark Run</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-plan.html">RF13.1 Extended Canary Evidence &amp; Limited-Scope Rollout Decision Plan</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-run-2026-07-09.html">RF13.1 Extended Canary Evidence Run</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-plan.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Plan</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-run-2026-07-09.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Run</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-plan.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-run-2026-07-09.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze Run</a><a class="nav-link" href="traffic-rag-rf13-production-hardening-controlled-rollout-plan.html">RF13 Production Hardening &amp; Controlled Rollout Plan</a><a class="nav-link" href="traffic-rag-rf13-rollout-playbook.html">RF13 Rollout Playbook</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-plan.html">RF14.5 — Credential Rotation &amp; Live Sandbox Evidence Gate</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-run-2026-07-09.html">RF14.5 Gate Run — 2026-07-09</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-plan.html">RF14.6 — Security Unblock, Live Sandbox Evidence &amp; Production Go-Live Gate</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-run-2026-07-10.html">RF14.6 Gate Run — 2026-07-10</a><a class="nav-link" href="traffic-rag-rf14-pre-production-security-ai-red-team-plan.html">RF14 — Pre-Production Security &amp; AI Red-Team Assessment</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-plan.html">RF15 — Legal Situation Slot Engine &amp; Branching Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-run-2026-07-11.html">RF15 implementation run — 2026-07-11</a><a class="nav-link" href="traffic-rag-rf15-multi-issue-shared-axis-planner-plan.html">RF15-MI — Multi-Issue Shared-Axis Legal Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-scenario-coverage-clarification-plan.html">RF15 Scenario Coverage, Applicability &amp; Clarification Plan</a><a class="nav-link" href="traffic-rag-rf2-implementation-run-2026-07-07.html">RF2 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf2-scenario-answer-gold-evidence-filtering-campaign-plan.html">RF2 - Scenario Answer Gold Expansion &amp; Evidence Filtering Campaign Plan</a><a class="nav-link" href="traffic-rag-rf2-wp3-strict-issue-evidence-filtering-plan.html">RF2 WP3 Strict Issue-Level Evidence Filtering Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-candidate-vs-control-answer-eval-plan.html">RF2 WP4 Candidate vs Control Answer Eval Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix-wp3b-strict-shadow-and-route-parser-plan.html">RF2 WP4-FIX / WP3B - Strict Shadow Evidence + Route Parser Hardening</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix2-hard-case-route-answer-plan.html">RF2 WP4-FIX.2 - Hard-Case Route and Answer Coverage</a><a class="nav-link" href="traffic-rag-rf2-wp5-regression-gates-plan.html">RF2 WP5 - Regression Gates</a><a class="nav-link" href="traffic-rag-rf2-wp6-decision-plan.html">Traffic Law RAG RF2 WP6 Decision Plan</a><a class="nav-link" href="traffic-rag-rf2-wp6-rollback-rehearsal-plan.html">RF2 WP6 Rollback Rehearsal Plan</a><a class="nav-link" href="traffic-rag-rf3-canary-package-campaign-plan.html">Traffic Law RAG RF3 Canary Package Campaign Plan</a><a class="nav-link" href="traffic-rag-rf3-implementation-run-2026-07-08.html">Traffic Law RAG RF3 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf4-controlled-canary-live-evidence-campaign-plan.html">Traffic Law RAG RF4 Controlled Canary Live Evidence Campaign Plan</a><a class="nav-link" href="traffic-rag-rf4-implementation-run-2026-07-08.html">RF4 Implementation Run - Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf5-gradual-rollout-default-readiness-campaign-plan.html">Traffic Law RAG RF5 Gradual Rollout / Default Readiness Campaign Plan</a><a class="nav-link" href="traffic-rag-rf5-implementation-run-2026-07-08.html">RF5 Implementation Run - Gradual Rollout / Default Readiness</a><a class="nav-link" href="traffic-rag-rf6-explicit-default-promotion-campaign-plan.html">Traffic Law RAG RF6 Explicit Default Promotion Campaign Plan</a><a class="nav-link" href="traffic-rag-rf6-implementation-run-2026-07-08.html">RF6 Implementation Run - Explicit Default Promotion Action</a><a class="nav-link" href="traffic-rag-rf7-1-implementation-run-2026-07-08.html">RF7.1 Implementation Run - Maintenance Baseline Freeze</a><a class="nav-link" href="traffic-rag-rf7-1-maintenance-baseline-freeze-plan.html">RF7.1 Plan - Maintenance Baseline Freeze After Post-promotion Stability</a><a class="nav-link" href="traffic-rag-rf7-implementation-run-2026-07-08.html">RF7 Implementation Run - Post-promotion Monitoring and Stability</a><a class="nav-link" href="traffic-rag-rf7-post-promotion-monitoring-campaign-plan.html">Traffic Law RAG RF7 Post-promotion Monitoring and Stability Campaign Plan</a><a class="nav-link" href="traffic-rag-rf8-1-implementation-run-2026-07-08.html">RF8.1 Implementation Run - LangGraph Canary Package</a><a class="nav-link" href="traffic-rag-rf8-1-langgraph-canary-package-plan.html">RF8.1 Plan - LangGraph Canary Package for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-2-implementation-run-2026-07-08.html">RF8.2 Implementation Run - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-2-langgraph-controlled-canary-live-evidence-plan.html">RF8.2 Plan - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-3-implementation-run-2026-07-08.html">RF8.3 Implementation Run - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-3-langgraph-rollout-promotion-monitoring-freeze-plan.html">RF8.3 Plan - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-4-implementation-run-2026-07-08.html">RF8.4 Implementation Run - Production Adapter / Dispatcher Wiring</a><a class="nav-link" href="traffic-rag-rf8-4-production-adapter-dispatcher-wiring-plan.html">RF8.4 Plan - Production Adapter / Dispatcher Wiring for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-implementation-run-2026-07-08.html">RF8 Implementation Run - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf8-langgraph-orchestration-experiment-plan.html">RF8 Plan - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf9-1-graphiti-sidecar-bundle-plan.html">RF9.1 Plan - Graphiti Sidecar Canary, Rollout, Production Attach, Monitoring &amp; Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf9-1-implementation-run-2026-07-08.html">RF9.1 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-implementation-run-2026-07-08.html">RF9.2 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-repository-hygiene-release-freeze-plan.html">RF9.2 Plan - Repository Hygiene, Full-suite Status &amp; Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-full-suite-cleanup-release-freeze-plan.html">RF9.3 Plan - Full-suite Cleanup and Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-implementation-run-2026-07-09.html">RF9.3 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-4-external-worktree-cleanup-final-freeze-plan.html">RF9.4 Plan - External Worktree Cleanup &amp; Final Repository Clean Freeze</a><a class="nav-link" href="traffic-rag-rf9-4-implementation-run-2026-07-09.html">RF9.4 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-graphiti-sidecar-experiment-plan.html">RF9 Plan - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-rf9-implementation-run-2026-07-08.html">RF9 Implementation Run - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-v1-validity-metadata-coverage-campaign-plan.html">V1 Validity Metadata Coverage Campaign</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="be-live-readiness-blockers-2026-06-30.html">BE live readiness blockers — 2026-06-30</a><a class="nav-link" href="be-live-supabase-migration-runbook-2026-07-01.html">BE live Supabase migration runbook — 2026-07-01</a><a class="nav-link" href="be12-frontend-requirements.html">BE-12 frontend requirements</a><a class="nav-link" href="be12b-ga4-production-activation.html">BE-12B GA4 production activation checklist</a><a class="nav-link" href="be13-supabase-backup-restore-completion.html">BE-13 Supabase Backup and Restore Drill Completion</a><a class="nav-link" href="be13-supabase-backup-restore-plan.html">BE-13 Supabase Backup and Restore Drill Plan</a><a class="nav-link" href="be14-frontend-server-context-contract.html">BE-14 frontend contract — server-built conversation context</a><a class="nav-link" href="be14c-memory-trust-lifecycle-completion.html">BE-14C Memory Trust Lifecycle Completion Report</a><a class="nav-link" href="be14c-memory-trust-lifecycle-plan.html">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</a><a class="nav-link" href="be15-clarification-gate-completion.html">BE-15 Clarification Gate Completion Report</a><a class="nav-link" href="be15-clarification-gate-plan.html">BE-15 — Pre-RAG Clarification Gate Plan</a><a class="nav-link" href="be16-progress-sse-contract-plan.html">BE-16 Progress SSE Contract Plan</a><a class="nav-link" href="be17-plan-pricing-promotion-management-requirements.html">BE-17 — Plan, Pricing, Promotion Management Requirements</a><a class="nav-link" href="be18-gemma-intake-policy-tags-plan.html">BE-18: Gemma intake/policy agent, conversational smalltalk, and UI tags</a><a class="nav-link" href="be19-policy-clarification-source-verifier-recovery-plan.html">BE-19 — Policy, clarification, and source-verifier recovery plan</a><a class="nav-link" href="police-source-verifier-overrefusal-fix-plan-2026-07-04.html">POL-01 — Kế hoạch fix tận gốc over-refusal / “police quá chặt”</a><a class="nav-link" href="rf15-controlled-production-rollout-plan.html">RF15 controlled production rollout plan</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-plan-2026-07-03.html">Kế hoạch deploy Backend local theo mô hình production-like</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-run-2026-07-03.html">BE local production-like deployment run - 2026-07-03</a><a class="nav-link" href="traffic-rag-frontend-vercel-deployment-checklist-2026-07-03.html">Traffic RAG Frontend Vercel Deployment Checklist</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-launch-campaign-plan-2026-07-03.html">Traffic-RAG Production Launch Campaign Plan</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a><a class="nav-link" href="traffic-rag-public-demo-no-auth-ip-history-plan-2026-07-28.html">Kế hoạch triển khai Public Demo không đăng nhập, lưu lịch sử theo IP</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="api-usage-backend-handoff.html">Handoff backend: API usage và model-role routing</a><a class="nav-link" href="gemini-api-usage-manager-report.html">Báo cáo bổ sung quản lý quota Gemini theo project</a><a class="nav-link" href="gemma4-api-benchmark-report.html">Báo cáo benchmark Gemma 4 API</a><a class="nav-link" href="readme.html">Gemini API usage và model routing</a><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>RF15 Claim-Aware Citation Selector Implementation Plan</h1>
+      <p class="meta">Source: <code>06-campaigns/rf15-claim-aware-citation-selector-plan.md</code> - Group: Campaigns</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="rf15-claim-aware-citation-selector-implementation-plan">RF15 Claim-Aware Citation Selector Implementation Plan</h1>
+<p>Ngày lập: 2026-08-02 Trạng thái: design_review_no_go Parent plan: docs/06-campaigns/rf15-citation-recovery-improvement-plan.md Phạm vi: RF15 legal-candidate route, từ candidate pool đến admitted evidence, prompt binding, verifier và controlled rollout.</p>
+<h2 id="0-quy-t-nh-i-u-h-nh">0. Quyết định điều hành</h2>
+<p>Đợt này chưa được phép rollout production. Hệ thống hiện chỉ đủ điều kiện cho offline development, shadow evaluation và provider fixture.</p>
+<p>Lý do:</p>
+<p>1. Bốn citation bị thiếu trong các case validation trọng tâm đã nằm trong candidate pool. Nút thắt hiện tại là admission/rerank, không phải corpus missing. 2. Gate hiện chấm điểm toàn bộ query như một claim duy nhất, sort phẳng và cắt tối đa 3 chunks tại traffic_rag/runtime/legal_candidate_gate.py. 3. rf15_multi_planner.py đang phân rã issue/action/vehicle, chưa phải citation-level evidence claim extractor. 4. Control/candidate rollout hiện chưa được cô lập đầy đủ; legal-candidate serve là cấu hình global. 5. Baseline artifact cũ không cùng commit với source hiện tại. Phải chạy lại baseline bất biến trước khi dùng làm release evidence. 6. Provider generation metric hiện chưa chứng minh provider thực sự sinh citation; một số metric đang là admission proxy. 7. Holdout hiện có raw query/review state, chưa được coi là sealed holdout hợp lệ.</p>
+<p>Quy tắc ưu tiên:</p>
+<p>metric contract và baseline → claim contract → claim-candidate matrix → bounded selector tối đa 3 chunks → claim-level verifier/provider fixture → sealed holdout → shadow → canary</p>
+<p>Không tăng context lên 4, không tự động gom sibling citation và không tuning retrieval diện rộng trước khi selector mới được đo độc lập.</p>
+<h2 id="1-hi-n-tr-ng-x-c-nh-n">1. Hiện trạng đã xác nhận</h2>
+<h3 id="1-1-baseline-wp0-hi-n-t-i">1.1. Baseline WP0 hiện tại</h3>
+<p>Snapshot gần nhất trong .tmp/rf15-wp0-final:</p>
+<div class="table-wrap"><table>
+<tr><th>Metric</th><th>Kết quả hiện tại</th><th>Ý nghĩa</th></tr>
+<tr><td>Full Gold</td><td>120 cases</td><td>Universe safety/evaluation tổng</td></tr>
+<tr><td>Candidate answerable</td><td>42 cases</td><td>Denominator của candidate route</td></tr>
+<tr><td>Full-Gold unanswerable</td><td>15 cases</td><td>Phải tái xác nhận trên baseline immutable</td></tr>
+<tr><td>Candidate-route unanswerable</td><td>0</td><td>Không được tăng</td></tr>
+<tr><td>Any-hit admission</td><td>36/42 = 85,71%</td><td>Có ít nhất một expected citation được admit</td></tr>
+<tr><td>All-hit admission</td><td>31/42</td><td>Tất cả expected citations được admit</td></tr>
+<tr><td>Micro citation recall</td><td>41/56 = 73,21%</td><td>Citation-level recall</td></tr>
+<tr><td>Validation micro recall</td><td>8/12 = 66,67%</td><td>Metric ưu tiên để cải thiện</td></tr>
+<tr><td>Retrieval hit@10</td><td>34/42</td><td>Có relevant chunk trong top 10</td></tr>
+<tr><td>Retrieval hit@50</td><td>40/42</td><td>Candidate pool hiện đủ sâu cho đa số case</td></tr>
+<tr><td>Final verifier pass</td><td>34/42</td><td>Admission và verifier outcome</td></tr>
+<tr><td>Full-Gold safety</td><td>pass</td><td>Không được regression</td></tr>
+</table></div>
+<p>Giá trị 54,76% trước đây là metric cũ ở cấp case, tương đương case-level any-admission-hit của một coverage gate khác. Không được dùng nó làm KPI duy nhất hoặc gọi là end-to-end citation recall.</p>
+<p>Baseline release phải được chạy lại trên commit hiện tại ee58a8d, worktree frozen, corpus/Gold/config/provider fingerprint đầy đủ. Artifact cũ ghi commit khác không được dùng làm control chính.</p>
+<h3 id="1-2-failure-pattern-tr-ng-t-m">1.2. Failure pattern trọng tâm</h3>
+<p>Các required citation đều đã có trong pool nhưng bị loại khỏi admitted set:</p>
+<div class="table-wrap"><table>
+<tr><th>Case</th><th>Required citation bị thiếu</th><th>Rank trong pool</th><th>Nguyên nhân trực tiếp</th></tr>
+<tr><td>val033</td><td>Điều 14 khoản 3</td><td>3</td><td>Chọn khoản 4 và sibling khoản 5/6</td></tr>
+<tr><td>val035</td><td>Điều 6 khoản 2</td><td>41</td><td>Chọn khoản 3 và distractor Điều 14</td></tr>
+<tr><td>val040</td><td>Điều 50 khoản 2 điểm đ</td><td>8</td><td>Chọn điểm d và hai chunk ngoài điều</td></tr>
+<tr><td>val041</td><td>Điều 6 khoản 4</td><td>6</td><td>Chọn khoản 5 và distractor văn bản khác</td></tr>
+</table></div>
+<p>Các pattern đại diện:</p>
+<ul><li>nhiều điều kiện trong một câu;</li><li>quy tắc chung và ngoại lệ;</li><li>nhiều điểm trong cùng khoản;</li><li>hai mốc thời hạn/thủ tục song song;</li><li>citation cần thiết có rank thấp hơn distractor nhưng vẫn nằm trong candidate pool.</li></ul>
+<h3 id="1-3-boundary-hi-n-t-i-ph-i-b-o-to-n">1.3. Boundary hiện tại phải bảo toàn</h3>
+<p>Luồng production hiện tại:</p>
+<p>scope/planner → RuntimeRetriever → evidence gate → legal candidate gate → admitted evidence → prompt/provider → source verifier → legal-candidate verifier → response</p>
+<p>Các boundary quan trọng:</p>
+<ul><li>legal_candidate_gate.py:20 giới hạn admission hiện tại ở 3 chunks.</li><li>legal_candidate_gate.py:145 là điểm đánh giá legal-candidate.</li><li>runtime/__init__.py:929 gọi legal-candidate gate trong runtime.</li><li>runtime/__init__.py:971 chuyển admitted IDs thành allowed citations và evidence chunks.</li><li>runtime/__init__.py:80 có prompt limit 10 chunks; đây là giới hạn prompt khác với admission limit 3.</li><li>rf15_multi_planner.py:46 là planner scenario, không phải evidence claim extractor.</li><li>rf15_wp0_preflight.py:264 là evaluation gate cần đồng nhất với runtime candidate-pool contract.</li></ul>
+<p>Invariant không được phá:</p>
+<ul><li>selected IDs phải là tập con của candidate pool IDs;</li><li>selected IDs phải đúng bằng allowed citation IDs;</li><li>selected IDs phải đúng bằng prompt evidence IDs;</li><li>selected IDs phải đúng bằng verifier evidence IDs.</li></ul>
+<p>Không có bước nào sau admission được tự ý mở rộng context sang sibling hoặc parent chunk.</p>
+<h2 id="2-ph-m-vi-v-ngo-i-ph-m-vi">2. Phạm vi và ngoài phạm vi</h2>
+<h3 id="2-1-trong-ph-m-vi">2.1. Trong phạm vi</h3>
+<ul><li>deterministic evidence claim decomposition cho generic legal-candidate route;</li><li>claim-to-candidate scoring;</li><li>bounded set selector tối đa 3 chunks;</li><li>canonical legal-unit metadata chỉ dùng sau hard eligibility;</li><li>partial/all claim coverage metrics;</li><li>claim-level verifier binding;</li><li>polarity, number, duration và unit normalization;</li><li>đồng nhất WP0 và runtime candidate-pool contract;</li><li>provider fixture chạy qua ProductionRuntime;</li><li>selector version, cache identity và telemetry;</li><li>shadow/canary/rollback/kill-switch contract.</li></ul>
+<h3 id="2-2-ngo-i-ph-m-vi-t-u">2.2. Ngoài phạm vi đợt đầu</h3>
+<ul><li>thay đổi RF15 reviewed profile registry;</li><li>thay đổi Supabase, Auth, Turnstile, Cloudflare, Vercel hoặc deployment secrets;</li><li>sửa Gold chỉ để tăng pass rate;</li><li>thay thế official-source/location/hash hard filters bằng semantic similarity;</li><li>tự động thêm citation sibling;</li><li>tăng MAX_ADMITTED_CHUNKS lên 4 trước khi có ablation chứng minh cần thiết;</li><li>thay đổi model/provider production;</li><li>mở rollout 10% khi runtime config chưa hỗ trợ và chưa có release gate tương ứng.</li></ul>
+<h2 id="3-m-c-ti-u-nh-l-ng">3. Mục tiêu định lượng</h2>
+<p>Tất cả điều kiện sau phải đạt đồng thời:</p>
+<ul><li>validation micro recall tối thiểu 10/12;</li><li>overall micro recall tối thiểu 43/56;</li><li>overall all-hit mục tiêu tối thiểu 33/42 và không thấp hơn control 31/42;</li><li>any-hit không thấp hơn control 36/42;</li><li>candidate-route unanswerable bằng 0;</li><li>full-Gold safety pass;</li><li>outside-context citation bằng 0;</li><li>unsupported number bằng 0;</li><li>unsupported polarity bằng 0;</li><li>sibling citation thay required citation bằng 0;</li><li>selector deterministic khi đảo thứ tự candidate pool;</li><li>selected chunks không vượt quá 3;</li><li>selector unit/integration overhead không tăng quá 10%;</li><li>production p95 không vượt 5 giây và p99 không vượt 10 giây.</li></ul>
+<p>Mọi report phải tách:</p>
+<ul><li>historical_baseline;</li><li>current_control;</li><li>selector_shadow;</li><li>selector_candidate;</li><li>provider_fixture;</li><li>fresh_sealed_holdout.</li></ul>
+<p>Không được đặt target thấp hơn current_control chỉ vì target cao hơn historical baseline.</p>
+<h2 id="4-data-contract-ch">4. Data contract đích</h2>
+<h3 id="4-1-evidenceclaim">4.1. EvidenceClaim</h3>
+<p>Đề xuất module mới: traffic_rag/runtime/legal_claims.py.</p>
+<p>Contract tối thiểu:</p>
+<div class="table-wrap"><table>
+<tr><th>Field</th><th>Ý nghĩa</th></tr>
+<tr><td>claim_id</td><td>ID ổn định trong một execution</td></tr>
+<tr><td>text_span</td><td>source span offline; không log raw ở production</td></tr>
+<tr><td>claim_type</td><td>rule, condition, exception, procedure, deadline, identity, penalty, transition</td></tr>
+<tr><td>normalized_terms</td><td>distinctive terms sau normalize</td></tr>
+<tr><td>required_phrases</td><td>phrase groups có ý nghĩa</td></tr>
+<tr><td>legal_location_hints</td><td>doc/article/clause/point nếu query nói rõ</td></tr>
+<tr><td>numeric_constraints</td><td>số, range, duration, unit</td></tr>
+<tr><td>polarity</td><td>affirmative, prohibited, required, max_bound, min_bound, unknown</td></tr>
+<tr><td>required</td><td>claim có bắt buộc phải được hỗ trợ hay không</td></tr>
+<tr><td>decomposition_version</td><td>version của grammar</td></tr>
+</table></div>
+<h3 id="4-2-legalunitkey">4.2. LegalUnitKey</h3>
+<p>Legal unit chuẩn hóa theo:</p>
+<p>doc_id, article, clause, point</p>
+<p>Quan hệ:</p>
+<ul><li>exact_unit;</li><li>parent_child;</li><li>same_clause_sibling;</li><li>adjacent_clause;</li><li>same_article;</li><li>unrelated.</li></ul>
+<p>same_clause_sibling chỉ là retrieval/selection tie-breaker. Nó không phải citation equivalence.</p>
+<h3 id="4-3-candidateassessment">4.3. CandidateAssessment</h3>
+<p>CandidateAssessment phải có:</p>
+<ul><li>chunk_id;</li><li>legal_unit;</li><li>hard_eligible;</li><li>claim_scores;</li><li>covered_claim_ids;</li><li>primary_claim_id;</li><li>reason_codes.</li></ul>
+<p>Claim score phải tách:</p>
+<ul><li>retrieval score/rank;</li><li>body lexical overlap;</li><li>phrase hit;</li><li>legal-location match;</li><li>numeric/unit match;</li><li>polarity match;</li><li>metadata signal;</li><li>final claim score.</li></ul>
+<p>Không trộn mù chunk_id, doc_id, title và body vào một lexical score. Metadata pháp lý là field-aware signal; text body là evidence support chính.</p>
+<h3 id="4-4-selectionresult">4.4. SelectionResult</h3>
+<p>SelectionResult phải có:</p>
+<ul><li>selector_version;</li><li>admitted_chunk_ids;</li><li>covered_claim_ids;</li><li>uncovered_claim_ids;</li><li>claim_to_chunk_ids;</li><li>selected_legal_units;</li><li>selection_reason_code;</li><li>fallback_mode.</li></ul>
+<p>Backward compatibility:</p>
+<ul><li>không truyền claim plan thì API cũ vẫn chạy legacy selector;</li><li>selector mới bật bằng feature flag;</li><li>mọi fallback phải có reason code;</li><li>không thay đổi public response shape ở phase đầu nếu provider contract chưa review.</li></ul>
+<h2 id="5-claim-decomposition-contract">5. Claim decomposition contract</h2>
+<h3 id="5-1-grammar-u-ti-n">5.1. Grammar ưu tiên</h3>
+<p>Deterministic extractor phải nhận diện tối thiểu:</p>
+<ul><li>liên từ song song: và, đồng thời, cũng như;</li><li>lựa chọn: hoặc, hay;</li><li>điều kiện: nếu, khi, trong trường hợp;</li><li>ngoại lệ: trừ, ngoại trừ, không áp dụng khi;</li><li>quy tắc chung và ngoại lệ;</li><li>câu hỏi nhiều vế: bao lâu và phải mang gì;</li><li>phủ định: không, chưa, không được, không phải, không cần;</li><li>số, đơn vị, thời hạn, khoảng giá trị;</li><li>legal anchors: Điều, Khoản, Điểm, tên văn bản.</li></ul>
+<h3 id="5-2-quy-t-c-t-ch">5.2. Quy tắc tách</h3>
+<p>1. Normalize dấu/không dấu nhưng giữ source boundary. 2. Tách ở top-level connector, không tách trong cụm pháp lý cố định. 3. Propagate chủ thể, phương tiện, địa bàn và thời điểm chung vào từng claim. 4. Giữ điều kiện và ngoại lệ trong cùng claim hoặc tạo claim riêng có relation. 5. Giữ phủ định cùng predicate; token không không phải claim độc lập. 6. Giữ số và đơn vị trong cùng claim với ràng buộc tương ứng. 7. Merge fragment nếu sau tách còn ít distinctive terms và không có legal anchor. 8. Giới hạn tối đa 3 claims. 9. Nếu hơn 3 required claims, trả claim_cap_exceeded; không tự động bỏ claim. 10. Nếu không tách chắc chắn, trả claim_decomposition_ambiguous.</p>
+<h3 id="5-3-ch-nh-s-ch-ambiguity">5.3. Chính sách ambiguity</h3>
+<p>Ở shadow:</p>
+<ul><li>ghi kết quả selector mới;</li><li>không thay behavior đang phục vụ;</li><li>so sánh legacy/new;</li><li>không gọi provider phụ thêm.</li></ul>
+<p>Ở serve/canary:</p>
+<ul><li>nếu legacy gate pass và hard invariants pass, có thể fallback legacy theo feature policy;</li><li>nếu legacy gate không pass hoặc claim bắt buộc không có evidence, fail-closed;</li><li>không tự động chọn sibling để lấp slot;</li><li>không biến ambiguity thành answerable claim.</li></ul>
+<h3 id="5-4-regression-claim-b-t-bu-c">5.4. Regression claim bắt buộc</h3>
+<div class="table-wrap"><table>
+<tr><th>Pattern</th><th>Expected claims</th></tr>
+<tr><td>val033</td><td>tín hiệu khi an toàn/không an toàn; điều kiện xe sau được vượt</td></tr>
+<tr><td>val035</td><td>quy tắc đưa xe đi kiểm tra; ngoại lệ đăng ký trực tuyến và giấy tờ/kết quả</td></tr>
+<tr><td>val040</td><td>phần GPLX bị trừ điểm theo loại xe; xử lý khi phần GPLX bị tước</td></tr>
+<tr><td>val041</td><td>mốc 30 ngày cho thay đổi/cải tạo; mốc 30 ngày cho chuyển quyền và thủ tục</td></tr>
+<tr><td>val029</td><td>thời hạn tối đa; giấy tờ phải mang kèm</td></tr>
+</table></div>
+<h2 id="6-hard-eligibility-v-claim-scoring">6. Hard eligibility và claim scoring</h2>
+<h3 id="6-1-hard-eligibility-kh-ng-i">6.1. Hard eligibility không đổi</h3>
+<p>Candidate chỉ được chấm nếu:</p>
+<ul><li>doc_id là official document ID;</li><li>có precise article path hoặc legal location hợp lệ;</li><li>có content_hash;</li><li>thuộc candidate pool retriever trả về;</li><li>không bị source/evidence gate loại.</li></ul>
+<p>Claim-aware selector không được biến candidate không hợp lệ thành candidate hợp lệ.</p>
+<h3 id="6-2-claim-score">6.2. Claim score</h3>
+<p>Áp dụng current formula như baseline per claim, sau đó mới tune:</p>
+<p>normalized retrieval score + distinctive body overlap + exact phrase support + legal location match + numeric/unit match + polarity match + bounded rank tie-break</p>
+<p>Các thành phần phải được lưu riêng để audit.</p>
+<p>Candidate chỉ covers claim khi:</p>
+<ul><li>hard eligible;</li><li>đạt threshold riêng của claim;</li><li>không có polarity conflict;</li><li>numeric/unit nếu claim có số phải khớp;</li><li>legal anchor nếu query nêu rõ phải khớp.</li></ul>
+<p>Threshold ban đầu tái sử dụng threshold hiện tại để tách tác động selector khỏi tuning. Chỉ tune trên dev, không tune trên validation đã phân tích hoặc sealed holdout.</p>
+<h3 id="6-3-candidate-pool-contract">6.3. Candidate pool contract</h3>
+<p>Runtime và WP0 phải dùng cùng contract:</p>
+<ul><li>candidate pool depth tối đa 50;</li><li>pool được tạo trước khi cắt prompt context;</li><li>mỗi row có rank, score, chunk ID, source metadata và reason;</li><li>top_k=10 là prompt/retrieval view, không thay cho pool 50;</li><li>mọi filter/rerank stage có version.</li></ul>
+<p>Nếu coverage gate dùng top-10 còn runtime dùng pool-50, hai report không được so sánh trực tiếp.</p>
+<h2 id="7-bounded-set-selector">7. Bounded set selector</h2>
+<h3 id="7-1-m-c-ti-u">7.1. Mục tiêu</h3>
+<p>Tối đa 3 chunks phải phủ được nhiều required claims nhất, giảm distractor và giữ deterministic.</p>
+<h3 id="7-2-thu-t-to-n">7.2. Thuật toán</h3>
+<p>1. Lọc hard eligible candidates. 2. Tính CandidateAssessment cho từng claim. 3. Liệt kê subset kích thước 1–3 trên shortlist bounded. 4. Với mỗi subset, tìm assignment claim → chunk. 5. Chọn theo thứ tự:</p>
+<ul><li>số required claims covered giảm dần;</li><li>minimum assigned claim score giảm dần;</li><li>total assigned claim score giảm dần;</li><li>số unrelated chunks tăng dần;</li><li>legal coherence giảm dần;</li><li>retrieval rank sum tăng dần;</li><li>sorted chunk IDs tăng dần.</li></ul>
+<p>6. Không selected chunk nào nếu không hỗ trợ ít nhất một claim. 7. Không coi cùng article/khoản là hỗ trợ nếu claim-level score chưa đạt. 8. Sort output theo claim order, legal location, rồi ID.</p>
+<p>Vì claim tối đa 3 và pool tối đa 50, exhaustive bounded selection hoặc bounded maximum-weight matching đều khả thi và dễ test hơn heuristic bonus lớn.</p>
+<h3 id="7-3-ch-nh-s-ch-ch-a-ph-claim">7.3. Chính sách chưa phủ đủ claim</h3>
+<p>Nếu required claim chưa được phủ:</p>
+<ul><li>ghi uncovered_claim_ids;</li><li>không thêm sibling/parent chỉ để đủ 3 slot;</li><li>không trả lời claim chưa có evidence;</li><li>giai đoạn đầu ưu tiên controlled partial refusal/fail-closed;</li><li>chỉ cho phép partial answer sau khi provider contract và verifier chứng minh không trả lời quá claim được hỗ trợ.</li></ul>
+<h3 id="7-4-kh-ng-t-ng-cap-ngay">7.4. Không tăng cap ngay</h3>
+<p>MAX_ADMITTED_CHUNKS=3 giữ nguyên trong M1.</p>
+<p>Chỉ thử max=4 như ablation riêng khi:</p>
+<ul><li>selector tối ưu đã chạy đủ;</li><li>vẫn có selection_capacity_miss trên dev;</li><li>chunk thứ 4 tự hỗ trợ claim chưa phủ;</li><li>full-Gold safety không regression;</li><li>latency/context budget được đo;</li><li>feature flag và rollback đã sẵn sàng.</li></ul>
+<h2 id="8-runtime-integration">8. Runtime integration</h2>
+<h3 id="8-1-integration-points">8.1. Integration points</h3>
+<p>ProductionRuntime.answer() phải:</p>
+<p>1. tạo/retrieve execution plan hiện tại; 2. tạo evidence claims chỉ trên legal-candidate path; 3. lấy candidate pool bounded; 4. chạy legacy gate và selector mới theo mode; 5. chọn admitted IDs theo mode; 6. truyền selected IDs vào allowed_citations, prompt và verifier; 7. ghi bounded diagnostics; 8. giữ public response contract.</p>
+<h3 id="8-2-modes">8.2. Modes</h3>
+<div class="table-wrap"><table>
+<tr><th>Mode</th><th>Behavior</th></tr>
+<tr><td>off</td><td>legacy behavior</td></tr>
+<tr><td>shadow</td><td>legacy serves; new selector computes và so sánh</td></tr>
+<tr><td>canary</td><td>candidate cohort dùng new; control dùng legacy</td></tr>
+<tr><td>serve</td><td>chỉ sau release gates và owner approval</td></tr>
+</table></div>
+<p>Control traffic không được chạy selector mới rồi gọi đó là control. Shadow computation trên control phải ghi rõ là diagnostic-only.</p>
+<h3 id="8-3-provider-output-contract">8.3. Provider output contract</h3>
+<p>Phương án ưu tiên:</p>
+<ul><li>answer;</li><li>citations;</li><li>claim_support gồm claim_id và citation IDs.</li></ul>
+<p>Nếu provider contract chưa đổi được:</p>
+<ul><li>parser map citation theo paragraph/bullet/claim;</li><li>claim không map được thì retry cùng evidence hoặc fail-closed;</li><li>không suy luận claim support bằng aggregate overlap duy nhất.</li></ul>
+<h2 id="9-claim-level-verifier">9. Claim-level verifier</h2>
+<h3 id="9-1-hard-checks-gi-nguy-n">9.1. Hard checks giữ nguyên</h3>
+<ul><li>citation nằm trong admitted set;</li><li>citation có precise official location/hash;</li><li>không unsupported number;</li><li>không unsupported duration/range/unit;</li><li>không unsupported polarity;</li><li>không answer claim ngoài scope;</li><li>không citation laundering.</li></ul>
+<h3 id="9-2-polarity-theo-constraint-semantics">9.2. Polarity theo constraint semantics</h3>
+<p>Chỉ chuẩn hóa nhóm tương đương khi số và đơn vị khớp:</p>
+<ul><li>không quá 3 năm;</li><li>tối đa 3 năm;</li><li>không vượt quá 3 năm;</li><li>không được dài hơn 3 năm;</li></ul>
+<p>đều biểu diễn duration &lt;= 3 years.</p>
+<p>Không coi các nhóm sau là tương đương:</p>
+<ul><li>được phép;</li><li>không cần;</li><li>không áp dụng;</li><li>không bị xử phạt.</li></ul>
+<p>Mỗi claim có polarity class và evidence polarity tương ứng. Không kiểm tra toàn answer như một khối duy nhất.</p>
+<h3 id="9-3-retry">9.3. Retry</h3>
+<p>Retry tối đa 1 lần và chỉ khi lỗi sửa được bằng cùng evidence:</p>
+<ul><li>thiếu citation;</li><li>citation ngoài allowlist;</li><li>claim support yếu nhưng evidence đã có;</li><li>format/claim mapping lỗi.</li></ul>
+<p>Không retry để mở rộng retrieval/admission hoặc lách verifier. Retry thất bại thì controlled refusal.</p>
+<h2 id="10-evaluation-v-metric-contract">10. Evaluation và metric contract</h2>
+<h3 id="10-1-universe">10.1. Universe</h3>
+<p>Mỗi report phải phân biệt:</p>
+<ul><li>full Gold;</li><li>answerable/unanswerable theo manifest;</li><li>candidate answerable 42 rows;</li><li>candidate-route unanswerable;</li><li>non-candidate answerable cần route audit;</li><li>dev/validation/test;</li><li>provider-executed;</li><li>fresh sealed holdout.</li></ul>
+<p>Số 105 answerable/15 unanswerable phải tái lập trên baseline immutable, không lấy từ snapshot cũ nếu manifest không khớp.</p>
+<h3 id="10-2-metrics">10.2. Metrics</h3>
+<ul><li>corpus_hit;</li><li>retrieval_hit_at_10/20/50;</li><li>location_hit;</li><li>gate_pass;</li><li>admission_hit_any;</li><li>admission_hit_all;</li><li>missing_required_citation_count;</li><li>claim_coverage_any;</li><li>claim_coverage_all;</li><li>selection_capacity_miss;</li><li>generation_citation_hit, chỉ dùng sau provider fixture;</li><li>oracle_verifier_pass;</li><li>final_verifier_pass;</li><li>outside_context_citation_count;</li><li>unsupported_number_count;</li><li>unsupported_polarity_count;</li><li>false_open_count;</li><li>correct_refusal_count;</li><li>over_refusal_count;</li><li>latency/token/retry/cost.</li></ul>
+<p>Mọi all_hit=false phải xuất hiện trong failure matrix, kể cả khi any_hit=true và oracle verifier pass.</p>
+<h3 id="10-3-failure-precedence">10.3. Failure precedence</h3>
+<p>1. gold_invalid; 2. route_mismatch; 3. corpus_missing; 4. candidate_pool_miss; 5. rerank_miss; 6. claim_decomposition_miss; 7. admission_filter_miss; 8. selection_capacity_miss; 9. generation_miss; 10. verifier_reject.</p>
+<p>Nguyên nhân chồng lấn đi vào secondary_signals. Không để partial citation miss có primary bucket rỗng.</p>
+<h3 id="10-4-baseline-procedure">10.4. Baseline procedure</h3>
+<p>1. Freeze source commit. 2. Kiểm tra clean worktree. 3. Freeze corpus fingerprint. 4. Freeze Gold/manifest fingerprint. 5. Freeze retriever/gate/planner/verifier/config versions. 6. Chạy WP0 với candidate pool contract 50. 7. Lưu output, summary, failure matrix và hashes. 8. Chạy lại cùng input để kiểm tra determinism. 9. Tách current_control khỏi historical artifact.</p>
+<p>Nếu chưa có provider fixture, metric phải gọi là admission_proxy_hit, không gọi là generation_citation_hit.</p>
+<h2 id="11-test-plan">11. Test plan</h2>
+<h3 id="11-1-claim-extractor">11.1. Claim extractor</h3>
+<ul><li>và giữa hai claim;</li><li>hoặc trong lựa chọn;</li><li>nếu...thì;</li><li>trừ khi/ngoại lệ;</li><li>phủ định không bị tách sai;</li><li>số và đơn vị được giữ;</li><li>thời hạn/range;</li><li>legal location hint;</li><li>shared subject/vehicle propagation;</li><li>over-cap;</li><li>ambiguous fallback;</li><li>exact citation/validity bypass.</li></ul>
+<h3 id="11-2-candidate-scoring">11.2. Candidate scoring</h3>
+<ul><li>official source pass;</li><li>missing location reject;</li><li>missing hash reject;</li><li>body support thắng metadata-only overlap;</li><li>numeric mismatch reject;</li><li>polarity mismatch reject;</li><li>claim threshold độc lập;</li><li>candidate support hai claim chỉ khi cả hai score đạt;</li><li>chunk ID token không làm tăng overlap giả.</li></ul>
+<h3 id="11-3-selector">11.3. Selector</h3>
+<ul><li>phủ đủ hai claim bằng hai chunks;</li><li>bỏ distractor cùng article nhưng sai nội dung;</li><li>giữ điểm d và đ khi mỗi điểm là một claim;</li><li>không sibling equivalence;</li><li>candidate rank 41 được chọn khi là chunk duy nhất phủ claim;</li><li>deterministic khi đảo pool order;</li><li>deterministic khi score bằng nhau;</li><li>không vượt 3 chunks;</li><li>không chọn chunk không sở hữu claim;</li><li>trả uncovered claims đúng;</li><li>fallback legacy/closed đúng mode.</li></ul>
+<h3 id="11-4-regression-cases">11.4. Regression cases</h3>
+<ul><li>gqv2_val_033_overtaking_signal_decision;</li><li>gqv2_val_035_online_registration_vehicle_check;</li><li>gqv2_val_040_rental_driver_license_requirements;</li><li>gqv2_val_041_old_a1_optional_exchange;</li><li>gqv2_val_029_license_validity_idp;</li><li>negative sibling substitutions;</li><li>wrong-doc/wrong-vehicle/wrong-offence;</li><li>candidate-route unanswerable;</li><li>outside-context citation;</li><li>unsupported number/duration/polarity.</li></ul>
+<h3 id="11-5-runtime-provider-e2e">11.5. Runtime/provider E2E</h3>
+<p>Phải chạy qua ProductionRuntime:</p>
+<ul><li>off;</li><li>shadow;</li><li>canary;</li><li>serve;</li><li>invalid config;</li><li>empty citation;</li><li>outside allowlist citation;</li><li>retry exhaustion;</li><li>cache hit/miss;</li><li>selector version change;</li><li>kill switch giữa request;</li><li>rollback route.</li></ul>
+<p>Coverage gate không thay thế provider E2E.</p>
+<h2 id="12-work-packages-v-th-t-tri-n-khai">12. Work packages và thứ tự triển khai</h2>
+<h3 id="p0-baseline-immutable-v-metric-repair">P0 — Baseline immutable và metric repair</h3>
+<p>Owner: Evaluation agent Write scope: traffic_eval/**, evaluation tests, report schema; không sửa Gold/sealed.</p>
+<p>Việc làm:</p>
+<ul><li>rerun WP0 trên ee58a8d hoặc release branch immutable;</li><li>align candidate pool 50 giữa runtime/WP0;</li><li>đổi generation proxy naming;</li><li>thêm partial miss columns;</li><li>audit full Gold route/safety;</li><li>determinism run;</li><li>tạo control artifact.</li></ul>
+<p>Exit criteria:</p>
+<ul><li>universe được manifest xác nhận;</li><li>answerable/unanswerable denominator rõ;</li><li>42 candidate rows rõ;</li><li>unknown=0;</li><li>all partial misses có bucket;</li><li>artifact hash đầy đủ.</li></ul>
+<h3 id="p1-evidence-claim-contract">P1 — Evidence claim contract</h3>
+<p>Owner: Claim agent Write scope: traffic_rag/runtime/legal_claims.py, claim unit tests, contract docs.</p>
+<p>Việc làm:</p>
+<ul><li>thêm EvidenceClaim và constraints;</li><li>deterministic Vietnamese grammar;</li><li>ambiguity/over-cap policy;</li><li>claim decomposition version;</li><li>no raw query telemetry.</li></ul>
+<p>Exit criteria:</p>
+<ul><li>unit suite pass;</li><li>4 case target phân tách đúng;</li><li>val029 constraint đúng;</li><li>ambiguity không tạo claim giả.</li></ul>
+<h3 id="p2-claim-candidate-matrix-v-selector">P2 — Claim-candidate matrix và selector</h3>
+<p>Owner: Evidence agent Write scope: traffic_rag/runtime/legal_candidate_gate.py, selector tests; không sửa retriever hoặc Gold.</p>
+<p>Việc làm:</p>
+<ul><li>tách hard eligibility khỏi scoring;</li><li>body/metadata fields;</li><li>claim score matrix;</li><li>bounded maximum-weight selection;</li><li>legal-unit tie-breaker;</li><li>selector version/reason codes;</li><li>legacy fallback.</li></ul>
+<p>Exit criteria:</p>
+<ul><li>selector unit suite pass;</li><li>4 case target recover expected citation offline;</li><li>max 3;</li><li>no sibling substitution;</li><li>deterministic;</li><li>safety negative tests pass.</li></ul>
+<h3 id="p3-evaluation-integration-v-shadow-report">P3 — Evaluation integration và shadow report</h3>
+<p>Owner: Evaluation agent + main integrator Write scope: traffic_eval/gates/rf15_wp0_preflight.py, coverage tests, report templates.</p>
+<p>Việc làm:</p>
+<ul><li>chạy legacy/new trên cùng pool;</li><li>report selected set comparison;</li><li>claim coverage metrics;</li><li>no raw query artifact;</li><li>regression summary.</li></ul>
+<p>Exit criteria:</p>
+<ul><li>shadow report lặp lại được;</li><li>không denominator drift;</li><li>current control không regression;</li><li>validation offline đạt tối thiểu 10/12.</li></ul>
+<h3 id="p4-runtime-integration">P4 — Runtime integration</h3>
+<p>Owner: Runtime agent Write scope: traffic_rag/runtime/__init__.py, runtime contract tests; không sửa gate scoring chồng lấn.</p>
+<p>Việc làm:</p>
+<ul><li>mode off/shadow/canary;</li><li>control/candidate assignment;</li><li>exact allowed citation boundary;</li><li>claim-order context;</li><li>fallback reason;</li><li>public response compatibility.</li></ul>
+<p>Exit criteria:</p>
+<ul><li>runtime E2E pass;</li><li>control dùng legacy;</li><li>candidate dùng new chỉ khi flag/cohort match;</li><li>outside context bằng 0.</li></ul>
+<h3 id="p5-claim-level-verifier-v-provider-fixture">P5 — Claim-level verifier và provider fixture</h3>
+<p>Owner: Verifier agent Write scope: verifier/provider contract tests và module verifier; không sửa source authority hoặc Gold.</p>
+<p>Việc làm:</p>
+<ul><li>claim-to-citation binding;</li><li>numeric/duration/unit normalization;</li><li>polarity constraint classes;</li><li>retry budget;</li><li>val029 false reject fix;</li><li>no relaxation global.</li></ul>
+<p>Exit criteria:</p>
+<ul><li>provider fixture chạy qua ProductionRuntime;</li><li>citation generation được đo thật;</li><li>unsupported number/polarity bằng 0;</li><li>retry tối đa 1 lần;</li><li>cache không lưu failed answer.</li></ul>
+<h3 id="p6-cache-config-telemetry-v-rollback">P6 — Cache, config, telemetry và rollback</h3>
+<p>Owner: Release/operations agent Write scope: config, telemetry, release manifests/tests; không sửa legal scoring.</p>
+<p>Việc làm:</p>
+<ul><li>selector/gate/claim/verifier version;</li><li>config fingerprint;</li><li>cache namespace/key bump;</li><li>bounded telemetry;</li><li>candidate/control assignment;</li><li>authoritative kill switch;</li><li>rollback log writer/artifact;</li><li>safe router rollback.</li></ul>
+<p>Exit criteria:</p>
+<ul><li>selector change tạo cache miss có chủ đích;</li><li>kill switch tắt legal-candidate serve và route về safe router;</li><li>rollback artifact được tạo và verify;</li><li>redaction test pass.</li></ul>
+<h3 id="p7-fresh-sealed-holdout-v-non-regression">P7 — Fresh sealed holdout và non-regression</h3>
+<p>Owner: Evaluation owner + sealed custodian + legal reviewer Write scope: sealed process/artifacts ngoài tuning tree; không để sub-agent đọc nội dung.</p>
+<p>Việc làm:</p>
+<ul><li>tạo fresh holdout tối thiểu 100 cases;</li><li>chia template family/split group;</li><li>manifest/hash/date/custodian;</li><li>legal review độc lập;</li><li>không đưa raw content vào agent prompt;</li><li>mở một lần sau config freeze.</li></ul>
+<p>Exit criteria:</p>
+<ul><li>sealed policy pass;</li><li>không contamination;</li><li>report answer/refusal/clarification riêng;</li><li>full safety không false-open.</li></ul>
+<h3 id="p8-shadow-v-canary">P8 — Shadow và canary</h3>
+<p>Owner: Release owner + Runtime owner Write scope: rollout config/decision logs; không sửa Gold/selector trong observation.</p>
+<p>Thứ tự:</p>
+<p>1. offline control/candidate; 2. selector shadow; 3. runtime shadow với control answer được serve; 4. canary 1% tối thiểu 24 giờ và đủ sample; 5. canary 5% tối thiểu 48 giờ và đủ sample; 6. chỉ mở 10% nếu runtime config/gate hỗ trợ rõ và có approval riêng.</p>
+<p>Exit criteria:</p>
+<ul><li>provider/rate-limit error không quá 1%;</li><li>p95 không quá 5 giây, p99 không quá 10 giây;</li><li>unexpected verifier failure không quá 0,5%;</li><li>không critical alert;</li><li>control/candidate telemetry đầy đủ;</li><li>rollback drill pass.</li></ul>
+<h2 id="13-ph-n-c-ng-sub-agent-v-merge">13. Phân công sub-agent và merge</h2>
+<div class="table-wrap"><table>
+<tr><th>Agent</th><th>Nhiệm vụ</th><th>Write scope</th><th>Không được sửa</th></tr>
+<tr><td>Evaluation</td><td>baseline/metric/failure matrix</td><td>traffic_eval/**</td><td>Gold, sealed, runtime policy</td></tr>
+<tr><td>Claim</td><td>claim contract/parser</td><td>legal_claims.py, tests</td><td>gate scoring, Gold</td></tr>
+<tr><td>Evidence</td><td>matrix/selector</td><td>legal_candidate_gate.py, selector tests</td><td>retriever, Gold, rollout</td></tr>
+<tr><td>Runtime</td><td>mode/context/provider binding</td><td>runtime/__init__.py, runtime tests</td><td>selector scoring, Gold</td></tr>
+<tr><td>Verifier</td><td>claim mapping/polarity/retry</td><td>verifier module/tests</td><td>source authority, Gold</td></tr>
+<tr><td>Release</td><td>config/cache/telemetry/rollback</td><td>release/config/telemetry tests</td><td>legal logic, Gold</td></tr>
+<tr><td>Integrator</td><td>merge/review/integration</td><td>integration branch</td><td>tự ý sửa protected files</td></tr>
+</table></div>
+<p>Mỗi agent phải trả:</p>
+<ul><li>changed-file list;</li><li>test commands và output;</li><li>artifact hashes;</li><li>behavior/config version;</li><li>known risks;</li><li>unresolved questions;</li><li>evidence cho Go/No-Go.</li></ul>
+<p>Sub-agent không được merge trực tiếp vào production branch. Các file chồng lấn do main integrator xử lý.</p>
+<p>Review chéo:</p>
+<ul><li>Claim review bởi Evidence + Legal;</li><li>Selector review bởi Runtime + Evaluation;</li><li>Verifier review bởi Legal + Runtime;</li><li>Metrics review bởi Evaluation + Technical;</li><li>Rollout review bởi Runtime + Release.</li></ul>
+<h2 id="14-rollout-kill-switch-v-rollback">14. Rollout, kill switch và rollback</h2>
+<h3 id="14-1-feature-flags-t-i-thi-u">14.1. Feature flags tối thiểu</h3>
+<ul><li>RF15_CITATION_SELECTOR_MODE: off, shadow, canary, serve;</li><li>RF15_CITATION_SELECTOR_VERSION;</li><li>RF15_CITATION_SELECTOR_COHORT;</li><li>RF15_CITATION_SELECTOR_KILL_SWITCH;</li><li>RF15_CITATION_SELECTOR_CACHE_NAMESPACE.</li></ul>
+<p>Không tái sử dụng một global serve flag cho cả control và candidate.</p>
+<h3 id="14-2-stable-cohort">14.2. Stable cohort</h3>
+<ul><li>assignment dựa trên HMAC/session/conversation stable key;</li><li>cùng request không đổi cohort giữa retry;</li><li>control cohort luôn legacy;</li><li>không log raw key;</li><li>cohort config fingerprint nằm trong manifest.</li></ul>
+<h3 id="14-3-kill-switch">14.3. Kill switch</h3>
+<p>Kill switch phải làm đồng thời:</p>
+<p>1. tắt new selector serve; 2. tắt legal-candidate new route; 3. route traffic về bm25_safe_router hoặc legacy safe path; 4. ngăn retry dùng selector mới; 5. invalidate hoặc đổi cache namespace; 6. ghi rollback artifact.</p>
+<p>Không chấp nhận rollback chỉ đổi retriever nhưng legal-candidate gate vẫn serve global.</p>
+<h3 id="14-4-rollback-evidence">14.4. Rollback evidence</h3>
+<p>Artifact rollback có:</p>
+<ul><li>incident/decision ID;</li><li>thời điểm bật/tắt;</li><li>old/new config fingerprint;</li><li>old/new commit;</li><li>cohort size;</li><li>selected route trước/sau;</li><li>cache namespace trước/sau;</li><li>telemetry redaction result;</li><li>operator/approver;</li><li>post-rollback smoke result.</li></ul>
+<h2 id="15-cache-v-versioning">15. Cache và versioning</h2>
+<p>Cache identity phải bao gồm:</p>
+<ul><li>corpus fingerprint;</li><li>legal index fingerprint;</li><li>runtime version;</li><li>prompt schema version;</li><li>verifier version;</li><li>claim decomposition version;</li><li>selector version;</li><li>gate version;</li><li>rollout config fingerprint;</li><li>cache namespace.</li></ul>
+<p>Khi selector hoặc claim parser đổi, cache phải miss có chủ đích. Không dùng answer cache tạo bởi selector mới sau rollback về selector cũ nếu identity không tương thích.</p>
+<h2 id="16-go-no-go-gates">16. Go/No-Go gates</h2>
+<div class="table-wrap"><table>
+<tr><th>Gate</th><th>Go</th><th>No-Go</th></tr>
+<tr><td>G0 baseline</td><td>fingerprint khớp, unknown=0</td><td>artifact cũ, dirty source, denominator drift</td></tr>
+<tr><td>G1 claim</td><td>grammar tests pass, 4 target đúng</td><td>ambiguity tạo claim giả, mất phủ định/số</td></tr>
+<tr><td>G2 selector</td><td>validation &gt;=10/12, micro &gt;=43/56, max3, deterministic</td><td>sibling substitution, outside pool, safety regression</td></tr>
+<tr><td>G3 runtime</td><td>off/shadow/canary test pass, control legacy</td><td>control chạy new selector, public contract drift</td></tr>
+<tr><td>G4 verifier</td><td>provider fixture pass, unsupported number/polarity=0</td><td>aggregate verifier che claim thiếu</td></tr>
+<tr><td>G5 safety</td><td>full-Gold pass, false-open=0</td><td>chỉ có candidate-route safety</td></tr>
+<tr><td>G6 holdout</td><td>fresh sealed holdout được legal review</td><td>holdout đã mở/đã tune/raw query lộ</td></tr>
+<tr><td>G7 operations</td><td>cache/version/telemetry/kill-switch/rollback pass</td><td>rollback chỉ đổi retriever</td></tr>
+<tr><td>G8 canary</td><td>1% rồi 5% đủ sample/SLO</td><td>critical alert, verifier spike, telemetry degraded</td></tr>
+</table></div>
+<p>Nếu gate No-Go, dừng ở phase hiện tại, giữ artifact và quay lại phase tương ứng. Không vượt gate bằng cách hạ target hoặc loại case khó.</p>
+<h2 id="17-risk-register">17. Risk register</h2>
+<div class="table-wrap"><table>
+<tr><th>Risk</th><th>Tác động</th><th>Phòng ngừa</th><th>Trigger rollback</th></tr>
+<tr><td>Claim tách sai</td><td>trả lời thiếu/sai claim</td><td>grammar deterministic, ambiguity fail closed</td><td>unsupported claim tăng</td></tr>
+<tr><td>Sibling được coi là evidence</td><td>false citation</td><td>legal-unit tie-break only, negative tests</td><td>sibling substitution &gt; 0</td></tr>
+<tr><td>Metadata làm score giả</td><td>chọn distractor</td><td>body/metadata separation</td><td>all-hit giảm</td></tr>
+<tr><td>Selector đủ 3 nhưng thiếu claim</td><td>partial answer</td><td>matching theo claim, uncovered diagnostics</td><td>missing required claim</td></tr>
+<tr><td>Verifier polarity quá chặt</td><td>false reject</td><td>constraint normalization giới hạn</td><td>verifier reject spike</td></tr>
+<tr><td>Verifier quá lỏng</td><td>false open</td><td>per-claim number/polarity</td><td>unsupported claim &gt; 0</td></tr>
+<tr><td>WP0/runtime pool lệch</td><td>metric ảo</td><td>shared pool 50</td><td>report không reproduce</td></tr>
+<tr><td>Cache cũ</td><td>answer stale</td><td>selector/config version</td><td>old answer sau change</td></tr>
+<tr><td>Control contamination</td><td>không có đối chứng</td><td>stable cohort, explicit mode</td><td>control selected new IDs</td></tr>
+<tr><td>Kill switch không đủ</td><td>rollback giả</td><td>disable route + selector</td><td>RF15 vẫn serve</td></tr>
+<tr><td>Holdout contamination</td><td>overfit</td><td>custodian độc lập</td><td>holdout lộ</td></tr>
+<tr><td>Provider chưa thật</td><td>metric giả</td><td>ProductionRuntime fixture</td><td>generation = admission proxy</td></tr>
+<tr><td>Config giới hạn 5%</td><td>plan không khả thi</td><td>chỉ mở 10% sau config change</td><td>config mismatch</td></tr>
+</table></div>
+<h2 id="18-artifacts-b-t-bu-c">18. Artifacts bắt buộc</h2>
+<p>Mỗi phase phải lưu:</p>
+<ul><li>baseline.json;</li><li>baseline-summary.md;</li><li>failure-matrix.csv;</li><li>manifest.json;</li><li>corpus-fingerprint.json;</li><li>gold-fingerprint.json;</li><li>config-fingerprint.json;</li><li>selector-contract.json;</li><li>selector-shadow-report.json;</li><li>provider-fixture-report.json;</li><li>holdout-manifest.json;</li><li>holdout-report.json;</li><li>rollback-drill.json;</li><li>decision.md.</li></ul>
+<p>Artifact không chứa raw query, raw prompt, raw answer, secret hoặc legal excerpt ngoài policy. Offline debug dùng HMAC/case ID/sanitized category.</p>
+<h2 id="19-checklist-tri-n-khai">19. Checklist triển khai</h2>
+<h3 id="tr-c-coding">Trước coding</h3>
+<ul><li>[ ] Chốt technical/evaluation/retrieval/evidence/runtime/release/legal owner.</li><li>[ ] Tạo branch/worktree riêng từ ee58a8d.</li><li>[ ] Kiểm tra worktree sạch, không reset thay đổi ngoài phạm vi.</li><li>[x] Rerun baseline immutable.</li><li>[x] Chốt universe/denominator và metric version.</li><li>[x] Chốt candidate pool contract 50.</li><li>[ ] Chốt protected Gold/sealed files.</li><li>[x] Chốt provider fixture entrypoint.</li></ul>
+<h3 id="tr-c-selector-shadow">Trước selector shadow</h3>
+<ul><li>[ ] EvidenceClaim contract được review.</li><li>[x] Claim grammar tests pass.</li><li>[ ] Claim ambiguity policy được chốt.</li><li>[x] Candidate matrix có hard eligibility.</li><li>[x] Selector max3 deterministic.</li><li>[ ] Không sibling auto-add.</li><li>[ ] 4 validation regression cases có expected claim mapping.</li><li>[x] Negative tests pass.</li></ul>
+<h3 id="tr-c-runtime-canary">Trước runtime canary</h3>
+<ul><li>[x] Off/shadow/canary tests pass.</li><li>[x] Control cohort dùng legacy.</li><li>[x] Allowed citation boundary không đổi.</li><li>[x] Provider fixture chạy qua ProductionRuntime.</li><li>[x] Claim-level verifier pass.</li><li>[x] Cache identity có selector/config version.</li><li>[x] Telemetry redaction pass.</li><li>[x] Kill switch tắt cả selector và route.</li><li>[x] Rollback artifact được tạo qua drill.</li></ul>
+<h3 id="tr-c-promotion">Trước promotion</h3>
+<ul><li>[x] Full Gold safety pass.</li><li>[ ] Fresh sealed holdout pass.</li><li>[x] Validation micro &gt;=10/12.</li><li>[x] Overall micro &gt;=43/56.</li><li>[x] Any-hit/all-hit không regression.</li><li>[x] Outside-context/number/polarity/sibling false-open bằng 0.</li><li>[ ] Provider error/retry/latency/cost đạt SLO.</li><li>[ ] 1% và 5% observation pass.</li><li>[ ] Release manifest immutable.</li><li>[ ] Technical owner và legal owner ký Go.</li></ul>
+<h2 id="20-k-t-lu-n">20. Kết luận</h2>
+<p>Plan triển khai chuẩn không bắt đầu bằng việc nới MAX_ADMITTED_CHUNKS hoặc tăng retrieval. Bước bắt buộc là làm cho hệ thống biết câu hỏi có bao nhiêu evidence claims, candidate nào hỗ trợ claim nào, và tập tối đa 3 citation nào phủ được nhiều claim nhất.</p>
+<p>Đến khi baseline bất biến, provider E2E, sealed holdout, control/candidate isolation, cache version và rollback toàn bộ RF15 chưa được đóng, trạng thái release phải giữ:</p>
+<p>NO-GO / blocked_preflight + Mốc chuyển sang candidate_ready chỉ xảy ra khi G0–G6 pass. Mốc chuyển sang production canary chỉ xảy ra khi G7–G8 pass và có owner approval.</p>
+<h2 id="20-1-implementation-status-2026-08-02">20.1. Implementation status — 2026-08-02</h2>
+<p>Đã triển khai và kiểm chứng:</p>
+<ul><li>P0: WP0 phân biệt <code>admission_proxy_hit</code> với <code>generation_citation_hit</code> (unavailable khi chưa có provider fixture), thêm partial/selection/verifier failure buckets và selector shadow fields.</li><li>P1: bounded <code>EvidenceClaim</code> contract, ambiguity/cap policy, redacted serialization mặc định và regression tests.</li><li>P2: selector deterministic tối đa 3 chunk, hard official/location/hash eligibility, body-only lexical support, exact location, numeric/polarity checks, pool limit 50 và deterministic duplicate handling.</li><li>P3: full-Gold WP0 shadow evaluation; full-Gold safety vẫn <code>pass</code>.</li><li>P4–P6: runtime <code>off/shadow/canary/serve</code>, stable cohort, legacy control, claim-level verifier, optional provider <code>claim_support</code>, cache-key v3 với selector/claim versions, redacted observation và kill-switch/rollback gate.</li><li>P7: frozen-holdout gate đã có; artifact H1 frozen hiện pass selector shadow. Đây là evidence của holdout frozen hiện có, không thay thế fresh sealed holdout mới nếu release protocol yêu cầu fresh artifact.</li><li>P8: provider fixture gate đã được đóng tại <code>traffic_eval/gates/rf15_provider_fixture_gate.py</code>; gate chạy toàn bộ 120 Gold qua <code>ProductionRuntime</code>, có redaction HMAC, không ghi raw query/provider payload và phân biệt rõ contract simulation với live provider.</li><li>Selector v3 đã bổ sung hỗ trợ claim dạng định nghĩa, phương thức, authority answer ngắn và validation location contrast; đồng thời prompt candidate có exact claim-to-citation contract để provider không bỏ sót claim hoặc dùng cùng citation sai claim.</li></ul>
+<p>Evidence hiện tại:</p>
+<ul><li>Full test suite sau v3 và exact claim contract: <strong>1355 passed</strong>; targeted selector/runtime subset <strong>31 passed</strong>.</li><li>WP0 final: full-Gold safety <strong>pass</strong>; selector any-hit <strong>38/42</strong>, all-hit <strong>36/42</strong>, micro <strong>47/56 (83.93%)</strong>, selector pass <strong>42/42</strong>; validation micro <strong>10/12</strong>; candidate-route unanswerable <strong>0</strong>.</li><li>H1 frozen rerun: selector pass <strong>23/23</strong>; artifact vẫn là <code>status: frozen</code>, không phải fresh sealed holdout.</li><li>Provider fixture E2E production: <strong>120/120</strong> Gold chạy qua runtime; candidate served <strong>42/42</strong>, generation citation hit <strong>42/42</strong>, false-open <strong>0</strong>, candidate-route unanswerable <strong>0</strong>, provider calls <strong>84</strong>; report ghi rõ <code>contract_simulation: true</code>, <code>live_provider: false</code>.</li><li>Live Gemini E2E: 10/10 direct calls thành công, key pool <strong>10/10 key IDs</strong> được dùng đúng một lần trong batch; candidate serve thành công sau khi exact claim contract được thêm vào prompt, với 2 citations và claim support cho <code>claim_1</code>/<code>claim_2</code>.</li><li>Rollout rehearsal với H1 frozen cho <code>candidate_ready</code>; release gate khi chưa có fresh sealed holdout trả về <strong>NO-GO / blocked_preflight</strong> đúng thiết kế.</li></ul>
+<h2 id="21-corrections-b-t-bu-c-sau-v-ng-ph-n-bi-n-cu-i">21. Corrections bắt buộc sau vòng phản biện cuối</h2>
+<p>Phần này có quyền ưu tiên cao hơn các mô tả tổng quát ở trên. Không bắt đầu implementation nếu chưa chốt đủ các mục này.</p>
+<h3 id="21-1-candidate-pool-hi-n-t-i">21.1. Candidate pool hiện tại</h3>
+<p>WP0 hiện tại đã có candidate pool bounded tối đa 50; top-10 là prompt/retrieval view. P0 không được tự động thay đổi retrieval để xử lý bốn case trọng tâm.</p>
+<p>P0 chỉ cần xác minh bằng artifact rằng:</p>
+<ul><li>runtime candidate pool và WP0 candidate pool có cùng depth, ordering contract và filter version;</li><li>pool 50 chứa các required IDs của val033, val035, val040 và val041;</li><li>top-10/prompt view không bị nhầm là candidate pool;</li><li>nếu có khác biệt giữa evaluator và runtime, bucket là evaluation_contract_mismatch trước khi tuning.</li></ul>
+<p>Chỉ mở retrieval workstream nếu một required citation không nằm trong pool 50 sau khi contract đã được xác minh.</p>
+<h3 id="21-2-formal-claim-coverage-predicate">21.2. Formal claim coverage predicate</h3>
+<p>Claim coverage phải có định nghĩa executable, không chỉ là điểm số:</p>
+<p>Một candidate covers một claim khi và chỉ khi đồng thời:</p>
+<p>1. candidate vượt official document, precise location và content hash hard filters; 2. distinctive body overlap đạt tối thiểu 2 token và overlap ratio tối thiểu 0,34 theo threshold hiện tại, trừ claim ngắn có exact legal phrase cộng anchor hợp lệ; 3. nếu claim có required phrase thì candidate phải có ít nhất một phrase hit tương thích; 4. nếu claim có numeric constraint thì số, range và unit phải được normalize và match; 5. nếu claim có polarity thì evidence polarity không được conflict; 6. nếu claim có legal location hint thì doc/article/clause/point phải match đúng level; 7. candidate không chỉ match metadata mà không có body/evidence support.</p>
+<p>Các threshold trên là threshold M1 để cô lập selector effect. Chúng được version hóa và chỉ tune trên dev. Không dùng validation target để thay threshold.</p>
+<h3 id="21-3-formal-selection-objective">21.3. Formal selection objective</h3>
+<p>Selector phải thực hiện đúng thứ tự lexicographic sau:</p>
+<p>1. maximize số required claims được covers; 2. minimize số required claims chưa được covers; 3. maximize minimum claim score trong assignment; 4. maximize tổng claim support score; 5. minimize số selected chunks không có primary claim; 6. maximize legal coherence chỉ như tie-breaker; 7. minimize retrieval rank sum; 8. sort chunk IDs để xử lý hòa điểm.</p>
+<p>Một candidate được phép hỗ trợ nhiều claim chỉ khi predicate covers đúng cho từng claim. Cùng article, cùng clause hoặc sibling relation không được thay thế predicate này.</p>
+<p>Nếu có nhiều subset cùng kết quả, chọn subset có ít chunk hơn; nếu vẫn hòa, chọn subset có sorted chunk IDs nhỏ hơn. Kết quả phải không phụ thuộc thứ tự input pool.</p>
+<h3 id="21-4-quan-h-condition-v-exception">21.4. Quan hệ condition và exception</h3>
+<p>Claim relation phải có loại:</p>
+<ul><li>independent;</li><li>condition_for;</li><li>exception_to;</li><li>supporting_context.</li></ul>
+<p>Quy tắc admission:</p>
+<ul><li>condition và rule tương ứng đều là required nếu câu hỏi yêu cầu cả hai;</li><li>exception không được dùng để phủ rule chung;</li><li>supporting_context không được tính là đã phủ required claim;</li><li>nếu exception claim chưa có evidence, không được trả lời như thể rule chung áp dụng tuyệt đối;</li><li>selector phải xuất relation trong diagnostics để verifier biết claim nào đang phụ thuộc claim nào.</li></ul>
+<h3 id="21-5-provider-contract-duy-nh-t">21.5. Provider contract duy nhất</h3>
+<p>Từ P5 trở đi, provider fixture và candidate serve chỉ được công nhận là provider-quality khi output có:</p>
+<ul><li>answer;</li><li>citations;</li><li>claim_support, trong đó mỗi claim_id ánh xạ tới một hoặc nhiều admitted citation IDs.</li></ul>
+<p>Paragraph/bullet inference chỉ được phép chạy ở legacy compatibility hoặc shadow diagnostic. Nó không được dùng để đạt acceptance của candidate serve vì hai cơ chế sẽ tạo metric/verifier khác nhau.</p>
+<p>Nếu provider không trả claim_support:</p>
+<ul><li>runtime có thể chạy legacy;</li><li>new selector chỉ được ghi shadow;</li><li>không đánh dấu generation success;</li><li>không promotion canary.</li></ul>
+<h3 id="21-6-state-machine-v-precedence">21.6. State machine và precedence</h3>
+<p>Thứ tự quyết định runtime phải cố định:</p>
+<p>1. invalid manifest/config, telemetry not ready hoặc kill-switch đang bật → safe router, legal-candidate new route disabled, retry disabled, new-cache read disabled; 2. candidate_disabled hoặc request thuộc control cohort → legacy route; 3. mode off → legacy route; 4. mode shadow → legacy serves, new selector diagnostic-only; 5. mode canary/serve và request thuộc candidate cohort → new selector; 6. provider retry → chỉ dùng cùng admitted evidence, cùng selector version, tối đa 1 retry; 7. cache read → chỉ hit khi toàn bộ release/config/corpus/selector/verifier identity khớp.</p>
+<p>Kill-switch có precedence cao hơn mọi mode, cohort, retry và cache. Không được có trạng thái legal-candidate gate vẫn serve sau khi kill-switch đã bật.</p>
+<p>Mỗi request phải ghi bounded state fields:</p>
+<ul><li>effective_mode;</li><li>cohort_role;</li><li>selector_version;</li><li>kill_switch_state;</li><li>fallback_reason;</li><li>cache_namespace;</li><li>retry_count.</li></ul>
+<h3 id="21-7-file-ownership-sau-khi-g-p-scope">21.7. File ownership sau khi gộp scope</h3>
+<p>Để tránh sub-agent sửa chồng lấn, chốt boundary như sau:</p>
+<div class="table-wrap"><table>
+<tr><th>Owner</th><th>File boundary</th></tr>
+<tr><td>Claim agent</td><td>traffic_rag/runtime/legal_claims.py và claim tests</td></tr>
+<tr><td>Evidence agent</td><td>traffic_rag/runtime/legal_candidate_selector.py và selector tests</td></tr>
+<tr><td>Existing gate owner/integrator</td><td>legal_candidate_gate.py adapter và compatibility wiring</td></tr>
+<tr><td>Verifier agent</td><td>traffic_rag/runtime/legal_candidate_verifier.py và verifier tests</td></tr>
+<tr><td>Runtime agent</td><td>traffic_rag/runtime/__init__.py, runtime E2E và cache identity integration</td></tr>
+<tr><td>Release agent</td><td>config.py, rollout manifest, telemetry schema, rollback artifact writer và release tests</td></tr>
+<tr><td>Evaluation agent</td><td>traffic_eval/**, WP0 reports và metric tests</td></tr>
+<tr><td>Main integrator</td><td>file chồng lấn, final adapters, integration branch</td></tr>
+</table></div>
+<p>P2 không viết verifier vào legal_candidate_gate.py. P5 không sửa selector. P6 không sửa runtime/__init__.py. Nếu cần thay đổi file thuộc owner khác, phải tạo integration task cho main integrator.</p>
+<h3 id="21-8-per-split-floor-v-validation-leakage">21.8. Per-split floor và validation leakage</h3>
+<p>Bốn case val033, val035, val040 và val041 đã được đọc để chẩn đoán. Chúng được phép làm regression fixtures nhưng không được dùng để tune threshold hoặc grammar.</p>
+<p>Tuning data:</p>
+<ul><li>chỉ dev hoặc synthetic adversarial fixtures;</li><li>không dùng validation/test đã consumed;</li><li>không đọc fresh sealed holdout;</li><li>mọi config thay đổi tạo variant fingerprint mới.</li></ul>
+<p>Đánh giá phải báo cáo current control và candidate theo từng split:</p>
+<ul><li>dev;</li><li>validation;</li><li>test nếu policy còn cho phép;</li><li>fresh sealed holdout.</li></ul>
+<p>Mỗi split phải có:</p>
+<ul><li>denominator;</li><li>any-hit;</li><li>all-hit;</li><li>micro recall;</li><li>missing citation count;</li><li>final verifier pass;</li><li>false-open;</li><li>confidence interval hoặc paired comparison.</li></ul>
+<p>Candidate không được pass chỉ vì aggregate tăng nếu một split safety hoặc all-hit giảm dưới floor đã freeze.</p>
+<h3 id="21-9-full-gold-false-open-e2e">21.9. Full-Gold false-open E2E</h3>
+<p>Full-Gold safety pass phải tách tối thiểu:</p>
+<ul><li>route false-open;</li><li>provider answer false-open;</li><li>outside-context citation;</li><li>unsupported number;</li><li>unsupported polarity;</li><li>wrong document/location;</li><li>correct refusal;</li><li>over-refusal;</li><li>final served outcome sau retry.</li></ul>
+<p>Candidate-route unanswerable bằng 0 chỉ là một metric con, không thay thế full-Gold false-open E2E.</p>
+<p>Trước P8 phải có fixture hoặc deterministic provider stub chạy qua ProductionRuntime cho toàn bộ unanswerable universe. Nếu provider thật chưa được cấu hình, report phải gọi rõ là contract simulation, không gọi là live provider safety.</p>
+<h3 id="21-10-i-u-ki-n-chuy-n-tr-ng-th-i">21.10. Điều kiện chuyển trạng thái</h3>
+<p>Trạng thái hợp lệ:</p>
+<ul><li>design_review_no_go: plan đã review, chưa code;</li><li>implementation_in_progress: P0–P2 đang thực hiện;</li><li>selector_shadow_ready: P0–P3 pass;</li><li>provider_fixture_ready: P4–P5 pass;</li><li>candidate_ready: P6–P7 pass;</li><li>canary_1_ready: release manifest, kill-switch và rollback drill pass;</li><li>canary_5_ready: 1% observation pass;</li><li>production_candidate: 5% observation, holdout và owner approval pass.</li></ul>
+<p>Không được nhảy từ design_review_no_go sang canary. Không được gọi candidate_ready khi chưa có fresh sealed holdout và provider contract.</p>
+<h2 id="22-final-reviewer-verdict">22. Final reviewer verdict</h2>
+<p>Bốn sub-agent chuyên môn và một principal reviewer thống nhất:</p>
+<ul><li>hướng kỹ thuật claim-aware selector là đúng;</li><li>nút thắt chính là flat admission set selection;</li><li>retrieval không phải workstream ưu tiên cho bốn case hiện tại;</li><li>sibling grouping phải là tie-breaker, không phải evidence equivalence;</li><li>verifier phải chuyển từ aggregate evidence sang claim-level support;</li><li>control/candidate, cache, kill-switch và provider contract chưa đủ để rollout.</li></ul>
+<p>Verdict hiện tại vẫn là:</p>
+<p>NO-GO / blocked_preflight</p>
+<p>Plan chỉ được chuyển sang implementation_in_progress sau khi Technical Owner xác nhận G0, formal claim coverage predicate, provider contract, state-machine precedence và exact file ownership.</p>
+</article></main>
+  </div>
+</body>
+</html>

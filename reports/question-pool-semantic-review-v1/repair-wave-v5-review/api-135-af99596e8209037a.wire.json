@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-xA3kasf6A8_Z9tMP6Kzf-Ag",
+  "object": "chat.completion",
+  "created": 1793330628,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"s500_0098\",\n      \"answerable\": true,\n      \"complete\": true,\n      \"facts_supported\": [\n        true\n      ],\n      \"scope_correct\": true,\n      \"conditions_correct\": true,\n      \"no_external_context\": true,\n      \"reason\": \"The query asks what additional cost customers must pay when requesting motor vehicle inspection outside working hours or on holidays. The positive visible text fully supports the fact and quote, identifying the payment for the wage difference to cover labor costs.\",\n      \"subject_scope_supported\": true,\n      \"subject_evidence\": [],\n      \"facts_concrete\": [\n        true\n      ],\n      \"complete_enumeration\": true,\n      \"negatives\": []\n    },\n    {\n      \"id\": \"s500_0102\",\n      \"answerable\": true,\n      \"complete\": true,\n      \"facts_supported\": [\n        true,\n        true,\n        true\n      ],\n      \"scope_correct\": true,\n      \"conditions_correct\": true,\n      \"no_external_context\": true,\n      \"reason\": \"The query asks what types of inspection certificates are included. The positive visible text explicitly lists all three types, and each fact matches the source text accurately.\",\n      \"subject_scope_supported\": true,\n      \"subject_evidence\": [],\n      \"facts_concrete\": [\n        true,\n        true,\n        true\n      ],\n      \"complete_enumeration\": true,\n      \"negatives\": []\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3606,
+    "completion_tokens": 377,
+    "total_tokens": 3983
+  }
+}

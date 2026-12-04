@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-msg_vrtx_011CgYKK2Re9kxjRopjgXeNn",
+  "object": "chat.completion",
+  "created": 1793358508,
+  "model": "claude-sonnet-4-6",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\"verdicts\":[{\"id\":\"s500_0253::historical-rejudge::0\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"The candidate passage only discusses general principles of international cooperation on road traffic safety (compliance with Vietnamese law, international treaties, sovereignty, etc.). It does not mention Bộ Công an, nor any agency's responsibility to lead negotiations or signing of international treaties on road traffic order and safety. The required fact about Bộ Công an's role is entirely absent from the candidate passage.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage contains no mention of Bộ Công an, no mention of leading (chủ trì) negotiations, and no mention of signing international treaties or agreements on road traffic order and safety. The passage only states general principles of international cooperation.\"}]}]}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2911,
+    "completion_tokens": 224,
+    "total_tokens": 3135
+  }
+}

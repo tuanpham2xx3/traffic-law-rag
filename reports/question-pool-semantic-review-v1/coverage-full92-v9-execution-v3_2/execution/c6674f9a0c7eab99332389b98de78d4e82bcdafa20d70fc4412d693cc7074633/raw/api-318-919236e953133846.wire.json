@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-L03kavyOBdzM2roPqLi1yQQ",
+  "object": "chat.completion",
+  "created": 1793346888,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_0e693e7c2b2dc463\",\n  \"source_hash\": \"1021d63fc65df1bfa5fd558c3d23055d934e83d28e4a7ee0cb4d4c925f7def2b\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Nghị định này quy định chi tiết Điều 37 và Điều 38 của Luật Trật tự, an toàn giao thông đường bộ năm 2024 về đấu giá biển số xe, bao gồm: biển số xe đưa ra đấu giá; giá khởi điểm; tiền đặt trước; bước giá; tiền bán hồ sơ; hình thức, phương thức, trình tự, thủ tục đấu giá biển số xe; quyền và nghĩa vụ của người trúng đấu giá biển số xe; thu, nộp, xử lý tiền đặt trước; hoàn tiền trúng đấu giá.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"normative\",\n      \"subject\": \"Nghị định này\",\n      \"vehicle\": \"xe\",\n      \"action\": \"quy định chi tiết Điều 37 và Điều 38 của Luật Trật tự, an toàn giao thông đường bộ năm 2024 về đấu giá biển số xe\",\n      \"conditions\": [],\n      \"thresholds\": [],\n      \"exceptions\": [],\n      \"topic\": \"Phạm vi điều chỉnh về đấu giá biển số xe\"\n    }\n  ],\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định đầy đủ và độc lập về phạm vi điều chỉnh của Nghị định số 156/2024/NĐ-CP hướng dẫn chi tiết Luật Trật tự, an toàn giao thông đường bộ 2024.\"\n    }\n  ],\n  \"unresolved_scope\": [],\n  \"completeness_notes\": \"Trích xuất hoàn tất toàn bộ quy định phạm vi điều chỉnh tại Điều 1.\"\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5312,
+    "completion_tokens": 511,
+    "total_tokens": 5823,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2229
+    }
+  }
+}

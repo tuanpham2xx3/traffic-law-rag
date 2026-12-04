@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-VA_kasC-FdWSz7sPw87jqAU",
+  "object": "chat.completion",
+  "created": 1793331029,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0095::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses length limits for cargo on road motor vehicles, which is completely unrelated to the certificate corner-cutting rules for failed inspections.\"\n    },\n    {\n      \"id\": \"s500_0095::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate outlines general objectives of road traffic safety and environmental protection, containing no information about inspection certificate corner-cutting.\"\n    },\n    {\n      \"id\": \"s500_0131::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate covers regulations on bus stations, parking lots, and rest stops, which does not address the definition of road traffic control.\"\n    },\n    {\n      \"id\": \"s500_0131::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses inspection services outside working hours or on holidays, completely unrelated to the definition of road traffic control.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4187,
+    "completion_tokens": 392,
+    "total_tokens": 4579
+  }
+}

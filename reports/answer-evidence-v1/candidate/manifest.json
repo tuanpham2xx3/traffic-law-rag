@@ -1,0 +1,30 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "cases": 90,
+  "provider_budget": 270,
+  "retries": 0,
+  "repairs": 0,
+  "generation_source_arm": "candidate_k",
+  "gold_in_prompts": false,
+  "inputs": {
+    "reports\\answer-evidence-v1\\diagnosis\\report.json": "0aaa9a2ac2f328c4c230d59b06f000de5a0c5102514cb8bcef0ff9c7c0bd4779",
+    "reports\\answer-evidence-v1\\diagnosis\\contracts.json": "24e596bfc7faa61ed9dc80b3dc450610d3c95594edc2c8309778590f44046526",
+    "reports\\answer-evidence-v1\\diagnosis\\ledgers.json": "af4029a992bf545b58cc10f97805a75b35858aee3f80e432908ce10e884fa2c2",
+    "reports\\answer-evidence-v1\\PLAN.md": "dee682f7a5865f731b2a454242ce8c5a705830f9ac02ee9e8521c47f3f31479a",
+    "reports\\answer-evidence-v1\\CANDIDATE_PROTOCOL.md": "7b5b88802ed9cd8fc046c9d969a7b6f817d98ba9cd6baf0f9904a0d5c171adfa"
+  },
+  "code": {
+    "C:\\PROJECT\\GP\\tools\\eval\\evidence_bound_candidate.py": "12380453c59b50cc66ae5ba85d85abc3b324865d46129440160b235c628cd4fc",
+    "C:\\PROJECT\\GP\\traffic_rag\\runtime\\evidence_bound_answer.py": "0781b1b06c90c4313e2b46b0d03391be6357389661599298d589f2acd29370dc",
+    "C:\\PROJECT\\GP\\traffic_rag\\runtime\\answer_completeness.py": "09bf2257835d5f448529fc26352fa50cf15b3c0faeeaf951d246cbf29ff8a4b0",
+    "C:\\PROJECT\\GP\\traffic_rag\\runtime\\proposition_review.py": "b1544b2e32fc41a8487a974b8dd7d257ca2e6999722c5d199ec6d09fe8dad337",
+    "tools\\eval\\final_grounded_score.py": "df32d2e83aeff45b850b5c87091785bec1a7322557636af1810342bca5d7fcd1",
+    "tools\\eval\\final_grounded_shadow.py": "276481973b4f107d54002db0a7a45906e6516bf2aadf0e12f521d12b7687dc45"
+  },
+  "outputs": {
+    "reports\\answer-evidence-v1\\candidate\\contracts.json": "24e596bfc7faa61ed9dc80b3dc450610d3c95594edc2c8309778590f44046526",
+    "reports\\answer-evidence-v1\\candidate\\ledgers.json": "af4029a992bf545b58cc10f97805a75b35858aee3f80e432908ce10e884fa2c2",
+    "reports\\answer-evidence-v1\\candidate\\generation-jobs.json": "d8609455a169ddda5fc44587f2aed0e3ea82ed11b8f8a15c1bcb55117ff03c80"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-msg_vrtx_011CgYKKcai5GE7ryLLPuGpw",
+  "object": "chat.completion",
+  "created": 1793358518,
+  "model": "claude-sonnet-4-6",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\"verdicts\":[{\"id\":\"s500_0303::historical-rejudge::0\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"The candidate passage concerns regulations for xe mô tô, xe gắn máy, xe thô sơ (motorcycles, mopeds, non-motorized vehicles) regarding cargo arrangement and securing. It does not address ô tô (automobiles/trucks) transporting bulk materials or construction materials, does not mention covering/sealing requirements to prevent spillage, dust, or noise, and does not mention any height limit relative to the top edge of the cargo bed (10 cm rule). Neither required fact is supported by the candidate passage.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage does not mention covering bulk materials, construction materials, or waste during transport by ô tô, nor any requirement to prevent spillage, noise, or dust. It only addresses general cargo securing for motorcycles and non-motorized vehicles.\"},{\"fact_index\":1,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage contains no mention of maximum cargo height or the requirement that cargo must be at least 10 cm below the top edge of the cargo bed walls.\"}]}]}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2856,
+    "completion_tokens": 310,
+    "total_tokens": 3166
+  }
+}

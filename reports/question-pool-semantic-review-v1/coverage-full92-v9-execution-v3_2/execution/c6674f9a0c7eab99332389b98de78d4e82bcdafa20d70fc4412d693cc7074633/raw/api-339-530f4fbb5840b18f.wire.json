@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-g1DkapaNHf3M2roPj-LEsAY",
+  "object": "chat.completion",
+  "created": 1793347734,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_f514a81a87c8a045\",\n  \"source_hash\": \"e0a61806c075613695828b3a5ea0fc9e3db373139aec4f969569d64a8a49900e\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Bộ Công an chủ trì, phối hợp với các bộ, ngành liên quan tổ chức thực hiện Nghị định số 156/2024/NĐ-CP và giao các đơn vị chức năng giám sát, bảo đảm an ninh, an toàn quá trình tổ chức đấu giá biển số xe.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"administrative\",\n      \"subject\": \"Bộ Công an\",\n      \"vehicle\": \"biển số xe\",\n      \"action\": \"chủ trì, phối hợp với các bộ, ngành liên quan tổ chức thực hiện Nghị định và giao các đơn vị chức năng giám sát, bảo đảm an ninh, an toàn quá trình tổ chức đấu giá biển số xe\",\n      \"conditions\": [],\n      \"thresholds\": [],\n      \"exceptions\": [],\n      \"topic\": \"tổ chức thực hiện đấu giá biển số xe\"\n    }\n  ],\n  \"unresolved_scope\": [],\n  \"completeness_notes\": [],\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"extracted\",\n      \"reason\": \"Trích xuất trách nhiệm của Bộ Công an trong tổ chức thực hiện Nghị định và giám sát, bảo đảm an ninh, an toàn đấu giá biển số xe\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5287,
+    "completion_tokens": 429,
+    "total_tokens": 5716,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1741
+    }
+  }
+}

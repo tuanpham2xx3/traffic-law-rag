@@ -5,15 +5,15 @@
   "pass_rate": 1.0,
   "case_count_by_group": {
     "ambiguous_citation": 3,
-    "ambiguous_ontology": 4,
+    "ambiguous_ontology": 2,
     "ambiguous_scenario": 3,
     "exact_citation_bypass": 4,
     "exception_scope_scenario": 4,
     "mixed_citation_plus_scenario": 4,
     "multi_action_scenario": 7,
-    "no_diacritics_or_typos": 6,
+    "no_diacritics_or_typos": 7,
     "out_of_scope_or_refusal": 2,
-    "single_action_scenario": 12,
+    "single_action_scenario": 13,
     "validity_or_date_scenario": 6
   },
   "group_metrics": {
@@ -24,8 +24,8 @@
       "pass_rate": 1.0
     },
     "ambiguous_ontology": {
-      "total": 4,
-      "passed": 4,
+      "total": 2,
+      "passed": 2,
       "failed": 0,
       "pass_rate": 1.0
     },
@@ -60,8 +60,8 @@
       "pass_rate": 1.0
     },
     "no_diacritics_or_typos": {
-      "total": 6,
-      "passed": 6,
+      "total": 7,
+      "passed": 7,
       "failed": 0,
       "pass_rate": 1.0
     },
@@ -72,8 +72,8 @@
       "pass_rate": 1.0
     },
     "single_action_scenario": {
-      "total": 12,
-      "passed": 12,
+      "total": 13,
+      "passed": 13,
       "failed": 0,
       "pass_rate": 1.0
     },
@@ -3446,7 +3446,7 @@
     },
     {
       "id": "ambiguous_ontology_wrong_way",
-      "group": "ambiguous_ontology",
+      "group": "single_action_scenario",
       "query_sha256": "d920b939d47e938ed2171eaf9615436077e169433b4b0651fb70db7465071ffe",
       "passed": true,
       "checks": {
@@ -3475,29 +3475,43 @@
           "xe mô tô",
           "xe gắn máy"
         ],
-        "actor": [],
-        "actions": [],
+        "actor": [
+          "người điều khiển"
+        ],
+        "actions": [
+          "đi ngược chiều"
+        ],
         "conditions": [],
         "exceptions": [],
         "location_context": [],
         "time_context": [],
-        "legal_issues_count": 0,
-        "issue_count": 0,
-        "retrieval_query_count": 0,
-        "confidence": "low",
-        "needs_clarification": true,
-        "missing_fields": [
-          "actions"
-        ],
-        "parser_warnings": [
-          "ambiguous_ontology:đi ngược chiều"
-        ],
-        "issues": []
+        "legal_issues_count": 1,
+        "issue_count": 1,
+        "retrieval_query_count": 1,
+        "confidence": "high",
+        "needs_clarification": false,
+        "missing_fields": [],
+        "parser_warnings": [],
+        "issues": [
+          {
+            "issue_id": "issue_1",
+            "action": "đi ngược chiều",
+            "actor": [
+              "người điều khiển"
+            ],
+            "vehicle_type": [
+              "xe mô tô",
+              "xe gắn máy"
+            ],
+            "condition_count": 0,
+            "exception_count": 0
+          }
+        ]
       }
     },
     {
       "id": "ambiguous_ontology_wrong_way_no_diacritics",
-      "group": "ambiguous_ontology",
+      "group": "no_diacritics_or_typos",
       "query_sha256": "741931680b4d5d6903a4c18817ab6c5780f2da534017962531054a8d463393c3",
       "passed": true,
       "checks": {
@@ -3526,24 +3540,38 @@
           "xe mô tô",
           "xe gắn máy"
         ],
-        "actor": [],
-        "actions": [],
+        "actor": [
+          "người điều khiển"
+        ],
+        "actions": [
+          "đi ngược chiều"
+        ],
         "conditions": [],
         "exceptions": [],
         "location_context": [],
         "time_context": [],
-        "legal_issues_count": 0,
-        "issue_count": 0,
-        "retrieval_query_count": 0,
-        "confidence": "low",
-        "needs_clarification": true,
-        "missing_fields": [
-          "actions"
-        ],
-        "parser_warnings": [
-          "ambiguous_ontology:đi ngược chiều"
-        ],
-        "issues": []
+        "legal_issues_count": 1,
+        "issue_count": 1,
+        "retrieval_query_count": 1,
+        "confidence": "high",
+        "needs_clarification": false,
+        "missing_fields": [],
+        "parser_warnings": [],
+        "issues": [
+          {
+            "issue_id": "issue_1",
+            "action": "đi ngược chiều",
+            "actor": [
+              "người điều khiển"
+            ],
+            "vehicle_type": [
+              "xe mô tô",
+              "xe gắn máy"
+            ],
+            "condition_count": 0,
+            "exception_count": 0
+          }
+        ]
       }
     },
     {

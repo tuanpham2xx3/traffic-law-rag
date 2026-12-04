@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4192,
+    "completion_tokens": 420,
+    "total_tokens": 4612,
+    "completion_tokens_details": {
+      "reasoning_tokens": 857
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "amendment-wave-007::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về việc gia hạn thời gian lưu hành cho phương tiện theo Hiệp định GMS trong sổ TAD, hoàn toàn không đề cập đến giấy phép vận tải loại E hay hiệu lực qua lại nhiều lần trong năm.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không có thông tin về việc giấy phép định kỳ có hiệu lực qua lại nhiều lần trong năm."
+          }
+        ]
+      },
+      {
+        "id": "amendment-wave-007::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về thời hạn và chuyển quyền sở hữu liên quan đến Giấy chứng nhận bảo hiểm xe cơ giới, không chứa thông tin về giấy phép vận tải loại E hoặc việc qua lại nhiều lần trong năm.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không đề cập đến giấy phép vận tải loại E hay hiệu lực qua lại nhiều lần trong năm."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 12.53,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

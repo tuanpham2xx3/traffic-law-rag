@@ -1,0 +1,34 @@
+{
+  "schema": "review-actual-byte-manifest-v1",
+  "files": [
+    {
+      "path": "question-reviews.jsonl",
+      "sha256": "9b81daf9821e5e85873044fea8f27766f23775063b0354747b6ba6097139f37e",
+      "size_bytes": 25623
+    },
+    {
+      "path": "negative-reviews.jsonl",
+      "sha256": "732ee60992c8b9ef37350f8d8a306c39eacb4de48840eb54e31c3f61f38ae813",
+      "size_bytes": 89161
+    },
+    {
+      "path": "summary.json",
+      "sha256": "0881b219945f10fa33a82f0c12afed24a13a14909a5e6a2e759910fa487a305c",
+      "size_bytes": 798
+    }
+  ],
+  "inputs": [
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-r26-independent-review-v2\\manifest.json",
+      "sha256": "bcb248e613605e739c3da1d9902ecd3b53432235b69502bab7c0159cb6fbfb10"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\tools\\data\\seal_r26_review_bytes.py",
+      "sha256": "621f9240eb96c1c3196eb342835c16dace5531d9019bc5f777f072c7ec1e1c2b"
+    }
+  ],
+  "original_manifest_output_hashes_superseded": true,
+  "reason": "Original exporter hashed pre-write LF text; Windows write_text emitted CRLF. This seal hashes actual persisted bytes without changing receipt contents.",
+  "receipt_contents_changed": false,
+  "train_admitted": false
+}

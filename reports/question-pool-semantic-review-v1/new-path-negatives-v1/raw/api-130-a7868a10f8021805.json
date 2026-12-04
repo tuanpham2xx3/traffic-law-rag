@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0213::new-negative-draft::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage deals with procedures for issuing vehicle circulation permits, which is unrelated to the inspection service fee for re-inspection of motor vehicles."
+      },
+      {
+        "id": "s500_0213::new-negative-draft::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses bus stations, parking lots, and rest stops, which is unrelated to vehicle re-inspection fees."
+      },
+      {
+        "id": "s500_0338::new-negative-draft::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage regulates parking lots, which is unrelated to cargo arrangement on motorcycles."
+      },
+      {
+        "id": "s500_0338::new-negative-draft::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses insurance coverage scope, which is unrelated to cargo arrangement on motorcycles."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 4239,
+    "completion_tokens": 387,
+    "total_tokens": 4626
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.7
+}

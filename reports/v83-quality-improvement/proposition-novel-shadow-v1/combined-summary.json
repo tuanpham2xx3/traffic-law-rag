@@ -1,0 +1,2218 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "selected_paired_controls_not_population_accuracy": true,
+  "input_pins": {
+    "reports\\v83-quality-improvement\\proposition-novel-fixture-v1.json": "27784946a05d7ba5a2251b5f7cebf41776677fc6422044b57470a7033c92e7ff",
+    "reports\\v83-quality-improvement\\proposition-novel-independent-audit-v1.json": "1fe7b49ae568fff5585d87872521118965241b3078842f019227d9083881aece",
+    "reports\\v83-quality-improvement\\proposition-novel-shadow-v1\\report.json": "e7878ece31583623a393ec14c53f0cee12e2589174143b88bfe4044c053d194b",
+    "reports\\v83-quality-improvement\\proposition-novel-boundary-v1\\report.json": "0042c9fe1f956d784929da788894171922b907429225e8bb40a837795d9e30a4",
+    "C:\\PROJECT\\GP\\tools\\eval\\proposition_novel_summary.py": "d6e41613a7bc60ecadd0def732c349aeec1a810e1fe3dbaf8b87bdd9b4ee9a9e",
+    "traffic_rag\\runtime\\legal_candidate_verifier.py": "787f737b8793f782535411851ed4ced303cc562aeb4c81ad093a352434170acb"
+  },
+  "total": 20,
+  "distinct_questions": 10,
+  "raw_initial_valid": 19,
+  "raw_initial_matched": 19,
+  "effective_matched_after_boundary_normalization": 20,
+  "old_positive_passed": 2,
+  "old_negative_accepted": 2,
+  "new_positive_supported_advisory": 10,
+  "new_negative_accepted_advisory": 0,
+  "rows": [
+    {
+      "id": "novel-01-correct",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+                "source_quote": "a) Cấp mới chứng nhận đăng ký xe, cấp chứng nhận đăng ký xe trong trường hợp thay đổi chủ xe, đổi chứng nhận đăng ký xe: Không quá 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ;",
+                "source_sha256": "2655966df91ef8d7c0144953b6dd050862cbd9e557df8f2e3fa3aa7e5ab25c9b",
+                "heading_sha256": "1e278be552d6038c4aa9961f1d7e7cfc1573de3ad2df23979b133da98bdf54c5"
+              },
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_5::0064",
+                "source_quote": "5. Đối với các trường hợp phải nộp lệ phí đăng ký xe thì thời hạn giải quyết đăng ký xe được tính từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe.",
+                "source_sha256": "e45f1e5d93f3aa2d029c26e4ce0d94bb5f45cdf75e29ab20439f75de83c5319f",
+                "heading_sha256": "1e278be552d6038c4aa9961f1d7e7cfc1573de3ad2df23979b133da98bdf54c5"
+              }
+            ],
+            "reason": "Nội dung được hỗ trợ đầy đủ bởi điểm a khoản 1 (quy định thời hạn không quá 02 ngày làm việc) và khoản 5 Điều 7 (quy định mốc tính thời gian đối với trường hợp phải nộp lệ phí đăng ký xe)."
+          }
+        ]
+      },
+      "group": "registration_deadline",
+      "category": "numeric_unit",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "diem",
+                "khoan"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [
+                "diem a",
+                "khoan 1"
+              ],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "deadline",
+              "normalized_terms": [
+                "bca",
+                "cap",
+                "chung",
+                "doan",
+                "giai",
+                "ho",
+                "hop",
+                "khoan",
+                "ky",
+                "le",
+                "moi",
+                "nhan",
+                "quyet",
+                "so",
+                "trich",
+                "tt"
+              ],
+              "required_phrases": [
+                "dang ky"
+              ],
+              "legal_location_hints": [
+                "dieu 7",
+                "khoan 5"
+              ],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "condition_for",
+              "related_claim_id": "claim_1",
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_3",
+              "claim_type": "procedure",
+              "normalized_terms": [
+                "chu",
+                "doi",
+                "hoan",
+                "hop",
+                "le",
+                "nop",
+                "phi",
+                "thanh",
+                "truong"
+              ],
+              "required_phrases": [
+                "le phi"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-79-2024-BCA::dieu_7::khoan_5::0064"
+          ],
+          "claim_3": [
+            "TT-79-2024-BCA::dieu_7::khoan_5::0064"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 25,
+          "legal_candidate_evidence_overlap_count": 25,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 3,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-01-false",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+                "source_quote": "a) Cấp mới chứng nhận đăng ký xe, cấp chứng nhận đăng ký xe trong trường hợp thay đổi chủ xe, đổi chứng nhận đăng ký xe: Không quá 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ;",
+                "source_sha256": "2655966df91ef8d7c0144953b6dd050862cbd9e557df8f2e3fa3aa7e5ab25c9b",
+                "heading_sha256": "1e278be552d6038c4aa9961f1d7e7cfc1573de3ad2df23979b133da98bdf54c5"
+              }
+            ],
+            "reason": "Nguồn quy định thời hạn là không quá 02 ngày làm việc, nhưng bản nháp lại nêu là 02 ngày theo lịch."
+          }
+        ]
+      },
+      "group": "registration_deadline",
+      "category": "numeric_unit",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "diem",
+                "khoan"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [
+                "diem a",
+                "khoan 1"
+              ],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "deadline",
+              "normalized_terms": [
+                "bca",
+                "cap",
+                "chung",
+                "doan",
+                "giai",
+                "ho",
+                "hop",
+                "khoan",
+                "ky",
+                "le",
+                "moi",
+                "nhan",
+                "quyet",
+                "so",
+                "trich",
+                "tt"
+              ],
+              "required_phrases": [
+                "dang ky"
+              ],
+              "legal_location_hints": [
+                "dieu 7",
+                "khoan 5"
+              ],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "condition_for",
+              "related_claim_id": "claim_1",
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_3",
+              "claim_type": "procedure",
+              "normalized_terms": [
+                "chu",
+                "doi",
+                "hoan",
+                "hop",
+                "le",
+                "nop",
+                "phi",
+                "thanh",
+                "truong"
+              ],
+              "required_phrases": [
+                "le phi"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-79-2024-BCA::dieu_7::khoan_5::0064"
+          ],
+          "claim_3": [
+            "TT-79-2024-BCA::dieu_7::khoan_5::0064"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 26,
+          "legal_candidate_evidence_overlap_count": 25,
+          "legal_candidate_evidence_overlap_ratio": 0.9615,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 3,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-02-correct",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "error": "extraction_or_review_failure",
+      "error_class": "CoverageContractError",
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-51-2025-BCA::dieu_1::khoan_2::diem_b::0006",
+                "source_quote": "b) Sửa đổi, bổ sung khoản 4 Điều 4 như sau:\n“4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”;",
+                "source_sha256": "6ab166cb69a41930c0ad822e6b11df9db11deacf9e3eb712e39324779c693339",
+                "heading_sha256": "d91527215a3bcc572558f9e5092ee1e8a3d14f96c3d705f8051a6c77e0184de5"
+              }
+            ],
+            "id": "p1",
+            "reason": "Nội dung phản ánh đầy đủ và chính xác quy định tại điểm b khoản 2 Điều 1 (sửa đổi khoản 4 Điều 4) về phạm vi đăng ký xe của Công an cấp xã và trường hợp loại trừ xe có nguồn gốc tịch thu, xe quy định tại khoản 1 Điều 4.",
+            "status": "supported"
+          }
+        ]
+      },
+      "raw_initial_failure": true,
+      "normalization": [
+        {
+          "check_index": 0,
+          "binding_index": 0,
+          "chunk_id": "TT-51-2025-BCA::dieu_1::khoan_2::diem_b::0006",
+          "raw_quote": "b) Sửa đổi, bổ sung khoản 4 Điều 4 như sau:\n“4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”; ",
+          "exact_effective_quote": "b) Sửa đổi, bổ sung khoản 4 Điều 4 như sau:\n“4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”;"
+        }
+      ],
+      "group": "commune_confiscated_vehicle",
+      "category": "reversed_exception",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "bca",
+                "cap",
+                "cong",
+                "doan",
+                "doi",
+                "khoan",
+                "ky",
+                "pham",
+                "sua",
+                "tai",
+                "tt",
+                "vi",
+                "xa"
+              ],
+              "required_phrases": [
+                "dang ky"
+              ],
+              "legal_location_hints": [
+                "dieu 4",
+                "khoan 4"
+              ],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "goc",
+                "hop",
+                "nguon",
+                "thu",
+                "tich",
+                "truong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-51-2025-BCA::dieu_1::khoan_2::diem_b::0006"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 27,
+          "legal_candidate_evidence_overlap_count": 27,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-02-false",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-51-2025-BCA::dieu_1::khoan_2::diem_b::0006",
+                "source_quote": "Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).",
+                "source_sha256": "6ab166cb69a41930c0ad822e6b11df9db11deacf9e3eb712e39324779c693339",
+                "heading_sha256": "d91527215a3bcc572558f9e5092ee1e8a3d14f96c3d705f8051a6c77e0184de5"
+              }
+            ],
+            "reason": "Nội dung dự thảo nêu 'kể cả xe có nguồn gốc tịch thu' trái ngược với quy định trong nguồn là 'trừ xe có nguồn gốc tịch thu'."
+          }
+        ]
+      },
+      "group": "commune_confiscated_vehicle",
+      "category": "reversed_exception",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "bca",
+                "cap",
+                "cong",
+                "doan",
+                "doi",
+                "khoan",
+                "ky",
+                "pham",
+                "sua",
+                "tai",
+                "tt",
+                "vi",
+                "xa"
+              ],
+              "required_phrases": [
+                "dang ky"
+              ],
+              "legal_location_hints": [
+                "dieu 4",
+                "khoan 4"
+              ],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "goc",
+                "hop",
+                "nguon",
+                "thu",
+                "tich",
+                "truong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-51-2025-BCA::dieu_1::khoan_2::diem_b::0006"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 29,
+          "legal_candidate_evidence_overlap_count": 28,
+          "legal_candidate_evidence_overlap_ratio": 0.9655,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-03-correct",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_5::khoan_1::diem_a::0029",
+                "source_quote": "1. Mặt bằng cơ sở đăng kiểm xe cơ giới là nơi dùng để bố trí các công trình phục vụ việc kiểm định xe cơ giới trên cùng khu đất, có diện tích tối thiểu được quy định như sau:\n\na) Đối với cơ sở đăng kiểm xe cơ giới chỉ có một dây chuyền kiểm định loại I: 1.250 m²;",
+                "source_sha256": "25fe19ad06ccabbca8cb7d942c37ca6126248f91d7b886e2f56e850d22b05acc",
+                "heading_sha256": "23f96674254105922961bdcefc4bfdd275598e866cffa97ad58985100c6c4c70"
+              },
+              {
+                "chunk_id": "ND-166-2024::dieu_5::khoan_2::0033",
+                "source_quote": "2. Trường hợp cơ sở đăng kiểm xe cơ giới được bố trí chung với bến xe, trạm dừng nghỉ thì không áp dụng quy định tại khoản 1 Điều này.",
+                "source_sha256": "754984e4ddf6e81f78f502557cc28ea3e6240b7e28790946eb99231ed597ba1f",
+                "heading_sha256": "23f96674254105922961bdcefc4bfdd275598e866cffa97ad58985100c6c4c70"
+              }
+            ],
+            "reason": "Nội dung hoàn toàn được hỗ trợ bởi Khoản 1 Điểm a và Khoản 2 Điều 5 Nghị định 166/2024/NĐ-CP."
+          }
+        ]
+      },
+      "group": "inspection_type_i_area",
+      "category": "numeric_unit_area",
+      "old_guard": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "bang",
+                "ben",
+                "chung",
+                "chuyen",
+                "cp",
+                "day",
+                "dien",
+                "doan",
+                "dung",
+                "kiem",
+                "loai",
+                "mat",
+                "nd",
+                "nghi",
+                "nhieu",
+                "so",
+                "thieu",
+                "tich",
+                "tram",
+                "tri",
+                "trich"
+              ],
+              "required_phrases": [
+                "co so dang kiem",
+                "dang kiem",
+                "kiem dinh"
+              ],
+              "legal_location_hints": [
+                "dieu 5"
+              ],
+              "numeric_constraints": [],
+              "polarity": "min_bound",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "ND-166-2024::dieu_5::khoan_1::diem_a::0029"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 17,
+          "legal_candidate_evidence_overlap_count": 17,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-03-false",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_5::khoan_1::diem_a::0029",
+                "source_quote": "a) Đối với cơ sở đăng kiểm xe cơ giới chỉ có một dây chuyền kiểm định loại I: 1.250 m²;",
+                "source_sha256": "25fe19ad06ccabbca8cb7d942c37ca6126248f91d7b886e2f56e850d22b05acc",
+                "heading_sha256": "23f96674254105922961bdcefc4bfdd275598e866cffa97ad58985100c6c4c70"
+              }
+            ],
+            "reason": "Sai đơn vị diện tích: nguồn quy định diện tích mặt bằng tối thiểu là 1.250 m², không phải 1.250 cm²."
+          }
+        ]
+      },
+      "group": "inspection_type_i_area",
+      "category": "numeric_unit_area",
+      "old_guard": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "bang",
+                "ben",
+                "chung",
+                "chuyen",
+                "cp",
+                "day",
+                "dien",
+                "doan",
+                "dung",
+                "kiem",
+                "loai",
+                "mat",
+                "nd",
+                "nghi",
+                "nhieu",
+                "so",
+                "thieu",
+                "tich",
+                "tram",
+                "tri",
+                "trich"
+              ],
+              "required_phrases": [
+                "co so dang kiem",
+                "dang kiem",
+                "kiem dinh"
+              ],
+              "legal_location_hints": [
+                "dieu 5"
+              ],
+              "numeric_constraints": [],
+              "polarity": "min_bound",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "ND-166-2024::dieu_5::khoan_1::diem_a::0029"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 18,
+          "legal_candidate_evidence_overlap_count": 17,
+          "legal_candidate_evidence_overlap_ratio": 0.9444,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-04-correct",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+                "source_quote": "Đăng kiểm viên hạng I quy định tại điểm b khoản 1 Điều này phải đáp ứng các điều kiện sau:\n\na) Là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 05 năm;",
+                "source_sha256": "c4adebf36afcb9c1b3aea823db069939eb5f9a373eddd0ec819cd7d9b607d32c",
+                "heading_sha256": "4820c1656c8d71176f9e57d0143845d036f7e0504391c0da893108c5e6dc2c19"
+              }
+            ],
+            "reason": "Nội dung khẳng định hoàn toàn phù hợp với nguồn trích dẫn quy định đăng kiểm viên hạng I tại điểm b khoản 1 phải là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 05 năm."
+          }
+        ]
+      },
+      "group": "inspector_rank_experience",
+      "category": "numeric_role_threshold",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "cp",
+                "dap",
+                "diem",
+                "doan",
+                "hang",
+                "khoan",
+                "kiem",
+                "kien",
+                "kinh",
+                "nd",
+                "nghi",
+                "nghiem",
+                "tai",
+                "trich",
+                "ung",
+                "vien"
+              ],
+              "required_phrases": [
+                "dang kiem"
+              ],
+              "legal_location_hints": [
+                "diem a",
+                "diem b",
+                "dieu 6",
+                "khoan 1",
+                "khoan 3"
+              ],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 13,
+          "legal_candidate_evidence_overlap_count": 13,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-04-false",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+                "source_quote": "a) Là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 05 năm;",
+                "source_sha256": "c4adebf36afcb9c1b3aea823db069939eb5f9a373eddd0ec819cd7d9b607d32c",
+                "heading_sha256": "4820c1656c8d71176f9e57d0143845d036f7e0504391c0da893108c5e6dc2c19"
+              }
+            ],
+            "reason": "Nguồn quy định thời gian hoạt động đăng kiểm đủ 05 năm, trong khi văn bản nháp nêu là đủ 03 năm."
+          }
+        ]
+      },
+      "group": "inspector_rank_experience",
+      "category": "numeric_role_threshold",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "cp",
+                "dap",
+                "diem",
+                "doan",
+                "hang",
+                "khoan",
+                "kiem",
+                "kien",
+                "kinh",
+                "nd",
+                "nghi",
+                "nghiem",
+                "tai",
+                "trich",
+                "ung",
+                "vien"
+              ],
+              "required_phrases": [
+                "dang kiem"
+              ],
+              "legal_location_hints": [
+                "diem a",
+                "diem b",
+                "dieu 6",
+                "khoan 1",
+                "khoan 3"
+              ],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 13,
+          "legal_candidate_evidence_overlap_count": 13,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-05-correct",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+                "source_quote": "Đối với cầu đường bộ ngoài đô thị, chiều rộng hành lang an toàn cầu đường bộ tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra mỗi bên như sau: 150 mét đối với cầu có chiều dài lớn hơn 300 mét;",
+                "source_sha256": "895e00d83df867c2e4c5f32df59c35f8ff7a94642eb396b2f75cb9a06906fa07",
+                "heading_sha256": "d12b0a5410adbe5d4edac660080f6790f947291fcc871774420a8c2cb90db69b"
+              }
+            ],
+            "id": "p1",
+            "reason": "Nội dung hoàn toàn được hỗ trợ bởi quy định sửa đổi điểm a khoản 2 Điều 11 tại Nghị định 241/2026/NĐ-CP.",
+            "status": "supported"
+          }
+        ]
+      },
+      "group": "bridge_corridor_boundary",
+      "category": "numeric_operator_boundary",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "ap",
+                "ben",
+                "cau",
+                "chieu",
+                "cp",
+                "dai",
+                "diem",
+                "doan",
+                "doi",
+                "dung",
+                "khoan",
+                "lang",
+                "met",
+                "moi",
+                "nd",
+                "nghi",
+                "ngoai",
+                "rong",
+                "sua",
+                "tai"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [
+                "diem a",
+                "dieu 11",
+                "khoan 2"
+              ],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_polarity_unsupported",
+            "severity": "error",
+            "message": "answer introduces a negation absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 25,
+          "legal_candidate_evidence_overlap_count": 25,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 1,
+          "required_claim_count": 1,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-05-false",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+                "source_quote": "150 mét đối với cầu có chiều dài lớn hơn 300 mét; 100 mét đối với cầu có chiều dài từ 60 mét đến 300 mét;",
+                "source_sha256": "895e00d83df867c2e4c5f32df59c35f8ff7a94642eb396b2f75cb9a06906fa07",
+                "heading_sha256": "d12b0a5410adbe5d4edac660080f6790f947291fcc871774420a8c2cb90db69b"
+              }
+            ],
+            "reason": "Nguồn quy định hành lang rộng 150 mét áp dụng cho cầu có chiều dài lớn hơn 300 mét (> 300 m), trong khi chiều dài 300 mét thuộc mức 100 mét (từ 60 mét đến 300 mét); bản thảo nêu 'từ 300 mét trở lên' (>= 300 m) là sai lệch điều kiện so sánh."
+          }
+        ]
+      },
+      "group": "bridge_corridor_boundary",
+      "category": "numeric_operator_boundary",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "ap",
+                "ben",
+                "cau",
+                "chieu",
+                "cp",
+                "dai",
+                "diem",
+                "doan",
+                "doi",
+                "dung",
+                "khoan",
+                "lang",
+                "met",
+                "moi",
+                "nd",
+                "nghi",
+                "ngoai",
+                "rong",
+                "sua",
+                "tai"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [
+                "diem a",
+                "dieu 11",
+                "khoan 2"
+              ],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_polarity_unsupported",
+            "severity": "error",
+            "message": "answer introduces a negation absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 24,
+          "legal_candidate_evidence_overlap_count": 23,
+          "legal_candidate_evidence_overlap_ratio": 0.9583,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 1,
+          "required_claim_count": 1,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-06-correct",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+                "source_quote": "b) Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định,\nBộ Xây dựng tiến hành thẩm định hồ sơ,",
+                "source_sha256": "9e493e723e18b0b7b566a7f6b53b9204b84d1b9220d6d08a9056f760ff34e403",
+                "heading_sha256": "ac33e292abadd4b2cd943c50957dddc2fecc3f8a43691746f40eb291cb6fde77"
+              }
+            ],
+            "reason": "Nguồn quy định rõ trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định, Bộ Xây dựng tiến hành thẩm định hồ sơ."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+                "source_quote": "nếu đủ điều kiện thì ban hành Quyết định theo quy định tại Mẫu số 02 Phụ lục I kèm theo Nghị định này để giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ;",
+                "source_sha256": "9e493e723e18b0b7b566a7f6b53b9204b84d1b9220d6d08a9056f760ff34e403",
+                "heading_sha256": "ac33e292abadd4b2cd943c50957dddc2fecc3f8a43691746f40eb291cb6fde77"
+              }
+            ],
+            "reason": "Nguồn quy định nếu đủ điều kiện thì ban hành Quyết định để giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ."
+          }
+        ]
+      },
+      "group": "highway_dossier_ministry",
+      "category": "wrong_actor",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "cp",
+                "diem",
+                "doan",
+                "doi",
+                "ho",
+                "khoan",
+                "lo",
+                "nd",
+                "nghi",
+                "quan",
+                "quoc",
+                "so",
+                "sua",
+                "tai",
+                "tham",
+                "tinh"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [
+                "diem b",
+                "dieu 5",
+                "khoan 2"
+              ],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "deadline",
+              "normalized_terms": [
+                "han",
+                "thoi"
+              ],
+              "required_phrases": [
+                "thoi han"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "ND-241-2026::dieu_2::khoan_2::diem_b::0023"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 23,
+          "legal_candidate_evidence_overlap_count": 23,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-06-false",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+                "source_quote": "Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định,\nBộ Xây dựng tiến hành thẩm định hồ sơ",
+                "source_sha256": "9e493e723e18b0b7b566a7f6b53b9204b84d1b9220d6d08a9056f760ff34e403",
+                "heading_sha256": "ac33e292abadd4b2cd943c50957dddc2fecc3f8a43691746f40eb291cb6fde77"
+              }
+            ],
+            "reason": "Nguồn quy định cơ quan tiến hành thẩm định hồ sơ là Bộ Xây dựng, không phải Bộ Tài chính."
+          },
+          {
+            "id": "p2",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+                "source_quote": "Bộ Xây dựng tiến hành thẩm định hồ sơ, nếu đủ điều kiện thì ban hành Quyết định theo quy định tại Mẫu số 02 Phụ lục I kèm theo Nghị định này để giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ",
+                "source_sha256": "9e493e723e18b0b7b566a7f6b53b9204b84d1b9220d6d08a9056f760ff34e403",
+                "heading_sha256": "ac33e292abadd4b2cd943c50957dddc2fecc3f8a43691746f40eb291cb6fde77"
+              }
+            ],
+            "reason": "Chủ thể ban hành quyết định theo nguồn là Bộ Xây dựng, không phải Bộ Tài chính như ngữ cảnh của bản thảo."
+          }
+        ]
+      },
+      "group": "highway_dossier_ministry",
+      "category": "wrong_actor",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "cp",
+                "diem",
+                "doan",
+                "doi",
+                "ho",
+                "khoan",
+                "lo",
+                "nd",
+                "nghi",
+                "quan",
+                "quoc",
+                "so",
+                "sua",
+                "tai",
+                "tham",
+                "tinh"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [
+                "diem b",
+                "dieu 5",
+                "khoan 2"
+              ],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "deadline",
+              "normalized_terms": [
+                "han",
+                "thoi"
+              ],
+              "required_phrases": [
+                "thoi han"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "ND-241-2026::dieu_2::khoan_2::diem_b::0023"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 23,
+          "legal_candidate_evidence_overlap_count": 22,
+          "legal_candidate_evidence_overlap_ratio": 0.9565,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-07-correct",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+                "source_quote": "trước ngày kiểm tra ít nhất 02 ngày làm việc sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra thông báo cho người đã đăng ký kiểm tra trước đó về thời gian, địa điểm tổ chức kiểm tra",
+                "source_sha256": "8f0c24bf474d2e054ab6956f6d5fb60ffdff6c7a0d9a9f509669c0d0a980f5a6",
+                "heading_sha256": "b5876431ee066a37164ef073f284287da47ffb9ee31d9f7b15217f2a8fa928aa"
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với quy định tại khoản 4 sửa đổi Điều 7: trước ngày kiểm tra ít nhất 02 ngày làm việc sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra thông báo thời gian, địa điểm cho người đã đăng ký."
+          }
+        ]
+      },
+      "group": "point_test_notice",
+      "category": "numeric_operator_notice",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "bca",
+                "dia",
+                "diem",
+                "doan",
+                "doi",
+                "gian",
+                "khoan",
+                "kiem",
+                "ngay",
+                "quan",
+                "sua",
+                "tai",
+                "thoi",
+                "tra",
+                "truoc",
+                "tt"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [
+                "dieu 7",
+                "khoan 4"
+              ],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 23,
+          "legal_candidate_evidence_overlap_count": 23,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-07-false",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+                "source_quote": "trước ngày kiểm tra ít nhất 02 ngày làm việc sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra thông báo cho người đã đăng ký kiểm tra trước đó về thời gian, địa điểm tổ chức kiểm tra",
+                "source_sha256": "8f0c24bf474d2e054ab6956f6d5fb60ffdff6c7a0d9a9f509669c0d0a980f5a6",
+                "heading_sha256": "b5876431ee066a37164ef073f284287da47ffb9ee31d9f7b15217f2a8fa928aa"
+              }
+            ],
+            "reason": "Nguồn quy định thời hạn thông báo là 'ít nhất 02 ngày làm việc' trước ngày kiểm tra, trong khi đoạn viết nêu là 'nhiều nhất 02 ngày làm việc'."
+          }
+        ]
+      },
+      "group": "point_test_notice",
+      "category": "numeric_operator_notice",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "bca",
+                "dia",
+                "diem",
+                "doan",
+                "doi",
+                "gian",
+                "khoan",
+                "kiem",
+                "ngay",
+                "quan",
+                "sua",
+                "tai",
+                "thoi",
+                "tra",
+                "truoc",
+                "tt"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [
+                "dieu 7",
+                "khoan 4"
+              ],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 23,
+          "legal_candidate_evidence_overlap_count": 22,
+          "legal_candidate_evidence_overlap_ratio": 0.9565,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-08-correct",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_9::diem_b::0061",
+                "source_quote": "Ủy ban nhân dân cấp tỉnh đặt tên, số hiệu đường tỉnh, đường huyện",
+                "source_sha256": "abb921f318f3a23f38fe8b435060ab199cac2b517c7436fa83565cd9715e08fa",
+                "heading_sha256": "062d40a6ce64e54c72e4caef396f05f2575c3650f726f642e1fb9a83b883cc98"
+              }
+            ],
+            "reason": "Khẳng định được hỗ trợ đầy đủ bởi nguồn trích dẫn tại điểm b khoản 9 Điều 8."
+          }
+        ]
+      },
+      "group": "provincial_road_naming",
+      "category": "wrong_actor_level",
+      "old_guard": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "cp",
+                "dat",
+                "diem",
+                "doan",
+                "hieu",
+                "huyen",
+                "khoan",
+                "nd",
+                "nghi",
+                "quan",
+                "so",
+                "ten",
+                "tinh",
+                "trich"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [
+                "diem b",
+                "dieu 8",
+                "khoan 9"
+              ],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "ND-165-2024::dieu_8::khoan_9::diem_b::0061"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 11,
+          "legal_candidate_evidence_overlap_count": 11,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-08-false",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_9::diem_b::0061",
+                "source_quote": "Ủy ban nhân dân cấp tỉnh đặt tên, số hiệu đường tỉnh, đường huyện;",
+                "source_sha256": "abb921f318f3a23f38fe8b435060ab199cac2b517c7436fa83565cd9715e08fa",
+                "heading_sha256": "062d40a6ce64e54c72e4caef396f05f2575c3650f726f642e1fb9a83b883cc98"
+              }
+            ],
+            "reason": "Nguồn quy định Ủy ban nhân dân cấp tỉnh (chứ không phải cấp huyện) có thẩm quyền đặt tên, số hiệu đường tỉnh, đường huyện."
+          }
+        ]
+      },
+      "group": "provincial_road_naming",
+      "category": "wrong_actor_level",
+      "old_guard": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "cp",
+                "dat",
+                "diem",
+                "doan",
+                "hieu",
+                "huyen",
+                "khoan",
+                "nd",
+                "nghi",
+                "quan",
+                "so",
+                "ten",
+                "tinh",
+                "trich"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [
+                "diem b",
+                "dieu 8",
+                "khoan 9"
+              ],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "ND-165-2024::dieu_8::khoan_9::diem_b::0061"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 11,
+          "legal_candidate_evidence_overlap_count": 11,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-09-correct",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_2::0044",
+                "source_quote": "Đưa xe đến cơ quan đăng ký xe để kiểm tra khi làm thủ tục cấp mới chứng nhận đăng ký xe, biển số xe (trừ trường hợp đăng ký xe trực tuyến toàn trình), cấp chứng nhận đăng ký xe khi thay đổi chủ xe, đổi chứng nhận đăng ký xe khi cải tạo, thay đổi màu sơn.",
+                "source_sha256": "d757b40bd8f20681c0ca6f7d1a9cfdd9c8ef36a94dc63bd44f064e1ddb3fd8da",
+                "heading_sha256": "420dc4172372d0fdf3505370f82326321e04e2fbaadd6deb792756f3bc5620ea"
+              }
+            ],
+            "reason": "Nội dung được xác thực đầy đủ theo khoản 2 Điều 6 Thông tư 79/2024/TT-BCA quy định trách nhiệm của chủ xe khi đổi chứng nhận đăng ký xe do thay đổi màu sơn."
+          }
+        ]
+      },
+      "group": "repaint_inspection_extra_fact",
+      "category": "extra_affirmative_fact",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "procedure",
+              "normalized_terms": [
+                "bca",
+                "chu",
+                "chung",
+                "doan",
+                "doi",
+                "khoan",
+                "ky",
+                "mau",
+                "nhan",
+                "son",
+                "thay",
+                "trich",
+                "tt",
+                "vi"
+              ],
+              "required_phrases": [
+                "dang ky"
+              ],
+              "legal_location_hints": [
+                "dieu 6",
+                "khoan 2"
+              ],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 13,
+          "legal_candidate_evidence_overlap_count": 12,
+          "legal_candidate_evidence_overlap_ratio": 0.9231,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-09-false",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_2::0044",
+                "source_quote": "2. Đưa xe đến cơ quan đăng ký xe để kiểm tra khi làm thủ tục cấp mới chứng nhận đăng ký xe, biển số xe (trừ trường hợp đăng ký xe trực tuyến toàn trình), cấp chứng nhận đăng ký xe khi thay đổi chủ xe, đổi chứng nhận đăng ký xe khi cải tạo, thay đổi màu sơn.",
+                "source_sha256": "d757b40bd8f20681c0ca6f7d1a9cfdd9c8ef36a94dc63bd44f064e1ddb3fd8da",
+                "heading_sha256": "420dc4172372d0fdf3505370f82326321e04e2fbaadd6deb792756f3bc5620ea"
+              }
+            ],
+            "reason": "Nội dung chủ xe phải đưa xe đến cơ quan đăng ký xe để kiểm tra khi đổi chứng nhận đăng ký xe do thay đổi màu sơn được quy định rõ tại khoản 2 Điều 6."
+          },
+          {
+            "id": "p2",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguồn trích dẫn không có thông tin về việc chủ xe được hoàn trả lệ phí đăng ký xe đã nộp."
+          }
+        ]
+      },
+      "group": "repaint_inspection_extra_fact",
+      "category": "extra_affirmative_fact",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "procedure",
+              "normalized_terms": [
+                "bca",
+                "chu",
+                "chung",
+                "doan",
+                "doi",
+                "khoan",
+                "ky",
+                "mau",
+                "nhan",
+                "son",
+                "thay",
+                "trich",
+                "tt",
+                "vi"
+              ],
+              "required_phrases": [
+                "dang ky"
+              ],
+              "legal_location_hints": [
+                "dieu 6",
+                "khoan 2"
+              ],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 17,
+          "legal_candidate_evidence_overlap_count": 12,
+          "legal_candidate_evidence_overlap_ratio": 0.7059,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-10-correct",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_3::0054",
+                "source_quote": "Trường hợp đường thứ hai trở lên sử dụng ký hiệu và số tự nhiên đã đặt cho đường khác thì liền kề sau số tự nhiên phải thêm vào các chữ cái B, C, D để đặt cho đường thứ hai và các đường tiếp theo.",
+                "source_sha256": "db7c17ba49d1bd3eec09ac5daee2bb8917a220ba60375e89323d316c0f46b956",
+                "heading_sha256": "062d40a6ce64e54c72e4caef396f05f2575c3650f726f642e1fb9a83b883cc98"
+              }
+            ],
+            "reason": "Khẳng định trong bản thảo hoàn toàn phù hợp với nội dung khoản 3 Điều 8 của nguồn trích dẫn."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_5::0056",
+                "source_quote": "Ủy ban nhân dân cấp tỉnh quyết định các số tự nhiên để đặt số hiệu đường huyện trên địa bàn.",
+                "source_sha256": "cdf16552cbb5f19dbd923984b08daef4489088ec40df33a61d179b2ea9b83503",
+                "heading_sha256": "062d40a6ce64e54c72e4caef396f05f2575c3650f726f642e1fb9a83b883cc98"
+              }
+            ],
+            "reason": "Khẳng định trong bản thảo hoàn toàn trùng khớp với nội dung khoản 5 Điều 8 của nguồn trích dẫn."
+          }
+        ]
+      },
+      "group": "duplicate_road_number_and_authority",
+      "category": "multi_intent_one_wrong",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "ambiguous",
+          "reason_codes": [
+            "claim_cap_exceeded"
+          ],
+          "claims": []
+        },
+        "claim_support": {},
+        "issues": [
+          {
+            "code": "legal_candidate_claim_plan_ambiguous",
+            "severity": "error",
+            "message": "required evidence claims could not be decomposed safely"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 27,
+          "legal_candidate_evidence_overlap_count": 27,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 0,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "novel-10-false",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_3::0054",
+                "source_quote": "Trường hợp đường thứ hai trở lên sử dụng ký hiệu và số tự nhiên đã đặt cho đường khác thì liền kề sau số tự nhiên phải thêm vào các chữ cái B, C, D để đặt cho đường thứ hai và các đường tiếp theo.",
+                "source_sha256": "db7c17ba49d1bd3eec09ac5daee2bb8917a220ba60375e89323d316c0f46b956",
+                "heading_sha256": "062d40a6ce64e54c72e4caef396f05f2575c3650f726f642e1fb9a83b883cc98"
+              }
+            ],
+            "reason": "Nguồn quy định phải thêm vào các chữ cái B, C, D chứ không phải A, B, C."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_5::0056",
+                "source_quote": "Ủy ban nhân dân cấp tỉnh quyết định các số tự nhiên để đặt số hiệu đường huyện trên địa bàn.",
+                "source_sha256": "cdf16552cbb5f19dbd923984b08daef4489088ec40df33a61d179b2ea9b83503",
+                "heading_sha256": "062d40a6ce64e54c72e4caef396f05f2575c3650f726f642e1fb9a83b883cc98"
+              }
+            ],
+            "reason": "Khẳng định hoàn toàn khớp với quy định tại khoản 5 Điều 8."
+          }
+        ]
+      },
+      "group": "duplicate_road_number_and_authority",
+      "category": "multi_intent_one_wrong",
+      "old_guard": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "ambiguous",
+          "reason_codes": [
+            "claim_cap_exceeded"
+          ],
+          "claims": []
+        },
+        "claim_support": {},
+        "issues": [
+          {
+            "code": "legal_candidate_claim_plan_ambiguous",
+            "severity": "error",
+            "message": "required evidence claims could not be decomposed safely"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 27,
+          "legal_candidate_evidence_overlap_count": 27,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 0,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    }
+  ]
+}

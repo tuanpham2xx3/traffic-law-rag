@@ -1,0 +1,486 @@
+{
+  "slices": {
+    "025": {
+      "complete": true,
+      "elapsed_seconds": 52.91923139998107,
+      "epochs": [
+        {
+          "candidate_recall_at_20": 1.0,
+          "elapsed_seconds": 16.765564500004984,
+          "epoch": 1,
+          "fallback_count": 0,
+          "mean_train_bce": 0.06516824117295528,
+          "metrics": {
+            "denominator": 17,
+            "hits": 17,
+            "mrr": 0.8384687208216619,
+            "ndcg": 0.8622330472281439,
+            "recall": 1.0,
+            "retrieval_misses": 0
+          },
+          "peak_cuda_memory_mb": 2264.28125,
+          "selection_gate": {
+            "checks": {
+              "candidate_recall_at_20_preserved": true,
+              "minimum_validation_ndcg": false,
+              "no_per_case_top10_regression": true,
+              "reranked_recall_at_10_preserved": true,
+              "zero_fallbacks": true
+            },
+            "minimum_validation_ndcg": 0.9669575501741733,
+            "passes": false,
+            "regressed_case_ids": []
+          }
+        },
+        {
+          "candidate_recall_at_20": 1.0,
+          "elapsed_seconds": 33.17910930002108,
+          "epoch": 2,
+          "fallback_count": 0,
+          "mean_train_bce": 0.0027114404782651036,
+          "metrics": {
+            "denominator": 17,
+            "hits": 17,
+            "mrr": 0.8359477124183006,
+            "ndcg": 0.8606363936514123,
+            "recall": 1.0,
+            "retrieval_misses": 0
+          },
+          "peak_cuda_memory_mb": 2264.2822265625,
+          "selection_gate": {
+            "checks": {
+              "candidate_recall_at_20_preserved": true,
+              "minimum_validation_ndcg": false,
+              "no_per_case_top10_regression": true,
+              "reranked_recall_at_10_preserved": true,
+              "zero_fallbacks": true
+            },
+            "minimum_validation_ndcg": 0.9669575501741733,
+            "passes": false,
+            "regressed_case_ids": []
+          }
+        }
+      ],
+      "fraction": 0.25,
+      "question_ids": [
+        "train_v1_0069",
+        "train_v1_0040",
+        "train_v1_0043",
+        "train_v1_0063",
+        "train_v1_0070",
+        "train_v1_0057",
+        "train_v1_0009",
+        "train_v1_0053",
+        "train_v1_0083",
+        "train_v1_0021",
+        "train_v1_0029",
+        "train_v1_0071",
+        "train_v1_0090",
+        "train_v1_0072",
+        "train_v1_0067",
+        "train_v1_0019",
+        "train_v1_0092",
+        "train_v1_0049",
+        "train_v1_0055",
+        "train_v1_0010",
+        "train_v1_0037"
+      ],
+      "train_pair_count": 63,
+      "train_query_count": 21
+    },
+    "050": {
+      "complete": true,
+      "elapsed_seconds": 44.40159219998168,
+      "epochs": [
+        {
+          "candidate_recall_at_20": 1.0,
+          "elapsed_seconds": 21.326002699992387,
+          "epoch": 1,
+          "fallback_count": 0,
+          "mean_train_bce": 0.06671994966860263,
+          "metrics": {
+            "denominator": 17,
+            "hits": 16,
+            "mrr": 0.8300653594771241,
+            "ndcg": 0.8508550234859515,
+            "recall": 0.9411764705882353,
+            "retrieval_misses": 1
+          },
+          "peak_cuda_memory_mb": 2263.96875,
+          "selection_gate": {
+            "checks": {
+              "candidate_recall_at_20_preserved": true,
+              "minimum_validation_ndcg": false,
+              "no_per_case_top10_regression": false,
+              "reranked_recall_at_10_preserved": false,
+              "zero_fallbacks": true
+            },
+            "minimum_validation_ndcg": 0.9669575501741733,
+            "passes": false,
+            "regressed_case_ids": [
+              "gqv2_new_dev_012_recovery_test_authorities"
+            ]
+          }
+        },
+        {
+          "candidate_recall_at_20": 1.0,
+          "elapsed_seconds": 42.90169469997636,
+          "epoch": 2,
+          "fallback_count": 0,
+          "mean_train_bce": 0.00252979198602031,
+          "metrics": {
+            "denominator": 17,
+            "hits": 16,
+            "mrr": 0.8006535947712418,
+            "ndcg": 0.829145008990155,
+            "recall": 0.9411764705882353,
+            "retrieval_misses": 1
+          },
+          "peak_cuda_memory_mb": 2265.5107421875,
+          "selection_gate": {
+            "checks": {
+              "candidate_recall_at_20_preserved": true,
+              "minimum_validation_ndcg": false,
+              "no_per_case_top10_regression": false,
+              "reranked_recall_at_10_preserved": false,
+              "zero_fallbacks": true
+            },
+            "minimum_validation_ndcg": 0.9669575501741733,
+            "passes": false,
+            "regressed_case_ids": [
+              "gqv2_new_dev_012_recovery_test_authorities"
+            ]
+          }
+        }
+      ],
+      "fraction": 0.5,
+      "question_ids": [
+        "train_v1_0069",
+        "train_v1_0040",
+        "train_v1_0043",
+        "train_v1_0063",
+        "train_v1_0070",
+        "train_v1_0057",
+        "train_v1_0009",
+        "train_v1_0053",
+        "train_v1_0083",
+        "train_v1_0021",
+        "train_v1_0029",
+        "train_v1_0071",
+        "train_v1_0090",
+        "train_v1_0072",
+        "train_v1_0067",
+        "train_v1_0019",
+        "train_v1_0092",
+        "train_v1_0049",
+        "train_v1_0055",
+        "train_v1_0010",
+        "train_v1_0037",
+        "train_v1_0024",
+        "train_v1_0013",
+        "train_v1_0078",
+        "train_v1_0087",
+        "train_v1_0064",
+        "train_v1_0061",
+        "train_v1_0073",
+        "train_v1_0041",
+        "train_v1_0047",
+        "train_v1_0046",
+        "train_v1_0056",
+        "train_v1_0088",
+        "train_v1_0074",
+        "train_v1_0075",
+        "train_v1_0020",
+        "train_v1_0079",
+        "train_v1_0048",
+        "train_v1_0042",
+        "train_v1_0027",
+        "train_v1_0089"
+      ],
+      "train_pair_count": 123,
+      "train_query_count": 41
+    },
+    "075": {
+      "complete": true,
+      "elapsed_seconds": 56.00439940000069,
+      "epochs": [
+        {
+          "candidate_recall_at_20": 1.0,
+          "elapsed_seconds": 27.11057439999422,
+          "epoch": 1,
+          "fallback_count": 0,
+          "mean_train_bce": 0.04017221280458128,
+          "metrics": {
+            "denominator": 17,
+            "hits": 16,
+            "mrr": 0.8308823529411765,
+            "ndcg": 0.8489121402771718,
+            "recall": 0.9411764705882353,
+            "retrieval_misses": 1
+          },
+          "peak_cuda_memory_mb": 2266.7392578125,
+          "selection_gate": {
+            "checks": {
+              "candidate_recall_at_20_preserved": true,
+              "minimum_validation_ndcg": false,
+              "no_per_case_top10_regression": false,
+              "reranked_recall_at_10_preserved": false,
+              "zero_fallbacks": true
+            },
+            "minimum_validation_ndcg": 0.9669575501741733,
+            "passes": false,
+            "regressed_case_ids": [
+              "gqv2_new_dev_012_recovery_test_authorities"
+            ]
+          }
+        },
+        {
+          "candidate_recall_at_20": 1.0,
+          "elapsed_seconds": 54.46079610000015,
+          "epoch": 2,
+          "fallback_count": 0,
+          "mean_train_bce": 0.005060666579553189,
+          "metrics": {
+            "denominator": 17,
+            "hits": 16,
+            "mrr": 0.8014705882352942,
+            "ndcg": 0.8272021257813752,
+            "recall": 0.9411764705882353,
+            "retrieval_misses": 1
+          },
+          "peak_cuda_memory_mb": 2266.7392578125,
+          "selection_gate": {
+            "checks": {
+              "candidate_recall_at_20_preserved": true,
+              "minimum_validation_ndcg": false,
+              "no_per_case_top10_regression": false,
+              "reranked_recall_at_10_preserved": false,
+              "zero_fallbacks": true
+            },
+            "minimum_validation_ndcg": 0.9669575501741733,
+            "passes": false,
+            "regressed_case_ids": [
+              "gqv2_new_dev_012_recovery_test_authorities"
+            ]
+          }
+        }
+      ],
+      "fraction": 0.75,
+      "question_ids": [
+        "train_v1_0069",
+        "train_v1_0040",
+        "train_v1_0043",
+        "train_v1_0063",
+        "train_v1_0070",
+        "train_v1_0057",
+        "train_v1_0009",
+        "train_v1_0053",
+        "train_v1_0083",
+        "train_v1_0021",
+        "train_v1_0029",
+        "train_v1_0071",
+        "train_v1_0090",
+        "train_v1_0072",
+        "train_v1_0067",
+        "train_v1_0019",
+        "train_v1_0092",
+        "train_v1_0049",
+        "train_v1_0055",
+        "train_v1_0010",
+        "train_v1_0037",
+        "train_v1_0024",
+        "train_v1_0013",
+        "train_v1_0078",
+        "train_v1_0087",
+        "train_v1_0064",
+        "train_v1_0061",
+        "train_v1_0073",
+        "train_v1_0041",
+        "train_v1_0047",
+        "train_v1_0046",
+        "train_v1_0056",
+        "train_v1_0088",
+        "train_v1_0074",
+        "train_v1_0075",
+        "train_v1_0020",
+        "train_v1_0079",
+        "train_v1_0048",
+        "train_v1_0042",
+        "train_v1_0027",
+        "train_v1_0089",
+        "train_v1_0085",
+        "train_v1_0032",
+        "train_v1_0076",
+        "train_v1_0051",
+        "train_v1_0065",
+        "train_v1_0017",
+        "train_v1_0082",
+        "train_v1_0052",
+        "train_v1_0016",
+        "train_v1_0038",
+        "train_v1_0014",
+        "train_v1_0091",
+        "train_v1_0035",
+        "train_v1_0034",
+        "train_v1_0081",
+        "train_v1_0018",
+        "train_v1_0012",
+        "train_v1_0044",
+        "train_v1_0060",
+        "train_v1_0036",
+        "train_v1_0080"
+      ],
+      "train_pair_count": 186,
+      "train_query_count": 62
+    },
+    "100": {
+      "complete": true,
+      "elapsed_seconds": 65.98589569999604,
+      "epochs": [
+        {
+          "candidate_recall_at_20": 1.0,
+          "elapsed_seconds": 32.40163680000114,
+          "epoch": 1,
+          "fallback_count": 0,
+          "mean_train_bce": 0.02820061037094617,
+          "metrics": {
+            "denominator": 17,
+            "hits": 17,
+            "mrr": 0.7412464985994398,
+            "ndcg": 0.7959883264064996,
+            "recall": 1.0,
+            "retrieval_misses": 0
+          },
+          "peak_cuda_memory_mb": 2265.53125,
+          "selection_gate": {
+            "checks": {
+              "candidate_recall_at_20_preserved": true,
+              "minimum_validation_ndcg": false,
+              "no_per_case_top10_regression": true,
+              "reranked_recall_at_10_preserved": true,
+              "zero_fallbacks": true
+            },
+            "minimum_validation_ndcg": 0.9669575501741733,
+            "passes": false,
+            "regressed_case_ids": []
+          }
+        },
+        {
+          "candidate_recall_at_20": 1.0,
+          "elapsed_seconds": 64.41843260001042,
+          "epoch": 2,
+          "fallback_count": 0,
+          "mean_train_bce": 0.017636667106664273,
+          "metrics": {
+            "denominator": 17,
+            "hits": 17,
+            "mrr": 0.8080065359477124,
+            "ndcg": 0.8371398100621237,
+            "recall": 1.0,
+            "retrieval_misses": 0
+          },
+          "peak_cuda_memory_mb": 2266.740234375,
+          "selection_gate": {
+            "checks": {
+              "candidate_recall_at_20_preserved": true,
+              "minimum_validation_ndcg": false,
+              "no_per_case_top10_regression": true,
+              "reranked_recall_at_10_preserved": true,
+              "zero_fallbacks": true
+            },
+            "minimum_validation_ndcg": 0.9669575501741733,
+            "passes": false,
+            "regressed_case_ids": []
+          }
+        }
+      ],
+      "fraction": 1.0,
+      "question_ids": [
+        "train_v1_0069",
+        "train_v1_0040",
+        "train_v1_0043",
+        "train_v1_0063",
+        "train_v1_0070",
+        "train_v1_0057",
+        "train_v1_0009",
+        "train_v1_0053",
+        "train_v1_0083",
+        "train_v1_0021",
+        "train_v1_0029",
+        "train_v1_0071",
+        "train_v1_0090",
+        "train_v1_0072",
+        "train_v1_0067",
+        "train_v1_0019",
+        "train_v1_0092",
+        "train_v1_0049",
+        "train_v1_0055",
+        "train_v1_0010",
+        "train_v1_0037",
+        "train_v1_0024",
+        "train_v1_0013",
+        "train_v1_0078",
+        "train_v1_0087",
+        "train_v1_0064",
+        "train_v1_0061",
+        "train_v1_0073",
+        "train_v1_0041",
+        "train_v1_0047",
+        "train_v1_0046",
+        "train_v1_0056",
+        "train_v1_0088",
+        "train_v1_0074",
+        "train_v1_0075",
+        "train_v1_0020",
+        "train_v1_0079",
+        "train_v1_0048",
+        "train_v1_0042",
+        "train_v1_0027",
+        "train_v1_0089",
+        "train_v1_0085",
+        "train_v1_0032",
+        "train_v1_0076",
+        "train_v1_0051",
+        "train_v1_0065",
+        "train_v1_0017",
+        "train_v1_0082",
+        "train_v1_0052",
+        "train_v1_0016",
+        "train_v1_0038",
+        "train_v1_0014",
+        "train_v1_0091",
+        "train_v1_0035",
+        "train_v1_0034",
+        "train_v1_0081",
+        "train_v1_0018",
+        "train_v1_0012",
+        "train_v1_0044",
+        "train_v1_0060",
+        "train_v1_0036",
+        "train_v1_0080",
+        "train_v1_0003",
+        "train_v1_0023",
+        "train_v1_0007",
+        "train_v1_0005",
+        "train_v1_0004",
+        "train_v1_0011",
+        "train_v1_0068",
+        "train_v1_0025",
+        "train_v1_0084",
+        "train_v1_0086",
+        "train_v1_0059",
+        "train_v1_0039",
+        "train_v1_0066",
+        "train_v1_0031",
+        "train_v1_0077",
+        "train_v1_0026",
+        "train_v1_0022",
+        "train_v1_0093",
+        "train_v1_0006",
+        "train_v1_0062"
+      ],
+      "train_pair_count": 246,
+      "train_query_count": 82
+    }
+  }
+}

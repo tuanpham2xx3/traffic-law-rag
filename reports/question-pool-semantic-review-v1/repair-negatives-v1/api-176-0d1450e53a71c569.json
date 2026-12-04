@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4354,
+    "completion_tokens": 374,
+    "total_tokens": 4728
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0109::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage is about cargo dimensions on motor vehicles, completely unrelated to the revocation of inspection center certificates."
+      },
+      {
+        "id": "s500_0109::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage outlines general principles of road traffic safety, unrelated to returning inspection center certificates."
+      },
+      {
+        "id": "s500_0165::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses cargo length limits for vehicles, unrelated to reports on vehicles past their service life."
+      },
+      {
+        "id": "s500_0165::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage covers procedures for investigating road traffic accidents, unrelated to reports on vehicles past their service life."
+      }
+    ]
+  },
+  "seconds": 2.74
+}

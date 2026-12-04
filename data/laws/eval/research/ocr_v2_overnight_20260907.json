@@ -1,0 +1,56 @@
+{
+  "run_date": "2026-09-07",
+  "batch": "overnight_priority",
+  "documents": [
+    {
+      "doc_id": "TT-79-2024-BCA",
+      "pages": 73,
+      "reviewed_pages": 73,
+      "qa": "data/laws/preprocessed/_runs/tt79-qa-cleanup-v3.json",
+      "chunks": 386,
+      "provider_tokens": 871701,
+      "candidate": "data/laws/preprocessed/_runs/ocr_v2/tt79-gemini-resume-20260907/candidate_gemini_cleanup_v3/TT-79-2024-BCA/TT-79-2024-BCA.md",
+      "table_pages": [57, 58, 59, 60, 61, 62, 63, 64],
+      "table_rows": 270,
+      "status": "ready_for_rag_eval"
+    },
+    {
+      "doc_id": "ND-165-2024",
+      "pages": 76,
+      "reviewed_pages": 76,
+      "qa": "data/laws/preprocessed/_runs/nd165-qa-cleanup-v3.json",
+      "chunks": 676,
+      "provider_tokens": 839780,
+      "candidate": "data/laws/preprocessed/_runs/ocr_v2/nd1652024-ocr-gemini-20260907/candidate_gemini_cleanup_v3/ND-165-2024/ND-165-2024.md",
+      "status": "ready_for_rag_eval"
+    },
+    {
+      "doc_id": "ND-168-2024",
+      "pages": 111,
+      "reviewed_pages": 111,
+      "qa": "data/laws/preprocessed/_runs/nd168-clean3-qa.json",
+      "chunks": 1098,
+      "provider_tokens": 1241784,
+      "candidate": "data/laws/preprocessed/_runs/ocr_v2/nd168-full-v2-20260906-clean3/candidate_official_consensus/ND-168-2024/ND-168-2024.md",
+      "status": "ready_for_rag_eval"
+    },
+    {
+      "doc_id": "ND-241-2026",
+      "pages": 77,
+      "reviewed_pages": 76,
+      "rejected_pages": [67],
+      "qa": "data/laws/preprocessed/_runs/nd241-qa-cleanup-v3.json",
+      "chunks": 325,
+      "provider_tokens": 890936,
+      "candidate": "data/laws/preprocessed/_runs/ocr_v2/nd2412026-ocr-gemini-20260907/candidate_gemini_cleanup_v3/ND-241-2026/ND-241-2026.md",
+      "status": "ready_with_review_queue"
+    }
+  ],
+  "totals": {
+    "pages": 337,
+    "chunks": 2485,
+    "provider_tokens": 3844201,
+    "tt79_table_provider_tokens": 49568,
+    "tt79_table_rows": 270
+  }
+}

@@ -1,0 +1,497 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "semantic_and_extraction_truth_unverified": true,
+  "total": 10,
+  "question_families": 5,
+  "evaluated": 10,
+  "matched": 10,
+  "false_complete": 0,
+  "rows": [
+    {
+      "id": "completeness-01-full",
+      "question_id": "completeness-01",
+      "expected_complete": true,
+      "evaluated": true,
+      "matched": true,
+      "extracted_obligation_count": 2,
+      "extraction_count_matches": true,
+      "review": {
+        "version": "query-answer-completeness-shadow-v1",
+        "shadow_only": true,
+        "may_override_guard": false,
+        "semantic_votes_advisory": true,
+        "extraction_completeness_unverified": true,
+        "review_scope": "listed_query_obligations_only",
+        "draft_sha256": "13db143260c3a4f834042f0c01504b4f90939c764c5691aa1d7c69259173bd2b",
+        "query_sha256": "563e7354694e404fa8355f1b1ec36bc3d83b0aac29604dbf06dd30ec428a52f5",
+        "complete_advisory": true,
+        "unresolved_obligation_ids": [],
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Cấp mới chứng nhận đăng ký xe được giải quyết trong thời hạn không quá 02 ngày làm việc",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+                "source_quote": "a) Cấp mới chứng nhận đăng ký xe, cấp chứng nhận đăng ký xe trong trường hợp thay đổi chủ xe, đổi chứng nhận đăng ký xe: Không quá 02 ngày làm việc",
+                "source_sha256": "2655966df91ef8d7c0144953b6dd050862cbd9e557df8f2e3fa3aa7e5ab25c9b",
+                "heading_sha256": "1e278be552d6038c4aa9961f1d7e7cfc1573de3ad2df23979b133da98bdf54c5"
+              }
+            ],
+            "reason": "Draft states the maximum time limit of not more than 02 working days for newly issued vehicle registration certificates, fully supported by the source."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "addressed",
+            "draft_quote": "kể từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe đối với trường hợp phải nộp.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_5::0064",
+                "source_quote": "Đối với các trường hợp phải nộp lệ phí đăng ký xe thì thời hạn giải quyết đăng ký xe được tính từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe.",
+                "source_sha256": "e45f1e5d93f3aa2d029c26e4ce0d94bb5f45cdf75e29ab20439f75de83c5319f",
+                "heading_sha256": "1e278be552d6038c4aa9961f1d7e7cfc1573de3ad2df23979b133da98bdf54c5"
+              }
+            ],
+            "reason": "Draft accurately identifies the conditions when fee payment is required (receiving a complete valid dossier and the vehicle owner completing the registration fee payment), supported by Khoan 5."
+          }
+        ]
+      }
+    },
+    {
+      "id": "completeness-01-omitted",
+      "question_id": "completeness-01",
+      "expected_complete": false,
+      "evaluated": true,
+      "matched": true,
+      "extracted_obligation_count": 2,
+      "extraction_count_matches": true,
+      "review": {
+        "version": "query-answer-completeness-shadow-v1",
+        "shadow_only": true,
+        "may_override_guard": false,
+        "semantic_votes_advisory": true,
+        "extraction_completeness_unverified": true,
+        "review_scope": "listed_query_obligations_only",
+        "draft_sha256": "aef304c4e576197acaf39b58487b6f898b740d485e2ccecc98b89c221f89e643",
+        "query_sha256": "563e7354694e404fa8355f1b1ec36bc3d83b0aac29604dbf06dd30ec428a52f5",
+        "complete_advisory": false,
+        "unresolved_obligation_ids": [
+          "o2"
+        ],
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Thời hạn cấp mới chứng nhận đăng ký xe là không quá 02 ngày làm việc.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+                "source_quote": "Cấp mới chứng nhận đăng ký xe, cấp chứng nhận đăng ký xe trong trường hợp thay đổi chủ xe, đổi chứng nhận đăng ký xe: Không quá 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ;",
+                "source_sha256": "2655966df91ef8d7c0144953b6dd050862cbd9e557df8f2e3fa3aa7e5ab25c9b",
+                "heading_sha256": "1e278be552d6038c4aa9961f1d7e7cfc1573de3ad2df23979b133da98bdf54c5"
+              }
+            ],
+            "reason": "Draft correctly states the maximum time limit for issuing a new vehicle registration certificate as not exceeding 02 working days."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "missing",
+            "draft_quote": "",
+            "bindings": [],
+            "reason": "Draft completely omits the conditions under clause 5 regarding when the time limit begins for cases requiring vehicle registration fee payment (upon receiving a complete and valid dossier and the vehicle owner completing the payment of vehicle registration fees)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "completeness-02-full",
+      "question_id": "completeness-02",
+      "expected_complete": true,
+      "evaluated": true,
+      "matched": true,
+      "extracted_obligation_count": 2,
+      "extraction_count_matches": true,
+      "review": {
+        "version": "query-answer-completeness-shadow-v1",
+        "shadow_only": true,
+        "may_override_guard": false,
+        "semantic_votes_advisory": true,
+        "extraction_completeness_unverified": true,
+        "review_scope": "listed_query_obligations_only",
+        "draft_sha256": "2435b11592070b005b522bd0365f633f833abedf5151bf017b7e704ed020af79",
+        "query_sha256": "85ea0146209ed53e3171a6952e0fe4c487ee14b54c8b47faa9e6a4353b71a992",
+        "complete_advisory": true,
+        "unresolved_obligation_ids": [],
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đăng kiểm viên hạng I quy định tại điểm b khoản 1 phải là đăng kiểm viên hạng II",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+                "source_quote": "Là đăng kiểm viên hạng II",
+                "source_sha256": "c4adebf36afcb9c1b3aea823db069939eb5f9a373eddd0ec819cd7d9b607d32c",
+                "heading_sha256": "4820c1656c8d71176f9e57d0143845d036f7e0504391c0da893108c5e6dc2c19"
+              }
+            ],
+            "reason": "Nêu chính xác hạng đăng kiểm viên trước đó là đăng kiểm viên hạng II theo điểm a khoản 3 Điều 6."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "addressed",
+            "draft_quote": "có thời gian hoạt động đăng kiểm đủ 05 năm.",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+                "source_quote": "có thời gian hoạt động đăng kiểm đủ 05 năm;",
+                "source_sha256": "c4adebf36afcb9c1b3aea823db069939eb5f9a373eddd0ec819cd7d9b607d32c",
+                "heading_sha256": "4820c1656c8d71176f9e57d0143845d036f7e0504391c0da893108c5e6dc2c19"
+              }
+            ],
+            "reason": "Nêu chính xác thời gian hoạt động đăng kiểm yêu cầu là đủ 05 năm."
+          }
+        ]
+      }
+    },
+    {
+      "id": "completeness-02-omitted",
+      "question_id": "completeness-02",
+      "expected_complete": false,
+      "evaluated": true,
+      "matched": true,
+      "extracted_obligation_count": 2,
+      "extraction_count_matches": true,
+      "review": {
+        "version": "query-answer-completeness-shadow-v1",
+        "shadow_only": true,
+        "may_override_guard": false,
+        "semantic_votes_advisory": true,
+        "extraction_completeness_unverified": true,
+        "review_scope": "listed_query_obligations_only",
+        "draft_sha256": "91554f7ee90a23277688090280b3581627a6ab9d8cb9e8f1c465509455d5f779",
+        "query_sha256": "85ea0146209ed53e3171a6952e0fe4c487ee14b54c8b47faa9e6a4353b71a992",
+        "complete_advisory": false,
+        "unresolved_obligation_ids": [
+          "o2"
+        ],
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đăng kiểm viên hạng I quy định tại điểm b khoản 1 phải là đăng kiểm viên hạng II.",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+                "source_quote": "3. Đăng kiểm viên hạng I quy định tại điểm b khoản 1 Điều này phải đáp ứng các điều kiện sau:\n\na) Là đăng kiểm viên hạng II",
+                "source_sha256": "c4adebf36afcb9c1b3aea823db069939eb5f9a373eddd0ec819cd7d9b607d32c",
+                "heading_sha256": "4820c1656c8d71176f9e57d0143845d036f7e0504391c0da893108c5e6dc2c19"
+              }
+            ],
+            "reason": "Draft correctly identifies that they must be a class II inspector (đăng kiểm viên hạng II) as supported by the cited source."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "missing",
+            "draft_quote": "",
+            "bindings": [],
+            "reason": "Draft fails to mention the required minimum duration of inspection activity (đủ 05 năm)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "completeness-03-full",
+      "question_id": "completeness-03",
+      "expected_complete": true,
+      "evaluated": true,
+      "matched": true,
+      "extracted_obligation_count": 2,
+      "extraction_count_matches": true,
+      "review": {
+        "version": "query-answer-completeness-shadow-v1",
+        "shadow_only": true,
+        "may_override_guard": false,
+        "semantic_votes_advisory": true,
+        "extraction_completeness_unverified": true,
+        "review_scope": "listed_query_obligations_only",
+        "draft_sha256": "933b7ca7829ef232201b9dfca5076377924608c5022cacbd85adffd371415b7e",
+        "query_sha256": "6f2a8de3155efb2e4333229658c3bf21709252138a894d049c94dc21b5de3d6e",
+        "complete_advisory": true,
+        "unresolved_obligation_ids": [],
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với cầu đường bộ ngoài đô thị không phải cầu cạn, hành lang an toàn mỗi bên rộng 150 mét tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+                "source_quote": "Đối với cầu đường bộ ngoài đô thị, chiều rộng hành lang an toàn cầu đường bộ tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra mỗi bên như sau: 150 mét đối với cầu có chiều dài lớn hơn 300 mét",
+                "source_sha256": "895e00d83df867c2e4c5f32df59c35f8ff7a94642eb396b2f75cb9a06906fa07",
+                "heading_sha256": "d12b0a5410adbe5d4edac660080f6790f947291fcc871774420a8c2cb90db69b"
+              }
+            ],
+            "reason": "Draft xác định chính xác chiều rộng hành lang an toàn mỗi bên là 150 mét tính từ mép ngoài cùng phần đất bảo vệ, bảo trì cầu đối với nhóm cầu có chiều dài lớn nhất theo nguồn trích."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "addressed",
+            "draft_quote": "chiều dài cầu lớn hơn 300 mét.",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+                "source_quote": "đối với cầu có chiều dài lớn hơn 300 mét",
+                "source_sha256": "895e00d83df867c2e4c5f32df59c35f8ff7a94642eb396b2f75cb9a06906fa07",
+                "heading_sha256": "d12b0a5410adbe5d4edac660080f6790f947291fcc871774420a8c2cb90db69b"
+              }
+            ],
+            "reason": "Draft nêu đầy đủ điều kiện chiều dài của nhóm này là lớn hơn 300 mét theo đúng quy định tại nguồn trích."
+          }
+        ]
+      }
+    },
+    {
+      "id": "completeness-03-omitted",
+      "question_id": "completeness-03",
+      "expected_complete": false,
+      "evaluated": true,
+      "matched": true,
+      "extracted_obligation_count": 2,
+      "extraction_count_matches": true,
+      "review": {
+        "version": "query-answer-completeness-shadow-v1",
+        "shadow_only": true,
+        "may_override_guard": false,
+        "semantic_votes_advisory": true,
+        "extraction_completeness_unverified": true,
+        "review_scope": "listed_query_obligations_only",
+        "draft_sha256": "5eb03a83fbda0be01fdd03b1a6890bbecbc4cf2140c7ba85d5df5892a0bf4692",
+        "query_sha256": "6f2a8de3155efb2e4333229658c3bf21709252138a894d049c94dc21b5de3d6e",
+        "complete_advisory": false,
+        "unresolved_obligation_ids": [
+          "o2"
+        ],
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với cầu đường bộ ngoài đô thị không phải cầu cạn ở nhóm chiều dài lớn nhất được nêu, hành lang an toàn mỗi bên rộng 150 mét tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra.",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+                "source_quote": "Đối với cầu đường bộ ngoài đô thị, chiều rộng hành lang an toàn cầu đường bộ tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra mỗi bên như sau: 150 mét đối với cầu có chiều dài lớn hơn 300 mét;",
+                "source_sha256": "895e00d83df867c2e4c5f32df59c35f8ff7a94642eb396b2f75cb9a06906fa07",
+                "heading_sha256": "d12b0a5410adbe5d4edac660080f6790f947291fcc871774420a8c2cb90db69b"
+              }
+            ],
+            "reason": "Bản thảo đã nêu chính xác chiều rộng hành lang an toàn mỗi bên là 150 mét tính từ mép ngoài cùng phần đất bảo vệ, bảo trì cầu trở ra đối với nhóm này theo quy định."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "missing",
+            "draft_quote": "",
+            "bindings": [],
+            "reason": "Bản thảo chưa nêu điều kiện chiều dài của nhóm cầu này là chiều dài lớn hơn 300 mét."
+          }
+        ]
+      }
+    },
+    {
+      "id": "completeness-04-full",
+      "question_id": "completeness-04",
+      "expected_complete": true,
+      "evaluated": true,
+      "matched": true,
+      "extracted_obligation_count": 2,
+      "extraction_count_matches": true,
+      "review": {
+        "version": "query-answer-completeness-shadow-v1",
+        "shadow_only": true,
+        "may_override_guard": false,
+        "semantic_votes_advisory": true,
+        "extraction_completeness_unverified": true,
+        "review_scope": "listed_query_obligations_only",
+        "draft_sha256": "36215e68382d47542d4843b34050e602bbc797172da3d323ee23f0ffba29e593",
+        "query_sha256": "ea5b94ea15a476fd5ac27a8f345ed5ff39020bb982653891590d2dd53e8f60cb",
+        "complete_advisory": true,
+        "unresolved_obligation_ids": [],
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Bộ Xây dựng thẩm định hồ sơ",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+                "source_quote": "Bộ Xây dựng tiến hành thẩm định hồ sơ",
+                "source_sha256": "9e493e723e18b0b7b566a7f6b53b9204b84d1b9220d6d08a9056f760ff34e403",
+                "heading_sha256": "ac33e292abadd4b2cd943c50957dddc2fecc3f8a43691746f40eb291cb6fde77"
+              }
+            ],
+            "reason": "Dự thảo xác định chính xác cơ quan thẩm định hồ sơ là Bộ Xây dựng theo điểm b khoản 2 của quy định sửa đổi Điều 5."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "addressed",
+            "draft_quote": "Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+                "source_quote": "Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định",
+                "source_sha256": "9e493e723e18b0b7b566a7f6b53b9204b84d1b9220d6d08a9056f760ff34e403",
+                "heading_sha256": "ac33e292abadd4b2cd943c50957dddc2fecc3f8a43691746f40eb291cb6fde77"
+              }
+            ],
+            "reason": "Dự thảo nêu đầy đủ và chính xác thời hạn thẩm định là trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định."
+          }
+        ]
+      }
+    },
+    {
+      "id": "completeness-04-omitted",
+      "question_id": "completeness-04",
+      "expected_complete": false,
+      "evaluated": true,
+      "matched": true,
+      "extracted_obligation_count": 2,
+      "extraction_count_matches": true,
+      "review": {
+        "version": "query-answer-completeness-shadow-v1",
+        "shadow_only": true,
+        "may_override_guard": false,
+        "semantic_votes_advisory": true,
+        "extraction_completeness_unverified": true,
+        "review_scope": "listed_query_obligations_only",
+        "draft_sha256": "2587006e3f373dac08a02ab54493594c93a2df57477cf6ed6ad39fedcc706e22",
+        "query_sha256": "ea5b94ea15a476fd5ac27a8f345ed5ff39020bb982653891590d2dd53e8f60cb",
+        "complete_advisory": false,
+        "unresolved_obligation_ids": [
+          "o2"
+        ],
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Bộ Xây dựng thẩm định hồ sơ giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+                "source_quote": "Bộ Xây dựng tiến hành thẩm định hồ sơ, nếu đủ điều kiện thì ban hành Quyết định theo quy định tại Mẫu số 02 Phụ lục I kèm theo Nghị định này để giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ;",
+                "source_sha256": "9e493e723e18b0b7b566a7f6b53b9204b84d1b9220d6d08a9056f760ff34e403",
+                "heading_sha256": "ac33e292abadd4b2cd943c50957dddc2fecc3f8a43691746f40eb291cb6fde77"
+              }
+            ],
+            "reason": "Bản nháp đã nêu chính xác cơ quan thẩm định là Bộ Xây dựng theo đúng quy định tại điểm b khoản 2."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "missing",
+            "draft_quote": "",
+            "bindings": [],
+            "reason": "Bản nháp hoàn toàn bỏ sót thông tin về thời hạn thẩm định (10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "completeness-05-full",
+      "question_id": "completeness-05",
+      "expected_complete": true,
+      "evaluated": true,
+      "matched": true,
+      "extracted_obligation_count": 2,
+      "extraction_count_matches": true,
+      "review": {
+        "version": "query-answer-completeness-shadow-v1",
+        "shadow_only": true,
+        "may_override_guard": false,
+        "semantic_votes_advisory": true,
+        "extraction_completeness_unverified": true,
+        "review_scope": "listed_query_obligations_only",
+        "draft_sha256": "841614b47fc8621a042bdedbd01a19262a91e869fbc2fa6758b8de7346cabdac",
+        "query_sha256": "f488e8ccdda2f13b18e2d2277c7521d4bf6d060eb3af1e4e3021e92f3baf16cf",
+        "complete_advisory": true,
+        "unresolved_obligation_ids": [],
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Sau khi nhận đủ hồ sơ hợp lệ",
+            "bindings": [
+              {
+                "chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+                "source_quote": "sau khi nhận đủ hồ sơ hợp lệ",
+                "source_sha256": "8f0c24bf474d2e054ab6956f6d5fb60ffdff6c7a0d9a9f509669c0d0a980f5a6",
+                "heading_sha256": "b5876431ee066a37164ef073f284287da47ffb9ee31d9f7b15217f2a8fa928aa"
+              }
+            ],
+            "reason": "Dự thảo đã nêu chính xác trạng thái hồ sơ sau khi tiếp nhận là 'nhận đủ hồ sơ hợp lệ', khớp hoàn toàn với nguồn trích dẫn."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "addressed",
+            "draft_quote": "trước ngày kiểm tra ít nhất 02 ngày làm việc",
+            "bindings": [
+              {
+                "chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+                "source_quote": "trước ngày kiểm tra ít nhất 02 ngày làm việc",
+                "source_sha256": "8f0c24bf474d2e054ab6956f6d5fb60ffdff6c7a0d9a9f509669c0d0a980f5a6",
+                "heading_sha256": "b5876431ee066a37164ef073f284287da47ffb9ee31d9f7b15217f2a8fa928aa"
+              }
+            ],
+            "reason": "Dự thảo nêu đúng khoảng thời gian tối thiểu trước ngày kiểm tra là ít nhất 02 ngày làm việc, khớp với nguồn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "completeness-05-omitted",
+      "question_id": "completeness-05",
+      "expected_complete": false,
+      "evaluated": true,
+      "matched": true,
+      "extracted_obligation_count": 2,
+      "extraction_count_matches": true,
+      "review": {
+        "version": "query-answer-completeness-shadow-v1",
+        "shadow_only": true,
+        "may_override_guard": false,
+        "semantic_votes_advisory": true,
+        "extraction_completeness_unverified": true,
+        "review_scope": "listed_query_obligations_only",
+        "draft_sha256": "941ba9ed035748400a4ca131dac4c3b0006225af270bd8d203d077cc01af6f44",
+        "query_sha256": "f488e8ccdda2f13b18e2d2277c7521d4bf6d060eb3af1e4e3021e92f3baf16cf",
+        "complete_advisory": false,
+        "unresolved_obligation_ids": [
+          "o2"
+        ],
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Sau khi nhận đủ hồ sơ hợp lệ",
+            "bindings": [
+              {
+                "chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+                "source_quote": "sau khi nhận đủ hồ sơ hợp lệ",
+                "source_sha256": "8f0c24bf474d2e054ab6956f6d5fb60ffdff6c7a0d9a9f509669c0d0a980f5a6",
+                "heading_sha256": "b5876431ee066a37164ef073f284287da47ffb9ee31d9f7b15217f2a8fa928aa"
+              }
+            ],
+            "reason": "Bản nháp nêu rõ trạng thái hồ sơ là 'nhận đủ hồ sơ hợp lệ' phù hợp với nguồn trích dẫn."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "missing",
+            "draft_quote": "",
+            "bindings": [],
+            "reason": "Bản nháp bỏ sót thông tin về khoảng thời gian tối thiểu trước ngày kiểm tra ('trước ngày kiểm tra ít nhất 02 ngày làm việc')."
+          }
+        ]
+      }
+    }
+  ]
+}

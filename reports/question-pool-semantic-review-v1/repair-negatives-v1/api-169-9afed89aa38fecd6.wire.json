@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-FA_katCFI6-P3LUPuujtuAs",
+  "object": "chat.completion",
+  "created": 1793330965,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0010::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses driver training and licensing standards for motorbikes and military/police training, which is completely unrelated to the inspection and emission testing of motorcycles.\"\n    },\n    {\n      \"id\": \"s500_0010::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage outlines general principles of road traffic safety and environmental protection, containing no information about the duties of the Department of Transport regarding motorbike emission testing facilities.\"\n    },\n    {\n      \"id\": \"s500_0017::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage refers to intelligent traffic management systems and road infrastructure data sharing, not the specific responsibilities of the Vietnam Register regarding inspection database sharing.\"\n    },\n    {\n      \"id\": \"s500_0017::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage states general objectives of road traffic safety and environmental protection, unrelated to the duties of the Vietnam Register regarding vehicle inspection data.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4018,
+    "completion_tokens": 412,
+    "total_tokens": 4430
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "new_model_calls": 0,
+  "parent_raw_report_unchanged": true,
+  "input_pins": {
+    "reports\\v83-quality-improvement\\proposition-novel-shadow-v1\\manifest.json": "e22321234b78cb52a834aaf78e8b8cd0be24313487932f4865d0be41be8f1ee9",
+    "reports\\v83-quality-improvement\\proposition-novel-shadow-v1\\review-manifest.json": "f3ffe3efdfdc226312070f289b255d594cc74967b97dea3bd4ea54e3a996d665",
+    "reports\\v83-quality-improvement\\proposition-novel-shadow-v1\\contracts.json": "db5197d970c9c90e2601d9a86cc9420776be0ea773fb9971bf72a1f695d5d758",
+    "reports\\v83-quality-improvement\\proposition-novel-shadow-v1\\review-results.json": "7e39039006aecc1dc7d0ce2f5dde83b329e43bdae14b37a713ea2ab3a4bb3d50",
+    "reports\\v83-quality-improvement\\proposition-novel-shadow-v1\\partitions.json": "8c9a048976a1439edf8c398f06574390629e94b25f49bf3869f94d8c2f393f71",
+    "reports\\v83-quality-improvement\\proposition-novel-shadow-v1\\review-jobs.json": "58958f32356535e2a630e104d88427ef58b60927c19ec52fc128485e67578eb0",
+    "reports\\v83-quality-improvement\\proposition-novel-shadow-v1\\report.json": "e7878ece31583623a393ec14c53f0cee12e2589174143b88bfe4044c053d194b",
+    "C:\\PROJECT\\GP\\tools\\eval\\proposition_boundary_replay.py": "f1df062d51df989c294b5bac2414813ea3a54d58f78d7382c91a3d6c89091bed",
+    "traffic_rag\\runtime\\proposition_review.py": "b1544b2e32fc41a8487a974b8dd7d257ca2e6999722c5d199ec6d09fe8dad337"
+  },
+  "recovered": [
+    {
+      "id": "novel-02-correct",
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-51-2025-BCA::dieu_1::khoan_2::diem_b::0006",
+                "source_quote": "b) Sửa đổi, bổ sung khoản 4 Điều 4 như sau:\n“4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”;",
+                "source_sha256": "6ab166cb69a41930c0ad822e6b11df9db11deacf9e3eb712e39324779c693339",
+                "heading_sha256": "d91527215a3bcc572558f9e5092ee1e8a3d14f96c3d705f8051a6c77e0184de5"
+              }
+            ],
+            "id": "p1",
+            "reason": "Nội dung phản ánh đầy đủ và chính xác quy định tại điểm b khoản 2 Điều 1 (sửa đổi khoản 4 Điều 4) về phạm vi đăng ký xe của Công an cấp xã và trường hợp loại trừ xe có nguồn gốc tịch thu, xe quy định tại khoản 1 Điều 4.",
+            "status": "supported"
+          }
+        ]
+      },
+      "normalization": [
+        {
+          "check_index": 0,
+          "binding_index": 0,
+          "chunk_id": "TT-51-2025-BCA::dieu_1::khoan_2::diem_b::0006",
+          "raw_quote": "b) Sửa đổi, bổ sung khoản 4 Điều 4 như sau:\n“4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”; ",
+          "exact_effective_quote": "b) Sửa đổi, bổ sung khoản 4 Điều 4 như sau:\n“4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”;"
+        }
+      ],
+      "raw_initial_failure": true,
+      "new_model_calls": 0
+    }
+  ],
+  "remaining_errors": []
+}

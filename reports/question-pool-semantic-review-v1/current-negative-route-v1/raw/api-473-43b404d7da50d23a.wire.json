@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-KILkavjIO9zM2roPqLi1yQQ",
+  "object": "chat.completion",
+  "created": 1793360437,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-question-002::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ đề cập đến việc xuất trình hợp đồng thuê phương tiện khi phương tiện không thuộc quyền sở hữu, hoàn toàn không có thông tin về việc kiểm tra hồ sơ trực tiếp trong ngày làm việc hay hướng dẫn bổ sung hồ sơ.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến việc cơ quan có thẩm quyền kiểm tra hồ sơ ngay trong ngày làm việc.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có nội dung hướng dẫn bằng văn bản để tổ chức, cá nhân bổ sung, hoàn thiện hồ sơ chưa đầy đủ.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"amendment-question-003::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích quy định về thời gian lưu trữ dữ liệu tại Sở Xây dựng (tối thiểu 50 năm), không liên quan đến việc lưu trữ dữ liệu sát hạch mô tô của cơ sở đào tạo, thời hạn 03 năm hay quy định loại trừ sân tập lái.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không nhắc đến việc lưu trữ dữ liệu giám sát sát hạch và dữ liệu kết quả sát hạch lái xe mô tô.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không quy định thời hạn lưu trữ là 03 năm mà đề cập đến thời gian lưu trữ tại Sở Xây dựng tối thiểu 50 năm.\"\n        },\n        {\n          \"fact_index\": 2,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có nội dung loại trừ sân tập lái theo quy định tại khoản 2 Điều 5.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4358,
+    "completion_tokens": 644,
+    "total_tokens": 5002,
+    "completion_tokens_details": {
+      "reasoning_tokens": 987
+    }
+  }
+}

@@ -1,0 +1,592 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "answer_quality_measured": false,
+  "planner_failures": [],
+  "rows": [
+    {
+      "id": "gqv2_ret_nd168_refuse_alcohol_test:baseline",
+      "source_count": 50,
+      "elapsed_ms": 7613.544,
+      "usage": {
+        "input_tokens": 7637,
+        "output_tokens": 229,
+        "thought_tokens": 0,
+        "total_tokens": 10004,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+              "quote": "11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;"
+            }
+          ],
+          "reason": "Nguồn trích dẫn tại Điều 6 khoản 11 điểm b Nghị định 168/2024/NĐ-CP xác định mức phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe có hành vi không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_ret_nd168_refuse_alcohol_test:per_aspect",
+      "source_count": 50,
+      "elapsed_ms": 5321.713,
+      "usage": {
+        "input_tokens": 7988,
+        "output_tokens": 232,
+        "thought_tokens": 0,
+        "total_tokens": 9714,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "partial",
+          "supports": [
+            {
+              "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+              "quote": "11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;"
+            }
+          ],
+          "reason": "Nguồn trích dẫn quy định mức phạt từ 30.000.000 đồng đến 40.000.000 đồng đối với hành vi không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ, tuy nhiên phần nội dung văn bản chỉ nêu đối tượng chung là 'người điều khiển xe' mà chưa nêu rõ cụ thể 'người điều khiển xe ô tô'."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_ret_nd168_speed_20_to_35:baseline",
+      "source_count": 50,
+      "elapsed_ms": 3431.055,
+      "usage": {
+        "input_tokens": 7805,
+        "output_tokens": 246,
+        "thought_tokens": 0,
+        "total_tokens": 8695,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+              "quote": "6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h;"
+            }
+          ],
+          "reason": "Nguồn trích dẫn quy định rõ mức phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với hành vi điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_ret_nd168_speed_20_to_35:per_aspect",
+      "source_count": 50,
+      "elapsed_ms": 3786.652,
+      "usage": {
+        "input_tokens": 7893,
+        "output_tokens": 229,
+        "thought_tokens": 0,
+        "total_tokens": 8825,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+              "quote": "6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h;"
+            }
+          ],
+          "reason": "Nguồn tại điểm a khoản 6 Điều 6 Nghị định 168/2024/NĐ-CP quy định phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe ô tô thực hiện hành vi điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_mh_license_points_restore_motorbike:baseline",
+      "source_count": 46,
+      "elapsed_ms": 5158.755,
+      "usage": {
+        "input_tokens": 7795,
+        "output_tokens": 488,
+        "thought_tokens": 0,
+        "total_tokens": 9314,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+              "quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+            }
+          ],
+          "reason": "Nguồn quy định rõ bài kiểm tra lý thuyết phục hồi điểm đối với GPLX hạng A1 gồm thời gian làm bài là 19 phút, 25 câu hỏi trắc nghiệm và đạt từ 21/25 điểm trở lên (không sai câu điểm liệt)."
+        },
+        {
+          "aspect_id": "a2",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+              "quote": "Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+            }
+          ],
+          "reason": "Nguồn quy định rõ bài kiểm tra lý thuyết phục hồi điểm đối với GPLX hạng D1 gồm thời gian làm bài là 26 phút, 45 câu hỏi trắc nghiệm và đạt từ 41/45 điểm trở lên (không sai câu điểm liệt)."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_mh_license_points_restore_motorbike:per_aspect",
+      "source_count": 46,
+      "elapsed_ms": 3408.329,
+      "usage": {
+        "input_tokens": 7694,
+        "output_tokens": 483,
+        "thought_tokens": 0,
+        "total_tokens": 8697,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+              "quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu"
+            }
+          ],
+          "reason": "Nguồn quy định chi tiết bài kiểm tra lý thuyết phục hồi điểm cho hạng A1 gồm thời gian làm bài 19 phút, 25 câu hỏi trắc nghiệm và ngưỡng đạt từ 21/25 điểm trở lên (không sai câu điểm liệt)."
+        },
+        {
+          "aspect_id": "a2",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+              "quote": "Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+            }
+          ],
+          "reason": "Nguồn quy định chi tiết bài kiểm tra lý thuyết phục hồi điểm cho hạng D1 gồm thời gian làm bài 26 phút, 45 câu hỏi trắc nghiệm và ngưỡng đạt từ 41/45 điểm trở lên (không sai câu điểm liệt)."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_mh_road_damage_and_maintenance_actions:baseline",
+      "source_count": 50,
+      "elapsed_ms": 4461.593,
+      "usage": {
+        "input_tokens": 8531,
+        "output_tokens": 599,
+        "thought_tokens": 0,
+        "total_tokens": 9784,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207",
+              "quote": "Người quản lý, sử dụng đường bộ có trách nhiệm bảo vệ kết cấu hạ tầng đường bộ thuộc phạm vi quản lý; trường hợp phát hiện công trình bị hư hỏng, nguy cơ gây ra sự cố công trình, nguy cơ mất an toàn giao thông đường bộ thì phải xử lý, sửa chữa, khắc phục kịp thời; công khai về mốc lộ giới hành lang an toàn đường bộ theo quy định tại điểm c khoản 3 Điều 15 của Luật này, báo cáo và yêu cầu Ủy ban nhân dân cấp xã nơi có hành lang an toàn đường bộ bị lấn, chiếm, sử dụng trái phép để xử lý; thực hiện các công việc khác về quản lý, bảo vệ hành lang an toàn đường bộ theo quy định của Luật này, Luật Đất đai và quy định khác của pháp luật có liên quan."
+            }
+          ],
+          "reason": "Nguồn trích dẫn trực tiếp và đầy đủ trách nhiệm của người quản lý, sử dụng đường bộ khi phát hiện công trình hư hỏng (phải xử lý, sửa chữa, khắc phục kịp thời) và hành lang an toàn đường bộ bị lấn chiếm (báo cáo và yêu cầu UBND cấp xã nơi có vi phạm xử lý)."
+        },
+        {
+          "aspect_id": "a2",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "LAW-DUONGBO-2024::dieu_21::khoan_4::0208",
+              "quote": "Tổ chức, cá nhân phát hiện công trình đường bộ bị hư hỏng hoặc bị xâm hại, hành lang an toàn đường bộ bị lấn chiếm phải kịp thời thông báo cho Ủy ban nhân dân cấp xã, cơ quan quản lý đường bộ hoặc cơ quan công an nơi gần nhất để xử lý;\ntrường hợp cần thiết có biện pháp báo hiệu ngay cho người tham gia giao thông đường bộ biết."
+            }
+          ],
+          "reason": "Nguồn quy định rõ trách nhiệm của tổ chức, cá nhân khi phát hiện công trình đường bộ bị hư hỏng hoặc hành lang an toàn đường bộ bị lấn chiếm là phải kịp thời thông báo cho UBND cấp xã, cơ quan quản lý đường bộ hoặc cơ quan công an nơi gần nhất, và báo hiệu ngay cho người tham gia giao thông nếu cần thiết."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_mh_road_damage_and_maintenance_actions:per_aspect",
+      "source_count": 50,
+      "elapsed_ms": 4484.577,
+      "usage": {
+        "input_tokens": 8629,
+        "output_tokens": 491,
+        "thought_tokens": 0,
+        "total_tokens": 10050,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207",
+              "quote": "Người quản lý, sử dụng đường bộ có trách nhiệm bảo vệ kết cấu hạ tầng đường bộ thuộc phạm vi quản lý; trường hợp phát hiện công trình bị hư hỏng, nguy cơ gây ra sự cố công trình, nguy cơ mất an toàn giao thông đường bộ thì phải xử lý, sửa chữa, khắc phục kịp thời; công khai về mốc lộ giới hành lang an toàn đường bộ theo quy định tại điểm c khoản 3 Điều 15 của Luật này, báo cáo và yêu cầu Ủy ban nhân dân cấp xã nơi có hành lang an toàn đường bộ bị lấn, chiếm, sử dụng trái phép để xử lý; thực hiện các công việc khác về quản lý, bảo vệ hành lang an toàn đường bộ theo quy định của Luật này, Luật Đất đai và quy định khác của pháp luật có liên quan."
+            }
+          ],
+          "reason": "Nguồn quy định rõ trách nhiệm của người quản lý, sử dụng đường bộ khi phát hiện công trình bị hư hỏng (xử lý, sửa chữa, khắc phục kịp thời) và hành lang an toàn bị lấn, chiếm (báo cáo và yêu cầu UBND cấp xã xử lý)."
+        },
+        {
+          "aspect_id": "a2",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "LAW-DUONGBO-2024::dieu_21::khoan_4::0208",
+              "quote": "Tổ chức, cá nhân phát hiện công trình đường bộ bị hư hỏng hoặc bị xâm hại, hành lang an toàn đường bộ bị lấn chiếm phải kịp thời thông báo cho Ủy ban nhân dân cấp xã, cơ quan quản lý đường bộ hoặc cơ quan công an nơi gần nhất để xử lý;\ntrường hợp cần thiết có biện pháp báo hiệu ngay cho người tham gia giao thông đường bộ biết."
+            }
+          ],
+          "reason": "Nguồn quy định cụ thể trách nhiệm của tổ chức, cá nhân khi phát hiện công trình đường bộ bị hư hỏng hoặc hành lang an toàn bị lấn chiếm là kịp thời thông báo cho cơ quan có thẩm quyền và báo hiệu cho người tham gia giao thông khi cần thiết."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_new_dev_002_mortgaged_vehicle_registration_copy:baseline",
+      "source_count": 50,
+      "elapsed_ms": 4484.185,
+      "usage": {
+        "input_tokens": 12438,
+        "output_tokens": 403,
+        "thought_tokens": 0,
+        "total_tokens": 13672,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+              "quote": "Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;"
+            }
+          ],
+          "reason": "Nguồn luật quy định rõ người lái xe khi tham gia giao thông được mang bản sao Chứng nhận đăng ký xe có chứng thực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài."
+        },
+        {
+          "aspect_id": "a2",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+              "quote": "bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;"
+            }
+          ],
+          "reason": "Nguồn luật nêu rõ bản sao chứng thực phải kèm theo bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_new_dev_002_mortgaged_vehicle_registration_copy:per_aspect",
+      "source_count": 50,
+      "elapsed_ms": 5432.964,
+      "usage": {
+        "input_tokens": 11708,
+        "output_tokens": 437,
+        "thought_tokens": 0,
+        "total_tokens": 12977,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+              "quote": "Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\na) Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;"
+            }
+          ],
+          "reason": "Điều luật nêu rõ người lái xe khi tham gia giao thông được mang bản sao Chứng nhận đăng ký xe có chứng thực trong trường hợp xe đang thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài."
+        },
+        {
+          "aspect_id": "a2",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+              "quote": "a) Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;"
+            }
+          ],
+          "reason": "Điều luật quy định rõ bản sao chứng nhận đăng ký xe có chứng thực phải kèm theo bản gốc giấy tờ xác nhận còn hiệu lực của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_new_dev_019_first_inspection_exemption:baseline",
+      "source_count": 16,
+      "elapsed_ms": 4491.209,
+      "usage": {
+        "input_tokens": 3209,
+        "output_tokens": 298,
+        "thought_tokens": 0,
+        "total_tokens": 4252,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+              "quote": "Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm)"
+            }
+          ],
+          "reason": "Nguồn quy định rõ điều kiện miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm)."
+        },
+        {
+          "aspect_id": "a2",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+              "quote": "không bao gồm: xe đã cải tạo; xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam."
+            }
+          ],
+          "reason": "Nguồn quy định cụ thể các trường hợp loại trừ không được miễn kiểm định lần đầu gồm xe đã cải tạo và xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_new_dev_019_first_inspection_exemption:per_aspect",
+      "source_count": 37,
+      "elapsed_ms": 3444.674,
+      "usage": {
+        "input_tokens": 6506,
+        "output_tokens": 301,
+        "thought_tokens": 0,
+        "total_tokens": 7335,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+              "quote": "Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm)"
+            }
+          ],
+          "reason": "Nguồn quy định rõ điều kiện miễn kiểm định lần đầu là xe chưa qua sử dụng có thời gian từ năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm)."
+        },
+        {
+          "aspect_id": "a2",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+              "quote": "không bao gồm: xe đã cải tạo; xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam."
+            }
+          ],
+          "reason": "Nguồn nêu rõ các trường hợp loại trừ không được miễn kiểm định lần đầu bao gồm: xe đã cải tạo và xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_val_032_offsite_inspection_conditions:baseline",
+      "source_count": 47,
+      "elapsed_ms": 5162.188,
+      "usage": {
+        "input_tokens": 8131,
+        "output_tokens": 565,
+        "thought_tokens": 0,
+        "total_tokens": 9573,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+              "quote": "Các trường hợp được kiểm định ngoài cơ sở đăng kiểm bao gồm: xe máy chuyên dùng; xe cơ giới hoạt động tại đảo không có cơ sở đăng kiểm; xe cơ giới đang hoạt động tại khu vực bảo đảm về an toàn, an ninh, quốc phòng; xe cơ giới chỉ hoạt động trong khu vực cảng, mỏ, công trường; xe cơ giới đang thực hiện nhiệm vụ cấp bách phòng chống thiên tai, dịch bệnh; xe chở người bốn bánh có gắn động cơ và xe chở hàng bốn bánh có gắn động cơ mà trong phạm vi được phép hoạt động không có cơ sở đăng kiểm; xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm."
+            }
+          ],
+          "reason": "Quy định rõ xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm thuộc trường hợp được kiểm định ngoài cơ sở đăng kiểm."
+        },
+        {
+          "aspect_id": "a2",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025",
+              "quote": "Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy (sau đây gọi là Quy chuẩn về cơ sở đăng kiểm)."
+            },
+            {
+              "chunk_id": "ND-166-2024::dieu_11::khoan_3::0070",
+              "quote": "Bảo đảm thực hiện kiểm định phương tiện khi các thiết bị, dụng cụ kiểm tra (sau đây gọi là phương tiện đo) đáp ứng theo yêu cầu kỹ thuật quy định tại Quy chuẩn kỹ thuật quốc gia về cơ sở đăng kiểm; tuân thủ việc kiểm định, hiệu chuẩn theo quy định của pháp luật về đo lường."
+            }
+          ],
+          "reason": "Quy định rõ điều kiện cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra đáp ứng theo yêu cầu kỹ thuật quy định tại Quy chuẩn kỹ thuật quốc gia về cơ sở đăng kiểm và tuân thủ việc kiểm định, hiệu chuẩn theo quy định của pháp luật về đo lường."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_val_032_offsite_inspection_conditions:per_aspect",
+      "source_count": 48,
+      "elapsed_ms": 5425.358,
+      "usage": {
+        "input_tokens": 8218,
+        "output_tokens": 442,
+        "thought_tokens": 0,
+        "total_tokens": 9583,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+              "quote": "Các trường hợp được kiểm định ngoài cơ sở đăng kiểm bao gồm: xe máy chuyên dùng; xe cơ giới hoạt động tại đảo không có cơ sở đăng kiểm; xe cơ giới đang hoạt động tại khu vực bảo đảm về an toàn, an ninh, quốc phòng; xe cơ giới chỉ hoạt động trong khu vực cảng, mỏ, công trường; xe cơ giới đang thực hiện nhiệm vụ cấp bách phòng chống thiên tai, dịch bệnh; xe chở người bốn bánh có gắn động cơ và xe chở hàng bốn bánh có gắn động cơ mà trong phạm vi được phép hoạt động không có cơ sở đăng kiểm; xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm."
+            }
+          ],
+          "reason": "Quy định nêu rõ xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm thuộc trường hợp được kiểm định ngoài cơ sở đăng kiểm."
+        },
+        {
+          "aspect_id": "a2",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025",
+              "quote": "Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy (sau đây gọi là Quy chuẩn về cơ sở đăng kiểm)."
+            }
+          ],
+          "reason": "Quy định nêu rõ khi kiểm định ngoài cơ sở đăng kiểm, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo Quy chuẩn kỹ thuật quốc gia về cơ sở đăng kiểm."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_val_033_overtaking_signal_decision:baseline",
+      "source_count": 50,
+      "elapsed_ms": 3676.164,
+      "usage": {
+        "input_tokens": 6822,
+        "output_tokens": 499,
+        "thought_tokens": 0,
+        "total_tokens": 7775,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_14::khoan_4::0153",
+              "quote": "Khi có xe xin vượt, người điều khiển phương tiện tham gia giao thông đường bộ phía trước phải quan sát phần đường phía trước, nếu đủ điều kiện an toàn thì phải giảm tốc độ, có tín hiệu rẽ phải để báo hiệu cho người điều khiển phương\n\ntiện tham gia giao thông đường bộ phía sau biết được vượt và đi sát về bên phải của phần đường xe chạy cho đến khi xe sau đã vượt qua, không được cản trở đối với xe xin vượt.\nTrường hợp có chướng ngại vật hoặc không đủ điều kiện an toàn thì người\nđiều khiển phương tiện tham gia giao thông đường bộ phía trước có tín hiệu rẽ trái để báo hiệu cho người điều khiển phương tiện tham gia giao thông đường bộ phía sau biết là chưa được vượt."
+            }
+          ],
+          "reason": "Nguồn quy định rõ ràng cách thức báo hiệu của xe phía trước khi có xe xin vượt: nếu đủ điều kiện an toàn thì giảm tốc độ và có tín hiệu rẽ phải, trường hợp không đủ điều kiện an toàn/có chướng ngại vật thì có tín hiệu rẽ trái báo chưa được vượt."
+        },
+        {
+          "aspect_id": "a2",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_14::khoan_3::0152",
+              "quote": "3. Xe xin vượt chỉ được vượt khi không có chướng ngại vật phía trước, không có xe chạy ngược chiều trong đoạn đường định vượt, xe chạy trước không có tín hiệu vượt xe khác, đã có tín hiệu rẽ phải và tránh về bên phải."
+            }
+          ],
+          "reason": "Nguồn nêu đầy đủ các điều kiện cơ bản để xe xin vượt được phép vượt xe khác."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    },
+    {
+      "id": "gqv2_val_033_overtaking_signal_decision:per_aspect",
+      "source_count": 50,
+      "elapsed_ms": 3401.941,
+      "usage": {
+        "input_tokens": 7561,
+        "output_tokens": 429,
+        "thought_tokens": 0,
+        "total_tokens": 8390,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_14::khoan_4::0153",
+              "quote": "Khi có xe xin vượt, người điều khiển phương tiện tham gia giao thông đường bộ phía trước phải quan sát phần đường phía trước, nếu đủ điều kiện an toàn thì phải giảm tốc độ, có tín hiệu rẽ phải để báo hiệu cho người điều khiển phương\n\ntiện tham gia giao thông đường bộ phía sau biết được vượt và đi sát về bên phải của phần đường xe chạy cho đến khi xe sau đã vượt qua, không được cản trở đối với xe xin vượt.\nTrường hợp có chướng ngại vật hoặc không đủ điều kiện an toàn thì người\nđiều khiển phương tiện tham gia giao thông đường bộ phía trước có tín hiệu rẽ trái để báo hiệu cho người điều khiển phương tiện tham gia giao thông đường bộ phía sau biết là chưa được vượt."
+            }
+          ],
+          "reason": "Nguồn quy định rõ cách báo hiệu của xe phía trước: có tín hiệu rẽ phải khi đủ điều kiện an toàn và tín hiệu rẽ trái khi có chướng ngại vật hoặc không đủ điều kiện an toàn."
+        },
+        {
+          "aspect_id": "a2",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_14::khoan_3::0152",
+              "quote": "Xe xin vượt chỉ được vượt khi không có chướng ngại vật phía trước, không có xe chạy ngược chiều trong đoạn đường định vượt, xe chạy trước không có tín hiệu vượt xe khác, đã có tín hiệu rẽ phải và tránh về bên phải."
+            }
+          ],
+          "reason": "Nguồn nêu đầy đủ các điều kiện cơ bản để xe xin vượt được phép vượt (không có chướng ngại vật phía trước, không có xe ngược chiều, xe trước không xin vượt và đã có tín hiệu rẽ phải, tránh về bên phải)."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    }
+  ]
+}

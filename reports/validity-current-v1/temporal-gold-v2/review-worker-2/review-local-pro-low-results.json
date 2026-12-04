@@ -1,0 +1,199 @@
+{
+  "provider": "9router-antigravity",
+  "model": "ag/gemini-3.1-pro-low",
+  "results": [
+    {
+      "id": "temporal_review_02",
+      "prompt_sha256": "749da33276c97acad1eb8336e9ba43e6a78ee67ed7913587b36fcde205086217",
+      "ok": true,
+      "wire_sha256": "de9f16af8b568c2d454480a726f5efcc7348456d881810f7f28a7aa0a1f515e3",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"temporal_003\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Đối chiếu hình ảnh PDF trang 19 của Nghị định số 166/2024/NĐ-CP xác nhận chính xác nội dung Điều 28 Khoản 1: '1. Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.'\",\n        \"Mốc thời điểm đánh giá là 2025-01-02 (sau ngày 01/01/2025), trạng thái starts_by_date chuẩn xác, câu hỏi và câu trả lời phản ánh đầy đủ ngày bắt đầu chung và ngoại lệ thi hành của điểm đ khoản 1 Điều 16 (01/01/2026) theo đúng căn cứ trích dẫn.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"temporal_004\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Đối chiếu hình ảnh PDF trang 3 của Thông tư số 11/2024/TT-BGTVT xác nhận chính xác nội dung Điều 5 Khoản 1: '1. Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.'\",\n        \"Mốc thời điểm đánh giá là 2024-06-14 (trước ngày 15/06/2024), trạng thái not_yet_started chuẩn xác, câu hỏi và câu trả lời bám sát câu chữ và dữ kiện ngày có hiệu lực trong nguồn.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 8198,
+        "completion_tokens": 450,
+        "total_tokens": 8648,
+        "completion_tokens_details": {
+          "reasoning_tokens": 751
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "temporal_003",
+            "verdict": "pass",
+            "reasons": [
+              "Đối chiếu hình ảnh PDF trang 19 của Nghị định số 166/2024/NĐ-CP xác nhận chính xác nội dung Điều 28 Khoản 1: '1. Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.'",
+              "Mốc thời điểm đánh giá là 2025-01-02 (sau ngày 01/01/2025), trạng thái starts_by_date chuẩn xác, câu hỏi và câu trả lời phản ánh đầy đủ ngày bắt đầu chung và ngoại lệ thi hành của điểm đ khoản 1 Điều 16 (01/01/2026) theo đúng căn cứ trích dẫn."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "temporal_004",
+            "verdict": "pass",
+            "reasons": [
+              "Đối chiếu hình ảnh PDF trang 3 của Thông tư số 11/2024/TT-BGTVT xác nhận chính xác nội dung Điều 5 Khoản 1: '1. Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.'",
+              "Mốc thời điểm đánh giá là 2024-06-14 (trước ngày 15/06/2024), trạng thái not_yet_started chuẩn xác, câu hỏi và câu trả lời bám sát câu chữ và dữ kiện ngày có hiệu lực trong nguồn."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 12422
+    },
+    {
+      "id": "temporal_review_05",
+      "prompt_sha256": "93d179231e84af2f5d1c617004bfb8a592f03cdfcd1f1adf18163926243f9b21",
+      "ok": true,
+      "wire_sha256": "e3e01180bbe9999fb138289e239c6d0b8f021b1cf52966e8df2ee19c573c5d99",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"temporal_009\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Đối chiếu trực tiếp trang 2 (trang 43 Công báo) của Thông tư 238/2016/TT-BTC xác nhận chính xác nội dung Khoản 1 Điều 4: 'Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 của Bộ trưởng Bộ Tài chính... và Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính...'.\",\n        \"Trích dẫn, mốc thời gian bắt đầu hiệu lực (01/01/2017) và kết luận tại thời điểm mốc 02/01/2017 văn bản đã đến ngày có hiệu lực (starts_by_date) hoàn toàn khớp đúng với nguồn và ảnh gốc.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"temporal_010\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Đối chiếu trực tiếp trang 2 (trang 73 Công báo) của Thông tư 55/2022/TT-BTC xác nhận chuẩn xác nội dung Khoản 1 Điều 3: '1. Thông tư này có hiệu lực thi hành kể từ ngày 08 tháng 10 năm 2022.'.\",\n        \"Trích dẫn, ngày bắt đầu hiệu lực (08/10/2022) và kết luận tại ngày xem xét 07/10/2022 Thông tư chưa có hiệu lực (not_yet_started) hoàn toàn chính xác với văn bản và ảnh PDF.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 8837,
+        "completion_tokens": 467,
+        "total_tokens": 9304,
+        "completion_tokens_details": {
+          "reasoning_tokens": 786
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "temporal_009",
+            "verdict": "pass",
+            "reasons": [
+              "Đối chiếu trực tiếp trang 2 (trang 43 Công báo) của Thông tư 238/2016/TT-BTC xác nhận chính xác nội dung Khoản 1 Điều 4: 'Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 của Bộ trưởng Bộ Tài chính... và Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính...'.",
+              "Trích dẫn, mốc thời gian bắt đầu hiệu lực (01/01/2017) và kết luận tại thời điểm mốc 02/01/2017 văn bản đã đến ngày có hiệu lực (starts_by_date) hoàn toàn khớp đúng với nguồn và ảnh gốc."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "temporal_010",
+            "verdict": "pass",
+            "reasons": [
+              "Đối chiếu trực tiếp trang 2 (trang 73 Công báo) của Thông tư 55/2022/TT-BTC xác nhận chuẩn xác nội dung Khoản 1 Điều 3: '1. Thông tư này có hiệu lực thi hành kể từ ngày 08 tháng 10 năm 2022.'.",
+              "Trích dẫn, ngày bắt đầu hiệu lực (08/10/2022) và kết luận tại ngày xem xét 07/10/2022 Thông tư chưa có hiệu lực (not_yet_started) hoàn toàn chính xác với văn bản và ảnh PDF."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 11219
+    },
+    {
+      "id": "temporal_review_08",
+      "prompt_sha256": "5e5dde956a6f5e6fff321be22b4b661961a5999cafde5e0ff85087b9da664411",
+      "ok": true,
+      "wire_sha256": "0b3fd171786d009ec6ef7cc8cd5b77c9e1c222685e8ddb96217b45d989f402fa",
+      "raw_content": "```json\n{\"reviews\":[{\"id\":\"temporal_015\",\"verdict\":\"pass\",\"reasons\":[\"Trang 3 của PDF Thông tư 40/2025/TT-BXD thể hiện rõ tại 'Điều 5. Hiệu lực thi hành: Thông tư này có hiệu lực thi hành kể từ ngày 20 tháng 01 năm 2026.'\",\"Mốc thời điểm đánh giá là 21/01/2026, sau ngày 20/01/2026 nên trạng thái starts_by_date và kết luận Thông tư đã bắt đầu có hiệu lực thi hành là hoàn toàn chính xác.\"],\"missing_conditions\":[]},{\"id\":\"temporal_016\",\"verdict\":\"pass\",\"reasons\":[\"Trang 58 của PDF LAW-TTATGTDB-2024__phan2 (Công báo trang 59) quy định tại Điều 88 khoản 2: '2. Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.'\",\"Mốc thời điểm đánh giá là 31/12/2025, trước ngày bắt đầu hiệu lực riêng 01/01/2026 nên trạng thái not_yet_started và kết luận quy định chưa có hiệu lực là chính xác.\"],\"missing_conditions\":[]}]}\n```",
+      "usage": {
+        "prompt_tokens": 8885,
+        "completion_tokens": 309,
+        "total_tokens": 9194,
+        "completion_tokens_details": {
+          "reasoning_tokens": 765
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "temporal_015",
+            "verdict": "pass",
+            "reasons": [
+              "Trang 3 của PDF Thông tư 40/2025/TT-BXD thể hiện rõ tại 'Điều 5. Hiệu lực thi hành: Thông tư này có hiệu lực thi hành kể từ ngày 20 tháng 01 năm 2026.'",
+              "Mốc thời điểm đánh giá là 21/01/2026, sau ngày 20/01/2026 nên trạng thái starts_by_date và kết luận Thông tư đã bắt đầu có hiệu lực thi hành là hoàn toàn chính xác."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "temporal_016",
+            "verdict": "pass",
+            "reasons": [
+              "Trang 58 của PDF LAW-TTATGTDB-2024__phan2 (Công báo trang 59) quy định tại Điều 88 khoản 2: '2. Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.'",
+              "Mốc thời điểm đánh giá là 31/12/2025, trước ngày bắt đầu hiệu lực riêng 01/01/2026 nên trạng thái not_yet_started và kết luận quy định chưa có hiệu lực là chính xác."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 11094
+    },
+    {
+      "id": "temporal_review_11",
+      "prompt_sha256": "e9d705f757d99a01ffe48ead9965c71b046bae3c94b1987a6ccc60de3b679df8",
+      "ok": true,
+      "wire_sha256": "09b5c9a25480d87fb86ddbab06945fd720ceafa57c6d3c18bc8c3fd357e29294",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"temporal_021\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Đối chiếu ảnh PDF trang 34 (Chương IV, Điều 38 khoản 2 điểm a) của Thông tư số 79/2024/TT-BCA: văn bản quy định rõ '2. Bãi bỏ các văn bản sau: a) Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới, trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư này;'.\",\n        \"Dữ kiện về văn bản bị bãi bỏ và ngoại lệ kèm theo hoàn toàn khớp với câu hỏi và câu trả lời dự kiến, trích dẫn chính xác và đầy đủ.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"temporal_022\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Đối chiếu ảnh PDF trang 1 và trang 2 của Thông tư số 51/2025/TT-BCA: Tại đầu trang 2, điểm b khoản 2 Điều 1 ghi rõ: 'b) Sửa đổi, bổ sung khoản 4 Điều 4 như sau: “4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”'.\",\n        \"Nội dung sửa đổi, bổ sung đối với khoản 4 Điều 4 trong required_facts và expected_answer khớp chính xác từng từ với văn bản gốc.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 11083,
+        "completion_tokens": 447,
+        "total_tokens": 11530,
+        "completion_tokens_details": {
+          "reasoning_tokens": 579
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "temporal_021",
+            "verdict": "pass",
+            "reasons": [
+              "Đối chiếu ảnh PDF trang 34 (Chương IV, Điều 38 khoản 2 điểm a) của Thông tư số 79/2024/TT-BCA: văn bản quy định rõ '2. Bãi bỏ các văn bản sau: a) Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới, trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư này;'.",
+              "Dữ kiện về văn bản bị bãi bỏ và ngoại lệ kèm theo hoàn toàn khớp với câu hỏi và câu trả lời dự kiến, trích dẫn chính xác và đầy đủ."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "temporal_022",
+            "verdict": "pass",
+            "reasons": [
+              "Đối chiếu ảnh PDF trang 1 và trang 2 của Thông tư số 51/2025/TT-BCA: Tại đầu trang 2, điểm b khoản 2 Điều 1 ghi rõ: 'b) Sửa đổi, bổ sung khoản 4 Điều 4 như sau: “4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”'.",
+              "Nội dung sửa đổi, bổ sung đối với khoản 4 Điều 4 trong required_facts và expected_answer khớp chính xác từng từ với văn bản gốc."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 22203
+    },
+    {
+      "id": "temporal_review_14",
+      "prompt_sha256": "92b2eb6febd03d81b7f72f00ae65ee00346e8ad436d0f22d80ad25c6052d3dfa",
+      "ok": true,
+      "wire_sha256": "307fc167ebbf9f392a95e9a0037de02a27831485ae30fad11a2bb5a6315b9cb5",
+      "raw_content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"temporal_027\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Ảnh PDF tại trang 3 hiển thị rõ ràng 'Điều 5. Hiệu lực thi hành: Thông tư này có hiệu lực thi hành kể từ ngày 20 tháng 01 năm 2026.', hoàn toàn trùng khớp với nội dung source chunk TT-40-2025-BXD::dieu_5::0021.\",\n        \"Xác nhận ngày bắt đầu có hiệu lực thi hành là ngày 20 tháng 01 năm 2026.\",\n        \"Kết luận unknown_applicability tại ngày as_of 12/10/2026 là chính xác do chỉ căn cứ vào nguồn đơn lẻ mà chưa có toàn bộ chuỗi văn bản sửa đổi, bổ sung hoặc bãi bỏ.\"\n      ],\n      \"missing_conditions\": []\n    },\n    {\n      \"id\": \"temporal_028\",\n      \"verdict\": \"pass\",\n      \"reasons\": [\n        \"Ảnh PDF trang 58 hiển thị rõ Chương IX, Điều 88 Khoản 2: '2. Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.', hoàn toàn khớp với source quote và required fact.\",\n        \"Xác nhận quy định riêng có hiệu lực từ ngày 01 tháng 01 năm 2026.\",\n        \"Kết luận unknown_applicability tại ngày as_of 12/10/2026 là chính xác theo quy chuẩn nguồn đơn lẻ không đủ chứng minh tình trạng áp dụng liên tục nếu thiếu chuỗi hiệu lực.\"\n      ],\n      \"missing_conditions\": []\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 9037,
+        "completion_tokens": 421,
+        "total_tokens": 9458,
+        "completion_tokens_details": {
+          "reasoning_tokens": 757
+        }
+      },
+      "response": {
+        "reviews": [
+          {
+            "id": "temporal_027",
+            "verdict": "pass",
+            "reasons": [
+              "Ảnh PDF tại trang 3 hiển thị rõ ràng 'Điều 5. Hiệu lực thi hành: Thông tư này có hiệu lực thi hành kể từ ngày 20 tháng 01 năm 2026.', hoàn toàn trùng khớp với nội dung source chunk TT-40-2025-BXD::dieu_5::0021.",
+              "Xác nhận ngày bắt đầu có hiệu lực thi hành là ngày 20 tháng 01 năm 2026.",
+              "Kết luận unknown_applicability tại ngày as_of 12/10/2026 là chính xác do chỉ căn cứ vào nguồn đơn lẻ mà chưa có toàn bộ chuỗi văn bản sửa đổi, bổ sung hoặc bãi bỏ."
+            ],
+            "missing_conditions": []
+          },
+          {
+            "id": "temporal_028",
+            "verdict": "pass",
+            "reasons": [
+              "Ảnh PDF trang 58 hiển thị rõ Chương IX, Điều 88 Khoản 2: '2. Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.', hoàn toàn khớp với source quote và required fact.",
+              "Xác nhận quy định riêng có hiệu lực từ ngày 01 tháng 01 năm 2026.",
+              "Kết luận unknown_applicability tại ngày as_of 12/10/2026 là chính xác theo quy chuẩn nguồn đơn lẻ không đủ chứng minh tình trạng áp dụng liên tục nếu thiếu chuỗi hiệu lực."
+            ],
+            "missing_conditions": []
+          }
+        ]
+      },
+      "elapsed_ms": 10937
+    }
+  ],
+  "retries": 0
+}

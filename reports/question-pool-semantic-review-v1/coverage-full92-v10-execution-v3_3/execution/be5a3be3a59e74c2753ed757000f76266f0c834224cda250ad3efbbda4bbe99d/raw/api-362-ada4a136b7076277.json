@@ -1,0 +1,104 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7527,
+    "completion_tokens": 1067,
+    "total_tokens": 8594,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4336
+    }
+  },
+  "response": {
+    "id": "job_c95e4de688762246",
+    "source_hash": "7dfb487d6d95b5fa84ebfc1bab682231b0e64fafc88455afe34d62af1f538d26",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Bộ Công an có trách nhiệm hướng dẫn và tổ chức thực hiện việc quản lý, sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước trong Công an nhân dân.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "Bộ Công an",
+        "vehicle": null,
+        "action": "hướng dẫn và tổ chức thực hiện việc quản lý, sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe",
+        "conditions": [
+          "sau khi nộp vào ngân sách nhà nước",
+          "trong Công an nhân dân"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Trách nhiệm quản lý, sử dụng kinh phí xử phạt giao thông và đấu giá biển số xe của Bộ Công an"
+      },
+      {
+        "id": "p2",
+        "fact": "Bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ, Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương trong phạm vi chức năng, nhiệm vụ, quyền hạn của mình có trách nhiệm thực hiện quy định tại Nghị định này.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "Bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ, Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương",
+        "vehicle": null,
+        "action": "thực hiện quy định tại Nghị định này trong phạm vi chức năng, nhiệm vụ, quyền hạn của mình",
+        "conditions": [
+          "trong phạm vi chức năng, nhiệm vụ, quyền hạn của mình"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Trách nhiệm thực hiện Nghị định của các bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ và Ủy ban nhân dân cấp tỉnh"
+      },
+      {
+        "id": "p3",
+        "fact": "Bộ trưởng, Thủ trưởng cơ quan ngang bộ, Thủ trưởng cơ quan thuộc Chính phủ, Chủ tịch Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương chịu trách nhiệm thi hành Nghị định này.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "Bộ trưởng, Thủ trưởng cơ quan ngang bộ, Thủ trưởng cơ quan thuộc Chính phủ, Chủ tịch Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương",
+        "vehicle": null,
+        "action": "chịu trách nhiệm thi hành Nghị định này",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Trách nhiệm thi hành Nghị định của người đứng đầu các bộ, ngành, địa phương"
+      }
+    ],
+    "unresolved_scope": null,
+    "completeness_notes": "Trích xuất đầy đủ 3 đơn vị vị từ từ 3 đoạn mục tiêu b1, b2, b3 thuộc Điều 9 về tổ chức thực hiện.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định trách nhiệm của Bộ Công an trong hướng dẫn và tổ chức thực hiện quản lý, sử dụng kinh phí thu từ xử phạt VPHC TTATGT đường bộ và đấu giá biển số xe."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định trách nhiệm thực hiện Nghị định của các bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ và UBND cấp tỉnh."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định trách nhiệm thi hành Nghị định của Bộ trưởng, Thủ trưởng cơ quan ngang bộ, Thủ trưởng cơ quan thuộc Chính phủ và Chủ tịch UBND cấp tỉnh."
+      }
+    ]
+  },
+  "seconds": 41.34,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

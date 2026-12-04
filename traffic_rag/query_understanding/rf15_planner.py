@@ -10,7 +10,7 @@ MOTORCYCLE_LABEL = "\u0110\u1ed1i v\u1edbi xe m\u00e1y"
 VEHICLE_LAW_TERMS = (
     "xi nhan", "bao hieu", "nguoc chieu", "chuyen lan", "lan duong",
     "mu bao hiem", "giay phep lai xe", "bang lai", "dang ky xe", "dang kiem",
-    "cho qua so nguoi", "di vao cao toc", "bien so", "cai tao",
+    "cho qua so nguoi", "di vao cao toc", "bien so", "cai tao", "guong chieu hau", "khong guong", "k guong",
 )
 UNREVIEWED_SUBTYPE_TERMS = (
     "xe may dien", "xe dap dien", "xe dien", "xe tai", "xe khach", "xe buyt", "may keo",
@@ -57,10 +57,51 @@ def _speed_excess(text: str) -> float | None:
         # A legal band phrased "trên X đến Y" belongs to the band immediately
         # above X.  A tiny deterministic offset preserves the strict boundary.
         return float(band.group(1).replace(",", ".")) + 0.001
-    match = re.search(r"\bvuot\s+(?:dung\s+)?(\d+(?:[,.]\d+)?)\s*km\s*/?\s*h\b", text)
+    match = re.search(
+        r"\b(?:vuot|qua\s+toc\s+do(?:\s+quy\s+dinh)?)\s+(?:dung\s+)?"
+        r"(\d+(?:[,.]\d+)?)\s*km\s*/?\s*h\b",
+        text,
+    )
     if match:
         return float(match.group(1).replace(",", "."))
     return _number_after(text, (r"vuot(?:\s+qua)?\s+toc do", r"qua toc do"))
+
+
+def _speed_excess_band(text: str) -> tuple[float | None, float | None, bool | None, bool | None]:
+    match = re.search(
+        r"(?:qua\s+toc\s+do(?:\s+quy\s+dinh)?|vuot\s+toc\s+do(?:\s+quy\s+dinh)?|toc\s+do\s+quy\s+dinh)\s+"
+        r"(?P<lower_word>tu)\s*(?P<lower>\d+(?:[,.]\d+)?)\s*km\s*/?\s*h\s+"
+        r"(?P<upper_word>den|toi|duoi)\s*(?P<upper>\d+(?:[,.]\d+)?)\s*km\s*/?\s*h",
+        text,
+    )
+    if not match:
+        return None, None, None, None
+    return (
+        float(match.group("lower").replace(",", ".")),
+        float(match.group("upper").replace(",", ".")),
+        match.group("lower_word") != "tren",
+        match.group("upper_word") != "duoi",
+    )
+
+
+def _alcohol_measurement(text: str) -> tuple[float | None, str | None]:
+    """Extract a real alcohol measurement, never a document number.
+
+    Legal questions commonly spell the units out (``miligam/100 mililít``)
+    and may contain a decree number before the measurement.  Requiring a
+    recognised unit keeps ``168/2024`` out of the alcohol slot.
+    """
+    pattern = re.compile(
+        r"(?P<value>\d+(?:[,.]\d+)?)\s*(?:mg|miligam)\s*/\s*"
+        r"(?:(?P<blood>100)\s*(?:ml|mililit)(?:\s+mau)?|"
+        r"(?:(?:1)\s*)?(?:l|lit)(?:\s+khi\s+tho)?)"
+    )
+    match = pattern.search(text)
+    if not match:
+        return None, None
+    value = float(match.group("value").replace(",", "."))
+    unit = "blood_mg_100ml" if match.group("blood") else "breath_mg_l"
+    return value, unit
 
 
 def _over_passenger_limit(text: str) -> bool:
@@ -69,11 +110,16 @@ def _over_passenger_limit(text: str) -> bool:
 
 def extract_situation(query: str) -> TrafficSituation:
     folded = strip_vietnamese_accents(query)
-    stated_excess = _speed_excess(folded)
+    lower, upper, lower_inclusive, upper_inclusive = _speed_excess_band(folded)
+    stated_excess = None if lower is not None else _speed_excess(folded)
+    stated_actual_and_limit = bool(
+        re.search(r"\bchay\s+\d+(?:[,.]\d+)?\s*km\s*/?\s*h\b", folded)
+        and re.search(r"\bgioi\s+han\s+\d+(?:[,.]\d+)?\s*km\s*/?\s*h\b", folded)
+    )
     # Alcohol comparisons may mention numeric thresholds and the word
     # "vượt"; classify the legal domain before speed extraction so 50/80
     # mg/100 ml is never mistaken for a speed violation.
-    violation = "alcohol" if any(x in folded for x in ("nong do con", "ruou", "bia", "con bi phat")) else "speeding" if stated_excess is not None or any(x in folded for x in ("vuot toc", "qua toc", "toc do", "gioi han")) else "red_light" if any(x in folded for x in RED_LIGHT_TERMS) else "vehicle_law" if (_over_passenger_limit(folded) or any(x in folded for x in VEHICLE_LAW_TERMS)) else None
+    violation = "alcohol" if any(x in folded for x in ("nong do con", "ruou", "bia", "con bi phat")) else "speeding" if stated_excess is not None or stated_actual_and_limit or any(x in folded for x in ("vuot toc", "qua toc", "toc do")) else "red_light" if any(x in folded for x in RED_LIGHT_TERMS) else "vehicle_law" if (_over_passenger_limit(folded) or any(x in folded for x in VEHICLE_LAW_TERMS)) else None
     # Do not silently collapse e-bikes/e-motorbikes, buses or trucks into the
     # reviewed car/motorcycle branch axis; their legal treatment can differ.
     vehicle = "unsupported" if _unreviewed_subtype(query, folded) else "specialized" if "xe chuyen dung" in folded else "bicycle" if "xe dap" in folded else "motorcycle" if any(x in folded for x in ("xe may", "mo to", "moto")) else "car" if any(x in folded for x in ("o to", "oto", "xe hoi", "xe con")) else None
@@ -86,10 +132,17 @@ def extract_situation(query: str) -> TrafficSituation:
         if derived < 0: conflicts.append("negative_speed_excess")
         elif excess is None: excess = derived
         elif abs(excess - derived) > .001: conflicts.append("speed_excess_conflict")
-    alcohol = (_number_after(folded, (r"(?:nong do con|con)",)) or (float(match.group(1).replace(",", ".")) if (match := re.search(r"(\d+(?:[,.]\d+)?)", folded)) else None)) if violation == "alcohol" else None
-    unit = "breath_mg_l" if "mg/l" in folded else "blood_mg_100ml" if "mg/100" in folded else None
+    alcohol, unit = _alcohol_measurement(folded) if violation == "alcohol" else (None, None)
     slots = tuple(SlotValue(name, value) for name, value in (("vehicle_type", vehicle), ("speed_excess_kmh", excess), ("alcohol", alcohol), ("alcohol_unit", unit)) if value is not None)
-    return TrafficSituation(violation, vehicle, excess, actual, limit, alcohol, unit, conflicting_slots=tuple(conflicts), slots=slots)
+    return TrafficSituation(
+        violation, vehicle, excess, actual, limit, alcohol, unit,
+        speed_excess_lower_kmh=lower,
+        speed_excess_upper_kmh=upper,
+        speed_excess_lower_inclusive=lower_inclusive,
+        speed_excess_upper_inclusive=upper_inclusive,
+        conflicting_slots=tuple(conflicts),
+        slots=slots,
+    )
 
 def _vehicle_scenarios(situation: TrafficSituation, query: str) -> tuple[Scenario, ...]:
     variants = (("car", CAR_LABEL, 1), ("motorcycle", MOTORCYCLE_LABEL, 2))
@@ -103,7 +156,7 @@ def _vehicle_scenarios(situation: TrafficSituation, query: str) -> tuple[Scenari
             speed_key = f"range_{lower:g}_{upper:g}" if lower is not None and upper is not None else "range"
             lower_word = "tu" if situation.speed_excess_lower_inclusive else "tren"
             upper_word = "den" if situation.speed_excess_upper_inclusive else "duoi"
-            speed_query = f"vuot toc do {lower_word} {lower:g} {upper_word} {upper:g} km/h"
+            speed_query = f"vuot toc do {lower_word} {lower:g} km/h {upper_word} {upper:g} km/h"
         return tuple(
             Scenario(
                 f"speeding_{kind}_{speed_key}", label, order,
@@ -152,16 +205,31 @@ def _vehicle_scenarios(situation: TrafficSituation, query: str) -> tuple[Scenari
 def plan_situation(query: str, *, max_scenarios: int = 2, situation_override: TrafficSituation | None = None) -> SituationPlan:
     situation = situation_override or extract_situation(query)
     folded = strip_vietnamese_accents(query)
+    if (
+        any(term in folded for term in ("cho thue xe tu lai", "thue xe tu lai"))
+        and any(term in folded for term in ("giay phep lai xe", "gplx", "bang lai"))
+    ):
+        return SituationPlan("proceed_with_caveat", situation, ("rental_license_reference",))
     if any(term in folded for term in FOREIGN_JURISDICTION_TERMS):
         return SituationPlan("unsupported_scope", situation, ("foreign_jurisdiction_unsupported",))
     if _bare_legal_reference(folded):
         return SituationPlan("ask_clarification", situation, ("legal_document_missing",), clarification_question="Bạn vui lòng cho biết tên hoặc số hiệu văn bản (ví dụ Nghị định/Thông tư) cần tra.")
     if any(term in folded for term in ("truoc nam", "sau nam", "nam 20", "truoc day", "thoi diem truoc day", "chuyen tiep", "thay the", "bai bo", "tu nam nao", "tu khi nao", "ap dung tu")):
-        return SituationPlan("refuse_insufficient_source", situation, ("date_or_transition_requires_validity_evidence",))
+        # Validity/transition wording is a retrieval hint, not a reason to
+        # terminate before the corpus can supply the effective-date evidence.
+        return SituationPlan("proceed_with_caveat", situation, ("validity_evidence_required",))
     if situation.vehicle_type == "unsupported":
         return SituationPlan("unsupported_scope", situation, ("unreviewed_vehicle_subtype",))
     if not situation.violation_type: return SituationPlan("proceed_with_caveat", situation, ("unsupported_intent",))
     if situation.conflicting_slots: return SituationPlan("ask_clarification", situation, situation.conflicting_slots, clarification_question="Ban vui long kiem tra lai thong so toc do.")
+    if situation.violation_type == "alcohol" and situation.vehicle_type is not None and any(
+        phrase in folded
+        for phrase in (
+            "khong chap hanh yeu cau kiem tra nong do con",
+            "tu choi kiem tra nong do con",
+        )
+    ):
+        return SituationPlan("proceed_with_caveat", situation, ("alcohol_test_refusal",))
     if situation.violation_type == "alcohol" and situation.vehicle_type is not None and situation.alcohol_unit and situation.alcohol_value is None:
         # A comparative/general alcohol question may mention legal thresholds
         # without stating the measured value. Let the evidence-backed answer

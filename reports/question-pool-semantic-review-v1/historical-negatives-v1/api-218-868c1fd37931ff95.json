@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4014,
+    "completion_tokens": 490,
+    "total_tokens": 4504
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0173::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản đề cập đến quy định chở hàng trên xe mô tô, xe gắn máy, xe thô sơ, không liên quan đến ô tô chở vật liệu xây dựng hay chiều cao so với thành thùng xe."
+      },
+      {
+        "id": "s500_0173::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản quy định về báo hiệu khi chở hàng vượt phía trước và phía sau xe mô tô, xe gắn máy, xe thô sơ, không chứa thông tin về chiều cao hàng hóa so với thành thùng xe ô tô."
+      },
+      {
+        "id": "s500_0193::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản đề cập đến thẩm quyền của Bộ trưởng Bộ Giao thông vận tải quy định chương trình đào tạo và tiêu chuẩn cơ sở đào tạo, không đề cập đến Chính phủ quy định tiêu chuẩn giáo viên hay cấp giấy phép đào tạo lái xe."
+      },
+      {
+        "id": "s500_0193::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản nói về giá dịch vụ kiểm định lại đối với xe cơ giới, xe máy chuyên dùng, không liên quan đến thẩm quyền quy định tiêu chuẩn giáo viên dạy lái xe hay giấy phép đào tạo lái xe."
+      }
+    ]
+  },
+  "seconds": 2.92
+}

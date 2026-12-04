@@ -1,0 +1,176 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "support::gqv2_ret_tt79_registration_recall_procedure",
+      "prompt_sha256": "2c802700f0a007617bff50b141805bc9a6b02f1bf3e9463c21d2ee1697fbde03",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công, cung cấp mã hồ sơ đăng ký xe trực tuyến hoặc kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe (theo mẫu ĐKX11 ban hành kèm theo\nThông tư này) tại cơ quan đăng ký xe; nộp hồ sơ thu hồi quy định tại khoản 1 Điều 16 Thông tư này và nhận giấy hẹn trả kết quả chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe theo quy định;"
+              },
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "1. Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến toàn trình đối với xe cơ giới hết niên hạn sử dụng, hư hỏng không sử dụng được; xe bị thải bỏ, bị mất không tìm được và chủ xe đề nghị thu hồi chứng nhận đăng ký xe, biển số xe.\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công và nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích;"
+              },
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "2. Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư này và nhận giấy hẹn trả kết quả theo quy định;"
+              }
+            ],
+            "reason": "Nội dung dự thảo hoàn toàn phù hợp và được hỗ trợ đầy đủ bởi các điều khoản quy định về thủ tục kê khai và thực hiện thu hồi chứng nhận đăng ký, biển số xe."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 6186.357,
+      "usage": {
+        "input_tokens": 5415,
+        "output_tokens": 534,
+        "thought_tokens": 0,
+        "total_tokens": 7041,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "complete::gqv2_ret_tt79_registration_recall_procedure",
+      "prompt_sha256": "8948a83f2e791567ab4f1befcf00ba26d167ed46a0c876a4c9d34ca6c8488b3c",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "chủ xe có thể kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe (kê khai theo mẫu ĐKX11)",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe"
+              },
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công, cung cấp mã hồ sơ đăng ký xe trực tuyến hoặc kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe (theo mẫu ĐKX11 ban hành kèm theo\nThông tư này) tại cơ quan đăng ký xe"
+              }
+            ],
+            "reason": "Bản thảo nêu đầy đủ các nơi/phương thức kê khai (trên cổng dịch vụ công hoặc trực tiếp tại cơ quan đăng ký xe theo mẫu ĐKX11) phù hợp với quy định trong các nguồn trích dẫn."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "addressed",
+            "draft_quote": "Trường hợp thực hiện bằng dịch vụ công trực tuyến toàn trình (đối với xe cơ giới hết niên hạn sử dụng, hư hỏng không sử dụng được, bị thải bỏ, bị mất không tìm được và chủ xe đề nghị thu hồi), chủ xe nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích.\n\nTrường hợp thực hiện bằng dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe, chủ xe cung cấp mã hồ sơ đăng ký xe trực tuyến (nếu kê khai trên cổng dịch vụ công), nộp hồ sơ thu hồi theo quy định và nhận giấy hẹn trả kết quả.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích;"
+              },
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư này và nhận giấy hẹn trả kết quả theo quy định;"
+              },
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "cung cấp mã hồ sơ đăng ký xe trực tuyến hoặc kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe (theo mẫu ĐKX11 ban hành kèm theo\nThông tư này) tại cơ quan đăng ký xe; nộp hồ sơ thu hồi quy định tại khoản 1 Điều 16 Thông tư này và nhận giấy hẹn trả kết quả"
+              }
+            ],
+            "reason": "Bản thảo trình bày rõ ràng, đầy đủ các bước tiếp theo của chủ xe ứng với từng hình thức làm thủ tục thu hồi (nộp chứng nhận/biển số qua bưu chính công ích đối với toàn trình; hoặc cung cấp mã hồ sơ, nộp hồ sơ và nhận giấy hẹn trả kết quả đối với trực tiếp/một phần)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4427.964,
+      "usage": {
+        "input_tokens": 5325,
+        "output_tokens": 824,
+        "thought_tokens": 0,
+        "total_tokens": 6972,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "support::gqv2_ret_tt65_car_restore_points",
+      "prompt_sha256": "84f79cf676c251b9295790b6593e7fe8eb907a94a8f12bc19838e5566149b458",
+      "ok": true,
+      "response": {
+        "answer": "```json\n{\n  \"checks\": [\n    {\n      \"id\": \"p1\",\n      \"status\": \"supported\",\n      \"bindings\": [\n        {\n          \"chunk_id\": \"TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029\",\n          \"source_quote\": \"Đối với trường hợp người có giấy phép lái xe ô tô bị trừ hết điểm: được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung là kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng quy định tại các điểm c, d, đ, e khoản 3 và khoản 4 Điều này.\\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật không đạt yêu cầu thì không được kiểm tra kiến thức pháp luật theo mô phỏng.\\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng có kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì được bảo lưu kết quả kiểm tra lý thuyết kiến thức pháp luật trong thời gian 01 năm, kể từ ngày kiểm tra có kết quả đạt yêu cầu.\"\n        },\n        {\n          \"chunk_id\": \"TT-105-2026-BCA::dieu_6::khoan_5::0030\",\n          \"source_quote\": \"5. Kể từ ngày Thông tư này có hiệu lực thi hành, người có giấy phép lái xe ô tô bị trừ hết điểm được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu quy định tại các điểm c, d, đ và điểm e khoản 3 Điều 6 Thông tư số 65/2024/TT-BCA.\"\n        },\n        {\n          \"chunk_id\": \"TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024\",\n          \"source_quote\": \"c) Người dự kiểm tra có giấy phép lái xe hạng B làm bài kiểm tra trong thời gian 20 phút. Kết cấu bài kiểm tra gồm 30 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 27/30 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 27/30 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\"\n        },\n        {\n          \"chunk_id\": \"TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025\",\n          \"source_quote\": \"d) Người dự kiểm tra có giấy phép lái xe hạng C1 làm bài kiểm tra trong thời gian 22 phút. Kết cấu bài kiểm tra gồm 35 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 32/35 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 32/35 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\"\n        },\n        {\n          \"chunk_id\": \"TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026\",\n          \"source_quote\": \"đ) Người dự kiểm tra có giấy phép lái xe hạng C làm bài kiểm tra trong thời gian 24 phút. Kết cấu bài kiểm tra gồm 40 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 36/40 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 36/40 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\"\n        },\n        {\n          \"chunk_id\": \"TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027\",\n          \"source_quote\": \"e) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\"\n        },\n        {\n          \"chunk_id\": \"TT-65-2024-BCA::dieu_6::khoan_4::0060\",\n          \"source_quote\": \"Thời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.\"\n        }\n      ],\n      \"reason\": \"Nội dung phản ánh đầy đủ, chính xác quy định về điều kiện đạt để phục hồi điểm giấy phép lái xe ô tô, quy định chuyển tiếp theo Thông tư 105/2026/TT-BCA, cũng như thời gian, kết cấu đề và tiêu chuẩn đạt của",
+        "citations": []
+      },
+      "error_class": null,
+      "elapsed_ms": 7866.186,
+      "usage": {
+        "input_tokens": 5925,
+        "output_tokens": 1377,
+        "thought_tokens": 0,
+        "total_tokens": 8993,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "complete::gqv2_ret_tt65_car_restore_points",
+      "prompt_sha256": "f4e397596f4ef531c8d42d85f2ba2c8a4ac3d96022b5899ced7de5fc8c1ccffe",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Người có giấy phép lái xe ô tô bị trừ hết điểm được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung là kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Đối với trường hợp người có giấy phép lái xe ô tô bị trừ hết điểm: được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung là kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng quy định tại các điểm c, d, đ, e khoản 3 và khoản 4 Điều này."
+              }
+            ],
+            "reason": "Đoạn văn phản ánh chính xác và đầy đủ 02 nội dung kiểm tra cần đạt để phục hồi điểm đối với GPLX ô tô bị trừ hết điểm theo quy định."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "addressed",
+            "draft_quote": "Tiêu chuẩn đạt yêu cầu đối với kiểm tra lý thuyết của từng hạng xe ô tô được quy định như sau: hạng B kiểm tra 20 phút gồm 30 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt), đạt từ 27/30 điểm trở lên và không sai câu điểm liệt; hạng C1 kiểm tra 22 phút gồm 35 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt), đạt từ 32/35 điểm trở lên và không sai câu điểm liệt; hạng C kiểm tra 24 phút gồm 40 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt), đạt từ 36/40 điểm trở lên và không sai câu điểm liệt; các hạng D1, D2, D, BE, C1E, CE, D1E, D2E, DE kiểm tra 26 phút gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt), đạt từ 41/45 điểm trở lên và không sai câu điểm liệt. Đối với kiểm tra mô phỏng, thời gian kiểm tra không quá 10 phút với 10 câu hỏi mô phỏng các tình huống giao thông (mỗi câu tối đa 05 điểm, tối thiểu 0 điểm), người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng B làm bài kiểm tra trong thời gian 20 phút. Kết cấu bài kiểm tra gồm 30 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 27/30 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 27/30 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              },
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng C1 làm bài kiểm tra trong thời gian 22 phút. Kết cấu bài kiểm tra gồm 35 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 32/35 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 32/35 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              },
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng C làm bài kiểm tra trong thời gian 24 phút. Kết cấu bài kiểm tra gồm 40 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 36/40 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 36/40 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              },
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+              },
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+                "source_quote": "Thời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "reason": "Bản thảo nêu đầy đủ và chuẩn xác các tiêu chuẩn, thời gian, kết cấu và mốc điểm đạt yêu cầu của từng hạng ô tô đối với phần lý thuyết và phần mô phỏng căn cứ theo quy định."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 6421.324,
+      "usage": {
+        "input_tokens": 5576,
+        "output_tokens": 1469,
+        "thought_tokens": 0,
+        "total_tokens": 7921,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

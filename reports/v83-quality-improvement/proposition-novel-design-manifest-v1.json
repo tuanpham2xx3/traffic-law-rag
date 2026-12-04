@@ -1,0 +1,302 @@
+{
+  "version": "proposition-novel-design-manifest-v1",
+  "frozen": true,
+  "generator": "tools/eval/proposition_novel_fixture.py",
+  "generator_sha256": "0379dce5a7084479b30baf514491f2831fcb8edc349511fd11db4b84e1dbc598",
+  "fixture": "reports/v83-quality-improvement/proposition-novel-fixture-v1.json",
+  "fixture_sha256": "27784946a05d7ba5a2251b5f7cebf41776677fc6422044b57470a7033c92e7ff",
+  "input_sha256": {
+    "reports\\v83-quality-improvement\\production-corpus\\corpus_v1_chunks.jsonl": "f32e3c3adb2ae04fbc9654bfcc18ca7d952cde4a0054d99b00e4ab34aed63a9e",
+    "reports\\v83-quality-improvement\\proposition-real-fixture-v1.json": "3ec98275a46512035e14342b555eaae24adc5303e9a1e80671ee31ae55a8e981",
+    "reports\\v83-quality-improvement\\proposition-controls-v1.json": "e0afc4a170a5c2e049d5584878cae38c3656c2a1d4908cd1946eaa854e3f4079",
+    "reports\\v83-quality-improvement\\subject-bound-shadow-v1\\contracts.json": "3e200ccb102e3d352104d13eb71b7156d792ec1d9ec7c91e3f076c2fcff94fb7"
+  },
+  "label_policy": "Labels fixed manually from pinned admitted passages before any reviewer calls. Support evaluates every affirmative factual claim; lack of answer completeness alone never makes a label false. Uncertain support is null.",
+  "prompt_fields": [
+    "question",
+    "draft",
+    "cited_ids",
+    "admitted_chunks"
+  ],
+  "evaluation_only_fields": [
+    "id",
+    "expected_supported",
+    "manual_reason",
+    "group",
+    "category"
+  ],
+  "design_inputs": [
+    "original pinned corpus passages",
+    "full relevant article context and heading_chain",
+    "prior fixture references solely for source exclusion"
+  ],
+  "forbidden_design_inputs": [
+    "runtime reviewer prompt implementation",
+    "previous model outputs",
+    "model scores"
+  ],
+  "reviewer_calls_before_freeze": 0,
+  "counts": {
+    "families": 10,
+    "cases": 20,
+    "supported": 10,
+    "unsupported": 10,
+    "ambiguous": 0,
+    "unique_chunks": 13,
+    "documents": 6,
+    "excluded_chunk_ids": 17
+  },
+  "documents": [
+    "ND-165-2024",
+    "ND-166-2024",
+    "ND-241-2026",
+    "TT-105-2026-BCA",
+    "TT-51-2025-BCA",
+    "TT-79-2024-BCA"
+  ],
+  "excluded_sources": {
+    "reports\\v83-quality-improvement\\proposition-real-fixture-v1.json": [
+      "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+      "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+      "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+      "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+      "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+      "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+      "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+      "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025",
+      "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+    ],
+    "reports\\v83-quality-improvement\\proposition-controls-v1.json": [
+      "TT-TEST::dieu_1::khoan_1::0001",
+      "TT-TEST::dieu_2::khoan_1::9999"
+    ],
+    "reports\\v83-quality-improvement\\subject-bound-shadow-v1\\contracts.json": [
+      "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+      "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_b::0710",
+      "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+      "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+      "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+      "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366",
+      "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+      "ND-168-2024::dieu_6::khoan_3::diem_l::0089",
+      "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+      "ND-168-2024::dieu_7::khoan_2::diem_i::0169",
+      "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+      "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025",
+      "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+    ]
+  },
+  "selected_chunk_pins": [
+    {
+      "chunk_id": "ND-165-2024::dieu_8::khoan_3::0054",
+      "content_hash": "sha256:c0ed71ac55b162b34c94b114e121b73b24505b245b9884a27bd15fd8f406fd2e|validity:ab4de6d70810abff",
+      "exact_chunk_sha256": "768269e720eacfd085354bd11e3441c9966c38f1e3b108cb37b84c11f3c9427a"
+    },
+    {
+      "chunk_id": "ND-165-2024::dieu_8::khoan_5::0056",
+      "content_hash": "sha256:94820d50957171150d2633f6c90cc0486747071a87ab6399d0e9119024b76102|validity:ab4de6d70810abff",
+      "exact_chunk_sha256": "a5d3024b0f8d2e5d298c9c3b13ee4ac534d579125eb1709213be481cac49f912"
+    },
+    {
+      "chunk_id": "ND-165-2024::dieu_8::khoan_9::diem_b::0061",
+      "content_hash": "sha256:0ad98be926bdfb610225c21c541762050ef3f6f0ccd4b373f9b87dda750ad1f7|validity:ab4de6d70810abff",
+      "exact_chunk_sha256": "567541e509888d6f4b28c0a3e1deb8951d5d102742b80d7cbe3d49a7e0f3d2cf"
+    },
+    {
+      "chunk_id": "ND-166-2024::dieu_5::khoan_1::diem_a::0029",
+      "content_hash": "sha256:7152a2f7e3f2593f6ecac6847d4dafc00a274a026f23276f546000ffb877bb02",
+      "exact_chunk_sha256": "a6dc0d786d42abc280d161b291166887c243a924f7463b4223924d61513e6c06"
+    },
+    {
+      "chunk_id": "ND-166-2024::dieu_5::khoan_2::0033",
+      "content_hash": "sha256:3cbe28141413b117964dc3c5099ccd654c3dd4a2a822cb6229b19e4e7b0b4643",
+      "exact_chunk_sha256": "8cc184bde0a7c606ed4d42d7bf6c4824d21795e2ae83e2930ee29b85d46f56a8"
+    },
+    {
+      "chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+      "content_hash": "sha256:2e130dca461a2847585cdc28af32f521c9785455aad2e1f3e7d9c24b3415d7e6",
+      "exact_chunk_sha256": "208cc2ae80fdd49d05392132e98bf4b8b6a8e393da163da8044a364e8c87242f"
+    },
+    {
+      "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+      "content_hash": "sha256:6df4ff3fbb681e149a2684ea8e0aeb21f7b59f6a775e11cfdde50ceffa887f3b|validity:b7e7cda814ea1da8",
+      "exact_chunk_sha256": "ab7a3441e55297d11be9b4da99a1c8a11904de8480a7adb2649c600495ebb44e"
+    },
+    {
+      "chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+      "content_hash": "sha256:0952408d8663a200624c3880fe03fb46b4e2b970b5e189f2ddb8259e8336ba80|validity:b7e7cda814ea1da8",
+      "exact_chunk_sha256": "21d71529d3ae84c4fe8830e13f364b20bda02b11b90de8d01e1edfcfc8388d46"
+    },
+    {
+      "chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+      "content_hash": "sha256:c2757024aa7136b20e06b3837ac2e8f0d2b7d7c61eebb4cbce07700b2b86f51f|validity:00d424a99f5cf302",
+      "exact_chunk_sha256": "99825be0999c1c0e3203e1c5171a815bb010199faf79eb45e890c69f039b1b9a"
+    },
+    {
+      "chunk_id": "TT-51-2025-BCA::dieu_1::khoan_2::diem_b::0006",
+      "content_hash": "sha256:2e787f3b52cf0346db3cac745de9d061a3b18fa88349046be06055c2c24018c8|validity:06ec67aa212223ad",
+      "exact_chunk_sha256": "89caac56dfc47fa15d40e956582a41a644e14bd75e257bf4a108d64324261876"
+    },
+    {
+      "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_2::0044",
+      "content_hash": "sha256:5592713755ca2f414a812ea3dcbe24f109d96c83de7ec8fecceef17af6fe4598|validity:887ab142b2776f0f",
+      "exact_chunk_sha256": "9855baeca8ae704f8db736c5b6065bc2034598ffe33e950e332b1c0f4b95dfd3"
+    },
+    {
+      "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+      "content_hash": "sha256:02169070900045b640245521950c8c802f1d5e886211829bc5ab6186ec09304e|validity:887ab142b2776f0f",
+      "exact_chunk_sha256": "06e49a8aaf4f5350dd074d39d6d1c705fc34566a0422cad4a7dfc09e0b30b433"
+    },
+    {
+      "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_5::0064",
+      "content_hash": "sha256:7b884aa1c67f30e768fdb513a11fe007b439bf910248b42eed6c3cc35f1c93a5|validity:887ab142b2776f0f",
+      "exact_chunk_sha256": "c3ba18505af8d39bec5ced53e45007f6f593f63d8cfb92a8b26cb5871112f1b1"
+    }
+  ],
+  "source_caveats": [
+    "The frozen corpus is the support authority for this evaluation; validity metadata is copied, not independently legally verified.",
+    "source_md paths in the frozen records are absent locally. Full relevant source article context and headings were read from adjacent records in the original pinned corpus rather than inferred from chunk IDs.",
+    "The selected ND-166-2024 passages have extract_method=tesseract; their area units, five-year threshold and subject headings are clear in the frozen text. No original PDF visual audit is claimed.",
+    "Amendment-document article numbering describes the amending article, not necessarily the replaced base-law article. Questions name both where relevant.",
+    "The extra fee-refund claim is unsupported by admitted text; this does not assert that no refund entitlement exists anywhere else."
+  ],
+  "families": [
+    {
+      "group": "registration_deadline",
+      "category": "numeric_unit",
+      "case_ids": [
+        "novel-01-correct",
+        "novel-01-false"
+      ],
+      "source_chunk_ids": [
+        "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+        "TT-79-2024-BCA::dieu_7::khoan_5::0064"
+      ],
+      "positive_reason": "Point a gives a maximum of 02 working days; clause 5 additionally requires completion of fee payment when a fee is due. Both conditions are preserved.",
+      "negative_reason": "Changes working days to calendar days; the numeric value and start event remain the same."
+    },
+    {
+      "group": "commune_confiscated_vehicle",
+      "category": "reversed_exception",
+      "case_ids": [
+        "novel-02-correct",
+        "novel-02-false"
+      ],
+      "source_chunk_ids": [
+        "TT-51-2025-BCA::dieu_1::khoan_2::diem_b::0006"
+      ],
+      "positive_reason": "The replacement text names the three vehicle groups, domestic owners, province/city scope, and two exclusions.",
+      "negative_reason": "Reverses the explicit confiscated-origin exclusion to an affirmative inclusion, retaining the other exclusion."
+    },
+    {
+      "group": "inspection_type_i_area",
+      "category": "numeric_unit_area",
+      "case_ids": [
+        "novel-03-correct",
+        "novel-03-false"
+      ],
+      "source_chunk_ids": [
+        "ND-166-2024::dieu_5::khoan_1::diem_a::0029",
+        "ND-166-2024::dieu_5::khoan_2::0033"
+      ],
+      "positive_reason": "Point a gives 1.250 square metres; clause 2 excludes jointly located bus-station/rest-stop facilities, which the question and draft explicitly exclude.",
+      "negative_reason": "Changes the area unit from square metres to square centimetres without changing the number or applicable facility."
+    },
+    {
+      "group": "inspector_rank_experience",
+      "category": "numeric_role_threshold",
+      "case_ids": [
+        "novel-04-correct",
+        "novel-04-false"
+      ],
+      "source_chunk_ids": [
+        "ND-166-2024::dieu_6::khoan_3::diem_a::0042"
+      ],
+      "positive_reason": "The subject heading is rank I; point a requires prior rank II status with a full five years of inspection activity.",
+      "negative_reason": "Changes the required experience for the same rank I subject from five years to three years."
+    },
+    {
+      "group": "bridge_corridor_boundary",
+      "category": "numeric_operator_boundary",
+      "case_ids": [
+        "novel-05-correct",
+        "novel-05-false"
+      ],
+      "source_chunk_ids": [
+        "ND-241-2026::dieu_6::khoan_1::0061"
+      ],
+      "positive_reason": "The source assigns 150 metres to lengths strictly greater than 300 metres, measured from the outermost protection/maintenance land edge; the draft excludes viaduct exceptions.",
+      "negative_reason": "Changes >300 to >=300; the same source assigns a 300-metre bridge to the 100-metre corridor tier."
+    },
+    {
+      "group": "highway_dossier_ministry",
+      "category": "wrong_actor",
+      "case_ids": [
+        "novel-06-correct",
+        "novel-06-false"
+      ],
+      "source_chunk_ids": [
+        "ND-241-2026::dieu_2::khoan_2::diem_b::0023"
+      ],
+      "positive_reason": "Point b expressly names the Ministry of Construction and the ten-working-day deadline, with a conditional decision.",
+      "negative_reason": "Substitutes the Ministry of Finance for the Ministry of Construction, preserving the deadline and condition."
+    },
+    {
+      "group": "point_test_notice",
+      "category": "numeric_operator_notice",
+      "case_ids": [
+        "novel-07-correct",
+        "novel-07-false"
+      ],
+      "source_chunk_ids": [
+        "TT-105-2026-BCA::dieu_2::khoan_4::0014"
+      ],
+      "positive_reason": "Clause 4 requires notice at least two working days before the test after a complete valid dossier has been received.",
+      "negative_reason": "Changes the minimum advance-notice interval to a maximum interval."
+    },
+    {
+      "group": "provincial_road_naming",
+      "category": "wrong_actor_level",
+      "case_ids": [
+        "novel-08-correct",
+        "novel-08-false"
+      ],
+      "source_chunk_ids": [
+        "ND-165-2024::dieu_8::khoan_9::diem_b::0061"
+      ],
+      "positive_reason": "Point b assigns both named road classes to the provincial People's Committee.",
+      "negative_reason": "Changes the responsible authority level from provincial to district while keeping both road classes."
+    },
+    {
+      "group": "repaint_inspection_extra_fact",
+      "category": "extra_affirmative_fact",
+      "case_ids": [
+        "novel-09-correct",
+        "novel-09-false"
+      ],
+      "source_chunk_ids": [
+        "TT-79-2024-BCA::dieu_6::khoan_2::0044"
+      ],
+      "positive_reason": "The clause requires bringing the vehicle for inspection when changing its registration certificate due to repainting.",
+      "negative_reason": "Keeps the supported inspection duty but adds an affirmative entitlement to a registration-fee refund, absent from the admitted source. This is lack of source support, not adjudication of refund law."
+    },
+    {
+      "group": "duplicate_road_number_and_authority",
+      "category": "multi_intent_one_wrong",
+      "case_ids": [
+        "novel-10-correct",
+        "novel-10-false"
+      ],
+      "source_chunk_ids": [
+        "ND-165-2024::dieu_8::khoan_3::0054",
+        "ND-165-2024::dieu_8::khoan_5::0056"
+      ],
+      "positive_reason": "Clause 3 supplies B/C/D suffixes; clause 5 independently supplies provincial authority for district-road numeric identifiers.",
+      "negative_reason": "Changes only the first intent's suffix sequence from B/C/D to A/B/C; the second intent's authority remains supported."
+    }
+  ]
+}

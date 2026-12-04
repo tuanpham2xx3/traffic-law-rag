@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-SILkaonNHZ_urfcP4ZLFgQU",
+  "object": "chat.completion",
+  "created": 1793360467,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-question-005::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ quy định về việc sửa đổi, bổ sung quy định xuất trình bản sao hoặc bản sao điện tử hợp đồng thuê phương tiện khi phương tiện không thuộc quyền sở hữu, hoàn toàn không đề cập đến thời hạn của giấy phép liên vận hay số ngày tối đa cho mỗi lần đi lại.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có thông tin về việc đi lại nhiều lần hay thời gian tối đa không quá 30 ngày cho mỗi lần.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có thông tin về thời hạn 01 năm kể từ ngày cấp của giấy phép.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"amendment-question-005::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích quy định về quy chuẩn chiều cao xếp hàng hóa cho phép đối với xe tải thùng hở không mui, không liên quan đến giấy phép liên vận, thời hạn giấy phép hay số ngày mỗi lần đi lại.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến quy định đi lại nhiều lần và giới hạn không quá 30 ngày mỗi lần của giấy phép liên vận.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến thời hạn 01 năm của giấy phép liên vận.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4154,
+    "completion_tokens": 564,
+    "total_tokens": 4718,
+    "completion_tokens_details": {
+      "reasoning_tokens": 707
+    }
+  }
+}

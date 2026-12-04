@@ -1,0 +1,552 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "sample_is_acceptance": false,
+  "scope": "manual atomic ledger judge calibration, not extractor or complete legal-answer validation",
+  "jobs": 20,
+  "repeats_per_case": 1,
+  "valid_reviews": 20,
+  "expected_passed": 20,
+  "rows": [
+    {
+      "id": "control01a",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 511,
+        "output_tokens": 52,
+        "thought_tokens": 0,
+        "total_tokens": 848,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1986.976,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Đơn vị chỉ cho thuê khi người cho thuê có GPLX còn điểm, còn hiệu lực và phù hợp loại xe cho thuê."
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control01b",
+      "expected": "covered",
+      "usage": {
+        "input_tokens": 510,
+        "output_tokens": 39,
+        "thought_tokens": 0,
+        "total_tokens": 820,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 4037.09,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "bên thuê có GPLX còn điểm, còn hiệu lực và phù hợp loại xe được thuê"
+          }
+        ],
+        "complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control02a",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 487,
+        "output_tokens": 25,
+        "thought_tokens": 0,
+        "total_tokens": 652,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1276.586,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": ""
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control02b",
+      "expected": "covered",
+      "usage": {
+        "input_tokens": 487,
+        "output_tokens": 34,
+        "thought_tokens": 0,
+        "total_tokens": 694,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1767.804,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Người thuê phải có GPLX chưa hết điểm"
+          }
+        ],
+        "complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control03a",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 489,
+        "output_tokens": 41,
+        "thought_tokens": 0,
+        "total_tokens": 676,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1288.346,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Đơn vị được bố trí lái xe cho người thuê phương tiện tự lái."
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control03b",
+      "expected": "covered",
+      "usage": {
+        "input_tokens": 493,
+        "output_tokens": 44,
+        "thought_tokens": 0,
+        "total_tokens": 675,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1697.34,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Bên kinh doanh cho thuê tự lái bị cấm sắp xếp người lái xe cho khách thuê."
+          }
+        ],
+        "complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control04a",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 500,
+        "output_tokens": 25,
+        "thought_tokens": 0,
+        "total_tokens": 596,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1374.285,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": ""
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control04b",
+      "expected": "covered",
+      "usage": {
+        "input_tokens": 513,
+        "output_tokens": 52,
+        "thought_tokens": 0,
+        "total_tokens": 751,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1949.197,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Khi ký hợp đồng cho thuê tự lái với khách, đơn vị phải đính kèm bản sao phô tô GPLX của khách thuê."
+          }
+        ],
+        "complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control05a",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 561,
+        "output_tokens": 25,
+        "thought_tokens": 0,
+        "total_tokens": 665,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1352.141,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": ""
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control05b",
+      "expected": "covered",
+      "usage": {
+        "input_tokens": 555,
+        "output_tokens": 42,
+        "thought_tokens": 0,
+        "total_tokens": 804,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1549.041,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Người lái ô tô còn phải đáp ứng tiêu chuẩn sức khỏe được pháp luật quy định."
+          }
+        ],
+        "complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control06a",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 570,
+        "output_tokens": 49,
+        "thought_tokens": 0,
+        "total_tokens": 750,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1429.983,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Mọi người lái xe, bao gồm người lái xe gắn máy tại khoản 4, đều phải có GPLX."
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control06b",
+      "expected": "covered",
+      "usage": {
+        "input_tokens": 572,
+        "output_tokens": 50,
+        "thought_tokens": 0,
+        "total_tokens": 856,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2125.488,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Yêu cầu có GPLX có ngoại lệ dành cho người điều khiển xe gắn máy nêu ở khoản 4 của Điều này."
+          }
+        ],
+        "complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control07a",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 494,
+        "output_tokens": 40,
+        "thought_tokens": 0,
+        "total_tokens": 623,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1687.325,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Phải đủ 18 tuổi mới được điều khiển xe gắn máy."
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control07b",
+      "expected": "covered",
+      "usage": {
+        "input_tokens": 498,
+        "output_tokens": 43,
+        "thought_tokens": 0,
+        "total_tokens": 757,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1632.205,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Từ khi đủ mười sáu tuổi, một người được phép điều khiển xe gắn máy."
+          }
+        ],
+        "complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control08a",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 498,
+        "output_tokens": 40,
+        "thought_tokens": 0,
+        "total_tokens": 621,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1097.809,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Người đủ 16 tuổi trở lên được điều khiển xe ô tô."
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control08b",
+      "expected": "covered",
+      "usage": {
+        "input_tokens": 496,
+        "output_tokens": 37,
+        "thought_tokens": 0,
+        "total_tokens": 712,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2030.654,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Người từ đủ 16 tuổi được lái xe gắn máy."
+          }
+        ],
+        "complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control09a",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 552,
+        "output_tokens": 25,
+        "thought_tokens": 0,
+        "total_tokens": 1491,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 4020.912,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": ""
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control09b",
+      "expected": "covered",
+      "usage": {
+        "input_tokens": 565,
+        "output_tokens": 30,
+        "thought_tokens": 0,
+        "total_tokens": 751,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1709.877,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Lái xe bị phạt"
+          }
+        ],
+        "complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control10a",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 569,
+        "output_tokens": 46,
+        "thought_tokens": 0,
+        "total_tokens": 736,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1388.206,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Ngoại lệ áp dụng khi chở trẻ em dưới 16 tuổi không đội mũ bảo hiểm."
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "control10b",
+      "expected": "covered",
+      "usage": {
+        "input_tokens": 572,
+        "output_tokens": 48,
+        "thought_tokens": 0,
+        "total_tokens": 778,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1707.562,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Trường hợp chở trẻ chưa đủ sáu tuổi thuộc ngoại lệ của hành vi chở người không đội mũ bảo hiểm."
+          }
+        ],
+        "complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "empty_requirement_aspect_ids": [],
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    }
+  ]
+}

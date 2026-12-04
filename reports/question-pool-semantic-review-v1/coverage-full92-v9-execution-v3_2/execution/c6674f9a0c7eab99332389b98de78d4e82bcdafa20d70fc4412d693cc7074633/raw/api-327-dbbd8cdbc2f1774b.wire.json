@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-cU7kau78Mrqu2roPvfjL0Q8",
+  "object": "chat.completion",
+  "created": 1793347220,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_004dab8bed8a5145\",\n  \"source_hash\": \"afb48d7d70f68d9972d5888fa45cc91bc35de1d1fd65ed05293bb64f071e3619\",\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định về trách nhiệm, phương thức, thời hạn gửi thông báo kết quả trúng đấu giá của Bộ Công an và giá trị pháp lý thay thế hợp đồng của văn bản thông báo.\"\n    },\n    {\n      \"source_unit_id\": \"b2\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định về các thành phần nội dung bắt buộc phải có trong Thông báo kết quả trúng đấu giá.\"\n    }\n  ],\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Bộ Công an gửi văn bản điện tử Thông báo kết quả trúng đấu giá biển số xe vào địa chỉ thư điện tử và gửi tin nhắn thông báo tới số điện thoại đã đăng ký tại tài khoản truy cập cho người trúng đấu giá trong vòng 07 ngày làm việc sau khi phê duyệt kết quả trúng đấu giá.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"administrative\",\n      \"subject\": \"Bộ Công an\",\n      \"vehicle\": null,\n      \"action\": \"gửi văn bản điện tử Thông báo kết quả trúng đấu giá biển số xe vào địa chỉ thư điện tử và gửi tin nhắn thông báo tới số điện thoại đã đăng ký tại tài khoản truy cập cho người trúng đấu giá\",\n      \"conditions\": [\n        \"sau khi phê duyệt kết quả trúng đấu giá\"\n      ],\n      \"thresholds\": [\n        \"trong vòng 07 ngày làm việc\"\n      ],\n      \"exceptions\": [],\n      \"topic\": \"thời hạn và phương thức gửi thông báo kết quả trúng đấu giá biển số xe\"\n    },\n    {\n      \"id\": \"p2\",\n      \"fact\": \"Văn bản điện tử Thông báo kết quả trúng đấu giá biển số xe thay thế hợp đồng mua bán tài sản đấu giá hoặc hợp đồng bán tài sản nhà nước.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"validity\",\n      \"subject\": \"văn bản điện tử Thông báo kết quả trúng đấu giá biển số xe\",\n      \"vehicle\": null,\n      \"action\": \"thay thế hợp đồng mua bán tài sản đấu giá hoặc hợp đồng bán tài sản nhà nước\",\n      \"conditions\": [],\n      \"thresholds\": [],\n      \"exceptions\": [],\n      \"topic\": \"giá trị pháp lý của văn bản điện tử thông báo kết quả trúng đấu giá biển số xe\"\n    },\n    {\n      \"id\": \"p3\",\n      \"fact\": \"Nội dung Thông báo kết quả trúng đấu giá gồm: Biển số xe trúng đấu giá, tên, mã định danh của cá nhân, tổ chức (trường hợp tổ chức chưa được cấp mã định danh thì ghi mã số thuế hoặc số quyết định thành lập tổ chức), địa chỉ người trúng đấu giá, giá trúng đấu giá, số tiền phải nộp, số tài khoản chuyên thu do Bộ Công an mở tại ngân hàng, chi nhánh ngân hàng nước ngoài để nộp tiền trúng đấu giá, thời hạn nộp tiền trúng đấu giá, việc huỷ kết quả đấu giá nếu không nộp đủ số tiền trúng đấu giá theo quy định.\",\n      \"source_unit_id\": \"b2\",\n      \"road_domain\": true,\n      \"classification\": \"normative\",\n      \"subject\": \"Thông báo kết quả trúng đấu giá\",\n      \"vehicle\": null,\n      \"action\": \"gồm các nội dung theo luật định\",\n      \"conditions\": [\n        \"trường hợp tổ chức chưa được cấp mã định danh thì ghi mã số thuế hoặc số quyết định thành lập tổ chức\"\n      ],\n      \"thresholds\": [],\n      \"exceptions\": [],\n      \"topic\": \"nội dung thông báo kết quả trúng đấu giá biển số xe\"\n    }\n  ],\n  \"unresolved_scope\": [],\n  \"completeness_notes\": \"Trích xuất đầy đủ 2 target bodies (b1, b2) thuộc Điều 18 Nghị định số 156/2024/NĐ-CP; tách biệt rõ nghĩa vụ gửi thông báo, giá trị pháp lý thay thế hợp đồng và các nội dung bắt buộc của thông báo kết quả trúng đấu giá.\"\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6740,
+    "completion_tokens": 1090,
+    "total_tokens": 7830,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3383
+    }
+  }
+}

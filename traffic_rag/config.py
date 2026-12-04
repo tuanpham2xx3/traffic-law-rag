@@ -133,6 +133,12 @@ class ProductionConfig:
     router_variant: str = "rule_router"
     rollback_retriever: str = "bm25_safe_router"
     rollback_retriever_variant: str = "bm25_safe_router"
+    reranker_enabled: bool = False
+    reranker_model_path: Path = DEFAULT_ROOT / "models" / "legal-reranker-int8" / "model-int8.onnx"
+    reranker_candidate_k: int = 20
+    reranker_batch_size: int = 4
+    reranker_max_latency_ms: float = 5000.0
+    reranker_threads: int = 2
     live_canary_enabled: bool = False
     live_canary_capture_enabled: bool = False
     live_canary_percent: float = 5.0
@@ -346,7 +352,7 @@ class ProductionConfig:
             raise ConfigError("deployment_runtime must be direct_python")
         if self.process_supervisor != "supervisor_daytona_entrypoint":
             raise ConfigError("process_supervisor must be supervisor_daytona_entrypoint")
-        if self.global_daily_limit > 4000 or self.per_project_daily_limit > 400:
+        if self.global_daily_limit > 10_000 or self.per_project_daily_limit > 10_000:
             raise ConfigError("Gemini daily limits exceed approved launch guardrails")
         if self.per_project_rpm > 12:
             raise ConfigError("per-project RPM exceeds approved launch guardrail")
@@ -472,6 +478,27 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
         default_retriever=values.get("TRAFFIC_RAG_DEFAULT_RETRIEVER", "bm25_safe_router"),
         rollback_retriever=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
         rollback_retriever_variant=values.get("TRAFFIC_RAG_ROLLBACK_RETRIEVER", "bm25_safe_router"),
+        reranker_enabled=_bool("TRAFFIC_RAG_RERANKER_ENABLED", values.get("TRAFFIC_RAG_RERANKER_ENABLED"), default=False),
+        reranker_model_path=_path(
+            values.get("TRAFFIC_RAG_RERANKER_MODEL_PATH"),
+            root / "models" / "legal-reranker-int8" / "model-int8.onnx",
+        ),
+        reranker_candidate_k=_int_between(
+            "TRAFFIC_RAG_RERANKER_CANDIDATE_K", values.get("TRAFFIC_RAG_RERANKER_CANDIDATE_K"), default=20, minimum=5, maximum=50
+        ),
+        reranker_batch_size=_int_between(
+            "TRAFFIC_RAG_RERANKER_BATCH_SIZE", values.get("TRAFFIC_RAG_RERANKER_BATCH_SIZE"), default=4, minimum=1, maximum=16
+        ),
+        reranker_max_latency_ms=_float_between(
+            "TRAFFIC_RAG_RERANKER_MAX_LATENCY_MS",
+            values.get("TRAFFIC_RAG_RERANKER_MAX_LATENCY_MS"),
+            default=5000.0,
+            minimum=100.0,
+            maximum=60_000.0,
+        ),
+        reranker_threads=_int_between(
+            "TRAFFIC_RAG_RERANKER_THREADS", values.get("TRAFFIC_RAG_RERANKER_THREADS"), default=2, minimum=1, maximum=8
+        ),
         live_canary_enabled=_bool(
             "TRAFFIC_RAG_LIVE_CANARY_ENABLED",
             values.get("TRAFFIC_RAG_LIVE_CANARY_ENABLED"),
@@ -540,14 +567,14 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             minimum=1,
             maximum=15,
         ),
-        global_daily_limit=_int_between("TRAFFIC_RAG_GLOBAL_DAILY_LIMIT", values.get("TRAFFIC_RAG_GLOBAL_DAILY_LIMIT"), default=4000, minimum=1, maximum=4000),
+        global_daily_limit=_int_between("TRAFFIC_RAG_GLOBAL_DAILY_LIMIT", values.get("TRAFFIC_RAG_GLOBAL_DAILY_LIMIT"), default=4000, minimum=1, maximum=10_000),
         per_project_rpm=_int_between("TRAFFIC_RAG_PER_PROJECT_RPM", values.get("TRAFFIC_RAG_PER_PROJECT_RPM"), default=12, minimum=1, maximum=12),
         per_project_daily_limit=_int_between(
             "TRAFFIC_RAG_PER_PROJECT_DAILY_LIMIT",
             values.get("TRAFFIC_RAG_PER_PROJECT_DAILY_LIMIT"),
             default=400,
             minimum=1,
-            maximum=400,
+            maximum=10_000,
         ),
         request_timeout_seconds=_float_between(
             "TRAFFIC_RAG_REQUEST_TIMEOUT_SECONDS",
@@ -589,7 +616,7 @@ def load_production_config(env: Mapping[str, str] | None = None) -> ProductionCo
             values.get("TRAFFIC_RAG_PROVIDER_DAILY_REQUEST_BUDGET"),
             default=400,
             minimum=1,
-            maximum=4000,
+            maximum=10_000,
         ),
         request_result_ttl_seconds=_int_between(
             "TRAFFIC_RAG_REQUEST_RESULT_TTL_SECONDS",

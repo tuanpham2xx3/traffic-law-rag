@@ -18,6 +18,7 @@ ACTION_ANCHORS: dict[str, tuple[str, ...]] = {
     # leaf to reject itself as cross-action evidence.
     "missing_turn_signal_penalty": ("xi nhan", "tin hieu bao re", "khong co tin hieu bao re"),
     "no_driver_license": ("giay phep lai xe", "gplx", "bang lai"),
+    "expired_driver_license": ("het han", "het han su dung"),
     "speeding": ("toc do", "vuot toc", "qua toc"),
     "alcohol_violation": ("nong do con", "ruou", "bia"),
     "enter_expressway": ("cao toc",),
@@ -50,9 +51,14 @@ def verify_leaf_action_evidence(
     # reviewed profile citation proves its legal scope. Do not reject a valid
     # concise answer merely because it omits the action wording; only a known
     # sibling-action signal is unsafe.
+    compatible_intents = {
+        frozenset(("no_driver_license", "expired_driver_license")),
+    }
     conflicting_intents = [
         intent for intent, signals in ACTION_ANCHORS.items()
-        if intent != profile_intent and any(signal in folded_answer for signal in signals)
+        if intent != profile_intent
+        and frozenset((intent, profile_intent)) not in compatible_intents
+        and any(signal in folded_answer for signal in signals)
     ]
     if conflicting_intents:
         return {"passed": False, "verdict": "failed", "reason_code": "rf15_leaf_cross_action_answer"}

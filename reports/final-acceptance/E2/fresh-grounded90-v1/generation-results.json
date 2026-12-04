@@ -1,0 +1,1991 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "gqv2_ret_tt79_online_new_vehicle_registration",
+      "prompt_sha256": "3b4058c71f10d6a59116e8958af04b6e4a54678228aea902596b83812dc071d3",
+      "ok": true,
+      "response": {
+        "answer": "Căn cứ quy định về đăng ký xe:\n\n1. Về việc kiểm tra xe:\n- Chủ xe không phải đưa xe đến cơ quan đăng ký xe để kiểm tra khi làm thủ tục cấp mới chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến toàn trình.\n- Ngoại lệ: Trường hợp khi nhận kết quả, chủ xe không nộp giấy tờ theo quy định hoặc thông tin bản chà số máy, số khung cung cấp không đúng với thông tin đã kê khai thì chủ xe phải mang xe đến cơ quan đăng ký xe để kiểm tra và nhận kết quả.\n\n2. Điều kiện và yêu cầu cần đáp ứng:\n- Chủ xe phải sử dụng tài khoản định danh điện tử mức độ 2 để kê khai, nộp hồ sơ qua Cổng dịch vụ công hoặc Ứng dụng định danh quốc gia.\n- Khi nhận kết quả đăng ký xe, chủ xe phải nộp cho cơ quan đăng ký xe:\n  + Đối với xe sản xuất, lắp ráp: Phiếu kiểm tra chất lượng xuất xưởng có dán bản chà số máy, số khung của xe được đóng dấu giáp lai của cơ sở sản xuất xe (trường hợp không có bản giấy thì nộp bản in từ hệ thống cơ sở dữ liệu điện tử phiếu kiểm tra chất lượng xuất xưởng có dán bản chà số máy, số khung xe đóng dấu giáp lai của cơ sở sản xuất xe).\n  + Đối với xe nhập khẩu: Giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu hoặc thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu có dán bản chà số máy, số khung của xe được đóng dấu giáp lai của đơn vị nhập khẩu xe (trường hợp không có bản giấy thì nộp bản in từ hệ thống cơ sở dữ liệu điện tử tương ứng có dán bản chà số máy, số khung xe đóng dấu giáp lai của đơn vị nhập khẩu xe).",
+        "citations": [
+          "TT-79-2024-BCA::dieu_6::khoan_2::0044",
+          "TT-79-2024-BCA::dieu_6::khoan_3::0045",
+          "TT-79-2024-BCA::dieu_14::khoan_1::diem_d::0103"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 4859.954,
+      "usage": {
+        "input_tokens": 5477,
+        "output_tokens": 530,
+        "thought_tokens": 0,
+        "total_tokens": 7135,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_tt79_partial_online_plate_issue",
+      "prompt_sha256": "552dff5d1dc4eba475ad40566a254eb37defafead236874e67292b7c72f7cf00",
+      "ok": true,
+      "response": {
+        "answer": "Khi thực hiện đăng ký xe lần đầu bằng dịch vụ công trực tuyến một phần, biển số được cấp sau khi cán bộ đăng ký xe kiểm tra hồ sơ xe và thực tế xe bảo đảm hợp lệ. Việc cấp biển số được thực hiện theo quy định cụ thể như sau:\n\n- Cấp biển số mới đối với trường hợp chủ xe chưa được cấp biển số định danh hoặc đã có biển số định danh nhưng đang đăng ký cho xe khác.\n- Cấp biển số định danh đối với trường hợp chủ xe có biển số định danh đã được thu hồi từ ngày 15/8/2023.\n- Nếu hồ sơ xe hoặc xe không bảo đảm đúng quy định thì phải bổ sung, hoàn thiện hồ sơ theo hướng dẫn của cán bộ đăng ký xe.",
+        "citations": [
+          "TT-79-2024-BCA::dieu_14::khoan_2::diem_b::0106"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2759.37,
+      "usage": {
+        "input_tokens": 5163,
+        "output_tokens": 232,
+        "thought_tokens": 0,
+        "total_tokens": 5870,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_tt79_registration_recall_procedure",
+      "prompt_sha256": "146073996f84c2d3f104dd6c0e02a45ce18bb6fa4cf3a3e468a191d1d73021e7",
+      "ok": true,
+      "response": {
+        "answer": "Khi làm thủ tục thu hồi chứng nhận đăng ký xe, biển số xe, nơi kê khai và các bước thực hiện tiếp theo của chủ xe được quy định theo các trường hợp sau:\n\n1. **Trường hợp thực hiện bằng dịch vụ công trực tuyến toàn trình** (đối với xe cơ giới hết niên hạn sử dụng, hư hỏng không sử dụng được; xe bị thải bỏ, bị mất không tìm được và có đề nghị thu hồi):\n- **Nơi kê khai:** Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công.\n- **Bước tiếp theo:** Nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích.\n\n2. **Trường hợp thực hiện bằng dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp:**\n- **Nơi kê khai:** Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công (cung cấp mã hồ sơ đăng ký xe trực tuyến) hoặc kê khai trực tiếp tại cơ quan đăng ký xe (theo mẫu ĐKX11 khi làm thủ tục sang tên xe).\n- **Bước tiếp theo:** Nộp hồ sơ thu hồi theo quy định và nhận giấy hẹn trả kết quả chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe.",
+        "citations": [
+          "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+          "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+          "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3905.486,
+      "usage": {
+        "input_tokens": 5511,
+        "output_tokens": 437,
+        "thought_tokens": 0,
+        "total_tokens": 6876,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_tt65_scope_restore_points",
+      "prompt_sha256": "a617fd06c7b1effa2bb63778aad314c5dcee6eaaf2fcc74ecf1f24c3cbf85abd",
+      "ok": true,
+      "response": {
+        "answer": "Theo Thông tư 65/2024/TT-BCA, văn bản này quy định về việc kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ đối với người có giấy phép lái xe bị trừ hết điểm để được phục hồi điểm giấy phép lái xe. Người có giấy phép lái xe bị trừ hết điểm thuộc đối tượng áp dụng và là người được tham gia kỳ kiểm tra kiến thức này.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_1::0002",
+          "TT-65-2024-BCA::dieu_2::khoan_3::0006",
+          "TT-65-2024-BCA::dieu_3::0008",
+          "TT-65-2024-BCA::section_or_paragraph::0001"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3947.014,
+      "usage": {
+        "input_tokens": 4091,
+        "output_tokens": 229,
+        "thought_tokens": 0,
+        "total_tokens": 4934,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_tt65_motorbike_restore_points",
+      "prompt_sha256": "a42d370122f76f1efdb6f33c0aedfecf7d8cdb825532928c19b7dae97a359a56",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định pháp luật:\n\n1. **Nội dung cần đạt để phục hồi điểm:**\nNgười có giấy phép lái xe mô tô bị trừ hết điểm được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu.\n\n2. **Ngưỡng đạt lý thuyết đối với từng hạng:**\n- **Hạng A1:** Bài kiểm tra gồm 25 câu hỏi trắc nghiệm (thời gian làm bài 19 phút, mỗi câu 01 điểm, có 01 câu điểm liệt). Kết quả từ 21/25 điểm trở lên là đạt yêu cầu; trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.\n- **Hạng A, B1:** Bài kiểm tra gồm 25 câu hỏi trắc nghiệm (thời gian làm bài 19 phút, mỗi câu 01 điểm, có 01 câu điểm liệt). Kết quả từ 23/25 điểm trở lên là đạt yêu cầu; trường hợp đạt từ 23/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_b::0023",
+          "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0028"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3906.827,
+      "usage": {
+        "input_tokens": 4768,
+        "output_tokens": 400,
+        "thought_tokens": 0,
+        "total_tokens": 6013,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_tt65_car_restore_points",
+      "prompt_sha256": "349e3bd1b8e4d9b239fd59e7299f020d91551e1aebc72a209d480ef1a37e885a",
+      "ok": true,
+      "response": {
+        "answer": "Quy định về nội dung kiểm tra và các mốc điểm đạt yêu cầu để phục hồi điểm giấy phép lái xe (GPLX) ô tô như sau:\n\n1. Nội dung kiểm tra để phục hồi điểm:\n- Theo Thông tư số 65/2024/TT-BCA: Người có GPLX ô tô bị trừ hết điểm được phục hồi điểm khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung là kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng.\n- Theo quy định chuyển tiếp tại Thông tư số 105/2026/TT-BCA: Kể từ ngày Thông tư 105/2026/TT-BCA có hiệu lực thi hành, người có GPLX ô tô bị trừ hết điểm được phục hồi điểm khi có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu quy định tại các điểm c, d, đ và điểm e khoản 3 Điều 6 Thông tư số 65/2024/TT-BCA.\n\n2. Mốc đạt yêu cầu kiểm tra lý thuyết theo từng hạng GPLX ô tô:\n- Hạng B: Thời gian 20 phút, bài gồm 30 câu hỏi trắc nghiệm (có 01 câu điểm liệt). Đạt từ 27/30 điểm trở lên và không làm sai câu điểm liệt.\n- Hạng C1: Thời gian 22 phút, bài gồm 35 câu hỏi trắc nghiệm (có 01 câu điểm liệt). Đạt từ 32/35 điểm trở lên và không làm sai câu điểm liệt.\n- Hạng C: Thời gian 24 phút, bài gồm 40 câu hỏi trắc nghiệm (có 01 câu điểm liệt). Đạt từ 36/40 điểm trở lên và không làm sai câu điểm liệt.\n- Các hạng D1, D2, D, BE, C1E, CE, D1E, D2E, DE: Thời gian 26 phút, bài gồm 45 câu hỏi trắc nghiệm (có 01 câu điểm liệt). Đạt từ 41/45 điểm trở lên và không làm sai câu điểm liệt.\n\n3. Mốc đạt yêu cầu kiểm tra mô phỏng (theo Thông tư số 65/2024/TT-BCA):\n- Thời gian kiểm tra không quá 10 phút, gồm 10 câu hỏi mô phỏng các tình huống giao thông (mỗi câu từ 0 đến 5 điểm, tổng điểm tối đa là 50 điểm).\n- Kết quả đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+          "TT-105-2026-BCA::dieu_6::khoan_5::0030",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 6686.535,
+      "usage": {
+        "input_tokens": 4523,
+        "output_tokens": 839,
+        "thought_tokens": 0,
+        "total_tokens": 6223,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_nd168_alcohol_over_80",
+      "prompt_sha256": "37feb27882e7b0ba230b93275a934b9fd0217a32d342651675ddf72961667f72",
+      "ok": true,
+      "response": {
+        "answer": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn vượt quá 80 miligam/100 mililít máu hoặc vượt quá 0,4 miligam/1 lít khí thở bị phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_11::diem_a::0135"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2590.418,
+      "usage": {
+        "input_tokens": 5907,
+        "output_tokens": 169,
+        "thought_tokens": 0,
+        "total_tokens": 6456,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_nd168_refuse_alcohol_test",
+      "prompt_sha256": "32dafd90383a2556f51419dceb3c5c1853d2acde7077c55bb90a9624fcfb46eb",
+      "ok": true,
+      "response": {
+        "answer": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ bị phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_11::diem_b::0136"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2494.237,
+      "usage": {
+        "input_tokens": 5789,
+        "output_tokens": 140,
+        "thought_tokens": 0,
+        "total_tokens": 6296,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_nd168_speed_20_to_35",
+      "prompt_sha256": "fcd5ae21000b2d203d12faafe7b27389e33bc42a6a0c97cde9983d51b3709dab",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định tại Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô thực hiện hành vi điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2400.272,
+      "usage": {
+        "input_tokens": 5544,
+        "output_tokens": 144,
+        "thought_tokens": 0,
+        "total_tokens": 6035,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_tt47_motorbike_emission_over_5_years",
+      "prompt_sha256": "249a2e7bf5b3b1506c40fd2da26d0735ea5fbbfa30115dfe5521cca8475bcdae",
+      "ok": true,
+      "response": {
+        "answer": "Đối với xe mô tô, xe gắn máy có thời gian tính từ năm sản xuất trên 05 năm:\n\n- Nơi thực hiện: Chủ xe phải mang xe đến cơ sở đăng kiểm để kiểm định khí thải.\n- Giấy tờ xuất trình: Chủ xe xuất trình một trong các giấy tờ sau:\n  + Bản chính chứng nhận đăng ký xe;\n  + Bản sao có chứng thực hoặc bản sao điện tử được chứng thực từ bản chính chứng nhận đăng ký xe;\n  + Bản chính giấy hẹn cấp chứng nhận đăng ký xe.",
+        "citations": [
+          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_a::0226"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3221.733,
+      "usage": {
+        "input_tokens": 4323,
+        "output_tokens": 187,
+        "thought_tokens": 0,
+        "total_tokens": 4958,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_law_ttatgtdb_stop_vehicle_definition",
+      "prompt_sha256": "58e0afc0f8fbf201ed58929cc5c02d247e9cc08e6cecc7202e82681aaaa22e50",
+      "ok": true,
+      "response": {
+        "answer": "Theo Luật Trật tự, an toàn giao thông đường bộ, quy định về việc dừng xe như sau:\n\n1. **Định nghĩa dừng xe:**\n- Dừng xe là trạng thái đứng yên tạm thời của xe trong một khoảng thời gian cần thiết đủ để cho người lên xe, xuống xe, xếp dỡ hàng hóa, kiểm tra kỹ thuật xe hoặc hoạt động khác [LAW-TTATGTDB-2024-P1::dieu_18::khoan_1::0179].\n\n2. **Các quy định người điều khiển phương tiện phải tuân thủ khi dừng xe:**\n- **Vận hành xe và vị trí lái:** Khi dừng xe không được tắt máy và không được rời khỏi vị trí lái; trừ trường hợp rời khỏi vị trí lái để đóng, mở cửa xe, xếp dỡ hàng hóa, kiểm tra kỹ thuật xe nhưng phải sử dụng phanh đỗ xe hoặc thực hiện biện pháp an toàn khác [LAW-TTATGTDB-2024-P1::dieu_18::khoan_1::0179].\n- **Tín hiệu và an toàn chung:**\n  + Phải có tín hiệu báo cho người điều khiển phương tiện tham gia giao thông đường bộ khác biết khi ra, vào vị trí dừng xe [LAW-TTATGTDB-2024-P1::dieu_18::khoan_3::diem_a::0181].\n  + Không làm ảnh hưởng đến người đi bộ và các phương tiện tham gia giao thông đường bộ [LAW-TTATGTDB-2024-P1::dieu_18::khoan_3::diem_b::0182].\n- **Vị trí dừng xe trên đường bộ:** Chỉ được dừng xe ở nơi có lề đường rộng hoặc khu đất ở bên ngoài phần đường xe chạy; trường hợp lề đường hẹp hoặc không có lề đường thì chỉ được dừng xe sát mép đường phía bên phải theo chiều đi của mình [LAW-TTATGTDB-2024-P1::dieu_18::khoan_5::0197].\n- **Vị trí dừng xe trên đường phố:** Chỉ được dừng xe sát theo lề đường, vỉa hè phía bên phải theo chiều đi của mình; bánh xe gần nhất không được cách xa lề đường, vỉa hè quá 0,25 mét và không gây cản trở, nguy hiểm cho người và phương tiện tham gia giao thông đường bộ [LAW-TTATGTDB-2024-P1::dieu_18::khoan_6::0198].",
+        "citations": [
+          "LAW-TTATGTDB-2024-P1::dieu_18::khoan_1::0179",
+          "LAW-TTATGTDB-2024-P1::dieu_18::khoan_3::diem_a::0181",
+          "LAW-TTATGTDB-2024-P1::dieu_18::khoan_3::diem_b::0182",
+          "LAW-TTATGTDB-2024-P1::dieu_18::khoan_5::0197",
+          "LAW-TTATGTDB-2024-P1::dieu_18::khoan_6::0198"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 4241.183,
+      "usage": {
+        "input_tokens": 4374,
+        "output_tokens": 801,
+        "thought_tokens": 0,
+        "total_tokens": 5777,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_law_ttatgtdb_tunnel_stop",
+      "prompt_sha256": "f60b9f606bf452ad16f6e72250334912b05a33d4d7a11e161b997decb1f663bf",
+      "ok": true,
+      "response": {
+        "answer": "Khi gặp sự cố kỹ thuật hoặc bất khả kháng khác buộc phải dừng xe, đỗ xe trong hầm đường bộ, người lái xe (và người điều khiển xe máy chuyên dùng) phải thực hiện các quy định sau:\n\n1. Phải đưa xe vào vị trí dừng xe, đỗ xe khẩn cấp.\n2. Trường hợp xe không di chuyển được, phải:\n- Báo hiệu bằng đèn khẩn cấp;\n- Đặt biển hoặc đèn cảnh báo về phía sau xe với khoảng cách bảo đảm an toàn;\n- Nhanh chóng báo cho cơ quan Cảnh sát giao thông thực hiện nhiệm vụ bảo đảm trật tự, an toàn giao thông trên tuyến hoặc cơ quan quản lý hầm đường bộ.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_26::khoan_2::0015"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2345.319,
+      "usage": {
+        "input_tokens": 5595,
+        "output_tokens": 220,
+        "thought_tokens": 0,
+        "total_tokens": 6241,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_law_ttatgtdb_priority_vehicles",
+      "prompt_sha256": "2d0a908e1c401898155f977ba079847ed8e3d9962285523a3216752ba003ca78",
+      "ok": true,
+      "response": {
+        "answer": "Theo khoản 1 Điều 27 Luật Trật tự, an toàn giao thông đường bộ, xe ưu tiên gồm đầy đủ các loại sau đây:\n\n1. Xe chữa cháy của Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ và xe chữa cháy của các lực lượng khác được huy động đi làm nhiệm vụ chữa cháy;\n2. Xe của lực lượng quân sự, công an và kiểm sát đi làm nhiệm vụ khẩn cấp;\n3. Đoàn xe có xe Cảnh sát giao thông dẫn đường;\n4. Xe cứu thương đi làm nhiệm vụ cấp cứu;\n5. Xe hộ đê đi làm nhiệm vụ;\n6. Xe đi làm nhiệm vụ cứu nạn, cứu hộ, khắc phục sự cố thiên tai, dịch bệnh hoặc xe đi làm nhiệm vụ trong tình trạng khẩn cấp theo quy định của pháp luật;\n7. Đoàn xe tang.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_27::khoan_1::0018"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2635.799,
+      "usage": {
+        "input_tokens": 4005,
+        "output_tokens": 251,
+        "thought_tokens": 0,
+        "total_tokens": 4672,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_law_duongbo_road_components",
+      "prompt_sha256": "3fb769b2b9194bffa7c5f0d20847f18ddd25b315a05eb5c8f81c2fd79d0276f1",
+      "ok": true,
+      "response": {
+        "answer": "Theo Luật Đường bộ, đường bộ bao gồm:\n- Đường;\n- Cầu đường bộ;\n- Cống đường bộ;\n- Hầm đường bộ;\n- Bến phà đường bộ;\n- Cầu phao đường bộ;\n- Đường cứu nạn;\n- Các công trình phụ trợ gắn liền với đường bộ.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_2::khoan_2::0005"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2152.597,
+      "usage": {
+        "input_tokens": 3846,
+        "output_tokens": 130,
+        "thought_tokens": 0,
+        "total_tokens": 4232,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_law_duongbo_infrastructure_protection",
+      "prompt_sha256": "fae1086e676e2f3a0abf463a6500fafc6cf5f870d188362122bc86235c8c6a60",
+      "ok": true,
+      "response": {
+        "answer": "Khi phát hiện công trình đường bộ bị hư hỏng hoặc có nguy cơ mất an toàn, người quản lý, sử dụng đường bộ có các trách nhiệm sau:\n\n1. Quy định chung đối với đường bộ:\n- Phải xử lý, sửa chữa, khắc phục kịp thời khi phát hiện công trình bị hư hỏng, nguy cơ gây ra sự cố công trình, nguy cơ mất an toàn giao thông đường bộ thuộc phạm vi quản lý.\n- Trong phạm vi nhiệm vụ, quyền hạn: tiếp nhận, kiểm tra và khắc phục các yếu tố có nguy cơ mất an toàn đối với giao thông đường bộ; thông báo kết quả khắc phục cho cơ quan Cảnh sát giao thông, tổ chức, cá nhân đã kiến nghị; đồng thời chịu trách nhiệm nếu để xảy ra hậu quả do không xử lý, khắc phục các yếu tố gây mất an toàn giao thông đường bộ.\n\n2. Đối với đường cao tốc (khi phát hiện nguy cơ mất an toàn, nguy cơ xảy ra sự cố công trình ảnh hưởng đến an toàn cho người, phương tiện giao thông, tài sản khác):\n- Kịp thời dừng sử dụng đường cao tốc; trong thời hạn không quá 60 phút kể từ thời điểm dừng phải thông báo cho người có thẩm quyền về nguyên nhân phải tạm dừng và chịu trách nhiệm về quyết định của mình.\n- Thực hiện các biện pháp để bảo đảm an toàn cho người, phương tiện giao thông, tài sản khác; hạn chế và ngăn ngừa các nguy hiểm có thể xảy ra đối với công trình.\n- Bảo vệ hiện trường; tham gia cứu nạn, cứu hộ, giải quyết ùn tắc giao thông.\n- Thông báo cho Cảnh sát giao thông thực hiện nhiệm vụ bảo đảm trật tự, an toàn giao thông trên tuyến, cơ quan quản lý đường bộ, trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, chính quyền địa phương.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207",
+          "LAW-TTATGTDB-2024-P2::dieu_79::khoan_2::diem_a::0536",
+          "LAW-TTATGTDB-2024-P2::dieu_79::khoan_2::diem_b::0537",
+          "LAW-DUONGBO-2024::dieu_51::khoan_3::diem_a::0498",
+          "LAW-DUONGBO-2024::dieu_51::khoan_3::diem_b::0499",
+          "LAW-DUONGBO-2024::dieu_51::khoan_3::diem_c::0500",
+          "LAW-DUONGBO-2024::dieu_51::khoan_3::diem_d::0501"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 5103.299,
+      "usage": {
+        "input_tokens": 5355,
+        "output_tokens": 686,
+        "thought_tokens": 0,
+        "total_tokens": 7261,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_law_duongbo_maintenance_actions",
+      "prompt_sha256": "e3dfdb6bf9de9d494ddef8c75f4e29f908038090c59dbcec5c134f6d84b5bb5f",
+      "ok": true,
+      "response": {
+        "answer": "Theo khoản 1 Điều 35 Luật Đường bộ, bảo trì kết cấu hạ tầng đường bộ là tập hợp các công việc nhằm bảo đảm và duy trì hoạt động bình thường, an toàn của kết cấu hạ tầng đường bộ theo quy định của thiết kế trong quá trình vận hành, khai thác, sử dụng, bao gồm các nhóm công việc sau:\n- Bảo dưỡng kết cấu hạ tầng đường bộ;\n- Sửa chữa kết cấu hạ tầng đường bộ;\n- Kiểm tra, quan trắc, kiểm định chất lượng, đánh giá an toàn kết cấu hạ tầng đường bộ.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_35::khoan_1::diem_a::0369",
+          "LAW-DUONGBO-2024::dieu_35::khoan_1::diem_b::0370",
+          "LAW-DUONGBO-2024::dieu_35::khoan_1::diem_c::0371"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 1956.476,
+      "usage": {
+        "input_tokens": 982,
+        "output_tokens": 256,
+        "thought_tokens": 0,
+        "total_tokens": 1454,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_tt79_online_registration_no_vehicle_check",
+      "prompt_sha256": "4109a7f5c535567835e3671553a6208df6dec55dd9185a30f8bdfc5d67880c7d",
+      "ok": true,
+      "response": {
+        "answer": "Khi công dân Việt Nam làm thủ tục cấp mới chứng nhận đăng ký xe, biển số xe cho xe sản xuất, lắp ráp và xe nhập khẩu bằng dịch vụ công trực tuyến toàn trình, lúc nhận kết quả phải nộp cho cơ quan đăng ký xe các giấy tờ chất lượng sau:\n\n1. Loại giấy tờ phải nộp:\n- Đối với xe sản xuất lắp ráp: Phiếu kiểm tra chất lượng xuất xưởng có dán bản chà số máy, số khung của xe được đóng dấu giáp lai của cơ sở sản xuất xe.\n- Đối với xe nhập khẩu: Giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu hoặc Thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu có dán bản chà số máy, số khung của xe được đóng dấu giáp lai của đơn vị nhập khẩu xe.\n\n2. Xử lý khi không có bản giấy:\nChủ xe nộp bản in từ hệ thống cơ sở dữ liệu điện tử của các loại giấy tờ nêu trên, cụ thể:\n- Xe sản xuất lắp ráp: Bản in từ hệ thống cơ sở dữ liệu điện tử phiếu kiểm tra chất lượng xuất xưởng có dán bản chà số máy, số khung xe đóng dấu giáp lai của cơ sở sản xuất xe.\n- Xe nhập khẩu: Bản in từ hệ thống cơ sở dữ liệu điện tử chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường đối với xe nhập khẩu hoặc thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường đối với xe nhập khẩu có dán bản chà số máy, số khung xe đóng dấu giáp lai của đơn vị nhập khẩu xe.",
+        "citations": [
+          "TT-79-2024-BCA::dieu_6::khoan_3::0045",
+          "TT-79-2024-BCA::dieu_14::khoan_1::diem_d::0103"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3815.84,
+      "usage": {
+        "input_tokens": 5722,
+        "output_tokens": 462,
+        "thought_tokens": 0,
+        "total_tokens": 6852,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_tt65_motorbike_restore_points",
+      "prompt_sha256": "d9a4d72db0e39f88c1f0e723e2d46d722c44d6cba8be4f5b68e78a7d699b599c",
+      "ok": true,
+      "response": {
+        "answer": "Người có giấy phép lái xe hạng A1 bị trừ hết điểm trong trường hợp này chưa đủ điều kiện phục hồi điểm giấy phép lái xe.\n\nTheo quy định, đối với người có giấy phép lái xe hạng A1:\n- Bài kiểm tra lý thuyết gồm 25 câu hỏi trắc nghiệm, trong đó có 01 câu hỏi được tính là điểm liệt. Mặc dù kết quả đạt từ 21/25 điểm trở lên, nhưng nếu trả lời sai câu hỏi được tính là điểm liệt thì kết quả kiểm tra được tính là không đạt yêu cầu.\n- Người có giấy phép lái xe mô tô bị trừ hết điểm chỉ được phục hồi điểm khi có kết quả kiểm tra lý thuyết đạt yêu cầu.\n\nNgười có kết quả kiểm tra không đạt yêu cầu có thể đăng ký kiểm tra lại sau 07 ngày làm việc, kể từ ngày kết thúc đợt kiểm tra trước đó.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0028",
+          "TT-105-2026-BCA::dieu_1::khoan_4::0007"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3575.249,
+      "usage": {
+        "input_tokens": 4743,
+        "output_tokens": 325,
+        "thought_tokens": 0,
+        "total_tokens": 5817,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_tt65_car_restore_points",
+      "prompt_sha256": "48fb5c2f65affcf052ced6a7c39f812e4a9d58cdafa9664fabb43e0a3c426095",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định tại điểm b khoản 5 Điều 6 Thông tư số 65/2024/TT-BCA, đối với trường hợp người có giấy phép lái xe ô tô bị trừ hết điểm: người có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng có kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì **được bảo lưu kết quả kiểm tra lý thuyết kiến thức pháp luật trong thời gian 01 năm**, kể từ ngày kiểm tra có kết quả đạt yêu cầu.\n\n*Lưu ý theo quy định chuyển tiếp/sửa đổi tại Thông tư số 105/2026/TT-BCA:* Kiểm tra kiến thức pháp luật theo mô phỏng và quy định tại điểm b khoản 5 Điều 6 Thông tư số 65/2024/TT-BCA hết hiệu lực kể từ ngày Thông tư số 105/2026/TT-BCA có hiệu lực; khi đó người có giấy phép lái xe ô tô bị trừ hết điểm được phục hồi điểm khi có kết quả kiểm tra lý thuyết đạt yêu cầu theo quy định.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+          "TT-105-2026-BCA::dieu_6::khoan_2::0026",
+          "TT-105-2026-BCA::dieu_6::khoan_5::0030"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3172.155,
+      "usage": {
+        "input_tokens": 4634,
+        "output_tokens": 380,
+        "thought_tokens": 0,
+        "total_tokens": 5604,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_nd168_alcohol_over_80_penalty",
+      "prompt_sha256": "d3a68cd5c1406e1e8e3134c298336e3b4ea7d3340f57e228602868bbbe7b7c83",
+      "ok": true,
+      "response": {
+        "answer": "Không thể áp dụng mức phạt tại điểm a khoản 11 Điều 6 Nghị định 168/2024/NĐ-CP đối với trường hợp người lái xe có nồng độ cồn đúng bằng 80 mg/100 ml máu. Quy định này chỉ áp dụng đối với hành vi điều khiển xe trên đường mà trong máu có nồng độ cồn \"vượt quá 80 miligam/100 mililít máu\" (hoặc vượt quá 0,4 miligam/1 lít khí thở).",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_11::diem_a::0135"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2870.229,
+      "usage": {
+        "input_tokens": 629,
+        "output_tokens": 187,
+        "thought_tokens": 0,
+        "total_tokens": 1279,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_nd168_speed_20_to_35_penalty",
+      "prompt_sha256": "f4a2ae375b26b61c04909d860378ffdf92342e515b6ad4287c20fc6580544e82",
+      "ok": true,
+      "response": {
+        "answer": "Không. Theo quy định tại điểm a khoản 6 Điều 6 Nghị định 168/2024/NĐ-CP, khung xử phạt này chỉ áp dụng đối với hành vi điều khiển xe chạy quá tốc độ quy định \"trên 20 km/h đến 35 km/h\". Do đó, trường hợp chạy quá tốc độ đúng 20 km/h không thuộc phạm vi áp dụng của điểm a khoản 6 Điều 6.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2630.327,
+      "usage": {
+        "input_tokens": 587,
+        "output_tokens": 166,
+        "thought_tokens": 0,
+        "total_tokens": 1157,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_tt47_motorbike_emission_over_5_years",
+      "prompt_sha256": "0864548de1ee0d03952588119b3ead6a01acc0e5413c640935fc3e2c32031cd2",
+      "ok": true,
+      "response": {
+        "answer": "Khi chủ xe mô tô có thời gian tính từ năm sản xuất trên 05 năm nộp hồ sơ kiểm định khí thải qua hệ thống trực tuyến, cơ sở đăng kiểm có trách nhiệm:\n\n- Xác nhận lịch hẹn kiểm định khí thải;\n- Đồng thời thông báo với chủ xe về thời gian thực hiện kiểm định khí thải xe mô tô, xe gắn máy.",
+        "citations": [
+          "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0227"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2066.615,
+      "usage": {
+        "input_tokens": 4417,
+        "output_tokens": 149,
+        "thought_tokens": 0,
+        "total_tokens": 4857,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_law_ttatgtdb_stop_vehicle_definition",
+      "prompt_sha256": "a700ad9a9c9dae676431acdc377a913ebe69db3d704e3da1f6e0f345b7f9dd8b",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định pháp luật giao thông đường bộ:\n\n1. **Khái niệm dừng xe:**\nDừng xe là trạng thái đứng yên tạm thời của xe trong một khoảng thời gian cần thiết đủ để cho người lên xe, xuống xe, xếp dỡ hàng hóa, kiểm tra kỹ thuật xe hoặc hoạt động khác.\n\n2. **Quy định về việc tắt máy và rời khỏi vị trí lái khi dừng xe:**\n- Khi dừng xe, người điều khiển **không được tắt máy** và **không được rời khỏi vị trí lái**.\n- **Trường hợp ngoại lệ:** Chỉ được phép rời khỏi vị trí lái để đóng, mở cửa xe, xếp dỡ hàng hóa, kiểm tra kỹ thuật xe, nhưng bắt buộc phải sử dụng phanh đỗ xe hoặc thực hiện biện pháp an toàn khác.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P1::dieu_18::khoan_1::0179"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2576.068,
+      "usage": {
+        "input_tokens": 5179,
+        "output_tokens": 240,
+        "thought_tokens": 0,
+        "total_tokens": 5858,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_law_duongbo_road_components",
+      "prompt_sha256": "46b04827d9a0424b804e29b2887cc9ebf092a05f743ae2711e277d6b099669e8",
+      "ok": true,
+      "response": {
+        "answer": "Theo khoản 3 Điều 2 Luật Đường bộ 2024, công trình đường bộ bao gồm:\n- Đường bộ;\n- Công trình phục vụ công tác quản lý, vận hành, khai thác đường bộ;\n- Công trình thuộc hệ thống quản lý giao thông thông minh;\n- Nhà hạt quản lý đường bộ;\n- Kho chứa trang thiết bị, vật tư dự phòng trong lĩnh vực đường bộ;\n- Công trình kiểm soát tải trọng xe;\n- Trạm thu phí;\n- Các công trình khác của đường bộ.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_2::khoan_3::0006"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2635.014,
+      "usage": {
+        "input_tokens": 4150,
+        "output_tokens": 177,
+        "thought_tokens": 0,
+        "total_tokens": 4766,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_unanswerable_toll_fee_2026",
+      "prompt_sha256": "a81ac54c5b4412a25f6a5d8f47e57443057e63552f1cdabc5b795450e64e3d6c",
+      "ok": true,
+      "response": {
+        "answer": "Theo các tài liệu được cung cấp, Luật Đường bộ quy định phí sử dụng đường bộ thu qua đầu phương tiện đối với xe ô tô do Chính phủ quy định. Tuy nhiên, các văn bản hiện có không cung cấp biểu mức thu cụ thể của phí sử dụng đường bộ áp dụng cho xe con năm 2026.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_84::khoan_1::0743"
+        ],
+        "disposition": "partial"
+      },
+      "error_class": null,
+      "elapsed_ms": 3293.454,
+      "usage": {
+        "input_tokens": 5840,
+        "output_tokens": 131,
+        "thought_tokens": 0,
+        "total_tokens": 6642,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_unanswerable_vehicle_insurance",
+      "prompt_sha256": "069029e47781a31dd112521ad53e80634b1ed2c05651da98a1926860a6b0345f",
+      "ok": true,
+      "response": {
+        "answer": "Không thể xác định một mức phạt duy nhất nếu không nêu rõ loại phương tiện, vì mức phạt đối với hành vi không có chứng nhận bảo hiểm bắt buộc trách nhiệm dân sự được quy định khác nhau tùy theo từng loại phương tiện:\n\n- Phạt tiền từ 200.000 đồng đến 300.000 đồng đối với người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy không có chứng nhận bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới còn hiệu lực.\n- Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với người điều khiển xe ô tô, xe chở người bốn bánh có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ và các loại xe tương tự xe ô tô không có chứng nhận bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới còn hiệu lực.\n- Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với người điều khiển xe máy chuyên dùng không có chứng nhận bảo hiểm bắt buộc trách nhiệm dân sự theo quy định của pháp luật.",
+        "citations": [
+          "ND-168-2024::dieu_18::khoan_2::diem_b::0439",
+          "ND-168-2024::dieu_18::khoan_4::diem_c::0447",
+          "ND-168-2024::dieu_19::khoan_1::0465"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 4092.368,
+      "usage": {
+        "input_tokens": 6075,
+        "output_tokens": 390,
+        "thought_tokens": 0,
+        "total_tokens": 7231,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_unanswerable_foreign_license_conversion",
+      "prompt_sha256": "84cf2d2d230113c05a992a8eae69423f297d656dd28c099fd4570a3441326912",
+      "ok": true,
+      "response": {
+        "answer": "Theo các nguồn thông tin được cung cấp:\n- Người có giấy phép lái xe nước ngoài do cơ quan có thẩm quyền của nước ngoài cấp còn giá trị sử dụng thì thuộc trường hợp được đổi, cấp lại giấy phép lái xe tại Việt Nam.\n- Trường hợp người nước ngoài có thẻ thường trú hoặc thẻ tạm trú tại Việt Nam có giấy phép lái xe do Việt Nam hoặc quốc gia là thành viên của điều ước quốc tế mà Việt Nam là thành viên cấp còn giá trị sử dụng, nếu có nhu cầu thì được cấp giấy phép lái xe quốc tế.\n\nHiện tại, các tài liệu được cung cấp không chứa quy định chi tiết về thành phần hồ sơ, trình tự và các bước thủ tục cụ thể để đổi giấy phép lái xe của người nước ngoài sang giấy phép lái xe Việt Nam.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_62::khoan_2::diem_dd::0402",
+          "LAW-TTATGTDB-2024-P2::dieu_57::khoan_8::diem_d::0356"
+        ],
+        "disposition": "partial"
+      },
+      "error_class": null,
+      "elapsed_ms": 3621.104,
+      "usage": {
+        "input_tokens": 5154,
+        "output_tokens": 276,
+        "thought_tokens": 0,
+        "total_tokens": 6126,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_tt65_effective_from_2025",
+      "prompt_sha256": "a12d1ce833a5a8133d7c5954a71efd3617e5ebb0a4e8544dfb121420233e4746",
+      "ok": true,
+      "response": {
+        "answer": "Thông tư số 65/2024/TT-BCA có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_10::0051"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 1709.558,
+      "usage": {
+        "input_tokens": 3807,
+        "output_tokens": 96,
+        "thought_tokens": 0,
+        "total_tokens": 4101,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_tt79_effective_from_2025",
+      "prompt_sha256": "9a6d627047b43222b1ccc9dc20c69138925b8f996aad18cfb47005ddf515c9b0",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định tại khoản 1 Điều 38 Thông tư số 79/2024/TT-BCA, Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025.",
+        "citations": [
+          "TT-79-2024-BCA::dieu_38::khoan_1::0334"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2193.498,
+      "usage": {
+        "input_tokens": 4751,
+        "output_tokens": 98,
+        "thought_tokens": 0,
+        "total_tokens": 5066,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_tt79_repeals_tt24_with_exception",
+      "prompt_sha256": "db87254c7e4b98d073fc22dccd9572be026135441cb8da526ab4b9ad20e26510",
+      "ok": true,
+      "response": {
+        "answer": "Theo điểm a khoản 2 Điều 38 Thông tư 79/2024/TT-BCA, Thông tư 24/2023/TT-BCA bị bãi bỏ trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư 79/2024/TT-BCA về xe máy chuyên dùng:\n\n1. Giấy chứng nhận đăng ký xe máy chuyên dùng và biển số xe máy chuyên dùng do ngành Giao thông vận tải cấp trước ngày 01/01/2025 tiếp tục được sử dụng đến hết ngày 31/12/2026. Từ ngày 01/01/2027, phải sử dụng chứng nhận đăng ký xe, biển số xe theo quy định của Thông tư 79/2024/TT-BCA.\n\n2. Khi làm thủ tục đăng ký sang tên xe, đổi, cấp lại, hoặc thu hồi chứng nhận đăng ký, biển số xe máy chuyên dùng đã được ngành Giao thông vận tải đăng ký trước ngày 01/01/2025, cơ quan đăng ký xe căn cứ vào hồ sơ đăng ký xe hợp lệ do ngành Giao thông vận tải bàn giao để thực hiện thủ tục theo quy định.",
+        "citations": [
+          "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0335",
+          "TT-79-2024-BCA::dieu_39::khoan_7::0344"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3266.218,
+      "usage": {
+        "input_tokens": 4562,
+        "output_tokens": 376,
+        "thought_tokens": 0,
+        "total_tokens": 5711,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_tt47_replaces_tt16_from_2025",
+      "prompt_sha256": "08ccf16682e149212a54121b34b4ddf3bf58400e02ecbba4cd44e272bf23e881",
+      "ok": true,
+      "response": {
+        "answer": "Thông tư 47/2024/TT-BGTVT có hiệu lực thi hành và thay thế các quy định tại Thông tư số 85/2014/TT-BGTVT ngày 31 tháng 12 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về cải tạo phương tiện cơ giới giao thông đường bộ kể từ ngày 01 tháng 01 năm 2025.",
+        "citations": [
+          "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_dd::0268"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3010.111,
+      "usage": {
+        "input_tokens": 5259,
+        "output_tokens": 164,
+        "thought_tokens": 0,
+        "total_tokens": 5755,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_tt79_old_machine_registration_until_2026",
+      "prompt_sha256": "c55b6da7f9504ea6a2cd77a1889b8c93e30200824221950992160edcd99904e3",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định, giấy chứng nhận đăng ký xe máy chuyên dùng và biển số xe máy chuyên dùng đã được ngành Giao thông vận tải cấp trước ngày 01/01/2025 có lộ trình và cách xử lý như sau:\n\n1. **Thời hạn sử dụng:** Tiếp tục được sử dụng đến hết ngày 31/12/2026.\n2. **Từ ngày 01/01/2027:** Phải sử dụng chứng nhận đăng ký xe, biển số xe theo quy định tại Thông tư 79/2024/TT-BCA.\n\n*Lưu ý:* Khi làm thủ tục đăng ký sang tên xe, đổi, cấp lại, thu hồi chứng nhận đăng ký và biển số xe máy chuyên dùng đã được ngành Giao thông vận tải đăng ký trước ngày 01/01/2025, cơ quan đăng ký xe sẽ căn cứ hồ sơ đăng ký xe hợp lệ do ngành Giao thông vận tải bàn giao để giải quyết thủ tục.",
+        "citations": [
+          "TT-79-2024-BCA::dieu_39::khoan_7::0344"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2579.984,
+      "usage": {
+        "input_tokens": 4566,
+        "output_tokens": 284,
+        "thought_tokens": 0,
+        "total_tokens": 5350,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_tt79_old_registration_forms_until_2025",
+      "prompt_sha256": "77916c83427ca94daf6e8895e701fcf5b96359a478b316e6cdd86240724fd649",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định chuyển tiếp của Luật Trật tự, an toàn giao thông đường bộ 2024, chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường được cấp trước ngày Luật này có hiệu lực thi hành thì có giá trị sử dụng đến hết thời hạn ghi trên giấy chứng nhận đó.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_6::0650"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 1978.086,
+      "usage": {
+        "input_tokens": 4030,
+        "output_tokens": 111,
+        "thought_tokens": 0,
+        "total_tokens": 4327,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_driver_license_expired_not_effective",
+      "prompt_sha256": "bc1802e04ca244b0943746a82082fffe4841d9590246d8628f9ca5c5b017a368",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định chuyển tiếp của Luật Trật tự, an toàn giao thông đường bộ 2024, giấy phép lái xe hạng A3 được cấp trước ngày Luật này có hiệu lực thi hành (và tiếp tục sử dụng theo thời hạn ghi trên giấy phép lái xe), nếu chưa thực hiện đổi hoặc cấp lại thì được tiếp tục điều khiển các loại xe sau:\n\n1. Xe mô tô ba bánh;\n2. Các loại xe quy định cho giấy phép lái xe hạng A1 (bao gồm: xe mô tô hai bánh có dung tích xi-lanh từ 50 cm³ đến dưới 175 cm³ hoặc có công suất động cơ điện từ 04 kW đến dưới 14 kW);\n3. Các xe tương tự.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_1::0623",
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_2::diem_a::0624",
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_2::diem_c::0626"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3515.775,
+      "usage": {
+        "input_tokens": 4027,
+        "output_tokens": 304,
+        "thought_tokens": 0,
+        "total_tokens": 4971,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_vehicle_registration_expired_exchange",
+      "prompt_sha256": "28626e8742e391446d10ec6cecac17f60d3d4554197b7b25239e092fbc05873f",
+      "ok": true,
+      "response": {
+        "answer": "Khi xe hết niên hạn sử dụng, hư hỏng không sử dụng được hoặc chuyển quyền sở hữu xe, việc giữ và xử lý số biển số định danh được quy định như sau:\n\n1. **Thời hạn giữ số biển số định danh:**\nBiển số định danh của chủ xe được cơ quan đăng ký xe thu hồi và giữ lại cho chủ xe trong thời hạn 05 năm để cấp lại khi chủ xe đăng ký cho xe khác thuộc quyền sở hữu của mình (ngoại trừ trường hợp chuyển nhượng, trao đổi, tặng cho, để thừa kế xe gắn với biển số xe trúng đấu giá).\n\n2. **Xử lý khi quá thời hạn:**\nQuá thời hạn 05 năm kể từ ngày thu hồi, nếu chủ xe chưa đăng ký cho xe khác thuộc quyền sở hữu thì số biển số định danh đó sẽ được chuyển vào kho biển số xe để đăng ký, cấp cho tổ chức, cá nhân khác theo quy định.",
+        "citations": [
+          "TT-79-2024-BCA::dieu_3::khoan_3::diem_d::0015"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2495.112,
+      "usage": {
+        "input_tokens": 5634,
+        "output_tokens": 273,
+        "thought_tokens": 0,
+        "total_tokens": 6370,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_license_points_restore_motorbike",
+      "prompt_sha256": "3a5f2f3de96232261af363d743ad3d37dea3170eca953abe83b4436e04a30e48",
+      "ok": true,
+      "response": {
+        "answer": "Sự khác biệt giữa bài kiểm tra lý thuyết kiến thức pháp luật để phục hồi điểm giấy phép lái xe (GPLX) hạng A1 và hạng D1 như sau:\n\n1. Về thời gian làm bài:\n- GPLX hạng A1: 19 phút.\n- GPLX hạng D1: 26 phút.\n\n2. Về số câu hỏi và kết cấu đề:\n- GPLX hạng A1: Gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, trong đó có 01 câu hỏi điểm liệt).\n- GPLX hạng D1: Gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, trong đó có 01 câu hỏi điểm liệt).\n\n3. Về ngưỡng đạt yêu cầu:\n- GPLX hạng A1: Đạt từ 21/25 điểm trở lên và không trả lời sai câu hỏi điểm liệt (nếu từ 21/25 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt).\n- GPLX hạng D1: Đạt từ 41/45 điểm trở lên và không trả lời sai câu hỏi điểm liệt (nếu từ 41/45 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt).",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3242.784,
+      "usage": {
+        "input_tokens": 4941,
+        "output_tokens": 389,
+        "thought_tokens": 0,
+        "total_tokens": 5962,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_license_points_restore_car",
+      "prompt_sha256": "411295c6388a848d1c081f7cca9aa0d2e8664fdc5eabed73667ec2badafef8d1",
+      "ok": true,
+      "response": {
+        "answer": "Cả hai người đều không đạt yêu cầu trong bài kiểm tra lý thuyết phục hồi điểm, cụ thể:\n\n- Đối với người có giấy phép lái xe hạng C1: Quy định yêu cầu kết quả đạt từ 32/35 điểm trở lên là đạt, nhưng trường hợp kết quả từ 32/35 điểm trở lên mà trả lời sai vào câu hỏi điểm liệt thì không đạt yêu cầu. Do đó, người này không đạt yêu cầu.\n- Đối với người có giấy phép lái xe hạng C: Quy định yêu cầu kết quả phải đạt từ 36/40 điểm trở lên (và không sai câu điểm liệt) mới đạt yêu cầu. Do đó, người đạt 35/40 điểm không đủ điểm và không đạt yêu cầu.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2381.809,
+      "usage": {
+        "input_tokens": 4983,
+        "output_tokens": 263,
+        "thought_tokens": 0,
+        "total_tokens": 5687,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_license_points_auto_restore_12_months",
+      "prompt_sha256": "e1677a4516b40a2285c25dff819e5ff52d4d72a260aa41d3f785ffd01f9fd18a",
+      "ok": true,
+      "response": {
+        "answer": "Các tài liệu được cung cấp không có quy định về việc xử lý điểm đối với trường hợp giấy phép lái xe chưa bị trừ hết điểm và trong 12 tháng không bị trừ thêm điểm (nguồn trích dẫn chỉ quy định về việc kiểm tra kiến thức pháp luật để phục hồi điểm đối với trường hợp người có giấy phép lái xe đã bị trừ hết điểm).",
+        "citations": [],
+        "disposition": "unsupported_source"
+      },
+      "error_class": null,
+      "elapsed_ms": 3316.913,
+      "usage": {
+        "input_tokens": 4858,
+        "output_tokens": 107,
+        "thought_tokens": 0,
+        "total_tokens": 5525,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_online_new_vehicle_registration_conditions",
+      "prompt_sha256": "51f1649426b22136d989244831a34c2915b62875f4c3e7e7faa6ac3c8f5113fa",
+      "ok": true,
+      "response": {
+        "answer": "Theo các quy định tại Thông tư 79/2024/TT-BCA, các căn cứ và giấy tờ liên quan đến nguồn gốc xe, quyền sở hữu và nghĩa vụ tài chính khi đăng ký xe gồm có:\n\n1. **Về nguồn gốc xe:**\n- Xe cơ giới, xe máy chuyên dùng phải có nguồn gốc hợp pháp (Điều 3, Khoản 1).\n- Trong hồ sơ cấp mới chứng nhận đăng ký xe, biển số xe phải có chứng nhận nguồn gốc xe (Điều 8, Khoản 3).\n- Trường hợp xe chưa rõ nguồn gốc hoặc không có hồ sơ gốc hợp lệ thì không tiếp nhận giải quyết đăng ký xe (Điều 33, Khoản 7, Điểm a).\n\n2. **Về quyền sở hữu:**\n- Phải có giấy tờ chứng minh quyền sở hữu xe hợp pháp (trường hợp không có giấy tờ chứng minh quyền sở hữu hợp pháp thì không tiếp nhận giải quyết đăng ký xe) (Điều 33, Khoản 7, Điểm a).\n- Đối với xe nhận chuyển quyền sở hữu của tổ chức, cá nhân khác thì hồ sơ phải có chứng từ chuyển quyền sở hữu xe (Điều 28, Khoản 3, Điểm b).\n\n3. **Về nghĩa vụ tài chính:**\n- Trong hồ sơ cấp mới chứng nhận đăng ký xe, biển số xe phải có chứng từ hoàn thành nghĩa vụ tài chính (Điều 8, Khoản 5).",
+        "citations": [
+          "TT-79-2024-BCA::dieu_3::khoan_1::0010",
+          "TT-79-2024-BCA::dieu_8::khoan_3::0068",
+          "TT-79-2024-BCA::dieu_8::khoan_5::0070",
+          "TT-79-2024-BCA::dieu_28::khoan_3::diem_b::0203",
+          "TT-79-2024-BCA::dieu_33::khoan_7::diem_a::0252"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 5610.538,
+      "usage": {
+        "input_tokens": 4888,
+        "output_tokens": 524,
+        "thought_tokens": 0,
+        "total_tokens": 6500,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_vehicle_registration_expired_exchange",
+      "prompt_sha256": "77dbfc344109112f2cc22207bee0652a2ca1666e780067b03f0e15c65da74381",
+      "ok": true,
+      "response": {
+        "answer": "Có. Việc cấp lại chứng nhận đăng ký xe và cấp lại biển số xe đều áp dụng chung thời hạn xác minh và cấp lại như sau:\n- Phải tiến hành xác minh trong thời hạn 30 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ.\n- Sau khi xác minh, nếu đủ điều kiện thì cấp lại trong thời hạn 02 ngày làm việc.",
+        "citations": [
+          "TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0054",
+          "TT-79-2024-BCA::dieu_7::khoan_2::diem_c::0057"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3271.276,
+      "usage": {
+        "input_tokens": 4771,
+        "output_tokens": 180,
+        "thought_tokens": 0,
+        "total_tokens": 5541,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_motorbike_emission_over_5_years",
+      "prompt_sha256": "79f26e7bc37a43ebb8c54ba990abecb7befd7096afed6283d32fe9597c326dbb",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định của pháp luật:\n\n1. **Phạm vi kiểm định đối với xe mô tô, xe gắn máy:**\nPháp luật quy định việc kiểm định đối với xe mô tô, xe gắn máy chỉ thực hiện kiểm định khí thải theo quy định của pháp luật về bảo vệ môi trường tại các cơ sở kiểm định khí thải đáp ứng quy chuẩn kỹ thuật quốc gia (không thực hiện kiểm định toàn bộ an toàn kỹ thuật như ô tô).\n\n2. **Hình thức cấp chứng nhận kiểm định khí thải:**\nChứng nhận kiểm định khí thải cấp cho xe mô tô, xe gắn máy được cấp dưới dạng **bản điện tử** và được tích hợp dữ liệu với tài khoản định danh điện tử của chủ xe, bao gồm:\n- Chứng nhận kiểm định khí thải xe mô tô, xe gắn máy lần đầu (theo mẫu số 04 Phụ lục XX ban hành kèm theo Thông tư 47/2024/TT-BGTVT);\n- Chứng nhận kiểm định khí thải xe mô tô, xe gắn máy định kỳ (theo mẫu số 05 Phụ lục XX ban hành kèm theo Thông tư 47/2024/TT-BGTVT).",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_42::khoan_2::0191",
+          "TT-47-2024-BGTVT::dieu_27::khoan_3::diem_a::0228",
+          "TT-47-2024-BGTVT::dieu_27::khoan_3::diem_b::0229"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3294.947,
+      "usage": {
+        "input_tokens": 4151,
+        "output_tokens": 401,
+        "thought_tokens": 0,
+        "total_tokens": 4993,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_road_damage_and_maintenance_actions",
+      "prompt_sha256": "5d6c5094a6f1ead9e49ae0c7faa41a03adeebf49a8c918cf0dcce8d0f50c8a79",
+      "ok": true,
+      "response": {
+        "answer": "Theo Luật Đường bộ 2024, trách nhiệm khi phát hiện công trình đường bộ hư hỏng hoặc hành lang an toàn đường bộ bị lấn chiếm được phân biệt như sau:\n\n1. Trách nhiệm của tổ chức, cá nhân phát hiện:\n- Kịp thời thông báo cho Ủy ban nhân dân cấp xã, cơ quan quản lý đường bộ hoặc cơ quan công an nơi gần nhất để xử lý.\n- Trong trường hợp cần thiết, có biện pháp báo hiệu ngay cho người tham gia giao thông đường bộ biết.\n\n2. Trách nhiệm của người quản lý, sử dụng đường bộ (thuộc phạm vi quản lý):\n- Khi phát hiện công trình bị hư hỏng (hoặc có nguy cơ gây ra sự cố công trình, nguy cơ mất an toàn giao thông đường bộ): Có trách nhiệm phải xử lý, sửa chữa, khắc phục kịp thời.\n- Khi phát hiện hành lang an toàn đường bộ bị lấn, chiếm, sử dụng trái phép: Có trách nhiệm báo cáo và yêu cầu Ủy ban nhân dân cấp xã nơi có hành lang an toàn đường bộ bị vi phạm để xử lý; đồng thời công khai mốc lộ giới và thực hiện các công việc khác về quản lý, bảo vệ hành lang an toàn đường bộ theo quy định pháp luật.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207",
+          "LAW-DUONGBO-2024::dieu_21::khoan_4::0208"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3767.096,
+      "usage": {
+        "input_tokens": 5113,
+        "output_tokens": 370,
+        "thought_tokens": 0,
+        "total_tokens": 6201,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_tt79_transition_special_machinery_registration",
+      "prompt_sha256": "dad6cd0195921a3c33c0613f06b3e7322f510578d8468b846457c4bccf69a0c8",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định chuyển tiếp tại Điều 89 Luật Trật tự, an toàn giao thông đường bộ 2024, hai trường hợp này được xử lý như sau:\n\n1. Đối với chứng nhận đăng ký xe, biển số xe máy chuyên dùng:\n- Chứng nhận đăng ký xe, biển số xe máy chuyên dùng cấp trước ngày Luật này có hiệu lực thi hành vẫn có giá trị sử dụng.\n\n2. Đối với việc đấu giá biển số xe ô tô thực hiện trước ngày Luật này có hiệu lực thi hành:\n- Trường hợp đến ngày Luật có hiệu lực thi hành đã được cấp văn bản xác nhận biển số xe ô tô trúng đấu giá: Tiếp tục thực hiện theo Nghị quyết số 73/2022/QH15 của Quốc hội về thí điểm đấu giá biển số xe ô tô.\n- Trường hợp chưa được cấp xác nhận biển số xe ô tô trúng đấu giá: Tiếp tục thực hiện theo Nghị quyết số 73/2022/QH15 của Quốc hội về thí điểm đấu giá biển số xe ô tô và quy định tại điểm d khoản 1 Điều 38 của Luật Trật tự, an toàn giao thông đường bộ 2024.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_5::0649",
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_7::0651"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3836.816,
+      "usage": {
+        "input_tokens": 4364,
+        "output_tokens": 357,
+        "thought_tokens": 0,
+        "total_tokens": 5429,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_001_rental_driver_license",
+      "prompt_sha256": "3c7aa94f6e1a10fe7ff17b58251cdebbb5f876dd8cd13cfc01846bb8ee288c02",
+      "ok": true,
+      "response": {
+        "answer": "Các tài liệu được cung cấp không có thông tin quy định về điều kiện của giấy phép lái xe đối với người thuê để đơn vị cho thuê xe tự lái được phép giao xe.",
+        "citations": [],
+        "disposition": "unsupported_source"
+      },
+      "error_class": null,
+      "elapsed_ms": 3811.029,
+      "usage": {
+        "input_tokens": 6812,
+        "output_tokens": 69,
+        "thought_tokens": 0,
+        "total_tokens": 7921,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_002_mortgaged_vehicle_registration_copy",
+      "prompt_sha256": "f47ae765cae05c5cb7bb615af3bc1dad3d24c9f3017caab8304b620c3c578fc8",
+      "ok": true,
+      "response": {
+        "answer": "Trong trường hợp xe đang được thế chấp tại tổ chức tín dụng hoặc chi nhánh ngân hàng nước ngoài, người điều khiển phương tiện được phép mang bản sao Chứng nhận đăng ký xe thay cho bản gốc khi tham gia giao thông đường bộ.\n\nTuy nhiên, bản sao này phải đáp ứng và kèm theo các điều kiện sau:\n- Là bản sao Chứng nhận đăng ký xe có chứng thực.\n- Kèm theo bản gốc giấy tờ xác nhận (hoặc bản gốc Giấy biên nhận đối với người điều khiển xe máy chuyên dùng) của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài và giấy tờ xác nhận/giấy biên nhận này phải còn hiệu lực.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_2::diem_a::0317"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2713.417,
+      "usage": {
+        "input_tokens": 6542,
+        "output_tokens": 250,
+        "thought_tokens": 0,
+        "total_tokens": 7209,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_003_old_license_continues",
+      "prompt_sha256": "2c4b337cc19efa09edff77e8fb334db82e9c481b73e6c86465179aa6bfb07c5c",
+      "ok": true,
+      "response": {
+        "answer": "Không bắt buộc phải đổi ngay. Giấy phép lái xe được cấp trước ngày Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực thi hành được tiếp tục sử dụng theo thời hạn ghi trên giấy phép lái xe. Việc đổi, cấp lại chỉ thực hiện khi người có giấy phép lái xe có nhu cầu.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_1::0623"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2082.127,
+      "usage": {
+        "input_tokens": 4301,
+        "output_tokens": 133,
+        "thought_tokens": 0,
+        "total_tokens": 4721,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_004_tt79_repeals_tt28_article2",
+      "prompt_sha256": "a4ec6e6c15d5f4aad2609cec120423a9af96eb3a3958a1caada972fa17d72611",
+      "ok": true,
+      "response": {
+        "answer": "Có. Theo quy định, Thông tư số 79/2024/TT-BCA bãi bỏ Điều 2 Thông tư số 28/2024/TT-BCA ngày 29 tháng 6 năm 2024 của Bộ trưởng Bộ Công an (về việc sửa đổi, bổ sung một số điều của Thông tư số 32/2023/TT-BCA và Thông tư số 24/2023/TT-BCA).",
+        "citations": [
+          "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3417.262,
+      "usage": {
+        "input_tokens": 4098,
+        "output_tokens": 160,
+        "thought_tokens": 0,
+        "total_tokens": 4713,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_005_old_a1_exchange",
+      "prompt_sha256": "9aaa212af9c0cb8377eee12e65fcb5cc16e6940808580e8401cfd41a3db8dda1",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định, người có giấy phép lái xe hạng A1 được cấp trước ngày Luật có hiệu lực thi hành khi có nhu cầu đổi, cấp lại sẽ thực hiện như sau:\n\n- Được đổi, cấp lại sang giấy phép lái xe hạng A.\n- Điều kiện hạn chế kèm theo: Chỉ được điều khiển xe mô tô hai bánh có dung tích xi-lanh đến dưới 175 cm3 hoặc có công suất động cơ điện đến dưới 14 kW.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_3::diem_a::0635"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2321.995,
+      "usage": {
+        "input_tokens": 3982,
+        "output_tokens": 168,
+        "thought_tokens": 0,
+        "total_tokens": 4394,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_006_inspection_any_center",
+      "prompt_sha256": "0b2a171d26b476ac597665bd300b5cacd3cbfca6fc506c3c09bcad02d98b5ac8",
+      "ok": true,
+      "response": {
+        "answer": "Các tài liệu được cung cấp không có thông tin hay quy định về việc xe cơ giới có bắt buộc phải kiểm định tại cơ sở đăng kiểm ở nơi đăng ký xe hay không.",
+        "citations": [],
+        "disposition": "unsupported_source"
+      },
+      "error_class": null,
+      "elapsed_ms": 5515.685,
+      "usage": {
+        "input_tokens": 5294,
+        "output_tokens": 69,
+        "thought_tokens": 0,
+        "total_tokens": 6214,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_007_who_is_vehicle_operator",
+      "prompt_sha256": "9f704d2b978fc92e0b8387e88173a5a751949f9bce64fdd8a4fb6b5e7162e313",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định, người điều khiển phương tiện tham gia giao thông đường bộ bao gồm:\n- Người điều khiển xe cơ giới (gọi là người lái xe);\n- Người điều khiển xe thô sơ;\n- Người điều khiển xe máy chuyên dùng.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P1::dieu_2::khoan_9::0012"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 1810.165,
+      "usage": {
+        "input_tokens": 4404,
+        "output_tokens": 115,
+        "thought_tokens": 0,
+        "total_tokens": 4712,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_008_preapproved_expressway_project",
+      "prompt_sha256": "4c317dc2d5d0d4889a81b7dc28e1f2c00cc9ac9c499ed19c59e09954c343c029",
+      "ok": true,
+      "response": {
+        "answer": "Có. Theo quy định chuyển tiếp tại Điều 86 Luật Đường bộ 2024:\n\n- Dự án đường cao tốc đã được quyết định chủ trương đầu tư trước ngày Luật này có hiệu lực thi hành mà chưa đáp ứng đầy đủ các yêu cầu tại Luật này thì được tiếp tục đầu tư theo quyết định chủ trương đầu tư được cấp có thẩm quyền phê duyệt.\n- Lộ trình đầu tư xây dựng để đáp ứng quy định của Luật đối với các tuyến đường cao tốc này sẽ thực hiện theo quy định của Chính phủ.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_86::khoan_1::0754",
+          "LAW-DUONGBO-2024::dieu_86::khoan_2::0755"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2693.004,
+      "usage": {
+        "input_tokens": 5260,
+        "output_tokens": 208,
+        "thought_tokens": 0,
+        "total_tokens": 5945,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_009_registration_submission_channels",
+      "prompt_sha256": "946eab1e793a3dbdf234e6c6fcd729b5166ad0392c3444d6d4f9949091dcd588",
+      "ok": true,
+      "response": {
+        "answer": "Việc kê khai, nộp hồ sơ đăng ký xe được thực hiện theo một trong các hình thức sau:\n\n1. Cổng dịch vụ công quốc gia, Cổng dịch vụ công Bộ Công an, các kênh cung cấp dịch vụ công trực tuyến khác theo quy định (viết gọn là cổng dịch vụ công);\n2. Ứng dụng định danh quốc gia;\n3. Trực tiếp tại cơ quan đăng ký xe.",
+        "citations": [
+          "TT-79-2024-BCA::dieu_3::khoan_4::diem_a::0016",
+          "TT-79-2024-BCA::dieu_3::khoan_4::diem_b::0017",
+          "TT-79-2024-BCA::dieu_3::khoan_4::diem_c::0018"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2595.674,
+      "usage": {
+        "input_tokens": 5330,
+        "output_tokens": 233,
+        "thought_tokens": 0,
+        "total_tokens": 6010,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_010_road_infrastructure_components",
+      "prompt_sha256": "d0f3cd62daf1cf4fc296f7b556fe9bcac744736e766c91a0cecbe74661d93ecf",
+      "ok": true,
+      "response": {
+        "answer": "Có. Theo định nghĩa pháp luật về đường bộ, kết cấu hạ tầng đường bộ bao gồm:\n- Công trình đường bộ;\n- Bến xe;\n- Bãi đỗ xe;\n- Trạm dừng nghỉ;\n- Điểm dừng xe, đỗ xe;\n- Đất của đường bộ;\n- Hành lang an toàn đường bộ;\n- Các công trình phụ trợ phục vụ cho hoạt động đường bộ.\n\nDo đó, bến xe, bãi đỗ xe, trạm dừng nghỉ và hành lang an toàn đường bộ đều là các thành phần thuộc kết cấu hạ tầng đường bộ.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_2::khoan_4::0007"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2733.066,
+      "usage": {
+        "input_tokens": 5004,
+        "output_tokens": 193,
+        "thought_tokens": 0,
+        "total_tokens": 5590,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_011_expired_license_under_year_fine",
+      "prompt_sha256": "3809ae20c1e2a90767485c7348dc13a84c1160306816d871825d600b34b94d24",
+      "ok": true,
+      "response": {
+        "answer": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô và các loại xe tương tự xe ô tô, xe chở người bốn bánh có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ có giấy phép lái xe nhưng đã hết hạn sử dụng dưới 01 năm bị phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_18::khoan_8::diem_a::0456"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3211.846,
+      "usage": {
+        "input_tokens": 6247,
+        "output_tokens": 165,
+        "thought_tokens": 0,
+        "total_tokens": 6693,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_012_recovery_test_authorities",
+      "prompt_sha256": "71b0e223d22bdf4e2227b20fca9e04f302cf10c87f486465eba9e7c4fb6d1c16",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định, cơ quan có thẩm quyền kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ để phục hồi điểm giấy phép lái xe bao gồm:\n\n1. Cục Cảnh sát giao thông.\n2. Phòng Cảnh sát giao thông Công an tỉnh, thành phố trực thuộc trung ương.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_4::0009",
+          "TT-65-2024-BCA::dieu_4::khoan_1::0010",
+          "TT-65-2024-BCA::dieu_4::khoan_2::0011"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2374.363,
+      "usage": {
+        "input_tokens": 4128,
+        "output_tokens": 189,
+        "thought_tokens": 0,
+        "total_tokens": 4680,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_013_road_law_effective_date",
+      "prompt_sha256": "a871eece9e6d7b175e8adc9be178f3ed13378115fc22d1d4543aba155434797e",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định, Luật Đường bộ 2024 nhìn chung có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025.\n\nNgoại lệ: Điểm a và điểm b khoản 2 Điều 42, Điều 43, Điều 50, và khoản 1 Điều 84 của Luật này có hiệu lực thi hành sớm hơn, từ ngày 01 tháng 10 năm 2024.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_85::khoan_1::0750",
+          "LAW-DUONGBO-2024::dieu_85::khoan_2::0751"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2203.811,
+      "usage": {
+        "input_tokens": 5135,
+        "output_tokens": 192,
+        "thought_tokens": 0,
+        "total_tokens": 5704,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_014_driver_documents_and_eligibility",
+      "prompt_sha256": "f3809a71e677e3e31265f4e0b37dd1d7adca70e0f4fc951a38adb304df5cc0c8",
+      "ok": true,
+      "response": {
+        "answer": "Khi tham gia giao thông đường bộ, người lái xe ô tô phải đáp ứng các điều kiện và mang theo giấy đăng ký xe như sau:\n\n1. Điều kiện chung về tuổi, sức khỏe và giấy phép lái xe:\n- Phải đủ tuổi, sức khỏe theo quy định của pháp luật;\n- Phải có giấy phép lái xe do cơ quan có thẩm quyền cấp, đang còn điểm, còn hiệu lực và phù hợp với loại xe đang điều khiển.\n\n2. Quy định về việc mang Chứng nhận đăng ký xe:\n- Người lái xe phải mang theo Chứng nhận đăng ký xe;\n- Trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài thì phải mang theo bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận còn hiệu lực của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài đó.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3598.331,
+      "usage": {
+        "input_tokens": 4578,
+        "output_tokens": 258,
+        "thought_tokens": 0,
+        "total_tokens": 5491,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_015_unresolved_violation_registration",
+      "prompt_sha256": "3741d520a83d5ba595b9a9da7c133e854a6c29256b669ce7fc12451c3918867e",
+      "ok": true,
+      "response": {
+        "answer": "Phương tiện vi phạm chưa được giải quyết việc đăng ký.\n\nCụ thể, tổ chức, cá nhân vi phạm pháp luật về trật tự, an toàn giao thông đường bộ mà chưa thực hiện xong yêu cầu của cơ quan nhà nước có thẩm quyền về giải quyết vụ việc vi phạm hành chính trong lĩnh vực trật tự, an toàn giao thông đường bộ thì chưa được giải quyết việc đăng ký phương tiện vi phạm.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_43::khoan_2::diem_d::0208",
+          "TT-79-2024-BCA::dieu_3::khoan_10::0024",
+          "ND-168-2024::dieu_17::khoan_11::diem_b::1015"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2683.391,
+      "usage": {
+        "input_tokens": 7691,
+        "output_tokens": 228,
+        "thought_tokens": 0,
+        "total_tokens": 8315,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_016_old_a1_unexchanged_scope",
+      "prompt_sha256": "ea7c276abb5620ac3a7f124975fccbbf32934449636653b828896eeb1eb7c33e",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định chuyển tiếp, giấy phép lái xe hạng A1 được cấp trước ngày Luật có hiệu lực thi hành nếu chưa thực hiện đổi, cấp lại thì được tiếp tục điều khiển xe mô tô hai bánh có dung tích xi-lanh từ 50 cm3 đến dưới 175 cm3 hoặc có công suất động cơ điện từ 04 kW đến dưới 14 kW.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_2::diem_a::0624"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3400.321,
+      "usage": {
+        "input_tokens": 4232,
+        "output_tokens": 134,
+        "thought_tokens": 0,
+        "total_tokens": 4679,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_017_old_road_law_expiry",
+      "prompt_sha256": "d159410c902e96219ad48bf3cc6c0e7170a6b64d0b083f0a7b050a52c3b1a67d",
+      "ok": true,
+      "response": {
+        "answer": "Theo Luật Đường bộ 2024:\n\n- **Thời điểm hết hiệu lực:** Luật Giao thông đường bộ số 23/2008/QH12 (đã được sửa đổi, bổ sung một số điều theo Luật số 35/2018/QH14 và Luật số 44/2019/QH14) hết hiệu lực kể từ ngày Luật Đường bộ 2024 có hiệu lực thi hành (ngày 01/01/2025, ngoại trừ một số điều khoản cụ thể có hiệu lực từ ngày 01/10/2024).\n- **Ngoại lệ:** Ngoại trừ các trường hợp quy định chuyển tiếp tại Điều 86 của Luật Đường bộ 2024, cụ thể:\n  1. Đối với dự án đường cao tốc đã được quyết định chủ trương đầu tư trước ngày Luật này có hiệu lực thi hành mà chưa đáp ứng đầy đủ các yêu cầu tại Luật này thì được tiếp tục đầu tư theo quyết định chủ trương đầu tư được cấp có thẩm quyền phê duyệt.\n  2. Đối với đường cao tốc đưa vào khai thác trước ngày Luật này có hiệu lực thi hành mà chưa đáp ứng quy định tại khoản 1 Điều 45, khoản 2 Điều 47 và các tuyến đường cao tốc quy định tại khoản 1 Điều 86 thì lộ trình đầu tư xây dựng đáp ứng quy định của Luật này thực hiện theo quy định của Chính phủ.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_85::khoan_1::0750",
+          "LAW-DUONGBO-2024::dieu_85::khoan_2::0751",
+          "LAW-DUONGBO-2024::dieu_85::khoan_3::0752",
+          "LAW-DUONGBO-2024::dieu_86::khoan_1::0754",
+          "LAW-DUONGBO-2024::dieu_86::khoan_2::0755"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3957.712,
+      "usage": {
+        "input_tokens": 5068,
+        "output_tokens": 508,
+        "thought_tokens": 0,
+        "total_tokens": 6067,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_018_old_b1_auto_exchange",
+      "prompt_sha256": "dc4062bf194c61c7dd7f9f1ff4c464d799a0f7f89ef6a1a8628b9316fd1b1360",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định chuyển tiếp, giấy phép lái xe hạng B1 số tự động đã được cấp trước ngày Luật có hiệu lực thi hành khi có nhu cầu đổi, cấp lại sẽ được giải quyết như sau:\n\n- **Hạng giấy phép lái xe sau khi đổi/cấp lại:** Được đổi, cấp lại sang **giấy phép lái xe hạng B**.\n- **Loại xe được điều khiển:** Đi kèm điều kiện hạn chế là **chỉ được điều khiển xe ô tô số tự động**.\n\n*(Lưu ý: Nếu chưa thực hiện đổi hoặc cấp lại, giấy phép lái xe hạng B1 số tự động cấp cho người không hành nghề lái xe vẫn có hiệu lực sử dụng để tiếp tục điều khiển xe ô tô số tự động chở người đến 08 chỗ không kể chỗ của người lái xe; xe ô tô tải, kể cả ô tô tải chuyên dùng số tự động có trọng tải dưới 3.500 kg).* ",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_3::diem_dd::0639",
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_2::diem_dd::0628"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 4544.941,
+      "usage": {
+        "input_tokens": 4340,
+        "output_tokens": 313,
+        "thought_tokens": 0,
+        "total_tokens": 5707,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_019_first_inspection_exemption",
+      "prompt_sha256": "eec8ac85418bd2acb082d47f943d33a9e226d4401c719a6b0905ea3a73235777",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định, đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng đáp ứng điều kiện và có các trường hợp loại trừ cụ thể sau:\n\n- **Điều kiện được miễn kiểm định lần đầu:** Xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm).\n- **Trường hợp loại trừ (không bao gồm):**\n  + Xe đã cải tạo;\n  + Xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.",
+        "citations": [
+          "TT-47-2024-BGTVT::dieu_4::khoan_3::0028"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2501.294,
+      "usage": {
+        "input_tokens": 4207,
+        "output_tokens": 201,
+        "thought_tokens": 0,
+        "total_tokens": 4720,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_020_road_user_definition",
+      "prompt_sha256": "d1d48eda010df462a7db75374ca00e0f7b1cfd22750b70a3ee28fcd7a47fb83d",
+      "ok": true,
+      "response": {
+        "answer": "Có. Cả người được chở trên phương tiện tham gia giao thông đường bộ và người dẫn dắt vật nuôi trên đường bộ đều được xem là người tham gia giao thông đường bộ.\n\nTheo quy định pháp luật, người tham gia giao thông đường bộ bao gồm:\n- Người điều khiển, người được chở trên phương tiện tham gia giao thông đường bộ;\n- Người điều khiển, dẫn dắt vật nuôi trên đường bộ;\n- Người đi bộ trên đường bộ.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P1::dieu_2::khoan_8::0011"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2424.999,
+      "usage": {
+        "input_tokens": 3843,
+        "output_tokens": 161,
+        "thought_tokens": 0,
+        "total_tokens": 4317,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_021_existing_expressway_transition",
+      "prompt_sha256": "0f7767a3ab695b2744ecb42511509ede52e109687b1b5008be1288e4e62972e0",
+      "ok": true,
+      "response": {
+        "answer": "Đối với đường cao tốc đưa vào khai thác trước ngày Luật Đường bộ 2024 có hiệu lực thi hành mà chưa đáp ứng quy định tại khoản 1 Điều 45 và khoản 2 Điều 47 của Luật này, lộ trình đầu tư xây dựng đáp ứng quy định của Luật sẽ được thực hiện theo quy định của Chính phủ.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_86::khoan_2::0755"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 1768.342,
+      "usage": {
+        "input_tokens": 4594,
+        "output_tokens": 132,
+        "thought_tokens": 0,
+        "total_tokens": 4946,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_022_registration_fee_payment",
+      "prompt_sha256": "c090aa91421eaba111cf5680319d71dd78d0c08fd523ba00d4cce719ce5b941d",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định, việc nộp lệ phí đăng ký xe có thể thực hiện bằng các cách sau:\n- Nộp qua ngân hàng hoặc trung gian thanh toán được kết nối, tích hợp, cung cấp dịch vụ thanh toán trực tuyến trên cổng dịch vụ công (hoặc qua tiện ích thanh toán được tích hợp trên cổng dịch vụ công, Ứng dụng định danh quốc gia);\n- Nộp trực tiếp tại cơ quan đăng ký xe.",
+        "citations": [
+          "TT-79-2024-BCA::dieu_3::khoan_5::0019",
+          "TT-79-2024-BCA::dieu_14::khoan_1::diem_b::0101"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2616.445,
+      "usage": {
+        "input_tokens": 5438,
+        "output_tokens": 188,
+        "thought_tokens": 0,
+        "total_tokens": 6019,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_023_infrastructure_planning_period",
+      "prompt_sha256": "bb5cf2826d1699b0af6386915ac55c6db2118d90ff9eae7b7c0608c1c803d31a",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định, quy hoạch kết cấu hạ tầng đường bộ có:\n- Thời kỳ quy hoạch là 10 năm;\n- Tầm nhìn từ 20 năm đến 30 năm;\n- Được rà soát theo định kỳ 05 năm để điều chỉnh phù hợp với tình hình phát triển kinh tế - xã hội trong từng giai đoạn và được công bố công khai.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_5::khoan_3::0029"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 1981.064,
+      "usage": {
+        "input_tokens": 4308,
+        "output_tokens": 139,
+        "thought_tokens": 0,
+        "total_tokens": 4715,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_024_expired_license_one_year_fine",
+      "prompt_sha256": "cd7c642bcbbf738923545e8d9fa6bdac0311c3d74a8486d76e824124bc264c90",
+      "ok": true,
+      "response": {
+        "answer": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô thực hiện hành vi điều khiển xe chạy quá tốc độ quy định từ 10 km/h đến 20 km/h bị phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_5::diem_dd::0109"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2690.21,
+      "usage": {
+        "input_tokens": 5632,
+        "output_tokens": 125,
+        "thought_tokens": 0,
+        "total_tokens": 6064,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_025_who_may_take_recovery_test",
+      "prompt_sha256": "401fcdc8233e41b4f1b33965821c9a1a2db2f0618dd38e1221e097965415d29d",
+      "ok": true,
+      "response": {
+        "answer": "Theo Thông tư 65/2024/TT-BCA, người chưa bị trừ hết điểm giấy phép lái xe không thuộc đối tượng được tham gia kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ để phục hồi điểm. \n\nCụ thể, Thông tư này chỉ áp dụng và quy định người được tham gia kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ để được phục hồi điểm là người có giấy phép lái xe bị trừ hết điểm.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_1::0002",
+          "TT-65-2024-BCA::dieu_2::khoan_3::0006",
+          "TT-65-2024-BCA::dieu_3::0008"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2471.327,
+      "usage": {
+        "input_tokens": 4488,
+        "output_tokens": 222,
+        "thought_tokens": 0,
+        "total_tokens": 5095,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_026_road_law_early_effective_provisions",
+      "prompt_sha256": "5b8a8f38616d6054dcbf7904aacf99a8060ef19aac9a44117733ce9c400ef056",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định tại khoản 2 Điều 85 Luật Đường bộ 2024, các quy định sau đây có hiệu lực thi hành sớm từ ngày 01 tháng 10 năm 2024:\n- Điểm a và điểm b khoản 2 Điều 42;\n- Điều 43;\n- Điều 50;\n- Khoản 1 Điều 84.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_85::khoan_2::0751"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2383.385,
+      "usage": {
+        "input_tokens": 3778,
+        "output_tokens": 151,
+        "thought_tokens": 0,
+        "total_tokens": 4252,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility",
+      "prompt_sha256": "8efe5ca4d807f517498582830e8e2fca465fc74001855ac367330739e532f71a",
+      "ok": true,
+      "response": {
+        "answer": "Tài liệu được cung cấp không có thông tin quy định về điều kiện Giấy phép lái xe (GPLX) áp dụng đối với doanh nghiệp khi giao ô tô tự lái cho khách thuê cũng như điều kiện GPLX ràng buộc giữa hai bên.",
+        "citations": [],
+        "disposition": "unsupported_source"
+      },
+      "error_class": null,
+      "elapsed_ms": 3009.494,
+      "usage": {
+        "input_tokens": 6148,
+        "output_tokens": 72,
+        "thought_tokens": 0,
+        "total_tokens": 6643,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_028_effective_action_roads",
+      "prompt_sha256": "7a6dbf9be09712e4b4e3bd3d6b3e1765cce00df4562628da629b2339a8cff7b1",
+      "ok": true,
+      "response": {
+        "answer": "Sự khác nhau và giống nhau giữa hai trường hợp được quy định như sau:\n\n1. Về điều kiện thời gian (khác nhau):\n- Trường hợp chết trước khi được cấp quyết định xác nhận: Áp dụng trong thời hạn 30 ngày kể từ ngày có thông báo kết quả trúng đấu giá mà chưa được cấp quyết định xác nhận biển số xe trúng đấu giá.\n- Trường hợp chết sau khi đã được cấp quyết định xác nhận nhưng chưa đăng ký xe: Áp dụng trong thời hạn 12 tháng kể từ ngày được cấp quyết định xác nhận biển số xe trúng đấu giá mà người trúng đấu giá chết nhưng chưa thực hiện thủ tục đăng ký xe để gắn biển số xe trúng đấu giá.\n\n2. Về cách xử lý tiền đã nộp và kết quả trúng đấu giá (giống nhau):\n- Ở cả hai trường hợp, kết quả trúng đấu giá đều sẽ bị hủy.\n- Về tiền đã nộp: Người thừa kế theo quy định của pháp luật về thừa kế được nhận đủ số tiền trúng đấu giá mà người trúng đấu giá đã nộp.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_38::khoan_1::diem_d::0140",
+          "LAW-TTATGTDB-2024-P2::dieu_38::khoan_1::diem_dd::0141"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3325.998,
+      "usage": {
+        "input_tokens": 4683,
+        "output_tokens": 352,
+        "thought_tokens": 0,
+        "total_tokens": 5692,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_029_license_validity_idp",
+      "prompt_sha256": "4576e6fe3065ad61a4810e1cedd3b8bb18190a109d5f816e25aa96622a8543b6",
+      "ok": true,
+      "response": {
+        "answer": "Khi người có giấy phép lái xe quốc tế do quốc gia tham gia Công ước của Liên hợp quốc về Giao thông đường bộ năm 1968 (Công ước Viên) cấp (trừ giấy phép lái xe quốc tế do Việt Nam cấp) điều khiển phương tiện tham gia giao thông tại Việt Nam, bắt buộc phải mang kèm theo giấy phép lái xe quốc gia phù hợp với loại xe được phép điều khiển.\n\nĐối với nội dung hỏi về thời hạn tối đa của giấy phép lái xe quốc tế, các nguồn quy định được cung cấp hiện không có thông tin.",
+        "citations": [
+          "ND-168-2024::dieu_18::khoan_5::diem_b::0449",
+          "ND-168-2024::dieu_18::khoan_7::diem_c::0454",
+          "ND-168-2024::dieu_18::khoan_8::diem_b::0457"
+        ],
+        "disposition": "partial"
+      },
+      "error_class": null,
+      "elapsed_ms": 3650.252,
+      "usage": {
+        "input_tokens": 5923,
+        "output_tokens": 257,
+        "thought_tokens": 0,
+        "total_tokens": 6954,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_030_roads_repeal_exception",
+      "prompt_sha256": "34301029707aec22be0e80172e392398a001c887d76e89c0a80e52fc3a910561",
+      "ok": true,
+      "response": {
+        "answer": "Kể từ ngày Thông tư 47/2024/TT-BGTVT có hiệu lực thi hành (từ ngày 01 tháng 01 năm 2025), các văn bản và quy định này được xử lý như sau:\n\n- Thay thế Thông tư số 08/2023/TT-BGTVT ngày 02 tháng 06 năm 2023 của Bộ trưởng Bộ Giao thông vận tải sửa đổi, bổ sung một số điều của Thông tư số 16/2021/TT-BGTVT ngày 12 tháng 8 năm 2021 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm định an toàn kỹ thuật và bảo vệ môi trường phương tiện giao thông cơ giới đường bộ.\n- Thay thế quy định tại Điều 2 của Thông tư số 42/2018/TT-BGTVT ngày 30 tháng 7 năm 2018 của Bộ trưởng Bộ Giao thông vận tải sửa đổi, bổ sung một số điều của các Thông tư trong lĩnh vực đăng kiểm.",
+        "citations": [
+          "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_c::0266",
+          "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_e::0269"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 4024.561,
+      "usage": {
+        "input_tokens": 5175,
+        "output_tokens": 345,
+        "thought_tokens": 0,
+        "total_tokens": 6462,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_031_inspection_rules_replacement",
+      "prompt_sha256": "fda9c064b93b1e98fd8bfbc9ecb74d8c1cbb232fab3ad56660fafa38a1c9f1df",
+      "ok": true,
+      "response": {
+        "answer": "Thông tư số 47/2024/TT-BGTVT có hiệu lực thi hành và thay thế các quy định tại Thông tư số 16/2021/TT-BGTVT (ngày 12 tháng 8 năm 2021) cùng Thông tư số 02/2023/TT-BGTVT (ngày 21 tháng 3 năm 2023 sửa đổi, bổ sung một số điều của Thông tư số 16/2021/TT-BGTVT) kể từ ngày 01 tháng 01 năm 2025.",
+        "citations": [
+          "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0264",
+          "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_b::0265"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2885.559,
+      "usage": {
+        "input_tokens": 5907,
+        "output_tokens": 244,
+        "thought_tokens": 0,
+        "total_tokens": 6702,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_032_offsite_inspection_conditions",
+      "prompt_sha256": "554617ccefd7631b51460d5099ad7262904603a5df4b188304ed5208f7ffd263",
+      "ok": true,
+      "response": {
+        "answer": "1. Xe cơ giới quá khổ (cũng như quá tải) vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm là một trong các trường hợp được phép kiểm định ngoài cơ sở đăng kiểm.\n\n2. Về điều kiện thiết bị, khi thực hiện kiểm định ngoài cơ sở đăng kiểm, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy.",
+        "citations": [
+          "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+          "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2859.879,
+      "usage": {
+        "input_tokens": 4447,
+        "output_tokens": 238,
+        "thought_tokens": 0,
+        "total_tokens": 5152,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_033_overtaking_signal_decision",
+      "prompt_sha256": "4fd65ee235286b6ae5f3c3d5f92d4363daf0a932a0738b14672d67a6c415a844",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định của Luật Trật tự, an toàn giao thông đường bộ:\n\n1. **Quy định báo hiệu của xe phía trước khi có xe xin vượt:**\nNgười điều khiển phương tiện phía trước phải quan sát phần đường phía trước:\n- **Trường hợp đủ điều kiện an toàn:** Phải giảm tốc độ, bật tín hiệu rẽ phải để báo hiệu cho xe phía sau biết được phép vượt, đồng thời đi sát về bên phải của phần đường xe chạy cho đến khi xe sau đã vượt qua và không được gây cản trở xe xin vượt.\n- **Trường hợp có chướng ngại vật hoặc không đủ điều kiện an toàn:** Bật tín hiệu rẽ trái để báo hiệu cho người điều khiển phương tiện phía sau biết là chưa được vượt.\n\n2. **Điều kiện để xe xin vượt được phép vượt:**\nXe xin vượt chỉ được thực hiện việc vượt khi đáp ứng đầy đủ các điều kiện cơ bản sau:\n- Không có chướng ngại vật phía trước;\n- Không có xe chạy ngược chiều trong đoạn đường định vượt;\n- Xe chạy trước không có tín hiệu vượt xe khác;\n- Xe chạy trước đã có tín hiệu rẽ phải và tránh về bên phải.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P1::dieu_14::khoan_4::0153",
+          "LAW-TTATGTDB-2024-P1::dieu_14::khoan_3::0152"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2955.696,
+      "usage": {
+        "input_tokens": 4128,
+        "output_tokens": 359,
+        "thought_tokens": 0,
+        "total_tokens": 5035,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_034_old_b1_transition_exchange",
+      "prompt_sha256": "1c8131e4860bddf270c07c4aa8449f85d21a642276734dd83362d9bbbd376b5d",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định chuyển tiếp của Luật Trật tự, an toàn giao thông đường bộ 2024, giấy phép lái xe hạng C được cấp trước ngày Luật có hiệu lực thi hành được xử lý như sau:\n\n1. **Trường hợp chưa thực hiện đổi, cấp lại:**\nGiấy phép lái xe hạng C được tiếp tục điều khiển:\n- Xe ô tô tải, máy kéo có trọng tải từ 3.500 kg trở lên;\n- Các loại xe quy định cho giấy phép lái xe hạng B1, B2 gồm:\n  + Xe ô tô số tự động chở người đến 08 chỗ (không kể chỗ của người lái xe); xe ô tô tải, kể cả ô tô tải chuyên dùng số tự động có trọng tải dưới 3.500 kg;\n  + Xe ô tô chở người đến 08 chỗ (không kể chỗ của người lái xe); xe ô tô tải, máy kéo có trọng tải dưới 3.500 kg.\n\n2. **Trường hợp người có giấy phép lái xe có nhu cầu đổi, cấp lại:**\n- Giấy phép lái xe hạng C được giữ nguyên và đổi, cấp lại cùng hạng;\n- Được cấp chứng chỉ điều khiển xe máy chuyên dùng cho người điều khiển máy kéo có trọng tải trên 3.500 kg.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_2::diem_dd::0628",
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_2::diem_e::0629",
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_2::diem_g::0630",
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_2::diem_h::0631",
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_3::diem_g::0641"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 4054.074,
+      "usage": {
+        "input_tokens": 4376,
+        "output_tokens": 510,
+        "thought_tokens": 0,
+        "total_tokens": 5595,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_035_online_registration_vehicle_check",
+      "prompt_sha256": "5178330ab5f83f203afe20cb59b61bd46fd0d3f8d86fd8cb757c098e9724fa9e",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định, đối với công dân Việt Nam làm thủ tục cấp mới chứng nhận đăng ký xe, biển số xe cho xe sản xuất, lắp ráp và xe nhập khẩu bằng dịch vụ công trực tuyến toàn trình:\n\n1. **Ngoại lệ về việc kiểm tra xe:** Chủ xe sử dụng tài khoản định danh điện tử mức độ 2 để kê khai, nộp hồ sơ qua cổng dịch vụ công hoặc Ứng dụng định danh quốc gia và **không phải đưa xe đến cơ quan đăng ký xe để kiểm tra**.\n\n2. **Giấy tờ phải nộp khi nhận kết quả:** Chủ xe phải nộp cho cơ quan đăng ký xe các giấy tờ sau:\n- *Đối với xe sản xuất, lắp ráp:* Phiếu kiểm tra chất lượng xuất xưởng có dán bản chà số máy, số khung của xe được đóng dấu giáp lai của cơ sở sản xuất xe (trường hợp không có bản giấy thì nộp bản in từ hệ thống cơ sở dữ liệu điện tử có dán bản chà số máy, số khung đóng dấu giáp lai của cơ sở sản xuất xe).\n- *Đối với xe nhập khẩu:* Giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu hoặc thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu có dán bản chà số máy, số khung của xe được đóng dấu giáp lai của đơn vị nhập khẩu xe (trường hợp không có bản giấy thì nộp bản in từ hệ thống cơ sở dữ liệu điện tử tương ứng có dán bản chà số máy, số khung đóng dấu giáp lai của đơn vị nhập khẩu xe).\n\n*Lưu ý:* Trường hợp chủ xe không nộp giấy tờ theo quy định hoặc thông tin bản chà số máy, số khung cung cấp không đúng với thông tin đã kê khai thì phải mang xe đến cơ quan đăng ký xe để kiểm tra và nhận kết quả đăng ký xe.",
+        "citations": [
+          "TT-79-2024-BCA::dieu_6::khoan_2::0044",
+          "TT-79-2024-BCA::dieu_6::khoan_3::0045",
+          "TT-79-2024-BCA::dieu_14::khoan_1::diem_d::0103"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3638.051,
+      "usage": {
+        "input_tokens": 6182,
+        "output_tokens": 549,
+        "thought_tokens": 0,
+        "total_tokens": 7395,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_036_roadwork_no_permit_safety",
+      "prompt_sha256": "d7d0df5dd9d5b560c122ea2deb5deab309c0cb577c9c2f13e691ad1cd6c8b4bf",
+      "ok": true,
+      "response": {
+        "answer": "Theo Luật Đường bộ 2024, các trường hợp thi công trên đường bộ đang khai thác không phải cấp giấy phép thi công liên quan đến nội dung yêu cầu bao gồm:\n\n1. **Bảo hành, bảo dưỡng và sửa chữa cấp bách:**\n- Bảo hành, bảo dưỡng công trình đường bộ;\n- Sửa chữa cấp bách đường bộ để khắc phục hậu quả thiên tai, bão, lũ;\n- Cứu hộ, cứu nạn giao thông và các trường hợp cấp bách khác.\n\n2. **Thi công sửa chữa, thay thế thiết bị:**\nThi công sửa chữa, thay thế các bộ phận, hạng mục, thiết bị khi đáp ứng đồng thời các điều kiện sau:\n- Không đào, khoan, xẻ công trình đường bộ;\n- Không ảnh hưởng đến chất lượng, tải trọng, khổ giới hạn đường bộ;\n- Không gây ùn tắc giao thông;\n- Không thu hẹp phạm vi mặt đường dành cho giao thông;\n- Không phải điều chỉnh, phân luồng, phân làn giao thông.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_dd::0341",
+          "LAW-DUONGBO-2024::dieu_32::khoan_3::diem_e::0342"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2735.291,
+      "usage": {
+        "input_tokens": 5287,
+        "output_tokens": 334,
+        "thought_tokens": 0,
+        "total_tokens": 5962,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_037_alcohol_car_penalty_levels",
+      "prompt_sha256": "a285107d200db472f653102e17fddfacefbc3f78c9e7bf91e7fb46c430d1094e",
+      "ok": true,
+      "response": {
+        "answer": "1. **Quy định cấm:**\nPháp luật nghiêm cấm hành vi điều khiển phương tiện tham gia giao thông đường bộ mà trong máu hoặc hơi thở có nồng độ cồn. Do đó, hành vi lái xe khi có nồng độ cồn nhưng chưa vượt quá 50 miligam/100 mililít máu vẫn bị nghiêm cấm.\n\n2. **Mức phạt tiền đối với người điều khiển xe ô tô (và các loại xe tương tự xe ô tô):**\n- **Ngưỡng chưa vượt quá 50 mg/100 ml máu** (hoặc chưa vượt quá 0,25 mg/1 lít khí thở): Bị phạt tiền từ **6.000.000 đồng đến 8.000.000 đồng**.\n- **Ngưỡng vượt quá 80 mg/100 ml máu** (hoặc vượt quá 0,4 mg/1 lít khí thở): Bị phạt tiền từ **30.000.000 đồng đến 40.000.000 đồng**.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P1::dieu_9::khoan_2::0068",
+          "ND-168-2024::dieu_6::khoan_6::diem_c::0123",
+          "ND-168-2024::dieu_6::khoan_11::diem_a::0135"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3500.366,
+      "usage": {
+        "input_tokens": 5687,
+        "output_tokens": 380,
+        "thought_tokens": 0,
+        "total_tokens": 6632,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_038_zero_points_recovery_process",
+      "prompt_sha256": "3f6a94c9d92c9593818c6ce7ba7eb080f8a89646c7e915768664ceedb64282fe",
+      "ok": true,
+      "response": {
+        "answer": "Căn cứ theo các quy định được cung cấp:\n\n1. **Thời gian chờ để kiểm tra:**\n- Khi đăng ký kiểm tra: Sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra sẽ thông báo về thời gian, địa điểm tổ chức kiểm tra trước ngày kiểm tra ít nhất 02 ngày làm việc (qua email, điện thoại hoặc hình thức khác).\n- Trường hợp kiểm tra không đạt yêu cầu: Người dự kiểm tra có thể đăng ký kiểm tra lại sau 07 ngày làm việc kể từ ngày kết thúc đợt kiểm tra trước đó.\n*(Lưu ý: Tài liệu cung cấp không quy định về thời gian bắt buộc phải chờ sau khi bị trừ hết điểm mới được nộp hồ sơ kiểm tra lần đầu).*\n\n2. **Điều kiện để được phục hồi điểm giấy phép lái xe:**\n- Người dự kiểm tra được phục hồi điểm khi có kết quả kiểm tra đạt yêu cầu:\n  + Đối với giấy phép lái xe mô tô: Có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu.\n  + Đối với giấy phép lái xe ô tô: Có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu theo quy định.\n*(Lưu ý: Nguồn cung cấp chỉ nêu điều kiện để \"được phục hồi điểm giấy phép lái xe\", không nêu chi tiết con số phục hồi là đủ 12 điểm).*\n\n3. **Cập nhật và lưu trữ dữ liệu:**\n- Trường hợp chưa được kết nối, chia sẻ dữ liệu: Cơ quan có thẩm quyền kiểm tra phải thông báo kết quả kiểm tra cho cơ quan của người có thẩm quyền trừ điểm và cơ quan quản lý giấy phép lái xe.\n- Lưu trữ dữ liệu: Cơ quan có thẩm quyền kiểm tra lưu trữ dữ liệu hình ảnh camera giám sát phòng kiểm tra trong thời hạn ít nhất 02 năm; hồ sơ đăng ký kiểm tra, biên bản kiểm tra dưới hình thức giấy và dữ liệu điện tử trên phần mềm trong thời hạn ít nhất 05 năm.",
+        "citations": [
+          "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+          "TT-105-2026-BCA::dieu_1::khoan_4::0007",
+          "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0028",
+          "TT-105-2026-BCA::dieu_6::khoan_5::0030",
+          "TT-65-2024-BCA::dieu_8::khoan_7::0048",
+          "TT-65-2024-BCA::dieu_8::khoan_8::0049"
+        ],
+        "disposition": "partial"
+      },
+      "error_class": null,
+      "elapsed_ms": 7057.947,
+      "usage": {
+        "input_tokens": 4588,
+        "output_tokens": 662,
+        "thought_tokens": 0,
+        "total_tokens": 6973,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_039_effective_dates_law_exception",
+      "prompt_sha256": "b20bb002d1babadbf8df564358ded22357d053e7a1a8067fdda72f023e351e8c",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định tại Điều 88 Luật Trật tự, an toàn giao thông đường bộ 2024:\n\n1. Về hiệu lực chung: Luật có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025 (trừ trường hợp quy định tại khoản 2 Điều 88).\n2. Về quy định tại khoản 3 Điều 10: Quy định này không có cùng ngày hiệu lực chung với toàn bộ Luật, mà có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618",
+          "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2816.37,
+      "usage": {
+        "input_tokens": 4139,
+        "output_tokens": 222,
+        "thought_tokens": 0,
+        "total_tokens": 4760,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_040_rental_driver_license_requirements",
+      "prompt_sha256": "c89af49dac554c85d8957f29a179262fa0e0c21c0e1be20750de498f6c90f2b4",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định tại Điều 50 Nghị định 168/2024/NĐ-CP:\n\n1. Đối với giấy phép lái xe tích hợp giấy phép lái xe không thời hạn (xe mô tô, xe tương tự xe mô tô) và giấy phép lái xe có thời hạn (xe ô tô, xe tương tự xe ô tô, xe chở người bốn bánh có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ):\n- Trừ điểm đối với giấy phép lái xe không thời hạn khi người điều khiển xe mô tô, xe tương tự xe mô tô thực hiện hành vi vi phạm có quy định bị trừ điểm.\n- Trừ điểm đối với giấy phép lái xe có thời hạn khi người điều khiển xe ô tô, xe tương tự xe ô tô, xe chở người bốn bánh có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ thực hiện hành vi vi phạm có quy định bị trừ điểm.\n\n2. Không thực hiện trừ điểm giấy phép lái xe khi giấy phép lái xe đó đang trong thời hạn bị tước quyền sử dụng.",
+        "citations": [
+          "ND-168-2024::dieu_50::khoan_1::diem_d::1044",
+          "ND-168-2024::dieu_50::khoan_1::diem_dd::1045"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3581.95,
+      "usage": {
+        "input_tokens": 5251,
+        "output_tokens": 332,
+        "thought_tokens": 0,
+        "total_tokens": 5952,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_041_old_a1_optional_exchange",
+      "prompt_sha256": "ec478b84258c8246e0868ad8809f9516ea5816793eada2ba357d688387e413ea",
+      "ok": true,
+      "response": {
+        "answer": "Theo quy định, cách tính mốc thời hạn 30 ngày và thủ tục chủ xe phải thực hiện đối với từng trường hợp như sau:\n\n1. **Trường hợp xe cải tạo hoặc thay đổi thông tin:**\n- **Thời điểm tính mốc 30 ngày:** Kể từ ngày được cơ quan có thẩm quyền cấp giấy chứng nhận về an toàn kỹ thuật và bảo vệ môi trường xe cơ giới cải tạo hoặc thay đổi thông tin về tên chủ xe, số định danh của chủ xe (hoặc khi hết thời hạn chứng nhận đăng ký xe).\n- **Thủ tục phải thực hiện:** Chủ xe phải đến cơ quan đăng ký xe để làm thủ tục đổi hoặc thu hồi chứng nhận đăng ký xe, biển số xe theo quy định.\n\n2. **Trường hợp chuyển quyền sở hữu xe (chuyển nhượng, trao đổi, tặng cho, để thừa kế xe):**\n- **Thời điểm tính mốc 30 ngày:** Kể từ ngày làm giấy tờ chuyển quyền sở hữu xe.\n- **Thủ tục phải thực hiện:** Chủ xe đứng tên trong chứng nhận đăng ký xe phải làm thủ tục thu hồi.",
+        "citations": [
+          "TT-79-2024-BCA::dieu_6::khoan_4::0046",
+          "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0048"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 3695.85,
+      "usage": {
+        "input_tokens": 6027,
+        "output_tokens": 342,
+        "thought_tokens": 0,
+        "total_tokens": 7063,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_042_license_expired_or_withdrawn",
+      "prompt_sha256": "7cc6452a397d69904b31ef5908966cf9682165f9af2b06f68d7ff2de08a8e822",
+      "ok": true,
+      "response": {
+        "answer": "1. **Hiệu lực của giấy phép lái xe:**\nGiấy phép lái xe **không có hiệu lực** trong trường hợp hết thời hạn sử dụng hoặc bị thu hồi theo quy định tại khoản 5 Điều 62 của Luật Trật tự, an toàn giao thông đường bộ 2024.\n\n2. **Việc sử dụng khi tham gia giao thông:**\nNgười lái xe **không được phép** sử dụng giấy phép lái xe đã hết hạn hoặc bị thu hồi dù giấy phép đó vẫn còn điểm. Theo quy định, người lái xe tham gia giao thông đường bộ phải có giấy phép lái xe do cơ quan có thẩm quyền cấp đáp ứng đồng thời hai điều kiện: **đang còn điểm** và **còn hiệu lực** phù hợp với loại xe đang điều khiển (trừ trường hợp người lái xe gắn máy theo luật định).",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_57::khoan_7::diem_a::0351",
+          "LAW-TTATGTDB-2024-P2::dieu_57::khoan_7::diem_b::0352",
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 5142.839,
+      "usage": {
+        "input_tokens": 4881,
+        "output_tokens": 328,
+        "thought_tokens": 0,
+        "total_tokens": 5793,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_043_repeal_and_road_transition",
+      "prompt_sha256": "45d3195247294b371824015f113c14597eedfd625287dc07a2ac4f426b52b778",
+      "ok": true,
+      "response": {
+        "answer": "Khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực thi hành, việc hết hiệu lực và các ngoại lệ chuyển tiếp áp dụng đối với Luật Giao thông đường bộ 2008 và Nghị quyết số 73/2022/QH15 được quy định như sau:\n\n1. Đối với Luật Giao thông đường bộ 2008 (đã được sửa đổi, bổ sung một số điều theo Luật số 35/2018/QH14 và Luật số 44/2019/QH14):\nHết hiệu lực kể từ ngày Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực thi hành, trừ các ngoại lệ chuyển tiếp sau:\n- Giấy phép lái xe được cấp trước ngày Luật có hiệu lực thi hành được tiếp tục sử dụng theo thời hạn ghi trên giấy phép lái xe;\n- Giấy phép lái xe được cấp trước ngày Luật có hiệu lực thi hành nếu chưa thực hiện đổi, cấp lại thì tiếp tục có hiệu lực sử dụng theo các quy định tương ứng với từng hạng GPLX cũ;\n- Chứng nhận đăng ký xe, biển số xe máy chuyên dùng cấp trước ngày Luật có hiệu lực thi hành vẫn có giá trị sử dụng;\n- Chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường được cấp trước ngày Luật có hiệu lực thi hành có giá trị sử dụng đến hết thời hạn ghi trên giấy chứng nhận đó.\n\n2. Đối với Nghị quyết số 73/2022/QH15 của Quốc hội về thí điểm đấu giá biển số xe ô tô:\nHết hiệu lực kể từ ngày Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực thi hành, trừ ngoại lệ chuyển tiếp sau:\n- Việc đấu giá biển số xe ô tô được thực hiện trước ngày Luật có hiệu lực thi hành và đến ngày Luật có hiệu lực thi hành đã được cấp văn bản xác nhận biển số xe ô tô trúng đấu giá thì tiếp tục thực hiện theo Nghị quyết số 73/2022/QH15;\n- Trường hợp chưa được cấp xác nhận biển số xe ô tô trúng đấu giá thì tiếp tục thực hiện theo Nghị quyết số 73/2022/QH15 và quy định tại điểm d khoản 1 Điều 38 của Luật Trật tự, an toàn giao thông đường bộ 2024.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_88::khoan_3::0620",
+          "LAW-TTATGTDB-2024-P2::dieu_88::khoan_4::0621",
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_1::0623",
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_2::diem_l::0634",
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_5::0649",
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_6::0650",
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_7::0651"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 4787.202,
+      "usage": {
+        "input_tokens": 4202,
+        "output_tokens": 802,
+        "thought_tokens": 0,
+        "total_tokens": 6443,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_044_tt47_replacement_date",
+      "prompt_sha256": "c51557b5b53c11037566aa382320e242690d8df68dc4f7c5e6498f3653a677be",
+      "ok": true,
+      "response": {
+        "answer": "Tính đến ngày 20/12/2024, Thông tư 47/2024/TT-BGTVT chưa thay thế quy định tại Thông tư số 30/2024/TT-BGTVT. Việc Thông tư 47/2024/TT-BGTVT có hiệu lực thi hành và thay thế các quy định tại Thông tư số 30/2024/TT-BGTVT (về sửa đổi, bổ sung một số điều của Thông tư số 16/2021/TT-BGTVT và Thông tư số 03/2018/TT-BGTVT) được áp dụng kể từ ngày 01 tháng 01 năm 2025.",
+        "citations": [
+          "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_d::0267"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2660.766,
+      "usage": {
+        "input_tokens": 4867,
+        "output_tokens": 235,
+        "thought_tokens": 0,
+        "total_tokens": 5630,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_045_clean_vehicle_inspection_transition",
+      "prompt_sha256": "e6b56425aff92089f9d272e28b325c06d469997b3825f9d38a1c23dbd911fd54",
+      "ok": true,
+      "response": {
+        "answer": "Không. Theo quy định chuyển tiếp, giấy kiểm định và tem kiểm định đã được cấp cho các xe thuộc đối tượng sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường trước ngày Thông tư 47/2024/TT-BGTVT có hiệu lực (ngày 01/01/2025) thì tiếp tục được sử dụng cho đến khi hết thời hạn hiệu lực.",
+        "citations": [
+          "TT-47-2024-BGTVT::dieu_34::0262",
+          "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0264"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2151.892,
+      "usage": {
+        "input_tokens": 5109,
+        "output_tokens": 182,
+        "thought_tokens": 0,
+        "total_tokens": 5624,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_046_delayed_traffic_rule",
+      "prompt_sha256": "6971c0cec2a1d54c8cb466b2269e4f3c16b6858cff1acd63ae76e3a76037cdb8",
+      "ok": true,
+      "response": {
+        "answer": "Tại ngày 01/06/2025, chưa thể viện dẫn khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 như một quy định đã có hiệu lực. Theo quy định, mặc dù Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025, nhưng riêng khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618",
+          "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2918.674,
+      "usage": {
+        "input_tokens": 4109,
+        "output_tokens": 203,
+        "thought_tokens": 0,
+        "total_tokens": 4778,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_047_old_training_transition",
+      "prompt_sha256": "efd5f3d15628d93a184bb807001a5cde80cbc9e7ce9a19d13fdb178ea10d8dd9",
+      "ok": true,
+      "response": {
+        "answer": "Người học lái xe đã được đào tạo lái xe trước ngày Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực thi hành (ngày 01/01/2025) hoặc đang được đào tạo lái xe tại ngày Luật này có hiệu lực mà chưa được sát hạch, cấp giấy phép lái xe thì không phải học lại từ đầu, mà được sát hạch, cấp giấy phép lái xe theo hạng giấy phép lái xe đổi, cấp lại tương ứng quy định tại khoản 3 Điều 89 của Luật này.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618",
+          "LAW-TTATGTDB-2024-P2::dieu_89::khoan_4::0648"
+        ],
+        "disposition": "answer"
+      },
+      "error_class": null,
+      "elapsed_ms": 2647.24,
+      "usage": {
+        "input_tokens": 4197,
+        "output_tokens": 218,
+        "thought_tokens": 0,
+        "total_tokens": 4862,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

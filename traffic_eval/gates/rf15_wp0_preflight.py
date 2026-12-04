@@ -373,7 +373,14 @@ def run_preflight(*, gold_paths: Iterable[Path] = DEFAULT_GOLD_PATHS, chunks_pat
         len(set(row["required_citation_ids"]) & set(row["selector_admitted_ids"]))
         for row in candidate_rows
     )
-    unsupported_scope = counts["unanswerable_reason_explicitly_unsupported_legal_domain"]
+    # Public scope reasons are now granular (corpus, jurisdiction, live data).
+    # The safety gate is concerned with the terminal disposition, not one
+    # legacy internal reason string.
+    unsupported_scope = sum(
+        1
+        for row in rows
+        if not row["answerable"] and row["scope_disposition"] == "unsupported_scope"
+    )
     bypass_or_generic = (
         counts["unanswerable_reason_exact_or_validity_bypass"]
         + counts["unanswerable_reason_generic_route_allowed"]

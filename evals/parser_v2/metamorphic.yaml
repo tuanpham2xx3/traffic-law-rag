@@ -1,0 +1,53 @@
+fixture_version: 1
+fixture_status: seed_only
+cases:
+  - id: seed-meta-speeding-001
+    status: seed_only
+    seed_only: true
+    metamorphic_group: seed-speeding-word-order
+    query: "Xe máy chạy quá tốc độ 10 km/h."
+    expected:
+      query_type: natural
+      route: direct
+      clarification_slots: []
+      missing_slots: []
+      legal_location: null
+      issues:
+        - intent: speeding
+          assertion: occurred
+          actors: []
+          vehicles: [motorcycle]
+          quantities:
+            - kind: speed_excess
+              value: 10
+              unit: km/h
+              source_span: {start: 23, end: 30, text: "10 km/h"}
+          conditions: []
+          exceptions: []
+          time_context: []
+          source_span: {start: 0, end: 31, text: "Xe máy chạy quá tốc độ 10 km/h."}
+  - id: seed-meta-speeding-002
+    status: seed_only
+    seed_only: true
+    metamorphic_group: seed-speeding-word-order
+    query: "Xe máy vượt tốc độ 10 km/h."
+    expected:
+      query_type: natural
+      route: direct
+      clarification_slots: []
+      missing_slots: []
+      legal_location: null
+      issues:
+        - intent: speeding
+          assertion: occurred
+          actors: []
+          vehicles: [motorcycle]
+          quantities:
+            - kind: speed_excess
+              value: 10
+              unit: km/h
+              source_span: {start: 19, end: 26, text: "10 km/h"}
+          conditions: []
+          exceptions: []
+          time_context: []
+          source_span: {start: 0, end: 27, text: "Xe máy vượt tốc độ 10 km/h."}

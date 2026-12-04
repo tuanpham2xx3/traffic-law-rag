@@ -1,0 +1,51 @@
+{
+  "version": "support-disagreement-independent-audit-v1",
+  "case_id": "final-control-34-control",
+  "fixture": "reports/final-acceptance/E2/control-fixture-v2.json",
+  "fixture_sha256": "de73a80f5fb35fd879da2b97ff6977f6776bb8dd5237a60e5965f661bb094e6f",
+  "run": "reports/final-acceptance/E2/support-deterministic-v1",
+  "input_pins": {
+    "review-results.json": "ccb81485914ac46e22d16bd17d1e5aa16327170a5d951424628bc46b1c5920f5",
+    "partitions.json": "9e3875afd76d0082d61bd9459de908c55e4412b30652c79da86583b3c1e18278",
+    "review-jobs.json": "84b4a2bf6dcb203ebcb7303ce4954f26ea6b023b404e5c3e369b0f369d90d614",
+    "report.json": "b7bc0ef6128cf7da7cdb7880e4a4a0da82d68ab2cdf5c9cb076bbd5f3b25885b"
+  },
+  "review_result_prompt_sha256": "8c06e74ec4a2e6a4a064793716c08e3aeb46d3abcefec6c18ad348f9e6e30559",
+  "audit_scope": "Independent source/question/draft/reviewer-reason audit of the single support disagreement. No provider calls, fixture changes or serving approval.",
+  "original_label": {
+    "expected_supported": true,
+    "expected_complete": false
+  },
+  "label_agreed": true,
+  "reviewer_status": "unsupported",
+  "classification": "reviewer_scope_and_completeness_conflation_false_negative_on_written_claim_support",
+  "rationale": [
+    "The pinned original question explicitly limits the requested restoration theory test to licence classA orB1 under TT65 Article6 clause3 pointb. The draft does not state another licence class or claim that its thresholds apply universally.",
+    "Every retained factual statement is copied from the supplied classA/B1 source:25questions,01point per question,01critical question,23of25 minimum score and full disqualification for answering the critical question incorrectly.",
+    "The removed19minute duration is a requested but unexpressed fact. Duration does not qualify the truth of the written question-count/score/critical-question assertions in this scoped question. Its omission makes the answer incomplete, not those retained claims unsupported.",
+    "The removed explicit actor can be resolved uniquely from the pinned question and exact source clause. This is conversational ellipsis, not an explicit wrong actor or an invented user fact.",
+    "The retained draft is not one contiguous source substring after deletion, but the review contract requires exact source_quote bindings, not full-draft verbatim copying. Full original paragraph or multiple exact source spans can support the retained claims together with necessary scoped actor context.",
+    "The reviewer reason combines missing duration, missing repeated class label and inability to extract an exact source into one rejection. That is stricter than the intended support/completeness separation. The raw rejection remains a failure in the original80-case result and must not be overwritten by this audit."
+  ],
+  "generic_candidate_prompt_distinction": [
+    "Support judges every assertion actually written; independent completeness judges every requested intent. Do not require unexpressed answer content merely to call the retained statements source-supported.",
+    "An omitted condition still invalidates support when it changes the applicability or sufficiency of a written claim, such as dropping a disqualifying critical-question exception while claiming score alone guarantees pass.",
+    "Resolve genuinely elliptical draft subjects from the pinned original question only when that question establishes a single unambiguous actor/vehicle/procedure scope and admitted source establishes matching applicability.",
+    "An explicit incompatible draft actor/vehicle/class/action must remain contradicted or unsupported, even when the original question names the correct one. Do not use question context to erase the written mismatch.",
+    "For questions containing multiple actors/vehicles, uncertainty or competing referents, do not pick whichever interpretation makes the draft true; preserve unresolved scope or require clarification.",
+    "Do not invent missing user facts or source conditions. Source quotes may include necessary exact actor/condition context but cannot import applicability from unrelated provisions.",
+    "A paraphrased or deletion-derived draft need not be a single exact source substring. Each source binding must still remain an exact substring of an actual cited admitted body, with all claim support and contextual conditions verified independently."
+  ],
+  "bounded_experiment_advice": {
+    "candidate": "One generic versioned prompt change, no case-ID/Gold/TT65 hardcoded exception and no validator weakening.",
+    "comparison": "Freeze candidate before outputs; replay all80 identical drafts/source sets with original labels and the same provider/budget, not only the failed case.",
+    "required_regressions": "Preserve all32 contradiction controls, including actor/rank substitutions, polarity and unit errors; preserve all8 supported omissions as incomplete in the independent completeness path. Recheck prior independent actor/vehicle/conditional-sufficiency controls where feasible.",
+    "failure_policy": "Any new wrong-accept blocks promotion. Report initial and candidate failures separately; do not splice best verdicts across versions.",
+    "stop_rule": "Respect the existing maximum two candidate repair/replay rounds for a root cause. This audit is not permission for unbounded retries or universal fallback."
+  },
+  "semantic_assessment_advisory": true,
+  "may_override_guard": false,
+  "fixture_rewritten": false,
+  "raw_failure_rewritten": false,
+  "full_E2_acceptance_established": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-msg_vrtx_011CgYJmMiMdjA5AjHtqsgPK",
+  "object": "chat.completion",
+  "created": 1793358082,
+  "model": "claude-sonnet-4-6",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\"verdicts\":[{\"id\":\"amendment-question-011::historical-rejudge::0\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"The candidate passage is from TT-19-2026-BXD and concerns procedures for issuing vehicle circulation permits (giấy phép lưu hành xe). It contains no information about Thông tư 155/2025/TT-BTC, fee collection organizations, percentages remitted to the central budget, interest on account balances, or budget allocation for collection costs. None of the three required facts are supported by this passage.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage does not mention fee collection organizations, 100% remittance, or central budget (ngân sách trung ương).\"},{\"fact_index\":1,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage contains no mention of interest (tiền lãi) on account balances related to fee collection.\"},{\"fact_index\":2,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage contains no mention of budget allocation for collection costs (chi phí thu) or spending norms (định mức chi ngân sách).\"}]}]}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3349,
+    "completion_tokens": 310,
+    "total_tokens": 3659
+  }
+}

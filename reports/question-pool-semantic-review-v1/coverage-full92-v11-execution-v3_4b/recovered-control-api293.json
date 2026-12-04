@@ -1,0 +1,393 @@
+{
+  "packet_id": "LAW-DUONGBO-2024::dieu_39::coverage_batch_1",
+  "packet_sha256": "8e1690283d44abe10e7e461af012fb88735002be5267a30e5a67a98020b9e53c",
+  "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-full92-v7-execution-v3_1\\execution\\4a94420965caf92bddda01b74da4aa64a577349bd0714f137db86d3267a71532\\raw\\api-293-a4c309fd158df84d.json",
+  "request": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-full92-v7-execution-v3_1\\execution\\4a94420965caf92bddda01b74da4aa64a577349bd0714f137db86d3267a71532\\raw\\api-293-a4c309fd158df84d.request.json",
+  "wire": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-full92-v7-execution-v3_1\\execution\\4a94420965caf92bddda01b74da4aa64a577349bd0714f137db86d3267a71532\\raw\\api-293-a4c309fd158df84d.wire.json",
+  "raw_sha256": "4a5ac484e1f4dcb129d2ca8dd37407a655f11dad9ec31315c079463ba7cb33df",
+  "request_sha256": "3a235cf9f7dd81b650705e9efcf79f77077f02f6d475a2c50362bce2345fc5f9",
+  "wire_sha256": "99792d232ec3a32c9e8304e987c5e6e30e79df5a96493d31bb4b218ec569d3d7",
+  "prompt_sha256": "d9495641b6978726c39f73e84f863309f1c2593192747c21f03c4c693c652b90",
+  "requested_model": "ag/gemini-3.8-flash-high",
+  "actual_wire_model": "gemini-3.8-flash-n",
+  "finish_reason": "stop",
+  "response_parse": {
+    "parser_revision": "question-pool-coverage-execution-v3.2-recovered-control",
+    "fence_removed": true,
+    "parsed_response_sha256": "3afb34057458f15129c8648828ceec2a1a695e50a6d298d4e64918ddd3bee482"
+  },
+  "schema_validation_errors": [],
+  "recovered_response": {
+    "id": "job_8e1690283d44abe1",
+    "source_hash": "3c64887513aa316caf43d960107dec1423dc942ecf8b75e8f85223a7bb1e1ac5",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Bến xe phải được xây dựng tại các đô thị là trung tâm hành chính cấp huyện trở lên và các khu vực cần thiết khác để phục vụ vận tải hành khách công cộng.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "bến xe",
+        "vehicle": null,
+        "action": "phải được xây dựng",
+        "conditions": [
+          "tại các đô thị là trung tâm hành chính cấp huyện trở lên và các khu vực cần thiết khác để phục vụ vận tải hành khách công cộng"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Xây dựng bến xe"
+      },
+      {
+        "id": "p2a",
+        "fact": "Bãi đỗ xe được xây dựng phù hợp với nhu cầu đỗ xe tại các khu vực trong đô thị, ngoại ô thành phố, thị xã, đường có lưu lượng vận tải lớn và các khu vực khác khi cần thiết để phục vụ đỗ xe, trông giữ xe.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "bãi đỗ xe",
+        "vehicle": "xe tải, xe khách, xe con, các loại xe khác",
+        "action": "được xây dựng phù hợp với nhu cầu đỗ xe",
+        "conditions": [
+          "tại các khu vực trong đô thị, ngoại ô thành phố, thị xã, đường có lưu lượng vận tải lớn và các khu vực khác khi cần thiết để phục vụ đỗ xe, trông giữ xe"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Quy hoạch và phân loại bãi đỗ xe"
+      },
+      {
+        "id": "p2b",
+        "fact": "Bãi đỗ xe gồm: bãi đỗ xe tải; bãi đỗ xe khách, xe con; bãi đỗ xe dùng cho nhiều loại xe;",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "bãi đỗ xe",
+        "vehicle": "xe tải, xe khách, xe con, các loại xe khác",
+        "action": "được xây dựng phù hợp với nhu cầu đỗ xe",
+        "conditions": [
+          "tại các khu vực trong đô thị, ngoại ô thành phố, thị xã, đường có lưu lượng vận tải lớn và các khu vực khác khi cần thiết để phục vụ đỗ xe, trông giữ xe"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Quy hoạch và phân loại bãi đỗ xe"
+      },
+      {
+        "id": "p3",
+        "fact": "Bến xe được đầu tư, xây dựng đáp ứng yêu cầu quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Giao thông vận tải ban hành.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "bến xe",
+        "vehicle": null,
+        "action": "được đầu tư, xây dựng đáp ứng yêu cầu quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Giao thông vận tải ban hành",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Quy chuẩn kỹ thuật bến xe"
+      },
+      {
+        "id": "p4",
+        "fact": "Đối với bãi đỗ xe đô thị, việc đầu tư, xây dựng thực hiện theo quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Xây dựng ban hành.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "bãi đỗ xe đô thị",
+        "vehicle": null,
+        "action": "thực hiện theo quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Xây dựng ban hành",
+        "conditions": [
+          "đối với bãi đỗ xe đô thị"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Quy chuẩn kỹ thuật bãi đỗ xe đô thị"
+      },
+      {
+        "id": "p5",
+        "fact": "Trạm dừng nghỉ phải xây dựng ngoài phạm vi hành lang an toàn đường bộ, bảo đảm quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Giao thông vận tải ban hành.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "trạm dừng nghỉ",
+        "vehicle": null,
+        "action": "phải xây dựng ngoài phạm vi hành lang an toàn đường bộ, bảo đảm quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Giao thông vận tải ban hành",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Yêu cầu xây dựng trạm dừng nghỉ"
+      },
+      {
+        "id": "p6",
+        "fact": "Trạm dừng nghỉ, bến xe phải có hệ thống sạc điện cho phương tiện giao thông cơ giới sử dụng năng lượng điện theo quy định của pháp luật về tiêu chuẩn, quy chuẩn kỹ thuật.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "trạm dừng nghỉ, bến xe",
+        "vehicle": "phương tiện giao thông cơ giới sử dụng năng lượng điện",
+        "action": "phải có hệ thống sạc điện theo quy định của pháp luật về tiêu chuẩn, quy chuẩn kỹ thuật",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Hệ thống sạc điện tại bến xe và trạm dừng nghỉ"
+      },
+      {
+        "id": "p7",
+        "fact": "Bãi đỗ xe được ưu tiên bố trí hệ thống sạc điện cho phương tiện giao thông cơ giới sử dụng năng lượng điện.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "bãi đỗ xe",
+        "vehicle": "phương tiện giao thông cơ giới sử dụng năng lượng điện",
+        "action": "ưu tiên bố trí hệ thống sạc điện",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Ưu tiên hệ thống sạc điện tại bãi đỗ xe"
+      },
+      {
+        "id": "p8",
+        "fact": "Bến xe, bãi đỗ xe, trạm dừng nghỉ được kết hợp đầu tư, xây dựng để thực hiện hoạt động dịch vụ thương mại.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "bến xe, bãi đỗ xe, trạm dừng nghỉ",
+        "vehicle": null,
+        "action": "được kết hợp đầu tư, xây dựng để thực hiện hoạt động dịch vụ thương mại",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Dịch vụ thương mại tại bến xe, bãi đỗ xe, trạm dừng nghỉ"
+      },
+      {
+        "id": "p9",
+        "fact": "Điểm dừng xe trong đô thị và trong các khu dân cư, cơ quan, tổ chức nhằm đáp ứng nhu cầu dừng xe phục vụ giao thông đô thị và các khu vực, địa điểm này.",
+        "source_unit_id": "b6",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "điểm dừng xe trong đô thị và trong các khu dân cư, cơ quan, tổ chức",
+        "vehicle": null,
+        "action": "nhằm đáp ứng nhu cầu dừng xe phục vụ giao thông đô thị và các khu vực, địa điểm này",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Mục đích điểm dừng xe đô thị, khu dân cư, cơ quan"
+      },
+      {
+        "id": "p10",
+        "fact": "Điểm dừng xe trong phạm vi đường bộ được bố trí tại một số vị trí nhất định dành cho xe ô tô để đón, trả khách.",
+        "source_unit_id": "b7",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "điểm dừng xe trong phạm vi đường bộ",
+        "vehicle": "xe ô tô",
+        "action": "được bố trí tại một số vị trí nhất định dành cho xe ô tô để đón, trả khách",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Bố trí điểm dừng đón trả khách cho xe ô tô"
+      },
+      {
+        "id": "p11",
+        "fact": "Đối với các đường ngoài đô thị được đầu tư, xây dựng mới hoặc nâng cấp, mở rộng, cải tạo thì điểm dừng xe phải được xây dựng ngoài phạm vi đường bộ.",
+        "source_unit_id": "b8",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "điểm dừng xe",
+        "vehicle": null,
+        "action": "phải được xây dựng ngoài phạm vi đường bộ",
+        "conditions": [
+          "đối với các đường ngoài đô thị được đầu tư, xây dựng mới hoặc nâng cấp, mở rộng, cải tạo"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Xây dựng điểm dừng xe đường ngoài đô thị"
+      },
+      {
+        "id": "p12",
+        "fact": "Trạm thu phí đường bộ là nơi thu tiền sử dụng đường bộ đối với phương tiện tham gia giao thông đường bộ.",
+        "source_unit_id": "b9",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "trạm thu phí đường bộ",
+        "vehicle": "phương tiện tham gia giao thông đường bộ",
+        "action": "là nơi thu tiền sử dụng đường bộ đối với phương tiện tham gia giao thông đường bộ",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Khái niệm trạm thu phí đường bộ"
+      },
+      {
+        "id": "p13",
+        "fact": "Công trình kiểm soát tải trọng xe để xác định tải trọng trục xe, khối lượng toàn bộ của xe tham gia giao thông trên đường bộ, bảo đảm phù hợp với quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Giao thông vận tải ban hành.",
+        "source_unit_id": "b10",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "công trình kiểm soát tải trọng xe",
+        "vehicle": "xe tham gia giao thông trên đường bộ",
+        "action": "để xác định tải trọng trục xe, khối lượng toàn bộ của xe tham gia giao thông trên đường bộ, bảo đảm phù hợp với quy chuẩn kỹ thuật quốc gia do Bộ trưởng Bộ Giao thông vận tải ban hành",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Chức năng và quy chuẩn công trình kiểm soát tải trọng xe"
+      },
+      {
+        "id": "p14",
+        "fact": "Bộ Giao thông vận tải, Ủy ban nhân dân cấp tỉnh quyết định vị trí xây dựng, lắp đặt công trình kiểm soát tải trọng xe trên đường bộ thuộc phạm vi quản lý.",
+        "source_unit_id": "b11",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "Bộ Giao thông vận tải, Ủy ban nhân dân cấp tỉnh",
+        "vehicle": null,
+        "action": "quyết định vị trí xây dựng, lắp đặt công trình kiểm soát tải trọng xe trên đường bộ thuộc phạm vi quản lý",
+        "conditions": [
+          "trên đường bộ thuộc phạm vi quản lý"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thẩm quyền quyết định vị trí công trình kiểm soát tải trọng xe"
+      },
+      {
+        "id": "p15",
+        "fact": "Cơ quan quản lý đường bộ, cơ quan chức năng có thẩm quyền, tổ chức được giao quản lý, vận hành, khai thác, bảo trì công trình đường bộ sử dụng công trình kiểm soát tải trọng xe để thực hiện việc thu thập, phân tích, đánh giá tác động của tải trọng trục xe, khối lượng toàn bộ của xe đến an toàn công trình, an toàn giao thông đường bộ; phát hiện vi phạm, xử lý theo quy định của pháp luật.",
+        "source_unit_id": "b12",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "cơ quan quản lý đường bộ, cơ quan chức năng có thẩm quyền, tổ chức được giao quản lý, vận hành, khai thác, bảo trì công trình đường bộ",
+        "vehicle": "xe tham gia giao thông đường bộ",
+        "action": "sử dụng công trình kiểm soát tải trọng xe để thu thập, phân tích, đánh giá tác động của tải trọng trục xe, khối lượng toàn bộ của xe đến an toàn công trình, an toàn giao thông đường bộ; phát hiện vi phạm, xử lý theo quy định của pháp luật",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Sử dụng công trình kiểm soát tải trọng xe"
+      },
+      {
+        "id": "p16",
+        "fact": "Dữ liệu thu thập từ công trình kiểm soát tải trọng xe phải được kết nối, chia sẻ kịp thời với lực lượng Cảnh sát giao thông để xử lý vi phạm pháp luật.",
+        "source_unit_id": "b13",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "dữ liệu thu thập từ công trình kiểm soát tải trọng xe",
+        "vehicle": null,
+        "action": "phải được kết nối, chia sẻ kịp thời với lực lượng Cảnh sát giao thông để xử lý vi phạm pháp luật",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Kết nối và chia sẻ dữ liệu kiểm soát tải trọng xe"
+      },
+      {
+        "id": "p17",
+        "fact": "Bộ trưởng Bộ Giao thông vận tải quy định về hoạt động của bến xe, bãi đỗ xe, trạm dừng nghỉ, điểm dừng xe, trạm thu phí đường bộ, công trình kiểm soát tải trọng xe trên đường bộ; quy định trình tự, thủ tục đưa bến xe, trạm dừng nghỉ vào khai thác.",
+        "source_unit_id": "b14",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "Bộ trưởng Bộ Giao thông vận tải",
+        "vehicle": null,
+        "action": "quy định về hoạt động của bến xe, bãi đỗ xe, trạm dừng nghỉ, điểm dừng xe, trạm thu phí đường bộ, công trình kiểm soát tải trọng xe trên đường bộ; quy định trình tự, thủ tục đưa bến xe, trạm dừng nghỉ vào khai thác",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thẩm quyền ban hành quy định của Bộ trưởng Bộ Giao thông vận tải"
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Đã trích xuất đầy đủ toàn bộ 14 target bodies (b1 đến b14) của Điều 39 Luật Đường bộ 2024 thành các đơn vị câu trả lời pháp lý nguyên tử.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định về yêu cầu và vị trí xây dựng bến xe khách"
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định về xây dựng và phân loại bãi đỗ xe"
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy chuẩn kỹ thuật áp dụng đối với bến xe và bãi đỗ xe đô thị"
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Yêu cầu xây dựng và quy chuẩn kỹ thuật của trạm dừng nghỉ"
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Quy định hệ thống sạc điện và dịch vụ thương mại tại trạm dừng nghỉ, bến xe, bãi đỗ xe"
+      },
+      {
+        "source_unit_id": "b6",
+        "status": "extracted",
+        "reason": "Mục đích bố trí điểm dừng xe trong đô thị, khu dân cư, cơ quan, tổ chức"
+      },
+      {
+        "source_unit_id": "b7",
+        "status": "extracted",
+        "reason": "Bố trí điểm dừng xe đón, trả khách trong phạm vi đường bộ"
+      },
+      {
+        "source_unit_id": "b8",
+        "status": "extracted",
+        "reason": "Yêu cầu xây dựng điểm dừng xe đối với đường ngoài đô thị khi đầu tư mới, nâng cấp, mở rộng, cải tạo"
+      },
+      {
+        "source_unit_id": "b9",
+        "status": "extracted",
+        "reason": "Khái niệm và mục đích của trạm thu phí đường bộ"
+      },
+      {
+        "source_unit_id": "b10",
+        "status": "extracted",
+        "reason": "Mục đích và quy chuẩn kỹ thuật của công trình kiểm soát tải trọng xe"
+      },
+      {
+        "source_unit_id": "b11",
+        "status": "extracted",
+        "reason": "Thẩm quyền quyết định vị trí xây dựng công trình kiểm soát tải trọng xe"
+      },
+      {
+        "source_unit_id": "b12",
+        "status": "extracted",
+        "reason": "Chủ thể và mục đích sử dụng công trình kiểm soát tải trọng xe"
+      },
+      {
+        "source_unit_id": "b13",
+        "status": "extracted",
+        "reason": "Quy định kết nối, chia sẻ dữ liệu kiểm soát tải trọng xe với Cảnh sát giao thông"
+      },
+      {
+        "source_unit_id": "b14",
+        "status": "extracted",
+        "reason": "Thẩm quyền ban hành quy định hướng dẫn của Bộ trưởng Bộ Giao thông vận tải"
+      }
+    ]
+  },
+  "recovered_response_sha256": "d8f67dc9b5c9bed93b381867e8b7b820204927bf7ca596b3a9748c91e8d599b1",
+  "authorized_transformations": [
+    {
+      "reviewer": "Codex /root",
+      "authorization": "Root-authorized existing ND39 unit-2 split: parking location suitability vs parking-lot type enumeration.",
+      "source_unit_id": "b2",
+      "original_model_unit_id": "p2",
+      "derived_unit_ids": [
+        "p2a",
+        "p2b"
+      ],
+      "facts": [
+        "Bãi đỗ xe được xây dựng phù hợp với nhu cầu đỗ xe tại các khu vực trong đô thị, ngoại ô thành phố, thị xã, đường có lưu lượng vận tải lớn và các khu vực khác khi cần thiết để phục vụ đỗ xe, trông giữ xe.",
+        "Bãi đỗ xe gồm: bãi đỗ xe tải; bãi đỗ xe khách, xe con; bãi đỗ xe dùng cho nhiều loại xe;"
+      ],
+      "transform": "replace merged model proposition with two exact contiguous source spans; preserve source/raw/wire bytes"
+    }
+  ],
+  "reviewer": "Codex /root",
+  "semantic_review_pending": true,
+  "disposition": "recovered_schema_valid_pending_root_semantic_gate",
+  "immutable_receipts": {
+    "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-full92-v7-execution-v3_1\\execution\\4a94420965caf92bddda01b74da4aa64a577349bd0714f137db86d3267a71532\\raw\\api-293-a4c309fd158df84d.json": "4a5ac484e1f4dcb129d2ca8dd37407a655f11dad9ec31315c079463ba7cb33df",
+    "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-full92-v7-execution-v3_1\\execution\\4a94420965caf92bddda01b74da4aa64a577349bd0714f137db86d3267a71532\\raw\\api-293-a4c309fd158df84d.request.json": "3a235cf9f7dd81b650705e9efcf79f77077f02f6d475a2c50362bce2345fc5f9",
+    "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-full92-v7-execution-v3_1\\execution\\4a94420965caf92bddda01b74da4aa64a577349bd0714f137db86d3267a71532\\raw\\api-293-a4c309fd158df84d.wire.json": "99792d232ec3a32c9e8304e987c5e6e30e79df5a96493d31bb4b218ec569d3d7"
+  },
+  "raw_provider_error": "JSONDecodeError",
+  "raw_provider_detail": "Expecting value: line 1 column 1 (char 0)",
+  "raw_file_mutated": false
+}

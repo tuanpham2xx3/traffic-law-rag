@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-_A3kavDcBqKM1e8P3a2UsQs",
+  "object": "chat.completion",
+  "created": 1793330685,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"s500_0407\",\n      \"answerable\": true,\n      \"complete\": true,\n      \"facts_supported\": [\n        true\n      ],\n      \"scope_correct\": true,\n      \"conditions_correct\": true,\n      \"no_external_context\": true,\n      \"reason\": \"The query asks for the recipients of the expired vehicle list report sent by the inspection facility before January 15 every year. The positive_visible text explicitly names Cục Đăng kiểm Việt Nam, Sở Giao thông vận tải, and Phòng Cảnh sát giao thông địa phương. The fact is fully supported and concrete.\",\n      \"negatives\": [],\n      \"subject_scope_supported\": true,\n      \"subject_evidence\": [\n        {\n          \"subject\": \"cơ sở đăng kiểm\",\n          \"quote\": \"Điều 26. Trách nhiệm của cơ sở đăng kiểm\"\n        }\n      ],\n      \"facts_concrete\": [\n        true\n      ],\n      \"complete_enumeration\": true\n    },\n    {\n      \"id\": \"s500_0425\",\n      \"answerable\": true,\n      \"complete\": true,\n      \"facts_supported\": [\n        true\n      ],\n      \"scope_correct\": true,\n      \"conditions_correct\": true,\n      \"no_external_context\": true,\n      \"reason\": \"The query asks whether Thanh tra đường bộ has the authority to inspect and handle violations regarding technical safety and environmental protection inspection for vehicles of the Vietnam People's Army on defense duty. The positive_visible text explicitly excludes inspection activities for vehicles of the People's Army and People's Public Security forces performing defense and security tasks. The fact and quote accurately reflect this exclusion.\",\n      \"negatives\": [],\n      \"subject_scope_supported\": true,\n      \"subject_evidence\": [\n        {\n          \"subject\": \"Thanh tra đường bộ\",\n          \"quote\": \"Điều 83. Thanh tra đường bộ\"\n        }\n      ],\n      \"facts_concrete\": [\n        true\n      ],\n      \"complete_enumeration\": true\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3619,
+    "completion_tokens": 503,
+    "total_tokens": 4122
+  }
+}

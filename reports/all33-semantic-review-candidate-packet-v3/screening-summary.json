@@ -1,0 +1,50 @@
+{
+  "authoring_authorized": 0,
+  "existing_train_facts": 394,
+  "existing_train_queries": 332,
+  "limits": [
+    "Lexical screening cannot certify absence of paraphrased semantic overlap.",
+    "Sources belong to a proposed split; no authoring permission is granted.",
+    "Nearest evaluation rows are source-unit candidates, not authored heldout questions."
+  ],
+  "new_questions": 0,
+  "passed": true,
+  "review_packet_instrument_counts": {
+    "08-VBHN-BTC-2023": 2,
+    "LAW-DUONGBO-2024": 194,
+    "LAW-TTATGTDB-2024": 193,
+    "ND-156-2024": 21,
+    "ND-166-2024": 53,
+    "ND-176-2024": 31,
+    "TT-17-2026-BXD": 1,
+    "TT-40-2025-BXD": 5
+  },
+  "review_packet_instruments": 8,
+  "review_packet_rows": 500,
+  "review_packet_topic_counts": {
+    "fees_finance": 6,
+    "infrastructure_safety": 61,
+    "inspection_technical": 65,
+    "licensing_training": 18,
+    "other_normative": 277,
+    "penalties_enforcement": 21,
+    "procedures_documents": 18,
+    "transport_business": 30,
+    "validity_amendment": 4
+  },
+  "schema": "all33-bounded-slot-source-review-v1",
+  "screened_proposed_slots": 1685,
+  "screening_reasons": {
+    "candidate_for_manual_source_review": 550,
+    "cross_reference_context_requires_resolution": 397,
+    "effect_or_other_type_requires_relation_review": 36,
+    "existing_train_high_lexical_similarity_requires_separate_review": 21,
+    "existing_train_literal_fact_overlap": 38,
+    "generic_or_structural_text_without_useful_answer_fact": 429,
+    "new_evaluation_high_lexical_similarity_requires_component_review": 1,
+    "shared_12word_source_span_with_new_evaluation_requires_closure": 10,
+    "unit_requires_scope_refinement": 203
+  },
+  "semantic_reviewed": 0,
+  "status": "SOURCE_REVIEW_PACKET_PREPARED_NOT_AUTHORIZED"
+}

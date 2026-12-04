@@ -1,0 +1,48 @@
+{
+  "schema": "luna-draft50-train-readiness-audit-v2",
+  "status": "NOT_TRAIN_READY",
+  "question_drafts": 50,
+  "draft_shape_token_gate": "PASS",
+  "train_admitted": 0,
+  "unique_source_units": 50,
+  "unique_article_families": 41,
+  "source_instruments": 13,
+  "all33_preflight": {
+    "status": "STOP_PREREQUISITE_GATE_FAILED",
+    "authorized_train_slots": 0,
+    "allocation_manifest_passed": false,
+    "coverage_targets_passed": false,
+    "atomic_unit_denominator_reviewed": false,
+    "semantic_component_closure_reviewed": false,
+    "split_frozen_for_authoring": false,
+    "baseline_training_lineage_verified": true
+  },
+  "next_required_work": [
+    "Complete semantic review of atomic answer-unit denominator; current 15,564 rows are structural spans, not certified atomic facts.",
+    "Complete semantic duplicate/amendment closure; unresolved effect groups remain quarantined.",
+    "Recompute coverage allocation from reviewed eligible TRAIN units and repair split; do not turn pending flags into PASS.",
+    "Freeze a new split before creating or admitting new TRAIN questions.",
+    "Only then complete exact positive/source review and 100 zero-fact negative reviews for this 50-question batch."
+  ],
+  "limits": [
+    "The 50 are bounded drafts only.",
+    "No facts were admitted to TRAIN332.",
+    "No current-law validity is certified.",
+    "No 9Router/provider calls were made."
+  ],
+  "inputs": {
+    "reports/luna-draft50-output-v2/questions.jsonl": "c5f8d3f2bfc310ed9466ccc5420daae4feb31284aca158a7c0a249f948b0f571",
+    "reports/all33-authoring-fact-seeds-v2/fact-seeds.jsonl": "92999e9661a4784912588b64cd3eaa403e5e9dc8b95b3254aab8fbeb71f4b113",
+    "reports/all33-coverage-v2-r5/02-answer-units/summary.json": "eeba001129c33d44090769cd7306e9ec90feb25b38b88554eab54cf03a02a20a",
+    "reports/all33-coverage-v2-r5/03-components/summary.json": "ce1b0b7cc2e8454e2ddd755f3e67fc515df112fa6632f6c6c359b38244816fba",
+    "reports/all33-coverage-v2-r5/04-split/split-audit.json": "2e9275b9111b7d0f23563a171b90546693487506ac2ebe8f6b3017fadd6c21b1",
+    "reports/all33-coverage-v2-r5/05-allocation/coverage-targets.json": "b1397d460e490cb24ecf9053e82d59c5920761c77ad304c9fa4c4a6968ce994a"
+  },
+  "source_binding_check": "PASS_50_OF_50_EXACT_SOURCE_HASH_SPAN_PDF_PAGE_BINDINGS",
+  "question_output_gate": "PASS_50_OF_50_SCHEMA_AND_TOKEN_LIMITS",
+  "answer_fact_exact_match": "50/50 answers byte-equal to required fact text after strip",
+  "negative_candidates_reviewed": 0,
+  "reviewed_negative_pairs": 0,
+  "semantic_question_review": "NOT_INDEPENDENTLY_ADJUDICATED",
+  "family_repetition_note": "41 article families for 50 distinct source units is a coverage/diversity concern, but not by itself a formal admission failure; the fail-closed global preflight is the blocker."
+}

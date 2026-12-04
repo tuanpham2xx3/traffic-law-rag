@@ -1,0 +1,34 @@
+{
+  "baseline_id": "situation-parser-v1-p0-local-2026-09-06",
+  "corpus_fingerprint": "unavailable_no_local_corpus_file",
+  "deployment": {
+    "fe_deployment": "not_contacted",
+    "target": "local_fixture_baseline"
+  },
+  "environment": {
+    "execution": "deterministic_local_only",
+    "external_services": "disabled",
+    "python_version": "3.12.10",
+    "query_date": "2026-07-07",
+    "runtime_flags": {
+      "parser_v2_mode": "off",
+      "rf15_enabled": false
+    }
+  },
+  "fixture": {
+    "case_count": 55,
+    "path": "tests/fixtures/situation-parser-gold-v1.yaml",
+    "sha256": "08f6840627d5d9bb06d86c4656f7f524d55f819684be5fd97833a9b70e5f2967"
+  },
+  "git": {
+    "branch": "wip/pre-demo-no-auth-ip-history",
+    "commit": "4e79de6c985f18235a3a9ec83997e4c410285dd9",
+    "dirty": true
+  },
+  "parser_version": "situation_parser_v1",
+  "runtime": {
+    "package": "traffic_rag",
+    "parser_v2": "2.0.0-alpha.1",
+    "v1_parser_module": "traffic_rag.query_understanding.situation_parser"
+  }
+}

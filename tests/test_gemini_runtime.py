@@ -1,4 +1,5 @@
 from traffic_rag.runtime.gemini import (
+    AntigravityProvider,
     GeminiRuntime,
     GeminiRuntimeConfig,
     MockGeminiProvider,
@@ -15,6 +16,19 @@ def test_json_object_parser_accepts_gemma_markdown_fence():
     assert parse_json_object_text('```json\n{"route":"smalltalk"}\n```') == {
         "route": "smalltalk"
     }
+
+
+def test_antigravity_provider_is_selected_from_environment():
+    config = config_from_env(
+        {
+            "GEMINI_PROVIDER": "antigravity",
+            "GEMINI_ANTIGRAVITY_BASE_URL": "http://127.0.0.1:8877/v1",
+            "GEMINI_API_KEY": "local-antigravity",
+        }
+    )
+    runtime = GeminiRuntime(config)
+    assert isinstance(runtime.provider, AntigravityProvider)
+    assert runtime.provider.base_url == "http://127.0.0.1:8877/v1"
 
 
 def test_env_loader_and_key_pool_parser(tmp_path):

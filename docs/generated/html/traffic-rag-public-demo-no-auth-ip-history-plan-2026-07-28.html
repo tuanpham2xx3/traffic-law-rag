@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kế hoạch triển khai Public Demo không đăng nhập, lưu lịch sử theo IP</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="python-codebase-cleanup-plan.html">Python Codebase Cleanup Plan</a><a class="nav-link" href="python-import-index.html">Python Import Index</a><a class="nav-link" href="readme.html">Architecture Docs</a><a class="nav-link" href="remaining-folder-cleanup-plan.html">Remaining Folder Cleanup Plan</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="bm25-location-lock-owner-approval.html">BM25 Location-Lock Owner Approval Request</a><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="easy-native-ocr-batch-report-2026-09-06.html">Báo cáo OCR nhóm PDF dễ 2026-09-06</a><a class="nav-link" href="ingestion-readme.html">ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</a><a class="nav-link" href="nd168-ocr-official-consensus-report-2026-09-06.html">Báo cáo OCR ND-168-2024 đối chiếu nguồn chính thức</a><a class="nav-link" href="ocr-v2-overnight-batch-report-2026-09-07.html">Báo cáo OCR v2 — batch đêm 2026-09-07</a><a class="nav-link" href="ocr-v2-runbook.html">OCR v2 local runbook</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-hybrid-retrieval-design.html">Traffic-RAG hybrid retrieval design</a><a class="nav-link" href="traffic-rag-ke-hoach-pipeline-ocr-moi.html">Traffic-RAG - Ke hoach pipeline OCR moi</a><a class="nav-link" href="traffic-rag-ocr-paddle-gemini31-review-plan-2026-09-06.html">Traffic-RAG - Plan OCR Paddle + Gemini 3.1 review toàn corpus</a><a class="nav-link" href="traffic-rag-retrieval-eval-bm25-hardening-plan.html">Traffic-RAG - Retrieval Evaluation + BM25 Hardening</a><a class="nav-link" href="tt47-ocr-token-eval-report-2026-09-06.html">Báo cáo thử OCR và tiêu thụ token TT-47-2024-BGTVT</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="table-extraction-hardening-c8069501-plan.html">Kế hoạch: củng cố trích xuất bảng cho ingestion/</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a><a class="nav-link" href="traffic-rag-situation-parser-plan.html">Traffic-RAG - Situation Parser Candidate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="cit-01a-backend-citation-resolver.html">CIT-01A — Backend Citation Resolver and API</a><a class="nav-link" href="cit-01b-frontend-source-panel.html">CIT-01B — Frontend Source Panel Integration</a><a class="nav-link" href="cit-01c-r2-corpus-release-sync.html">CIT-01C — R2 Corpus Release and Sync</a><a class="nav-link" href="readme.html">CIT-01 — Public Legal Citation Detail</a><a class="nav-link" href="cit-02-citation-data-presentation-quality-plan.html">CIT-02 — Citation Data and Presentation Quality Campaign</a><a class="nav-link" href="cit-02-implementation-run-2026-07-04.html">CIT-02 implementation run — 2026-07-04</a><a class="nav-link" href="rf15-citation-recovery-improvement-plan.html">RF15 Citation Recovery Improvement Plan</a><a class="nav-link" href="rf15-claim-aware-citation-selector-plan.html">RF15 Claim-Aware Citation Selector Implementation Plan</a><a class="nav-link" href="rf15-live-benchmark-remediation-plan.html">RF15 Live-Benchmark Remediation Plan</a><a class="nav-link" href="rf15-v2-300-benchmark-remediation-plan.html">RF15 v2 — Kế hoạch khắc phục benchmark 300 câu</a><a class="nav-link" href="rf15-v2-300-evidence-first-implementation-plan.html">RF15 v2 — Evidence-first implementation plan cho benchmark 300 câu</a><a class="nav-link" href="rf15-v2-lab-benchmark-fixture-request.html">RF15 v2 — Yêu cầu tạo fixture benchmark từ corpus pháp luật</a><a class="nav-link" href="rf15-v2-scope-firewall-contract-plan.html">RF15 v2 — Scope Firewall &amp; Executable Contract Plan</a><a class="nav-link" href="rf15_v2_taxonomy_and_review.html">RF15 v2 corpus fixture — taxonomy and review</a><a class="nav-link" href="rf2-gold-owner-review-checklist-2026-07-07.html">RF2 Gold Owner Review Checklist - 2026-07-07</a><a class="nav-link" href="rf2-real-corpus-sourcing-plan.html">RF2 Real-corpus Sourcing Plan</a><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a><a class="nav-link" href="traffic-rag-live-playwright-gold-pentest-plan-2026-09-05.html">Traffic RAG Live Playwright Gold Pentest Plan</a><a class="nav-link" href="traffic-rag-parser-v2-rebuild-test-score-plan-2026-09-06.html">Traffic RAG Parser V2 Rebuild, Test and Scoring Plan</a><a class="nav-link" href="traffic-rag-rf1-implementation-run-2026-07-07.html">RF1 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf1-rag-framework-architecture-campaign-plan.html">RF1 - RAG Framework Architecture Campaign Plan</a><a class="nav-link" href="traffic-rag-rf10-1-gemini-answer-benchmark-run-2026-07-09.html">RF10.1 Gemini Answer Benchmark Run</a><a class="nav-link" href="traffic-rag-rf10-2-answer-completeness-run-2026-07-09.html">RF10.2 Answer Completeness Triage Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-3-answer-planning-run-2026-07-09.html">RF10.3 Answer Planning Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4-scale-answer-benchmark-run-2026-07-09.html">RF10.4 Scale Answer Benchmark Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-gold-expansion-and-100-case-run-2026-07-09.html">RF10.4a Gold Expansion and 100-Case Answer Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-owner-reviewed-gold-run-2026-07-09.html">RF10.4a Owner-Reviewed Gold Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-5-reviewed-answer-triage-run-2026-07-09.html">RF10.5 Reviewed Answer Triage Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-apply-run-2026-07-09.html">RF10.5a Metadata Gold Cleanup Apply Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-review-2026-07-09.html">RF10.5a Metadata Gold Cleanup Review</a><a class="nav-link" href="traffic-rag-rf10-final-closure-2026-07-09.html">RF10 Final Closure</a><a class="nav-link" href="traffic-rag-rf10-parser-framework-graphiti-ablation-plan.html">RF10 Plan - Parser, Framework &amp; Graphiti Ablation Benchmark</a><a class="nav-link" href="traffic-rag-rf10-retrieval-decision-triage-run-2026-07-08.html">RF10-D Retrieval Decision</a><a class="nav-link" href="traffic-rag-rf11-0-legal-unit-index-plan.html">RF11.0 Legal Unit Index Plan</a><a class="nav-link" href="traffic-rag-rf11-deterministic-legal-evidence-citation-guard-plan.html">RF11 Deterministic Legal Evidence &amp; Citation Guard</a><a class="nav-link" href="traffic-rag-rf12-0-conversation-context-gate-plan.html">RF12.0 Conversation Context Gate Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-plan.html">RF12.1 Context-Limited Production E2E Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-run-2026-07-09.html">RF12.1 Context-Limited Production E2E Run</a><a class="nav-link" href="traffic-rag-rf12-2-all-flow-stability-freeze-2026-07-09.html">RF12.2-F All-Flow Stability Freeze</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-plan.html">RF12.2 Official All-Flow Stability Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-run-2026-07-09.html">RF12.2 Official All-Flow Stability Benchmark Run</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-plan.html">RF13.1 Extended Canary Evidence &amp; Limited-Scope Rollout Decision Plan</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-run-2026-07-09.html">RF13.1 Extended Canary Evidence Run</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-plan.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Plan</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-run-2026-07-09.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Run</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-plan.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-run-2026-07-09.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze Run</a><a class="nav-link" href="traffic-rag-rf13-production-hardening-controlled-rollout-plan.html">RF13 Production Hardening &amp; Controlled Rollout Plan</a><a class="nav-link" href="traffic-rag-rf13-rollout-playbook.html">RF13 Rollout Playbook</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-plan.html">RF14.5 — Credential Rotation &amp; Live Sandbox Evidence Gate</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-run-2026-07-09.html">RF14.5 Gate Run — 2026-07-09</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-plan.html">RF14.6 — Security Unblock, Live Sandbox Evidence &amp; Production Go-Live Gate</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-run-2026-07-10.html">RF14.6 Gate Run — 2026-07-10</a><a class="nav-link" href="traffic-rag-rf14-pre-production-security-ai-red-team-plan.html">RF14 — Pre-Production Security &amp; AI Red-Team Assessment</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-plan.html">RF15 — Legal Situation Slot Engine &amp; Branching Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-run-2026-07-11.html">RF15 implementation run — 2026-07-11</a><a class="nav-link" href="traffic-rag-rf15-multi-issue-shared-axis-planner-plan.html">RF15-MI — Multi-Issue Shared-Axis Legal Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-scenario-coverage-clarification-plan.html">RF15 Scenario Coverage, Applicability &amp; Clarification Plan</a><a class="nav-link" href="traffic-rag-rf2-implementation-run-2026-07-07.html">RF2 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf2-scenario-answer-gold-evidence-filtering-campaign-plan.html">RF2 - Scenario Answer Gold Expansion &amp; Evidence Filtering Campaign Plan</a><a class="nav-link" href="traffic-rag-rf2-wp3-strict-issue-evidence-filtering-plan.html">RF2 WP3 Strict Issue-Level Evidence Filtering Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-candidate-vs-control-answer-eval-plan.html">RF2 WP4 Candidate vs Control Answer Eval Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix-wp3b-strict-shadow-and-route-parser-plan.html">RF2 WP4-FIX / WP3B - Strict Shadow Evidence + Route Parser Hardening</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix2-hard-case-route-answer-plan.html">RF2 WP4-FIX.2 - Hard-Case Route and Answer Coverage</a><a class="nav-link" href="traffic-rag-rf2-wp5-regression-gates-plan.html">RF2 WP5 - Regression Gates</a><a class="nav-link" href="traffic-rag-rf2-wp6-decision-plan.html">Traffic Law RAG RF2 WP6 Decision Plan</a><a class="nav-link" href="traffic-rag-rf2-wp6-rollback-rehearsal-plan.html">RF2 WP6 Rollback Rehearsal Plan</a><a class="nav-link" href="traffic-rag-rf3-canary-package-campaign-plan.html">Traffic Law RAG RF3 Canary Package Campaign Plan</a><a class="nav-link" href="traffic-rag-rf3-implementation-run-2026-07-08.html">Traffic Law RAG RF3 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf4-controlled-canary-live-evidence-campaign-plan.html">Traffic Law RAG RF4 Controlled Canary Live Evidence Campaign Plan</a><a class="nav-link" href="traffic-rag-rf4-implementation-run-2026-07-08.html">RF4 Implementation Run - Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf5-gradual-rollout-default-readiness-campaign-plan.html">Traffic Law RAG RF5 Gradual Rollout / Default Readiness Campaign Plan</a><a class="nav-link" href="traffic-rag-rf5-implementation-run-2026-07-08.html">RF5 Implementation Run - Gradual Rollout / Default Readiness</a><a class="nav-link" href="traffic-rag-rf6-explicit-default-promotion-campaign-plan.html">Traffic Law RAG RF6 Explicit Default Promotion Campaign Plan</a><a class="nav-link" href="traffic-rag-rf6-implementation-run-2026-07-08.html">RF6 Implementation Run - Explicit Default Promotion Action</a><a class="nav-link" href="traffic-rag-rf7-1-implementation-run-2026-07-08.html">RF7.1 Implementation Run - Maintenance Baseline Freeze</a><a class="nav-link" href="traffic-rag-rf7-1-maintenance-baseline-freeze-plan.html">RF7.1 Plan - Maintenance Baseline Freeze After Post-promotion Stability</a><a class="nav-link" href="traffic-rag-rf7-implementation-run-2026-07-08.html">RF7 Implementation Run - Post-promotion Monitoring and Stability</a><a class="nav-link" href="traffic-rag-rf7-post-promotion-monitoring-campaign-plan.html">Traffic Law RAG RF7 Post-promotion Monitoring and Stability Campaign Plan</a><a class="nav-link" href="traffic-rag-rf8-1-implementation-run-2026-07-08.html">RF8.1 Implementation Run - LangGraph Canary Package</a><a class="nav-link" href="traffic-rag-rf8-1-langgraph-canary-package-plan.html">RF8.1 Plan - LangGraph Canary Package for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-2-implementation-run-2026-07-08.html">RF8.2 Implementation Run - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-2-langgraph-controlled-canary-live-evidence-plan.html">RF8.2 Plan - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-3-implementation-run-2026-07-08.html">RF8.3 Implementation Run - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-3-langgraph-rollout-promotion-monitoring-freeze-plan.html">RF8.3 Plan - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-4-implementation-run-2026-07-08.html">RF8.4 Implementation Run - Production Adapter / Dispatcher Wiring</a><a class="nav-link" href="traffic-rag-rf8-4-production-adapter-dispatcher-wiring-plan.html">RF8.4 Plan - Production Adapter / Dispatcher Wiring for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-implementation-run-2026-07-08.html">RF8 Implementation Run - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf8-langgraph-orchestration-experiment-plan.html">RF8 Plan - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf9-1-graphiti-sidecar-bundle-plan.html">RF9.1 Plan - Graphiti Sidecar Canary, Rollout, Production Attach, Monitoring &amp; Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf9-1-implementation-run-2026-07-08.html">RF9.1 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-implementation-run-2026-07-08.html">RF9.2 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-repository-hygiene-release-freeze-plan.html">RF9.2 Plan - Repository Hygiene, Full-suite Status &amp; Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-full-suite-cleanup-release-freeze-plan.html">RF9.3 Plan - Full-suite Cleanup and Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-implementation-run-2026-07-09.html">RF9.3 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-4-external-worktree-cleanup-final-freeze-plan.html">RF9.4 Plan - External Worktree Cleanup &amp; Final Repository Clean Freeze</a><a class="nav-link" href="traffic-rag-rf9-4-implementation-run-2026-07-09.html">RF9.4 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-graphiti-sidecar-experiment-plan.html">RF9 Plan - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-rf9-implementation-run-2026-07-08.html">RF9 Implementation Run - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-v1-validity-metadata-coverage-campaign-plan.html">V1 Validity Metadata Coverage Campaign</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="be-live-readiness-blockers-2026-06-30.html">BE live readiness blockers — 2026-06-30</a><a class="nav-link" href="be-live-supabase-migration-runbook-2026-07-01.html">BE live Supabase migration runbook — 2026-07-01</a><a class="nav-link" href="be12-frontend-requirements.html">BE-12 frontend requirements</a><a class="nav-link" href="be12b-ga4-production-activation.html">BE-12B GA4 production activation checklist</a><a class="nav-link" href="be13-supabase-backup-restore-completion.html">BE-13 Supabase Backup and Restore Drill Completion</a><a class="nav-link" href="be13-supabase-backup-restore-plan.html">BE-13 Supabase Backup and Restore Drill Plan</a><a class="nav-link" href="be14-frontend-server-context-contract.html">BE-14 frontend contract — server-built conversation context</a><a class="nav-link" href="be14c-memory-trust-lifecycle-completion.html">BE-14C Memory Trust Lifecycle Completion Report</a><a class="nav-link" href="be14c-memory-trust-lifecycle-plan.html">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</a><a class="nav-link" href="be15-clarification-gate-completion.html">BE-15 Clarification Gate Completion Report</a><a class="nav-link" href="be15-clarification-gate-plan.html">BE-15 — Pre-RAG Clarification Gate Plan</a><a class="nav-link" href="be16-progress-sse-contract-plan.html">BE-16 Progress SSE Contract Plan</a><a class="nav-link" href="be17-plan-pricing-promotion-management-requirements.html">BE-17 — Plan, Pricing, Promotion Management Requirements</a><a class="nav-link" href="be18-gemma-intake-policy-tags-plan.html">BE-18: Gemma intake/policy agent, conversational smalltalk, and UI tags</a><a class="nav-link" href="be19-policy-clarification-source-verifier-recovery-plan.html">BE-19 — Policy, clarification, and source-verifier recovery plan</a><a class="nav-link" href="police-source-verifier-overrefusal-fix-plan-2026-07-04.html">POL-01 — Kế hoạch fix tận gốc over-refusal / “police quá chặt”</a><a class="nav-link" href="rf15-controlled-production-rollout-plan.html">RF15 controlled production rollout plan</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-plan-2026-07-03.html">Kế hoạch deploy Backend local theo mô hình production-like</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-run-2026-07-03.html">BE local production-like deployment run - 2026-07-03</a><a class="nav-link" href="traffic-rag-frontend-vercel-deployment-checklist-2026-07-03.html">Traffic RAG Frontend Vercel Deployment Checklist</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-launch-campaign-plan-2026-07-03.html">Traffic-RAG Production Launch Campaign Plan</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a><a class="nav-link" href="traffic-rag-public-demo-no-auth-ip-history-plan-2026-07-28.html" style="background:#fff;font-weight:700">Kế hoạch triển khai Public Demo không đăng nhập, lưu lịch sử theo IP</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="api-usage-backend-handoff.html">Handoff backend: API usage và model-role routing</a><a class="nav-link" href="gemini-api-usage-manager-report.html">Báo cáo bổ sung quản lý quota Gemini theo project</a><a class="nav-link" href="gemma4-api-benchmark-report.html">Báo cáo benchmark Gemma 4 API</a><a class="nav-link" href="readme.html">Gemini API usage và model routing</a><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Kế hoạch triển khai Public Demo không đăng nhập, lưu lịch sử theo IP</h1>
+      <p class="meta">Source: <code>07-production/traffic-rag-public-demo-no-auth-ip-history-plan-2026-07-28.md</code> - Group: Production</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="k-ho-ch-tri-n-khai-public-demo-kh-ng-ng-nh-p-l-u-l-ch-s-theo-ip">Kế hoạch triển khai Public Demo không đăng nhập, lưu lịch sử theo IP</h1>
+<p>Ngày lập: 2026-07-28</p>
+<p>Nhánh thực hiện: <code>demo/no-auth-ip-history</code></p>
+<p>Điểm tách nhánh: <code>main@79da83d</code></p>
+<p>Trạng thái: <code>ready_for_implementation</code></p>
+<p>Phạm vi tài liệu: thiết kế và checklist triển khai; chưa thay đổi hành vi FE/BE</p>
+<h2 id="1-k-t-lu-n-tri-n-khai">1. Kết luận triển khai</h2>
+<p>Public Demo sẽ được triển khai bằng một profile riêng, không thay thế hay xóa luồng production có tài khoản hiện tại:</p>
+<p>Cloudflare Tunnel; không dùng Docker.</p>
+<p>vào và một cookie thiết bị ẩn, sau đó HMAC bằng secret phía server.</p>
+<p>vận hành toàn hệ thống, hàng đợi, concurrency, provider budget và kill switch.</p>
+<p>config không hợp lệ phải fail closed.</p>
+<ul><li>FE chạy trên một Vercel project/domain demo riêng.</li><li>BE chạy trực tiếp trong Ubuntu WSL2 bằng Python virtualenv, Uvicorn, Supervisor và</li><li>Người dùng vào thẳng chat, không đăng nhập Google/Supabase và không thấy paywall.</li><li>Trình duyệt vẫn có phiên kỹ thuật <code>HttpOnly</code> để bảo vệ CSRF, request polling và SSE.</li><li>Lịch sử chat được lưu trong một SQLite DB demo riêng, mã hóa at-rest.</li><li>Không lưu IP thô. Owner của lịch sử được suy ra từ IP tin cậy do Cloudflare chuyển</li><li>Không áp quota theo tài khoản, gói Free hoặc tổng số câu theo ngày. Vẫn giữ giới hạn</li><li>Mặc định của code vẫn là production có Supabase Auth. Giá trị config lạ hoặc tổ hợp</li></ul>
+<p>Đây là <strong>public demo profile</strong>, không phải bằng chứng rằng hệ thống đã vượt qua đầy đủ production go-live gate.</p>
+<h2 id="2-tr-ng-th-i-hi-n-t-i-v-c-c-r-ng-bu-c-x-c-minh">2. Trạng thái hiện tại và các ràng buộc đã xác minh</h2>
+<h3 id="2-1-git-workspace">2.1 Git/workspace</h3>
+<p>công việc trước đó. Không entry nào bị reset hoặc xóa.</p>
+<p>Vì vậy tuyệt đối không dùng <code>git add -A</code> cho chiến dịch này.</p>
+<ul><li>Nhánh hiện tại đã được tạo: <code>demo/no-auth-ip-history</code>.</li><li>Nhánh được tách từ <code>main@79da83d</code>.</li><li>Tại thời điểm tách nhánh, workspace đã có khoảng 113 entry modified/untracked từ</li><li>Branch chỉ tách lịch sử commit; các thay đổi chưa commit vẫn đi theo working tree.</li></ul>
+<p>Quy tắc staging:</p>
+<pre><code>git status --short
+git diff -- docs/07-production/traffic-rag-public-demo-no-auth-ip-history-plan-2026-07-28.md
+git add -- &lt;danh-sach-file-demo-da-review&gt;
+git diff --cached --stat
+git diff --cached</code></pre>
+<h3 id="2-2-frontend-hi-n-t-i">2.2 Frontend hiện tại</h3>
+<p>không được dùng để chạy demo trên Vercel.</p>
+<p>quan. Đây là nền tảng phù hợp cho anonymous technical session.</p>
+<ul><li><code>frontend/src/App.tsx</code> dùng Supabase session để quyết định <code>authenticated</code>.</li><li>Người chưa đăng nhập bị chuyển khỏi <code>/chat</code> và <code>/history</code>.</li><li>Việc load, mở sâu, đổi tên và xóa lịch sử hiện phụ thuộc trạng thái Supabase.</li><li><code>frontend/src/lib/api.ts</code> bắt buộc Bearer token cho history request.</li><li><code>VITE_DEV_AUTH_BYPASS</code> chỉ hoạt động trong Vite development và còn tạo bearer giả;</li><li>FE đã dùng <code>credentials: &quot;include&quot;</code> cho session, ask, polling/SSE và nhiều API liên</li><li><code>frontend/vercel.json</code> đã có SPA fallback.</li></ul>
+<h3 id="2-3-backend-hi-n-t-i">2.3 Backend hiện tại</h3>
+<p>client, Supabase repositories và chat encryption.</p>
+<p>chiếu <code>auth.users(id)</code>. Không thể tạo UUID giả từ IP rồi dùng schema đó an toàn.</p>
+<p>history được bật.</p>
+<p><code>CF-Connecting-IP</code> khi peer kết nối vào app là loopback.</p>
+<p>columns. Không nên nhét lịch sử demo vào DB này.</p>
+<p><code>TRAFFIC_RAG_SESSION_DAILY_STOP</code>, nhưng loader hiện không map đầy đủ các giá trị RPM/session này. Không thể đạt yêu cầu chỉ bằng sửa env.</p>
+<ul><li><code>TRAFFIC_RAG_HISTORY_ENABLED=true</code> đang kéo theo Supabase JWT verifier, service-role</li><li>Các bảng Supabase <code>profiles</code>, <code>conversations</code>, <code>messages</code>, <code>chat_idempotency</code> tham</li><li><code>/v1/ask</code> và các route <code>/v1/conversations...</code> hiện yêu cầu Supabase principal khi</li><li><code>trusted_cloudflare_client_ip()</code> đã có trust boundary đúng: chỉ nhận</li><li><code>SQLiteStore</code> hiện là operational state store và chủ ý cấm raw content/chat-history</li><li><code>ContentCipher</code> đã có AES-GCM và có thể tái sử dụng cho nội dung chat demo.</li><li>Quota hiện gồm nhiều lớp: plan/user, session, global, project và provider budget.</li><li>Template env có khai báo <code>TRAFFIC_RAG_GLOBAL_RPM</code>, <code>TRAFFIC_RAG_SESSION_RPM</code>,</li></ul>
+<h3 id="2-4-runtime-deployment-quan-s-t">2.4 Runtime/deployment đã quan sát</h3>
+<p>Snapshot trước khi lập plan:</p>
+<p>đang kết nối.</p>
+<p>chưa listen ở thời điểm kiểm tra.</p>
+<p>thấy ở <code>/home/tuan/.local/bin/cloudflared</code>.</p>
+<ul><li>FE public đã trả HTTP 200.</li><li>API public từng trả Cloudflare 530 / error 1033, nghĩa là Tunnel không có origin</li><li>WSL layout production-like đã tồn tại nhưng Supervisor chưa hoạt động và port 8000</li><li><code>TRAFFIC_RAG_HISTORY_ENABLED=false</code> trong env WSL hiện tại.</li><li>Supervisor config hiện tham chiếu <code>/usr/local/bin/cloudflared</code>, trong khi binary đã</li></ul>
+<p>Demo profile sẽ dùng root, port, state DB, Supervisor program và Tunnel riêng để không phụ thuộc hoặc phá stack cũ.</p>
+<h2 id="3-ph-m-vi-v-ngo-i-ph-m-vi">3. Phạm vi và ngoài phạm vi</h2>
+<h3 id="3-1-trong-ph-m-vi">3.1 Trong phạm vi</h3>
+<ul><li>Bỏ login/account gate khỏi FE demo.</li><li>Vào chat trực tiếp và load lịch sử từ server.</li><li>Lưu, list, mở, đổi tên và xóa hội thoại theo anonymous visitor identity.</li><li>Giữ follow-up context sau refresh/restart BE.</li><li>Bỏ quota theo tài khoản/session theo ngày và UI nâng cấp gói.</li><li>Chạy FE bằng Vercel.</li><li>Chạy BE local production-like, direct Python, debug-friendly.</li><li>Có test, smoke, restart drill, rollback và runbook.</li></ul>
+<h3 id="3-2-ngo-i-ph-m-vi-mvp">3.2 Ngoài phạm vi MVP</h3>
+<p>state trong demo MVP.</p>
+<ul><li>Không xóa Supabase Auth, Supabase history hay luồng account production.</li><li>Không sửa Supabase schema production để chứa IP identity.</li><li>Không mở billing, checkout hoặc promotion cho demo.</li><li>Không hứa high availability: máy local tắt, sleep hoặc mất mạng thì demo dừng.</li><li>Không chạy nhiều Uvicorn worker; SQLite và in-memory queue hiện yêu cầu một worker.</li><li>Không hỗ trợ Vercel preview domains cho real cookie/history smoke.</li><li>Không bật durable memory compaction, Supabase analytics hoặc Supabase clarification</li><li>Không gọi public demo này là full production release.</li></ul>
+<h2 id="4-ki-n-tr-c-m-c-ti-u">4. Kiến trúc mục tiêu</h2>
+<pre><code>flowchart LR
+    U[Browser] --&gt;|HTTPS custom domain| V[Vercel FE]
+    U --&gt;|credentials + exact Origin| CF[Cloudflare API hostname]
+    CF --&gt; T[Named Cloudflare Tunnel]
+    T --&gt;|127.0.0.1:8010| API[Uvicorn / FastAPI]
+    API --&gt; RAG[Traffic-RAG runtime]
+    API --&gt; OPS[(runtime.sqlite3)]
+    API --&gt; HIST[(demo-history.sqlite3)]
+    API --&gt; G[Gemini provider]
+    S[Supervisor] --&gt; API
+    S --&gt; T</code></pre>
+<p>Domain mặc định đề xuất:</p>
+<div class="table-wrap"><table>
+<tr><th>Vai trò</th><th>Giá trị đề xuất</th></tr>
+<tr><td>FE demo</td><td><code>demo-hoidapgiaothong.pqt69.site</code></td></tr>
+<tr><td>API demo</td><td><code>demo-apihoidapgiaothong.pqt69.site</code></td></tr>
+<tr><td>Ops demo</td><td><code>demo-opshoidapgiaothong.pqt69.site</code></td></tr>
+<tr><td>BE origin</td><td><code>127.0.0.1:8010</code></td></tr>
+<tr><td>WSL root</td><td><code>/home/tuan/traffic-rag-demo</code></td></tr>
+</table></div>
+<p>FE và API phải là custom sibling domains cùng registrable site. Không dùng raw <code>*.vercel.app</code> cho smoke có cookie vì cookie hiện là <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite=Lax</code>, còn CORS chỉ cho phép một exact origin.</p>
+<p>Không proxy <code>/api</code> qua Vercel: nếu proxy, Cloudflare/backend có thể chỉ nhìn thấy IP egress của Vercel và nhiều người dùng sẽ bị gom vào cùng owner.</p>
+<h3 id="4-1-tr-ng-th-i-l-p-ph-ng-th">4.1 Trạng thái lớp phòng thủ</h3>
+<p>Tại thời điểm lập plan, các primitive bảo vệ đã có nhưng public demo profile chưa được triển khai hoàn chỉnh:</p>
+<div class="table-wrap"><table>
+<tr><th>Lớp</th><th>Hiện có trong code/repo</th><th>Còn phải làm cho demo</th></tr>
+<tr><td>Turnstile FE</td><td>Widget explicit trong <code>frontend/src/App.tsx</code></td><td>Chạy sớm khi vào <code>/chat</code>, UX không phụ thuộc login</td></tr>
+<tr><td>Siteverify BE</td><td>Check token, action, hostname, tuổi token</td><td>Wire demo session và test replay/expiry</td></tr>
+<tr><td>Session/CSRF</td><td>Signed HttpOnly session + CSRF</td><td>Giữ nguyên trong no-login mode</td></tr>
+<tr><td>Origin/Host/body</td><td>Exact CORS/Origin, host zones, body cap</td><td>Thêm regression cho demo hostnames</td></tr>
+<tr><td>Queue/quota</td><td>Queue, concurrency, global/project/session layers</td><td>Bỏ daily-user, giữ network/global/provider fuse</td></tr>
+<tr><td>Cloudflare Tunnel</td><td>Có template production/local</td><td>Tạo named demo Tunnel và ingress riêng</td></tr>
+<tr><td>WAF/bot/rate rules</td><td>Chưa có evidence đã cấu hình cho demo</td><td>Cấu hình, ghi rule IDs và smoke</td></tr>
+<tr><td>Ops Access</td><td>Có verifier phía app</td><td>Tạo Access application/policy thật</td></tr>
+<tr><td>FE security headers</td><td>Chưa có profile demo đầy đủ</td><td>Thêm CSP và security headers ở Vercel</td></tr>
+</table></div>
+<p>Vì vậy câu trả lời chính xác là: <strong>đã có nền móng trong code, chưa deploy thành một lớp phòng thủ demo hoàn chỉnh</strong>.</p>
+<h3 id="4-2-lu-ng-ki-m-tra-bot-khi-m-fe">4.2 Luồng kiểm tra bot khi mở FE</h3>
+<pre><code>sequenceDiagram
+    participant B as Browser
+    participant V as Vercel FE
+    participant TS as Cloudflare Turnstile
+    participant E as Cloudflare API Edge
+    participant T as Cloudflare Tunnel
+    participant A as FastAPI
+
+    B-&gt;&gt;V: GET /chat
+    V--&gt;&gt;B: Static SPA + security headers
+    B-&gt;&gt;TS: Managed Turnstile, action=chat_session
+    TS--&gt;&gt;B: Token hoặc yêu cầu tương tác
+    B-&gt;&gt;E: POST /v1/session + token
+    E-&gt;&gt;E: DDoS/WAF/rate checks
+    E-&gt;&gt;T: Forward request
+    T-&gt;&gt;A: 127.0.0.1:8010
+    A-&gt;&gt;TS: Siteverify server-side
+    TS--&gt;&gt;A: success/action/hostname/challenge_ts
+    A--&gt;&gt;B: Session cookie + CSRF + device cookie
+    B-&gt;&gt;E: Load history / ask</code></pre>
+<p>Hành vi cụ thể:</p>
+<p>1. Vercel vẫn có thể trả HTML/CSS/JS công khai. Đây là static shell, chưa có history hoặc quyền gọi chat. 2. Khi SPA khởi động, render Turnstile <strong>Managed</strong> sớm với:</p>
+<p>3. Phần lớn người dùng hợp lệ không thấy challenge; người có tín hiệu đáng ngờ mới thấy checkbox/interaction. 4. Composer, history và mọi API có chi phí vẫn disabled cho tới khi <code>POST /v1/session</code> thành công. 5. Backend bắt buộc gọi Siteverify và check:</p>
+<p>6. Fail/timeout/wrong action/wrong hostname/replay: không phát session, CSRF hoặc device cookie; FE reset widget và cho phép thử lại. 7. Sau mọi <code>/v1/session</code> failure, timeout hoặc mất kết nối, FE bỏ token cũ và reset widget trước retry; không reuse token vì Siteverify token là single-use. 8. Khi technical session hết hạn/revoke, FE khóa lại composer/history, xóa state CSRF nhạy cảm và chạy Turnstile mới trước request protected tiếp theo.</p>
+<ul><li><code>action: &quot;chat_session&quot;</code>;</li><li><code>execution: &quot;render&quot;</code>;</li><li><code>appearance: &quot;interaction-only&quot;</code>;</li><li>hostname chỉ gồm custom demo FE domain.</li><li>pre-clearance/<code>cf_clearance</code>: tắt trong MVP (<code>no_clearance</code>).</li><li><code>success=true</code>;</li><li>đúng <code>action</code>;</li><li>đúng exact hostname;</li><li>token tối đa 2048 ký tự;</li><li>challenge không quá 300 giây;</li><li>token chưa bị dùng/replay.</li></ul>
+<p>Turnstile là bot gate của ứng dụng. Cloudflare Tunnel <strong>không tự thay Turnstile</strong>; Tunnel chỉ tạo đường outbound-only an toàn từ Cloudflare tới BE local.</p>
+<h3 id="4-3-defense-in-depth-cho-public-demo">4.3 Defense-in-depth cho public demo</h3>
+<div class="table-wrap"><table>
+<tr><th>Lớp</th><th>Kiểm soát bắt buộc</th><th>Chặn vấn đề</th></tr>
+<tr><td>FE/Vercel</td><td>HTTPS, CSP, anti-frame, no-sniff, referrer policy</td><td>XSS/frame injection/cấu hình sai</td></tr>
+<tr><td>Turnstile</td><td>Managed widget + Siteverify</td><td>Bot/script trước khi có chat session</td></tr>
+<tr><td>Cloudflare Edge</td><td>DDoS + WAF method/path rules + rate rules</td><td>Flood và request bất thường</td></tr>
+<tr><td>Tunnel</td><td>Outbound-only, named Tunnel, no inbound port</td><td>Lộ origin/local port</td></tr>
+<tr><td>FastAPI</td><td>Host, exact Origin, CORS, CSRF, body cap</td><td>Forged origin/host/request</td></tr>
+<tr><td>Identity</td><td>Trusted CF IP + HMAC network/device</td><td>Spoof IP và lộ IP thô</td></tr>
+<tr><td>Resource</td><td>Network RPM, queue, concurrency, provider budget</td><td>Cháy Gemini key/CPU/RAM</td></tr>
+<tr><td>Data</td><td>Encrypted history, TTL, owner scope</td><td>Rò chat/history</td></tr>
+<tr><td>Ops</td><td>Cloudflare Access owner-only</td><td>Lộ dashboard/vận hành</td></tr>
+<tr><td>Kill switch</td><td>Stop Tunnel + Supervisor controls</td><td>Incident containment</td></tr>
+</table></div>
+<p>Không có lớp riêng lẻ nào được xem là đủ. Đặc biệt:</p>
+<ul><li>Client-side Turnstile callback không phải bằng chứng; Siteverify mới là gate.</li><li>Có <code>cf_clearance</code> cũng không thay app quota/session.</li><li>Có Tunnel cũng không thay WAF/rate rules.</li><li>Có WAF cũng không được bỏ queue/provider budget.</li></ul>
+<h3 id="4-4-cloudflare-api-edge-profile">4.4 Cloudflare API edge profile</h3>
+<p>Baseline không phụ thuộc Cloudflare Bot Management trả phí.</p>
+<p>Rules bắt buộc:</p>
+<p>1. Rule được đánh giá theo thứ tự: hai exact path <code>/health/live</code> và <code>/health/ready</code> chỉ nhận <code>GET</code> và không Managed Challenge; <code>HEAD</code> bị block vì origin contract hiện không khai báo explicit HEAD handler. 2. Preflight <code>OPTIONS</code> được phép trên đúng API path/origin; phần API còn lại chỉ nhận <code>GET</code>, <code>POST</code>, <code>PATCH</code>, <code>DELETE</code>, <code>OPTIONS</code>; block <code>TRACE</code>, <code>CONNECT</code>, <code>PUT</code> và method ngoài contract. 3. <code>/v1/session</code> chỉ nhận <code>POST</code>/<code>OPTIONS</code>. 4. <code>/v1/ask</code> chỉ nhận <code>POST</code>/<code>OPTIONS</code>. 5. API hostname dùng allowlist path + method:</p>
+<p><code>GET /v1/requests/{request_id}/events</code>;</p>
+<p><code>GET /v1/conversations/{conversation_id}/messages</code>, <code>PATCH|DELETE /v1/conversations/{conversation_id}</code> và <code>DELETE /v1/conversations</code>;</p>
+<p>6. API hostname default-block path ngoài demo contract, gồm legacy <code>/api/<em></code>, <code>/ops/</em></code>, <code>/v1/plans</code>, <code>/v1/account/<em></code>, promotion, billing/webhook và commercial endpoints. Ops hostname chỉ nhận <code>/ops/</em></code> sau Cloudflare Access và app Access verification. 7. Không áp interstitial Managed Challenge lên XHR/SSE API bình thường vì browser fetch có thể nhận HTML challenge thay vì JSON/SSE. 8. Rate-limit action ở API là block/throttle có response quan sát được; bot challenge nằm ở Turnstile trước khi tạo session.</p>
+<ul><li><code>POST /v1/session</code>, <code>DELETE /v1/session</code>;</li><li><code>POST /v1/ask</code>;</li><li><code>GET /v1/requests/{request_id}</code> và</li><li><code>GET /v1/conversations</code>,</li><li><code>GET /v1/citations/{citation_id}</code> và <code>POST /v1/citations/resolve</code>;</li><li><code>POST /v1/feedback</code> chỉ khi M4 chọn safe local feedback path.</li></ul>
+<p>Threshold khởi điểm, phải hiệu chỉnh bằng load test:</p>
+<div class="table-wrap"><table>
+<tr><th>Scope</th><th>Edge threshold khởi điểm</th><th>App threshold</th></tr>
+<tr><td><code>POST /v1/session</code></td><td>30 request / 5 phút / IP</td><td>30 attempt / 5 phút / HMAC network, đếm trước Siteverify</td></tr>
+<tr><td><code>POST /v1/ask</code></td><td>30 request / phút / IP nếu plan cho phép</td><td>12 request / phút / owner HMAC + hard fuse 30 / phút / network HMAC</td></tr>
+<tr><td>History mutations</td><td>30 request / phút / IP nếu plan cho phép</td><td>30/phút/owner + 60/phút/network, session + CSRF</td></tr>
+<tr><td>History reads</td><td>120 request / phút / IP nếu plan cho phép</td><td>120/phút/owner + 240/phút/network, session</td></tr>
+<tr><td>SSE endpoint</td><td>Exclude khỏi rule đếm request ngắn</td><td>1/session + 8/network + 40/global concurrent, timeout</td></tr>
+</table></div>
+<p>Contract của limiter trong app:</p>
+<p>Turnstile Siteverify; storage/counter lỗi thì fail closed và không gọi Siteverify.</p>
+<p>trước queue/provider. Xóa cookie chỉ reset owner soft bucket, không reset network fuse.</p>
+<p>và mutation tiếp tục bắt buộc CSRF.</p>
+<p>cap; slot luôn release ở disconnect/timeout/error và được reset an toàn sau process restart.</p>
+<p>hơn để giảm false positive ở quán cà phê, lớp học và CGNAT.</p>
+<p>thời gian thử lại. Test riêng nhiều device chung IPv4 và nhiều IPv6 privacy address trong cùng <code>/64</code>.</p>
+<ul><li><code>POST /v1/session</code> phải increment atomically network bucket <strong>trước</strong> khi gọi</li><li><code>POST /v1/ask</code> increment atomically owner soft bucket và network hard fuse ở admission,</li><li>History read/mutation không tiêu thụ ask bucket; chúng có owner/network bucket riêng</li><li>Polling không tiêu thụ ask bucket. SSE có per-session, network và global concurrent</li><li>Counter nằm trong operational SQLite bền qua restart; không dựa vào process memory.</li><li>12/phút là burst control, không phải daily/account quota. Network fuse 30/phút cao</li><li>Khi chặn, app trả <code>429</code> JSON ổn định và <code>Retry-After</code>; FE giữ nguyên draft, hiển thị</li></ul>
+<p>Ma trận suy giảm theo Cloudflare plan:</p>
+<div class="table-wrap"><table>
+<tr><th>Cloudflare plan/khả năng thực tế</th><th>Cấu hình edge</th></tr>
+<tr><td>Free</td><td>Một rate rule, expression chỉ có path/verified-bot theo tài liệu hiện tại. Nếu demo chung zone và chung <code>/v1/session</code> với production, <strong>không</strong> áp rule demo riêng vì không scope được hostname; dùng app limiter hoặc chuyển demo sang zone riêng. Chỉ dùng shared path rule khi owner chấp thuận và production smoke pass.</td></tr>
+<tr><td>Pro</td><td>Có thể scope host + URI/path nhưng chưa có method field theo ma trận hiện tại; count có thể gồm <code>OPTIONS</code>, nên threshold và CORS smoke phải tính tới điều đó.</td></tr>
+<tr><td>Business/plan có method field và đủ rules</td><td>Tách exact host + method + path cho session, ask và history theo bảng trên; app limiter vẫn bắt buộc.</td></tr>
+<tr><td>Có Super Bot Fight/Bot Management</td><td>Chỉ thêm sau compatibility smoke; không làm dependency của demo.</td></tr>
+</table></div>
+<p>Không giả định quota/tính năng theo tên plan. Trước release phải kiểm tra dashboard/API thực tế, ghi số rule/field khả dụng và điều chỉnh expression/period/action. Không tạo rule chỉ match path trong shared zone mà không đánh giá production blast radius. Edge counter là lớp giảm tải; limiter atomically trong app mới là safety authority cho chi phí provider.</p>
+<p>Cloudflare plan/features phải được inventory trước cấu hình:</p>
+<p>không tùy biến/skip được và có thể challenge API traffic.</p>
+<ul><li>DDoS protection và Turnstile là baseline.</li><li>Bot Fight Mode chỉ bật sau compatibility smoke. Ở Free plan nó áp toàn domain,</li><li>Pro/Business có thể đánh giá Super Bot Fight Mode với skip rule có kiểm soát.</li><li>Enterprise bot score là optional, không phải điều kiện để demo chạy.</li><li>Không ghi rule dùng <code>cf.bot_management.score</code> nếu account không có field đó.</li></ul>
+<p>Managed WAF profile:</p>
+<p>định. Nếu plan không cho custom scope, không toggle/override zone-wide chỉ vì demo; phải smoke cả demo lẫn production sibling host.</p>
+<p>hostname và rollout có kiểm soát.</p>
+<p>toàn bộ managed rules cho <code>/v1</code>.</p>
+<p>Access JWT, cookie hay secret header vào Security Events/Logpush.</p>
+<p>tạo block/event mong đợi mà không gọi Gemini.</p>
+<ul><li>Ở Free, xác minh và ghi evidence Free Managed Ruleset đã được Cloudflare deploy mặc</li><li>Nếu có paid managed ruleset và plan cho custom expression, scope exact API/ops</li><li>Giữ default-enabled rules/actions ban đầu; không bật hàng loạt mọi rule disabled.</li><li>Tạo exception hẹp theo rule ID/path sau khi có false-positive evidence, không skip</li><li>Tắt managed-rules payload logging; không gửi request body, prompt, Turnstile token,</li><li>Ghi ruleset/version, overrides/exceptions và owner thay đổi vào release record.</li><li>Smoke gồm request JSON hợp lệ phải đi qua và một harmless security test fixture phải</li></ul>
+<p>Edge error UX:</p>
+<p>ở session/ask là “security/throttle failure” chung; không cố parse HTML thành JSON.</p>
+<p>browser đọc được.</p>
+<p>demo path trên ops host bị chặn trước handler/provider.</p>
+<ul><li>FE coi <code>403</code>, <code>429</code>, Cloudflare <code>1015</code>, response HTML, opaque response hoặc CORS error</li><li>Giữ nguyên draft, không auto-loop retry; hiển thị nút thử lại và <code>Retry-After</code> nếu</li><li>Browser E2E phải test cả app JSON <code>429</code> và edge response không có CORS header.</li><li>Negative smoke phải chứng minh method/path ngoài allowlist, <code>/ops/*</code> trên API host và</li></ul>
+<p>Evidence bắt buộc:</p>
+<ul><li>zone/account plan;</li><li>Tunnel ID và connector health;</li><li>WAF managed ruleset/version/overrides và rate rule ID, expression, threshold, action;</li><li>Turnstile widget ID, allowed hostname và analytics;</li><li>Cloudflare Access application/audience/policy;</li><li>một controlled block event có <code>Ray ID</code>;</li><li>bằng chứng port 8010 không truy cập được từ LAN/Internet.</li></ul>
+<h3 id="4-5-quy-t-nh-v-fe-vercel-v-cloudflare-proxy">4.5 Quyết định về FE Vercel và Cloudflare proxy</h3>
+<p>MVP:</p>
+<p>Public smoke: FE response có <code>x-vercel-id</code> nhưng không có <code>Cf-Ray</code>; API response có <code>Cf-Ray</code>.</p>
+<p>proxy hay không.</p>
+<p>pre-clearance/<code>cf_clearance</code>.</p>
+<ul><li>FE custom domain trỏ trực tiếp tới Vercel.</li><li>DNS record của FE bắt buộc <code>DNS only</code>/không orange-cloud; CNAME/A target theo Vercel.</li><li>Turnstile được embed trong SPA và hoạt động độc lập với việc FE có đi qua Cloudflare</li><li>MVP chỉ dùng one-time Turnstile token + Siteverify, không phụ thuộc</li><li>API hostname đi qua Cloudflare và named Tunnel.</li><li>Không đặt Cloudflare reverse proxy chồng lên Vercel chỉ để chặn trước HTML.</li></ul>
+<p>Lý do: stacked proxy làm tăng rủi ro SSL/domain verification, redirect loop, cache sai và làm Vercel thấy IP proxy thay vì client. Static FE không chứa secret; mục tiêu cần bảo vệ là session, history và ask có chi phí, và các phần đó đã bị khóa sau Turnstile.</p>
+<p>Nếu sau này bắt buộc challenge <strong>trước khi trả bất kỳ FE HTML nào</strong>, mở một decision record riêng để chọn một trong hai:</p>
+<p>client-IP và rollback smoke đầy đủ.</p>
+<ul><li>dùng firewall/bot protection native tại Vercel; hoặc</li><li>thử Cloudflare proxy trước Vercel với certificate, ACME path, redirect, cache,</li></ul>
+<p>Không đưa thử nghiệm stacked proxy vào MVP demo.</p>
+<h3 id="4-6-fe-security-headers">4.6 FE security headers</h3>
+<p>Thêm header profile trong <code>frontend/vercel.json</code> và test trên custom domain:</p>
+<pre><code>Content-Security-Policy:
+  default-src &#x27;self&#x27;;
+  script-src &#x27;self&#x27; https://challenges.cloudflare.com;
+  frame-src https://challenges.cloudflare.com;
+  connect-src &#x27;self&#x27; https://challenges.cloudflare.com
+    https://demo-apihoidapgiaothong.pqt69.site;
+  img-src &#x27;self&#x27; data:;
+  style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;;
+  object-src &#x27;none&#x27;;
+  base-uri &#x27;self&#x27;;
+  frame-ancestors &#x27;none&#x27;;
+  form-action &#x27;self&#x27;
+
+Strict-Transport-Security: max-age=31536000
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()</code></pre>
+<p>Không proxy/cache script Turnstile; load đúng <code>https://challenges.cloudflare.com/turnstile/v0/api.js</code>.</p>
+<h3 id="4-7-t-i-li-u-ch-nh-th-c-d-ng-tri-n-khai">4.7 Tài liệu chính thức dùng để triển khai</h3>
+<ul><li><a href="https://developers.cloudflare.com/tunnel/">Cloudflare Tunnel</a></li><li><a href="https://developers.cloudflare.com/turnstile/get-started/server-side-validation/">Cloudflare Turnstile server-side validation</a></li><li><a href="https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/widget-configurations/">Cloudflare Turnstile widget configuration</a></li><li><a href="https://developers.cloudflare.com/turnstile/reference/content-security-policy/">Cloudflare Turnstile CSP</a></li><li><a href="https://developers.cloudflare.com/waf/rate-limiting-rules/">Cloudflare WAF rate limiting</a></li><li><a href="https://developers.cloudflare.com/waf/get-started/">Cloudflare WAF get started/plan behavior</a></li><li><a href="https://developers.cloudflare.com/waf/managed-rules/">Cloudflare Managed Rules</a></li><li><a href="https://developers.cloudflare.com/waf/managed-rules/reference/cloudflare-managed-ruleset/">Cloudflare Managed Rules deployment</a></li><li><a href="https://developers.cloudflare.com/waf/analytics/security-events/">Cloudflare Security Events</a></li><li><a href="https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/">Cloudflare Access JWT validation</a></li><li><a href="https://developers.cloudflare.com/bots/get-started/bot-fight-mode/">Cloudflare Bot Fight Mode considerations</a></li><li><a href="https://vercel.com/kb/guide/can-i-use-a-proxy-on-top-of-my-vercel-deployment">Vercel proxy-on-top considerations</a></li></ul>
+<h2 id="5-c-ch-ly-demo-v-production">5. Cách ly demo và production</h2>
+<div class="table-wrap"><table>
+<tr><th>Hạng mục</th><th>Account production</th><th>Public demo</th></tr>
+<tr><td>App mode</td><td><code>production</code></td><td><code>demo_ip</code></td></tr>
+<tr><td>User auth</td><td>Supabase JWT</td><td>Không login</td></tr>
+<tr><td>Technical session</td><td>Có</td><td>Có</td></tr>
+<tr><td>CSRF/exact Origin</td><td>Có</td><td>Có</td></tr>
+<tr><td>Turnstile</td><td>Có</td><td>Có ở MVP</td></tr>
+<tr><td>History backend</td><td>Supabase</td><td>SQLite demo riêng</td></tr>
+<tr><td>History owner</td><td><code>auth.users.id</code></td><td>HMAC(IP + device cookie)</td></tr>
+<tr><td>Per-user daily plan quota</td><td>Có</td><td>Không</td></tr>
+<tr><td>Global/provider fuses</td><td>Có</td><td>Có</td></tr>
+<tr><td>Commercial UI</td><td>Có/chuẩn bị</td><td>Ẩn</td></tr>
+<tr><td>Deploy root</td><td>Stack production</td><td><code>/home/tuan/traffic-rag-demo</code></td></tr>
+<tr><td>Origin port</td><td><code>8000</code></td><td><code>8010</code></td></tr>
+<tr><td>Tunnel</td><td>Production tunnel</td><td>Named demo tunnel riêng</td></tr>
+<tr><td>Vercel</td><td>Production project/domain</td><td>Demo project/domain riêng</td></tr>
+</table></div>
+<p>Mode contract đề xuất:</p>
+<pre><code>TRAFFIC_RAG_ENV=production
+TRAFFIC_RAG_APP_MODE=demo_ip
+TRAFFIC_RAG_HISTORY_BACKEND=sqlite_demo
+TRAFFIC_RAG_DEMO_IDENTITY_MODE=ip_plus_cookie</code></pre>
+<p>Frontend:</p>
+<pre><code>VITE_TRAFFIC_RAG_APP_MODE=demo_ip</code></pre>
+<p>Lý do vẫn dùng <code>TRAFFIC_RAG_ENV=production</code>: backend được public qua Internet nên mọi host, cookie, TLS, secret và ops security validation vẫn phải chạy. <code>APP_MODE</code> chỉ chọn product behavior, không hạ cấp environment security.</p>
+<p>Tổ hợp hợp lệ:</p>
+<div class="table-wrap"><table>
+<tr><th><code>APP_MODE</code></th><th><code>HISTORY_BACKEND</code></th><th>Kết quả</th></tr>
+<tr><td><code>production</code></td><td><code>supabase</code></td><td>Luồng hiện tại</td></tr>
+<tr><td><code>production</code></td><td><code>disabled</code></td><td>Anonymous stateless hiện tại nếu chủ động cấu hình</td></tr>
+<tr><td><code>demo_ip</code></td><td><code>sqlite_demo</code></td><td>Luồng demo mục tiêu</td></tr>
+<tr><td><code>demo_ip</code></td><td><code>supabase</code></td><td>Reject lúc startup</td></tr>
+<tr><td><code>production</code></td><td><code>sqlite_demo</code></td><td>Reject lúc startup</td></tr>
+<tr><td>Giá trị khác</td><td>Bất kỳ</td><td>Reject lúc build/startup</td></tr>
+</table></div>
+<p>Backward compatibility:</p>
+<p>production mode.</p>
+<ul><li>Nếu biến mới chưa tồn tại, hành vi hiện tại không đổi.</li><li><code>TRAFFIC_RAG_HISTORY_ENABLED</code> cũ tiếp tục map sang <code>supabase/disabled</code> trong</li><li>Demo phải khai báo rõ <code>APP_MODE=demo_ip</code> và <code>HISTORY_BACKEND=sqlite_demo</code>.</li><li>Không dùng nhiều boolean rời rạc để tránh tổ hợp nửa demo, nửa production.</li></ul>
+<h2 id="6-anonymous-identity-v-quy-n-ri-ng-t">6. Anonymous identity và quyền riêng tư</h2>
+<h3 id="6-1-quy-t-nh">6.1 Quyết định</h3>
+<div class="table-wrap"><table>
+<tr><th>Phương án</th><th>Ưu điểm</th><th>Rủi ro</th><th>Quyết định</th></tr>
+<tr><td>Chỉ IP</td><td>Rất đơn giản</td><td>Người chung NAT/Wi-Fi thấy lịch sử nhau</td><td>Không dùng mặc định</td></tr>
+<tr><td>Chỉ cookie ngẫu nhiên</td><td>Không lộ chéo trong NAT</td><td>Không còn đúng yêu cầu “theo IP”</td><td>Không chọn</td></tr>
+<tr><td>IP + cookie thiết bị</td><td>Vẫn gắn với mạng/IP, tách browser trong cùng NAT</td><td>Đổi mạng/xóa cookie làm mất mapping</td><td><strong>Chọn</strong></td></tr>
+</table></div>
+<p>Pure IP có thể được hỗ trợ sau bằng giá trị explicit <code>ip_only</code>, nhưng không được bật mặc định và phải có owner chấp nhận rủi ro bằng văn bản.</p>
+<h3 id="6-2-thu-t-to-n-xu-t">6.2 Thuật toán đề xuất</h3>
+<p>1. Browser gọi <code>/v1/session</code> từ exact allowed origin. 2. Backend chỉ nhận <code>CF-Connecting-IP</code> khi <code>request.client.host</code> là loopback. 3. Chuẩn hóa bằng <code>ipaddress</code>:</p>
+<p>4. Nếu chưa có device cookie hợp lệ, phát 32 random bytes từ CSPRNG, mã hóa base64url không padding thành đúng 43 ký tự <code>[A-Za-z0-9_-]</code> trong cookie: <code>__Host-traffic_rag_demo_device</code>. 5. Tạo owner:</p>
+<ul><li>IPv4-mapped IPv6 chuyển về IPv4.</li><li>IPv4 dùng địa chỉ chuẩn <code>/32</code>.</li><li>IPv6 dùng network prefix <code>/64</code> để giảm mất lịch sử do privacy address.</li></ul>
+<pre><code>owner_hash = HMAC-SHA256(
+  TRAFFIC_RAG_DEMO_IDENTITY_SECRET,
+  &quot;traffic-rag-demo-owner:v1|&quot; + normalized_network + &quot;|&quot; + device_id
+)</code></pre>
+<p>6. Tạo abuse key độc lập với session/device cookie:</p>
+<pre><code>abuse_key = HMAC-SHA256(
+  TRAFFIC_RAG_DEMO_IDENTITY_SECRET,
+  &quot;traffic-rag-demo-abuse:v1|&quot; + normalized_network
+)</code></pre>
+<p>7. Short-window visitor fuse dùng <code>abuse_key</code>, không dùng <code>session_hash</code> hay <code>owner_hash</code>; xóa cookie/tạo session mới không reset được fuse. 8. DB, audit và log chỉ dùng domain-separated HMAC hoặc hash rút gọn của nó. Không ghi raw IP, network prefix, device ID hoặc HMAC input.</p>
+<h3 id="6-3-cookie-session-contract">6.3 Cookie/session contract</h3>
+<p><code>SameSite=Lax</code>, <code>Path=/</code>.</p>
+<p>charset/length, oversize hoặc không hợp lệ bị bỏ qua và thay bằng token mới.</p>
+<p>behavior hiện tại giữ nguyên. Cloudflare vẫn xử lý địa chỉ mạng ở edge/Tunnel và điều này phải được công bố trong privacy notice.</p>
+<p>phiên sử dụng tiếp theo có owner mới; abuse fuse theo network vẫn không bị reset.</p>
+<p>controls.</p>
+<p>Turnstile vì chúng bảo vệ các lớp khác nhau.</p>
+<ul><li>Session cookie hiện tại tiếp tục là host-only, <code>Secure</code>, <code>HttpOnly</code>,</li><li>Device cookie cũng dùng các thuộc tính trên.</li><li>Device cookie là opaque CSPRNG token, không cần chứa IP hay payload. Token sai</li><li>Session lifetime vẫn ngắn để bảo vệ request/SSE.</li><li>Device cookie và history TTL mặc định 7 ngày.</li><li><code>/v1/session</code> tiếp tục yêu cầu exact Origin và Turnstile ở MVP.</li><li>Trong demo, app không gửi tham số <code>remoteip</code> thô sang Turnstile Siteverify; production</li><li>“Xóa lịch sử demo” hard-delete owner data trước, sau đó rotate device cookie để</li><li>“Không login” nghĩa là không cần tài khoản/OAuth, không có nghĩa là bỏ bot/CSRF</li><li>Turnstile là gate bắt buộc của public demo. WAF/bot rule không phải lý do để bỏ</li></ul>
+<h3 id="6-4-t-i-thi-u-h-a-d-li-u-cloudflare-v-vercel">6.4 Tối thiểu hóa dữ liệu ở Cloudflare và Vercel</h3>
+<p>path và quyết định bảo mật. Privacy notice phải nói rõ Cloudflare xử lý metadata này.</p>
+<p>logs. Tắt Web Analytics/Speed Insights và Log Drains cho demo trừ khi có privacy review riêng; ghi trạng thái, retention và access owner thực tế vào release record.</p>
+<p>retention thực tế theo plan vào release record.</p>
+<p>retention, access owner và privacy review riêng.</p>
+<p>Access JWT, cookie, query-string nhạy cảm hoặc request/response body vào custom field, header debug, log hay evidence screenshot.</p>
+<p>quả smoke; redact visitor metadata không cần thiết.</p>
+<ul><li>Security Events và Turnstile analytics có thể hiển thị IP, user-agent, hostname,</li><li>Vercel trực tiếp phục vụ FE nên cũng có thể xử lý request metadata ở CDN/deployment</li><li>Chỉ owner/role vận hành tối thiểu được xem analytics; bật MFA cho tài khoản và ghi</li><li>Tắt WAF payload logging. Không bật Logpush cho demo nếu chưa có destination,</li><li>Không đưa prompt/chat, raw IP, device ID, owner/abuse HMAC, Turnstile token, <code>cData</code>,</li><li>Evidence chỉ lưu rule ID, expression, action, timestamp, Ray ID đã kiểm soát và kết</li></ul>
+<h3 id="6-5-fail-closed-rules">6.5 Fail-closed rules</h3>
+<p>trust check.</p>
+<p>được xem như xóa logical history hoặc phải có migration chủ động.</p>
+<ul><li>Thiếu hoặc sai <code>CF-Connecting-IP</code> trên public demo: không cho truy cập history/ask.</li><li>Peer không phải loopback: bỏ qua CF header và reject demo identity.</li><li>Không bao giờ tin <code>X-Forwarded-For</code>.</li><li>Uvicorn demo chạy với <code>--no-proxy-headers</code> để client peer không bị rewrite trước</li><li>Local smoke chỉ được tự truyền <code>CF-Connecting-IP</code> khi gọi origin qua loopback.</li><li>Không có fallback “lấy IP bất kỳ từ request header” trong production environment.</li><li>Identity secret tối thiểu 32 bytes, nằm ngoài repo, permission <code>0600</code>.</li><li>Rotate identity secret sẽ làm owner mapping cũ không truy cập được. Rotation cần</li></ul>
+<h3 id="6-6-n-i-dung-c-nh-b-o-tr-n-fe">6.6 Nội dung cảnh báo trên FE</h3>
+<p>Hiển thị ngắn gọn, không dùng thuật ngữ kỹ thuật:</p>
+<p>&gt; Đây là bản demo công khai. Lịch sử được giữ tối đa 7 ngày theo mạng và trình duyệt &gt; hiện tại. Đổi Wi-Fi/4G, dùng VPN hoặc xóa cookie có thể làm lịch sử không còn hiển &gt; thị. Vercel và Cloudflare xử lý metadata mạng để phân phối và bảo vệ dịch vụ. Không &gt; nhập dữ liệu cá nhân hoặc thông tin nhạy cảm.</p>
+<p>Phải có nút <strong>Xóa lịch sử demo</strong>.</p>
+<h2 id="7-nh-ngh-a-kh-ng-gi-i-h-n-chat">7. Định nghĩa “không giới hạn chat”</h2>
+<p>Public demo không hiển thị hoặc áp:</p>
+<ul><li><code>questions_per_day</code> của gói Free;</li><li><code>user:questions_daily</code>;</li><li><code>session:daily</code>;</li><li>giới hạn số câu do commercial entitlement;</li><li>paywall/nâng cấp gói;</li><li>quota tạo conversation theo account.</li></ul>
+<p>Vẫn giữ:</p>
+<ul><li>một request đang chạy trên mỗi tab FE;</li><li>body/context size cap;</li><li>owner soft burst, network hard abuse fuse và pre-Siteverify session-attempt fuse;</li><li>history owner/network buckets và SSE network/global concurrency;</li><li>global RPM/daily cap;</li><li>project RPM/daily cap;</li><li>Gemini concurrency;</li><li>queue capacity và queue timeout;</li><li>provider daily budget, provider circuit breaker;</li><li>request timeout, SSE limit;</li><li>Cloudflare WAF/rate rule và emergency kill switch.</li></ul>
+<p>Nội dung UI/release note phải dùng câu:</p>
+<p>&gt; Không giới hạn số câu theo tài khoản hoặc theo ngày trong phạm vi demo; hệ thống có &gt; thể tạm giới hạn khi quá tải hoặc chạm ngân sách an toàn.</p>
+<p>Không dùng chữ “vô hạn tuyệt đối”. Việc bỏ mọi global/provider limit có thể làm cháy API key và khiến laptop local bị quá tải.</p>
+<p>Mặc định đề xuất:</p>
+<div class="table-wrap"><table>
+<tr><th>Guardrail</th><th>Giá trị khởi điểm</th><th>Ghi chú</th></tr>
+<tr><td>Owner ask burst</td><td>12 request/phút</td><td>Key bằng HMAC(network + device), UX mềm</td></tr>
+<tr><td>Network ask fuse</td><td>30 request/phút</td><td>Key bằng HMAC(network), không reset bằng cookie</td></tr>
+<tr><td>Session attempts</td><td>30 request/5 phút/network</td><td>Increment trước Siteverify</td></tr>
+<tr><td>History read/mutation</td><td>120/30 request/phút/owner</td><td>Network fuse tương ứng 240/60</td></tr>
+<tr><td>SSE concurrency</td><td>1/session, 8/network, 40/global</td><td>Slot release mọi terminal path</td></tr>
+<tr><td>Uvicorn workers</td><td>1</td><td>Bắt buộc với state/queue hiện tại</td></tr>
+<tr><td>Queue capacity</td><td>40</td><td>Giữ hiện trạng</td></tr>
+<tr><td>Gemini concurrency</td><td>8</td><td>Giảm nếu laptop thiếu RAM/CPU</td></tr>
+<tr><td>Provider daily request budget</td><td>400</td><td>Chỉnh sau khi đo chi phí</td></tr>
+<tr><td>History TTL</td><td>7 ngày</td><td>Có thể giảm còn 24–72 giờ</td></tr>
+</table></div>
+<p><code>global/project/provider</code> phải được map từ env thật và có test; không chỉ tồn tại trong template.</p>
+<h2 id="8-thi-t-k-backend">8. Thiết kế backend</h2>
+<h3 id="8-1-config-model">8.1 Config model</h3>
+<p>Thêm vào <code>ProductionConfig</code> hoặc một nested typed profile:</p>
+<pre><code>app_mode: production | demo_ip
+history_backend: disabled | supabase | sqlite_demo
+demo_identity_mode: ip_plus_cookie | ip_only
+demo_history_path
+demo_history_ttl_seconds
+demo_device_cookie_name
+demo_device_cookie_lifetime_seconds
+demo_identity_secret_env
+demo_ipv6_prefix_length
+demo_owner_rpm
+demo_network_rpm
+demo_session_attempts_per_5m
+demo_history_read_rpm
+demo_history_mutation_rpm
+demo_network_history_read_rpm
+demo_network_history_mutation_rpm
+demo_network_sse_concurrency
+global_sse_concurrency</code></pre>
+<p>Validation:</p>
+<p>một worker, direct Python và HTTP2 Tunnel.</p>
+<ul><li>Default là <code>production</code>.</li><li><code>demo_ip</code> bắt buộc <code>sqlite_demo</code>.</li><li>Demo history path phải khác <code>runtime.sqlite3</code>.</li><li>Demo public vẫn bắt buộc exact HTTPS origin, ba hostname phân biệt, bind loopback,</li><li>Port/Supervisor validation là ma trận bắt buộc:</li></ul>
+<div class="table-wrap"><table>
+<tr><th>App mode</th><th>Bind</th><th>Supervisor contract</th></tr>
+<tr><td><code>production</code></td><td>đúng <code>127.0.0.1:8000</code></td><td><code>supervisor_daytona_entrypoint</code></td></tr>
+<tr><td><code>demo_ip</code></td><td>đúng <code>127.0.0.1:8010</code></td><td><code>supervisor_demo_entrypoint</code></td></tr>
+</table></div>
+<p>port/Supervisor production.</p>
+<p>key.</p>
+<ul><li>Production không được dùng port/profile demo và demo không được dùng</li><li>Demo bắt buộc session secret, Turnstile secret, identity secret và chat encryption</li><li>Ops route tiếp tục bắt buộc Cloudflare Access nếu được expose.</li><li>Demo không bắt Supabase URL/JWKS/service-role.</li><li>Production/Supabase validation hiện tại không bị nới.</li></ul>
+<p>File tác động:</p>
+<ul><li><code>traffic_rag/config.py</code></li><li><code>traffic_rag/deploy_check.py</code></li><li><code>config/env-templates/demo-local.env.template</code> mới</li><li>tests config/deploy-check</li></ul>
+<h3 id="8-2-principal-boundary">8.2 Principal boundary</h3>
+<p>Không sửa <code>require_user_principal()</code> thành anonymous toàn cục vì account, promotion và billing vẫn phải là Supabase-only.</p>
+<p>Tạo hai boundary riêng:</p>
+<p>hoặc demo visitor principal trong <code>demo_ip</code>.</p>
+<ul><li><code>require_account_principal()</code> → Supabase principal, chỉ dùng account/commercial.</li><li><code>require_history_principal(request, cookies)</code> → Supabase principal trong production</li></ul>
+<p>Model trung lập đề xuất:</p>
+<pre><code>HistoryPrincipal
+  owner_id: str
+  kind: supabase_user | demo_ip_cookie</code></pre>
+<p>Các route history và ask dùng <code>HistoryPrincipal</code>. Account/billing không bao giờ nhận demo principal.</p>
+<p>File tác động:</p>
+<ul><li><code>traffic_rag/api/app.py</code></li><li><code>traffic_rag/auth/security.py</code></li><li><code>traffic_rag/auth/demo_identity.py</code> mới</li></ul>
+<h3 id="8-3-history-repository-port">8.3 History repository port</h3>
+<p>Tách interface khỏi concrete Supabase repository:</p>
+<pre><code>ChatHistoryPort
+  list_conversations
+  get_conversation
+  list_messages
+  begin_ask
+  append_message
+  rename_conversation
+  delete_conversation
+  purge_expired</code></pre>
+<p>Implementations:</p>
+<ul><li><code>SupabaseChatHistoryRepository</code>: hành vi hiện tại.</li><li><code>SQLiteDemoChatHistoryRepository</code>: demo-only.</li></ul>
+<p>Không sửa Supabase migration để chứa anonymous owner.</p>
+<p>File tác động:</p>
+<ul><li><code>traffic_rag/repositories/chat_history.py</code></li><li><code>traffic_rag/repositories/demo_chat_history.py</code> mới</li><li><code>traffic_rag/repositories/protocols.py</code> hoặc protocol colocated</li></ul>
+<h3 id="8-4-sqlite-demo-db">8.4 SQLite demo DB</h3>
+<p>Đường dẫn:</p>
+<pre><code>/home/tuan/traffic-rag-demo/state/demo-history.sqlite3</code></pre>
+<p>DB riêng giúp:</p>
+<ul><li>không phá privacy invariant của operational <code>runtime.sqlite3</code>;</li><li>xóa toàn bộ demo history dễ dàng;</li><li>migration/backup/restore độc lập;</li><li>rollback code không ghi đè DB cũ;</li><li>tránh Supabase dependency.</li></ul>
+<p>Schema đề xuất:</p>
+<pre><code>demo_schema_migrations(
+  version INTEGER PRIMARY KEY,
+  applied_at TEXT NOT NULL
+);
+
+demo_conversations(
+  conversation_id TEXT PRIMARY KEY,
+  owner_hash TEXT NOT NULL,
+  title_ciphertext TEXT NOT NULL,
+  title_key_version INTEGER NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  deleted_at TEXT,
+  UNIQUE(owner_hash, conversation_id)
+);
+
+demo_messages(
+  message_id TEXT PRIMARY KEY,
+  owner_hash TEXT NOT NULL,
+  conversation_id TEXT NOT NULL,
+  request_id TEXT,
+  role TEXT NOT NULL,
+  content_ciphertext TEXT NOT NULL,
+  content_key_version INTEGER NOT NULL,
+  status TEXT NOT NULL,
+  model_id TEXT,
+  task_role TEXT,
+  source_verdict TEXT,
+  citation_ids_json TEXT NOT NULL,
+  sequence_number INTEGER NOT NULL,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  FOREIGN KEY(owner_hash, conversation_id)
+    REFERENCES demo_conversations(owner_hash, conversation_id)
+);
+
+demo_chat_idempotency(
+  owner_hash TEXT NOT NULL,
+  idempotency_hash TEXT NOT NULL,
+  conversation_id TEXT NOT NULL,
+  message_id TEXT NOT NULL,
+  request_id TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  PRIMARY KEY(owner_hash, idempotency_hash)
+);</code></pre>
+<p>Indexes:</p>
+<ul><li>conversations <code>(owner_hash, updated_at DESC)</code>;</li><li>messages <code>(owner_hash, conversation_id, sequence_number)</code>;</li><li>messages/conversations/idempotency <code>(expires_at)</code>.</li></ul>
+<p>Storage rules:</p>
+<p>idempotency.</p>
+<p><code>owner_hash:conversation_id:message_id:role</code>.</p>
+<p><code>owner_hash:conversation_id:title</code>.</p>
+<p>transaction.</p>
+<p><code>asyncio.to_thread</code> quanh transaction có lock/busy-timeout rõ ràng.</p>
+<ul><li>SQLite WAL, foreign keys on, <code>busy_timeout</code>, transaction cho first-message và</li><li>File/parent directory permission <code>0600/0700</code>.</li><li>Message content dùng <code>ContentCipher</code>.</li><li>AAD message:</li><li>Title cũng mã hóa; AAD:</li><li>Idempotency key chỉ lưu hash, không lưu raw client key.</li><li>Delete của người dùng hard-delete messages/idempotency/conversation trong một</li><li>Cleanup hard-delete dữ liệu hết TTL.</li><li>Không log content, ciphertext, raw IP, device ID hoặc full owner hash.</li><li>Sai/mất encryption key phải fail closed, không trả ciphertext ra client.</li><li>Repository async không được block event loop: dùng async SQLite driver hoặc</li></ul>
+<h3 id="8-5-endpoint-behavior">8.5 Endpoint behavior</h3>
+<h4 id="post-v1-session"><code>POST /v1/session</code></h4>
+<ul><li>Production mode: giữ nguyên.</li><li>Demo:</li><li>exact Origin;</li><li>Turnstile;</li><li>xác minh trusted Cloudflare IP;</li><li>phát technical session cookie + CSRF token;</li><li>phát/refresh device cookie;</li><li>không tạo tài khoản.</li></ul>
+<h4 id="post-v1-ask"><code>POST /v1/ask</code></h4>
+<ul><li>Demo bắt buộc valid session + CSRF + demo identity.</li><li>Không nhận Bearer token.</li><li>Không nhận client-built history context khi server history đang bật.</li><li>Conversation mới/follow-up dùng SQLite demo repository.</li><li>Idempotency bắt buộc.</li><li>Recent context load từ encrypted local messages.</li><li>Bỏ plan/user/session daily quota; giữ safety layers.</li></ul>
+<h4 id="history-get">History GET</h4>
+<ul><li><code>GET /v1/conversations</code></li><li><code>GET /v1/conversations/{id}/messages</code></li></ul>
+<p>Hai route dùng current demo identity và technical session. Owner khác nhận 404/empty, không được phân biệt “ID có tồn tại nhưng không thuộc owner”.</p>
+<h4 id="history-mutations">History mutations</h4>
+<ul><li><code>PATCH /v1/conversations/{id}</code></li><li><code>DELETE /v1/conversations/{id}</code></li><li><code>DELETE /v1/conversations</code> mới để phục vụ “Xóa lịch sử demo”.</li></ul>
+<p>Tất cả mutation bắt exact Origin, valid session và CSRF. Không chỉ dựa vào IP.</p>
+<h4 id="account-commercial">Account/commercial</h4>
+<ul><li><code>/v1/account/*</code>, promotion, checkout vẫn Supabase-only.</li><li>FE demo không gọi/render các route này.</li><li>Không tạo free-plan record giả cho IP owner.</li></ul>
+<h4 id="feedback-analytics-memory-clarification">Feedback/analytics/memory/clarification</h4>
+<p>MVP:</p>
+<p>tắt trong demo.</p>
+<ul><li>Citation giữ nguyên.</li><li>Feedback chỉ dùng safe SQLite session/request path hoặc ẩn control không hỗ trợ.</li><li>Không gửi demo owner vào Supabase analytics/retry.</li><li>Durable memory compaction, Supabase clarification repository và long-term memory</li><li>Recent context từ local history vẫn phải hoạt động.</li></ul>
+<h3 id="8-6-cleanup-v-observability">8.6 Cleanup và observability</h3>
+<p>global/project/provider gate;</p>
+<p><code>abuse_key</code> HMAC(network), không dùng technical session. Metrics không xuất full hash.</p>
+<ul><li>Cleanup mỗi 5 phút hoặc theo loop hiện có.</li><li>Metrics/counters:</li><li>active demo conversations;</li><li>DB size;</li><li>cleanup deleted rows;</li><li>history read/write failure;</li><li>anonymous asks allowed/rejected tách theo owner soft bucket, network hard fuse,</li><li>session attempts rejected trước Siteverify;</li><li>history read/mutation rejects và SSE concurrent slots theo safe hashed scope;</li><li>queue depth;</li><li>provider budget remaining;</li><li>tunnel/API readiness.</li><li>Owner ask counter dùng <code>owner_hash</code>; network ask/session/history/SSE counter dùng</li><li>Audit chỉ ghi event code và hashed actor.</li><li>Alert khi:</li><li>DB gần đầy;</li><li>cleanup liên tục lỗi;</li><li>encryption/decryption lỗi;</li><li>provider budget còn dưới ngưỡng;</li><li>API/tunnel down;</li><li>429/5xx tăng bất thường.</li></ul>
+<h2 id="9-thi-t-k-frontend">9. Thiết kế frontend</h2>
+<h3 id="9-1-runtime-mode">9.1 Runtime mode</h3>
+<p>Tạo <code>frontend/src/lib/runtimeMode.ts</code>:</p>
+<pre><code>VITE_TRAFFIC_RAG_APP_MODE=production | demo_ip</code></pre>
+<ul><li>Default <code>production</code>.</li><li>Giá trị lạ fail build/startup.</li><li>Không dùng <code>VITE_DEV_AUTH_BYPASS</code>.</li><li>Không set Supabase bearer giả.</li></ul>
+<h3 id="9-2-state-model">9.2 State model</h3>
+<p>Tách các khái niệm:</p>
+<pre><code>authenticatedAccount
+serverHistoryAvailable
+commercialFeaturesEnabled
+technicalSessionReady</code></pre>
+<p>Trong demo:</p>
+<ul><li><code>authenticatedAccount=false</code>;</li><li><code>serverHistoryAvailable=true</code> sau khi technical session sẵn sàng;</li><li><code>commercialFeaturesEnabled=false</code>;</li><li><code>technicalSessionReady</code> phụ thuộc <code>/v1/session</code>.</li></ul>
+<p>Không dùng <code>authenticated=true</code> giả vì sẽ vô tình bật account/upgrade/Supabase APIs.</p>
+<h3 id="9-3-routing-ui">9.3 Routing/UI</h3>
+<p>Trong demo:</p>
+<ul><li><code>/</code>, <code>/login</code>, <code>/history</code> chuyển sang <code>/chat</code> hoặc CTA “Bắt đầu demo”.</li><li><code>/chat</code> và <code>/chat/:id</code> không có auth gate.</li><li>Không render Google login/logout.</li><li>Sidebar luôn render lịch sử server.</li><li>Không render account plan, upgrade dialog, pricing/promotion/checkout.</li><li>Hiển thị badge “Public Demo”.</li><li>Hiển thị privacy/retention notice.</li><li>Có nút “Xóa lịch sử demo”.</li><li>Deep link đến conversation owner khác trả UX 404 chung.</li></ul>
+<p>Production mode giữ nguyên routing/auth tests.</p>
+<h3 id="9-4-api-client">9.4 API client</h3>
+<p>Tạo history header policy theo mode:</p>
+<ul><li>Production: thiếu Supabase token → <code>authentication_required</code>.</li><li>Demo GET: <code>Accept</code> + <code>credentials: include</code>, không Authorization.</li><li>Demo ask/PATCH/DELETE: cookie + CSRF, không Authorization.</li><li>Polling/SSE giữ <code>credentials: include</code>.</li><li>Không đổi response mapper nếu backend giữ contract hiện tại.</li></ul>
+<p>Startup demo:</p>
+<p>1. Tạo/refresh technical session. 2. Chờ cookie + CSRF sẵn sàng. 3. Load conversations. 4. Nếu rỗng, tạo local placeholder thread. 5. First ask để backend tạo UUID conversation thật.</p>
+<h3 id="9-5-file-t-c-ng-d-ki-n">9.5 File tác động dự kiến</h3>
+<ul><li><code>frontend/src/App.tsx</code></li><li><code>frontend/src/lib/api.ts</code></li><li><code>frontend/src/lib/auth.ts</code> hoặc chỉ không import ở demo path</li><li><code>frontend/src/lib/runtimeMode.ts</code> mới</li><li><code>frontend/src/components/AuthSurface.tsx</code></li><li>component sidebar/history/banner liên quan</li><li><code>frontend/src/App.routes.test.tsx</code></li><li><code>frontend/src/App.contract.test.tsx</code></li><li><code>frontend/src/lib/api.test.ts</code></li><li><code>frontend/src/lib/runtimeMode.test.ts</code> mới</li><li>E2E demo mới</li></ul>
+<h2 id="10-deployment-profile-local-production-like">10. Deployment profile local production-like</h2>
+<h3 id="10-1-layout-wsl">10.1 Layout WSL</h3>
+<pre><code>/home/tuan/traffic-rag-demo/
+  app/
+    releases/&lt;release-id&gt;/
+    current -&gt; releases/&lt;release-id&gt;
+    previous -&gt; releases/&lt;previous-id&gt;
+  corpus/
+    releases/&lt;corpus-release-id&gt;/
+    current -&gt; releases/&lt;corpus-release-id&gt;
+  venv/
+  secrets/demo.env
+  state/runtime.sqlite3
+  state/demo-history.sqlite3
+  logs/
+  supervisor/
+  cloudflared/
+  tmp/</code></pre>
+<p>Không tái sử dụng:</p>
+<ul><li><code>/home/tuan/traffic-rag-local</code>;</li><li>production env;</li><li>production runtime/history DB;</li><li>production Tunnel credentials;</li><li>production Supervisor socket/program names.</li></ul>
+<h3 id="10-2-deployment-assets-m-i">10.2 Deployment assets mới</h3>
+<p>Tạo:</p>
+<pre><code>deploy/demo-local/
+  README.md
+  prepare-layout.sh
+  bootstrap-runtime.sh
+  preflight.sh
+  start.sh
+  smoke.sh
+  test-supervisor-restart.sh
+  rollback-app.sh
+  run-api.sh
+  supervisord.conf
+  cloudflared-config.example.yml
+  promote-current-workspace.ps1</code></pre>
+<p>Không sửa/xóa <code>deploy/daytona/</code> và <code>deploy/local-production-like/</code> ngoài thay đổi dùng chung đã được review riêng.</p>
+<p>Promotion flow bắt buộc:</p>
+<p>1. Stage release mới vào <code>app/releases/&lt;release-id&gt;</code>. 2. Cài wheel/dependencies vào venv. 3. Chạy preflight trên target release trước khi đổi symlink. 4. Ghi <code>previous</code>. 5. Atomic switch <code>current</code>. 6. Restart API. 7. Local smoke. 8. Public smoke. 9. Nếu fail, tự chuyển về <code>previous</code>, restart và smoke lại.</p>
+<h3 id="10-3-supervisor">10.3 Supervisor</h3>
+<p>Program names:</p>
+<ul><li><code>traffic-rag-demo-api</code></li><li><code>traffic-rag-demo-tunnel</code></li><li>optional <code>traffic-rag-demo-cleanup</code></li></ul>
+<p>Supervisor phải chạy đúng release qua symlink hiện hành:</p>
+<pre><code>[program:traffic-rag-demo-api]
+directory=/home/tuan/traffic-rag-demo/app/current
+command=/home/tuan/traffic-rag-demo/app/current/deploy/demo-local/run-api.sh
+autostart=true
+autorestart=true</code></pre>
+<p><code>run-api.sh</code> phải:</p>
+<p>1. export các biến khi source <code>/home/tuan/traffic-rag-demo/secrets/demo.env</code> mà không in secret; 2. ngừng auto-export sau khi source; 3. <code>exec</code> Uvicorn từ venv tuyệt đối với <code>traffic_rag.api.main:app --host 127.0.0.1 --port 8010 --workers 1 --no-proxy-headers</code>.</p>
+<p>Wrapper và secret file lần lượt dùng permission tối đa <code>0750</code> và <code>0600</code>.</p>
+<p>Supervisor settings:</p>
+<p><code>/home/tuan/.local/bin/cloudflared</code>.</p>
+<ul><li><code>autostart=true</code>;</li><li><code>autorestart=true</code>;</li><li>stop signal/timeout rõ ràng;</li><li>stdout/stderr log rotation 10 MB × 3;</li><li>environment đọc từ secret file, không nhét secret vào config committed;</li><li>dùng binary cloudflared thực tế hoặc path được detect/config:</li><li>Sau khi cài hoặc đổi Supervisor config:</li></ul>
+<pre><code>supervisorctl -c /home/tuan/traffic-rag-demo/supervisor/supervisord.conf reread
+supervisorctl -c /home/tuan/traffic-rag-demo/supervisor/supervisord.conf update</code></pre>
+<p><code>traffic-rag-demo-api</code>; process mới phải resolve lại working directory/symlink trước local và public smoke.</p>
+<ul><li>Sau atomic switch <code>app/current</code>, luôn restart</li></ul>
+<p>Debug:</p>
+<ul><li>Public stable process luôn ở 8010 dưới Supervisor.</li><li>Debug reload dùng port 8011, chỉ loopback:</li></ul>
+<pre><code>uvicorn traffic_rag.api.main:app \
+  --host 127.0.0.1 \
+  --port 8011 \
+  --reload \
+  --no-proxy-headers</code></pre>
+<ul><li>Không chạy <code>--reload</code> trực tiếp trên public origin 8010.</li></ul>
+<h3 id="10-4-cloudflare-tunnel">10.4 Cloudflare Tunnel</h3>
+<p>remotely-managed token mode trong cùng runbook.</p>
+<p><code>/home/tuan/traffic-rag-demo/cloudflared/config.yml</code>.</p>
+<p>runtime demo. Remote-managed tunnel là decision/migration riêng có API evidence riêng.</p>
+<p>Supervisor config/log/process command.</p>
+<p>có smoke/rollback, không tự lấy <code>latest</code>.</p>
+<ul><li>MVP chọn <strong>locally-managed named tunnel</strong> riêng cho demo; không trộn với</li><li>Config cố định tại</li><li>Chỉ dùng tunnel-scoped credential JSON; không đặt account-wide <code>cert.pem</code> trong</li><li>Credentials/config nằm ngoài repo, permission <code>0600</code>; không in token trong</li><li>Pin phiên bản <code>cloudflared</code>, ghi checksum và nguồn binary; upgrade là thay đổi release</li><li>Protocol <code>http2</code>.</li><li>Ingress:</li></ul>
+<pre><code>tunnel: &lt;demo-tunnel-uuid&gt;
+credentials-file: /home/tuan/traffic-rag-demo/cloudflared/&lt;demo-tunnel-uuid&gt;.json
+protocol: http2
+
+ingress:
+  - hostname: demo-apihoidapgiaothong.pqt69.site
+    service: http://127.0.0.1:8010
+  - hostname: demo-opshoidapgiaothong.pqt69.site
+    service: http://127.0.0.1:8010
+  - service: http_status:404</code></pre>
+<p>bật ingress. Không có chế độ placeholder hoặc public ops trần.</p>
+<ul><li>Public Demo MVP bắt buộc cấu hình Cloudflare Access thật cho ops hostname trước khi</li><li>Trước restart connector, chạy:</li></ul>
+<pre><code>cloudflared --config=/home/tuan/traffic-rag-demo/cloudflared/config.yml \
+  tunnel ingress validate
+cloudflared --config=/home/tuan/traffic-rag-demo/cloudflared/config.yml \
+  tunnel ingress rule https://demo-apihoidapgiaothong.pqt69.site/v1/session
+cloudflared --config=/home/tuan/traffic-rag-demo/cloudflared/config.yml \
+  tunnel ingress rule https://demo-opshoidapgiaothong.pqt69.site/ops/health
+cloudflared --config=/home/tuan/traffic-rag-demo/cloudflared/config.yml \
+  tunnel ingress rule https://unknown.example.test/</code></pre>
+<p>ops. API hostname không được nhận <code>/ops/<em></code>; ops hostname chỉ dùng <code>/ops/</em></code> và exact health contract do app cho phép.</p>
+<p>IdP/Access, session tối đa 8 giờ, không có <code>Bypass</code>/<code>Everyone</code>. Nếu IdP hiện tại không enforce được MFA thì không public ops hostname.</p>
+<p><code>alg=RS256</code>, JWKS/kid, exact issuer, audience, <code>exp</code>, <code>nbf</code>, <code>iat</code> và owner email. Reject missing/wrong/expired/future token và reject ops token trên API hostname.</p>
+<p>config mặc định trong <code>$HOME</code>.</p>
+<p>checksum, Access application/audience/policy ID, session duration, owner và ngày rotate vào release record.</p>
+<ul><li>Hai hostname đầu phải match đúng service 8010; hostname lạ phải match catch-all 404.</li><li>Tạo Access application/policy và xác minh deny trước, sau đó mới publish DNS/ingress</li><li>Access policy: exact demo ops hostname, <code>Allow</code> đúng owner email, bắt buộc MFA qua</li><li>Origin vẫn xác minh <code>Cf-Access-Jwt-Assertion</code> thay vì chỉ tin Access cookie:</li><li>Supervisor chạy <code>cloudflared --config=&lt;exact-demo-config&gt; tunnel run</code>; không dựa vào</li><li>Ghi Tunnel ID, config source <code>local</code>, credential type, <code>cloudflared --version</code>,</li><li>FE hostname trỏ Vercel, không route qua local Tunnel.</li><li>Kill tunnel là thao tác cắt public exposure nhanh nhất.</li></ul>
+<h3 id="10-5-wsl-autostart">10.5 WSL autostart</h3>
+<p>WSL/laptop không phải VPS thật:</p>
+<ul><li>laptop sleep/off → demo down;</li><li>Windows reboot → WSL/Supervisor/Tunnel có thể chưa tự chạy;</li><li>đổi mạng → Tunnel reconnect;</li><li>mất điện/mạng → Cloudflare 1033.</li></ul>
+<p>Tạo Windows Task Scheduler task “At logon” chạy hidden:</p>
+<pre><code>wsl.exe -d &lt;Ubuntu-distro&gt; -- bash -lc \
+  &#x27;/home/tuan/traffic-rag-demo/app/current/deploy/demo-local/start.sh&#x27;</code></pre>
+<p>Sau đó phải thực hiện reboot/logon drill. Nếu cần uptime thật, bước sau mới chuyển cùng artifact/profile lên VPS Linux.</p>
+<h2 id="11-environment-contract">11. Environment contract</h2>
+<p>Backend demo env template tối thiểu:</p>
+<pre><code>TRAFFIC_RAG_ENV=production
+TRAFFIC_RAG_APP_MODE=demo_ip
+TRAFFIC_RAG_HISTORY_BACKEND=sqlite_demo
+TRAFFIC_RAG_DEMO_IDENTITY_MODE=ip_plus_cookie
+
+TRAFFIC_RAG_PUBLIC_HOST=demo-hoidapgiaothong.pqt69.site
+TRAFFIC_RAG_API_HOST=demo-apihoidapgiaothong.pqt69.site
+TRAFFIC_RAG_OPS_HOST=demo-opshoidapgiaothong.pqt69.site
+TRAFFIC_RAG_ALLOWED_ORIGIN=https://demo-hoidapgiaothong.pqt69.site
+
+TRAFFIC_RAG_ROOT=/home/tuan/traffic-rag-demo
+TRAFFIC_RAG_CORPUS_DIR=/home/tuan/traffic-rag-demo/corpus/current
+TRAFFIC_RAG_SQLITE_PATH=/home/tuan/traffic-rag-demo/state/runtime.sqlite3
+TRAFFIC_RAG_DEMO_HISTORY_PATH=/home/tuan/traffic-rag-demo/state/demo-history.sqlite3
+
+TRAFFIC_RAG_BIND_HOST=127.0.0.1
+TRAFFIC_RAG_BIND_PORT=8010
+TRAFFIC_RAG_UVICORN_WORKERS=1
+TRAFFIC_RAG_DEPLOYMENT_RUNTIME=direct_python
+TRAFFIC_RAG_PROCESS_SUPERVISOR=supervisor_demo_entrypoint
+TRAFFIC_RAG_CLOUDFLARED_PROTOCOL=http2
+
+TRAFFIC_RAG_DEMO_HISTORY_TTL_SECONDS=604800
+TRAFFIC_RAG_DEMO_DEVICE_COOKIE_LIFETIME_SECONDS=604800
+TRAFFIC_RAG_DEMO_OWNER_RPM=12
+TRAFFIC_RAG_DEMO_NETWORK_RPM=30
+TRAFFIC_RAG_DEMO_SESSION_ATTEMPTS_PER_5M=30
+TRAFFIC_RAG_DEMO_HISTORY_READ_RPM=120
+TRAFFIC_RAG_DEMO_HISTORY_MUTATION_RPM=30
+TRAFFIC_RAG_DEMO_NETWORK_HISTORY_READ_RPM=240
+TRAFFIC_RAG_DEMO_NETWORK_HISTORY_MUTATION_RPM=60
+TRAFFIC_RAG_DEMO_NETWORK_SSE_CONCURRENCY=8
+TRAFFIC_RAG_GLOBAL_SSE_CONCURRENCY=40
+TRAFFIC_RAG_GLOBAL_RPM=60
+TRAFFIC_RAG_GLOBAL_DAILY_LIMIT=4000
+TRAFFIC_RAG_PER_PROJECT_RPM=45
+TRAFFIC_RAG_PER_PROJECT_DAILY_LIMIT=400
+TRAFFIC_RAG_PROVIDER_DAILY_REQUEST_BUDGET=400
+
+TRAFFIC_RAG_SESSION_SECRET=&lt;secret&gt;
+TRAFFIC_RAG_DEMO_IDENTITY_SECRET=&lt;secret&gt;
+TRAFFIC_RAG_CHAT_ENCRYPTION_KEY=&lt;base64-32-byte-key&gt;
+TRAFFIC_RAG_TURNSTILE_SECRET=&lt;secret&gt;
+GEMINI_API_KEYS=&lt;secret&gt;
+
+TRAFFIC_RAG_CF_ACCESS_ISSUER=&lt;ops-access-issuer&gt;
+TRAFFIC_RAG_CF_ACCESS_AUDIENCE=&lt;ops-access-audience&gt;
+TRAFFIC_RAG_CF_ACCESS_OWNER_EMAIL=&lt;owner-email&gt;
+TRAFFIC_RAG_CF_ACCESS_JWKS_URL=&lt;ops-access-jwks&gt;</code></pre>
+<p>Các giá trị Cloudflare Access trên phải là credential/URL thật và pass preflight; không được để placeholder khi <code>TRAFFIC_RAG_ENV=production</code>.</p>
+<p>Threshold hierarchy khởi điểm là owner ask <code>12</code> &lt; network ask <code>30</code> &lt; project <code>45</code> &lt; global <code>60</code> RPM. Provider/project value cuối cùng không được vượt quota thật của Gemini. Load test phải có ít nhất hai network giả lập hoạt động đồng thời và ghi toàn bộ threshold/window algorithm vào release record; nếu quota provider thấp hơn thì hạ các tầng phía trên theo cùng thứ tự.</p>
+<p>Không cần trong demo:</p>
+<ul><li>Supabase URL/JWKS/service-role;</li><li>OAuth redirect config;</li><li>billing provider credentials.</li></ul>
+<p>Frontend Vercel env:</p>
+<pre><code>VITE_TRAFFIC_RAG_APP_MODE=demo_ip
+VITE_TRAFFIC_RAG_API_BASE=https://demo-apihoidapgiaothong.pqt69.site
+VITE_TRAFFIC_RAG_PUBLIC_HOST=demo-hoidapgiaothong.pqt69.site
+VITE_TRAFFIC_RAG_OPS_HOST=demo-opshoidapgiaothong.pqt69.site
+VITE_TRAFFIC_RAG_MOCK=false
+VITE_TURNSTILE_SITE_KEY=&lt;public-site-key&gt;
+VITE_GA4_ENABLED=false</code></pre>
+<p>Không set cho demo build:</p>
+<ul><li><code>VITE_DEV_AUTH_BYPASS</code>;</li><li><code>VITE_SUPABASE_URL</code>;</li><li><code>VITE_SUPABASE_PUBLISHABLE_KEY</code>.</li></ul>
+<p>Mọi biến <code>VITE_*</code> đều public. Không đưa Gemini key, service-role, session secret, identity secret, encryption key hoặc Turnstile secret lên Vercel.</p>
+<h2 id="12-k-ho-ch-th-c-hi-n-theo-phase">12. Kế hoạch thực hiện theo phase</h2>
+<h3 id="m0-freeze-v-c-ch-ly">M0 — Freeze và cách ly</h3>
+<p>tạo clean worktree cho <code>demo/no-auth-ip-history</code>.</p>
+<p>fallback trong ma trận mục 4.4.</p>
+<p>nhiệm.</p>
+<ul><li>[ ] Ghi lại <code>git status --short</code>, current branch và base SHA.</li><li>[ ] Xác nhận chỉ stage file thuộc chiến dịch demo.</li><li>[ ] Nếu cần cách ly tuyệt đối, commit/chuyển WIP hiện tại theo owner quyết định rồi</li><li>[ ] Chốt ba demo hostnames.</li><li>[ ] Chốt retention mặc định 7 ngày.</li><li>[ ] Chốt identity mặc định <code>ip_plus_cookie</code>.</li><li>[ ] Chốt port 8010 và WSL root riêng.</li><li>[ ] Chốt global/provider budget.</li><li>[ ] Cấu hình Cloudflare Access thật cho demo ops hostname; không dùng placeholder.</li><li>[ ] Inventory Cloudflare plan và số managed/rate/bot rules thực dùng được; chọn đúng</li><li>[ ] Chốt Cloudflare WAF/rate-rule threshold, analytics retention và owner chịu trách</li><li>[ ] Ghi rollback SHA của FE/BE production hiện tại.</li></ul>
+<p>Exit gate: không còn placeholder ảnh hưởng kiến trúc; demo và production có tài nguyên tách biệt.</p>
+<h3 id="m1-typed-demo-profile-v-config-validation">M1 — Typed demo profile và config validation</h3>
+<p><code>8010/demo_entrypoint</code>; reject mọi cặp chéo.</p>
+<ul><li>[ ] Thêm enum app mode FE/BE, default production.</li><li>[ ] Thêm history backend enum.</li><li>[ ] Giữ compatibility cho <code>TRAFFIC_RAG_HISTORY_ENABLED</code>.</li><li>[ ] Map đầy đủ RPM/daily/provider env.</li><li>[ ] Enforce ma trận port/Supervisor: production <code>8000/daytona</code>, demo</li><li>[ ] Tạo <code>demo-local.env.template</code>.</li><li>[ ] Thêm demo-aware preflight/deploy-check.</li><li>[ ] Test invalid/mixed config fail closed.</li><li>[ ] Test production defaults không đổi.</li></ul>
+<p>Exit gate: demo config load được; production regression tests pass.</p>
+<h3 id="m2-trusted-ip-anonymous-technical-session">M2 — Trusted IP + anonymous technical session</h3>
+<p>32 bytes.</p>
+<p>token invalid/oversize.</p>
+<p>nguyên.</p>
+<ul><li>[ ] Implement <code>DemoIpIdentityResolver</code>.</li><li>[ ] Canonicalize IPv4, IPv4-mapped IPv6 và IPv6 <code>/64</code>.</li><li>[ ] Chỉ trust CF header từ loopback.</li><li>[ ] Tạo domain-separated owner HMAC và network-only abuse HMAC bằng secret tối thiểu</li><li>[ ] Phát opaque 32-byte CSPRNG device cookie; validate chặt length/charset và thay</li><li>[ ] Giữ exact Origin, CSRF và Turnstile.</li><li>[ ] Không gửi <code>remoteip</code> từ app sang Turnstile Siteverify trong demo; production giữ</li><li>[ ] Không log raw IP/device ID.</li><li>[ ] Uvicorn command có <code>--no-proxy-headers</code>.</li></ul>
+<p>Exit gate: same IP+device ổn định; khác IP/device bị tách; spoofed header bị reject; xóa cookie/tạo session mới không reset visitor burst fuse.</p>
+<h3 id="m3-encrypted-local-history">M3 — Encrypted local history</h3>
+<ul><li>[ ] Tạo repository protocol.</li><li>[ ] Giữ Supabase implementation tương thích.</li><li>[ ] Tạo DB/repository SQLite demo riêng.</li><li>[ ] Implement schema migration, index, WAL, FK, busy timeout.</li><li>[ ] Mã hóa title và message.</li><li>[ ] Implement atomic idempotent first ask.</li><li>[ ] Implement append/list/get/rename/delete/clear-all.</li><li>[ ] Implement TTL cleanup.</li><li>[ ] Test restart persistence và wrong-key fail closed.</li></ul>
+<p>Exit gate: history đủ CRUD, không raw content/IP trong DB/log.</p>
+<h3 id="m4-wire-api-v-quota-semantics">M4 — Wire API và quota semantics</h3>
+<p>queue/provider; counter bền qua restart và lỗi storage fail closed.</p>
+<p>tiêu thụ ask bucket; release slot trên mọi terminal path.</p>
+<p>network đồng thời theo provider quota thật.</p>
+<ul><li>[ ] Tách account principal khỏi history principal.</li><li>[ ] Wire <code>/v1/ask</code> vào demo principal/repository.</li><li>[ ] Wire list/messages/rename/delete/clear history.</li><li>[ ] Load server recent context từ local history.</li><li>[ ] Bỏ plan/user/session daily quota trong demo.</li><li>[ ] Thêm atomic pre-Siteverify network limiter cho <code>/v1/session</code>.</li><li>[ ] Thêm atomic owner soft bucket và network hard fuse ở ask admission trước</li><li>[ ] History owner/network buckets và SSE session/network/global concurrency không</li><li>[ ] Enforce hierarchy owner &lt; network &lt; project &lt; global và load-test ít nhất hai</li><li>[ ] Trả stable JSON <code>429</code> + <code>Retry-After</code>; giữ toàn bộ system/provider fuses.</li><li>[ ] Tắt/không wire Supabase analytics/memory/clarification repositories.</li><li>[ ] Giữ citations.</li><li>[ ] Chọn safe feedback path hoặc ẩn feedback control.</li></ul>
+<p>Exit gate: hơn 20 câu bằng provider stub không bị plan/daily 429; global/queue/provider gate vẫn reject đúng.</p>
+<h3 id="m5-fe-public-demo-mode">M5 — FE public demo mode</h3>
+<p><code>execution=render</code>, <code>appearance=interaction-only</code>, action <code>chat_session</code>.</p>
+<p>hay sitekey thiếu.</p>
+<p>khóa protected UI và yêu cầu Turnstile token mới.</p>
+<p>draft, không auto-loop, hiển thị retry an toàn và <code>Retry-After</code> nếu đọc được.</p>
+<p><code>frontend/vercel.json</code>.</p>
+<ul><li>[ ] Tạo <code>runtimeMode.ts</code>.</li><li>[ ] Không probe Supabase trong demo.</li><li>[ ] Không set bearer giả.</li><li>[ ] Render Turnstile Managed ngay khi SPA demo khởi động với</li><li>[ ] Auto bootstrap technical session chỉ sau Turnstile token.</li><li>[ ] Disable composer/history/API-cost controls trước khi session ready.</li><li>[ ] Reset/retry widget khi token lỗi, timeout hoặc hết hạn; không fail open khi script</li><li>[ ] Sau mọi session failure/mất kết nối phải discard token; session expiry/revoke</li><li>[ ] Chuẩn hóa UX cho app/edge <code>403</code>/<code>429</code>/<code>1015</code>, HTML/opaque/CORS failure: giữ</li><li>[ ] Cho truy cập <code>/chat</code> và deep links khi không login.</li><li>[ ] Load history không Authorization, vẫn dùng credentials.</li><li>[ ] Rename/delete/ask gửi CSRF.</li><li>[ ] Ẩn login/logout/account/upgrade/paywall.</li><li>[ ] Hiển thị demo/privacy/retention banner.</li><li>[ ] Thêm “Xóa lịch sử demo”.</li><li>[ ] Thêm CSP, HSTS, no-sniff, referrer và permissions headers trong</li><li>[ ] Giữ production auth behavior bằng regression tests.</li></ul>
+<p>Exit gate: browser profile mới chat được từ đầu đến cuối mà không thấy màn hình login.</p>
+<h3 id="m6-deployment-assets">M6 — Deployment assets</h3>
+<p><code>reread/update/restart</code> procedure.</p>
+<p>không copy account <code>cert.pem</code> vào runtime.</p>
+<p><code>/home/tuan/traffic-rag-demo/cloudflared/config.yml</code>; smoke API, ops và catch-all 404.</p>
+<ul><li>[ ] Tạo <code>deploy/demo-local/</code>.</li><li>[ ] Tạo layout WSL riêng.</li><li>[ ] Tạo venv và cài artifact reproducible.</li><li>[ ] Copy/validate corpus release.</li><li>[ ] Tạo secret env ngoài repo, mode <code>0600</code>.</li><li>[ ] Tạo Supervisor config API/Tunnel riêng.</li><li>[ ] Supervisor có exact <code>directory</code>, <code>run-api.sh</code> source env an toàn và</li><li>[ ] Dùng đúng cloudflared binary path.</li><li>[ ] Tạo named demo Tunnel.</li><li>[ ] Dùng locally-managed tunnel + tunnel-scoped JSON; không dùng remote token mode và</li><li>[ ] Pin <code>cloudflared</code> version/checksum và ghi procedure rotate/rollback.</li><li>[ ] Tạo Access app/policy owner-only, MFA và deny smoke trước khi publish ops ingress.</li><li>[ ] Mọi run/validate/rule-match truyền exact</li><li>[ ] Xác minh Tunnel là outbound-only; Windows Firewall/LAN không expose port 8010.</li><li>[ ] Tạo atomic promote + automatic rollback.</li><li>[ ] Tạo local/public smoke scripts.</li><li>[ ] Tạo Windows Task Scheduler startup.</li></ul>
+<p>Exit gate: kill/restart API và Tunnel đều được Supervisor khôi phục.</p>
+<h3 id="m7-vercel-demo">M7 — Vercel demo</h3>
+<p><code>demo/no-auth-ip-history</code>; ưu tiên project riêng.</p>
+<p>logging và lưu version/override evidence.</p>
+<p>path-only demo rule nếu có thể ảnh hưởng production, app limiter vẫn là safety authority.</p>
+<p>vào JSON/SSE endpoints.</p>
+<p>smoke, không phụ thuộc paid bot score.</p>
+<p>provider budget.</p>
+<p>access owner.</p>
+<ul><li>[ ] Tạo Vercel project demo riêng hoặc project có production branch</li><li>[ ] Root Directory <code>frontend</code>.</li><li>[ ] Install <code>npm ci</code>.</li><li>[ ] Build <code>npm run build</code>.</li><li>[ ] Output <code>dist</code>.</li><li>[ ] Set đúng demo public env.</li><li>[ ] Không set Supabase/secret env.</li><li>[ ] Push các commit đã review của nhánh demo lên remote; không đẩy WIP ngoài phạm vi.</li><li>[ ] Cấu hình Turnstile allowed hostname cho custom demo domain.</li><li>[ ] Cấu hình Cloudflare Access policy cho ops và lưu policy/audience evidence.</li><li>[ ] Bật/scope managed ruleset theo exact hostname, giữ default rules, tắt payload</li><li>[ ] Cấu hình rate rule theo khả năng plan/field; Free shared zone không dùng</li><li>[ ] Lưu WAF/rate rule ID, expression, threshold và action trong release record.</li><li>[ ] Cho phép <code>OPTIONS</code> CORS và public health checks; không trả interstitial challenge</li><li>[ ] Inventory Cloudflare plan; chỉ bật Bot Fight/Super Bot Fight sau compatibility</li><li>[ ] Chạy controlled rate-rule smoke bằng provider stub hoặc endpoint không tốn</li><li>[ ] Gắn custom demo domain.</li><li>[ ] FE DNS record là DNS-only tới Vercel; không orange-cloud/stacked proxy.</li><li>[ ] Xác minh SSL/DNS; FE có <code>x-vercel-id</code> và không <code>Cf-Ray</code>, API có <code>Cf-Ray</code>.</li><li>[ ] Tắt hoặc ghi nhận rõ Vercel Analytics/Speed Insights/Log Drains; lưu retention và</li><li>[ ] Chỉ dùng Vercel preview cho UI/build, không dùng làm cookie acceptance gate.</li></ul>
+<p>Exit gate: custom FE domain gọi thẳng custom API domain, không có CORS/cookie error.</p>
+<h3 id="m8-test-deploy-v-rollback-drill">M8 — Test, deploy và rollback drill</h3>
+<p>evidence: không prompt, token, JWT, cookie, body hay custom sensitive field.</p>
+<ul><li>[ ] Chạy full targeted BE tests.</li><li>[ ] Chạy FE lint/test/build.</li><li>[ ] Chạy E2E browser public.</li><li>[ ] Chạy privacy DB/log scan.</li><li>[ ] Review Cloudflare Security Events/Turnstile analytics/Access và Vercel logging</li><li>[ ] Chạy process restart drill.</li><li>[ ] Chạy Windows reboot/logon drill.</li><li>[ ] Chạy FE rollback drill.</li><li>[ ] Chạy BE symlink rollback drill.</li><li>[ ] Ghi release record.</li></ul>
+<p>Exit gate: tất cả acceptance criteria ở mục 14 pass.</p>
+<h2 id="13-test-matrix-b-t-bu-c">13. Test matrix bắt buộc</h2>
+<h3 id="13-1-backend-unit-integration">13.1 Backend unit/integration</h3>
+<p>giữ contract hiện tại.</p>
+<p>gọi Siteverify và trả stable <code>429</code>/fail closed.</p>
+<p>admission không gọi Gemini.</p>
+<p>reject atomically đúng window.</p>
+<p>release slot ở disconnect/timeout/error.</p>
+<p>threshold dự kiến, không lộ chéo history.</p>
+<p>không có shared project gate vô tình khóa toàn demo ở owner threshold.</p>
+<ul><li>[ ] Default app mode là production.</li><li>[ ] Giá trị app/history mode lạ bị reject.</li><li>[ ] Demo không cần Supabase nhưng cần identity/chat/session secrets.</li><li>[ ] Production history vẫn cần Supabase config/JWT.</li><li>[ ] CF IP chỉ được nhận từ loopback.</li><li>[ ] Reject XFF, non-loopback peer, malformed/multiple IP.</li><li>[ ] IPv4/IPv6 canonicalization deterministic.</li><li>[ ] Không raw IP trong DB/log/audit.</li><li>[ ] Demo Turnstile Siteverify payload không có <code>remoteip</code>; production regression vẫn</li><li>[ ] Turnstile reject missing/invalid/expired/replayed token.</li><li>[ ] Turnstile reject wrong <code>action</code>, wrong hostname và stale <code>challenge_ts</code>.</li><li>[ ] Demo không phát session/CSRF/device cookie trước khi Siteverify pass.</li><li>[ ] Session network limiter increment trước Siteverify; limit/storage failure không</li><li>[ ] Same IP + same device thấy cùng history.</li><li>[ ] Same IP + khác device không thấy chéo history.</li><li>[ ] Khác IP không thấy history.</li><li>[ ] Xóa/thay device cookie hoặc tạo session mới không reset network abuse fuse.</li><li>[ ] Ask increment owner/network counters atomically trước queue/provider; rejected</li><li>[ ] History read/mutation không tiêu thụ ask bucket; owner/network history thresholds</li><li>[ ] Polling không tiêu thụ ask bucket; SSE enforce 1/session, 8/network, 40/global và</li><li>[ ] Counter sống qua restart; counter storage failure fail closed.</li><li>[ ] Nhiều device cùng NAT và nhiều IPv6 privacy address trong cùng <code>/64</code> đạt soft/hard</li><li>[ ] Device cookie tamper, wrong length/charset và oversize đều bị thay an toàn.</li><li>[ ] Owner khác đọc UUID có thật vẫn nhận 404.</li><li>[ ] First ask + retry idempotent chỉ tạo một user message.</li><li>[ ] Follow-up load đúng server context.</li><li>[ ] Message order ổn định.</li><li>[ ] Rename/delete/clear-all owner-scoped.</li><li>[ ] TTL purge xóa đúng.</li><li>[ ] Restart API vẫn còn history.</li><li>[ ] Wrong encryption key fail closed.</li><li>[ ] Evil Origin bị 403.</li><li>[ ] Unknown Host bị 404.</li><li>[ ] Session/CSRF mutations được enforce.</li><li>[ ] Hơn 20 ask bằng provider stub không bị plan quota.</li><li>[ ] Global/project/provider/queue guard vẫn hoạt động.</li><li>[ ] Hai network đồng thời chứng minh hierarchy owner &lt; network &lt; project &lt; global;</li><li>[ ] Production mode vẫn yêu cầu JWT/Turnstile/Supabase.</li></ul>
+<p>Test files mới đề xuất:</p>
+<ul><li><code>tests/production/test_demo_ip_identity.py</code></li><li><code>tests/production/test_demo_ip_history_repository.py</code></li><li><code>tests/production/test_demo_ip_api.py</code></li></ul>
+<p>Test files cần cập nhật có chọn lọc:</p>
+<ul><li><code>tests/production/test_api_app.py</code></li><li>config/deploy-check tests</li><li>storage/privacy tests</li><li>rate-limit/feedback/citation tests</li></ul>
+<h3 id="13-2-frontend">13.2 Frontend</h3>
+<p>khóa và có retry UX.</p>
+<p>Turnstile mới phải pass trước khi tiếp tục.</p>
+<p>draft, không tạo retry loop; dùng <code>Retry-After</code> khi có.</p>
+<ul><li>[ ] Runtime mode default production.</li><li>[ ] <code>demo_ip</code> hợp lệ; invalid mode fail.</li><li>[ ] Demo không gọi Supabase auth.</li><li>[ ] Demo render Turnstile ở page entry và dùng <code>interaction-only</code>.</li><li>[ ] Thiếu sitekey, script load error, failed/expired token đều giữ chat/history bị</li><li>[ ] Session ready mới gọi <code>loadConversations</code>.</li><li>[ ] Session expiry/revoke khóa composer/history; token cũ không được reuse và</li><li>[ ] Demo unauth vào thẳng <code>/chat</code>.</li><li>[ ] <code>/login</code> không render Google login trong demo.</li><li>[ ] History load không Authorization nhưng có credentials.</li><li>[ ] Production thiếu bearer vẫn fail auth.</li><li>[ ] First ask bỏ local thread ID.</li><li>[ ] Follow-up dùng server conversation ID.</li><li>[ ] Rename/delete có CSRF.</li><li>[ ] Deep link owner thread load đúng.</li><li>[ ] Foreign/missing thread có UX 404 an toàn.</li><li>[ ] App JSON <code>429</code>, edge <code>403/429/1015</code>, HTML, opaque/CORS và 5xx không làm mất</li><li>[ ] Login/account/upgrade/paywall không xuất hiện.</li><li>[ ] Production routing/auth tests vẫn pass.</li></ul>
+<h3 id="13-3-public-browser-e2e">13.3 Public browser E2E</h3>
+<p>token mới khôi phục flow.</p>
+<ul><li>[ ] Fresh browser profile mở custom demo domain.</li><li>[ ] Không có login/Google OAuth.</li><li>[ ] Turnstile chạy khi SPA mở; phần lớn human flow không hiện interaction.</li><li>[ ] Forced-failure Turnstile không thể tạo session/load history/ask.</li><li>[ ] Turnstile/session success mới mở composer và history.</li><li>[ ] Hết hạn/revoke session giữa phiên khóa UI; forced retry bằng token cũ fail và</li><li>[ ] Gửi câu hỏi, nhận progress/SSE và answer.</li><li>[ ] Citation mở được.</li><li>[ ] Refresh vẫn thấy conversation.</li><li>[ ] Deep link conversation hoạt động.</li><li>[ ] Rename hoạt động.</li><li>[ ] Delete một conversation hoạt động.</li><li>[ ] Clear all hoạt động.</li><li>[ ] Browser khác cùng Wi-Fi không thấy chéo khi dùng <code>ip_plus_cookie</code>.</li><li>[ ] Đổi Wi-Fi/4G thể hiện đúng behavior đã cảnh báo.</li><li>[ ] Không CORS, cookie, CSP hoặc mixed-content error.</li><li>[ ] Không request nào đi Supabase auth.</li><li>[ ] Không request API bị proxy qua Vercel.</li><li>[ ] FE response có <code>x-vercel-id</code>, không <code>Cf-Ray</code>; API response có <code>Cf-Ray</code>.</li><li>[ ] CSP/security headers có trên custom FE domain và không chặn Turnstile.</li><li>[ ] Controlled edge block/opaque-CORS response có generic retry UX và giữ draft.</li></ul>
+<h3 id="13-4-process-operations">13.4 Process/operations</h3>
+<p>nhất quán ở edge/origin contract.</p>
+<p>healthy.</p>
+<p>release SHA sau symlink promotion.</p>
+<p>thiếu MFA thì ops DNS/ingress chưa được publish.</p>
+<p>expired/future <code>exp</code>/<code>nbf</code>/<code>iat</code>; API hostname reject ops token.</p>
+<p>trả 404.</p>
+<p>rate-rule smoke trả đúng action, có Ray ID và không gọi Gemini.</p>
+<p>và demo <code>/v1/*</code> trên ops host trước handler/provider.</p>
+<p>JWT, cookie hoặc secret/custom identity field.</p>
+<ul><li>[ ] <code>GET /health/live</code> và <code>GET /health/ready</code> pass; <code>HEAD</code> và method khác bị chặn</li><li>[ ] Corpus fingerprint đúng release.</li><li>[ ] Kill API → Supervisor restart.</li><li>[ ] Kill cloudflared → Supervisor restart.</li><li>[ ] API response qua edge có Cloudflare <code>Ray ID</code>; connector health ở trạng thái</li><li>[ ] Port 8010 không truy cập được từ LAN hoặc public Internet.</li><li>[ ] Supervisor <code>directory</code> trỏ <code>app/current</code>, env được nạp và restart chạy đúng</li><li>[ ] DB còn nguyên sau restart.</li><li>[ ] Laptop reboot/logon → stack tự lên.</li><li>[ ] Stop tunnel → public bị cắt.</li><li>[ ] App rollback về <code>previous</code> trong tối đa 5 phút.</li><li>[ ] Vercel rollback về known-good deployment.</li><li>[ ] Cloudflare Access chặn ops khi không có owner principal.</li><li>[ ] Access policy evidence chứng minh owner email + MFA, no-Bypass/no-Everyone; nếu</li><li>[ ] Access origin verification reject wrong alg/kid/JWKS/issuer/audience/email,</li><li>[ ] <code>cloudflared</code> version/checksum đúng, ingress validate/rule-match pass và catch-all</li><li>[ ] Managed WAF benign JSON smoke pass; harmless security fixture và controlled</li><li>[ ] Negative edge smoke chặn method/path ngoài demo allowlist, <code>/ops/*</code> trên API host</li><li>[ ] Security Events/Vercel logs/evidence không chứa payload, prompt, Turnstile token,</li></ul>
+<h2 id="14-acceptance-criteria">14. Acceptance criteria</h2>
+<p>Chỉ đánh dấu demo <code>ready</code> khi:</p>
+<p>1. Người dùng mới vào được chat mà không đăng nhập. 2. Turnstile Managed chạy ở page entry và không có session/history/ask trước Siteverify success. 3. Missing/invalid/expired/replayed/wrong-host Turnstile token đều fail closed. 4. Không có Supabase/OAuth request trong demo browser flow. 5. Ask, progress, answer và citations hoạt động. 6. History còn sau refresh và restart API. 7. Different visitor identity không đọc được history của nhau. 8. Không raw IP/plain chat xuất hiện trong SQLite operational DB, demo DB metadata, app/local logs, audit hoặc release artifacts. Metadata do Cloudflare/Vercel xử lý phải có retention/access policy riêng và được công bố. 9. Chat content/title trong demo DB được mã hóa. 10. Không còn free-plan/daily-account limit trong demo. 11. Global/provider/queue safety gates vẫn pass test. 12. Network visitor fuse không thể bị reset bằng cách xóa cookie/tạo session. 13. Exact Origin, Host, CSRF, Secure/HttpOnly cookies vẫn được enforce. 14. FE custom domain và API custom domain hoạt động không CORS/cookie error. 15. FE CSP/security headers pass và Turnstile vẫn hoạt động. 16. Cloudflare Access và exact host/path/method WAF/rate rules có evidence; positive và default-deny negative smoke pass. 17. API chỉ đi qua healthy Tunnel; port 8010 không public/LAN reachable. 18. API/Tunnel được Supervisor tự khởi động lại đúng release/env. 19. FE và BE rollback drill pass. 20. Production mode regression tests pass và default vẫn là production. 21. Demo disclaimer/retention/Vercel + Cloudflare processing/clear-history đã hiển thị. 22. Ask/history/session counters và SSE concurrency đúng scope/order, bền qua restart, trả <code>Retry-After</code>; multi-network/NAT <code>/64</code> tests pass và không có daily/account chat quota. 23. Cloudflare plan fallback, managed ruleset/version, payload-logging-off và edge error UX có evidence/test. 24. Ops Access là owner-only + MFA, không Bypass; deny smoke và RS256/JWKS/claim/host isolation tests pass. 25. Tunnel dùng credential scoped, binary pinned/checksummed và ingress rule validation pass trước khi public. 26. FE là Vercel-direct DNS-only (<code>x-vercel-id</code>, không <code>Cf-Ray</code>); API đi Cloudflare (<code>Cf-Ray</code>) và không có stacked proxy. 27. Session expiry/revoke khóa protected UI; mọi session retry dùng Turnstile token mới và lifecycle E2E pass.</p>
+<h2 id="15-rollback-v-incident-response">15. Rollback và incident response</h2>
+<h3 id="15-1-emergency-cut-off">15.1 Emergency cut-off</h3>
+<p>1. Stop <code>traffic-rag-demo-tunnel</code>. 2. Giữ nguyên DB để điều tra/khôi phục. 3. Xác nhận API không còn public. 4. Không tắt/xóa production stack.</p>
+<h3 id="15-2-backend-rollback">15.2 Backend rollback</h3>
+<p>1. Ghi lỗi/release ID. 2. Chuyển <code>app/current</code> về <code>app/previous</code>. 3. Restart <code>traffic-rag-demo-api</code>. 4. Chạy local live/ready smoke. 5. Start tunnel. 6. Chạy public smoke.</p>
+<p>Không rollback schema bằng cách copy DB cũ đè lên DB mới. Migration phải forward compatible; snapshot/checkpoint trước migration chỉ dùng cho disaster recovery.</p>
+<h3 id="15-3-frontend-rollback">15.3 Frontend rollback</h3>
+<p>1. Mở Vercel Deployments của demo project. 2. Promote known-good deployment. 3. Smoke <code>/chat</code>, ask, SSE, citation, refresh history. 4. Nếu contract mismatch, rollback FE và BE theo cặp tương thích.</p>
+<h3 id="15-4-secret-data-incident">15.4 Secret/data incident</h3>
+<p>thực hiện migration có kiểm soát.</p>
+<p>sau khi xác minh scope.</p>
+<ul><li>Lộ identity secret: cắt Tunnel, rotate secret; chấp nhận mapping history cũ mất hoặc</li><li>Lộ encryption key: cắt Tunnel, rotate key, xóa/re-encrypt DB theo incident plan.</li><li>Nghi data leak giữa visitors: cắt Tunnel trước, preserve evidence, xóa demo history</li><li>Disk đầy: cắt write traffic, backup encrypted DB, chạy cleanup, xác minh integrity.</li></ul>
+<h2 id="16-release-record-c-n-i-n">16. Release record cần điền</h2>
+<div class="table-wrap"><table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td>Branch</td><td><code>demo/no-auth-ip-history</code></td></tr>
+<tr><td>Base SHA</td><td><code>79da83d</code></td></tr>
+<tr><td>FE commit SHA</td><td></td></tr>
+<tr><td>BE commit SHA</td><td></td></tr>
+<tr><td>Corpus release/fingerprint</td><td></td></tr>
+<tr><td>Vercel deployment URL</td><td></td></tr>
+<tr><td>FE custom domain</td><td></td></tr>
+<tr><td>FE DNS target / proxy status</td><td><code>DNS-only</code></td></tr>
+<tr><td>FE/API header identity smoke</td><td></td></tr>
+<tr><td>Vercel analytics / log drain / retention / owner</td><td></td></tr>
+<tr><td>API custom domain</td><td></td></tr>
+<tr><td>Tunnel ID</td><td></td></tr>
+<tr><td>Tunnel config source / credential type / rotation owner</td><td><code>local / scoped JSON / ...</code></td></tr>
+<tr><td><code>cloudflared</code> version / checksum</td><td></td></tr>
+<tr><td>Ingress validation result</td><td></td></tr>
+<tr><td>Cloudflare plan / rate-rule count / expression fields</td><td></td></tr>
+<tr><td>Cloudflare Access app / policy / audience / session</td><td></td></tr>
+<tr><td>Access auth method / MFA / no-Bypass / deny smoke</td><td></td></tr>
+<tr><td>Cloudflare managed ruleset / version / overrides</td><td></td></tr>
+<tr><td>Cloudflare rate rule ID / expression / action</td><td></td></tr>
+<tr><td>WAF payload logging</td><td><code>off</code></td></tr>
+<tr><td>Security Events retention / access owner</td><td></td></tr>
+<tr><td>Turnstile widget / allowed hostname / action</td><td></td></tr>
+<tr><td>Turnstile mode / clearance / smoke time</td><td><code>Managed / no_clearance / ...</code></td></tr>
+<tr><td>WSL distro/root</td><td><code>/home/tuan/traffic-rag-demo</code></td></tr>
+<tr><td>History schema version</td><td></td></tr>
+<tr><td>Identity mode</td><td><code>ip_plus_cookie</code></td></tr>
+<tr><td>Retention</td><td><code>7 days</code></td></tr>
+<tr><td>App rate/concurrency thresholds + windows</td><td></td></tr>
+<tr><td>Global/project/provider budget</td><td></td></tr>
+<tr><td>Smoke result</td><td></td></tr>
+<tr><td>Restart drill</td><td></td></tr>
+<tr><td>Rollback drill</td><td></td></tr>
+<tr><td>Deployer/date</td><td></td></tr>
+</table></div>
+<h2 id="17-th-t-commit-xu-t">17. Thứ tự commit đề xuất</h2>
+<p>Không commit cùng lúc toàn bộ workspace. Chia nhỏ:</p>
+<p>1. <code>docs: add public demo implementation plan</code> 2. <code>config: add fail-closed demo app profile</code> 3. <code>security: add trusted anonymous demo identity</code> 4. <code>history: add encrypted sqlite demo repository</code> 5. <code>api: wire anonymous demo history and safety quotas</code> 6. <code>frontend: add no-login demo mode</code> 7. <code>deploy: add isolated local demo runtime</code> 8. <code>test: add demo e2e and rollback gates</code></p>
+<p>Mỗi commit phải:</p>
+<ul><li>chỉ chứa file đã review;</li><li>chạy targeted tests tương ứng;</li><li>không chứa env/DB/tunnel credential;</li><li>không đổi production default;</li><li>cập nhật Graphify sau code changes.</li></ul>
+<h2 id="18-c-c-l-u-ph-i-gi-trong-su-t-chi-n-d-ch">18. Các lưu ý phải giữ trong suốt chiến dịch</h2>
+<p>1. Branch mới không tự cách ly 113 thay đổi chưa commit đang có. 2. IP không phải danh tính xác thực. 3. Pure IP làm lộ chéo lịch sử trong NAT; mặc định phải là IP + device cookie. 4. Đổi mạng/VPN/IPv6 có thể làm lịch sử không còn hiển thị. 5. Không lưu raw IP; plain SHA của IP cũng không đủ an toàn vì không gian tìm kiếm nhỏ. 6. Không lưu plaintext chat/title. 7. Không dùng Supabase user tables với synthetic IP UUID. 8. Không dùng <code>VITE_DEV_AUTH_BYPASS</code> trên Vercel. 9. Không dùng <code>*.vercel.app</code> làm acceptance domain cho cookie/history. 10. Không proxy API qua Vercel nếu owner phụ thuộc client IP. 11. Không public ops nếu chưa có Cloudflare Access. 12. Không trust <code>X-Forwarded-For</code>. 13. Không chạy public Uvicorn với <code>--reload</code>. 14. Không mở port 8010 ra LAN/Internet; chỉ bind loopback. 15. Không bỏ global/provider safety fuse vì yêu cầu “không giới hạn”. 16. Không merge demo defaults vào <code>main</code> trước production regression và owner review. 17. Laptop local không có SLA của VPS; sleep/reboot/mất mạng sẽ gây downtime. 18. Demo state/secret/tunnel/domain phải tách khỏi production thật. 19. Tunnel không phải bot detector; Turnstile + Siteverify mới là bot gate trước technical session. 20. Static FE có thể tải trước Turnstile; session/history/ask mới là protected assets trong kiến trúc Vercel-direct. 21. Không bật WAF payload logging/Logpush hoặc lưu token/JWT/cookie/prompt để đổi lấy “evidence”. 22. Không giả định Cloudflare plan có đủ rule; app limiter luôn là safety authority.</p>
+<h2 id="19-definition-of-done">19. Definition of Done</h2>
+<ul><li>[ ] M0–M8 đều đạt exit gate.</li><li>[ ] Acceptance criteria pass đầy đủ.</li><li>[ ] <code>git diff --cached</code> chỉ có intended demo files.</li><li>[ ] Không secret/DB/credential trong Git artifact.</li><li>[ ] FE/BE release record hoàn tất.</li><li>[ ] Runbook start/stop/log/smoke/rollback có người khác follow được.</li><li>[ ] Production mode regressions pass.</li><li>[ ] Graphify index được cập nhật sau code implementation.</li><li>[ ] Owner đã đọc và chấp nhận privacy wording, retention và budget.</li></ul>
+</article></main>
+  </div>
+</body>
+</html>

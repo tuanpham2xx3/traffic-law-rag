@@ -1,0 +1,59 @@
+{
+  "schema": "train431-question-role-independent-source-review-v1",
+  "gate": "PARTIAL_SOURCE_REVIEW_COMPLETE_TRAIN_AUTHORING_STILL_BLOCKED",
+  "passed": false,
+  "reviewer": "independent subagent",
+  "reviewed_rows": 44,
+  "remaining_rows": 0,
+  "counts": {
+    "reviewed": 44,
+    "remaining": 0,
+    "proposed_topic_disagreements": 28,
+    "source_adequacy_pass": 41,
+    "source_adequacy_hold": 3,
+    "train_overlap_pass": 34,
+    "train_overlap_hold": 10,
+    "candidate_suitability_pass": 16,
+    "candidate_suitability_hold": 28,
+    "risk_distribution": {
+      "R1": 1,
+      "R2": 26,
+      "R3": 10,
+      "R4": 7
+    },
+    "difficulty_distribution": {
+      "D1": 7,
+      "D2": 21,
+      "D3": 16,
+      "D4": 0
+    },
+    "reviewer_topic_distribution": {
+      "amendment_validity": 4,
+      "corrections_finance": 1,
+      "corrections_rehabilitation": 1,
+      "criminal_justice": 4,
+      "drug_treatment_services": 3,
+      "fees_finance": 6,
+      "immigration_border": 2,
+      "inspection_technical": 3,
+      "interministerial_public_administration": 1,
+      "military_service_administration": 1,
+      "public_security_administration": 5,
+      "public_security_procurement": 1,
+      "road_infrastructure": 8,
+      "traffic_rules_safety": 4
+    }
+  },
+  "limitations": [
+    "No source PDFs were independently opened; source-level checking used the exact quote/context and SHA-bound answer-unit records.",
+    "Semantic novelty review is a focused scan over all 431 positive TRAIN pairs, not exhaustive legal-meaning certification.",
+    "No locked-test artifact, question, candidate, or label was read.",
+    "No amendment/repeal/effective-date chain or current-law status was certified.",
+    "This is not an authoring allocation or permission to create questions/candidate pools."
+  ],
+  "external_provider_calls": 0,
+  "optimizer_steps": 0,
+  "source_train_evaluation_mutations": 0,
+  "questions_created": 0,
+  "candidate_pools_created": 0
+}

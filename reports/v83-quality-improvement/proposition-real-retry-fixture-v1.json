@@ -1,0 +1,70 @@
+{
+  "technical_retry_attempt": 1,
+  "scope": "One technical extraction retry, identical public inputs. Never replace parent raw failures or denominator.",
+  "source_pins": {
+    "reports\\v83-quality-improvement\\proposition-real-shadow-v1\\manifest.json": "e484dd93edbeea7a2acbbaa032e0f8255e073099d1f7ef21d5f9d48c5382a3cb",
+    "reports\\v83-quality-improvement\\proposition-real-shadow-v1\\contracts.json": "2525c043109eb82ceaa93c45c8b8f3b552d4b07f456b3a20b7b186d86448f01a",
+    "reports\\v83-quality-improvement\\proposition-real-shadow-v1\\labels.json": "9030b30a1ffc56f0b93d429a274d721c3e98ee5908099c0007b4975eeb720dbf",
+    "reports\\v83-quality-improvement\\proposition-real-shadow-v1\\extract-results.json": "a1bdfc509fb8f6982db2139542155678c566df2a12ea04287e446033b7570b8d",
+    "reports\\v83-quality-improvement\\proposition-real-shadow-v1\\extract-jobs.json": "1e8973b98c3dea29e3ed7f47bd501db76fa1f9774ca1dbb9ffcd706a3f0a2ab7"
+  },
+  "cases": [
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_002_mortgaged_vehicle_registration_copy:per_aspect",
+      "question": "Xe đang được thế chấp tại ngân hàng thì người lái có được mang bản sao chứng nhận đăng ký xe thay bản gốc không, và phải kèm giấy tờ gì?",
+      "draft": "Trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, người lái xe được phép mang theo bản sao Chứng nhận đăng ký xe thay cho bản gốc.\n\nKhi sử dụng bản sao này, người lái xe phải đáp ứng điều kiện là bản sao Chứng nhận đăng ký xe có chứng thực và phải mang kèm theo bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực.",
+      "cited_ids": [
+        "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 56",
+            "chapter": "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+            "clause": "1",
+            "point": "a",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+          "content_hash": "sha256:da14bb031d3c2c9839c35eb8b2e08088ece10cf0152997b2eec21383972490a5|validity:4c08bf86f00122af",
+          "doc_id": "LAW-TTATGTDB-2024-P2",
+          "doc_role": null,
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "LAW-TTATGTDB-2024-P2 | 36/2024/QH15 | Luật Trật tự, an toàn giao thông đường bộ - phần 2 | Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN / Điều 56 / Khoản 1 / Điểm a\n1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\na) Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;\n\nValidity metadata: effective_date 2025-01-01; in_force; Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+            "Điều 56. Điều kiện của người điều khiển phương tiện tham gia giao thông đường bộ"
+          ],
+          "implements_laws": [],
+          "level": "point",
+          "official_symbol": "36/2024/QH15",
+          "page_end": 29,
+          "page_start": 29,
+          "source_md": "data/laws/workspace_v2/documents/normative/LAW-TTATGTDB-2024-P2.md",
+          "status_hint": "in_force",
+          "text": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\na) Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;",
+          "title": "Luật Trật tự, an toàn giao thông đường bộ - phần 2",
+          "topics": [],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211194&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026."
+          },
+          "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026."
+        }
+      ],
+      "expected_supported": true
+    }
+  ]
+}

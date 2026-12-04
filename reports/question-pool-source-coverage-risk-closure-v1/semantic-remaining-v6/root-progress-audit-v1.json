@@ -186,7 +186,7 @@
     "v6_summary": "81aa6b61141da4460cac2bae270accaec2a9e209cba479af53a853523509849b",
     "v6_attempts": "f7d10110ffe25584d52057d1fc7b4bd828ab6d80bb67815845b9bf2355b11eb6"
   },
-  "required_next_action": "Inspect the local 9router request/usage logs for api-605 and api-606 to determine whether the timeout is gateway/upstream latency, without inferring quota. If a new execution is justified, use a fresh immutable revision and live preflight; do not reuse or rewrite prior receipts.",
+  "required_next_action": "Create a new immutable stream-transport probe revision; locally test SSE assembly/parser and receipt preservation first, then run at most one 1-body pilot using make_client with injected streaming transport. Continue bulk only if actual wire alias, finish_reason=stop, [DONE], JSON/schema/IDs/exact source evidence and cumulative budget gates all pass.",
   "code_hashes": {
     "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v4/prepare.py": "6254199e85c8e2be216ffaa73d8d054d8e9bdcfae873b6c572cb1de95e9d775b",
     "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v4/run.py": "0fac2f1f299f03d91c734eb50a3c0a985a6f45452c49fc4ff3cb8ef44987ea1d",
@@ -200,5 +200,19 @@
     "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v6/run.py": "9bc0c78e95c4f0596592474037b691b33b31aa8e3e5c921a88a10f6d339c2a14",
     "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v6/verify.py": "b957a059e9722adf42d5374aa311e86eacaeae213dbfad48f0d2ced99b084117",
     "reports/question-pool-source-coverage-risk-closure-v1/semantic-remaining-v6-retry1/run.py": "b6bdaba13875f1157ec5465699868037f88d5161ee7ce16d99babfb5eb31e0a7"
+  },
+  "router_diagnostic": {
+    "method": "read-only SQLite query of 9router usageHistory; secret-bearing fields were not selected",
+    "window_utc": "2026-10-30T18:10Z..2026-10-30T18:29Z",
+    "nearby_rows": 9,
+    "provider": "antigravity",
+    "model": "gemini-3.8-flash-high",
+    "endpoint": "/v1/chat/completions",
+    "statuses": [
+      "ok"
+    ],
+    "correlation_metadata_present": false,
+    "can_bind_to_api_598_606": false,
+    "interpretation": "Successful Gemini calls existed in the router during the surrounding window, but absent request IDs/raw response prevent correlating them to these client timeouts. This is not proof of per-request success or quota health; do not infer quota exhaustion. Client/upstream latency remains unresolved."
   }
 }

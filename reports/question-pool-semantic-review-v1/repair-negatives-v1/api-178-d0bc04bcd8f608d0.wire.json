@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-Lw_kauta7Y3r3g-Ch4eAAw",
+  "object": "chat.completion",
+  "created": 1793330991,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\"verdicts\": [{\"id\": \"authoring-wave-manual-01::repair-negative::1\", \"support\": \"none\", \"supported_fact_indices\": [], \"uncertain\": false, \"needs_external_context\": false, \"reason\": \"Candidate discusses investigation of road traffic accidents with suspected crimes, completely unrelated to the scope of Decree 156 on license plate auctions.\"}, {\"id\": \"authoring-wave-manual-01::repair-negative::2\", \"support\": \"none\", \"supported_fact_indices\": [], \"uncertain\": false, \"needs_external_context\": false, \"reason\": \"Candidate discusses responsibilities of drivers and related persons involved in road traffic accidents, unrelated to the scope of Decree 156 on license plate auctions.\"}, {\"id\": \"authoring-wave-manual-02::repair-negative::1\", \"support\": \"none\", \"supported_fact_indices\": [], \"uncertain\": false, \"needs_external_context\": false, \"reason\": \"Candidate outlines procedures for issuing vehicle circulation permits, completely unrelated to whether individuals participating in license plate auctions fall under Decree 156.\"}, {\"id\": \"authoring-wave-manual-02::repair-negative::2\", \"support\": \"none\", \"supported_fact_indices\": [], \"uncertain\": false, \"needs_external_context\": false, \"reason\": \"Candidate discusses amendments to driving training course completion requirements, completely unrelated to the scope or subjects of Decree 156.\"}]}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4450,
+    "completion_tokens": 326,
+    "total_tokens": 4776
+  }
+}

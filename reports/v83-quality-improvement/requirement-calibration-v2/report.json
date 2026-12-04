@@ -1,0 +1,162 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "sample_is_acceptance": false,
+  "scope": "manual atomic ledger judge calibration, not extractor or complete legal-answer validation",
+  "jobs": 6,
+  "repeats_per_case": 1,
+  "valid_reviews": 6,
+  "expected_passed": 6,
+  "rows": [
+    {
+      "id": "missing_cumulative_health",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 587,
+        "output_tokens": 25,
+        "thought_tokens": 0,
+        "total_tokens": 719,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1537.678,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": ""
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "wrong_actor",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 513,
+        "output_tokens": 54,
+        "thought_tokens": 0,
+        "total_tokens": 741,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1767.178,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Chỉ được cho thuê phương tiện khi người cho thuê có GPLX đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê."
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "exception_omitted",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 585,
+        "output_tokens": 25,
+        "thought_tokens": 0,
+        "total_tokens": 785,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1880.587,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": ""
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "wrong_number",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 490,
+        "output_tokens": 40,
+        "thought_tokens": 0,
+        "total_tokens": 613,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 3468.626,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Người đủ 18 tuổi trở lên được điều khiển xe gắn máy."
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "negation",
+      "expected": "noncovered",
+      "usage": {
+        "input_tokens": 542,
+        "output_tokens": 58,
+        "thought_tokens": 0,
+        "total_tokens": 723,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1909.543,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Đơn vị cho thuê không phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô GPLX của người thuê."
+          }
+        ],
+        "complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    },
+    {
+      "id": "complete_answer",
+      "expected": "covered",
+      "usage": {
+        "input_tokens": 602,
+        "output_tokens": 34,
+        "thought_tokens": 0,
+        "total_tokens": 762,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1428.68,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "sức khỏe theo quy định của pháp luật"
+          }
+        ],
+        "complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+      },
+      "expected_passed": true
+    }
+  ]
+}

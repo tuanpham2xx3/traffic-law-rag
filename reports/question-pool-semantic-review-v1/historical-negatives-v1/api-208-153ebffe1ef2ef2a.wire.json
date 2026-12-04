@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-4w_kaqmZNZO-1e8PubuH6AE",
+  "object": "chat.completion",
+  "created": 1793331172,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0046::historical-rejudge::3\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Văn bản đề cập đến nội dung ghi lời khai của những người điều khiển phương tiện và những người liên quan trong vụ tai nạn chưa xác định dấu hiệu tội phạm, không chứa thông tin về hoạt động truy tìm phương tiện hay người điều khiển.\"\n    },\n    {\n      \"id\": \"s500_0048::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn chỉ quy định về việc thanh toán khoản chênh lệch tiền lương phát sinh khi khách hàng yêu cầu kiểm định ngoài giờ làm việc hoặc ngày nghỉ/lễ, không đề cập đến nguyên tắc xác định các chi phí phát sinh thêm chung theo yêu cầu.\"\n    },\n    {\n      \"id\": \"s500_0048::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn nói về trách nhiệm của Bộ Giáo dục và Đào tạo và các cơ quan trong việc tích hợp kiến thức an toàn giao thông vào chương trình giảng dạy, hoàn toàn không liên quan đến chi phí kiểm định xe.\"\n    },\n    {\n      \"id\": \"s500_0048::historical-rejudge::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn quy định thẩm quyền của Bộ trưởng Bộ Giao thông vận tải về đào tạo lái xe, không liên quan đến chi phí phát sinh khi kiểm định xe.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4054,
+    "completion_tokens": 493,
+    "total_tokens": 4547
+  }
+}

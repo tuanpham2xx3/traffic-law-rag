@@ -1,0 +1,74 @@
+{
+  "id": "authoring-wave-08::historical-rejudge::1",
+  "packet_sha256": "4ca916f6011265854393bdf39b641372292efd9742edb0743018a8e53a0626bc",
+  "fact_revision_sha256": "d4cd6a5532b1b23814a726607e56c31e45d93afee0074341b0b060f876f48b1c",
+  "reviewer": "9router/ag/claude-sonnet-4-6",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-428-4d3d8032eb5d152e.request.json": "af27d6071a5c60a0da828a8d0a3d6dbad52059f6ef2f3e34acae9afed7b09608",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-428-4d3d8032eb5d152e.json": "c40ef2a7b75c33d71b73846113ce1bd7e02c6d4c0396d25a44075c3baad2a48b",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-428-4d3d8032eb5d152e.wire.json": "54f0b14b1e8eb6aa7472240ed6daad322dd9ca86f67a67ae45b19d043e5b414e"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 2776,
+    "completion_tokens": 218,
+    "total_tokens": 2994
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "authoring-wave-08::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage discusses visiting and supporting traffic accident victims and their families in serious accidents. It contains no information about electronic invoices, electronic decisions confirming auctioned license plates, email delivery, or vehicle registration procedures after winning a license plate auction. Neither required fact is supported in any way by this passage.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The passage makes no mention of the Ministry of Public Security issuing electronic invoices for public asset sales or electronic decisions confirming auctioned license plates."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "The passage contains no reference to sending documents via email or any vehicle registration procedures."
+          }
+        ]
+      }
+    ]
+  },
+  "verdict": {
+    "id": "authoring-wave-08::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "The candidate passage discusses visiting and supporting traffic accident victims and their families in serious accidents. It contains no information about electronic invoices, electronic decisions confirming auctioned license plates, email delivery, or vehicle registration procedures after winning a license plate auction. Neither required fact is supported in any way by this passage.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "The passage makes no mention of the Ministry of Public Security issuing electronic invoices for public asset sales or electronic decisions confirming auctioned license plates."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "The passage contains no reference to sending documents via email or any vehicle registration procedures."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  },
+  "actual_model": "claude-sonnet-4-6"
+}

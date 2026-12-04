@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "model": "ag/claude-sonnet-4-6",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2845,
+    "completion_tokens": 286,
+    "total_tokens": 3131
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0318::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage discusses investigation procedures for road traffic accidents (examining the scene, vehicles, corpses, collecting data), but does not mention preserving the scene intact ('giữ nguyên hiện trường') or covering the body ('che đậy thi thể'). Neither required fact is supported by the candidate text.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The passage mentions 'khám nghiệm hiện trường' (examining the scene) but does not state that the scene must be kept intact ('giữ nguyên hiện trường'). No relevant quote supports this fact."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "The passage mentions 'tử thi' (corpse) only in the context of examination ('khám nghiệm tử thi'), not covering/concealing the body ('che đậy thi thể'). No relevant quote supports this fact."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 5.0,
+  "timeout_seconds": 90
+}

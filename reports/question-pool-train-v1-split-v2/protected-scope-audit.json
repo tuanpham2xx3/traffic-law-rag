@@ -1,0 +1,31 @@
+{
+  "schema": "question-pool-train-v1-protected-scope-audit-v1",
+  "protected_scope_status": "not_certified",
+  "candidate_family_count": 16,
+  "candidate_component_count": 8,
+  "direct_gold_family_overlap_count": 0,
+  "direct_gold_family_overlap": [],
+  "candidate_gold_component_overlap_count": 0,
+  "candidate_gold_component_overlap": [],
+  "relation_map_gate": "PASS_FAMILY_MAP_ONLY",
+  "relation_map_candidate_gold_overlap_count": 0,
+  "relation_closure_status": "incomplete_conservative_graph",
+  "historical_question_quarantine_source_family_count": 12,
+  "historical_question_quarantine_source_body_count": 86,
+  "historical_question_quarantine_scope_family_count": 11,
+  "historical_question_quarantine_scope_body_count": 81,
+  "source_block_ledger_candidate_family_count": 10,
+  "source_block_ledger_candidate_body_count": 84,
+  "source_block_ledger_candidate_row_count": 40,
+  "gold_source_reference_count": 404,
+  "gold_source_reference_without_exact_split_row_count": 105,
+  "gold_unique_source_chunk_without_exact_split_row_count": 78,
+  "gold_source_family_mapping_missing_count": 0,
+  "gold_source_relation_chunk_index_missing_count": 78,
+  "quarantine_is_not_proof_of_gold_leakage": true,
+  "direct_gold_overlap_is_not_inferred_from_quarantine": true,
+  "issues": [
+    "relation_graph_incomplete_for_legal_amendment_scope",
+    "candidate_family_has_source_block_ledger_exclusion"
+  ]
+}

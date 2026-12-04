@@ -1,0 +1,167 @@
+{
+  "provider": "9router-antigravity",
+  "model": "ag/gemini-3.8-flash-high",
+  "results": [
+    {
+      "id": "temporal_author_01",
+      "prompt_sha256": "10af20d3fcecc130f64a30d9b94fed822369898cbfa76be2e36f7bdd25308923",
+      "ok": true,
+      "wire_sha256": "befd30299ae364bcc874d21a14ef0866aa3211abb45b3ef9b5854f1be77de6e8",
+      "raw_content": "```json\n{\n  \"cases\": [\n    {\n      \"id\": \"temporal_001\",\n      \"question\": \"Tính đến ngày 31/12/2024, Nghị định 166/2024/NĐ-CP đã có hiệu lực thi hành chưa và văn bản này quy định thời điểm có hiệu lực thi hành như thế nào?\",\n      \"expected_answer\": \"Tính đến ngày 31/12/2024, Nghị định 166/2024/NĐ-CP chưa có hiệu lực thi hành. Căn cứ khoản 1 Điều 28, Nghị định 166/2024/NĐ-CP có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, ngoại trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.\",\n      \"expected_status\": \"not_yet_started\",\n      \"required_facts\": [\n        {\n          \"text\": \"Nghị định 166/2024/NĐ-CP có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.\",\n          \"source_quote\": \"1. Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_002\",\n      \"question\": \"Tính đến ngày 01/01/2025, hiệu lực thi hành của Nghị định 166/2024/NĐ-CP bắt đầu được áp dụng như thế nào và có ngoại lệ nào không?\",\n      \"expected_answer\": \"Kể từ ngày 01/01/2025, Nghị định 166/2024/NĐ-CP bắt đầu có hiệu lực thi hành; ngoại trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.\",\n      \"expected_status\": \"starts_by_date\",\n      \"required_facts\": [\n        {\n          \"text\": \"Nghị định 166/2024/NĐ-CP có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 có hiệu lực từ ngày 01 tháng 01 năm 2026.\",\n          \"source_quote\": \"1. Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_003\",\n      \"question\": \"Tính đến ngày 02/01/2025, quy định về ngày bắt đầu có hiệu lực và ngoại lệ thi hành của Nghị định 166/2024/NĐ-CP là gì?\",\n      \"expected_answer\": \"Tính đến ngày 02/01/2025, Nghị định 166/2024/NĐ-CP đã bắt đầu có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025, riêng điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.\",\n      \"expected_status\": \"starts_by_date\",\n      \"required_facts\": [\n        {\n          \"text\": \"Nghị định 166/2024/NĐ-CP có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 có hiệu lực kể từ ngày 01 tháng 01 năm 2026.\",\n          \"source_quote\": \"1. Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_004\",\n      \"question\": \"Tính đến ngày 14/06/2024, Thông tư 11/2024/TT-BGTVT đã có hiệu lực thi hành chưa?\",\n      \"expected_answer\": \"Tính đến ngày 14/06/2024, Thông tư 11/2024/TT-BGTVT chưa có hiệu lực thi hành, vì theo quy định Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.\",\n      \"expected_status\": \"not_yet_started\",\n      \"required_facts\": [\n        {\n          \"text\": \"Thông tư 11/2024/TT-BGTVT có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.\",\n          \"source_quote\": \"1. Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_005\",\n      \"question\": \"Tính đến ngày 15/06/2024, Thông tư 11/2024/TT-BGTVT đã bắt đầu có hiệu lực thi hành chưa?\",\n      \"expected_answer\": \"Kể từ ngày 15 tháng 6 năm 2024, Thông tư 11/2024/TT-BGTVT bắt đầu có hiệu lực thi hành theo quy định tại khoản 1 Điều 5 của Thông tư.\",\n      \"expected_status\": \"starts_by_date\",\n      \"required_facts\": [\n        {\n          \"text\": \"Thông tư 11/2024/TT-BGTVT có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.\",\n          \"source_quote\": \"1. Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.\"\n        }\n      ]\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 8419,
+        "completion_tokens": 1574,
+        "total_tokens": 9993,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2351
+        }
+      },
+      "response": {
+        "cases": [
+          {
+            "id": "temporal_001",
+            "question": "Tính đến ngày 31/12/2024, Nghị định 166/2024/NĐ-CP đã có hiệu lực thi hành chưa và văn bản này quy định thời điểm có hiệu lực thi hành như thế nào?",
+            "expected_answer": "Tính đến ngày 31/12/2024, Nghị định 166/2024/NĐ-CP chưa có hiệu lực thi hành. Căn cứ khoản 1 Điều 28, Nghị định 166/2024/NĐ-CP có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, ngoại trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.",
+            "expected_status": "not_yet_started",
+            "required_facts": [
+              {
+                "text": "Nghị định 166/2024/NĐ-CP có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.",
+                "source_quote": "1. Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026."
+              }
+            ]
+          },
+          {
+            "id": "temporal_002",
+            "question": "Tính đến ngày 01/01/2025, hiệu lực thi hành của Nghị định 166/2024/NĐ-CP bắt đầu được áp dụng như thế nào và có ngoại lệ nào không?",
+            "expected_answer": "Kể từ ngày 01/01/2025, Nghị định 166/2024/NĐ-CP bắt đầu có hiệu lực thi hành; ngoại trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.",
+            "expected_status": "starts_by_date",
+            "required_facts": [
+              {
+                "text": "Nghị định 166/2024/NĐ-CP có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 có hiệu lực từ ngày 01 tháng 01 năm 2026.",
+                "source_quote": "1. Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026."
+              }
+            ]
+          },
+          {
+            "id": "temporal_003",
+            "question": "Tính đến ngày 02/01/2025, quy định về ngày bắt đầu có hiệu lực và ngoại lệ thi hành của Nghị định 166/2024/NĐ-CP là gì?",
+            "expected_answer": "Tính đến ngày 02/01/2025, Nghị định 166/2024/NĐ-CP đã bắt đầu có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025, riêng điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.",
+            "expected_status": "starts_by_date",
+            "required_facts": [
+              {
+                "text": "Nghị định 166/2024/NĐ-CP có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 có hiệu lực kể từ ngày 01 tháng 01 năm 2026.",
+                "source_quote": "1. Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026."
+              }
+            ]
+          },
+          {
+            "id": "temporal_004",
+            "question": "Tính đến ngày 14/06/2024, Thông tư 11/2024/TT-BGTVT đã có hiệu lực thi hành chưa?",
+            "expected_answer": "Tính đến ngày 14/06/2024, Thông tư 11/2024/TT-BGTVT chưa có hiệu lực thi hành, vì theo quy định Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.",
+            "expected_status": "not_yet_started",
+            "required_facts": [
+              {
+                "text": "Thông tư 11/2024/TT-BGTVT có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.",
+                "source_quote": "1. Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024."
+              }
+            ]
+          },
+          {
+            "id": "temporal_005",
+            "question": "Tính đến ngày 15/06/2024, Thông tư 11/2024/TT-BGTVT đã bắt đầu có hiệu lực thi hành chưa?",
+            "expected_answer": "Kể từ ngày 15 tháng 6 năm 2024, Thông tư 11/2024/TT-BGTVT bắt đầu có hiệu lực thi hành theo quy định tại khoản 1 Điều 5 của Thông tư.",
+            "expected_status": "starts_by_date",
+            "required_facts": [
+              {
+                "text": "Thông tư 11/2024/TT-BGTVT có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.",
+                "source_quote": "1. Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024."
+              }
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 30407
+    },
+    {
+      "id": "temporal_author_04",
+      "prompt_sha256": "60c8e622240176d0d19bdfd9543c8dc2cafbfdfa732bc750981459484760b805",
+      "ok": true,
+      "wire_sha256": "b5ae966dbba698919e95e97bf63be9dfd97a1cfd390ea4e2361c287d88181041",
+      "raw_content": "```json\n{\n  \"cases\": [\n    {\n      \"id\": \"temporal_016\",\n      \"question\": \"Theo Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, khoản 3 Điều 10 của Luật có hiệu lực thi hành từ ngày nào và tính đến ngày 31/12/2025 thì quy định này đã có hiệu lực chưa?\",\n      \"expected_answer\": \"Theo khoản 2 Điều 88 Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026. Do đó, tính đến ngày 31/12/2025, quy định này chưa có hiệu lực thi hành.\",\n      \"expected_status\": \"not_yet_started\",\n      \"required_facts\": [\n        {\n          \"text\": \"Khoản 3 Điều 10 của Luật Trật tự, an toàn giao thông đường bộ có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.\",\n          \"source_quote\": \"2. Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_017\",\n      \"question\": \"Theo Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, khoản 3 Điều 10 bắt đầu có hiệu lực thi hành từ thời điểm nào?\",\n      \"expected_answer\": \"Căn cứ theo khoản 2 Điều 88 Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.\",\n      \"expected_status\": \"starts_by_date\",\n      \"required_facts\": [\n        {\n          \"text\": \"Khoản 3 Điều 10 của Luật Trật tự, an toàn giao thông đường bộ bắt đầu có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.\",\n          \"source_quote\": \"2. Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_018\",\n      \"question\": \"Theo quy định tại Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, khoản 3 Điều 10 có ngày bắt đầu hiệu lực là khi nào và tính đến ngày 02/01/2026 thì quy định này đã bắt đầu có hiệu lực hay chưa?\",\n      \"expected_answer\": \"Theo khoản 2 Điều 88 Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026. Do đó, tính đến ngày 02/01/2026, quy định này đã bắt đầu có hiệu lực thi hành.\",\n      \"expected_status\": \"starts_by_date\",\n      \"required_facts\": [\n        {\n          \"text\": \"Khoản 3 Điều 10 của Luật Trật tự, an toàn giao thông đường bộ có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.\",\n          \"source_quote\": \"2. Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_019\",\n      \"question\": \"Theo Nghị định 166/2024/NĐ-CP, quy định chuyển tiếp đối với cơ sở đăng kiểm xe cơ giới đã được cấp giấy chứng nhận đủ điều kiện hoạt động trước ngày Nghị định có hiệu lực nhưng chưa đáp ứng điều kiện tại khoản 1 Điều 5 được thực hiện như thế nào và có thời hạn đến khi nào?\",\n      \"expected_answer\": \"Theo khoản 1 Điều 27 Nghị định 166/2024/NĐ-CP, cơ sở đăng kiểm xe cơ giới được cấp giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới trước ngày Nghị định này có hiệu lực nhưng chưa đáp ứng được điều kiện quy định tại khoản 1 Điều 5 của Nghị định này thì được tiếp tục hoạt động đến hết ngày 31 tháng 12 năm 2028.\",\n      \"expected_status\": \"source_relation_stated\",\n      \"required_facts\": [\n        {\n          \"text\": \"Cơ sở đăng kiểm xe cơ giới được cấp giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới trước ngày Nghị định này có hiệu lực nhưng chưa đáp ứng được điều kiện quy định tại khoản 1 Điều 5 của Nghị định này thì được tiếp tục hoạt động đến hết ngày 31 tháng 12 năm 2028.\",\n          \"source_quote\": \"1. Cơ sở đăng kiểm xe cơ giới được cấp giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới trước ngày Nghị định này có hiệu lực nhưng chưa đáp ứng được điều kiện quy định tại khoản 1 Điều 5 của Nghị định này thì được tiếp tục hoạt động đến hết ngày 31 tháng 12 năm 2028.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_020\",\n      \"question\": \"Theo Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, văn bản nào hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành và có trường hợp ngoại lệ nào không?\",\n      \"expected_answer\": \"Theo khoản 4 Điều 88 Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, Nghị quyết số 73/2022/QH15 của Quốc hội về thí điểm đấu giá biển số xe ô tô hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành, trừ trường hợp quy định tại khoản 7 Điều 89 của Luật này.\",\n      \"expected_status\": \"source_relation_stated\",\n      \"required_facts\": [\n        {\n          \"text\": \"Nghị quyết số 73/2022/QH15 của Quốc hội về thí điểm đấu giá biển số xe ô tô hết hiệu lực kể từ ngày Luật Trật tự, an toàn giao thông đường bộ có hiệu lực thi hành, trừ trường hợp quy định tại khoản 7 Điều 89 của Luật này.\",\n          \"source_quote\": \"4. Nghị quyết số 73/2022/QH15 của Quốc hội về thí điểm đấu giá biển số xe ô tô hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành, trừ trường hợp quy định tại khoản 7 Điều 89 của Luật này.\"\n        }\n      ]\n    }\n  ]\n}\n```",
+      "usage": {
+        "prompt_tokens": 10599,
+        "completion_tokens": 1665,
+        "total_tokens": 12264,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3469
+        }
+      },
+      "response": {
+        "cases": [
+          {
+            "id": "temporal_016",
+            "question": "Theo Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, khoản 3 Điều 10 của Luật có hiệu lực thi hành từ ngày nào và tính đến ngày 31/12/2025 thì quy định này đã có hiệu lực chưa?",
+            "expected_answer": "Theo khoản 2 Điều 88 Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026. Do đó, tính đến ngày 31/12/2025, quy định này chưa có hiệu lực thi hành.",
+            "expected_status": "not_yet_started",
+            "required_facts": [
+              {
+                "text": "Khoản 3 Điều 10 của Luật Trật tự, an toàn giao thông đường bộ có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.",
+                "source_quote": "2. Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026."
+              }
+            ]
+          },
+          {
+            "id": "temporal_017",
+            "question": "Theo Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, khoản 3 Điều 10 bắt đầu có hiệu lực thi hành từ thời điểm nào?",
+            "expected_answer": "Căn cứ theo khoản 2 Điều 88 Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.",
+            "expected_status": "starts_by_date",
+            "required_facts": [
+              {
+                "text": "Khoản 3 Điều 10 của Luật Trật tự, an toàn giao thông đường bộ bắt đầu có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.",
+                "source_quote": "2. Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026."
+              }
+            ]
+          },
+          {
+            "id": "temporal_018",
+            "question": "Theo quy định tại Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, khoản 3 Điều 10 có ngày bắt đầu hiệu lực là khi nào và tính đến ngày 02/01/2026 thì quy định này đã bắt đầu có hiệu lực hay chưa?",
+            "expected_answer": "Theo khoản 2 Điều 88 Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026. Do đó, tính đến ngày 02/01/2026, quy định này đã bắt đầu có hiệu lực thi hành.",
+            "expected_status": "starts_by_date",
+            "required_facts": [
+              {
+                "text": "Khoản 3 Điều 10 của Luật Trật tự, an toàn giao thông đường bộ có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.",
+                "source_quote": "2. Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026."
+              }
+            ]
+          },
+          {
+            "id": "temporal_019",
+            "question": "Theo Nghị định 166/2024/NĐ-CP, quy định chuyển tiếp đối với cơ sở đăng kiểm xe cơ giới đã được cấp giấy chứng nhận đủ điều kiện hoạt động trước ngày Nghị định có hiệu lực nhưng chưa đáp ứng điều kiện tại khoản 1 Điều 5 được thực hiện như thế nào và có thời hạn đến khi nào?",
+            "expected_answer": "Theo khoản 1 Điều 27 Nghị định 166/2024/NĐ-CP, cơ sở đăng kiểm xe cơ giới được cấp giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới trước ngày Nghị định này có hiệu lực nhưng chưa đáp ứng được điều kiện quy định tại khoản 1 Điều 5 của Nghị định này thì được tiếp tục hoạt động đến hết ngày 31 tháng 12 năm 2028.",
+            "expected_status": "source_relation_stated",
+            "required_facts": [
+              {
+                "text": "Cơ sở đăng kiểm xe cơ giới được cấp giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới trước ngày Nghị định này có hiệu lực nhưng chưa đáp ứng được điều kiện quy định tại khoản 1 Điều 5 của Nghị định này thì được tiếp tục hoạt động đến hết ngày 31 tháng 12 năm 2028.",
+                "source_quote": "1. Cơ sở đăng kiểm xe cơ giới được cấp giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới trước ngày Nghị định này có hiệu lực nhưng chưa đáp ứng được điều kiện quy định tại khoản 1 Điều 5 của Nghị định này thì được tiếp tục hoạt động đến hết ngày 31 tháng 12 năm 2028."
+              }
+            ]
+          },
+          {
+            "id": "temporal_020",
+            "question": "Theo Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, văn bản nào hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành và có trường hợp ngoại lệ nào không?",
+            "expected_answer": "Theo khoản 4 Điều 88 Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, Nghị quyết số 73/2022/QH15 của Quốc hội về thí điểm đấu giá biển số xe ô tô hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành, trừ trường hợp quy định tại khoản 7 Điều 89 của Luật này.",
+            "expected_status": "source_relation_stated",
+            "required_facts": [
+              {
+                "text": "Nghị quyết số 73/2022/QH15 của Quốc hội về thí điểm đấu giá biển số xe ô tô hết hiệu lực kể từ ngày Luật Trật tự, an toàn giao thông đường bộ có hiệu lực thi hành, trừ trường hợp quy định tại khoản 7 Điều 89 của Luật này.",
+                "source_quote": "4. Nghị quyết số 73/2022/QH15 của Quốc hội về thí điểm đấu giá biển số xe ô tô hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành, trừ trường hợp quy định tại khoản 7 Điều 89 của Luật này."
+              }
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 37719
+    }
+  ],
+  "retries": 0
+}

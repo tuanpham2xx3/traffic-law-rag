@@ -1,0 +1,38 @@
+{
+  "schema": "luna-draft50-train-question-patch-manifest-v4",
+  "supersedes": "v3 pending-review manifest only; question bytes unchanged",
+  "passed": true,
+  "files": [
+    {
+      "path": "questions.jsonl",
+      "sha256": "15c1c5c3dd2df2fed1d58ab1ee57d6d1cd057018fa322189d84ce6107ff2268f",
+      "size_bytes": 23657
+    },
+    {
+      "path": "independent-review.json",
+      "sha256": "c1e204b0fc55e8ee8978e3268e21ba3852c2103d415c5db7792299cb99ef7705",
+      "size_bytes": 554
+    },
+    {
+      "path": "summary.json",
+      "sha256": "47b58c85c538e4c5f300895f898587beb961bb47ea4420cd576fcf61ef8b01ef",
+      "size_bytes": 211
+    }
+  ],
+  "inputs": [
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\luna-draft50-train-question-patch-v3\\manifest.json",
+      "sha256": "7dde690ff8b17bf776717909172749f43ca929dde96cc67dd8bbc23a7bd92f62"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\luna-draft50-train-question-patch-v3\\questions.jsonl",
+      "sha256": "15c1c5c3dd2df2fed1d58ab1ee57d6d1cd057018fa322189d84ce6107ff2268f"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-luna-draft50-release-v1\\fact-seeds.jsonl",
+      "sha256": "92999e9661a4784912588b64cd3eaa403e5e9dc8b95b3254aab8fbeb71f4b113"
+    }
+  ],
+  "train_admitted": false,
+  "current_law_certified": false
+}

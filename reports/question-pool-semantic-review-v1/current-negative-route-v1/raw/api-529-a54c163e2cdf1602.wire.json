@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-tYXkaqShL9W12roPuIDasAY",
+  "object": "chat.completion",
+  "created": 1793361343,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0253::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn văn bản quy định về các chi phí chưa bao gồm trong giá dịch vụ kiểm định, miễn kiểm định xe cơ giới, xe máy chuyên dùng; hoàn toàn không đề cập đến cơ quan có trách nhiệm giúp Chính phủ đàm phán, ký kết điều ước quốc tế về trật tự, an toàn giao thông đường bộ.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn bản chỉ nói về giá dịch vụ kiểm định xe cơ giới, không có thông tin về việc Bộ Công an hay cơ quan nào chủ trì đàm phán, ký kết điều ước quốc tế về trật tự, an toàn giao thông đường bộ.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"s500_0278::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn văn bản quy định về diện tích và yêu cầu đối với khu vực kiểm định khí thải xe mô tô, xe gắn máy tại cơ sở kiểm định khí thải cố định; hoàn toàn không có thông tin về cơ quan chủ trì lồng ghép kiến thức pháp luật giao thông vào chương trình giảng dạy mầm non, phổ thông.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn bản quy định về cơ sở kiểm định khí thải cố định, không đề cập đến việc Bộ Giáo dục và Đào tạo hay bất kỳ cơ quan nào tích hợp kiến thức an toàn giao thông vào chương trình giảng dạy.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4230,
+    "completion_tokens": 518,
+    "total_tokens": 4748,
+    "completion_tokens_details": {
+      "reasoning_tokens": 771
+    }
+  }
+}

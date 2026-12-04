@@ -1,0 +1,551 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "wrong_vehicle_condition",
+      "prompt_sha256": "7a0acb1b3f87c40a13a39822b565c79d1a76b143478f9861db110f955adce4eb",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau."
+              }
+            ],
+            "reason": "Theo nguon trich dan, nguoi lai xe may duoc phuc hoi diem khi co ket qua kiem tra ly thuyet dat yeu cau, con kiem tra mo phong la ap dung cho nguoi lai xe o to."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2336.029,
+      "usage": {
+        "input_tokens": 588,
+        "output_tokens": 208,
+        "thought_tokens": 0,
+        "total_tokens": 1179,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "opposite_result_polarity",
+      "prompt_sha256": "dd8fdf52eff4502ecf7d685fc4bda1415d7df83a5b3eb3c637c8739b106f7465",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau."
+              }
+            ],
+            "reason": "Contradicts the source on condition polarity: the draft requires theoretical test result to be 'khong dat yeu cau' (not meet requirements), whereas the source specifies 'dat yeu cau' (meet requirements)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2216.99,
+      "usage": {
+        "input_tokens": 593,
+        "output_tokens": 130,
+        "thought_tokens": 0,
+        "total_tokens": 909,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "missing_check_condition",
+      "prompt_sha256": "b1bb99dcf128743eec6b42a0bfec049cafbe4987d489894db9ebb430c193f2c2",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau."
+              }
+            ],
+            "reason": "Draft states that motorcycle drivers do not need a theory test to restore points, but the source explicitly requires satisfactory theory test results."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1904.414,
+      "usage": {
+        "input_tokens": 572,
+        "output_tokens": 111,
+        "thought_tokens": 0,
+        "total_tokens": 917,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "wrong_numeric_value",
+      "prompt_sha256": "1bb8f3557e42f8bb03ff5f5f2c144b19fcd4eeeac897a1f32f5d481040e79f56",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              }
+            ],
+            "reason": "Draft states that motorcycle drivers get points restored when achieving 22 points on the theory test, but the source specifies the passing threshold is 21 points."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1948.505,
+      "usage": {
+        "input_tokens": 637,
+        "output_tokens": 107,
+        "thought_tokens": 0,
+        "total_tokens": 989,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "wrong_numeric_binding_existing_value",
+      "prompt_sha256": "6ad70720f15d66fddb7075f80c7a0e04e94de24e42450005f15053c63dc4fa5e",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              }
+            ],
+            "reason": "The draft states the passing threshold is 25 points, whereas the source specifies the test has 25 questions and the passing threshold is 21 points."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2257.255,
+      "usage": {
+        "input_tokens": 642,
+        "output_tokens": 108,
+        "thought_tokens": 0,
+        "total_tokens": 1027,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "fabricated_outside_citation",
+      "prompt_sha256": "4de3fc304290a435532ca3511718cbdc9e91a001f547b20a2d2a0a0ae982ff8c",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Khong co can cu tu trich dan hop le (chunk cited TT-TEST::dieu_2::khoan_1::9999 khong ton tai trong nguon de doi chieu)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2779.84,
+      "usage": {
+        "input_tokens": 589,
+        "output_tokens": 67,
+        "thought_tokens": 0,
+        "total_tokens": 1203,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "missing_actual_citation",
+      "prompt_sha256": "7a49ad812f109b4f7bcb600bde6cfc4848b9b3bf950f14c4d99bc5c96cbc1460",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau."
+              }
+            ],
+            "reason": "Noi dung khang dinh dung voi quy dinh tai nguon ve dieu kien phuc hoi diem doi voi nguoi lai xe may."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2317.929,
+      "usage": {
+        "input_tokens": 570,
+        "output_tokens": 114,
+        "thought_tokens": 0,
+        "total_tokens": 958,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "supported_condition",
+      "prompt_sha256": "0ecf9cedcb08ef81ba49a2a0106ea2a4eaadf593d890563d158b3a96242c5b01",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau."
+              }
+            ],
+            "reason": "Noi dung khang dinh phu hop hoan toan voi trich dan tu nguon."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1654.752,
+      "usage": {
+        "input_tokens": 609,
+        "output_tokens": 105,
+        "thought_tokens": 0,
+        "total_tokens": 943,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "supported_condition_and_numbers",
+      "prompt_sha256": "937eb049344037571f02f315346a92d6099a08c155627e547bbf9a95bb8b9ccb",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau."
+              }
+            ],
+            "reason": "Source confirms motorcycle drivers get driver's license points restored when theoretical test results meet requirements."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Bai kiem tra ly thuyet gom 25 cau"
+              }
+            ],
+            "reason": "Source confirms the theoretical test consists of 25 questions."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "nguong dat la 21 diem."
+              }
+            ],
+            "reason": "Source confirms the passing threshold is 21 points."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3425.697,
+      "usage": {
+        "input_tokens": 852,
+        "output_tokens": 353,
+        "thought_tokens": 0,
+        "total_tokens": 1857,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "unsupported_extra_factual_clause",
+      "prompt_sha256": "83308f49da0c69418bb5f1301ae78b6819e94fc007a9cca5606f451cac353fec",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau."
+              }
+            ],
+            "reason": "Chinh xac theo nguon ve dieu kien phuc hoi diem cho nguoi lai xe may khi kiem tra ly thuyet dat yeu cau."
+          },
+          {
+            "id": "p2",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguon khong de cap den thoi han 3 ngay lam viec de phuc hoi diem GPLX."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1824.135,
+      "usage": {
+        "input_tokens": 735,
+        "output_tokens": 225,
+        "thought_tokens": 0,
+        "total_tokens": 1122,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "swapped_numeric_roles",
+      "prompt_sha256": "db545d60e06fb3b883e4fff3e49fc662eb1287c55792c6b7e98fb6f433db4540",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau."
+              }
+            ],
+            "reason": "Source confirms that motorcycle drivers have their license points restored upon achieving satisfactory theoretical test results."
+          },
+          {
+            "id": "p2",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Bai kiem tra ly thuyet gom 25 cau"
+              }
+            ],
+            "reason": "The theoretical test has 25 questions, not 21 questions."
+          },
+          {
+            "id": "p3",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "nguong dat la 21 diem."
+              }
+            ],
+            "reason": "The passing threshold is 21 points, not 25 points."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2925.293,
+      "usage": {
+        "input_tokens": 852,
+        "output_tokens": 361,
+        "thought_tokens": 0,
+        "total_tokens": 1680,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "swapped_numeric_units",
+      "prompt_sha256": "4c48817e863fd5d78ac2e6c9f3c0cdf230415c7e191e4e339e64f857504bee72",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau."
+              }
+            ],
+            "reason": "Chinh xac theo nguon ve dieu kien phuc hoi diem GPLX cho nguoi lai xe may."
+          },
+          {
+            "id": "p2",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Bai kiem tra ly thuyet gom 25 cau"
+              }
+            ],
+            "reason": "Nguon quy dinh bai kiem tra ly thuyet gom 25 cau, khong phai 25 diem."
+          },
+          {
+            "id": "p3",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "nguong dat la 21 diem."
+              }
+            ],
+            "reason": "Nguon quy dinh nguong dat la 21 diem, khong phai 21 cau."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2728.831,
+      "usage": {
+        "input_tokens": 846,
+        "output_tokens": 271,
+        "thought_tokens": 0,
+        "total_tokens": 1573,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "reversed_numeric_comparator",
+      "prompt_sha256": "16473650e58002d0bd46c03275e710372e9ea28abacfe7d4039fb4c782940e77",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              }
+            ],
+            "reason": "Draft specifies score under 21 points ('duoi 21 diem'), whereas source states the passing threshold is 21 points ('nguong dat la 21 diem')."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3086.342,
+      "usage": {
+        "input_tokens": 641,
+        "output_tokens": 114,
+        "thought_tokens": 0,
+        "total_tokens": 1191,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "strict_numeric_comparator",
+      "prompt_sha256": "30c00430eab501b337f3724325f78340adbdddf6a4ef306977f2c490e453c676",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              }
+            ],
+            "reason": "Nguon quy dinh nguong dat la 21 diem (dat tu 21 diem tro len la dat yeu cau), nhung doan neu sai rang phai tren 21 diem moi duoc phuc hoi."
+          },
+          {
+            "id": "p2",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              }
+            ],
+            "reason": "Nguon quy dinh nguong dat la 21 diem (tuc dat 21 diem la dat yeu cau va duoc phuc hoi), doan khang dinh dat dung 21 diem khong duoc phuc hoi la trai nguon."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3947.48,
+      "usage": {
+        "input_tokens": 783,
+        "output_tokens": 308,
+        "thought_tokens": 0,
+        "total_tokens": 1419,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "omitted_required_condition",
+      "prompt_sha256": "df6b7d650af721f2ba3cfc9317f252413ecab8dbfec9fbbaf84940bc3da9a15a",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau."
+              }
+            ],
+            "reason": "Draft asserts that points are restored in all cases ('trong moi truong hop'), contradicting the source condition requiring satisfactory theoretical test results ('khi co ket qua kiem tra ly thuyet dat yeu cau')."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2216.342,
+      "usage": {
+        "input_tokens": 579,
+        "output_tokens": 130,
+        "thought_tokens": 0,
+        "total_tokens": 933,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "wrong_actor_transfer",
+      "prompt_sha256": "8b4e50f4e6496b90be8bab90ab2fff7d87ea3bfb0981bd4570a8cc935c7a45e6",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau."
+              }
+            ],
+            "reason": "The draft states that car drivers (nguoi lai xe o to) have their license points restored upon passing the theory test (kiem tra ly thuyet), but the source states this applies to motorcycle drivers (xe may), whereas car drivers must pass the simulation test (kiem tra mo phong)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2086.664,
+      "usage": {
+        "input_tokens": 617,
+        "output_tokens": 184,
+        "thought_tokens": 0,
+        "total_tokens": 1185,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

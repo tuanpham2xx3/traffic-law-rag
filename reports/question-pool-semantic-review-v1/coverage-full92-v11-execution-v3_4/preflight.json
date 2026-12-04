@@ -1,0 +1,103 @@
+{
+  "revision": "question-pool-coverage-execution-v3.4-extracted-reason-normalization",
+  "requested_model": "ag/gemini-3.8-flash-high",
+  "expected_actual_wire_models": [
+    "gemini-3.8-flash-n"
+  ],
+  "families": 92,
+  "packets": 102,
+  "target_bodies": 555,
+  "fresh_control_ids": [
+    "LAW-DUONGBO-2024::dieu_40::coverage_batch_1",
+    "TT-17-2026-BXD::dieu_8::coverage_batch_1"
+  ],
+  "fresh_controls": 2,
+  "control_reuse_count": 1,
+  "reused_control_ids": [
+    "LAW-DUONGBO-2024::dieu_39::coverage_batch_1"
+  ],
+  "control_reuse_reason": "api293 was recovered from immutable wire bytes; request, prompt, packet, actual model, parser, schema and hashes verified.",
+  "request_timeout_seconds": 300,
+  "prior_api292_evidence": {
+    "source": "root-reported local 9router usageHistory; response body was not locally captured",
+    "router_status": "ok",
+    "requested_model": "ag/gemini-3.8-flash-high",
+    "router_reported_model": "ag/gemini-3.8-flash-high",
+    "usage": {
+      "prompt_tokens": 3192,
+      "completion_tokens": 4471,
+      "total_tokens": 7663,
+      "reasoning_tokens": 10312
+    },
+    "observed_at_utc": "2026-10-30T07:08:18Z",
+    "local_wire_response_present": false,
+    "identity_classification": "unverified_unlabeled",
+    "counts_as_alias_proof": false
+  },
+  "prior_calls": 370,
+  "prior_reservation": 7695577,
+  "prior_ledger_receipts_sha256": "618bce177ec4c2d4b28f961b34009e0a300c422cb7205051cd984d8077cd5c7b",
+  "planned_calls": 26,
+  "planned_reservation": 478979,
+  "total_calls": 396,
+  "total_reservation": 8174556,
+  "limits": {
+    "requests": 500,
+    "reserved_tokens": 15000000
+  },
+  "feasible": true,
+  "execution_requires_explicit_hash": true,
+  "first_identity_mismatch_circuit_breaker": true,
+  "root_budget_review_required": true,
+  "pilot_then_remaining": {
+    "reused": 1,
+    "fresh_pilot": 2,
+    "remaining_if_root_gate_passes": 49
+  },
+  "provider_calls_performed": 0,
+  "semantic_denominator_verified": false,
+  "train_admitted": false,
+  "resume_from": "coverage-full92-v10-execution-v3_3",
+  "resume_from_preflight_sha256": "be5a3be3a59e74c2753ed757000f76266f0c834224cda250ad3efbbda4bbe99d",
+  "resume_from_bulk_summary_sha256": "850c2b4b1d5f2c81d3e3a87b9090773c85fd074c8dbd9cceb7441a42bcd9e3de",
+  "carryover_success_count": 76,
+  "failed_attempt_count": 1,
+  "failed_packet_ids": [
+    "ND-156-2024::dieu_9::coverage_batch_1"
+  ],
+  "pending_packet_count": 26,
+  "pending_packet_ids": [
+    "ND-236-2026::dieu_18::coverage_batch_1",
+    "ND-67-2023::dieu_12::coverage_batch_1",
+    "ND-67-2023::dieu_12::coverage_batch_2",
+    "ND-67-2023::dieu_12::coverage_batch_3",
+    "ND-67-2023::dieu_6::coverage_batch_1",
+    "ND-67-2023::dieu_8::coverage_batch_1",
+    "ND-67-2023::dieu_9::coverage_batch_1",
+    "TT-12-2025-BCA::dieu_17::coverage_batch_1",
+    "TT-12-2025-BCA::dieu_21::coverage_batch_1",
+    "TT-12-2025-BCA::dieu_21::coverage_batch_2",
+    "TT-12-2025-BCA::dieu_38::coverage_batch_1",
+    "TT-12-2025-BXD::dieu_14::coverage_batch_1",
+    "TT-12-2025-BXD::dieu_15::coverage_batch_1",
+    "TT-12-2025-BXD::dieu_15::coverage_batch_2",
+    "TT-12-2025-BXD::dieu_16::coverage_batch_1",
+    "TT-14-2025-BXD::dieu_16::coverage_batch_1",
+    "TT-14-2025-BXD::dieu_27::coverage_batch_1",
+    "TT-14-2025-BXD::dieu_33::coverage_batch_1",
+    "TT-155-2025-BTC::dieu_7::coverage_batch_1",
+    "TT-17-2026-BXD::dieu_16::coverage_batch_1",
+    "TT-17-2026-BXD::dieu_2::coverage_batch_1",
+    "TT-19-2026-BXD::dieu_2::coverage_batch_1",
+    "TT-19-2026-BXD::dieu_3::coverage_batch_1",
+    "TT-19-2026-BXD::dieu_6::coverage_batch_1",
+    "TT-19-2026-BXD::dieu_6::coverage_batch_2",
+    "TT-40-2025-BXD::dieu_3::coverage_batch_1"
+  ],
+  "carryover_attempts_verified": true,
+  "timeout_retry_policy": "one explicit retry per timeout; stop on first subsequent unverified response; no automatic retries",
+  "schema_recovery_packet_ids": [
+    "ND-236-2026::dieu_17::coverage_batch_1"
+  ],
+  "schema_normalization_policy": "only status=extracted and reason=null is normalized to empty string in a derived validation view; raw wire/response unchanged"
+}

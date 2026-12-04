@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-9A3kasWgJNew1e8Pl-2n-Qg",
+  "object": "chat.completion",
+  "created": 1793330678,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"s500_0137\",\n      \"answerable\": true,\n      \"complete\": true,\n      \"facts_supported\": [\n        true\n      ],\n      \"scope_correct\": true,\n      \"conditions_correct\": true,\n      \"no_external_context\": true,\n      \"reason\": \"The query asks until what time old certificate and stamp blanks can continue to be used. The positive_visible text explicitly establishes that they may be used until June 30, 2025. The fact accurately reflects this, and the subject is fully supported by the text.\",\n      \"subject_scope_supported\": true,\n      \"subject_evidence\": [\n        {\n          \"subject\": \"Phôi giấy chứng nhận kiểm định và tem kiểm định\",\n          \"quote\": \"Các phôi giấy chứng nhận kiểm định và tem kiểm định theo mẫu tại Thông tư số 16/2021/TT-BGTVT ngày 12 tháng 8 năm 2021 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm định an toàn kỹ thuật và bảo vệ môi trường phương tiện giao thông cơ giới đường bộ, Thông tư số 16/2014/TT-BGTVT ngày 13 tháng 5 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về điều kiện đối với xe chở hàng bốn bánh có gắn động cơ và người điều khiển tham gia giao thông đường bộ, Thông tư số 86/2014/TT-BGTVT ngày 31 tháng 12 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về điều kiện đối với xe chở người bốn bánh có gắn động cơ và người điều khiển tham gia giao thông trong phạm vi hạn chế, Thông tư số 89/2015/TT-BGTVT ngày 31 tháng 12 năm 2015 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng đã sản xuất\"\n        }\n      ],\n      \"facts_concrete\": [\n        true\n      ],\n      \"complete_enumeration\": true,\n      \"negatives\": []\n    },\n    {\n      \"id\": \"s500_0138\",\n      \"answerable\": true,\n      \"complete\": true,\n      \"facts_supported\": [\n        true\n      ],\n      \"scope_correct\": true,\n      \"conditions_correct\": true,\n      \"no_external_context\": true,\n      \"reason\": \"The query asks which agencies organizations and individuals must promptly report to upon discovering the situation referred to in clause 1. The positive_visible text clearly specifies 'cơ quan Công an nơi gần nhất hoặc cơ quan quản lý đường bộ'. The fact and quote accurately reflect this.\",\n      \"subject_scope_supported\": true,\n      \"subject_evidence\": [\n        {\n          \"subject\": \"Cơ quan, tổ chức, cá nhân\",\n          \"quote\": \"Cơ quan, tổ chức, cá nhân khi phát hiện tình huống quy định tại khoản 1\\nĐiều này\"\n        }\n      ],\n      \"facts_concrete\": [\n        true\n      ],\n      \"complete_enumeration\": true,\n      \"negatives\": []\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3903,
+    "completion_tokens": 765,
+    "total_tokens": 4668
+  }
+}

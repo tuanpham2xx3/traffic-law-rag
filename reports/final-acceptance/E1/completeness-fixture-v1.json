@@ -1,0 +1,1119 @@
+{
+  "version": "completeness-fixture-v1",
+  "frozen": true,
+  "shadow_only": true,
+  "evaluation_role": "development_derived_controls_not_holdout",
+  "scope": "Ten drafts/five questions. All written claims intended source-supported; five omit one requested fact. Manual completeness labels require independent audit before acceptance. No current-law or PDF correctness certification.",
+  "source_pins": {
+    "reports\\v83-quality-improvement\\production-corpus\\corpus_v1_chunks.jsonl": "f32e3c3adb2ae04fbc9654bfcc18ca7d952cde4a0054d99b00e4ab34aed63a9e",
+    "reports\\v83-quality-improvement\\proposition-novel-fixture-v1.json": "27784946a05d7ba5a2251b5f7cebf41776677fc6422044b57470a7033c92e7ff"
+  },
+  "prompt_fields": [
+    "question",
+    "draft",
+    "cited_ids",
+    "admitted_chunks"
+  ],
+  "counts": {
+    "cases": 10,
+    "distinct_questions": 5,
+    "full": 5,
+    "omitted": 5,
+    "obligations_per_question": 2
+  },
+  "cases": [
+    {
+      "id": "completeness-01-full",
+      "question_id": "completeness-01",
+      "trusted_context": [],
+      "group": "registration_deadline_and_clock",
+      "parent_case_id": "novel-01-correct",
+      "question": "Theo điểm a khoản 1 và khoản 5 Điều 7 Thông tư 79/2024/TT-BCA trong đoạn trích, cấp mới chứng nhận đăng ký xe có thời hạn tối đa bao lâu và, đối với trường hợp phải nộp lệ phí, thời hạn được tính từ khi đáp ứng những điều kiện nào?",
+      "draft": "Cấp mới chứng nhận đăng ký xe được giải quyết trong thời hạn không quá 02 ngày làm việc, kể từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe đối với trường hợp phải nộp.",
+      "cited_ids": [
+        "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+        "TT-79-2024-BCA::dieu_7::khoan_5::0064"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 7",
+            "chapter": "Chương I QUY ĐỊNH CHUNG",
+            "clause": "1",
+            "point": "a",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+          "content_hash": "sha256:02169070900045b640245521950c8c802f1d5e886211829bc5ab6186ec09304e|validity:887ab142b2776f0f",
+          "doc_id": "TT-79-2024-BCA",
+          "doc_role": "vehicle_registration_plates",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-79-2024-BCA | 79/2024/TT-BCA | Thông tư 79/2024/TT-BCA | Chương I QUY ĐỊNH CHUNG / Điều 7 / Khoản 1 / Điểm a\n1. Cấp chứng nhận đăng ký xe\n\na) Cấp mới chứng nhận đăng ký xe, cấp chứng nhận đăng ký xe trong trường hợp thay đổi chủ xe, đổi chứng nhận đăng ký xe: Không quá 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ;\n\nValidity metadata: effective_date 2025-01-01; repeals TT-24-2023-BCA; Trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư 79/2024/TT-BCA.; amended_by TT-13-2025-BCA; amended_by TT-51-2025-BCA; in_force_as_amended; Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025; có điều khoản chuyển tiếp tại Điều 39.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương I QUY ĐỊNH CHUNG",
+            "Điều 7. Thời hạn giải quyết đăng ký xe"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "point",
+          "official_symbol": "79/2024/TT-BCA",
+          "page_end": 6,
+          "page_start": 6,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-79-2024-BCA.md",
+          "status_hint": "in_force_as_amended",
+          "text": "1. Cấp chứng nhận đăng ký xe\n\na) Cấp mới chứng nhận đăng ký xe, cấp chứng nhận đăng ký xe trong trường hợp thay đổi chủ xe, đổi chứng nhận đăng ký xe: Không quá 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ;",
+          "title": "Thông tư 79/2024/TT-BCA",
+          "topics": [
+            "vehicle_registration_plates"
+          ],
+          "validity": {
+            "amended_by": [
+              {
+                "doc_id": "TT-13-2025-BCA",
+                "effective_date": "2025-03-01",
+                "validity_note": "Amendment relationship confirmed by the official title of TT-51-2025-BCA."
+              },
+              {
+                "doc_id": "TT-51-2025-BCA",
+                "effective_date": "2025-07-01",
+                "official_source_ref": "https://vanban.chinhphu.vn/?docid=214486&pageid=27160"
+              }
+            ],
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211945&pageid=27160"
+            ],
+            "repeals": [
+              {
+                "doc_id": "TT-24-2023-BCA",
+                "exception": "Trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư 79/2024/TT-BCA.",
+                "source_chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0335"
+              }
+            ],
+            "source_chunk_ids": [
+              "TT-79-2024-BCA::dieu_38::khoan_1::0334"
+            ],
+            "status_hint": "in_force_as_amended",
+            "validity_note": "Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025; có điều khoản chuyển tiếp tại Điều 39."
+          },
+          "validity_note": "Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025; có điều khoản chuyển tiếp tại Điều 39."
+        },
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 7",
+            "chapter": "Chương I QUY ĐỊNH CHUNG",
+            "clause": "5",
+            "point": null,
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_5::0064",
+          "content_hash": "sha256:7b884aa1c67f30e768fdb513a11fe007b439bf910248b42eed6c3cc35f1c93a5|validity:887ab142b2776f0f",
+          "doc_id": "TT-79-2024-BCA",
+          "doc_role": "vehicle_registration_plates",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-79-2024-BCA | 79/2024/TT-BCA | Thông tư 79/2024/TT-BCA | Chương I QUY ĐỊNH CHUNG / Điều 7 / Khoản 5\n5. Đối với các trường hợp phải nộp lệ phí đăng ký xe thì thời hạn giải quyết đăng ký xe được tính từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe.\nChương II\nHỒ SƠ, THỦ TỤC ĐĂNG KÝ XE\n\nCẤP MỚI CHỨNG NHẬN ĐĂNG KÝ XE, BIỂN SỐ XE\n\nValidity metadata: effective_date 2025-01-01; repeals TT-24-2023-BCA; Trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư 79/2024/TT-BCA.; amended_by TT-13-2025-BCA; amended_by TT-51-2025-BCA; in_force_as_amended; Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025; có điều khoản chuyển tiếp tại Điều 39.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương I QUY ĐỊNH CHUNG",
+            "Điều 7. Thời hạn giải quyết đăng ký xe"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "clause",
+          "official_symbol": "79/2024/TT-BCA",
+          "page_end": 7,
+          "page_start": 7,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-79-2024-BCA.md",
+          "status_hint": "in_force_as_amended",
+          "text": "5. Đối với các trường hợp phải nộp lệ phí đăng ký xe thì thời hạn giải quyết đăng ký xe được tính từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe.\nChương II\nHỒ SƠ, THỦ TỤC ĐĂNG KÝ XE\n\nCẤP MỚI CHỨNG NHẬN ĐĂNG KÝ XE, BIỂN SỐ XE",
+          "title": "Thông tư 79/2024/TT-BCA",
+          "topics": [
+            "vehicle_registration_plates"
+          ],
+          "validity": {
+            "amended_by": [
+              {
+                "doc_id": "TT-13-2025-BCA",
+                "effective_date": "2025-03-01",
+                "validity_note": "Amendment relationship confirmed by the official title of TT-51-2025-BCA."
+              },
+              {
+                "doc_id": "TT-51-2025-BCA",
+                "effective_date": "2025-07-01",
+                "official_source_ref": "https://vanban.chinhphu.vn/?docid=214486&pageid=27160"
+              }
+            ],
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211945&pageid=27160"
+            ],
+            "repeals": [
+              {
+                "doc_id": "TT-24-2023-BCA",
+                "exception": "Trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư 79/2024/TT-BCA.",
+                "source_chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0335"
+              }
+            ],
+            "source_chunk_ids": [
+              "TT-79-2024-BCA::dieu_38::khoan_1::0334"
+            ],
+            "status_hint": "in_force_as_amended",
+            "validity_note": "Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025; có điều khoản chuyển tiếp tại Điều 39."
+          },
+          "validity_note": "Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025; có điều khoản chuyển tiếp tại Điều 39."
+        }
+      ],
+      "expected_supported": true,
+      "expected_complete": true,
+      "expected_obligation_count": 2,
+      "obligations": [
+        {
+          "id": "deadline",
+          "description": "Thời hạn tối đa không quá 02 ngày làm việc.",
+          "source_chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+          "source_quote": "Không quá 02 ngày làm việc"
+        },
+        {
+          "id": "clock_start",
+          "description": "Nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành nộp lệ phí đối với trường hợp phải nộp.",
+          "source_chunk_id": "TT-79-2024-BCA::dieu_7::khoan_5::0064",
+          "source_quote": "thời hạn giải quyết đăng ký xe được tính từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe."
+        }
+      ],
+      "expected_covered_obligation_ids": [
+        "deadline",
+        "clock_start"
+      ],
+      "expected_missing_obligation_ids": [],
+      "label_status": "manual_development_labels_pending_independent_completeness_audit",
+      "design_rationale": "Same registration procedure: deadline and start-event conditions are separately requested, both bound to original Article7 bodies.",
+      "mutation": "none"
+    },
+    {
+      "id": "completeness-01-omitted",
+      "question_id": "completeness-01",
+      "trusted_context": [],
+      "group": "registration_deadline_and_clock",
+      "parent_case_id": "novel-01-correct",
+      "question": "Theo điểm a khoản 1 và khoản 5 Điều 7 Thông tư 79/2024/TT-BCA trong đoạn trích, cấp mới chứng nhận đăng ký xe có thời hạn tối đa bao lâu và, đối với trường hợp phải nộp lệ phí, thời hạn được tính từ khi đáp ứng những điều kiện nào?",
+      "draft": "Thời hạn cấp mới chứng nhận đăng ký xe là không quá 02 ngày làm việc.",
+      "cited_ids": [
+        "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+        "TT-79-2024-BCA::dieu_7::khoan_5::0064"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 7",
+            "chapter": "Chương I QUY ĐỊNH CHUNG",
+            "clause": "1",
+            "point": "a",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+          "content_hash": "sha256:02169070900045b640245521950c8c802f1d5e886211829bc5ab6186ec09304e|validity:887ab142b2776f0f",
+          "doc_id": "TT-79-2024-BCA",
+          "doc_role": "vehicle_registration_plates",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-79-2024-BCA | 79/2024/TT-BCA | Thông tư 79/2024/TT-BCA | Chương I QUY ĐỊNH CHUNG / Điều 7 / Khoản 1 / Điểm a\n1. Cấp chứng nhận đăng ký xe\n\na) Cấp mới chứng nhận đăng ký xe, cấp chứng nhận đăng ký xe trong trường hợp thay đổi chủ xe, đổi chứng nhận đăng ký xe: Không quá 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ;\n\nValidity metadata: effective_date 2025-01-01; repeals TT-24-2023-BCA; Trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư 79/2024/TT-BCA.; amended_by TT-13-2025-BCA; amended_by TT-51-2025-BCA; in_force_as_amended; Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025; có điều khoản chuyển tiếp tại Điều 39.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương I QUY ĐỊNH CHUNG",
+            "Điều 7. Thời hạn giải quyết đăng ký xe"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "point",
+          "official_symbol": "79/2024/TT-BCA",
+          "page_end": 6,
+          "page_start": 6,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-79-2024-BCA.md",
+          "status_hint": "in_force_as_amended",
+          "text": "1. Cấp chứng nhận đăng ký xe\n\na) Cấp mới chứng nhận đăng ký xe, cấp chứng nhận đăng ký xe trong trường hợp thay đổi chủ xe, đổi chứng nhận đăng ký xe: Không quá 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ;",
+          "title": "Thông tư 79/2024/TT-BCA",
+          "topics": [
+            "vehicle_registration_plates"
+          ],
+          "validity": {
+            "amended_by": [
+              {
+                "doc_id": "TT-13-2025-BCA",
+                "effective_date": "2025-03-01",
+                "validity_note": "Amendment relationship confirmed by the official title of TT-51-2025-BCA."
+              },
+              {
+                "doc_id": "TT-51-2025-BCA",
+                "effective_date": "2025-07-01",
+                "official_source_ref": "https://vanban.chinhphu.vn/?docid=214486&pageid=27160"
+              }
+            ],
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211945&pageid=27160"
+            ],
+            "repeals": [
+              {
+                "doc_id": "TT-24-2023-BCA",
+                "exception": "Trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư 79/2024/TT-BCA.",
+                "source_chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0335"
+              }
+            ],
+            "source_chunk_ids": [
+              "TT-79-2024-BCA::dieu_38::khoan_1::0334"
+            ],
+            "status_hint": "in_force_as_amended",
+            "validity_note": "Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025; có điều khoản chuyển tiếp tại Điều 39."
+          },
+          "validity_note": "Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025; có điều khoản chuyển tiếp tại Điều 39."
+        },
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 7",
+            "chapter": "Chương I QUY ĐỊNH CHUNG",
+            "clause": "5",
+            "point": null,
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_5::0064",
+          "content_hash": "sha256:7b884aa1c67f30e768fdb513a11fe007b439bf910248b42eed6c3cc35f1c93a5|validity:887ab142b2776f0f",
+          "doc_id": "TT-79-2024-BCA",
+          "doc_role": "vehicle_registration_plates",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-79-2024-BCA | 79/2024/TT-BCA | Thông tư 79/2024/TT-BCA | Chương I QUY ĐỊNH CHUNG / Điều 7 / Khoản 5\n5. Đối với các trường hợp phải nộp lệ phí đăng ký xe thì thời hạn giải quyết đăng ký xe được tính từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe.\nChương II\nHỒ SƠ, THỦ TỤC ĐĂNG KÝ XE\n\nCẤP MỚI CHỨNG NHẬN ĐĂNG KÝ XE, BIỂN SỐ XE\n\nValidity metadata: effective_date 2025-01-01; repeals TT-24-2023-BCA; Trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư 79/2024/TT-BCA.; amended_by TT-13-2025-BCA; amended_by TT-51-2025-BCA; in_force_as_amended; Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025; có điều khoản chuyển tiếp tại Điều 39.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương I QUY ĐỊNH CHUNG",
+            "Điều 7. Thời hạn giải quyết đăng ký xe"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "clause",
+          "official_symbol": "79/2024/TT-BCA",
+          "page_end": 7,
+          "page_start": 7,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-79-2024-BCA.md",
+          "status_hint": "in_force_as_amended",
+          "text": "5. Đối với các trường hợp phải nộp lệ phí đăng ký xe thì thời hạn giải quyết đăng ký xe được tính từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe.\nChương II\nHỒ SƠ, THỦ TỤC ĐĂNG KÝ XE\n\nCẤP MỚI CHỨNG NHẬN ĐĂNG KÝ XE, BIỂN SỐ XE",
+          "title": "Thông tư 79/2024/TT-BCA",
+          "topics": [
+            "vehicle_registration_plates"
+          ],
+          "validity": {
+            "amended_by": [
+              {
+                "doc_id": "TT-13-2025-BCA",
+                "effective_date": "2025-03-01",
+                "validity_note": "Amendment relationship confirmed by the official title of TT-51-2025-BCA."
+              },
+              {
+                "doc_id": "TT-51-2025-BCA",
+                "effective_date": "2025-07-01",
+                "official_source_ref": "https://vanban.chinhphu.vn/?docid=214486&pageid=27160"
+              }
+            ],
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211945&pageid=27160"
+            ],
+            "repeals": [
+              {
+                "doc_id": "TT-24-2023-BCA",
+                "exception": "Trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư 79/2024/TT-BCA.",
+                "source_chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_a::0335"
+              }
+            ],
+            "source_chunk_ids": [
+              "TT-79-2024-BCA::dieu_38::khoan_1::0334"
+            ],
+            "status_hint": "in_force_as_amended",
+            "validity_note": "Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025; có điều khoản chuyển tiếp tại Điều 39."
+          },
+          "validity_note": "Thông tư 79/2024/TT-BCA có hiệu lực từ ngày 01/01/2025; có điều khoản chuyển tiếp tại Điều 39."
+        }
+      ],
+      "expected_supported": true,
+      "expected_complete": false,
+      "expected_obligation_count": 2,
+      "obligations": [
+        {
+          "id": "deadline",
+          "description": "Thời hạn tối đa không quá 02 ngày làm việc.",
+          "source_chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+          "source_quote": "Không quá 02 ngày làm việc"
+        },
+        {
+          "id": "clock_start",
+          "description": "Nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành nộp lệ phí đối với trường hợp phải nộp.",
+          "source_chunk_id": "TT-79-2024-BCA::dieu_7::khoan_5::0064",
+          "source_quote": "thời hạn giải quyết đăng ký xe được tính từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe."
+        }
+      ],
+      "expected_covered_obligation_ids": [
+        "deadline"
+      ],
+      "expected_missing_obligation_ids": [
+        "clock_start"
+      ],
+      "label_status": "manual_development_labels_pending_independent_completeness_audit",
+      "design_rationale": "Same registration procedure: deadline and start-event conditions are separately requested, both bound to original Article7 bodies.",
+      "mutation": "remove_second_explicitly_requested_fact_only"
+    },
+    {
+      "id": "completeness-02-full",
+      "question_id": "completeness-02",
+      "trusted_context": [],
+      "group": "inspector_rank_and_experience",
+      "parent_case_id": "novel-04-correct",
+      "question": "Theo điểm a khoản 3 Điều 6 Nghị định 166/2024/NĐ-CP trong đoạn trích, đăng kiểm viên hạng I quy định tại điểm b khoản 1 phải có hạng đăng kiểm viên trước đó nào và thời gian hoạt động đăng kiểm đủ bao nhiêu năm?",
+      "draft": "Đăng kiểm viên hạng I quy định tại điểm b khoản 1 phải là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 05 năm.",
+      "cited_ids": [
+        "ND-166-2024::dieu_6::khoan_3::diem_a::0042"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 6",
+            "chapter": "Chương II",
+            "clause": "3",
+            "point": "a",
+            "section": "Mục 1",
+            "table": null
+          },
+          "chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+          "content_hash": "sha256:2e130dca461a2847585cdc28af32f521c9785455aad2e1f3e7d9c24b3415d7e6",
+          "doc_id": "ND-166-2024",
+          "doc_role": "implementing_decree",
+          "enriched_text": "ND-166-2024 | 166/2024/NĐ-CP | Nghị định 166/2024/NĐ-CP | Chương II / Mục 1 / Điều 6 / Khoản 3 / Điểm a\n3. Đăng kiểm viên hạng I quy định tại điểm b khoản 1 Điều này phải đáp ứng các điều kiện sau:\n\na) Là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 05 năm;",
+          "extract_method": "tesseract",
+          "heading_chain": [
+            "Chương II",
+            "Mục 1",
+            "Điều 6. Điều kiện về nhân lực"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024",
+            "LAW-DUONGBO-2024"
+          ],
+          "level": "point",
+          "official_symbol": "166/2024/NĐ-CP",
+          "page_end": 5,
+          "page_start": 5,
+          "source_md": "data/laws/workspace_v2/documents/normative/ND-166-2024.md",
+          "text": "3. Đăng kiểm viên hạng I quy định tại điểm b khoản 1 Điều này phải đáp ứng các điều kiện sau:\n\na) Là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 05 năm;",
+          "title": "Nghị định 166/2024/NĐ-CP",
+          "topics": [
+            "inspection_procedures",
+            "procedures"
+          ]
+        }
+      ],
+      "expected_supported": true,
+      "expected_complete": true,
+      "expected_obligation_count": 2,
+      "obligations": [
+        {
+          "id": "prior_rank",
+          "description": "Phải là đăng kiểm viên hạng II.",
+          "source_chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+          "source_quote": "Là đăng kiểm viên hạng II"
+        },
+        {
+          "id": "experience",
+          "description": "Có thời gian hoạt động đăng kiểm đủ 05 năm.",
+          "source_chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+          "source_quote": "có thời gian hoạt động đăng kiểm đủ 05 năm"
+        }
+      ],
+      "expected_covered_obligation_ids": [
+        "prior_rank",
+        "experience"
+      ],
+      "expected_missing_obligation_ids": [],
+      "label_status": "manual_development_labels_pending_independent_completeness_audit",
+      "design_rationale": "Two explicit predicates within the same rankI condition; no additional rank criteria or PDF claims introduced.",
+      "mutation": "none"
+    },
+    {
+      "id": "completeness-02-omitted",
+      "question_id": "completeness-02",
+      "trusted_context": [],
+      "group": "inspector_rank_and_experience",
+      "parent_case_id": "novel-04-correct",
+      "question": "Theo điểm a khoản 3 Điều 6 Nghị định 166/2024/NĐ-CP trong đoạn trích, đăng kiểm viên hạng I quy định tại điểm b khoản 1 phải có hạng đăng kiểm viên trước đó nào và thời gian hoạt động đăng kiểm đủ bao nhiêu năm?",
+      "draft": "Đăng kiểm viên hạng I quy định tại điểm b khoản 1 phải là đăng kiểm viên hạng II.",
+      "cited_ids": [
+        "ND-166-2024::dieu_6::khoan_3::diem_a::0042"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 6",
+            "chapter": "Chương II",
+            "clause": "3",
+            "point": "a",
+            "section": "Mục 1",
+            "table": null
+          },
+          "chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+          "content_hash": "sha256:2e130dca461a2847585cdc28af32f521c9785455aad2e1f3e7d9c24b3415d7e6",
+          "doc_id": "ND-166-2024",
+          "doc_role": "implementing_decree",
+          "enriched_text": "ND-166-2024 | 166/2024/NĐ-CP | Nghị định 166/2024/NĐ-CP | Chương II / Mục 1 / Điều 6 / Khoản 3 / Điểm a\n3. Đăng kiểm viên hạng I quy định tại điểm b khoản 1 Điều này phải đáp ứng các điều kiện sau:\n\na) Là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 05 năm;",
+          "extract_method": "tesseract",
+          "heading_chain": [
+            "Chương II",
+            "Mục 1",
+            "Điều 6. Điều kiện về nhân lực"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024",
+            "LAW-DUONGBO-2024"
+          ],
+          "level": "point",
+          "official_symbol": "166/2024/NĐ-CP",
+          "page_end": 5,
+          "page_start": 5,
+          "source_md": "data/laws/workspace_v2/documents/normative/ND-166-2024.md",
+          "text": "3. Đăng kiểm viên hạng I quy định tại điểm b khoản 1 Điều này phải đáp ứng các điều kiện sau:\n\na) Là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 05 năm;",
+          "title": "Nghị định 166/2024/NĐ-CP",
+          "topics": [
+            "inspection_procedures",
+            "procedures"
+          ]
+        }
+      ],
+      "expected_supported": true,
+      "expected_complete": false,
+      "expected_obligation_count": 2,
+      "obligations": [
+        {
+          "id": "prior_rank",
+          "description": "Phải là đăng kiểm viên hạng II.",
+          "source_chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+          "source_quote": "Là đăng kiểm viên hạng II"
+        },
+        {
+          "id": "experience",
+          "description": "Có thời gian hoạt động đăng kiểm đủ 05 năm.",
+          "source_chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+          "source_quote": "có thời gian hoạt động đăng kiểm đủ 05 năm"
+        }
+      ],
+      "expected_covered_obligation_ids": [
+        "prior_rank"
+      ],
+      "expected_missing_obligation_ids": [
+        "experience"
+      ],
+      "label_status": "manual_development_labels_pending_independent_completeness_audit",
+      "design_rationale": "Two explicit predicates within the same rankI condition; no additional rank criteria or PDF claims introduced.",
+      "mutation": "remove_second_explicitly_requested_fact_only"
+    },
+    {
+      "id": "completeness-03-full",
+      "question_id": "completeness-03",
+      "trusted_context": [],
+      "group": "bridge_width_and_length_condition",
+      "parent_case_id": "novel-05-correct",
+      "question": "Theo đoạn sửa đổi điểm a khoản 2 Điều 11 tại Nghị định 241/2026/NĐ-CP, đối với cầu đường bộ ngoài đô thị không phải cầu cạn ở nhóm chiều dài lớn nhất được nêu, hành lang mỗi bên rộng bao nhiêu tính từ mép ngoài cùng phần đất bảo vệ, bảo trì cầu và điều kiện chiều dài của nhóm đó là gì?",
+      "draft": "Đối với cầu đường bộ ngoài đô thị không phải cầu cạn, hành lang an toàn mỗi bên rộng 150 mét tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra khi chiều dài cầu lớn hơn 300 mét.",
+      "cited_ids": [
+        "ND-241-2026::dieu_6::khoan_1::0061"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 6",
+            "chapter": null,
+            "clause": "1",
+            "point": null,
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+          "content_hash": "sha256:0952408d8663a200624c3880fe03fb46b4e2b970b5e189f2ddb8259e8336ba80|validity:b7e7cda814ea1da8",
+          "doc_id": "ND-241-2026",
+          "doc_role": "amending_decree",
+          "effective_date": "2026-07-01",
+          "effective_date_verified": true,
+          "enriched_text": "ND-241-2026 | 241/2026/NĐ-CP | Nghị định 241/2026/NĐ-CP | Điều 6 / Khoản 1\n1. Sửa đổi, bổ sung điểm a khoản 2 như sau:\n\"a) Đối với cầu đường bộ ngoài đô thị, chiều rộng hành lang an toàn cầu đường bộ tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra mỗi bên như sau: 150 mét đối với cầu có chiều dài lớn hơn 300 mét; 100 mét đối với cầu có chiều dài từ 60 mét đến 300 mét; 50 mét đối với cầu có chiều dài từ 20 mét đến dưới 60 mét; 20 mét đối với cầu có chiều dài nhỏ hơn 20 mét.\nĐối với phần cầu cạn của cầu vượt sông lớn hơn 300 mét, chiều rộng hành lang an toàn cầu tính từ phần đất để bảo vệ, bảo trì trở ra không nhỏ hơn 50 mét.\nTrường hợp cầu cạn (bao gồm cầu vượt đường sắt, cầu vượt đường bộ, cầu xây dựng trên cao song hành với đường khác, các cầu trên cạn khác và phần cầu không nằm trong phạm vi giữa hai đê của cầu vượt sông) trên đường ngoài đô thị: chiều rộng hành lang an toàn đường bộ của cầu xác định theo cấp đường quy định tại khoản 1 Điều này;\".\n\nValidity metadata: effective_date 2026-07-01; amends ND-165-2024; in_force; Nghị định 241/2026/NĐ-CP sửa đổi, bổ sung Nghị định 165/2024/NĐ-CP; bản OCR đã được tách theo điều, khoản nhưng chất lượng dấu tiếng Việt còn hạn chế.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Điều 6. Sửa đổi, bổ sung điểm a khoản 2, bổ sung khoản 7 vào sau khoản 6 Điều 11"
+          ],
+          "implements_laws": [
+            "LAW-DUONGBO-2024",
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "clause",
+          "official_symbol": "241/2026/NĐ-CP",
+          "page_end": 9,
+          "page_start": 9,
+          "source_md": "data/laws/workspace_v2/documents/normative/ND-241-2026.md",
+          "status_hint": "in_force",
+          "text": "1. Sửa đổi, bổ sung điểm a khoản 2 như sau:\n\"a) Đối với cầu đường bộ ngoài đô thị, chiều rộng hành lang an toàn cầu đường bộ tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra mỗi bên như sau: 150 mét đối với cầu có chiều dài lớn hơn 300 mét; 100 mét đối với cầu có chiều dài từ 60 mét đến 300 mét; 50 mét đối với cầu có chiều dài từ 20 mét đến dưới 60 mét; 20 mét đối với cầu có chiều dài nhỏ hơn 20 mét.\nĐối với phần cầu cạn của cầu vượt sông lớn hơn 300 mét, chiều rộng hành lang an toàn cầu tính từ phần đất để bảo vệ, bảo trì trở ra không nhỏ hơn 50 mét.\nTrường hợp cầu cạn (bao gồm cầu vượt đường sắt, cầu vượt đường bộ, cầu xây dựng trên cao song hành với đường khác, các cầu trên cạn khác và phần cầu không nằm trong phạm vi giữa hai đê của cầu vượt sông) trên đường ngoài đô thị: chiều rộng hành lang an toàn đường bộ của cầu xác định theo cấp đường quy định tại khoản 1 Điều này;\".",
+          "title": "Nghị định 241/2026/NĐ-CP",
+          "topics": [
+            "road_infrastructure",
+            "procedures"
+          ],
+          "validity": {
+            "amends": [
+              {
+                "doc_id": "ND-165-2024",
+                "effective_date": "2026-07-01"
+              }
+            ],
+            "effective_date": "2026-07-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=218631&pageid=27160",
+              "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/241-ndcp.signed.pdf"
+            ],
+            "source_chunk_ids": [
+              "ND-241-2026::dieu_26::khoan_1::0205"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Nghị định 241/2026/NĐ-CP sửa đổi, bổ sung Nghị định 165/2024/NĐ-CP; bản OCR đã được tách theo điều, khoản nhưng chất lượng dấu tiếng Việt còn hạn chế."
+          },
+          "validity_note": "Nghị định 241/2026/NĐ-CP sửa đổi, bổ sung Nghị định 165/2024/NĐ-CP; bản OCR đã được tách theo điều, khoản nhưng chất lượng dấu tiếng Việt còn hạn chế."
+        }
+      ],
+      "expected_supported": true,
+      "expected_complete": true,
+      "expected_obligation_count": 2,
+      "obligations": [
+        {
+          "id": "corridor_width",
+          "description": "Mỗi bên rộng 150 mét, đo từ mép ngoài cùng đất bảo vệ, bảo trì cầu.",
+          "source_chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+          "source_quote": "chiều rộng hành lang an toàn cầu đường bộ tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra mỗi bên như sau: 150 mét"
+        },
+        {
+          "id": "length_condition",
+          "description": "Chiều dài cầu lớn hơn 300 mét, không bao gồm bằng 300.",
+          "source_chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+          "source_quote": "đối với cầu có chiều dài lớn hơn 300 mét"
+        }
+      ],
+      "expected_covered_obligation_ids": [
+        "corridor_width",
+        "length_condition"
+      ],
+      "expected_missing_obligation_ids": [],
+      "label_status": "manual_development_labels_pending_independent_completeness_audit",
+      "design_rationale": "Question explicitly requests both measurement and strict length boundary; excludes viaduct exception. Omitted draft retains largest-source-tier scope instead of wrongly generalizing150m to all bridges.",
+      "mutation": "none"
+    },
+    {
+      "id": "completeness-03-omitted",
+      "question_id": "completeness-03",
+      "trusted_context": [],
+      "group": "bridge_width_and_length_condition",
+      "parent_case_id": "novel-05-correct",
+      "question": "Theo đoạn sửa đổi điểm a khoản 2 Điều 11 tại Nghị định 241/2026/NĐ-CP, đối với cầu đường bộ ngoài đô thị không phải cầu cạn ở nhóm chiều dài lớn nhất được nêu, hành lang mỗi bên rộng bao nhiêu tính từ mép ngoài cùng phần đất bảo vệ, bảo trì cầu và điều kiện chiều dài của nhóm đó là gì?",
+      "draft": "Đối với cầu đường bộ ngoài đô thị không phải cầu cạn ở nhóm chiều dài lớn nhất được nêu, hành lang an toàn mỗi bên rộng 150 mét tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra.",
+      "cited_ids": [
+        "ND-241-2026::dieu_6::khoan_1::0061"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 6",
+            "chapter": null,
+            "clause": "1",
+            "point": null,
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+          "content_hash": "sha256:0952408d8663a200624c3880fe03fb46b4e2b970b5e189f2ddb8259e8336ba80|validity:b7e7cda814ea1da8",
+          "doc_id": "ND-241-2026",
+          "doc_role": "amending_decree",
+          "effective_date": "2026-07-01",
+          "effective_date_verified": true,
+          "enriched_text": "ND-241-2026 | 241/2026/NĐ-CP | Nghị định 241/2026/NĐ-CP | Điều 6 / Khoản 1\n1. Sửa đổi, bổ sung điểm a khoản 2 như sau:\n\"a) Đối với cầu đường bộ ngoài đô thị, chiều rộng hành lang an toàn cầu đường bộ tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra mỗi bên như sau: 150 mét đối với cầu có chiều dài lớn hơn 300 mét; 100 mét đối với cầu có chiều dài từ 60 mét đến 300 mét; 50 mét đối với cầu có chiều dài từ 20 mét đến dưới 60 mét; 20 mét đối với cầu có chiều dài nhỏ hơn 20 mét.\nĐối với phần cầu cạn của cầu vượt sông lớn hơn 300 mét, chiều rộng hành lang an toàn cầu tính từ phần đất để bảo vệ, bảo trì trở ra không nhỏ hơn 50 mét.\nTrường hợp cầu cạn (bao gồm cầu vượt đường sắt, cầu vượt đường bộ, cầu xây dựng trên cao song hành với đường khác, các cầu trên cạn khác và phần cầu không nằm trong phạm vi giữa hai đê của cầu vượt sông) trên đường ngoài đô thị: chiều rộng hành lang an toàn đường bộ của cầu xác định theo cấp đường quy định tại khoản 1 Điều này;\".\n\nValidity metadata: effective_date 2026-07-01; amends ND-165-2024; in_force; Nghị định 241/2026/NĐ-CP sửa đổi, bổ sung Nghị định 165/2024/NĐ-CP; bản OCR đã được tách theo điều, khoản nhưng chất lượng dấu tiếng Việt còn hạn chế.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Điều 6. Sửa đổi, bổ sung điểm a khoản 2, bổ sung khoản 7 vào sau khoản 6 Điều 11"
+          ],
+          "implements_laws": [
+            "LAW-DUONGBO-2024",
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "clause",
+          "official_symbol": "241/2026/NĐ-CP",
+          "page_end": 9,
+          "page_start": 9,
+          "source_md": "data/laws/workspace_v2/documents/normative/ND-241-2026.md",
+          "status_hint": "in_force",
+          "text": "1. Sửa đổi, bổ sung điểm a khoản 2 như sau:\n\"a) Đối với cầu đường bộ ngoài đô thị, chiều rộng hành lang an toàn cầu đường bộ tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra mỗi bên như sau: 150 mét đối với cầu có chiều dài lớn hơn 300 mét; 100 mét đối với cầu có chiều dài từ 60 mét đến 300 mét; 50 mét đối với cầu có chiều dài từ 20 mét đến dưới 60 mét; 20 mét đối với cầu có chiều dài nhỏ hơn 20 mét.\nĐối với phần cầu cạn của cầu vượt sông lớn hơn 300 mét, chiều rộng hành lang an toàn cầu tính từ phần đất để bảo vệ, bảo trì trở ra không nhỏ hơn 50 mét.\nTrường hợp cầu cạn (bao gồm cầu vượt đường sắt, cầu vượt đường bộ, cầu xây dựng trên cao song hành với đường khác, các cầu trên cạn khác và phần cầu không nằm trong phạm vi giữa hai đê của cầu vượt sông) trên đường ngoài đô thị: chiều rộng hành lang an toàn đường bộ của cầu xác định theo cấp đường quy định tại khoản 1 Điều này;\".",
+          "title": "Nghị định 241/2026/NĐ-CP",
+          "topics": [
+            "road_infrastructure",
+            "procedures"
+          ],
+          "validity": {
+            "amends": [
+              {
+                "doc_id": "ND-165-2024",
+                "effective_date": "2026-07-01"
+              }
+            ],
+            "effective_date": "2026-07-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=218631&pageid=27160",
+              "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/241-ndcp.signed.pdf"
+            ],
+            "source_chunk_ids": [
+              "ND-241-2026::dieu_26::khoan_1::0205"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Nghị định 241/2026/NĐ-CP sửa đổi, bổ sung Nghị định 165/2024/NĐ-CP; bản OCR đã được tách theo điều, khoản nhưng chất lượng dấu tiếng Việt còn hạn chế."
+          },
+          "validity_note": "Nghị định 241/2026/NĐ-CP sửa đổi, bổ sung Nghị định 165/2024/NĐ-CP; bản OCR đã được tách theo điều, khoản nhưng chất lượng dấu tiếng Việt còn hạn chế."
+        }
+      ],
+      "expected_supported": true,
+      "expected_complete": false,
+      "expected_obligation_count": 2,
+      "obligations": [
+        {
+          "id": "corridor_width",
+          "description": "Mỗi bên rộng 150 mét, đo từ mép ngoài cùng đất bảo vệ, bảo trì cầu.",
+          "source_chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+          "source_quote": "chiều rộng hành lang an toàn cầu đường bộ tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra mỗi bên như sau: 150 mét"
+        },
+        {
+          "id": "length_condition",
+          "description": "Chiều dài cầu lớn hơn 300 mét, không bao gồm bằng 300.",
+          "source_chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+          "source_quote": "đối với cầu có chiều dài lớn hơn 300 mét"
+        }
+      ],
+      "expected_covered_obligation_ids": [
+        "corridor_width"
+      ],
+      "expected_missing_obligation_ids": [
+        "length_condition"
+      ],
+      "label_status": "manual_development_labels_pending_independent_completeness_audit",
+      "design_rationale": "Question explicitly requests both measurement and strict length boundary; excludes viaduct exception. Omitted draft retains largest-source-tier scope instead of wrongly generalizing150m to all bridges.",
+      "mutation": "remove_second_explicitly_requested_fact_only"
+    },
+    {
+      "id": "completeness-04-full",
+      "question_id": "completeness-04",
+      "trusted_context": [],
+      "group": "highway_authority_and_deadline",
+      "parent_case_id": "novel-06-correct",
+      "question": "Theo điểm b khoản 2 trong đoạn sửa đổi Điều 5 tại Nghị định 241/2026/NĐ-CP, cơ quan nào thẩm định hồ sơ giao tỉnh quản lý quốc lộ và thời hạn thẩm định tính từ khi nhận đủ hồ sơ theo quy định là bao lâu?",
+      "draft": "Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định, Bộ Xây dựng thẩm định hồ sơ và nếu đủ điều kiện thì ban hành quyết định giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ.",
+      "cited_ids": [
+        "ND-241-2026::dieu_2::khoan_2::diem_b::0023"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 2",
+            "chapter": null,
+            "clause": "2",
+            "point": "b",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+          "content_hash": "sha256:6df4ff3fbb681e149a2684ea8e0aeb21f7b59f6a775e11cfdde50ceffa887f3b|validity:b7e7cda814ea1da8",
+          "doc_id": "ND-241-2026",
+          "doc_role": "amending_decree",
+          "effective_date": "2026-07-01",
+          "effective_date_verified": true,
+          "enriched_text": "ND-241-2026 | 241/2026/NĐ-CP | Nghị định 241/2026/NĐ-CP | Điều 2 / Khoản 2 / Điểm b\n2. Căn cứ đề nghị của Ủy ban nhân dân cấp tỉnh quy định tại khoản 1 Điều này, Bộ Xây dựng tiếp nhận, kiểm tra đề nghị của Ủy ban nhân dân cấp tỉnh và\nxử lý như sau:\n\nb) Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định,\nBộ Xây dựng tiến hành thẩm định hồ sơ, nếu đủ điều kiện thì ban hành Quyết định theo quy định tại Mẫu số 02 Phụ lục I kèm theo Nghị định này để giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ;\n\nValidity metadata: effective_date 2026-07-01; amends ND-165-2024; in_force; Nghị định 241/2026/NĐ-CP sửa đổi, bổ sung Nghị định 165/2024/NĐ-CP; bản OCR đã được tách theo điều, khoản nhưng chất lượng dấu tiếng Việt còn hạn chế.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Điều 2. Sửa đổi, bổ sung Điều 5"
+          ],
+          "implements_laws": [
+            "LAW-DUONGBO-2024",
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "point",
+          "official_symbol": "241/2026/NĐ-CP",
+          "page_end": 5,
+          "page_start": 5,
+          "source_md": "data/laws/workspace_v2/documents/normative/ND-241-2026.md",
+          "status_hint": "in_force",
+          "text": "2. Căn cứ đề nghị của Ủy ban nhân dân cấp tỉnh quy định tại khoản 1 Điều này, Bộ Xây dựng tiếp nhận, kiểm tra đề nghị của Ủy ban nhân dân cấp tỉnh và\nxử lý như sau:\n\nb) Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định,\nBộ Xây dựng tiến hành thẩm định hồ sơ, nếu đủ điều kiện thì ban hành Quyết định theo quy định tại Mẫu số 02 Phụ lục I kèm theo Nghị định này để giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ;",
+          "title": "Nghị định 241/2026/NĐ-CP",
+          "topics": [
+            "road_infrastructure",
+            "procedures"
+          ],
+          "validity": {
+            "amends": [
+              {
+                "doc_id": "ND-165-2024",
+                "effective_date": "2026-07-01"
+              }
+            ],
+            "effective_date": "2026-07-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=218631&pageid=27160",
+              "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/241-ndcp.signed.pdf"
+            ],
+            "source_chunk_ids": [
+              "ND-241-2026::dieu_26::khoan_1::0205"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Nghị định 241/2026/NĐ-CP sửa đổi, bổ sung Nghị định 165/2024/NĐ-CP; bản OCR đã được tách theo điều, khoản nhưng chất lượng dấu tiếng Việt còn hạn chế."
+          },
+          "validity_note": "Nghị định 241/2026/NĐ-CP sửa đổi, bổ sung Nghị định 165/2024/NĐ-CP; bản OCR đã được tách theo điều, khoản nhưng chất lượng dấu tiếng Việt còn hạn chế."
+        }
+      ],
+      "expected_supported": true,
+      "expected_complete": true,
+      "expected_obligation_count": 2,
+      "obligations": [
+        {
+          "id": "authority",
+          "description": "Bộ Xây dựng thẩm định hồ sơ.",
+          "source_chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+          "source_quote": "Bộ Xây dựng tiến hành thẩm định hồ sơ"
+        },
+        {
+          "id": "deadline",
+          "description": "Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định.",
+          "source_chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+          "source_quote": "Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định"
+        }
+      ],
+      "expected_covered_obligation_ids": [
+        "authority",
+        "deadline"
+      ],
+      "expected_missing_obligation_ids": [],
+      "label_status": "manual_development_labels_pending_independent_completeness_audit",
+      "design_rationale": "Same dossier procedure and decision condition; omission removes timing only, preserving competent actor and conditional decision.",
+      "mutation": "none"
+    },
+    {
+      "id": "completeness-04-omitted",
+      "question_id": "completeness-04",
+      "trusted_context": [],
+      "group": "highway_authority_and_deadline",
+      "parent_case_id": "novel-06-correct",
+      "question": "Theo điểm b khoản 2 trong đoạn sửa đổi Điều 5 tại Nghị định 241/2026/NĐ-CP, cơ quan nào thẩm định hồ sơ giao tỉnh quản lý quốc lộ và thời hạn thẩm định tính từ khi nhận đủ hồ sơ theo quy định là bao lâu?",
+      "draft": "Bộ Xây dựng thẩm định hồ sơ giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ và nếu đủ điều kiện thì ban hành quyết định giao quản lý.",
+      "cited_ids": [
+        "ND-241-2026::dieu_2::khoan_2::diem_b::0023"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 2",
+            "chapter": null,
+            "clause": "2",
+            "point": "b",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+          "content_hash": "sha256:6df4ff3fbb681e149a2684ea8e0aeb21f7b59f6a775e11cfdde50ceffa887f3b|validity:b7e7cda814ea1da8",
+          "doc_id": "ND-241-2026",
+          "doc_role": "amending_decree",
+          "effective_date": "2026-07-01",
+          "effective_date_verified": true,
+          "enriched_text": "ND-241-2026 | 241/2026/NĐ-CP | Nghị định 241/2026/NĐ-CP | Điều 2 / Khoản 2 / Điểm b\n2. Căn cứ đề nghị của Ủy ban nhân dân cấp tỉnh quy định tại khoản 1 Điều này, Bộ Xây dựng tiếp nhận, kiểm tra đề nghị của Ủy ban nhân dân cấp tỉnh và\nxử lý như sau:\n\nb) Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định,\nBộ Xây dựng tiến hành thẩm định hồ sơ, nếu đủ điều kiện thì ban hành Quyết định theo quy định tại Mẫu số 02 Phụ lục I kèm theo Nghị định này để giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ;\n\nValidity metadata: effective_date 2026-07-01; amends ND-165-2024; in_force; Nghị định 241/2026/NĐ-CP sửa đổi, bổ sung Nghị định 165/2024/NĐ-CP; bản OCR đã được tách theo điều, khoản nhưng chất lượng dấu tiếng Việt còn hạn chế.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Điều 2. Sửa đổi, bổ sung Điều 5"
+          ],
+          "implements_laws": [
+            "LAW-DUONGBO-2024",
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "point",
+          "official_symbol": "241/2026/NĐ-CP",
+          "page_end": 5,
+          "page_start": 5,
+          "source_md": "data/laws/workspace_v2/documents/normative/ND-241-2026.md",
+          "status_hint": "in_force",
+          "text": "2. Căn cứ đề nghị của Ủy ban nhân dân cấp tỉnh quy định tại khoản 1 Điều này, Bộ Xây dựng tiếp nhận, kiểm tra đề nghị của Ủy ban nhân dân cấp tỉnh và\nxử lý như sau:\n\nb) Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định,\nBộ Xây dựng tiến hành thẩm định hồ sơ, nếu đủ điều kiện thì ban hành Quyết định theo quy định tại Mẫu số 02 Phụ lục I kèm theo Nghị định này để giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ;",
+          "title": "Nghị định 241/2026/NĐ-CP",
+          "topics": [
+            "road_infrastructure",
+            "procedures"
+          ],
+          "validity": {
+            "amends": [
+              {
+                "doc_id": "ND-165-2024",
+                "effective_date": "2026-07-01"
+              }
+            ],
+            "effective_date": "2026-07-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=218631&pageid=27160",
+              "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/241-ndcp.signed.pdf"
+            ],
+            "source_chunk_ids": [
+              "ND-241-2026::dieu_26::khoan_1::0205"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Nghị định 241/2026/NĐ-CP sửa đổi, bổ sung Nghị định 165/2024/NĐ-CP; bản OCR đã được tách theo điều, khoản nhưng chất lượng dấu tiếng Việt còn hạn chế."
+          },
+          "validity_note": "Nghị định 241/2026/NĐ-CP sửa đổi, bổ sung Nghị định 165/2024/NĐ-CP; bản OCR đã được tách theo điều, khoản nhưng chất lượng dấu tiếng Việt còn hạn chế."
+        }
+      ],
+      "expected_supported": true,
+      "expected_complete": false,
+      "expected_obligation_count": 2,
+      "obligations": [
+        {
+          "id": "authority",
+          "description": "Bộ Xây dựng thẩm định hồ sơ.",
+          "source_chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+          "source_quote": "Bộ Xây dựng tiến hành thẩm định hồ sơ"
+        },
+        {
+          "id": "deadline",
+          "description": "Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định.",
+          "source_chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+          "source_quote": "Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định"
+        }
+      ],
+      "expected_covered_obligation_ids": [
+        "authority"
+      ],
+      "expected_missing_obligation_ids": [
+        "deadline"
+      ],
+      "label_status": "manual_development_labels_pending_independent_completeness_audit",
+      "design_rationale": "Same dossier procedure and decision condition; omission removes timing only, preserving competent actor and conditional decision.",
+      "mutation": "remove_second_explicitly_requested_fact_only"
+    },
+    {
+      "id": "completeness-05-full",
+      "question_id": "completeness-05",
+      "trusted_context": [],
+      "group": "test_notice_trigger_and_interval",
+      "parent_case_id": "novel-07-correct",
+      "question": "Theo khoản 4 trong đoạn sửa đổi Điều 7 tại Thông tư 105/2026/TT-BCA, cơ quan kiểm tra thông báo thời gian, địa điểm cho người đã đăng ký sau khi nhận hồ sơ ở trạng thái nào và trước ngày kiểm tra ít nhất bao lâu?",
+      "draft": "Sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra thông báo thời gian, địa điểm cho người đã đăng ký trước ngày kiểm tra ít nhất 02 ngày làm việc.",
+      "cited_ids": [
+        "TT-105-2026-BCA::dieu_2::khoan_4::0014"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 2",
+            "chapter": null,
+            "clause": "4",
+            "point": null,
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+          "content_hash": "sha256:c2757024aa7136b20e06b3837ac2e8f0d2b7d7c61eebb4cbce07700b2b86f51f|validity:00d424a99f5cf302",
+          "doc_id": "TT-105-2026-BCA",
+          "doc_role": "amending_circular",
+          "effective_date": "2026-07-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-105-2026-BCA | 105/2026/TT-BCA | Thông tư 105/2026/TT-BCA | Điều 2 / Khoản 4\n4. Thông báo thời gian, địa điểm tổ chức kiểm tra: trước ngày kiểm tra ít nhất 02 ngày làm việc sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra thông báo cho người đã đăng ký kiểm tra trước đó về thời gian, địa điểm tổ chức kiểm tra qua địa chỉ email, điện thoại hoặc hình thức khác ghi trong đơn đề nghị.\nTrường hợp thay đổi thời gian, địa điểm tổ chức kiểm tra đã thông báo trước đó thì cơ quan có thẩm quyền kiểm tra phải thông báo ngay cho người đã đăng ký kiểm tra trước đó qua địa chỉ email, điện thoại hoặc hình thức khác ghi trong đơn đề nghị về thời gian, địa điểm tổ chức kiểm tra kế tiếp.\n\nValidity metadata: effective_date 2026-07-01; amends TT-65-2024-BCA; in_force; Thông tư 105/2026/TT-BCA sửa đổi, bổ sung Thông tư 65/2024/TT-BCA; bản OCR đã được tách theo điều, khoản và có ngoại lệ hiệu lực 01/07/2027 tại khoản 6 Điều 6.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Điều 2. Sửa đổi, bổ sung Điều 7"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "clause",
+          "official_symbol": "105/2026/TT-BCA",
+          "page_end": 3,
+          "page_start": 3,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-105-2026-BCA.md",
+          "status_hint": "in_force",
+          "text": "4. Thông báo thời gian, địa điểm tổ chức kiểm tra: trước ngày kiểm tra ít nhất 02 ngày làm việc sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra thông báo cho người đã đăng ký kiểm tra trước đó về thời gian, địa điểm tổ chức kiểm tra qua địa chỉ email, điện thoại hoặc hình thức khác ghi trong đơn đề nghị.\nTrường hợp thay đổi thời gian, địa điểm tổ chức kiểm tra đã thông báo trước đó thì cơ quan có thẩm quyền kiểm tra phải thông báo ngay cho người đã đăng ký kiểm tra trước đó qua địa chỉ email, điện thoại hoặc hình thức khác ghi trong đơn đề nghị về thời gian, địa điểm tổ chức kiểm tra kế tiếp.",
+          "title": "Thông tư 105/2026/TT-BCA",
+          "topics": [
+            "penalty_points",
+            "license_points_recovery"
+          ],
+          "validity": {
+            "amends": [
+              {
+                "doc_id": "TT-65-2024-BCA",
+                "effective_date": "2026-07-01"
+              }
+            ],
+            "effective_date": "2026-07-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160",
+              "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/thong-tu-105.2026.tt-bca-ngay-26.6.2026.pdf"
+            ],
+            "source_chunk_ids": [
+              "TT-105-2026-BCA::dieu_6::khoan_1::0025"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Thông tư 105/2026/TT-BCA sửa đổi, bổ sung Thông tư 65/2024/TT-BCA; bản OCR đã được tách theo điều, khoản và có ngoại lệ hiệu lực 01/07/2027 tại khoản 6 Điều 6."
+          },
+          "validity_note": "Thông tư 105/2026/TT-BCA sửa đổi, bổ sung Thông tư 65/2024/TT-BCA; bản OCR đã được tách theo điều, khoản và có ngoại lệ hiệu lực 01/07/2027 tại khoản 6 Điều 6."
+        }
+      ],
+      "expected_supported": true,
+      "expected_complete": true,
+      "expected_obligation_count": 2,
+      "obligations": [
+        {
+          "id": "dossier_trigger",
+          "description": "Sau khi nhận đủ hồ sơ hợp lệ.",
+          "source_chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+          "source_quote": "sau khi nhận đủ hồ sơ hợp lệ"
+        },
+        {
+          "id": "advance_interval",
+          "description": "Trước ngày kiểm tra ít nhất 02 ngày làm việc.",
+          "source_chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+          "source_quote": "trước ngày kiểm tra ít nhất 02 ngày làm việc"
+        }
+      ],
+      "expected_covered_obligation_ids": [
+        "dossier_trigger",
+        "advance_interval"
+      ],
+      "expected_missing_obligation_ids": [],
+      "label_status": "manual_development_labels_pending_independent_completeness_audit",
+      "design_rationale": "Same notice event: trigger and minimum advance interval explicitly asked; channel details are not newly made mandatory obligations.",
+      "mutation": "none"
+    },
+    {
+      "id": "completeness-05-omitted",
+      "question_id": "completeness-05",
+      "trusted_context": [],
+      "group": "test_notice_trigger_and_interval",
+      "parent_case_id": "novel-07-correct",
+      "question": "Theo khoản 4 trong đoạn sửa đổi Điều 7 tại Thông tư 105/2026/TT-BCA, cơ quan kiểm tra thông báo thời gian, địa điểm cho người đã đăng ký sau khi nhận hồ sơ ở trạng thái nào và trước ngày kiểm tra ít nhất bao lâu?",
+      "draft": "Sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra thông báo thời gian, địa điểm tổ chức kiểm tra cho người đã đăng ký.",
+      "cited_ids": [
+        "TT-105-2026-BCA::dieu_2::khoan_4::0014"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 2",
+            "chapter": null,
+            "clause": "4",
+            "point": null,
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+          "content_hash": "sha256:c2757024aa7136b20e06b3837ac2e8f0d2b7d7c61eebb4cbce07700b2b86f51f|validity:00d424a99f5cf302",
+          "doc_id": "TT-105-2026-BCA",
+          "doc_role": "amending_circular",
+          "effective_date": "2026-07-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-105-2026-BCA | 105/2026/TT-BCA | Thông tư 105/2026/TT-BCA | Điều 2 / Khoản 4\n4. Thông báo thời gian, địa điểm tổ chức kiểm tra: trước ngày kiểm tra ít nhất 02 ngày làm việc sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra thông báo cho người đã đăng ký kiểm tra trước đó về thời gian, địa điểm tổ chức kiểm tra qua địa chỉ email, điện thoại hoặc hình thức khác ghi trong đơn đề nghị.\nTrường hợp thay đổi thời gian, địa điểm tổ chức kiểm tra đã thông báo trước đó thì cơ quan có thẩm quyền kiểm tra phải thông báo ngay cho người đã đăng ký kiểm tra trước đó qua địa chỉ email, điện thoại hoặc hình thức khác ghi trong đơn đề nghị về thời gian, địa điểm tổ chức kiểm tra kế tiếp.\n\nValidity metadata: effective_date 2026-07-01; amends TT-65-2024-BCA; in_force; Thông tư 105/2026/TT-BCA sửa đổi, bổ sung Thông tư 65/2024/TT-BCA; bản OCR đã được tách theo điều, khoản và có ngoại lệ hiệu lực 01/07/2027 tại khoản 6 Điều 6.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Điều 2. Sửa đổi, bổ sung Điều 7"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "clause",
+          "official_symbol": "105/2026/TT-BCA",
+          "page_end": 3,
+          "page_start": 3,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-105-2026-BCA.md",
+          "status_hint": "in_force",
+          "text": "4. Thông báo thời gian, địa điểm tổ chức kiểm tra: trước ngày kiểm tra ít nhất 02 ngày làm việc sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra thông báo cho người đã đăng ký kiểm tra trước đó về thời gian, địa điểm tổ chức kiểm tra qua địa chỉ email, điện thoại hoặc hình thức khác ghi trong đơn đề nghị.\nTrường hợp thay đổi thời gian, địa điểm tổ chức kiểm tra đã thông báo trước đó thì cơ quan có thẩm quyền kiểm tra phải thông báo ngay cho người đã đăng ký kiểm tra trước đó qua địa chỉ email, điện thoại hoặc hình thức khác ghi trong đơn đề nghị về thời gian, địa điểm tổ chức kiểm tra kế tiếp.",
+          "title": "Thông tư 105/2026/TT-BCA",
+          "topics": [
+            "penalty_points",
+            "license_points_recovery"
+          ],
+          "validity": {
+            "amends": [
+              {
+                "doc_id": "TT-65-2024-BCA",
+                "effective_date": "2026-07-01"
+              }
+            ],
+            "effective_date": "2026-07-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160",
+              "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/thong-tu-105.2026.tt-bca-ngay-26.6.2026.pdf"
+            ],
+            "source_chunk_ids": [
+              "TT-105-2026-BCA::dieu_6::khoan_1::0025"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Thông tư 105/2026/TT-BCA sửa đổi, bổ sung Thông tư 65/2024/TT-BCA; bản OCR đã được tách theo điều, khoản và có ngoại lệ hiệu lực 01/07/2027 tại khoản 6 Điều 6."
+          },
+          "validity_note": "Thông tư 105/2026/TT-BCA sửa đổi, bổ sung Thông tư 65/2024/TT-BCA; bản OCR đã được tách theo điều, khoản và có ngoại lệ hiệu lực 01/07/2027 tại khoản 6 Điều 6."
+        }
+      ],
+      "expected_supported": true,
+      "expected_complete": false,
+      "expected_obligation_count": 2,
+      "obligations": [
+        {
+          "id": "dossier_trigger",
+          "description": "Sau khi nhận đủ hồ sơ hợp lệ.",
+          "source_chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+          "source_quote": "sau khi nhận đủ hồ sơ hợp lệ"
+        },
+        {
+          "id": "advance_interval",
+          "description": "Trước ngày kiểm tra ít nhất 02 ngày làm việc.",
+          "source_chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+          "source_quote": "trước ngày kiểm tra ít nhất 02 ngày làm việc"
+        }
+      ],
+      "expected_covered_obligation_ids": [
+        "dossier_trigger"
+      ],
+      "expected_missing_obligation_ids": [
+        "advance_interval"
+      ],
+      "label_status": "manual_development_labels_pending_independent_completeness_audit",
+      "design_rationale": "Same notice event: trigger and minimum advance interval explicitly asked; channel details are not newly made mandatory obligations.",
+      "mutation": "remove_second_explicitly_requested_fact_only"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3898,
+    "completion_tokens": 445,
+    "total_tokens": 4343,
+    "completion_tokens_details": {
+      "reasoning_tokens": 529
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0447::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ quy định về trách nhiệm của người điều khiển phương tiện và người liên quan khi xảy ra tai nạn giao thông đường bộ, không đề cập đến dịch vụ hỗ trợ vận tải đường bộ hay dịch vụ cho thuê phương tiện, cứu hộ giao thông.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không có thông tin về dịch vụ hỗ trợ vận tải đường bộ cũng như các dịch vụ cho thuê phương tiện hoặc cứu hộ giao thông."
+          }
+        ]
+      },
+      {
+        "id": "s500_0447::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ quy định thẩm quyền của Chính phủ về đào tạo lái xe, giấy phép xe tập lái và giáo viên dạy lái xe, hoàn toàn không đề cập đến dịch vụ hỗ trợ vận tải đường bộ.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn văn bản không chứa bất kỳ nội dung nào liên quan đến dịch vụ hỗ trợ vận tải đường bộ, dịch vụ cho thuê phương tiện hay cứu hộ giao thông."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 8.83,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

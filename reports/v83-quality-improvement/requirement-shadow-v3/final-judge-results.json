@@ -1,0 +1,138 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat1",
+      "prompt_sha256": "8829150cb5e3f2b3302ec5c8557672a743dd4bfafb288b51dacf02a4c0659e13",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê"
+          },
+          {
+            "requirement_id": "r2",
+            "status": "covered",
+            "draft_quote": "phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê"
+          },
+          {
+            "requirement_id": "r3",
+            "status": "covered",
+            "draft_quote": "Đối với người lái xe (khách thuê) tham gia giao thông đường bộ: Phải đủ tuổi, sức khỏe theo quy định của pháp luật"
+          },
+          {
+            "requirement_id": "r4",
+            "status": "covered",
+            "draft_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp"
+          },
+          {
+            "requirement_id": "r5",
+            "status": "covered",
+            "draft_quote": "đồng thời khi tham gia giao thông phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2756.121,
+      "usage": {
+        "input_tokens": 1596,
+        "output_tokens": 226,
+        "thought_tokens": 0,
+        "total_tokens": 2175,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat2",
+      "prompt_sha256": "12e2bead894d5ed3577ce5312396e4b984146b9af0cbc9805355e02a7a56ed6f",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê."
+          },
+          {
+            "requirement_id": "r2",
+            "status": "covered",
+            "draft_quote": "Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê."
+          },
+          {
+            "requirement_id": "r3",
+            "status": "covered",
+            "draft_quote": "Đối với người thuê (người lái xe tham gia giao thông đường bộ):\n  + Phải đủ tuổi, sức khỏe theo quy định của pháp luật;"
+          },
+          {
+            "requirement_id": "r4",
+            "status": "covered",
+            "draft_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp"
+          },
+          {
+            "requirement_id": "r5",
+            "status": "covered",
+            "draft_quote": "Khi tham gia giao thông đường bộ, người lái xe phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2720.494,
+      "usage": {
+        "input_tokens": 1595,
+        "output_tokens": 235,
+        "thought_tokens": 0,
+        "total_tokens": 2229,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat3",
+      "prompt_sha256": "94a0fe550f730c491f20fc5595504a7afcf28e897ea2be11885884a3e240630d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Đơn vị kinh doanh chỉ được cho thuê phương tiện khi người thuê có GPLX đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê"
+          },
+          {
+            "requirement_id": "r2",
+            "status": "covered",
+            "draft_quote": "phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô GPLX của người thuê."
+          },
+          {
+            "requirement_id": "r3",
+            "status": "covered",
+            "draft_quote": "điều kiện đủ tuổi, sức khỏe theo quy định"
+          },
+          {
+            "requirement_id": "r4",
+            "status": "covered",
+            "draft_quote": "Người lái xe phải có GPLX đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp"
+          },
+          {
+            "requirement_id": "r5",
+            "status": "covered",
+            "draft_quote": "phải mang theo GPLX phù hợp với loại xe đang điều khiển khi tham gia giao thông."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2755.461,
+      "usage": {
+        "input_tokens": 1557,
+        "output_tokens": 207,
+        "thought_tokens": 0,
+        "total_tokens": 2273,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

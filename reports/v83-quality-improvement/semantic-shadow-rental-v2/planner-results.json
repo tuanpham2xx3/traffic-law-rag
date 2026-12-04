@@ -1,0 +1,39 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility",
+      "prompt_sha256": "71fd122277c4608afc6891eae28cc03173c7ca602d7c24f5f6fee4b6e94349f8",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "id": "a1",
+            "source_span": "doanh nghiệp giao ô tô tự lái cho khách, điều kiện GPLX nào vừa ràng buộc bên cho thuê",
+            "role": "doanh nghiệp cho thuê ô tô tự lái",
+            "query": "Doanh nghiệp cho thuê ô tô tự lái có trách nhiệm và điều kiện gì về giấy phép lái xe của khách hàng khi giao xe?"
+          },
+          {
+            "id": "a2",
+            "source_span": "bảo đảm khách đủ điều kiện lái xe tham gia giao thông",
+            "role": "người thuê xe tự lái",
+            "query": "Người thuê ô tô tự lái phải đáp ứng điều kiện gì về giấy phép lái xe để đủ điều kiện điều khiển phương tiện tham gia giao thông?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2698.71,
+      "usage": {
+        "input_tokens": 234,
+        "output_tokens": 144,
+        "thought_tokens": 0,
+        "total_tokens": 1193,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

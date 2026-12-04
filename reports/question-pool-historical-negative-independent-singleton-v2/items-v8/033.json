@@ -1,0 +1,46 @@
+{
+  "id": "s500_0468::historical-rejudge::0",
+  "packet_sha256": "37a909c2306ef1b51a8b9abc1ea9e3ad79bee293d9c54c7c9762e20081469279",
+  "fact_revision_sha256": "de6441b0084341616bb370e1197f0f3d2e16f775c5f31db44f9072cb989b2004",
+  "reviewer": "9router/ag/claude-sonnet-4-6",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v6\\raw\\api-458-18832def45166f0e.request.json": "e876dc1e30b196f83ac281ac8c653b3be8986e3812e7eb9e0a5bf9b9ea772549",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v6\\raw\\api-458-18832def45166f0e.json": "25b3bfab32eb0badda66f2c0f7e7d163a32b4c98a20d93e2a4b96c28d936fd54",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v6\\raw\\api-458-18832def45166f0e.wire.json": "f277c853e9f5abd4b0e3c26d84381b76658b71515354891d103bbc8389ffcff3"
+  },
+  "valid": false,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 2878,
+    "completion_tokens": 226,
+    "total_tokens": 3104
+  },
+  "error": "AssertionError:none_consistency",
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0468::historical-rejudge::0",
+        "support": "partial",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": true,
+        "evidence_quotes": [],
+        "reason": "The candidate passage only establishes that the direct commander of traffic police at the scene has authority to mobilize civilian means, equipment and persons in urgent cases. It does not mention the obligation to return assets after the urgent situation ends, nor does it mention which unit bears responsibility for compensation if mobilized assets are damaged. Both required facts are absent from this passage.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The passage grants mobilization authority to the direct commander but says nothing about the obligation to return civilian assets after the urgent situation ends."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "The passage contains no mention of compensation responsibility for damaged mobilized assets or which unit bears that responsibility."
+          }
+        ]
+      }
+    ]
+  }
+}

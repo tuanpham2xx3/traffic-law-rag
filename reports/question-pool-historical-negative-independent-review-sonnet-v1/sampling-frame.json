@@ -1,0 +1,242 @@
+{
+  "revision": "historical-negative-sonnet-audit-v1",
+  "seed": "2026-10-30-historical-negative-sonnet-audit-v1",
+  "inputs": {
+    "reports\\question-pool-historical-negative-jobs-v1\\jobs.jsonl": "ec4f4e716322159b1d76746605d433ecd343a3ad2558e63c5fea62a5e2854d99",
+    "reports\\question-pool-historical-negative-review-resume-v1\\results.json": "e4cc2fc138d58659973502aec00185b68c117deaac5f1c0ecf6ff739991e4cd5",
+    "reports\\question-pool-historical-negative-review-resume-v1\\packets.json": "93f4e9fc7585a81dde0d12b6ad540dffe4414c9ffca43e0e981461799b86dbfc"
+  },
+  "population": {
+    "jobs": 266,
+    "negative": 254,
+    "partial": 5,
+    "unlabeled": 7,
+    "queries": 115
+  },
+  "selection": {
+    "negative_sample": 30,
+    "sampling_design": "10 Gemini-3-Flash + 20 Gemini-3.8-Flash-High negatives; within each model stratified into lexical query+fact to candidate-passage overlap tertiles; deterministic query/family-diverse selection. Four deficit-query negative candidates are mandatory and included in the 30.",
+    "hard_cases": "All partial and unlabeled rows are included; all rows for four deficit queries are included.",
+    "overlap_metric": "Jaccard of ASCII-folded alphanumeric tokens from query + required facts against candidate passage; used only to stratify review sample, not semantic label.",
+    "seed": "2026-10-30-historical-negative-sonnet-audit-v1",
+    "strata": {
+      "9router/ag/gemini-3-flash": {
+        "population_negative": 82,
+        "target": 10,
+        "tertile_cut_indices": [
+          27,
+          54
+        ],
+        "overlap_tertile_population": {
+          "low": 27,
+          "medium": 27,
+          "high": 28
+        },
+        "selected_by_overlap_tertile": {
+          "medium": 3,
+          "high": 4,
+          "low": 3
+        },
+        "quota_by_overlap_tertile": {
+          "low": 3,
+          "medium": 3,
+          "high": 4
+        },
+        "deficit_query_negative_mandatory": [
+          "s500_0011::historical-rejudge::0",
+          "s500_0046::historical-rejudge::3",
+          "s500_0077::historical-rejudge::1"
+        ]
+      },
+      "9router/ag/gemini-3.8-flash-high": {
+        "population_negative": 172,
+        "target": 20,
+        "tertile_cut_indices": [
+          57,
+          114
+        ],
+        "overlap_tertile_population": {
+          "low": 57,
+          "medium": 57,
+          "high": 58
+        },
+        "selected_by_overlap_tertile": {
+          "high": 6,
+          "low": 7,
+          "medium": 7
+        },
+        "quota_by_overlap_tertile": {
+          "low": 7,
+          "medium": 7,
+          "high": 6
+        },
+        "deficit_query_negative_mandatory": [
+          "s500_0405::historical-rejudge::1"
+        ]
+      }
+    }
+  },
+  "mandatory_nonnegative": [
+    {
+      "id": "s500_0011::historical-rejudge::1",
+      "query_id": "s500_0011",
+      "prior_label": "partial"
+    },
+    {
+      "id": "s500_0046::historical-rejudge::0",
+      "query_id": "s500_0046",
+      "prior_label": "unlabeled"
+    },
+    {
+      "id": "s500_0046::historical-rejudge::1",
+      "query_id": "s500_0046",
+      "prior_label": "unlabeled"
+    },
+    {
+      "id": "s500_0046::historical-rejudge::2",
+      "query_id": "s500_0046",
+      "prior_label": "unlabeled"
+    },
+    {
+      "id": "s500_0054::historical-rejudge::3",
+      "query_id": "s500_0054",
+      "prior_label": "partial"
+    },
+    {
+      "id": "s500_0077::historical-rejudge::0",
+      "query_id": "s500_0077",
+      "prior_label": "partial"
+    },
+    {
+      "id": "s500_0253::historical-rejudge::0",
+      "query_id": "s500_0253",
+      "prior_label": "unlabeled"
+    },
+    {
+      "id": "s500_0405::historical-rejudge::0",
+      "query_id": "s500_0405",
+      "prior_label": "partial"
+    },
+    {
+      "id": "s500_0437::historical-rejudge::0",
+      "query_id": "s500_0437",
+      "prior_label": "unlabeled"
+    },
+    {
+      "id": "s500_0468::historical-rejudge::0",
+      "query_id": "s500_0468",
+      "prior_label": "partial"
+    },
+    {
+      "id": "s500_0492::historical-rejudge::0",
+      "query_id": "s500_0492",
+      "prior_label": "unlabeled"
+    },
+    {
+      "id": "s500_0492::historical-rejudge::1",
+      "query_id": "s500_0492",
+      "prior_label": "unlabeled"
+    }
+  ],
+  "mandatory_deficit_packets": [
+    {
+      "id": "s500_0011::historical-rejudge::0",
+      "query_id": "s500_0011",
+      "prior_label": "negative"
+    },
+    {
+      "id": "s500_0011::historical-rejudge::1",
+      "query_id": "s500_0011",
+      "prior_label": "partial"
+    },
+    {
+      "id": "s500_0046::historical-rejudge::0",
+      "query_id": "s500_0046",
+      "prior_label": "unlabeled"
+    },
+    {
+      "id": "s500_0046::historical-rejudge::1",
+      "query_id": "s500_0046",
+      "prior_label": "unlabeled"
+    },
+    {
+      "id": "s500_0046::historical-rejudge::2",
+      "query_id": "s500_0046",
+      "prior_label": "unlabeled"
+    },
+    {
+      "id": "s500_0046::historical-rejudge::3",
+      "query_id": "s500_0046",
+      "prior_label": "negative"
+    },
+    {
+      "id": "s500_0077::historical-rejudge::0",
+      "query_id": "s500_0077",
+      "prior_label": "partial"
+    },
+    {
+      "id": "s500_0077::historical-rejudge::1",
+      "query_id": "s500_0077",
+      "prior_label": "negative"
+    },
+    {
+      "id": "s500_0405::historical-rejudge::0",
+      "query_id": "s500_0405",
+      "prior_label": "partial"
+    },
+    {
+      "id": "s500_0405::historical-rejudge::1",
+      "query_id": "s500_0405",
+      "prior_label": "negative"
+    }
+  ],
+  "selected_count": 42,
+  "selected_negative_count": 30,
+  "selected_nonnegative_count": 12,
+  "selected_ids": [
+    "amendment-question-002::historical-rejudge::1",
+    "amendment-question-003::historical-rejudge::1",
+    "amendment-question-005::historical-rejudge::1",
+    "amendment-question-009::historical-rejudge::1",
+    "amendment-question-011::historical-rejudge::0",
+    "amendment-question-012::historical-rejudge::0",
+    "amendment-wave-008::historical-rejudge::1",
+    "amendment-wave-009::historical-rejudge::0",
+    "amendment-wave-024::historical-rejudge::0",
+    "authoring-v3-03::historical-rejudge::0",
+    "authoring-v3-04::historical-rejudge::1",
+    "authoring-v3-08::historical-rejudge::0",
+    "authoring-v3-12::historical-rejudge::0",
+    "authoring-wave-07::historical-rejudge::1",
+    "authoring-wave-08::historical-rejudge::1",
+    "coverage_7693d9d003e094a7::historical-rejudge::0",
+    "coverage_e5011d79e583e973::historical-rejudge::0",
+    "s500_0005::historical-rejudge::0",
+    "s500_0011::historical-rejudge::0",
+    "s500_0011::historical-rejudge::1",
+    "s500_0046::historical-rejudge::0",
+    "s500_0046::historical-rejudge::1",
+    "s500_0046::historical-rejudge::2",
+    "s500_0046::historical-rejudge::3",
+    "s500_0054::historical-rejudge::3",
+    "s500_0077::historical-rejudge::0",
+    "s500_0077::historical-rejudge::1",
+    "s500_0081::historical-rejudge::1",
+    "s500_0090::historical-rejudge::0",
+    "s500_0110::historical-rejudge::0",
+    "s500_0205::historical-rejudge::1",
+    "s500_0253::historical-rejudge::0",
+    "s500_0303::historical-rejudge::0",
+    "s500_0318::historical-rejudge::1",
+    "s500_0405::historical-rejudge::0",
+    "s500_0405::historical-rejudge::1",
+    "s500_0437::historical-rejudge::0",
+    "s500_0468::historical-rejudge::0",
+    "s500_0468::historical-rejudge::2",
+    "s500_0492::historical-rejudge::0",
+    "s500_0492::historical-rejudge::1",
+    "wave-b-11::historical-rejudge::1"
+  ],
+  "independent_judge_model": "ag/claude-sonnet-4-6",
+  "train_admitted": false
+}

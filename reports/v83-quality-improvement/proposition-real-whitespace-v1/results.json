@@ -1,0 +1,66 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_002_mortgaged_vehicle_registration_copy:per_aspect",
+      "prompt_sha256": "2dca2328444db8973d29ff988ec012e432d2eeaeb32c3edbadea59efa02749a2",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "source_quote": "Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;"
+              }
+            ],
+            "reason": "Nội dung được hỗ trợ đầy đủ bởi quy định cho phép mang bản sao Chứng nhận đăng ký xe trong trường hợp xe đang thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài."
+          },
+          {
+            "id": "p2",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Khoảng trắng định dạng, không chứa nội dung pháp lý."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "source_quote": "bản sao Chứng nhận đăng ký xe có chứng thực"
+              }
+            ],
+            "reason": "Nội dung được hỗ trợ đầy đủ bởi quy định bản sao Chứng nhận đăng ký xe phải có chứng thực."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "source_quote": "kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực"
+              }
+            ],
+            "reason": "Nội dung được hỗ trợ đầy đủ bởi quy định phải mang kèm bản gốc giấy tờ xác nhận còn hiệu lực của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3722.314,
+      "usage": {
+        "input_tokens": 1171,
+        "output_tokens": 549,
+        "thought_tokens": 0,
+        "total_tokens": 2443,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

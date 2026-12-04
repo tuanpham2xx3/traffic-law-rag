@@ -1,0 +1,62 @@
+{
+  "id": "s500_0046::historical-rejudge::1",
+  "packet_sha256": "d8c76f8e611026cb82a246a4403bd651a71f435ff2153987f638cf24cf9eaee4",
+  "fact_revision_sha256": "05962d5dd225e8ee51003dc00ec023fb54e53557617877ec6bf4b00513958d69",
+  "reviewer": "9router/ag/claude-sonnet-4-6",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-436-8ebb92ee541e2d0c.request.json": "744fa01a3320076ef407094e685db902cb164182cf80bcc104a81604079975ab",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-436-8ebb92ee541e2d0c.json": "e1fb1ada7cf4b935b9d4ec02fd8bb58eec44f8abb99f73256e9f57d101a7e314",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-436-8ebb92ee541e2d0c.wire.json": "537418b284ff4df463c7e1cbf282d87168388c49620c53c9ca4d69df79696b7f"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 2861,
+    "completion_tokens": 291,
+    "total_tokens": 3152
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0046::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage lists item (c) about tạm giữ phương tiện, đồ vật, tài liệu, giấy phép, chứng chỉ hành nghề, but does not mention truy tìm phương tiện hoặc người điều khiển phương tiện gây tai nạn. The required fact specifically concerns the activity of 'truy tìm' (tracking/searching for) vehicles and drivers who caused the accident, which is absent from this passage excerpt.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The passage only covers item (c) regarding temporary seizure of vehicles, objects, documents, licenses, and professional certificates. It does not contain any mention of 'truy tìm phương tiện, người điều khiển phương tiện tham gia giao thông đường bộ gây tai nạn' as required by the fact."
+          }
+        ]
+      }
+    ]
+  },
+  "verdict": {
+    "id": "s500_0046::historical-rejudge::1",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "The candidate passage lists item (c) about tạm giữ phương tiện, đồ vật, tài liệu, giấy phép, chứng chỉ hành nghề, but does not mention truy tìm phương tiện hoặc người điều khiển phương tiện gây tai nạn. The required fact specifically concerns the activity of 'truy tìm' (tracking/searching for) vehicles and drivers who caused the accident, which is absent from this passage excerpt.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "The passage only covers item (c) regarding temporary seizure of vehicles, objects, documents, licenses, and professional certificates. It does not contain any mention of 'truy tìm phương tiện, người điều khiển phương tiện tham gia giao thông đường bộ gây tai nạn' as required by the fact."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  },
+  "actual_model": "claude-sonnet-4-6"
+}

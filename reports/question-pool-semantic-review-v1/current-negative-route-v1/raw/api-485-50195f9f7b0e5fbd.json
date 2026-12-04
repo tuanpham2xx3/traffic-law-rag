@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4071,
+    "completion_tokens": 486,
+    "total_tokens": 4557,
+    "completion_tokens_details": {
+      "reasoning_tokens": 659
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "amendment-wave-004::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về thời hạn 02 ngày làm việc để cấp lại chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ, hoàn toàn không đề cập đến thời hạn 10 ngày rà soát học viên khi quyết định thu hồi giấy phép đào tạo lái xe có hiệu lực.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Nội dung đoạn trích chỉ nói về việc cấp lại chứng chỉ trong thời hạn 02 ngày làm việc, không có thông tin về thời hạn 10 ngày kể từ ngày quyết định thu hồi giấy phép đào tạo lái xe có hiệu lực."
+          }
+        ]
+      },
+      {
+        "id": "amendment-wave-004::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về thời hạn gia hạn thời gian lưu hành phương tiện theo Hiệp định GMS, không liên quan đến thời hạn rà soát học viên sau khi thu hồi giấy phép đào tạo lái xe.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn văn bản đề cập đến thủ tục gia hạn lưu hành phương tiện trong 01 ngày làm việc, hoàn toàn không chứa sự kiện hay thông tin về thời hạn 10 ngày thu hồi giấy phép đào tạo lái xe."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 11.77,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

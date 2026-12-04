@@ -1,0 +1,45 @@
+{
+  "schema": "all33-relation-quarantine-audit-manifest-v1",
+  "files": [
+    {
+      "path": "conservative-quarantine-proposal.json",
+      "sha256": "ff4c4ec2b371d71cd801f9c81b0084786a577779442173a48e7a3cd7cc0ab877",
+      "size_bytes": 12548
+    },
+    {
+      "path": "relation-audit.jsonl",
+      "sha256": "91d6a485123dbdf3ac5781536668fc8128d732127cf6b78bfc3709624a6a1696",
+      "size_bytes": 200152
+    },
+    {
+      "path": "REPORT.md",
+      "sha256": "c53e044f383ab4d69323ea09c24b5d2fe17b2f059b07a1344c441062d16c9fae",
+      "size_bytes": 2383
+    },
+    {
+      "path": "summary.json",
+      "sha256": "fff1894c9a37faabfbc2cc96392bb0098bc3e8534465a60c38a0094eb49e4377",
+      "size_bytes": 1749
+    }
+  ],
+  "inputs": [
+    {
+      "path": "reports/all33-coverage-v2-r5/03-components/unresolved-relations.jsonl",
+      "sha256": "1f275b724ebc2af48cd7e6750df7e2e8c9c4c64b89eef64a16ddaa6eaa9ff04b"
+    },
+    {
+      "path": "reports/all33-coverage-v2-r5/03-components/components.jsonl",
+      "sha256": "569027cebe691d62eafef8929ba2c4f4f1e12826afcddf467f909ae1d5f6d342"
+    },
+    {
+      "path": "reports/all33-coverage-v2-r5/03-components/unit-membership.jsonl",
+      "sha256": "a1980cc3530e2e3f6664dfd0843a95c5911d7d020be05de80654d00e129161f7"
+    },
+    {
+      "path": "reports/all33-coverage-v2-r5/03-components/manifest.json",
+      "sha256": "98dd92a62ad721d1d4afd3346ad3e1156ae2e8bc922b80504b119868aac69cc8"
+    }
+  ],
+  "authoring_authorized": false,
+  "train_admitted": false
+}

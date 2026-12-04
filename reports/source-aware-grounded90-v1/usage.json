@@ -1,0 +1,45 @@
+{
+  "not_pipeline_latency": true,
+  "not_money_or_quota_estimate": true,
+  "attempts": 179,
+  "runs": [
+    {
+      "path": "reports\\source-aware-grounded90-v1\\generation-results.json",
+      "sha256": "b5b736da9a1039b76671b5fcf8857f6d5235c28533fe862e065359a9071ab447",
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "attempts": 90,
+      "ok": 90,
+      "usage_missing": 0,
+      "usage": {
+        "input_tokens": 441078,
+        "output_tokens": 24743,
+        "thought_tokens": 0,
+        "total_tokens": 511328,
+        "cached_tokens": 0
+      },
+      "reported_total_minus_input_output_thought": 45507,
+      "single_call_p50_ms": 2978.258,
+      "single_call_p95_ms": 4988.949
+    },
+    {
+      "path": "reports\\source-aware-grounded90-v1\\support-results.json",
+      "sha256": "0af50ea505f6401ba481532239920c1ef40f4b32076bbd1a21f7db968b14314a",
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "attempts": 89,
+      "ok": 89,
+      "usage_missing": 0,
+      "usage": {
+        "input_tokens": 442270,
+        "output_tokens": 32916,
+        "thought_tokens": 0,
+        "total_tokens": 523642,
+        "cached_tokens": 0
+      },
+      "reported_total_minus_input_output_thought": 48456,
+      "single_call_p50_ms": 3248.968,
+      "single_call_p95_ms": 6357.596
+    }
+  ]
+}

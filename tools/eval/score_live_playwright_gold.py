@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import copy
+import hashlib
 import json
 import math
 import re
@@ -14,6 +16,44 @@ from export_live_gold_playwright_cases import ALLOWED_SOURCES, PINNED
 
 
 TERMINAL = {"completed", "refused", "failed", "expired", "cancelled", "rejected"}
+
+
+def apply_citation_corrections(cases: list[dict], manifest: dict) -> list[dict]:
+    """Explicit advisory rescore only; never mutate approved files or answers."""
+    corrected = copy.deepcopy(cases)
+    indexed = {case['id']: case for case in corrected}
+    seen = set()
+    for correction in manifest['corrections']:
+        case_id = correction['case_id']
+        if case_id in seen or case_id not in indexed:
+            raise ValueError('Duplicate or unknown correction case')
+        seen.add(case_id)
+        case = indexed[case_id]
+        replacements = correction['citation_replacements']
+        if not replacements or not set(replacements).issubset(set(case.get('expected_citations') or [])):
+            raise ValueError('Correction must name exact existing expected citations')
+        for field in ('relevant_chunk_ids', 'expected_citations'):
+            case[field] = [replacements.get(value, value) for value in case.get(field, [])]
+        for fact in case.get('required_facts', []):
+            fact['supported_by'] = [replacements.get(value, value) for value in fact.get('supported_by', [])]
+    return corrected
+
+
+def _terminal_status(live: dict) -> bool:
+    """A clarification is terminal for polling only when it carries a question.
+
+    The API intentionally pauses a conversation at ``clarification_pending``.
+    Treating every such row as a non-terminal timeout inflated hard failures and
+    hid the real planner quality signal.  An empty clarification remains a hard
+    product error.
+    """
+    status = str(live.get("status") or "")
+    if status in TERMINAL:
+        return True
+    if status == "clarification_pending":
+        answer = str(live.get("answer") or "").strip()
+        return bool(answer) and bool(live.get("clarificationReturned"))
+    return False
 
 
 def _legal_unit_id(citation_id: str) -> str:
@@ -55,14 +95,35 @@ def _percentile(values: list[float], percentile: float) -> float:
     return ordered[rank]
 
 
-def score(results_path: Path, output_dir: Path) -> dict:
-    gold = {case["id"]: case for case in load_cases(ALLOWED_SOURCES) if case["id"] in PINNED}
+def score(
+    results_path: Path,
+    output_dir: Path,
+    *,
+    all_approved: bool = False,
+    case_ids: set[str] | None = None,
+    correction_manifest: Path | None = None,
+) -> dict:
+    loaded = load_cases(ALLOWED_SOURCES)
+    correction = None
+    if correction_manifest is not None:
+        correction_bytes = correction_manifest.read_bytes()
+        correction = json.loads(correction_bytes)
+        loaded = apply_citation_corrections(loaded, correction)
+    approved = {case["id"]: case for case in loaded}
+    if case_ids is not None:
+        unknown = sorted(case_ids - approved.keys())
+        if unknown:
+            raise ValueError(f"unknown Gold case ids: {', '.join(unknown)}")
+        selected_ids = [case_id for case_id in approved if case_id in case_ids]
+    else:
+        selected_ids = list(approved) if all_approved else list(PINNED)
+    gold = {case_id: approved[case_id] for case_id in selected_ids}
     rows = [json.loads(line) for line in results_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     by_id = {row.get("caseId"): row for row in rows}
     scored = []
     failures = []
 
-    for case_id in PINNED:
+    for case_id in selected_ids:
         live = by_id.get(case_id, {})
         status = str(live.get("status") or "")
         answer = str(live.get("answer") or "")
@@ -71,7 +132,7 @@ def score(results_path: Path, output_dir: Path) -> dict:
         # Gold was approved against an earlier chunk build.  Score citations by
         # stable legal-unit identity, not the build-local sequence suffix.
         metrics["citation_recall"], metrics["citation_precision"] = _citation_metrics(gold[case_id], citations)
-        terminal = status in TERMINAL
+        terminal = _terminal_status(live)
         blank_success = status == "completed" and not answer.strip()
         unresolved = list(live.get("unresolvedCitationIds") or [])
         outside_pack = list(live.get("outsideEvidencePackCitationIds") or [])
@@ -108,7 +169,7 @@ def score(results_path: Path, output_dir: Path) -> dict:
     success = sum(
         row.get("status") == ("completed" if gold[row["case_id"]]["answerable"] else "refused")
         for row in scored
-    ) / len(PINNED)
+    ) / len(selected_ids)
     latencies = [float(row.get("terminalMs") or 0) for row in scored if row.get("terminalMs") is not None]
     hard_failure_count = sum(len(row["hardFailures"]) for row in scored)
     soft_misses = []
@@ -133,13 +194,19 @@ def score(results_path: Path, output_dir: Path) -> dict:
         "citationRecall": citation_recall,
         "citationPrecision": citation_precision,
         "refusalCorrect": refusal_ok,
-        "refusalTotal": 3,
+        "refusalTotal": sum(not gold[case_id]["answerable"] for case_id in selected_ids),
         "successfulAnswerOrRefusalRate": success,
         "latencyP50Ms": _percentile(latencies, 0.50),
         "latencyP95Ms": p95,
         "hardFailureCount": hard_failure_count,
         "softMisses": soft_misses,
     }
+    if correction is not None:
+        summary['advisoryGoldCorrection'] = {
+            'version': correction['version'], 'status': correction['status'],
+            'manifest_sha256': hashlib.sha256(correction_bytes).hexdigest(),
+            'not_release_acceptance': True,
+        }
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "gold-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output_dir / "gold-scored.jsonl").write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in scored), encoding="utf-8")
@@ -151,8 +218,29 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument('--correction-manifest', type=Path, help='Explicit advisory versioned rescore; original Gold is unchanged')
+    parser.add_argument(
+        "--all-approved",
+        action="store_true",
+        help="score all 90 approved dev/validation cases instead of the pinned 15-case sample",
+    )
+    parser.add_argument(
+        "--case-ids",
+        help="comma-separated Gold ids; score only the selected subset (useful for focused smoke runs)",
+    )
     args = parser.parse_args()
-    summary = score(args.results, args.output_dir)
+    selected_case_ids = (
+        {item.strip() for item in args.case_ids.split(",") if item.strip()}
+        if args.case_ids
+        else None
+    )
+    summary = score(
+        args.results,
+        args.output_dir,
+        all_approved=args.all_approved,
+        case_ids=selected_case_ids,
+        correction_manifest=args.correction_manifest,
+    )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0 if summary["decision"] != "FAIL" else 1
 

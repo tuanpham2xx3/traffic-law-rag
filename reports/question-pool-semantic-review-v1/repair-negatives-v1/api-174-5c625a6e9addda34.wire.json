@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-Ig_kauySOfmL694Prp-eyQ8",
+  "object": "chat.completion",
+  "created": 1793330979,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"coverage_309dd7981b2d544d::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses rules for candidates vắng, trượt sát hạch, unrelated to training program authorities.\"\n    },\n    {\n      \"id\": \"coverage_309dd7981b2d544d::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses intelligent traffic management systems, unrelated to driver training authorities.\"\n    },\n    {\n      \"id\": \"authoring-v3-02::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses the mobilization of civil persons and vehicles by traffic police, unrelated to allowances for local officers.\"\n    },\n    {\n      \"id\": \"authoring-v3-02::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses storage of driving test surveillance data, unrelated to local traffic safety allowances.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4327,
+    "completion_tokens": 381,
+    "total_tokens": 4708
+  }
+}

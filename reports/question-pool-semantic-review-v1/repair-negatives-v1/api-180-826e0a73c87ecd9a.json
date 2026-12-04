@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4410,
+    "completion_tokens": 392,
+    "total_tokens": 4802
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0199::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage is about vehicle traffic license application procedures, which is unrelated to the responsibilities of traffic police regarding road safety hazards."
+      },
+      {
+        "id": "s500_0199::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses maximum and specific prices for motor vehicle inspection services, which is unrelated to traffic police responsibilities."
+      },
+      {
+        "id": "s500_0210::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage concerns cargo loading dimensions on motor vehicles, which is unrelated to the revocation or return of motor vehicle inspection facility certificates."
+      },
+      {
+        "id": "s500_0210::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage outlines general principles of road traffic safety, which does not contain provisions about returning revoked inspection facility certificates."
+      }
+    ]
+  },
+  "seconds": 2.31
+}

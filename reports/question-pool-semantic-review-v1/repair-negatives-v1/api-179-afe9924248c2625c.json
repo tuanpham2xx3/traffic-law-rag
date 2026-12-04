@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4580,
+    "completion_tokens": 414,
+    "total_tokens": 4994
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0189::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản đề cập đến chiều dài xếp hàng hóa cho phép trên phương tiện, không liên quan đến chi phí kiểm định ngoài cơ sở đăng kiểm."
+      },
+      {
+        "id": "s500_0189::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản quy định về nội dung điều tra, giải quyết tai nạn giao thông đường bộ, không liên quan đến chi phí kiểm định xe ngoài cơ sở."
+      },
+      {
+        "id": "s500_0198::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản quy định về dịch vụ hỗ trợ vận tải đường bộ, không nêu các loại giấy chứng nhận kiểm định."
+      },
+      {
+        "id": "s500_0198::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản quy định về thủ tục cấp giấy phép lưu hành xe, không đề cập đến các loại giấy chứng nhận kiểm định."
+      }
+    ]
+  },
+  "seconds": 2.28
+}

@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5450,
+    "completion_tokens": 938,
+    "total_tokens": 6388,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2125
+    }
+  },
+  "response": {
+    "id": "job_a4d41f593ceb3502",
+    "source_hash": "cbd3a1efc6366e14ffe07907f4ab696135141807e4833be1b1a6d3e9671ca335",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Cùng thời điểm lập dự toán ngân sách nhà nước hằng năm, căn cứ vào tiến độ thực hiện và nhu cầu kinh phí, Bộ Công an xây dựng dự toán tương ứng với số tiền thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và 30% số tiền thu từ đấu giá biển số xe năm trước liền kề đã nộp vào ngân sách nhà nước, gửi cơ quan có liên quan tổng hợp, trình cấp có thẩm quyền bố trí kinh phí theo quy định của Luật Ngân sách nhà nước và văn bản quy phạm pháp luật có liên quan.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ Công an",
+        "vehicle": null,
+        "action": "xây dựng dự toán tương ứng với số tiền thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và 30% số tiền thu từ đấu giá biển số xe năm trước liền kề đã nộp vào ngân sách nhà nước, gửi cơ quan có liên quan tổng hợp, trình cấp có thẩm quyền bố trí kinh phí theo quy định của Luật Ngân sách nhà nước và văn bản quy phạm pháp luật có liên quan",
+        "conditions": [
+          "Cùng thời điểm lập dự toán ngân sách nhà nước hằng năm",
+          "Căn cứ vào tiến độ thực hiện, nhu cầu kinh phí"
+        ],
+        "thresholds": [
+          "30% số tiền thu từ đấu giá biển số xe năm trước liền kề đã nộp vào ngân sách nhà nước"
+        ],
+        "exceptions": [],
+        "topic": "lập dự toán kinh phí thu từ xử phạt vi phạm và đấu giá biển số xe"
+      },
+      {
+        "id": "p2",
+        "fact": "Đối với kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ, Bộ Công an đề xuất phương án bố trí kinh phí cho Bộ Công an và các địa phương, tổng hợp cùng báo cáo dự toán ngân sách nhà nước hằng năm của Bộ Công an để gửi cơ quan có liên quan tổng hợp theo quy định.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ Công an",
+        "vehicle": null,
+        "action": "đề xuất phương án bố trí kinh phí cho Bộ Công an và các địa phương, tổng hợp cùng báo cáo dự toán ngân sách nhà nước hằng năm của Bộ Công an để gửi cơ quan có liên quan tổng hợp theo quy định",
+        "conditions": [
+          "Đối với kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "phương án bố trí kinh phí thu từ xử phạt vi phạm hành chính về trật tự an toàn giao thông đường bộ"
+      }
+    ],
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Điều 3 quy định việc lập dự toán kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước."
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Đã trích xuất đầy đủ 2 nhánh quy định độc lập về lập dự toán và phương án phân bổ kinh phí theo nội dung Điều 3."
+  },
+  "seconds": 25.31,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

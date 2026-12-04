@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4564,
+    "completion_tokens": 1001,
+    "total_tokens": 5565,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2272
+    }
+  },
+  "response": {
+    "invariants": [
+      "Schema Homogeneity: All entries must strictly match the identical schema variant (A, B, or C); mixed variants or unexpected keys trigger fail-closed rejection.",
+      "Exact Bijective Coverage: Every legacy ID from 'b1' through 'bN' must appear exactly once with no duplicates, missing entries, or extraneous IDs, matching len(ordered_target_aliases).",
+      "Closed Enumeration: The status/disposition value must belong strictly to {'extracted', 'reference_dependency', 'heading_locator', 'out_of_domain', 'uncertain'}.",
+      "Reason Integrity: The 'reason' field must be a non-empty string and preserved verbatim without content modification.",
+      "Deterministic Canonical Ordering: Output items are returned in the exact canonical sequence of 1..N corresponding to ordered_target_aliases."
+    ],
+    "code": "from typing import Any, Dict, List\n\nALLOWED_STATUSES = {\n    \"extracted\",\n    \"reference_dependency\",\n    \"heading_locator\",\n    \"out_of_domain\",\n    \"uncertain\",\n}\n\nVARIANTS = {\n    \"A\": {\"unit_id\", \"disposition\", \"reason\"},\n    \"B\": {\"source_unit_id\", \"status\", \"reason\"},\n    \"C\": {\"source_unit_id\", \"disposition\", \"reason\"},\n}\n\ndef normalize_body_dispositions(\n    raw_dispositions: List[Dict[str, Any]],\n    ordered_target_aliases: List[str],\n) -> List[Dict[str, str]]:\n    n = len(ordered_target_aliases)\n    if len(raw_dispositions) != n:\n        raise ValueError(f\"Length mismatch: expected {n}, got {len(raw_dispositions)}\")\n    if n == 0:\n        return []\n\n    first_keys = set(raw_dispositions[0].keys())\n    variant = next((k for k, keys in VARIANTS.items() if keys == first_keys), None)\n    if variant is None:\n        raise ValueError(f\"Invalid key variant: {first_keys}\")\n\n    expected_keys = VARIANTS[variant]\n    id_key = \"unit_id\" if variant == \"A\" else \"source_unit_id\"\n    status_key = \"status\" if variant == \"B\" else \"disposition\"\n\n    expected_ids = {f\"b{i + 1}\" for i in range(n)}\n    seen_ids = set()\n    canonical_map: Dict[int, Dict[str, str]] = {}\n\n    for idx, item in enumerate(raw_dispositions):\n        if set(item.keys()) != expected_keys:\n            raise ValueError(f\"Entry at index {idx} violates uniform variant '{variant}' schema\")\n\n        raw_id = item[id_key]\n        raw_status = item[status_key]\n        reason = item[\"reason\"]\n\n        if not isinstance(raw_id, str) or raw_id not in expected_ids:\n            raise ValueError(f\"Invalid legacy unit identifier: {raw_id!r}\")\n        if raw_id in seen_ids:\n            raise ValueError(f\"Duplicate legacy unit identifier: {raw_id!r}\")\n        seen_ids.add(raw_id)\n\n        if raw_status not in ALLOWED_STATUSES:\n            raise ValueError(f\"Invalid status enum: {raw_status!r}\")\n\n        if not isinstance(reason, str) or not reason.strip():\n            raise ValueError(f\"Reason must be a non-empty string for identifier: {raw_id!r}\")\n\n        alias_idx = int(raw_id[1:]) - 1\n        canonical_map[alias_idx] = {\n            \"source_unit_id\": ordered_target_aliases[alias_idx],\n            \"status\": raw_status,\n            \"reason\": reason,\n        }\n\n    if len(seen_ids) != n:\n        raise ValueError(\"Incomplete alias coverage: missing legacy bN identifiers\")\n\n    return [canonical_map[i] for i in range(n)]\n"
+  },
+  "seconds": 28.89
+}

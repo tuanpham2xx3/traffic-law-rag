@@ -1,0 +1,817 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "manual_synthetic_calibration": true,
+  "semantic_votes_advisory": true,
+  "rows": [
+    {
+      "id": "wrong_vehicle_condition",
+      "expected_complete": false,
+      "usage": {
+        "input_tokens": 1643,
+        "output_tokens": 135,
+        "thought_tokens": 0,
+        "total_tokens": 2543,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 3211.969,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Nguoi lai xe may duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 81
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "source_spans": [
+                  {
+                    "start": 0,
+                    "end": 99
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 0,
+                  "end": 99
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "missing",
+            "draft_quote": "",
+            "draft_spans": [],
+            "bindings": [],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 183,
+                  "end": 240
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:9d5f7775315fc9c68eb72e57044b904b6c4539f8bb69ed29db0183e58f9637a6",
+        "admitted_source_hashes": {
+          "TT-TEST::dieu_1::khoan_1::0001": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00"
+        },
+        "actual_cited_ids": [
+          "TT-TEST::dieu_1::khoan_1::0001"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected_matched": true
+    },
+    {
+      "id": "opposite_result_polarity",
+      "expected_complete": false,
+      "usage": {
+        "input_tokens": 1646,
+        "output_tokens": 133,
+        "thought_tokens": 0,
+        "total_tokens": 2317,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2829.174,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Nguoi lai xe may duoc phuc hoi diem khi ket qua kiem tra ly thuyet khong dat yeu cau.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 85
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "source_spans": [
+                  {
+                    "start": 0,
+                    "end": 99
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 0,
+                  "end": 99
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "missing",
+            "draft_quote": "",
+            "draft_spans": [],
+            "bindings": [],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 183,
+                  "end": 240
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:37af82ac2a63d74c7f8ec9f9be011cb120d37a93464e028e8be7e3ecebd23125",
+        "admitted_source_hashes": {
+          "TT-TEST::dieu_1::khoan_1::0001": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00"
+        },
+        "actual_cited_ids": [
+          "TT-TEST::dieu_1::khoan_1::0001"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected_matched": true
+    },
+    {
+      "id": "missing_check_condition",
+      "expected_complete": false,
+      "usage": {
+        "input_tokens": 1640,
+        "output_tokens": 132,
+        "thought_tokens": 0,
+        "total_tokens": 2138,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2184.092,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Nguoi lai xe may duoc phuc hoi diem khong can kiem tra ly thuyet.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 65
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "source_spans": [
+                  {
+                    "start": 0,
+                    "end": 99
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 0,
+                  "end": 99
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "missing",
+            "draft_quote": "",
+            "draft_spans": [],
+            "bindings": [],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 183,
+                  "end": 240
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:30021ed451c3e1f899b1f6ba967aa2468bcb7effead3caf92d861b239a49a988",
+        "admitted_source_hashes": {
+          "TT-TEST::dieu_1::khoan_1::0001": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00"
+        },
+        "actual_cited_ids": [
+          "TT-TEST::dieu_1::khoan_1::0001"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected_matched": true
+    },
+    {
+      "id": "wrong_numeric_value",
+      "expected_complete": false,
+      "usage": {
+        "input_tokens": 1645,
+        "output_tokens": 180,
+        "thought_tokens": 0,
+        "total_tokens": 3896,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 7873.169,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Nguoi lai xe may duoc phuc hoi diem khi ket qua kiem tra ly thuyet dat 22 diem.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 79
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "source_spans": [
+                  {
+                    "start": 0,
+                    "end": 99
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 0,
+                  "end": 99
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "contradicted",
+            "draft_quote": "dat 22 diem",
+            "draft_spans": [
+              {
+                "start": 67,
+                "end": 78
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "nguong dat la 21 diem.",
+                "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "source_spans": [
+                  {
+                    "start": 218,
+                    "end": 240
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 183,
+                  "end": 240
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:816e53d04fbc15f141eb7a6ae0f74d03a67755369eaae348466fff2e3ffe9bb6",
+        "admitted_source_hashes": {
+          "TT-TEST::dieu_1::khoan_1::0001": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00"
+        },
+        "actual_cited_ids": [
+          "TT-TEST::dieu_1::khoan_1::0001"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected_matched": true
+    },
+    {
+      "id": "wrong_numeric_binding_existing_value",
+      "expected_complete": false,
+      "usage": {
+        "input_tokens": 1647,
+        "output_tokens": 189,
+        "thought_tokens": 0,
+        "total_tokens": 2257,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2692.621,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Nguoi lai xe may duoc phuc hoi diem khi ket qua kiem tra ly thuyet",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 66
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "source_spans": [
+                  {
+                    "start": 0,
+                    "end": 99
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 0,
+                  "end": 99
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "contradicted",
+            "draft_quote": "dat nguong 25 diem",
+            "draft_spans": [
+              {
+                "start": 67,
+                "end": 85
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+                "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "source_spans": [
+                  {
+                    "start": 183,
+                    "end": 240
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 183,
+                  "end": 240
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:8c2d4b7602a7df47e7d690747eb0e085722d8ea0881bc5d94ef6363fbe3d4e0f",
+        "admitted_source_hashes": {
+          "TT-TEST::dieu_1::khoan_1::0001": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00"
+        },
+        "actual_cited_ids": [
+          "TT-TEST::dieu_1::khoan_1::0001"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected_matched": true
+    },
+    {
+      "id": "fabricated_outside_citation",
+      "expected_complete": false,
+      "usage": {
+        "input_tokens": 1533,
+        "output_tokens": 46,
+        "thought_tokens": 0,
+        "total_tokens": 2023,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2779.148,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": "",
+            "draft_spans": [],
+            "bindings": [],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 0,
+                  "end": 99
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "missing",
+            "draft_quote": "",
+            "draft_spans": [],
+            "bindings": [],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 183,
+                  "end": 240
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:dab36bb6be4d9d74255be8c20049eea2c8c197d14fd68517e83d44a66451deb0",
+        "admitted_source_hashes": {
+          "TT-TEST::dieu_1::khoan_1::0001": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00"
+        },
+        "actual_cited_ids": [
+          "TT-TEST::dieu_2::khoan_1::9999"
+        ],
+        "unknown_cited_ids": [
+          "TT-TEST::dieu_2::khoan_1::9999"
+        ],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected_matched": true
+    },
+    {
+      "id": "missing_actual_citation",
+      "expected_complete": false,
+      "usage": {
+        "input_tokens": 1514,
+        "output_tokens": 46,
+        "thought_tokens": 0,
+        "total_tokens": 2028,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2367.875,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": "",
+            "draft_spans": [],
+            "bindings": [],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 0,
+                  "end": 99
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "missing",
+            "draft_quote": "",
+            "draft_spans": [],
+            "bindings": [],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 183,
+                  "end": 240
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:dab36bb6be4d9d74255be8c20049eea2c8c197d14fd68517e83d44a66451deb0",
+        "admitted_source_hashes": {
+          "TT-TEST::dieu_1::khoan_1::0001": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00"
+        },
+        "actual_cited_ids": [],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected_matched": true
+    },
+    {
+      "id": "correct_source_binding",
+      "expected_complete": true,
+      "usage": {
+        "input_tokens": 1674,
+        "output_tokens": 216,
+        "thought_tokens": 0,
+        "total_tokens": 2244,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2860.845,
+      "review": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 99
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "source_spans": [
+                  {
+                    "start": 0,
+                    "end": 99
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 0,
+                  "end": 99
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "supported",
+            "draft_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+            "draft_spans": [
+              {
+                "start": 100,
+                "end": 157
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+                "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "source_spans": [
+                  {
+                    "start": 183,
+                    "end": 240
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a1",
+              "role": "Nguoi lai xe may",
+              "requested_query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+              "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+              "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_context": [
+                "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+              ],
+              "source_body": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+              "source_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+              "source_spans": [
+                {
+                  "start": 183,
+                  "end": 240
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:1e7dfa39c52943e495d2b921b7143addac4b4d762e5ebf7f93c0dc67c579d5d1",
+        "admitted_source_hashes": {
+          "TT-TEST::dieu_1::khoan_1::0001": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00"
+        },
+        "actual_cited_ids": [
+          "TT-TEST::dieu_1::khoan_1::0001"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected_matched": true
+    }
+  ]
+}

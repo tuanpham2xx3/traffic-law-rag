@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 12206,
+    "completion_tokens": 1043,
+    "total_tokens": 13249,
+    "completion_tokens_details": {
+      "reasoning_tokens": 8866
+    }
+  },
+  "response": {
+    "id": "job_bbd803b51df438a5",
+    "source_hash": "7abb04fa1e873dc77d6375afe40a9d44f0f612d6a08ac95c99dab41f21dbfffa",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Thanh tra đường bộ có nhiệm vụ thanh tra, kiểm tra, xử lý vi phạm pháp luật về kết cấu hạ tầng đường bộ; vận tải đường bộ tại đơn vị vận tải, bến xe, bãi đỗ xe, trạm dừng nghỉ, đơn vị thực hiện dịch vụ hỗ trợ vận tải.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Thanh tra đường bộ",
+        "vehicle": null,
+        "action": "thanh tra, kiểm tra, xử lý vi phạm pháp luật về kết cấu hạ tầng đường bộ; vận tải đường bộ tại đơn vị vận tải, bến xe, bãi đỗ xe, trạm dừng nghỉ, đơn vị thực hiện dịch vụ hỗ trợ vận tải",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "nhiệm vụ của Thanh tra đường bộ về kết cấu hạ tầng và vận tải đường bộ"
+      },
+      {
+        "id": "p2",
+        "fact": "Thanh tra đường bộ có nhiệm vụ thanh tra, kiểm tra, xử lý vi phạm pháp luật về hoạt động đào tạo, sát hạch, cấp giấy phép lái xe cơ giới đường bộ, hoạt động kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe cơ giới, trừ hoạt động đào tạo, sát hạch, cấp giấy phép lái xe, kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe của lực lượng Quân đội nhân dân, Công an nhân dân làm nhiệm vụ quốc phòng, an ninh theo quy định của pháp luật về trật tự, an toàn giao thông đường bộ.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Thanh tra đường bộ",
+        "vehicle": "xe cơ giới",
+        "action": "thanh tra, kiểm tra, xử lý vi phạm pháp luật về hoạt động đào tạo, sát hạch, cấp giấy phép lái xe cơ giới đường bộ, hoạt động kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe cơ giới",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [
+          "hoạt động đào tạo, sát hạch, cấp giấy phép lái xe, kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe của lực lượng Quân đội nhân dân, Công an nhân dân làm nhiệm vụ quốc phòng, an ninh theo quy định của pháp luật về trật tự, an toàn giao thông đường bộ"
+        ],
+        "topic": "nhiệm vụ của Thanh tra đường bộ về đào tạo, sát hạch lái xe và kiểm định xe cơ giới"
+      }
+    ],
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "heading_locator",
+        "reason": "Tiêu đề Điều 83 và câu dẫn nhập, không chứa quy phạm độc lập."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định nhiệm vụ của Thanh tra đường bộ về kết cấu hạ tầng đường bộ và vận tải đường bộ."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định nhiệm vụ của Thanh tra đường bộ về đào tạo, sát hạch lái xe, đăng kiểm xe cơ giới kèm phạm vi loại trừ."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "reference_dependency",
+        "reason": "Điều khoản quét viện dẫn đến các quy định khác của pháp luật về thanh tra và pháp luật có liên quan mà không chứa nội dung quy định cụ thể độc lập."
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Đã trích xuất đầy đủ các đơn vị quy phạm độc lập từ Điều 83. Các đoạn dẫn nhập và điều khoản viện dẫn thuần túy được phân loại chính xác trong body_dispositions."
+  },
+  "seconds": 75.28,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

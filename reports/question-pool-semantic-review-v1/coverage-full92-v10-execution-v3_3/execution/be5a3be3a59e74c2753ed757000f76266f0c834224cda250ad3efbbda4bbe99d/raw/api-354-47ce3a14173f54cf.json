@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4850,
+    "completion_tokens": 502,
+    "total_tokens": 5352,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1843
+    }
+  },
+  "response": {
+    "id": "job_1214ba3690071a0a",
+    "source_hash": "d4faa5e48bdf5841ba33f1af620e28d2fde9f0441be7fbb5ebddd5e4ce47a116",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Nghị định này quy định về lập dự toán, quản lý, sử dụng, quyết toán kinh phí; nội dung chi, mức chi cho hoạt động bảo đảm trật tự, an toàn giao thông đối với kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Nghị định này",
+        "vehicle": null,
+        "action": "quy định về lập dự toán, quản lý, sử dụng, quyết toán kinh phí; nội dung chi, mức chi cho hoạt động bảo đảm trật tự, an toàn giao thông",
+        "conditions": [
+          "đối với kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Phạm vi điều chỉnh"
+      }
+    ],
+    "unresolved_scope": null,
+    "completeness_notes": "Trích xuất đầy đủ phạm vi điều chỉnh tại Điều 1 từ nguồn b1.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Điều khoản quy định phạm vi điều chỉnh của Nghị định về lập dự toán, quản lý, sử dụng, quyết toán kinh phí và nội dung chi, mức chi bảo đảm trật tự an toàn giao thông đường bộ."
+      }
+    ]
+  },
+  "seconds": 22.22,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

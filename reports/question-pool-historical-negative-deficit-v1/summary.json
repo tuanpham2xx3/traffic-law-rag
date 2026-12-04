@@ -1,0 +1,61 @@
+{
+  "queries": 4,
+  "candidate_packets": 8,
+  "reviewed": 8,
+  "schema_valid": 0,
+  "labels": {
+    "unlabeled": 8
+  },
+  "new_verified_negatives": 0,
+  "queries_with_two_new_content_distinct_negatives": 0,
+  "per_query_new_negative_count": {
+    "s500_0011": 0,
+    "s500_0046": 0,
+    "s500_0077": 0,
+    "s500_0405": 0
+  },
+  "unlabeled_or_partial_ids": [
+    "s500_0011::historical-negative-deficit::1",
+    "s500_0011::historical-negative-deficit::2",
+    "s500_0046::historical-negative-deficit::1",
+    "s500_0046::historical-negative-deficit::2",
+    "s500_0077::historical-negative-deficit::1",
+    "s500_0077::historical-negative-deficit::2",
+    "s500_0405::historical-negative-deficit::1",
+    "s500_0405::historical-negative-deficit::2"
+  ],
+  "raw_calls": 2,
+  "usage_by_call": [
+    {
+      "batch": 1,
+      "receipt": "reports\\question-pool-semantic-review-v1\\historical-negative-deficit-v1\\api-286-706f5607fc2a1cf3.json",
+      "raw_sha256": "f8c464aa831d0f2b0f721f0b4cdf482dee0de46f4d5baae7110b9fcbf59f250b",
+      "ok": true,
+      "model": "ag/gemini-3-flash",
+      "usage": {
+        "prompt_tokens": 4216,
+        "completion_tokens": 385,
+        "total_tokens": 4601
+      },
+      "finish_reason": "stop",
+      "seconds": 2.62
+    },
+    {
+      "batch": 2,
+      "receipt": "reports\\question-pool-semantic-review-v1\\historical-negative-deficit-v1\\api-287-33b25f9da459ad63.json",
+      "raw_sha256": "00753fd4e8b8ea8e2c61f3fa63a06f06d94331a1f49726b0636a35d36c9c08bc",
+      "ok": true,
+      "model": "ag/gemini-3-flash",
+      "usage": {
+        "prompt_tokens": 4251,
+        "completion_tokens": 410,
+        "total_tokens": 4661
+      },
+      "finish_reason": "stop",
+      "seconds": 2.27
+    }
+  ],
+  "train_admitted": false,
+  "independent_negative_review_pending": true,
+  "semantic_stage_complete": false
+}

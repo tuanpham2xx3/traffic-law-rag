@@ -1,0 +1,111 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 6834,
+    "completion_tokens": 1170,
+    "total_tokens": 8004,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3568
+    }
+  },
+  "response": {
+    "id": "job_309460c8a65a04d0",
+    "source_hash": "fe96e480e4f17314920dc181e56634aaf818d13cfe011006ebb5d8bcb2a35e02",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Giới hạn trách nhiệm bảo hiểm đối với thiệt hại về sức khỏe, tính mạng do xe cơ giới gây ra là 150 triệu đồng cho một người trong một vụ tai nạn.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "giới hạn trách nhiệm bảo hiểm",
+        "vehicle": "xe cơ giới",
+        "action": "là 150 triệu đồng cho một người trong một vụ tai nạn",
+        "conditions": [
+          "thiệt hại về sức khỏe, tính mạng do xe cơ giới gây ra"
+        ],
+        "thresholds": [
+          "150 triệu đồng cho một người trong một vụ tai nạn"
+        ],
+        "exceptions": [],
+        "topic": "giới hạn trách nhiệm bảo hiểm"
+      },
+      {
+        "id": "p2",
+        "fact": "Giới hạn trách nhiệm bảo hiểm đối với thiệt hại về tài sản do xe mô tô hai bánh, xe mô tô ba bánh, xe gắn máy (kể cả xe máy điện) và các loại xe có kết cấu tương tự theo quy định của Luật Giao thông đường bộ gây ra là 50 triệu đồng trong một vụ tai nạn.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "giới hạn trách nhiệm bảo hiểm",
+        "vehicle": "xe mô tô hai bánh; xe mô tô ba bánh; xe gắn máy (kể cả xe máy điện) và các loại xe có kết cấu tương tự theo quy định của Luật Giao thông đường bộ",
+        "action": "là 50 triệu đồng trong một vụ tai nạn",
+        "conditions": [
+          "thiệt hại về tài sản do xe mô tô hai bánh, xe mô tô ba bánh, xe gắn máy (kể cả xe máy điện) và các loại xe có kết cấu tương tự theo quy định của Luật Giao thông đường bộ gây ra"
+        ],
+        "thresholds": [
+          "50 triệu đồng trong một vụ tai nạn"
+        ],
+        "exceptions": [],
+        "topic": "giới hạn trách nhiệm bảo hiểm"
+      },
+      {
+        "id": "p3",
+        "fact": "Giới hạn trách nhiệm bảo hiểm đối với thiệt hại về tài sản do xe ô tô, máy kéo, rơ moóc hoặc sơ mi rơ moóc được kéo bởi xe ô tô, máy kéo theo quy định của Luật Giao thông đường bộ gây ra là 100 triệu đồng trong một vụ tai nạn.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "giới hạn trách nhiệm bảo hiểm",
+        "vehicle": "xe ô tô; máy kéo; rơ moóc hoặc sơ mi rơ moóc được kéo bởi xe ô tô, máy kéo theo quy định của Luật Giao thông đường bộ",
+        "action": "là 100 triệu đồng trong một vụ tai nạn",
+        "conditions": [
+          "thiệt hại về tài sản do xe ô tô, máy kéo, rơ moóc hoặc sơ mi rơ moóc được kéo bởi xe ô tô, máy kéo theo quy định của Luật Giao thông đường bộ gây ra"
+        ],
+        "thresholds": [
+          "100 triệu đồng trong một vụ tai nạn"
+        ],
+        "exceptions": [],
+        "topic": "giới hạn trách nhiệm bảo hiểm"
+      }
+    ],
+    "unresolved_scope": null,
+    "completeness_notes": "Trích xuất đầy đủ 3 đơn vị quy phạm về giới hạn trách nhiệm bảo hiểm từ các target bodies b1, b2 và b3.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định mức giới hạn trách nhiệm bảo hiểm đối với thiệt hại về sức khỏe, tính mạng do xe cơ giới gây ra."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định mức giới hạn trách nhiệm bảo hiểm đối với thiệt hại về tài sản do xe mô tô, xe gắn máy gây ra."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định mức giới hạn trách nhiệm bảo hiểm đối với thiệt hại về tài sản do xe ô tô, máy kéo gây ra."
+      }
+    ]
+  },
+  "seconds": 35.33,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

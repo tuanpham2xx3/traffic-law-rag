@@ -1,0 +1,23 @@
+{
+  "schema": "question-pool-admission-audit-v55-manifest",
+  "inputs": {
+    "label_ledger": {
+      "path": "reports\\question-pool-current-label-ledger-v2\\per-question-ledger.jsonl",
+      "sha256": "fe4d9fd5c43bd55ea675c3417416a3effbcb7427b6272d2042cce17f1a9fcbbc",
+      "rows": 138
+    },
+    "eligible_source_inventory": {
+      "path": "reports\\question-pool-source-coverage-risk-closure-v1\\dataset-source-eligible138.jsonl",
+      "sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+      "rows": 138
+    },
+    "guard_module": {
+      "path": "tools/data/question_pool_admission_guard.py",
+      "sha256": "f271609065e4fe46ffee14b285513fa4cd488958266287c4893f12d8c840c2b8"
+    }
+  },
+  "outputs": {
+    "admission-audit.json": "b1297a6b9de77fef5528b745fb9a7e5af71d88c8080e3e7d65bc8f181e02840b"
+  },
+  "provider_calls": 0
+}

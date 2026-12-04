@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "model": "ag/claude-sonnet-4-6",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2694,
+    "completion_tokens": 201,
+    "total_tokens": 2895
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "authoring-wave-07::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage only states the effective date of the decree (January 1, 2025) and contains no information about payment deadlines for auction winners, the amount to be paid, or whether the auction price includes vehicle registration fees.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage contains no mention of a 30-day payment period, electronic notifications, or any payment obligations for auction winners."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage contains no mention of auction proceeds, vehicle registration fees, or their relationship."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 5.75,
+  "timeout_seconds": 90
+}

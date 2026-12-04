@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "shiftEnterKeepsDraft": true,
+    "enterSubmitsOnce": true,
+    "answerVisible": true,
+    "xssEscaped": true,
+    "citationPanelOpened": true,
+    "feedbackSentOnce": false,
+    "mobileHorizontalOverflow": false,
+    "composerUsable": true
+  },
+  "failures": [
+    "feedbackSentOnce"
+  ],
+  "messageActions": [
+    {
+      "label": "Sao chép",
+      "disabled": false
+    },
+    {
+      "label": "Thử lại",
+      "disabled": false
+    },
+    {
+      "label": "Đánh dấu hữu ích",
+      "disabled": false
+    },
+    {
+      "label": "Báo cáo câu trả lời",
+      "disabled": false
+    }
+  ],
+  "knownGaps": [
+    "KNOWN_GAP_guest_history_persistence"
+  ]
+}

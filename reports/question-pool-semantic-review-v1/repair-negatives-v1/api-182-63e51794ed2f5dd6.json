@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4528,
+    "completion_tokens": 388,
+    "total_tokens": 4916
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0293::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses inspection and training for driving licenses, which is unrelated to the CSGT emergency mobilization query."
+      },
+      {
+        "id": "s500_0293::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses road transport support services such as bus stations, rest stops, and parking lots, which is unrelated to the query."
+      },
+      {
+        "id": "s500_0313::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses the power of traffic police to mobilize people and equipment in emergencies, which does not answer the question about diplomatic vehicle accidents."
+      },
+      {
+        "id": "s500_0313::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses regulations on parking lots and rest stops, which is unrelated to diplomatic vehicle accident investigations."
+      }
+    ]
+  },
+  "seconds": 2.11
+}

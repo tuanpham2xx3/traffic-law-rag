@@ -1,0 +1,97 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility:baseline",
+      "prompt_sha256": "94baa1c95fd22d212f62103aa673199c040708cf789abdc17c6a4772a9db2112",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+                "quote": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;"
+              },
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+                "quote": "c) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê."
+              }
+            ],
+            "reason": "Nguồn quy định rõ ràng trách nhiệm và điều kiện ràng buộc đối với đơn vị kinh doanh cho thuê xe tự lái về giấy phép lái xe của khách hàng (chỉ cho thuê khi có GPLX còn điểm, còn hiệu lực, phù hợp loại xe và phải lưu kèm bản phô tô GPLX trong hợp đồng)."
+          },
+          {
+            "aspect_id": "a2",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+                "quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;"
+              }
+            ],
+            "reason": "Nguồn nêu rõ điều kiện về giấy phép lái xe đối với người thuê xe là phải đang còn điểm, còn hiệu lực và phù hợp với loại xe cho thuê để bảo đảm đủ điều kiện điều khiển phương tiện."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3794.993,
+      "usage": {
+        "input_tokens": 3133,
+        "output_tokens": 484,
+        "thought_tokens": 0,
+        "total_tokens": 4192,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect",
+      "prompt_sha256": "bf40cb58f9cd23992d17724adea0ebb64c5ada08287b0f06f4e26ce22e7b7a0b",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+                "quote": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;"
+              },
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+                "quote": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê."
+              }
+            ],
+            "reason": "Nguồn trích dẫn quy định rõ ràng trách nhiệm và yêu cầu đối với đơn vị kinh doanh cho thuê phương tiện tự lái là chỉ được cho thuê khi người thuê có GPLX còn điểm, còn hiệu lực, phù hợp loại xe và phải lưu kèm bản phô tô GPLX trong hợp đồng."
+          },
+          {
+            "aspect_id": "a2",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+                "quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;"
+              }
+            ],
+            "reason": "Nguồn trích dẫn nêu rõ điều kiện về giấy phép lái xe của người thuê xe tự lái là phải đang còn điểm, còn hiệu lực và phù hợp với loại xe thuê để đủ điều kiện điều khiển phương tiện."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3811.456,
+      "usage": {
+        "input_tokens": 2881,
+        "output_tokens": 506,
+        "thought_tokens": 0,
+        "total_tokens": 3911,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

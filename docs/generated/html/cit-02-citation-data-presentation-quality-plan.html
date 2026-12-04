@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIT-02 — Citation Data and Presentation Quality Campaign</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="python-codebase-cleanup-plan.html">Python Codebase Cleanup Plan</a><a class="nav-link" href="python-import-index.html">Python Import Index</a><a class="nav-link" href="readme.html">Architecture Docs</a><a class="nav-link" href="remaining-folder-cleanup-plan.html">Remaining Folder Cleanup Plan</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="bm25-location-lock-owner-approval.html">BM25 Location-Lock Owner Approval Request</a><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="easy-native-ocr-batch-report-2026-09-06.html">Báo cáo OCR nhóm PDF dễ 2026-09-06</a><a class="nav-link" href="ingestion-readme.html">ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</a><a class="nav-link" href="nd168-ocr-official-consensus-report-2026-09-06.html">Báo cáo OCR ND-168-2024 đối chiếu nguồn chính thức</a><a class="nav-link" href="ocr-v2-overnight-batch-report-2026-09-07.html">Báo cáo OCR v2 — batch đêm 2026-09-07</a><a class="nav-link" href="ocr-v2-runbook.html">OCR v2 local runbook</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-hybrid-retrieval-design.html">Traffic-RAG hybrid retrieval design</a><a class="nav-link" href="traffic-rag-ke-hoach-pipeline-ocr-moi.html">Traffic-RAG - Ke hoach pipeline OCR moi</a><a class="nav-link" href="traffic-rag-ocr-paddle-gemini31-review-plan-2026-09-06.html">Traffic-RAG - Plan OCR Paddle + Gemini 3.1 review toàn corpus</a><a class="nav-link" href="traffic-rag-retrieval-eval-bm25-hardening-plan.html">Traffic-RAG - Retrieval Evaluation + BM25 Hardening</a><a class="nav-link" href="tt47-ocr-token-eval-report-2026-09-06.html">Báo cáo thử OCR và tiêu thụ token TT-47-2024-BGTVT</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="table-extraction-hardening-c8069501-plan.html">Kế hoạch: củng cố trích xuất bảng cho ingestion/</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a><a class="nav-link" href="traffic-rag-situation-parser-plan.html">Traffic-RAG - Situation Parser Candidate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="cit-01a-backend-citation-resolver.html">CIT-01A — Backend Citation Resolver and API</a><a class="nav-link" href="cit-01b-frontend-source-panel.html">CIT-01B — Frontend Source Panel Integration</a><a class="nav-link" href="cit-01c-r2-corpus-release-sync.html">CIT-01C — R2 Corpus Release and Sync</a><a class="nav-link" href="readme.html">CIT-01 — Public Legal Citation Detail</a><a class="nav-link" href="cit-02-citation-data-presentation-quality-plan.html" style="background:#fff;font-weight:700">CIT-02 — Citation Data and Presentation Quality Campaign</a><a class="nav-link" href="cit-02-implementation-run-2026-07-04.html">CIT-02 implementation run — 2026-07-04</a><a class="nav-link" href="rf15-citation-recovery-improvement-plan.html">RF15 Citation Recovery Improvement Plan</a><a class="nav-link" href="rf15-claim-aware-citation-selector-plan.html">RF15 Claim-Aware Citation Selector Implementation Plan</a><a class="nav-link" href="rf15-live-benchmark-remediation-plan.html">RF15 Live-Benchmark Remediation Plan</a><a class="nav-link" href="rf15-v2-300-benchmark-remediation-plan.html">RF15 v2 — Kế hoạch khắc phục benchmark 300 câu</a><a class="nav-link" href="rf15-v2-300-evidence-first-implementation-plan.html">RF15 v2 — Evidence-first implementation plan cho benchmark 300 câu</a><a class="nav-link" href="rf15-v2-lab-benchmark-fixture-request.html">RF15 v2 — Yêu cầu tạo fixture benchmark từ corpus pháp luật</a><a class="nav-link" href="rf15-v2-scope-firewall-contract-plan.html">RF15 v2 — Scope Firewall &amp; Executable Contract Plan</a><a class="nav-link" href="rf15_v2_taxonomy_and_review.html">RF15 v2 corpus fixture — taxonomy and review</a><a class="nav-link" href="rf2-gold-owner-review-checklist-2026-07-07.html">RF2 Gold Owner Review Checklist - 2026-07-07</a><a class="nav-link" href="rf2-real-corpus-sourcing-plan.html">RF2 Real-corpus Sourcing Plan</a><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a><a class="nav-link" href="traffic-rag-live-playwright-gold-pentest-plan-2026-09-05.html">Traffic RAG Live Playwright Gold Pentest Plan</a><a class="nav-link" href="traffic-rag-parser-v2-rebuild-test-score-plan-2026-09-06.html">Traffic RAG Parser V2 Rebuild, Test and Scoring Plan</a><a class="nav-link" href="traffic-rag-rf1-implementation-run-2026-07-07.html">RF1 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf1-rag-framework-architecture-campaign-plan.html">RF1 - RAG Framework Architecture Campaign Plan</a><a class="nav-link" href="traffic-rag-rf10-1-gemini-answer-benchmark-run-2026-07-09.html">RF10.1 Gemini Answer Benchmark Run</a><a class="nav-link" href="traffic-rag-rf10-2-answer-completeness-run-2026-07-09.html">RF10.2 Answer Completeness Triage Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-3-answer-planning-run-2026-07-09.html">RF10.3 Answer Planning Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4-scale-answer-benchmark-run-2026-07-09.html">RF10.4 Scale Answer Benchmark Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-gold-expansion-and-100-case-run-2026-07-09.html">RF10.4a Gold Expansion and 100-Case Answer Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-owner-reviewed-gold-run-2026-07-09.html">RF10.4a Owner-Reviewed Gold Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-5-reviewed-answer-triage-run-2026-07-09.html">RF10.5 Reviewed Answer Triage Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-apply-run-2026-07-09.html">RF10.5a Metadata Gold Cleanup Apply Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-review-2026-07-09.html">RF10.5a Metadata Gold Cleanup Review</a><a class="nav-link" href="traffic-rag-rf10-final-closure-2026-07-09.html">RF10 Final Closure</a><a class="nav-link" href="traffic-rag-rf10-parser-framework-graphiti-ablation-plan.html">RF10 Plan - Parser, Framework &amp; Graphiti Ablation Benchmark</a><a class="nav-link" href="traffic-rag-rf10-retrieval-decision-triage-run-2026-07-08.html">RF10-D Retrieval Decision</a><a class="nav-link" href="traffic-rag-rf11-0-legal-unit-index-plan.html">RF11.0 Legal Unit Index Plan</a><a class="nav-link" href="traffic-rag-rf11-deterministic-legal-evidence-citation-guard-plan.html">RF11 Deterministic Legal Evidence &amp; Citation Guard</a><a class="nav-link" href="traffic-rag-rf12-0-conversation-context-gate-plan.html">RF12.0 Conversation Context Gate Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-plan.html">RF12.1 Context-Limited Production E2E Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-run-2026-07-09.html">RF12.1 Context-Limited Production E2E Run</a><a class="nav-link" href="traffic-rag-rf12-2-all-flow-stability-freeze-2026-07-09.html">RF12.2-F All-Flow Stability Freeze</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-plan.html">RF12.2 Official All-Flow Stability Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-run-2026-07-09.html">RF12.2 Official All-Flow Stability Benchmark Run</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-plan.html">RF13.1 Extended Canary Evidence &amp; Limited-Scope Rollout Decision Plan</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-run-2026-07-09.html">RF13.1 Extended Canary Evidence Run</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-plan.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Plan</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-run-2026-07-09.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Run</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-plan.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-run-2026-07-09.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze Run</a><a class="nav-link" href="traffic-rag-rf13-production-hardening-controlled-rollout-plan.html">RF13 Production Hardening &amp; Controlled Rollout Plan</a><a class="nav-link" href="traffic-rag-rf13-rollout-playbook.html">RF13 Rollout Playbook</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-plan.html">RF14.5 — Credential Rotation &amp; Live Sandbox Evidence Gate</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-run-2026-07-09.html">RF14.5 Gate Run — 2026-07-09</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-plan.html">RF14.6 — Security Unblock, Live Sandbox Evidence &amp; Production Go-Live Gate</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-run-2026-07-10.html">RF14.6 Gate Run — 2026-07-10</a><a class="nav-link" href="traffic-rag-rf14-pre-production-security-ai-red-team-plan.html">RF14 — Pre-Production Security &amp; AI Red-Team Assessment</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-plan.html">RF15 — Legal Situation Slot Engine &amp; Branching Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-run-2026-07-11.html">RF15 implementation run — 2026-07-11</a><a class="nav-link" href="traffic-rag-rf15-multi-issue-shared-axis-planner-plan.html">RF15-MI — Multi-Issue Shared-Axis Legal Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-scenario-coverage-clarification-plan.html">RF15 Scenario Coverage, Applicability &amp; Clarification Plan</a><a class="nav-link" href="traffic-rag-rf2-implementation-run-2026-07-07.html">RF2 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf2-scenario-answer-gold-evidence-filtering-campaign-plan.html">RF2 - Scenario Answer Gold Expansion &amp; Evidence Filtering Campaign Plan</a><a class="nav-link" href="traffic-rag-rf2-wp3-strict-issue-evidence-filtering-plan.html">RF2 WP3 Strict Issue-Level Evidence Filtering Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-candidate-vs-control-answer-eval-plan.html">RF2 WP4 Candidate vs Control Answer Eval Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix-wp3b-strict-shadow-and-route-parser-plan.html">RF2 WP4-FIX / WP3B - Strict Shadow Evidence + Route Parser Hardening</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix2-hard-case-route-answer-plan.html">RF2 WP4-FIX.2 - Hard-Case Route and Answer Coverage</a><a class="nav-link" href="traffic-rag-rf2-wp5-regression-gates-plan.html">RF2 WP5 - Regression Gates</a><a class="nav-link" href="traffic-rag-rf2-wp6-decision-plan.html">Traffic Law RAG RF2 WP6 Decision Plan</a><a class="nav-link" href="traffic-rag-rf2-wp6-rollback-rehearsal-plan.html">RF2 WP6 Rollback Rehearsal Plan</a><a class="nav-link" href="traffic-rag-rf3-canary-package-campaign-plan.html">Traffic Law RAG RF3 Canary Package Campaign Plan</a><a class="nav-link" href="traffic-rag-rf3-implementation-run-2026-07-08.html">Traffic Law RAG RF3 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf4-controlled-canary-live-evidence-campaign-plan.html">Traffic Law RAG RF4 Controlled Canary Live Evidence Campaign Plan</a><a class="nav-link" href="traffic-rag-rf4-implementation-run-2026-07-08.html">RF4 Implementation Run - Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf5-gradual-rollout-default-readiness-campaign-plan.html">Traffic Law RAG RF5 Gradual Rollout / Default Readiness Campaign Plan</a><a class="nav-link" href="traffic-rag-rf5-implementation-run-2026-07-08.html">RF5 Implementation Run - Gradual Rollout / Default Readiness</a><a class="nav-link" href="traffic-rag-rf6-explicit-default-promotion-campaign-plan.html">Traffic Law RAG RF6 Explicit Default Promotion Campaign Plan</a><a class="nav-link" href="traffic-rag-rf6-implementation-run-2026-07-08.html">RF6 Implementation Run - Explicit Default Promotion Action</a><a class="nav-link" href="traffic-rag-rf7-1-implementation-run-2026-07-08.html">RF7.1 Implementation Run - Maintenance Baseline Freeze</a><a class="nav-link" href="traffic-rag-rf7-1-maintenance-baseline-freeze-plan.html">RF7.1 Plan - Maintenance Baseline Freeze After Post-promotion Stability</a><a class="nav-link" href="traffic-rag-rf7-implementation-run-2026-07-08.html">RF7 Implementation Run - Post-promotion Monitoring and Stability</a><a class="nav-link" href="traffic-rag-rf7-post-promotion-monitoring-campaign-plan.html">Traffic Law RAG RF7 Post-promotion Monitoring and Stability Campaign Plan</a><a class="nav-link" href="traffic-rag-rf8-1-implementation-run-2026-07-08.html">RF8.1 Implementation Run - LangGraph Canary Package</a><a class="nav-link" href="traffic-rag-rf8-1-langgraph-canary-package-plan.html">RF8.1 Plan - LangGraph Canary Package for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-2-implementation-run-2026-07-08.html">RF8.2 Implementation Run - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-2-langgraph-controlled-canary-live-evidence-plan.html">RF8.2 Plan - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-3-implementation-run-2026-07-08.html">RF8.3 Implementation Run - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-3-langgraph-rollout-promotion-monitoring-freeze-plan.html">RF8.3 Plan - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-4-implementation-run-2026-07-08.html">RF8.4 Implementation Run - Production Adapter / Dispatcher Wiring</a><a class="nav-link" href="traffic-rag-rf8-4-production-adapter-dispatcher-wiring-plan.html">RF8.4 Plan - Production Adapter / Dispatcher Wiring for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-implementation-run-2026-07-08.html">RF8 Implementation Run - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf8-langgraph-orchestration-experiment-plan.html">RF8 Plan - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf9-1-graphiti-sidecar-bundle-plan.html">RF9.1 Plan - Graphiti Sidecar Canary, Rollout, Production Attach, Monitoring &amp; Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf9-1-implementation-run-2026-07-08.html">RF9.1 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-implementation-run-2026-07-08.html">RF9.2 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-repository-hygiene-release-freeze-plan.html">RF9.2 Plan - Repository Hygiene, Full-suite Status &amp; Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-full-suite-cleanup-release-freeze-plan.html">RF9.3 Plan - Full-suite Cleanup and Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-implementation-run-2026-07-09.html">RF9.3 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-4-external-worktree-cleanup-final-freeze-plan.html">RF9.4 Plan - External Worktree Cleanup &amp; Final Repository Clean Freeze</a><a class="nav-link" href="traffic-rag-rf9-4-implementation-run-2026-07-09.html">RF9.4 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-graphiti-sidecar-experiment-plan.html">RF9 Plan - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-rf9-implementation-run-2026-07-08.html">RF9 Implementation Run - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-v1-validity-metadata-coverage-campaign-plan.html">V1 Validity Metadata Coverage Campaign</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="be-live-readiness-blockers-2026-06-30.html">BE live readiness blockers — 2026-06-30</a><a class="nav-link" href="be-live-supabase-migration-runbook-2026-07-01.html">BE live Supabase migration runbook — 2026-07-01</a><a class="nav-link" href="be12-frontend-requirements.html">BE-12 frontend requirements</a><a class="nav-link" href="be12b-ga4-production-activation.html">BE-12B GA4 production activation checklist</a><a class="nav-link" href="be13-supabase-backup-restore-completion.html">BE-13 Supabase Backup and Restore Drill Completion</a><a class="nav-link" href="be13-supabase-backup-restore-plan.html">BE-13 Supabase Backup and Restore Drill Plan</a><a class="nav-link" href="be14-frontend-server-context-contract.html">BE-14 frontend contract — server-built conversation context</a><a class="nav-link" href="be14c-memory-trust-lifecycle-completion.html">BE-14C Memory Trust Lifecycle Completion Report</a><a class="nav-link" href="be14c-memory-trust-lifecycle-plan.html">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</a><a class="nav-link" href="be15-clarification-gate-completion.html">BE-15 Clarification Gate Completion Report</a><a class="nav-link" href="be15-clarification-gate-plan.html">BE-15 — Pre-RAG Clarification Gate Plan</a><a class="nav-link" href="be16-progress-sse-contract-plan.html">BE-16 Progress SSE Contract Plan</a><a class="nav-link" href="be17-plan-pricing-promotion-management-requirements.html">BE-17 — Plan, Pricing, Promotion Management Requirements</a><a class="nav-link" href="be18-gemma-intake-policy-tags-plan.html">BE-18: Gemma intake/policy agent, conversational smalltalk, and UI tags</a><a class="nav-link" href="be19-policy-clarification-source-verifier-recovery-plan.html">BE-19 — Policy, clarification, and source-verifier recovery plan</a><a class="nav-link" href="police-source-verifier-overrefusal-fix-plan-2026-07-04.html">POL-01 — Kế hoạch fix tận gốc over-refusal / “police quá chặt”</a><a class="nav-link" href="rf15-controlled-production-rollout-plan.html">RF15 controlled production rollout plan</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-plan-2026-07-03.html">Kế hoạch deploy Backend local theo mô hình production-like</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-run-2026-07-03.html">BE local production-like deployment run - 2026-07-03</a><a class="nav-link" href="traffic-rag-frontend-vercel-deployment-checklist-2026-07-03.html">Traffic RAG Frontend Vercel Deployment Checklist</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-launch-campaign-plan-2026-07-03.html">Traffic-RAG Production Launch Campaign Plan</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a><a class="nav-link" href="traffic-rag-public-demo-no-auth-ip-history-plan-2026-07-28.html">Kế hoạch triển khai Public Demo không đăng nhập, lưu lịch sử theo IP</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="api-usage-backend-handoff.html">Handoff backend: API usage và model-role routing</a><a class="nav-link" href="gemini-api-usage-manager-report.html">Báo cáo bổ sung quản lý quota Gemini theo project</a><a class="nav-link" href="gemma4-api-benchmark-report.html">Báo cáo benchmark Gemma 4 API</a><a class="nav-link" href="readme.html">Gemini API usage và model routing</a><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>CIT-02 — Citation Data and Presentation Quality Campaign</h1>
+      <p class="meta">Source: <code>06-campaigns/cit-02-citation-data-presentation-quality-plan.md</code> - Group: Campaigns</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="cit-02-citation-data-and-presentation-quality-campaign">CIT-02 — Citation Data and Presentation Quality Campaign</h1>
+<p>Date: 2026-07-04 Status: implemented; immutable candidate validated, deployment promotion pending Scope: citation metadata, OCR cleanup, corpus promotion, citation API, and FE SourcePanel for the current 12-document corpus</p>
+<p>Reviewed baseline (2026-07-04):</p>
+<p><code>ND-168-2024::dieu_6::khoan_5::diem_a::0091</code>;</p>
+<ul><li>12 document IDs;</li><li>4,825 chunks in <code>data/laws/runtime/corpus/current</code>;</li><li>mandatory sample</li><li>existing uncommitted FE/API work must be preserved and reviewed before edits.</li></ul>
+<h2 id="1-objective">1. Objective</h2>
+<p>Turn the current citation display from raw corpus output:</p>
+<pre><code>Decree 168 administrative sanctions TTATGTDB points GPLX
+168/2024/Nd-CP
+Chương II ... Mục 1 ... Điều 6 khoản 5 điểm a
+Ngày hiệu lực: Chưa có thông tin</code></pre>
+<p>into a concise Vietnamese legal-source presentation:</p>
+<pre><code>[1] Nghị định 168/2024/NĐ-CP
+Điều 6 khoản 5 điểm a
+
+Số hiệu: 168/2024/NĐ-CP
+Ngày hiệu lực: 01/01/2025
+Trạng thái: Đã xác minh</code></pre>
+<p>The detailed panel may show chapter/section breadcrumbs and the exact cited text, but must not repeat the same long heading in every UI block.</p>
+<h2 id="2-current-defects">2. Current defects</h2>
+<h3 id="data-defects">Data defects</h3>
+<p><code>Decree 168 administrative sanctions TTATGTDB points GPLX</code>.</p>
+<p><code>168/2024/Nd-CP</code>.</p>
+<ul><li>English/internal document title is exposed:</li><li>Official symbol casing/diacritics are not canonical:</li><li>OCR errors exist in legal text and headings:</li><li><code>điều khiến</code>;</li><li><code>ô fô</code>;</li><li><code>xe chớ</code>;</li><li><code>hành vị</code>;</li><li><code>¡Yượt</code>.</li><li>Some deployed citation details still return <code>effective_date=null</code>.</li></ul>
+<h3 id="api-display-defects">API/display defects</h3>
+<p>locator.</p>
+<ul><li><code>provision</code> includes chapter and section text instead of the compact legal</li><li><code>heading_chain</code> is displayed as a second long repeated label.</li><li>FE displays ISO date directly or falls back to “Chưa có thông tin”.</li><li>FE accepts corpus titles without a canonical document-name fallback.</li><li>The source list and source detail repeat title and provision excessively.</li></ul>
+<h2 id="3-architecture-decision">3. Architecture decision</h2>
+<p>Source ownership:</p>
+<div class="table-wrap"><table>
+<tr><th>Field</th><th>Source of truth</th></tr>
+<tr><td>Canonical Vietnamese title</td><td>Corpus document metadata registry</td></tr>
+<tr><td>Official symbol</td><td>Corpus document metadata registry</td></tr>
+<tr><td>Article/clause/point</td><td>Structured <code>article_path</code></td></tr>
+<tr><td>Chapter/section breadcrumb</td><td><code>heading_chain</code> / <code>article_path</code></td></tr>
+<tr><td>Effective date</td><td>Resolved validity metadata</td></tr>
+<tr><td>Exact cited text</td><td>Cleaned corpus chunk text</td></tr>
+<tr><td>Source verification status</td><td>Backend citation resolver/source verifier</td></tr>
+<tr><td>Effective-date verification</td><td>Resolved validity metadata</td></tr>
+<tr><td>Date formatting</td><td>FE locale presentation</td></tr>
+</table></div>
+<p>Do not:</p>
+<ul><li>hardcode all 12 document titles only inside React;</li><li>repair OCR only at render time;</li><li>derive legal dates in FE;</li><li>let an LLM rewrite cited legal text;</li><li>patch files directly inside the live release.</li></ul>
+<p><code>verifier_status</code> and <code>effective_date_verified</code> are independent:</p>
+<p>evidence-backed validity metadata;</p>
+<ul><li><code>verifier_status</code> describes whether the citation supports the answer;</li><li><code>effective_date_verified</code> describes whether the displayed effective date has</li><li>neither field may be inferred from the other;</li><li>missing/false verification must never render as “Đã xác minh”.</li></ul>
+<h2 id="3-1-implementation-preflight-phase-0">3.1 Implementation preflight (Phase 0)</h2>
+<p>Before CIT-02A:</p>
+<p>1. Record the exact 12-document ID set and 4,825 chunk-ID baseline from the validated current release. 2. Save a machine-readable baseline inventory for candidate diffing. 3. Confirm the dirty-worktree diff for all planned files; preserve unrelated user changes, especially the current FE citation display work. 4. Run the existing citation resolver, citation API, chunking, validity, and FE contract tests. 5. Define the OCR application point and ID policy:</p>
+<p>change <code>article_path</code> or chunk IDs;</p>
+<p>migration map. 6. Freeze the contract decisions for appendix/table-only citations and for backward compatibility when <code>effective_date_verified</code> is absent.</p>
+<ul><li>text-only corrections run after structural chunking;</li><li>heading corrections may update display headings but must not silently</li><li>any approved structural correction requires an explicit citation-ID</li></ul>
+<p>Phase 0 gate:</p>
+<ul><li>baseline inventory exists and matches the validated current release;</li><li>no unexplained document or chunk-ID delta;</li><li>overlapping worktree changes are understood;</li><li>baseline tests are green, or failures are recorded before implementation.</li></ul>
+<h2 id="4-target-citation-contract">4. Target citation contract</h2>
+<p>Backend response:</p>
+<pre><code>{
+  &quot;id&quot;: &quot;ND-168-2024::dieu_6::khoan_5::diem_a::0091&quot;,
+  &quot;doc_id&quot;: &quot;ND-168-2024&quot;,
+  &quot;title&quot;: &quot;Nghị định 168/2024/NĐ-CP&quot;,
+  &quot;official_symbol&quot;: &quot;168/2024/NĐ-CP&quot;,
+  &quot;provision&quot;: &quot;Điều 6 khoản 5 điểm a&quot;,
+  &quot;article_path&quot;: {
+    &quot;chapter&quot;: &quot;Chương II&quot;,
+    &quot;section&quot;: &quot;Mục 1&quot;,
+    &quot;article&quot;: &quot;Điều 6&quot;,
+    &quot;clause&quot;: &quot;5&quot;,
+    &quot;point&quot;: &quot;a&quot;
+  },
+  &quot;heading_chain&quot;: [
+    &quot;Chương II&quot;,
+    &quot;Mục 1&quot;,
+    &quot;Điều 6. Xử phạt, trừ điểm giấy phép lái xe...&quot;
+  ],
+  &quot;text&quot;: &quot;5. Phạt tiền ...&quot;,
+  &quot;effective_date&quot;: &quot;2025-01-01&quot;,
+  &quot;effective_date_verified&quot;: true,
+  &quot;verifier_status&quot;: &quot;passed&quot;
+}</code></pre>
+<p>API remains snake_case. FE maps it to the existing camelCase <code>Citation</code> type.</p>
+<h2 id="5-workstreams">5. Workstreams</h2>
+<h3 id="cit-02a-canonical-document-registry">CIT-02A — Canonical document registry</h3>
+<p>Create one reviewed metadata record for each of the current 12 documents:</p>
+<ul><li>canonical Vietnamese title;</li><li>canonical official symbol;</li><li>document type;</li><li>issuer;</li><li>default effective date and verification state;</li><li>short display name.</li></ul>
+<p>Candidate location:</p>
+<pre><code>data/laws/metadata/documents.yaml</code></pre>
+<p>Rules:</p>
+<ul><li>one <code>doc_id</code> maps to exactly one canonical record;</li><li>corpus build fails for missing/duplicate current document IDs;</li><li>official symbol normalization happens during build, not in FE;</li><li>internal English retrieval labels must not become public titles.</li></ul>
+<p>Gate:</p>
+<p><code>LAW-</code>, <code>ND-</code>, or task/topic text;</p>
+<ul><li>all 12 current documents covered;</li><li>the exact document-ID set matches the Phase 0 baseline;</li><li>no public citation title starts with internal labels such as <code>Decree</code>,</li><li>exact expected title and symbol tests exist for every document.</li></ul>
+<h3 id="cit-02b-ocr-correction-ledger">CIT-02B — OCR correction ledger</h3>
+<p>Create a deterministic correction layer for confirmed OCR defects.</p>
+<p>Artifacts:</p>
+<pre><code>data/laws/metadata/ocr_corrections.yaml
+data/laws/eval/citation_quality/ocr_audit.md</code></pre>
+<p>Each correction must include:</p>
+<ul><li>document ID;</li><li>source chunk ID or stable source location;</li><li>original text;</li><li>corrected text;</li><li>official PDF/page or official-source reference;</li><li>reviewer status.</li></ul>
+<p>Rules:</p>
+<ul><li>only evidence-backed corrections;</li><li>no broad fuzzy replacement over all legal text;</li><li>do not let AI paraphrase statutory language;</li><li>correction changes content hash and corpus fingerprint;</li><li>preserve an audit trail without exposing local paths in API responses.</li></ul>
+<p>Mandatory regression fixture:</p>
+<p><code>ND-168-2024::dieu_6::khoan_5::diem_a::0091</code>.</p>
+<p>Gate:</p>
+<p>are preserved;</p>
+<ul><li>known sample OCR defects are gone;</li><li>legal meaning, amounts, vehicle classes, article/clause/point and punctuation</li><li>no unrelated chunk text changes.</li></ul>
+<h3 id="cit-02c-corpus-builder-integration">CIT-02C — Corpus builder integration</h3>
+<p>Update the corpus build so every released chunk receives:</p>
+<ul><li>canonical <code>title</code>;</li><li>canonical <code>official_symbol</code>;</li><li>resolved top-level validity fields;</li><li>cleaned <code>text</code>;</li><li>cleaned <code>heading_chain</code>;</li><li>compact structured <code>article_path</code>;</li><li>updated <code>content_hash</code>.</li></ul>
+<p>Inputs:</p>
+<ul><li>current raw/preprocessed legal text;</li><li>document registry;</li><li>validity metadata;</li><li>OCR correction ledger.</li></ul>
+<p>Build order:</p>
+<pre><code>ingest/preprocessed source
+→ canonical document metadata
+→ structured chunking and stable IDs
+→ reviewed OCR corrections with explicit text/heading target
+→ recompute cleaned text, enriched text, and base content hash
+→ validity inheritance/override and validity hash
+→ lookup/BM25
+→ manifest/checksums
+→ immutable candidate release</code></pre>
+<p>Integration requirements:</p>
+<p><code>content_hash</code> consistently;</p>
+<p>legal-text content hash remains stable;</p>
+<ul><li>load and validate the registry in the builder, not in React;</li><li>apply canonical title/symbol before chunk serialization;</li><li>a text correction must update <code>text</code>, derived <code>enriched_text</code>, and</li><li>title/symbol-only changes must change the release fingerprint even when the</li><li>deterministic rebuilds from identical inputs must be byte-identical.</li></ul>
+<p>Gate:</p>
+<ul><li>12 documents remain in scope;</li><li>expected chunk count stays 4,825 unless separately approved;</li><li>zero unexpected chunk-ID drift;</li><li>all chunks have canonical title/symbol;</li><li>every chunk has explicit <code>effective_date_verified</code>;</li><li>release fingerprint changes when metadata or text changes.</li></ul>
+<h3 id="cit-02d-citation-resolver-contract">CIT-02D — Citation resolver contract</h3>
+<p>Update <code>traffic_rag/runtime/citations.py</code> to:</p>
+<ul><li>return <code>effective_date_verified</code>;</li><li>build compact <code>provision</code> from article/clause/point only;</li><li>keep chapter and section in structured fields/breadcrumbs;</li><li>preserve exact cleaned legal text;</li><li>reject local paths and unsafe fields;</li><li>fail closed for invalid corpus release.</li><li>keep <code>verifier_status</code> semantically separate from date verification.</li></ul>
+<p>Compact provision precedence:</p>
+<pre><code>article + clause + point
+→ article
+→ appendix/table locator
+→ final heading
+→ citation ID fallback</code></pre>
+<p>Example:</p>
+<pre><code>Điều 6 khoản 5 điểm a</code></pre>
+<p>not:</p>
+<pre><code>Chương II ... Mục 1 ... Điều 6 khoản 5 điểm a</code></pre>
+<p>Gate:</p>
+<p><code>verifier_status</code>.</p>
+<ul><li>single and batch resolve tests pass;</li><li>no 503 for multiline legal text;</li><li>no local source path leakage;</li><li>validity fields match the deployed chunk.</li><li>missing/false date verification is preserved and never upgraded from</li></ul>
+<h3 id="cit-02e-fe-sourcepanel-redesign">CIT-02E — FE SourcePanel redesign</h3>
+<p>Source list item:</p>
+<pre><code>[1] Nghị định 168/2024/NĐ-CP
+Điều 6 khoản 5 điểm a</code></pre>
+<p>Detail panel:</p>
+<ul><li>status chip;</li><li>canonical title;</li><li>official symbol;</li><li>compact provision;</li><li>localized effective date;</li><li>optional collapsed breadcrumb;</li><li>exact cited text.</li></ul>
+<p>FE behavior:</p>
+<p>type;</p>
+<p>metadata.</p>
+<ul><li>format <code>YYYY-MM-DD</code> as <code>DD/MM/YYYY</code> using a deterministic date-only helper;</li><li>do not parse a date-only value through local timezone conversion;</li><li>show “Chưa xác minh” when the date is missing or verification is false;</li><li>show breadcrumb once;</li><li>collapse long chapter/section text by default;</li><li>retain raw citation ID only in diagnostic/accessible metadata;</li><li>preserve mobile drawer and desktop side panel behavior.</li><li>map <code>effective_date_verified</code> from API snake_case into the FE <code>Citation</code></li><li>treat an absent verification field as unverified for presentation safety;</li><li>use citation-ID title parsing only as a degraded fallback, never as canonical</li></ul>
+<p>Files likely affected:</p>
+<ul><li><code>frontend/src/lib/citationDisplay.ts</code>;</li><li><code>frontend/src/components/SourcePanel.tsx</code>;</li><li><code>frontend/src/types.ts</code>;</li><li><code>frontend/src/index.css</code>;</li><li>FE citation/API tests.</li></ul>
+<p>Gate:</p>
+<ul><li>no repeated long provision;</li><li>desktop and mobile snapshots/contract tests pass;</li><li>keyboard and screen-reader labels remain meaningful;</li><li>missing source details degrade safely.</li></ul>
+<h3 id="cit-02f-candidate-release-and-deployment">CIT-02F — Candidate release and deployment</h3>
+<p>1. Build an immutable candidate corpus release. 2. Validate checksums and manifest. 3. Run BE corpus/citation/source-verification tests. 4. Run retrieval regression tests. 5. Deploy candidate corpus before deploying FE presentation changes. 6. Promote through the existing release helper:</p>
+<p>implemented by <code>traffic_rag/corpus_release.py</code>;</p>
+<p>7. Restart BE and verify readiness. 8. Smoke <code>/v1/citations/resolve</code>. 9. Deploy FE. 10. Smoke desktop and mobile SourcePanel.</p>
+<ul><li>Linux/server: atomic symlink replacement;</li><li>environments without symlink support: validated staged directory copy as</li><li>R2: upload immutable release, then update the <code>current</code> object layout.</li></ul>
+<p>Required live smoke citation:</p>
+<pre><code>ND-168-2024::dieu_6::khoan_5::diem_a::0091</code></pre>
+<p>Expected:</p>
+<ul><li>title <code>Nghị định 168/2024/NĐ-CP</code>;</li><li>symbol <code>168/2024/NĐ-CP</code>;</li><li>provision <code>Điều 6 khoản 5 điểm a</code>;</li><li>effective date <code>2025-01-01</code> from API and <code>01/01/2025</code> in FE;</li><li>corrected exact text;</li><li><code>verifier_status=passed</code>;</li><li>no citation 503.</li></ul>
+<h2 id="6-test-matrix">6. Test matrix</h2>
+<div class="table-wrap"><table>
+<tr><th>Case</th><th>Expected result</th></tr>
+<tr><td>Canonical title</td><td>Vietnamese official title</td></tr>
+<tr><td>Canonical symbol</td><td>Correct casing and <code>NĐ-CP</code></td></tr>
+<tr><td>Compact provision</td><td>Article/clause/point only</td></tr>
+<tr><td>Heading breadcrumb</td><td>Shown once, collapsible</td></tr>
+<tr><td>Verified date</td><td>Localized <code>DD/MM/YYYY</code></td></tr>
+<tr><td>Missing/unverified date</td><td>“Chưa xác minh”</td></tr>
+<tr><td>Missing verification flag</td><td>Treated as unverified, never inferred from source status</td></tr>
+<tr><td>Delayed-effective exception</td><td>Exception date, not document default</td></tr>
+<tr><td>OCR-corrected chunk</td><td>Exact reviewed legal text</td></tr>
+<tr><td>Multiline text</td><td>Resolves without 503</td></tr>
+<tr><td>Missing citation ID</td><td>Listed in <code>missing</code></td></tr>
+<tr><td>Unsafe path payload</td><td>Resolver fails closed</td></tr>
+<tr><td>Appendix/table-only locator</td><td>Compact legal locator, then safe fallback</td></tr>
+<tr><td>Deterministic rebuild</td><td>Identical inputs produce byte-identical artifacts</td></tr>
+<tr><td>Registry duplicate/missing ID</td><td>Build fails</td></tr>
+<tr><td>OCR scope</td><td>Only ledger-targeted chunks change</td></tr>
+<tr><td>History reload</td><td>Citation details resolve identically</td></tr>
+<tr><td>Mobile panel</td><td>No overflow or duplicated headings</td></tr>
+</table></div>
+<h2 id="7-risks-and-controls">7. Risks and controls</h2>
+<div class="table-wrap"><table>
+<tr><th>Risk</th><th>Impact</th><th>Control</th></tr>
+<tr><td>OCR correction changes legal meaning</td><td>Critical</td><td>Official-source evidence, exact diff review, and target-scoped ledger</td></tr>
+<tr><td>OCR/heading correction drifts IDs</td><td>Historical citations fail</td><td>Text/display-heading corrections preserve structural paths; structural changes require migration map</td></tr>
+<tr><td>FE hardcodes stale law metadata</td><td>Incorrect display</td><td>Corpus registry is source of truth</td></tr>
+<tr><td>Wrong default effective date overrides exception</td><td>Incorrect legal status</td><td>Existing validity precedence and exception tests</td></tr>
+<tr><td>Corpus/FE deploy order mismatch</td><td>Temporary null/ugly output</td><td>Deploy BE corpus/API before FE</td></tr>
+<tr><td>Chunk IDs drift</td><td>Old history citations fail</td><td>Candidate diff gate</td></tr>
+<tr><td>Cache serves previous corpus answer</td><td>Stale metadata</td><td>Fingerprint-based cache identity</td></tr>
+<tr><td>Long headings still duplicate</td><td>Poor UX</td><td>Compact provision contract and UI tests</td></tr>
+<tr><td>Date timezone shift</td><td>Wrong displayed day</td><td>Date-only formatter without timezone conversion</td></tr>
+</table></div>
+<p>Overall risk: <strong>high for corpus text corrections</strong>, <strong>medium for API/FE presentation</strong>.</p>
+<h2 id="8-rollback">8. Rollback</h2>
+<p>Corpus rollback:</p>
+<p>1. Repoint <code>corpus/current</code> to the prior immutable release. 2. Restart BE. 3. Verify health and one citation.</p>
+<p>FE rollback:</p>
+<p>1. Redeploy the previous Vercel build. 2. Keep the API response backward-compatible.</p>
+<p>Rollback triggers:</p>
+<ul><li>changed legal meaning;</li><li>missing or wrong effective date;</li><li>unexpected chunk-ID change;</li><li>citation 5xx;</li><li>source verification regression;</li><li>retrieval regression;</li><li>unusable mobile/desktop source panel.</li></ul>
+<h2 id="9-definition-of-done">9. Definition of done</h2>
+<p>CIT-02 is complete when:</p>
+<ul><li>all 12 current documents have canonical public metadata;</li><li>the mandatory ND-168 sample contains reviewed text;</li><li>candidate corpus passes integrity and retrieval gates;</li><li>citation API returns compact and complete metadata;</li><li>FE displays canonical title, compact provision and localized date;</li><li>no duplicated long heading remains;</li><li>desktop/mobile/accessibility tests pass;</li><li>production smoke passes;</li><li>rollback is documented and verified.</li></ul>
+<p>Allowed final decisions:</p>
+<ul><li><code>promote_citation_quality_release</code>;</li><li><code>hold_for_ocr_evidence</code>;</li><li><code>rollback_candidate</code>;</li><li><code>campaign_invalid</code>.</li></ul>
+<h2 id="10-recommended-order">10. Recommended order</h2>
+<p>1. Phase 0 baseline inventory, contract freeze, and dirty-worktree audit. 2. CIT-02A canonical document registry. 3. CIT-02B OCR correction ledger and ID policy. 4. CIT-02C corpus build integration. 5. CIT-02D resolver contract. 6. CIT-02E SourcePanel redesign. 7. CIT-02F candidate release, BE deployment, then FE deployment.</p>
+</article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "schema": "merge100-source-split-audit-receipt-v1",
+  "gate": "PASS_MERGE100_SOURCE_SPLIT_PROTECTION_AUDIT",
+  "question_count": 100,
+  "pair_count": 488,
+  "global_question_train_admitted": false,
+  "provider_calls": 0,
+  "reviewer": "Codex /root/merge100_split",
+  "supplemental_source_revision_gate": "488/488 PASS using exact unified37 inventory and verified old TT12 overlay",
+  "source_revision_checks_v1_disposition": "diagnostic_only_false_mismatch_for_TT12_0166_due_raw_pool_without_verified_overlay; v2 supersedes supplemental v1 check",
+  "custom_runtime_contexts_verified": [
+    "pilot029-034 exact source heading prefix and source runtime suffix",
+    "next50 b027/b029 exact positive review runtime hash and legal body in selected source"
+  ],
+  "current_v72_train_id_overlap": 0,
+  "protected_overlap": 0,
+  "label_contradictions": 0,
+  "historical_model_training_lineage_audited": false,
+  "artifacts": [
+    {
+      "path": "audit.py",
+      "sha256": "77a66f54ba7e70ecda52634d1f0513276ff11382dfb907b15d122e7904dccfa4",
+      "bytes": 15619
+    },
+    {
+      "path": "input-pins.json",
+      "sha256": "20a86638ec6a85922f1fcbd26c5687b677c2904f2e788080600170ae0ee6b18c",
+      "bytes": 4854
+    },
+    {
+      "path": "label-contradictions.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "question-results.jsonl",
+      "sha256": "b882653ec172314aa13e70d5d935038318c2b0d54bd659ef1e81533b652b59c9",
+      "bytes": 354962
+    },
+    {
+      "path": "source-gate-audit.jsonl",
+      "sha256": "6f5bf68ab90bfe16ad3cc61ca32ae6755c4a298add044050c19c9772b6adb343",
+      "bytes": 1304453
+    },
+    {
+      "path": "source-revision-checks-v2.jsonl",
+      "sha256": "4eb147424685de0d63e0e252d2f986fda30cd5223b17f6561e04ac1460551495",
+      "bytes": 292559
+    },
+    {
+      "path": "source-revision-checks.jsonl",
+      "sha256": "ba0af4f8325b948e2750c6aecb57b1918c52b0521d0096159a3ec3e6fae3d83d",
+      "bytes": 276989
+    },
+    {
+      "path": "summary.json",
+      "sha256": "ac6aac28b28a9b7d0d0718c7ad148a4b1017ccc2d5ffae237ca728746af28ae2",
+      "bytes": 1352
+    }
+  ]
+}

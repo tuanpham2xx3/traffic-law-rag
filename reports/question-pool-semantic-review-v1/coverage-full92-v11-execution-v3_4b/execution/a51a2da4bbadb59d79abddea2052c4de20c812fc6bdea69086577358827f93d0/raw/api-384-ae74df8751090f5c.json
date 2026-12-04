@@ -1,0 +1,187 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 16262,
+    "completion_tokens": 2512,
+    "total_tokens": 18774,
+    "completion_tokens_details": {
+      "reasoning_tokens": 11984
+    }
+  },
+  "response": {
+    "id": "job_e8470fc38322bbfa",
+    "source_hash": "64afcde910ca34d8dae1d43bca41c0ac60a8140e651cd567c9c98cc7709fa5f9",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Đối với xe tải thùng hở có mui, chiều cao xếp hàng hóa cho phép là chiều cao giới hạn trong phạm vi thùng xe theo thiết kế được ghi trong Giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "xe tải thùng hở có mui",
+        "vehicle": "xe tải thùng hở có mui",
+        "action": "xếp hàng hóa trong giới hạn chiều cao phạm vi thùng xe theo thiết kế ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe",
+        "conditions": [
+          "xe tải thùng hở có mui"
+        ],
+        "thresholds": [
+          "chiều cao giới hạn trong phạm vi thùng xe theo thiết kế được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe"
+        ],
+        "exceptions": [],
+        "topic": "chiều cao xếp hàng hóa trên xe tải thùng hở có mui"
+      },
+      {
+        "id": "p2",
+        "fact": "Đối với xe tải thùng hở không mui, hàng hóa xếp trên xe vượt quá chiều cao của thùng xe theo thiết kế được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe phải được chằng buộc, kê, chèn chắc chắn đảm bảo an toàn khi tham gia giao thông trên đường bộ.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "hàng hóa xếp trên xe tải thùng hở không mui",
+        "vehicle": "xe tải thùng hở không mui",
+        "action": "chằng buộc, kê, chèn chắc chắn đảm bảo an toàn khi tham gia giao thông trên đường bộ",
+        "conditions": [
+          "xe tải thùng hở không mui",
+          "hàng hóa xếp trên xe vượt quá chiều cao của thùng xe theo thiết kế được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "chằng buộc, kê, chèn hàng hóa trên xe tải thùng hở không mui"
+      },
+      {
+        "id": "p3",
+        "fact": "Đối với xe tải thùng hở không mui có khối lượng hàng hóa chuyên chở theo thiết kế từ 5 tấn trở lên được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe, chiều cao xếp hàng hóa cho phép không quá 4,2 mét tính từ điểm cao nhất của mặt đường xe chạy trở lên.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "xe tải thùng hở không mui có khối lượng hàng hóa chuyên chở theo thiết kế từ 5 tấn trở lên",
+        "vehicle": "xe tải thùng hở không mui",
+        "action": "xếp hàng hóa với chiều cao không quá 4,2 mét tính từ điểm cao nhất của mặt đường xe chạy trở lên",
+        "conditions": [
+          "xe tải thùng hở không mui",
+          "khối lượng hàng hóa chuyên chở theo thiết kế từ 5 tấn trở lên được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe"
+        ],
+        "thresholds": [
+          "chiều cao xếp hàng hóa không quá 4,2 mét tính từ điểm cao nhất của mặt đường xe chạy trở lên"
+        ],
+        "exceptions": [],
+        "topic": "chiều cao xếp hàng hóa trên xe tải thùng hở không mui có khối lượng chuyên chở từ 5 tấn trở lên"
+      },
+      {
+        "id": "p4",
+        "fact": "Đối với xe tải thùng hở không mui có khối lượng hàng hóa chuyên chở theo thiết kế từ 2,5 tấn đến dưới 5 tấn được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe, chiều cao xếp hàng hóa cho phép không quá 3,5 mét tính từ điểm cao nhất của mặt đường xe chạy trở lên.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "xe tải thùng hở không mui có khối lượng hàng hóa chuyên chở theo thiết kế từ 2,5 tấn đến dưới 5 tấn",
+        "vehicle": "xe tải thùng hở không mui",
+        "action": "xếp hàng hóa với chiều cao không quá 3,5 mét tính từ điểm cao nhất của mặt đường xe chạy trở lên",
+        "conditions": [
+          "xe tải thùng hở không mui",
+          "khối lượng hàng hóa chuyên chở theo thiết kế từ 2,5 tấn đến dưới 5 tấn được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe"
+        ],
+        "thresholds": [
+          "chiều cao xếp hàng hóa không quá 3,5 mét tính từ điểm cao nhất của mặt đường xe chạy trở lên"
+        ],
+        "exceptions": [],
+        "topic": "chiều cao xếp hàng hóa trên xe tải thùng hở không mui có khối lượng chuyên chở từ 2,5 tấn đến dưới 5 tấn"
+      },
+      {
+        "id": "p5",
+        "fact": "Đối với xe tải thùng hở không mui có khối lượng hàng hóa chuyên chở theo thiết kế dưới 2,5 tấn được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe, chiều cao xếp hàng hóa cho phép không quá 2,8 mét tính từ điểm cao nhất của mặt đường xe chạy trở lên.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "xe tải thùng hở không mui có khối lượng hàng hóa chuyên chở theo thiết kế dưới 2,5 tấn",
+        "vehicle": "xe tải thùng hở không mui",
+        "action": "xếp hàng hóa với chiều cao không quá 2,8 mét tính từ điểm cao nhất của mặt đường xe chạy trở lên",
+        "conditions": [
+          "xe tải thùng hở không mui",
+          "khối lượng hàng hóa chuyên chở theo thiết kế dưới 2,5 tấn được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe"
+        ],
+        "thresholds": [
+          "chiều cao xếp hàng hóa không quá 2,8 mét tính từ điểm cao nhất của mặt đường xe chạy trở lên"
+        ],
+        "exceptions": [],
+        "topic": "chiều cao xếp hàng hóa trên xe tải thùng hở không mui có khối lượng chuyên chở dưới 2,5 tấn"
+      },
+      {
+        "id": "p6",
+        "fact": "Đối với xe chở công te nơ, chiều cao xếp hàng hóa tính từ điểm cao nhất của mặt đường xe chạy trở lên không quá 4,35 mét.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "xe chở công te nơ",
+        "vehicle": "xe chở công te nơ",
+        "action": "xếp hàng hóa với chiều cao không quá 4,35 mét tính từ điểm cao nhất của mặt đường xe chạy trở lên",
+        "conditions": [
+          "xe chở công te nơ"
+        ],
+        "thresholds": [
+          "chiều cao xếp hàng hóa tính từ điểm cao nhất của mặt đường xe chạy trở lên không quá 4,35 mét"
+        ],
+        "exceptions": [],
+        "topic": "chiều cao xếp hàng hóa đối với xe chở công te nơ"
+      }
+    ],
+    "unresolved_scope": null,
+    "completeness_notes": "Đã trích xuất đầy đủ các mệnh đề quy chuẩn chiều cao hàng hóa từ b1 đến b5. Các phần b6 và b7 là quy định viện dẫn thuần túy đến Luật Trật tự, an toàn giao thông đường bộ mà không mang nội dung định lượng tại văn bản này nên được xếp loại reference_dependency.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định chiều cao xếp hàng hóa cho phép đối với xe tải thùng hở có mui."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định điều kiện chằng buộc, chèn lót khi hàng vượt chiều cao thùng xe và quy định chiều cao xếp hàng cho phép của xe tải thùng hở không mui từ 5 tấn trở lên."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định chiều cao xếp hàng hóa cho phép của xe tải thùng hở không mui từ 2,5 tấn đến dưới 5 tấn."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Quy định chiều cao xếp hàng hóa cho phép của xe tải thùng hở không mui dưới 2,5 tấn."
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Quy định chiều cao xếp hàng hóa cho phép đối với xe chở công te nơ."
+      },
+      {
+        "source_unit_id": "b6",
+        "status": "reference_dependency",
+        "reason": "Quy định dẫn chiếu về chiều cao xếp hàng rời, vật liệu xây dựng, phế thải đến điểm đ khoản 1 Điều 49 Luật Trật tự, an toàn giao thông đường bộ mà không chứa nội dung quy chuẩn độc lập."
+      },
+      {
+        "source_unit_id": "b7",
+        "status": "reference_dependency",
+        "reason": "Quy định dẫn chiếu về chiều cao xếp hàng của xe mô tô, xe gắn máy đến khoản 5 Điều 33 Luật Trật tự, an toàn giao thông đường bộ mà không chứa nội dung quy chuẩn độc lập."
+      }
+    ]
+  },
+  "seconds": 106.62,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

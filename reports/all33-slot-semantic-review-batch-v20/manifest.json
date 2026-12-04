@@ -1,0 +1,48 @@
+{
+  "schema": "all33-slot-semantic-review-manifest-v1",
+  "passed": true,
+  "files": [
+    {
+      "path": "receipts.jsonl",
+      "sha256": "9ea0395761bee1bb82bd995ef7aae7caf072b2c36caf55b2d7f0bd6b3f87b06e",
+      "size_bytes": 23611
+    },
+    {
+      "path": "all-406-receipts.jsonl",
+      "sha256": "5788b5fa8da57732b401c781a5a402a70484e312e5914b31c5caa32c92eb0cec",
+      "size_bytes": 319878
+    },
+    {
+      "path": "supplement-packet.jsonl",
+      "sha256": "f7948dbbfdf7d696a5d00daace5b39475dd5a17cf9b2e3828ff7f7b0966ae6cf",
+      "size_bytes": 66281
+    },
+    {
+      "path": "summary.json",
+      "sha256": "72c0daf754123e1f9683de8a4a3410342e29d3f0990eb4794e6a6615f39b18fd",
+      "size_bytes": 785
+    },
+    {
+      "path": "integrity.json",
+      "sha256": "57ebcd6e9cfde9e58014054d66c63af5a08cb52562c60e250cda1dcbc67d8bdf",
+      "size_bytes": 244
+    }
+  ],
+  "inputs": [
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-coverage-v2-r5\\02-answer-units\\answer-units.jsonl",
+      "sha256": "f4e9e0423e384f67238325f3a0879f5bffe102ee57509c1435da5ec5be194dc9"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-slot-source-review-v3\\screening.jsonl",
+      "sha256": "11fd66b0c5e136dcccc75b2f93d127a8393ca08feb69a6d224b8b68fdbd4b84c"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-slot-semantic-review-batch-v19\\all-376-receipts.jsonl",
+      "sha256": "693e97aefda9083ecd26010b2b53f19d07ddd1abb4489eef3970fe988d43ea06"
+    }
+  ],
+  "reviewed_scope": "30 additional non-TT73 candidates; exact Markdown source/hash/span quote checks",
+  "train_admitted": false,
+  "current_law_certified": false
+}

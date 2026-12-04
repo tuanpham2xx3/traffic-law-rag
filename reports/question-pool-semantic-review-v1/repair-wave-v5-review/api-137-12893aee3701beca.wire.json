@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-yg3kaui7CZrcvr0P2aXmsAk",
+  "object": "chat.completion",
+  "created": 1793330635,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"authoring-wave-10\",\n      \"answerable\": true,\n      \"complete\": true,\n      \"facts_supported\": [\n        true\n      ],\n      \"scope_correct\": true,\n      \"conditions_correct\": true,\n      \"no_external_context\": true,\n      \"reason\": \"The positive_visible text explicitly answers the query regarding the exception reference article/clause, and the fact accurately captures this information.\",\n      \"negatives\": [],\n      \"subject_scope_supported\": true,\n      \"subject_evidence\": [\n        {\n          \"subject\": \"Biển số xe trúng đấu giá\",\n          \"quote\": \"Biển số xe trúng đấu giá\"\n        }\n      ],\n      \"facts_concrete\": [\n        true\n      ],\n      \"complete_enumeration\": true\n    },\n    {\n      \"id\": \"authoring-wave-13\",\n      \"answerable\": true,\n      \"complete\": true,\n      \"facts_supported\": [\n        true\n      ],\n      \"scope_correct\": true,\n      \"conditions_correct\": true,\n      \"no_external_context\": true,\n      \"reason\": \"The positive_visible text directly answers the query concerning the article reference for the exception regarding the repeal of Nghị định 39/2023/NĐ-CP, and the fact is fully supported.\",\n      \"negatives\": [],\n      \"subject_scope_supported\": true,\n      \"subject_evidence\": [\n        {\n          \"subject\": \"Nghị định số 39/2023/NĐ-CP\",\n          \"quote\": \"Nghị định số 39/2023/NĐ-CP ngày 26 tháng 6 năm 2023 của Chính phủ quy định chi tiết một số điều Nghị quyết số 73/2022/QH15 ngày 15 tháng 11 năm 2022 của Quốc hội về thí điểm đấu giá biển số xe ô tô\"\n        }\n      ],\n      \"facts_concrete\": [\n        true\n      ],\n      \"complete_enumeration\": true\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3481,
+    "completion_tokens": 512,
+    "total_tokens": 3993
+  }
+}

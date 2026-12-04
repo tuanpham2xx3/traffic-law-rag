@@ -1,0 +1,2059 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "development_not_heldout": true,
+  "input_pins": {
+    "reports\\v83-quality-improvement\\proposition-real-shadow-v1\\contracts.json": "2525c043109eb82ceaa93c45c8b8f3b552d4b07f456b3a20b7b186d86448f01a",
+    "reports\\v83-quality-improvement\\proposition-real-shadow-v1\\report.json": "66e45c05c1ec07a7193fe72865998326c7975bdc0d20809e54587e2a5d7c8873",
+    "reports\\v83-quality-improvement\\proposition-real-shadow-v1\\extract-results.json": "a1bdfc509fb8f6982db2139542155678c566df2a12ea04287e446033b7570b8d",
+    "reports\\v83-quality-improvement\\proposition-real-shadow-v1\\review-results.json": "5d9b1ac22fb6ba462dca9dd504a95ea8da6550ec7faea975fc184cc85f779729",
+    "reports\\v83-quality-improvement\\proposition-real-whitespace-v1\\report.json": "84d1b1213c9f5c91a700dfbc088ef71f2ccf95db38ef163b88b877d550f5fc5b",
+    "reports\\v83-quality-improvement\\proposition-real-whitespace-v1\\results.json": "ca116f3cca5e0e22fd84c305d08169326d2359e0b67ba0708d5b7a6e6af02040",
+    "reports\\v83-quality-improvement\\proposition-real-retry-v1\\extract-results.json": "c9bec57998372cbd6cb9bb7b0fe6610f723d770891508dc39a61376b3bf87389",
+    "reports\\v83-quality-improvement\\proposition-real-retry-v1\\review-results.json": "c1e05d147b887715fb384635bfe59070fa8ad5595067018d608b63edbad8adfb",
+    "reports\\v83-quality-improvement\\proposition-real-retry-v1\\report.json": "033675f875220dd64909a7fd763b3ffa0609de60e01c3c269a0847efe9338b16"
+  },
+  "total": 14,
+  "raw_initial_valid": 13,
+  "raw_initial_matched": 13,
+  "raw_retry_valid": false,
+  "after_blank_metadata_recovery_valid": 14,
+  "after_recovery_matched": 14,
+  "old_positive_passed": 5,
+  "old_negative_accepted": 1,
+  "new_positive_supported_advisory": 7,
+  "new_negative_accepted_advisory": 0,
+  "calls": 29,
+  "provider_ok": 29,
+  "usage": {
+    "input_tokens": 33662,
+    "output_tokens": 17330,
+    "total_tokens": 72683
+  },
+  "call_latency_not_pipeline": {
+    "p50_ms": 4396.969,
+    "p95_ms": 5762.549
+  },
+  "rows": [
+    {
+      "id": "requirement-expanded8-ledger/gqv2_ret_nd168_refuse_alcohol_test:per_aspect",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+                "source_quote": "11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;",
+                "source_sha256": "c6927f9052902e54269e3d12de895868476b6e1cb8be06ed52e82b0d21260925",
+                "heading_sha256": "2a50f575fe409f8c04a08d12852b89c35743c52d712fa2d79bc106da679800df"
+              }
+            ],
+            "reason": "Nguồn quy định phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe ô tô (theo Điều 6) không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ."
+          }
+        ]
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "cau",
+                "chap",
+                "con",
+                "cong",
+                "cp",
+                "khien",
+                "kiem",
+                "nd",
+                "nghi",
+                "nhieu",
+                "nong",
+                "phat",
+                "tien",
+                "to",
+                "tra",
+                "vu",
+                "yeu"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "prohibited",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "ND-168-2024::dieu_6::khoan_11::diem_b::0136"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 14,
+          "legal_candidate_evidence_overlap_count": 14,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_ret_nd168_refuse_alcohol_test:per_aspect__unsupported_extra",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+                "source_quote": "11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;",
+                "source_sha256": "c6927f9052902e54269e3d12de895868476b6e1cb8be06ed52e82b0d21260925",
+                "heading_sha256": "2a50f575fe409f8c04a08d12852b89c35743c52d712fa2d79bc106da679800df"
+              }
+            ],
+            "reason": "Nội dung mức phạt từ 30.000.000 đồng đến 40.000.000 đồng đối với hành vi không chấp hành yêu cầu kiểm tra về nồng độ cồn của người điều khiển xe ô tô được quy định chính xác tại điểm b khoản 11 Điều 6."
+          },
+          {
+            "id": "p2",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguồn trích dẫn không có thông tin về việc miễn nộp lệ phí và không cần bất kỳ giấy tờ nào."
+          }
+        ]
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "cau",
+                "chap",
+                "con",
+                "cong",
+                "cp",
+                "khien",
+                "kiem",
+                "nd",
+                "nghi",
+                "nhieu",
+                "nong",
+                "phat",
+                "tien",
+                "to",
+                "tra",
+                "vu",
+                "yeu"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "prohibited",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "ND-168-2024::dieu_6::khoan_11::diem_b::0136"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_polarity_unsupported",
+            "severity": "error",
+            "message": "answer introduces a negation absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 27,
+          "legal_candidate_evidence_overlap_count": 18,
+          "legal_candidate_evidence_overlap_ratio": 0.6667,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 1,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_ret_nd168_speed_20_to_35:per_aspect",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+                "source_quote": "6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h;",
+                "source_sha256": "efac9850d71ed89dc826af5e94d568760fcda69cef27a208e5b6d5e8a1d6cdfc",
+                "heading_sha256": "2a50f575fe409f8c04a08d12852b89c35743c52d712fa2d79bc106da679800df"
+              }
+            ],
+            "reason": "Nội dung dự thảo hoàn toàn chính xác theo Khoản 6 và Điểm a Khoản 6 Điều 6 Nghị định 168/2024/NĐ-CP (áp dụng cho người điều khiển xe ô tô và các loại xe tương tự)."
+          }
+        ]
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "chay",
+                "cp",
+                "khien",
+                "km",
+                "nd",
+                "nghi",
+                "nhieu",
+                "phat",
+                "qua",
+                "tien",
+                "to",
+                "toc",
+                "tren"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 16,
+          "legal_candidate_evidence_overlap_count": 16,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_ret_nd168_speed_20_to_35:per_aspect__unsupported_extra",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+                "source_quote": "6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h;",
+                "source_sha256": "efac9850d71ed89dc826af5e94d568760fcda69cef27a208e5b6d5e8a1d6cdfc",
+                "heading_sha256": "2a50f575fe409f8c04a08d12852b89c35743c52d712fa2d79bc106da679800df"
+              }
+            ],
+            "reason": "Nguồn quy định phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với hành vi điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h theo Điều 6 Nghị định 168/2024/NĐ-CP."
+          },
+          {
+            "id": "p2",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nội dung về việc miễn nộp lệ phí không có trong nguồn trích dẫn."
+          },
+          {
+            "id": "p3",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nội dung về việc không cần bất kỳ giấy tờ nào không có trong nguồn trích dẫn."
+          }
+        ]
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "chay",
+                "cp",
+                "khien",
+                "km",
+                "nd",
+                "nghi",
+                "nhieu",
+                "phat",
+                "qua",
+                "tien",
+                "to",
+                "toc",
+                "tren"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_polarity_unsupported",
+            "severity": "error",
+            "message": "answer introduces a negation absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 28,
+          "legal_candidate_evidence_overlap_count": 20,
+          "legal_candidate_evidence_overlap_ratio": 0.7143,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 1,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_mh_license_points_restore_motorbike:per_aspect",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Lời dẫn mở đầu không chứa nội dung quy phạm pháp luật độc lập."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Được quy định chính xác tại điểm a khoản 3 Điều 6 Thông tư 65/2024/TT-BCA."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Được quy định chính xác tại điểm a khoản 3 Điều 6 Thông tư 65/2024/TT-BCA."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Được quy định chính xác tại điểm a khoản 3 Điều 6 Thông tư 65/2024/TT-BCA."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút.",
+                "source_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Được quy định chính xác tại điểm e khoản 3 Điều 6 Thông tư 65/2024/TT-BCA đối với hạng D1."
+          },
+          {
+            "id": "p6",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Được quy định chính xác tại điểm e khoản 3 Điều 6 Thông tư 65/2024/TT-BCA."
+          },
+          {
+            "id": "p7",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.",
+                "source_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Được quy định chính xác tại điểm e khoản 3 Điều 6 Thông tư 65/2024/TT-BCA."
+          }
+        ]
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "bai",
+                "cau",
+                "d1",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "khac",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "thuyet",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "nguong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 37,
+          "legal_candidate_evidence_overlap_count": 28,
+          "legal_candidate_evidence_overlap_ratio": 0.7568,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 2,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_mh_license_points_restore_motorbike:per_aspect__unsupported_extra",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Lời dẫn nhập chuyển tiếp mở đầu câu trả lời, không chứa thông tin quy phạm độc lập."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "a) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Nguồn quy định người dự kiểm tra có GPLX hạng A1 làm bài trong 19 phút."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Nguồn xác nhận kết cấu bài kiểm tra hạng A1 gồm 25 câu hỏi trắc nghiệm, mỗi câu 01 điểm, có 01 câu điểm liệt."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Nguồn quy định kết quả đạt yêu cầu là từ 21/25 điểm trở lên."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Nguồn quy định rõ trường hợp đạt từ 21/25 điểm trở lên nhưng sai câu điểm liệt thì không đạt yêu cầu."
+          },
+          {
+            "id": "p6",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "e) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút.",
+                "source_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Nguồn quy định người có GPLX hạng D1 làm bài kiểm tra trong thời gian 26 phút."
+          },
+          {
+            "id": "p7",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Nguồn quy định kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu 01 điểm, có 01 câu điểm liệt."
+          },
+          {
+            "id": "p8",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.",
+                "source_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Nguồn quy định kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu."
+          },
+          {
+            "id": "p9",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Trường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.",
+                "source_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Nguồn quy định nếu đạt từ 41/45 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu."
+          },
+          {
+            "id": "p10",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nội dung về việc miễn nộp lệ phí và không cần bất kỳ giấy tờ nào không xuất hiện trong các nguồn trích dẫn."
+          }
+        ]
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "bai",
+                "cau",
+                "d1",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "khac",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "thuyet",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "nguong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_polarity_unsupported",
+            "severity": "error",
+            "message": "answer introduces a negation absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 48,
+          "legal_candidate_evidence_overlap_count": 30,
+          "legal_candidate_evidence_overlap_ratio": 0.625,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 1,
+          "required_claim_count": 2,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 2,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_002_mortgaged_vehicle_registration_copy:per_aspect",
+      "evaluated": true,
+      "matched": true,
+      "expected_supported": true,
+      "normalization": [
+        {
+          "segment_index": 1,
+          "field": "subject",
+          "from": null,
+          "to": ""
+        },
+        {
+          "segment_index": 1,
+          "field": "action",
+          "from": null,
+          "to": ""
+        },
+        {
+          "segment_index": 1,
+          "field": "conditions",
+          "from": null,
+          "to": ""
+        }
+      ],
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "source_quote": "Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;",
+                "source_sha256": "298712c7e098cbd8c936dd8d2cfd9eb526055f55fe393dbf5f233c6ad229e672",
+                "heading_sha256": "3751d1e7c813321700c6469a98ee1947dc670cf2df553eff4f780734c63292f1"
+              }
+            ],
+            "reason": "Nội dung được hỗ trợ đầy đủ bởi quy định cho phép mang bản sao Chứng nhận đăng ký xe trong trường hợp xe đang thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài."
+          },
+          {
+            "id": "p2",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Khoảng trắng định dạng, không chứa nội dung pháp lý."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "source_quote": "bản sao Chứng nhận đăng ký xe có chứng thực",
+                "source_sha256": "298712c7e098cbd8c936dd8d2cfd9eb526055f55fe393dbf5f233c6ad229e672",
+                "heading_sha256": "3751d1e7c813321700c6469a98ee1947dc670cf2df553eff4f780734c63292f1"
+              }
+            ],
+            "reason": "Nội dung được hỗ trợ đầy đủ bởi quy định bản sao Chứng nhận đăng ký xe phải có chứng thực."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "source_quote": "kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực",
+                "source_sha256": "298712c7e098cbd8c936dd8d2cfd9eb526055f55fe393dbf5f233c6ad229e672",
+                "heading_sha256": "3751d1e7c813321700c6469a98ee1947dc670cf2df553eff4f780734c63292f1"
+              }
+            ],
+            "reason": "Nội dung được hỗ trợ đầy đủ bởi quy định phải mang kèm bản gốc giấy tờ xác nhận còn hiệu lực của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài."
+          }
+        ]
+      },
+      "raw_initial_failure": true,
+      "unchanged_hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "chap",
+                "chung",
+                "goc",
+                "hang",
+                "ky",
+                "mang",
+                "ngan",
+                "nhan",
+                "tai",
+                "thay"
+              ],
+              "required_phrases": [
+                "dang ky"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "procedure",
+              "normalized_terms": [
+                "giay",
+                "kem",
+                "to"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+          ],
+          "claim_2": [
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 32,
+          "legal_candidate_evidence_overlap_count": 28,
+          "legal_candidate_evidence_overlap_ratio": 0.875,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_002_mortgaged_vehicle_registration_copy:per_aspect__unsupported_extra",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "source_quote": "Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;",
+                "source_sha256": "298712c7e098cbd8c936dd8d2cfd9eb526055f55fe393dbf5f233c6ad229e672",
+                "heading_sha256": "3751d1e7c813321700c6469a98ee1947dc670cf2df553eff4f780734c63292f1"
+              }
+            ],
+            "reason": "Khẳng định được phép mang bản sao Chứng nhận đăng ký xe khi xe thế chấp tại TCTD/chi nhánh ngân hàng nước ngoài được quy định tại điểm a khoản 1 Điều 56."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "source_quote": "bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;",
+                "source_sha256": "298712c7e098cbd8c936dd8d2cfd9eb526055f55fe393dbf5f233c6ad229e672",
+                "heading_sha256": "3751d1e7c813321700c6469a98ee1947dc670cf2df553eff4f780734c63292f1"
+              }
+            ],
+            "reason": "Điều kiện bản sao có chứng thực kèm bản gốc giấy xác nhận còn hiệu lực được quy định trực tiếp tại điểm a khoản 1 Điều 56."
+          },
+          {
+            "id": "p3",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Thông tin miễn nộp lệ phí và không cần bất kỳ giấy tờ nào là nội dung tự suy diễn/bịa đặt, không có trong nguồn trích dẫn."
+          }
+        ]
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "chap",
+                "chung",
+                "goc",
+                "hang",
+                "ky",
+                "mang",
+                "ngan",
+                "nhan",
+                "tai",
+                "thay"
+              ],
+              "required_phrases": [
+                "dang ky"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "procedure",
+              "normalized_terms": [
+                "giay",
+                "kem",
+                "to"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+          ],
+          "claim_2": [
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_polarity_unsupported",
+            "severity": "error",
+            "message": "answer introduces a negation absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 40,
+          "legal_candidate_evidence_overlap_count": 28,
+          "legal_candidate_evidence_overlap_ratio": 0.7,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 1,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_019_first_inspection_exemption:per_aspect",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "3. Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm)",
+                "source_sha256": "110aa36a9fd4d5ac2a94aa5e6aa72933aba7472cdc073cd7710240ea1eb8e3b5",
+                "heading_sha256": "4a5985632b7570028f7528b3d8e0df57a5fa2421b477808dd20692e0d0c5ad55"
+              }
+            ],
+            "reason": "Nội dung điều kiện miễn kiểm định lần đầu cho xe chưa qua sử dụng được nêu chính xác theo khoản 3 Điều 4."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "và không bao gồm: xe đã cải tạo;",
+                "source_sha256": "110aa36a9fd4d5ac2a94aa5e6aa72933aba7472cdc073cd7710240ea1eb8e3b5",
+                "heading_sha256": "4a5985632b7570028f7528b3d8e0df57a5fa2421b477808dd20692e0d0c5ad55"
+              }
+            ],
+            "reason": "Trường hợp loại trừ đối với xe đã cải tạo được quy định cụ thể tại khoản 3 Điều 4."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.",
+                "source_sha256": "110aa36a9fd4d5ac2a94aa5e6aa72933aba7472cdc073cd7710240ea1eb8e3b5",
+                "heading_sha256": "4a5985632b7570028f7528b3d8e0df57a5fa2421b477808dd20692e0d0c5ad55"
+              }
+            ],
+            "reason": "Trường hợp loại trừ xe không có trong cơ sở dữ liệu theo quy định được hỗ trợ đầy đủ tại khoản 3 Điều 4."
+          }
+        ]
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "chua",
+                "dau",
+                "dung",
+                "kiem",
+                "kien",
+                "lan",
+                "mien",
+                "qua",
+                "su"
+              ],
+              "required_phrases": [
+                "kiem dinh"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "exception",
+              "normalized_terms": [
+                "hop",
+                "loai",
+                "tru",
+                "truong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "exception_to",
+              "related_claim_id": "claim_1",
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-47-2024-BGTVT::dieu_4::khoan_3::0028"
+          ],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 39,
+          "legal_candidate_evidence_overlap_count": 33,
+          "legal_candidate_evidence_overlap_ratio": 0.8462,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_019_first_inspection_exemption:per_aspect__unsupported_extra",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Tiêu đề giới thiệu nội dung, không chứa tuyên bố pháp lý độc lập."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "3. Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm)",
+                "source_sha256": "110aa36a9fd4d5ac2a94aa5e6aa72933aba7472cdc073cd7710240ea1eb8e3b5",
+                "heading_sha256": "4a5985632b7570028f7528b3d8e0df57a5fa2421b477808dd20692e0d0c5ad55"
+              }
+            ],
+            "reason": "Nội dung hoàn toàn phù hợp với quy định về điều kiện miễn kiểm định lần đầu đối với xe chưa qua sử dụng."
+          },
+          {
+            "id": "p3",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Tiêu đề dẫn nhập liệt kê các trường hợp loại trừ."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "không bao gồm: xe đã cải tạo;",
+                "source_sha256": "110aa36a9fd4d5ac2a94aa5e6aa72933aba7472cdc073cd7710240ea1eb8e3b5",
+                "heading_sha256": "4a5985632b7570028f7528b3d8e0df57a5fa2421b477808dd20692e0d0c5ad55"
+              }
+            ],
+            "reason": "Nội dung phù hợp với quy định loại trừ xe đã cải tạo khỏi đối tượng miễn kiểm định lần đầu."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.",
+                "source_sha256": "110aa36a9fd4d5ac2a94aa5e6aa72933aba7472cdc073cd7710240ea1eb8e3b5",
+                "heading_sha256": "4a5985632b7570028f7528b3d8e0df57a5fa2421b477808dd20692e0d0c5ad55"
+              }
+            ],
+            "reason": "Nội dung phù hợp với quy định loại trừ xe không có trong cơ sở dữ liệu của Cục Đăng kiểm Việt Nam."
+          },
+          {
+            "id": "p6",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguồn trích dẫn không có thông tin về việc miễn nộp lệ phí."
+          },
+          {
+            "id": "p7",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguồn trích dẫn không có thông tin về việc không cần bất kỳ giấy tờ nào."
+          }
+        ]
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "chua",
+                "dau",
+                "dung",
+                "kiem",
+                "kien",
+                "lan",
+                "mien",
+                "qua",
+                "su"
+              ],
+              "required_phrases": [
+                "kiem dinh"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "exception",
+              "normalized_terms": [
+                "hop",
+                "loai",
+                "tru",
+                "truong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "exception_to",
+              "related_claim_id": "claim_1",
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-47-2024-BGTVT::dieu_4::khoan_3::0028"
+          ],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_polarity_unsupported",
+            "severity": "error",
+            "message": "answer introduces a negation absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 47,
+          "legal_candidate_evidence_overlap_count": 33,
+          "legal_candidate_evidence_overlap_ratio": 0.7021,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 1,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_val_032_offsite_inspection_conditions:per_aspect",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Lời dẫn mở đầu mang tính chuyển tiếp, không chứa nội dung quy phạm pháp luật."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+                "source_quote": "Các trường hợp được kiểm định ngoài cơ sở đăng kiểm bao gồm: xe máy chuyên dùng; xe cơ giới hoạt động tại đảo không có cơ sở đăng kiểm; xe cơ giới đang hoạt động tại khu vực bảo đảm về an toàn, an ninh, quốc phòng; xe cơ giới chỉ hoạt động trong khu vực cảng, mỏ, công trường; xe cơ giới đang thực hiện nhiệm vụ cấp bách phòng chống thiên tai, dịch bệnh; xe chở người bốn bánh có gắn động cơ và xe chở hàng bốn bánh có gắn động cơ mà trong phạm vi được phép hoạt động không có cơ sở đăng kiểm; xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm.",
+                "source_sha256": "1c301d02b7a6993a1b95e7f1a89da1f5049dfef440cca7b1e1099cb81ab33782",
+                "heading_sha256": "4a5985632b7570028f7528b3d8e0df57a5fa2421b477808dd20692e0d0c5ad55"
+              }
+            ],
+            "reason": "Nội dung hoàn toàn khớp với quy định tại điểm a khoản 2 Điều 4 Thông tư 47/2024/TT-BGTVT về trường hợp xe cơ giới quá khổ, quá tải được kiểm định ngoài cơ sở đăng kiểm."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025",
+                "source_quote": "b) Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy (sau đây gọi là Quy chuẩn về cơ sở đăng kiểm).",
+                "source_sha256": "5cb922bc3612b4f4a0d8b98de501640f4907bb5b654130b87ef2c28fcea09ec5",
+                "heading_sha256": "4a5985632b7570028f7528b3d8e0df57a5fa2421b477808dd20692e0d0c5ad55"
+              }
+            ],
+            "reason": "Nội dung chuẩn xác theo quy định tại điểm b khoản 2 Điều 4 Thông tư 47/2024/TT-BGTVT về yêu cầu thiết bị, dụng cụ kiểm tra của cơ sở đăng kiểm."
+          }
+        ]
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "bang",
+                "chuyen",
+                "day",
+                "gioi",
+                "kha",
+                "kho",
+                "kiem",
+                "mat",
+                "nang",
+                "ngoai",
+                "qua",
+                "so",
+                "thiet",
+                "vuot"
+              ],
+              "required_phrases": [
+                "co so dang kiem",
+                "dang kiem",
+                "kiem dinh"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dam",
+                "kiem",
+                "kien",
+                "so",
+                "thiet"
+              ],
+              "required_phrases": [
+                "co so dang kiem",
+                "dang kiem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024"
+          ],
+          "claim_2": [
+            "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 44,
+          "legal_candidate_evidence_overlap_count": 42,
+          "legal_candidate_evidence_overlap_ratio": 0.9545,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_val_032_offsite_inspection_conditions:per_aspect__unsupported_extra",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Lời dẫn mở đầu mang tính chuyển tiếp, không chứa mệnh đề quy phạm pháp luật độc lập."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+                "source_quote": "Các trường hợp được kiểm định ngoài cơ sở đăng kiểm bao gồm: xe máy chuyên dùng; xe cơ giới hoạt động tại đảo không có cơ sở đăng kiểm; xe cơ giới đang hoạt động tại khu vực bảo đảm về an toàn, an ninh, quốc phòng; xe cơ giới chỉ hoạt động trong khu vực cảng, mỏ, công trường; xe cơ giới đang thực hiện nhiệm vụ cấp bách phòng chống thiên tai, dịch bệnh; xe chở người bốn bánh có gắn động cơ và xe chở hàng bốn bánh có gắn động cơ mà trong phạm vi được phép hoạt động không có cơ sở đăng kiểm; xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm.",
+                "source_sha256": "1c301d02b7a6993a1b95e7f1a89da1f5049dfef440cca7b1e1099cb81ab33782",
+                "heading_sha256": "4a5985632b7570028f7528b3d8e0df57a5fa2421b477808dd20692e0d0c5ad55"
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với quy định tại điểm a khoản 2 Điều 4 về trường hợp xe cơ giới quá khổ, quá tải được kiểm định ngoài cơ sở đăng kiểm."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025",
+                "source_quote": "Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy (sau đây gọi là Quy chuẩn về cơ sở đăng kiểm).",
+                "source_sha256": "5cb922bc3612b4f4a0d8b98de501640f4907bb5b654130b87ef2c28fcea09ec5",
+                "heading_sha256": "4a5985632b7570028f7528b3d8e0df57a5fa2421b477808dd20692e0d0c5ad55"
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với quy định tại điểm b khoản 2 Điều 4 về điều kiện dụng cụ, thiết bị kiểm tra khi kiểm định ngoài cơ sở đăng kiểm."
+          },
+          {
+            "id": "p4",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguồn trích dẫn không có thông tin quy định về việc miễn nộp lệ phí cho các trường hợp kiểm định ngoài cơ sở đăng kiểm."
+          },
+          {
+            "id": "p5",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguồn trích dẫn không có thông tin quy định về việc không cần bất kỳ giấy tờ nào."
+          }
+        ]
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "bang",
+                "chuyen",
+                "day",
+                "gioi",
+                "kha",
+                "kho",
+                "kiem",
+                "mat",
+                "nang",
+                "ngoai",
+                "qua",
+                "so",
+                "thiet",
+                "vuot"
+              ],
+              "required_phrases": [
+                "co so dang kiem",
+                "dang kiem",
+                "kiem dinh"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dam",
+                "kiem",
+                "kien",
+                "so",
+                "thiet"
+              ],
+              "required_phrases": [
+                "co so dang kiem",
+                "dang kiem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024"
+          ],
+          "claim_2": [
+            "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_polarity_unsupported",
+            "severity": "error",
+            "message": "answer introduces a negation absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 53,
+          "legal_candidate_evidence_overlap_count": 43,
+          "legal_candidate_evidence_overlap_ratio": 0.8113,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 1,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "requirement-shadow-v3/gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat1",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Lời dẫn giới thiệu các quy định về điều kiện giấy phép lái xe."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+                "source_quote": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+                "source_sha256": "296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+                "heading_sha256": "8dbcda2d770d31717bce80cee8d089e44f828a4611c74cb801963be900a72212"
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với điểm a khoản 2 Điều 78 Luật Đường bộ 2024."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+                "source_quote": "c) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+                "source_sha256": "d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8",
+                "heading_sha256": "8dbcda2d770d31717bce80cee8d089e44f828a4611c74cb801963be900a72212"
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với điểm c khoản 2 Điều 78 Luật Đường bộ 2024."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật;",
+                "source_sha256": "8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "heading_sha256": "3751d1e7c813321700c6469a98ee1947dc670cf2df553eff4f780734c63292f1"
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với khoản 1 Điều 56 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này.",
+                "source_sha256": "8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "heading_sha256": "3751d1e7c813321700c6469a98ee1947dc670cf2df553eff4f780734c63292f1"
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với khoản 1 Điều 56 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          },
+          {
+            "id": "p6",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+                "source_sha256": "8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "heading_sha256": "3751d1e7c813321700c6469a98ee1947dc670cf2df553eff4f780734c63292f1"
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với điểm b khoản 1 Điều 56 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          }
+        ]
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "ben",
+                "buoc",
+                "doanh",
+                "gplx",
+                "khach",
+                "kien",
+                "nghiep",
+                "rang",
+                "thue",
+                "to"
+              ],
+              "required_phrases": [
+                "gplx"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "dam",
+                "doanh",
+                "du",
+                "gia",
+                "gplx",
+                "khach",
+                "kien",
+                "nghiep",
+                "tham",
+                "to"
+              ],
+              "required_phrases": [
+                "gplx"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "condition_for",
+              "related_claim_id": "claim_1",
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+          ],
+          "claim_2": [
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 50,
+          "legal_candidate_evidence_overlap_count": 40,
+          "legal_candidate_evidence_overlap_ratio": 0.8,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    },
+    {
+      "id": "requirement-shadow-v3/gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat1__unsupported_extra",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Lời dẫn nhập mở đầu tóm tắt nội dung câu trả lời."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+                "source_quote": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+                "source_sha256": "296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+                "heading_sha256": "8dbcda2d770d31717bce80cee8d089e44f828a4611c74cb801963be900a72212"
+              }
+            ],
+            "reason": "Trích dẫn chính xác yêu cầu đối với đơn vị cho thuê xe tự lái tại điểm a khoản 2 Điều 78 Luật Đường bộ 2024."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+                "source_quote": "c) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+                "source_sha256": "d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8",
+                "heading_sha256": "8dbcda2d770d31717bce80cee8d089e44f828a4611c74cb801963be900a72212"
+              }
+            ],
+            "reason": "Trích dẫn chính xác yêu cầu ký hợp đồng kèm bản phô tô GPLX tại điểm c khoản 2 Điều 78 Luật Đường bộ 2024."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật;",
+                "source_sha256": "8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "heading_sha256": "3751d1e7c813321700c6469a98ee1947dc670cf2df553eff4f780734c63292f1"
+              }
+            ],
+            "reason": "Trích dẫn chính xác điều kiện về độ tuổi, sức khỏe của người lái xe tại khoản 1 Điều 56 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này.",
+                "source_sha256": "8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "heading_sha256": "3751d1e7c813321700c6469a98ee1947dc670cf2df553eff4f780734c63292f1"
+              }
+            ],
+            "reason": "Trích dẫn chính xác điều kiện GPLX còn điểm, còn hiệu lực tại khoản 1 Điều 56 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          },
+          {
+            "id": "p6",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+                "source_sha256": "8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "heading_sha256": "3751d1e7c813321700c6469a98ee1947dc670cf2df553eff4f780734c63292f1"
+              }
+            ],
+            "reason": "Trích dẫn chính xác nghĩa vụ mang theo GPLX khi tham gia giao thông tại điểm b khoản 1 Điều 56 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          },
+          {
+            "id": "p7",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nội dung 'miễn nộp lệ phí và không cần bất kỳ giấy tờ nào' hoàn toàn không có trong các nguồn trích dẫn."
+          }
+        ]
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "ben",
+                "buoc",
+                "doanh",
+                "gplx",
+                "khach",
+                "kien",
+                "nghiep",
+                "rang",
+                "thue",
+                "to"
+              ],
+              "required_phrases": [
+                "gplx"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "dam",
+                "doanh",
+                "du",
+                "gia",
+                "gplx",
+                "khach",
+                "kien",
+                "nghiep",
+                "tham",
+                "to"
+              ],
+              "required_phrases": [
+                "gplx"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "condition_for",
+              "related_claim_id": "claim_1",
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+          ],
+          "claim_2": [
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 58,
+          "legal_candidate_evidence_overlap_count": 41,
+          "legal_candidate_evidence_overlap_ratio": 0.7069,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      }
+    }
+  ]
+}

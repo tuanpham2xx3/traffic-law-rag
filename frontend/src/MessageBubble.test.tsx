@@ -1,5 +1,5 @@
 import * as Tooltip from '@radix-ui/react-tooltip'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { MessageBubble } from './components/MessageBubble'
@@ -29,10 +29,39 @@ function renderBubble(message: ChatMessage, overrides: Partial<Parameters<typeof
 }
 
 afterEach(() => {
+  vi.useRealTimers()
   cleanup()
 })
 
 describe('MessageBubble', () => {
+  it('reveals a fresh completed answer progressively without changing the final text', () => {
+    vi.useFakeTimers()
+    renderBubble({
+      id: 'message-streaming',
+      role: 'assistant',
+      content: 'Mức phạt được xác minh theo căn cứ hiện hành.',
+      createdAt: Date.now(),
+      stage: 'completed',
+      animateResponse: true,
+    })
+
+    expect(screen.queryByText('Mức phạt được xác minh theo căn cứ hiện hành.')).toBeNull()
+    act(() => vi.advanceTimersByTime(10_000))
+    expect(screen.getByText('Mức phạt được xác minh theo căn cứ hiện hành.')).toBeTruthy()
+  })
+
+  it('renders history answers immediately when animation is disabled', () => {
+    renderBubble({
+      id: 'message-history',
+      role: 'assistant',
+      content: 'Nội dung đã lưu trong lịch sử.',
+      createdAt: Date.now(),
+      stage: 'completed',
+      animateResponse: false,
+    })
+    expect(screen.getByText('Nội dung đã lưu trong lịch sử.')).toBeTruthy()
+  })
+
   it('keeps needs_clarification as an intermediate state without final answer affordances', () => {
     renderBubble({
       id: 'message-1',

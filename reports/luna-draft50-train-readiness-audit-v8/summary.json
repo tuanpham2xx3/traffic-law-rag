@@ -1,0 +1,54 @@
+{
+  "schema": "luna-draft50-train-readiness-audit-v8",
+  "status": "NOT_TRAIN_READY",
+  "question_file": "reports\\luna-draft50-output-v11\\questions.jsonl",
+  "question_sha256": "d59377d82f3d44e7600a349663cacf94b4d89a03d43c0907148132365a67cf39",
+  "draft": {
+    "rows": 50,
+    "source_bindings_pass": 50,
+    "shape_token_pass": 50,
+    "independent_question_fact_pass": 50,
+    "runtime_chunk_alignment_certified": false,
+    "reviewed_zero_fact_negatives": 0,
+    "train_admissions": 0
+  },
+  "preflight": {
+    "status": "STOP_PREREQUISITE_GATE_FAILED",
+    "authorized_train_slots": 0,
+    "prerequisite_checks": {
+      "split_manifest_passed": true,
+      "split_audit_passed": true,
+      "allocation_manifest_passed": false,
+      "coverage_targets_passed": false,
+      "atomic_unit_denominator_reviewed": false,
+      "semantic_component_closure_reviewed": false,
+      "split_frozen_for_authoring": false,
+      "baseline_training_lineage_verified": true
+    },
+    "integrity_issues": []
+  },
+  "semantic_review": {
+    "structural_candidates": 7827,
+    "manual_receipts": 530,
+    "eligible_atomic_now": 420,
+    "needs_atomization": 42,
+    "needs_context": 28,
+    "needs_table_review": 2,
+    "needs_relation_context": 1,
+    "quarantine_relation": 3,
+    "quarantine_source_quality": 7,
+    "needs_source_quality": 5,
+    "excluded": 22,
+    "remaining_candidate_queue": 0,
+    "structural_candidates_without_manual_receipt": 7297,
+    "independent_audit_of_latest90_pending": true
+  },
+  "unresolved_relation_records": 340,
+  "train332_unchanged": true,
+  "model_retrained_or_promoted": false,
+  "provider_calls": 0,
+  "latest_batch_integrity_errors": 0,
+  "latest_batch": "reports/all33-slot-semantic-review-batch-v24/",
+  "scope_note": "All 364 pre-screened candidate queue entries were dispositioned. This does not mean all 7,827 structural candidates or the semantic denominator are complete.",
+  "next_action": "Complete semantic accounting for remaining structural candidates, close exact legal relations or quarantine affected units, then freeze a leakage-safe split and author new questions from explicit TRAIN allocations."
+}

@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "model": "ag/claude-sonnet-4-6",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2834,
+    "completion_tokens": 215,
+    "total_tokens": 3049
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0077::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage discusses international cooperation on road traffic safety led by the Ministry of Public Security. It contains no information about vehicle inspection fees, re-inspection pricing, or the 100% fee rule for re-inspection on a different day or at a different inspection facility. The required fact is entirely unsupported by this passage.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage makes no mention of vehicle re-inspection, inspection fees, pricing rules, or any provision about charging 100% of the specific price for re-inspection at a different time or facility. The content is solely about international treaty negotiation and cooperation on road traffic order and safety."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 5.64,
+  "timeout_seconds": 90
+}

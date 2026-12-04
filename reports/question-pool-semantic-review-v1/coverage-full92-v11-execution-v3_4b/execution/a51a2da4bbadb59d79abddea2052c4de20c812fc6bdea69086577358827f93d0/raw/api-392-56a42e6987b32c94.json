@@ -1,0 +1,88 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7182,
+    "completion_tokens": 1064,
+    "total_tokens": 8246,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3911
+    }
+  },
+  "response": {
+    "id": "job_bae77f80539d994d",
+    "source_hash": "67c22859701653c9f989c8bcd0b8a99b5ffcdc0a664d3790ed98bde4e8f5411d",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Sửa đổi, bổ sung quy định chiều dài xếp hàng hóa cho phép trên phương tiện giao thông cơ giới đường bộ không được lớn hơn 1,1 lần chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe), không được lớn hơn 20,0 mét và không được vượt phía trước, phía sau thùng xe quá 10% chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe).",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "amendment",
+        "subject": "phương tiện giao thông cơ giới đường bộ",
+        "vehicle": "phương tiện giao thông cơ giới đường bộ",
+        "action": "xếp hàng hóa cho phép trên phương tiện giao thông cơ giới đường bộ",
+        "conditions": [
+          "xếp hàng hóa trên phương tiện giao thông cơ giới đường bộ"
+        ],
+        "thresholds": [
+          "không lớn hơn 1,1 lần chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe)",
+          "không lớn hơn 20,0 mét",
+          "không vượt phía trước, phía sau thùng xe quá 10% chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe)"
+        ],
+        "exceptions": [],
+        "topic": "chiều dài xếp hàng hóa cho phép trên phương tiện giao thông cơ giới đường bộ"
+      },
+      {
+        "id": "p2",
+        "fact": "Sửa đổi, bổ sung quy định trường hợp sử dụng thiết bị có hình dạng thùng, hoặc có hình dạng như công te nơ (không phải công te nơ) để chứa hàng, khi xếp thiết bị này lên rơ moóc, sơ mi rơ moóc không được vượt quá chiều dài toàn bộ (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường) của rơ moóc, sơ mi rơ moóc.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "amendment",
+        "subject": "rơ moóc, sơ mi rơ moóc",
+        "vehicle": "rơ moóc, sơ mi rơ moóc",
+        "action": "xếp thiết bị có hình dạng thùng hoặc có hình dạng như công te nơ (không phải công te nơ) để chứa hàng lên rơ moóc, sơ mi rơ moóc",
+        "conditions": [
+          "sử dụng thiết bị có hình dạng thùng, hoặc có hình dạng như công te nơ để chứa hàng",
+          "xếp thiết bị lên rơ moóc, sơ mi rơ moóc"
+        ],
+        "thresholds": [
+          "không vượt quá chiều dài toàn bộ (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường) của rơ moóc, sơ mi rơ moóc"
+        ],
+        "exceptions": [
+          "không phải công te nơ"
+        ],
+        "topic": "chiều dài xếp thiết bị dạng thùng hoặc dạng công te nơ lên rơ moóc, sơ mi rơ moóc"
+      }
+    ],
+    "unresolved_scope": null,
+    "completeness_notes": "Đã trích xuất đầy đủ 2 nhánh quy định sửa đổi, bổ sung tại Điều 3 (sửa đổi, bổ sung khoản 2 Điều 17) về giới hạn chiều dài xếp hàng hóa thông thường và giới hạn chiều dài khi xếp thiết bị dạng thùng hoặc dạng công te nơ lên rơ moóc, sơ mi rơ moóc.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Điều khoản sửa đổi quy phạm trực tiếp quy định giới hạn chiều dài xếp hàng hóa trên phương tiện giao thông cơ giới đường bộ và trên rơ moóc, sơ mi rơ moóc."
+      }
+    ]
+  },
+  "seconds": 38.47,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

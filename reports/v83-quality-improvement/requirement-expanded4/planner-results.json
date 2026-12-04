@@ -1,0 +1,129 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "gqv2_ret_tt79_online_new_vehicle_registration",
+      "prompt_sha256": "8fc0437036fc10d982c688dfe6adf234e8f6a58996fea19da4319eb262d851af",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "id": "a1",
+            "source_span": "Công dân Việt Nam làm thủ tục cấp mới đăng ký, biển số cho xe sản xuất, lắp ráp hoặc xe nhập khẩu bằng dịch vụ công trực tuyến toàn trình có phải đưa xe đến kiểm tra không",
+            "role": "công dân Việt Nam làm thủ tục đăng ký xe trực tuyến toàn trình",
+            "query": "Công dân Việt Nam làm thủ tục cấp mới đăng ký, biển số xe sản xuất, lắp ráp hoặc nhập khẩu bằng dịch vụ công trực tuyến toàn trình có phải đưa xe đến cơ quan đăng ký xe để kiểm tra không?"
+          },
+          {
+            "id": "a2",
+            "source_span": "cần đáp ứng điều kiện gì?",
+            "role": "công dân Việt Nam làm thủ tục đăng ký xe trực tuyến toàn trình",
+            "query": "Điều kiện để công dân Việt Nam thực hiện thủ tục cấp mới đăng ký, biển số xe sản xuất, lắp ráp hoặc nhập khẩu bằng dịch vụ công trực tuyến toàn trình là gì?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 6174.943,
+      "usage": {
+        "input_tokens": 248,
+        "output_tokens": 254,
+        "thought_tokens": 0,
+        "total_tokens": 1149,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_vehicle_registration_expired_exchange",
+      "prompt_sha256": "29b2862ef79401dbf6b1d9cd76587016ca2de945b29e78942c03fc528b0e4345",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "id": "a1",
+            "source_span": "Cấp lại chứng nhận đăng ký xe",
+            "role": "thủ tục và thời hạn cấp lại chứng nhận đăng ký xe",
+            "query": "Quy trình, thời hạn xác minh và cấp lại chứng nhận đăng ký xe được quy định như thế nào?"
+          },
+          {
+            "id": "a2",
+            "source_span": "cấp lại biển số xe",
+            "role": "thủ tục và thời hạn cấp lại biển số xe",
+            "query": "Quy trình, thời hạn xác minh và cấp lại biển số xe được quy định như thế nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3052.186,
+      "usage": {
+        "input_tokens": 225,
+        "output_tokens": 118,
+        "thought_tokens": 0,
+        "total_tokens": 770,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_014_driver_documents_and_eligibility",
+      "prompt_sha256": "e4df917092e48b8044a1a2e001348fe493269656a63465254efcb8d9b37ebb48",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "id": "a1",
+            "source_span": "Người lái ô tô cần đáp ứng điều kiện chung nào về tuổi, sức khỏe, GPLX",
+            "role": "người lái xe ô tô",
+            "query": "Người lái xe ô tô cần đáp ứng những điều kiện chung nào về độ tuổi, sức khỏe và giấy phép lái xe?"
+          },
+          {
+            "id": "a2",
+            "source_span": "phải mang giấy đăng ký xe ra sao?",
+            "role": "người lái xe ô tô khi tham gia giao thông",
+            "query": "Quy định về việc người lái xe ô tô phải mang theo giấy đăng ký xe khi tham gia giao thông như thế nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3355.096,
+      "usage": {
+        "input_tokens": 227,
+        "output_tokens": 133,
+        "thought_tokens": 0,
+        "total_tokens": 1061,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_041_old_a1_optional_exchange",
+      "prompt_sha256": "f61458a52482a39cc41ab3f525e0b07cf5b57db9c28cd7abc7ea1130c83814ce",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "id": "a1",
+            "source_span": "thay đổi thông tin hoặc cải tạo xe",
+            "role": "chủ xe khi thay đổi thông tin hoặc cải tạo xe",
+            "query": "Thời hạn 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe được tính từ thời điểm nào và chủ xe phải thực hiện thủ tục gì?"
+          },
+          {
+            "id": "a2",
+            "source_span": "chuyển quyền sở hữu xe",
+            "role": "chủ xe khi chuyển quyền sở hữu xe",
+            "query": "Thời hạn 30 ngày đối với việc chuyển quyền sở hữu xe được tính từ thời điểm nào và chủ xe phải thực hiện thủ tục gì?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3125.506,
+      "usage": {
+        "input_tokens": 242,
+        "output_tokens": 192,
+        "thought_tokens": 0,
+        "total_tokens": 874,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0416::new-negative-draft::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses international cooperation in road traffic safety, which is unrelated to the required facts about preventing traffic violations, accidents, and congestion."
+      },
+      {
+        "id": "s500_0416::new-negative-draft::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses the reservation of results for driving test candidates, which is unrelated to the principles of ensuring road traffic order and safety."
+      },
+      {
+        "id": "s500_0441::new-negative-draft::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage describes intelligent transport management systems for infrastructure, which does not contain the required legal regulations on financial sources."
+      },
+      {
+        "id": "s500_0441::new-negative-draft::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage specifies rules for providing and receiving information regarding highway maintenance and accidents, not financial sources."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 4077,
+    "completion_tokens": 400,
+    "total_tokens": 4477
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.3
+}

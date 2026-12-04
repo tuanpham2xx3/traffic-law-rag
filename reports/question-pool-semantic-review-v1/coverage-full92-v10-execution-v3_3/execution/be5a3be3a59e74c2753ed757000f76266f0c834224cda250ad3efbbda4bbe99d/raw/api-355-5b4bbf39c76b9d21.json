@@ -1,0 +1,131 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 8838,
+    "completion_tokens": 1543,
+    "total_tokens": 10381,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5334
+    }
+  },
+  "response": {
+    "id": "job_c289ef80328588a7",
+    "source_hash": "2da1feb793b06e4b2447d8264de3bf24f860a14567bdaf2ff4885ffabfebe271",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định Bộ Công an là cơ quan được sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ sau khi nộp vào ngân sách nhà nước."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định Ủy ban nhân dân cấp tỉnh và các cơ quan khác tại địa phương tham gia bảo đảm trật tự, an toàn giao thông được sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ sau khi nộp vào ngân sách nhà nước."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định Bộ Công an được sử dụng kinh phí thu từ đấu giá biển số xe sau khi nộp vào ngân sách nhà nước."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Quy định các cơ quan, tổ chức, cá nhân khác có liên quan đến việc quản lý, sử dụng kinh phí là đối tượng áp dụng (phần văn bản tiêu đề kèm theo ở cuối đoạn b4 là metadata tiêu đề)."
+      }
+    ],
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Bộ Công an là cơ quan được sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ sau khi nộp vào ngân sách nhà nước.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ Công an",
+        "vehicle": null,
+        "action": "sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ",
+        "conditions": [
+          "kinh phí đã nộp vào ngân sách nhà nước"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Đối tượng được sử dụng kinh phí xử phạt trật tự an toàn giao thông đường bộ"
+      },
+      {
+        "id": "p2",
+        "fact": "Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương và các cơ quan khác tại địa phương (ngoài đối tượng là Bộ Công an quy định tại điểm a khoản 1 Điều 2) tham gia công tác bảo đảm trật tự, an toàn giao thông là cơ quan được sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ sau khi nộp vào ngân sách nhà nước.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương và các cơ quan khác tại địa phương",
+        "vehicle": null,
+        "action": "sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ",
+        "conditions": [
+          "tham gia công tác bảo đảm trật tự, an toàn giao thông",
+          "kinh phí đã nộp vào ngân sách nhà nước"
+        ],
+        "thresholds": [],
+        "exceptions": [
+          "đối tượng quy định tại điểm a khoản 1 Điều 2 (Bộ Công an)"
+        ],
+        "topic": "Đối tượng được sử dụng kinh phí xử phạt trật tự an toàn giao thông đường bộ"
+      },
+      {
+        "id": "p3",
+        "fact": "Bộ Công an được sử dụng kinh phí thu từ đấu giá biển số xe sau khi nộp vào ngân sách nhà nước.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ Công an",
+        "vehicle": "xe",
+        "action": "sử dụng kinh phí thu từ đấu giá biển số xe",
+        "conditions": [
+          "kinh phí đã nộp vào ngân sách nhà nước"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Đối tượng được sử dụng kinh phí đấu giá biển số xe"
+      },
+      {
+        "id": "p4",
+        "fact": "Cơ quan, tổ chức, cá nhân khác có liên quan đến việc quản lý, sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ, đấu giá biển số xe sau khi nộp vào ngân sách nhà nước thuộc đối tượng áp dụng của quy định.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ quan, tổ chức, cá nhân khác",
+        "vehicle": "xe",
+        "action": "áp dụng quy định về quản lý, sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ, đấu giá biển số xe sau khi nộp vào ngân sách nhà nước",
+        "conditions": [
+          "có liên quan đến việc quản lý, sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ, đấu giá biển số xe sau khi nộp vào ngân sách nhà nước"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Đối tượng áp dụng khác liên quan đến quản lý sử dụng kinh phí"
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": [
+      "Đoạn văn bản b4 chứa phần tiêu đề chương/mục tiếp theo ở cuối đoạn ('THU TỪ XỬ PHẠT VI PHẠM HÀNH CHÍNH VỀ TRẬT TỰ, AN TOÀN GIAO THÔNG ĐƯỜNG BỘ VÀ ĐẤU GIÁ BIỂN SỐ XE SAU KHI NỘP VÀO NGÂN SÁCH NHÀ NƯỚC'); toàn bộ nội dung quy phạm của khoản 3 đã được trích xuất đầy đủ vào p4."
+    ]
+  },
+  "seconds": 54.24,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

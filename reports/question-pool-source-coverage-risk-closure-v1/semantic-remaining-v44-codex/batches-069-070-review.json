@@ -1,0 +1,771 @@
+{
+  "schema": "codex-source-coverage-review-v1",
+  "review_revision": "semantic-remaining-v44-codex",
+  "input_packet": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v10\\packets.jsonl",
+  "input_packet_sha256": "cb0ffacd415d6708d0f991190362b9e956d76f618bcacd69540de12d33f50405",
+  "packet_hashes": {
+    "69": "2105a073625137325f0cae0615a608bc88486a696356ec1e921bb54b10ef0b10",
+    "70": "ba903cee3cc06cfcb4c2ebef86b27c40a2899091aa6cb0e719e85d2427a3f20f"
+  },
+  "bindings_path": "reports\\question-pool-coverage-receipt-ledger-v1\\units.silver.jsonl",
+  "bindings_sha256": "0d007ff2d3660ed9846b431ec35dc4e887aa479ad860496579bc431fdf3d3b16",
+  "scope_bindings_path": "reports\\question-pool-coverage-receipt-ledger-v1\\source-bindings.jsonl",
+  "scope_bindings_sha256": "3c756865656b9057d53ad9fe7be27cfd7f77d90213e04e10abb35f828de7b019",
+  "source_documents": {
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e"
+  },
+  "source_location": "TT-12-2025-BCA Article 17 clauses 1(c,d,đ,e,g), 2, 3(a-c), 4 and 5(a-b), signed PDF printed pages 12-13.",
+  "reviewer": "Codex /root (manual source-grounded review)",
+  "batches": [
+    69,
+    70
+  ],
+  "unit_count": 12,
+  "body_count": 12,
+  "unit_verdicts": {
+    "supported": 12
+  },
+  "body_verdicts": {
+    "complete_local": 12,
+    "gap": 0,
+    "excluded_locator": 0,
+    "excluded_dependency": 0
+  },
+  "units": [
+    {
+      "unit_id": "7cafaf94937f804857865fa0360e274b73d02ce9",
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:fdc40deef9aa1d9cb1a45d89",
+      "body_sha256": "b491129216e62d4b7a491ba7f494d329d5869335206ee399583515ffe1687a78",
+      "fact": "Sau mỗi kỳ sát hạch lái xe, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch bao gồm Biên bản kiểm tra hồ sơ thí sinh.",
+      "fact_sha256": "4b0021346c62ddedd343bcb569f21b5dd312bd9261d2c403a8ed0ed264bdceca",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_1::diem_c::0132",
+        "quotes": [
+          "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm:",
+          "c) Biên bản kiểm tra hồ sơ thí sinh;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+        "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 12,
+        "pages": [
+          12
+        ],
+        "quote": "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm: c) Biên bản kiểm tra hồ sơ thí sinh;",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "heading_context_evidence": [
+        "Chương II",
+        "Điều 17. Lưu trữ hồ sơ kết quả sát hạch"
+      ],
+      "dependency_evidence": [],
+      "reason": "The listed information matches the source. Where the fact expands an explicit cross-reference, the referenced local source chunks are separately pinned as dependencies; no outside legal rule is inferred.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "293ce13f4302dad30cab9209a9e9d8efbbc39bfa",
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:b601260bb223a47b72e2aafc",
+      "body_sha256": "1e07b5b87b8930d925471f2792926f2f40cc4b072ebe7c3bba3361c0ce443705",
+      "fact": "Sau mỗi kỳ sát hạch lái xe, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch bao gồm Báo cáo, đề xuất tổ chức sát hạch kèm theo danh sách thí sinh dự sát hạch và Báo cáo rà soát và đề xuất danh sách sát hạch viên tham gia kỳ sát hạch.",
+      "fact_sha256": "e40444c09feb2985b7e05e68d7bc1c15f94b39d5d139ba4cd3339117fea50d35",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_1::diem_d::0133",
+        "quotes": [
+          "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm:",
+          "d) Báo cáo, đề xuất tổ chức sát hạch kèm theo danh sách thí sinh dự sát hạch;\nbáo cáo rà soát và đề xuất danh sách sát hạch viên tham gia kỳ sát hạch;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+        "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 12,
+        "pages": [
+          12
+        ],
+        "quote": "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm: d) Báo cáo, đề xuất tổ chức sát hạch kèm theo danh sách thí sinh dự sát hạch; báo cáo rà soát và đề xuất danh sách sát hạch viên tham gia kỳ sát hạch;",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "heading_context_evidence": [
+        "Chương II",
+        "Điều 17. Lưu trữ hồ sơ kết quả sát hạch"
+      ],
+      "dependency_evidence": [],
+      "reason": "The listed information matches the source. Where the fact expands an explicit cross-reference, the referenced local source chunks are separately pinned as dependencies; no outside legal rule is inferred.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "fc836cfe8e07c2b9f5e0aeb49160ff02fb3c7e6f",
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:d059be1438be46510d3d6905",
+      "body_sha256": "0c09225c29061e9d5004d6261ca414e492f513e28e171360ec7b00046aaa7529",
+      "fact": "Sau mỗi kỳ sát hạch lái xe, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch bao gồm Biên bản phân công nhiệm vụ của Hội đồng sát hạch lái xe.",
+      "fact_sha256": "2927dc3999a6d3542ef84ce1d25ec058b6986f12fa532548730082f643a4fed1",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_1::diem_dd::0134",
+        "quotes": [
+          "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm:",
+          "đ) Biên bản phân công nhiệm vụ của Hội đồng sát hạch lái xe;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+        "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 12,
+        "pages": [
+          12
+        ],
+        "quote": "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm: đ) Biên bản phân công nhiệm vụ của Hội đồng sát hạch lái xe;",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "heading_context_evidence": [
+        "Chương II",
+        "Điều 17. Lưu trữ hồ sơ kết quả sát hạch"
+      ],
+      "dependency_evidence": [],
+      "reason": "The listed information matches the source. Where the fact expands an explicit cross-reference, the referenced local source chunks are separately pinned as dependencies; no outside legal rule is inferred.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "5dd323b0267033cdb939ca7a065642c84846fa2d",
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:78e44392d3b44ba98f6c308f",
+      "body_sha256": "4594130a3b244f157a692813fa0dc3cd6da723e5fe648429c2de98b204ba4dce",
+      "fact": "Sau mỗi kỳ sát hạch lái xe, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch bao gồm Biên bản tổng hợp kết quả kỳ sát hạch.",
+      "fact_sha256": "addb2e0ed35f983b3c95252af045ac9d1c60e386f0fb984b35817fc855fe9e0a",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_1::diem_e::0135",
+        "quotes": [
+          "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm:",
+          "e) Biên bản tổng hợp kết quả kỳ sát hạch;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+        "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 12,
+        "pages": [
+          12
+        ],
+        "quote": "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm: e) Biên bản tổng hợp kết quả kỳ sát hạch;",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "heading_context_evidence": [
+        "Chương II",
+        "Điều 17. Lưu trữ hồ sơ kết quả sát hạch"
+      ],
+      "dependency_evidence": [],
+      "reason": "The listed information matches the source. Where the fact expands an explicit cross-reference, the referenced local source chunks are separately pinned as dependencies; no outside legal rule is inferred.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "734f9c8872e37ea00b8aee4c512d36438b3092e9",
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:bb51e0130d24de40d3ef1744",
+      "body_sha256": "2f23d3d6abe6730b1d590f497bde56c9fe8c23f3e67c12aed374f0e6427268ca",
+      "fact": "Sau mỗi kỳ sát hạch lái xe, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch bao gồm Danh sách thí sinh đạt, vắng, trượt các nội dung sát hạch.",
+      "fact_sha256": "bf964b151be38fa91e79a5c52e116d05235492effe8b484642d3b2984c98ce8f",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_1::diem_g::0136",
+        "quotes": [
+          "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm:",
+          "g) Danh sách thí sinh đạt, vắng, trượt các nội dung sát hạch."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+        "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 12,
+        "pages": [
+          12
+        ],
+        "quote": "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm: g) Danh sách thí sinh đạt, vắng, trượt các nội dung sát hạch.",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "heading_context_evidence": [
+        "Chương II",
+        "Điều 17. Lưu trữ hồ sơ kết quả sát hạch"
+      ],
+      "dependency_evidence": [],
+      "reason": "The listed information matches the source. Where the fact expands an explicit cross-reference, the referenced local source chunks are separately pinned as dependencies; no outside legal rule is inferred.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "665dd75f082fa4b1ef557f957fa3e459ffde41af",
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:5fcd1b364e7748bf79a0c94b",
+      "body_sha256": "694fee58376c47e4bcd8d9024ff2a4b834c8a862884077f5605ee4888d4b870c",
+      "fact": "Cơ sở đào tạo lái xe có sân tập lái dùng để thực hiện sát hạch lái xe mô tô phải lưu trữ dữ liệu giám sát sát hạch và dữ liệu kết quả sát hạch lý thuyết, thực hành lái xe trong hình với thời hạn 03 năm, trừ sân tập lái quy định tại khoản 2 Điều 5 Thông tư số 12/2025/TT-BCA.",
+      "fact_sha256": "44918c546d33af05c5b1401051e63ed83da100f3526f02f0c93bab8c76809def",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_2::0137",
+        "quotes": [
+          "2. Trường hợp cơ sở đào tạo lái xe có sân tập lái dùng để thực hiện sát hạch lái xe mô tô phải lưu trữ dữ liệu giám sát sát hạch; dữ liệu kết quả sát hạch lý thuyết, thực hành lái xe trong hình với thời hạn 03 năm, trừ sân tập lái quy định tại khoản 2 Điều 5 Thông tư này."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+        "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 12,
+        "pages": [
+          12
+        ],
+        "quote": "2. Trường hợp cơ sở đào tạo lái xe có sân tập lái dùng để thực hiện sát hạch lái xe mô tô phải lưu trữ dữ liệu giám sát sát hạch; dữ liệu kết quả sát hạch lý thuyết, thực hành lái xe trong hình với thời hạn 03 năm, trừ sân tập lái quy định tại khoản 2 Điều 5 Thông tư này.",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "heading_context_evidence": [
+        "Chương II",
+        "Điều 17. Lưu trữ hồ sơ kết quả sát hạch"
+      ],
+      "dependency_evidence": [],
+      "reason": "The listed information matches the source. Where the fact expands an explicit cross-reference, the referenced local source chunks are separately pinned as dependencies; no outside legal rule is inferred.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "454b5b87ee0c740e22285be88dd21b2f2258f9bc",
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:6d86040c13bd6cd0cd4679f3",
+      "body_sha256": "6430b31237b1f518bc7fee9e049bf0cbe8be63e76efd9bf1830838f09f005ceb",
+      "fact": "Trung tâm sát hạch lái xe có trách nhiệm lưu trữ hồ sơ của kỳ sát hạch bao gồm các tài liệu quy định tại các điểm a, e, g khoản 1 Điều 17 Thông tư số 12/2025/TT-BCA (gồm: Quyết định tổ chức kỳ sát hạch lái xe; Biên bản tổng hợp kết quả kỳ sát hạch; Danh sách thí sinh đạt, vắng, trượt các nội dung sát hạch).",
+      "fact_sha256": "bb67d4fae8adc2debd8a3848d223a0059c165058b267435a325d2ba502a20498",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_3::diem_a::0138",
+        "quotes": [
+          "3. Trung tâm sát hạch lái xe lưu trữ hồ sơ của kỳ sát hạch bao gồm:",
+          "a) Các tài liệu quy định tại các điểm a, e, g khoản 1 Điều này;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+        "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 13,
+        "pages": [
+          13
+        ],
+        "quote": "3. Trung tâm sát hạch lái xe lưu trữ hồ sơ của kỳ sát hạch bao gồm: a) Các tài liệu quy định tại các điểm a, e, g khoản 1 Điều này;",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "heading_context_evidence": [
+        "Chương II",
+        "Điều 17. Lưu trữ hồ sơ kết quả sát hạch"
+      ],
+      "dependency_evidence": [
+        {
+          "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_1::diem_a::0130",
+          "source_locator": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:3c79e242033a40495d05c398",
+          "quotes": [
+            "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm:",
+            "a) Quyết định tổ chức kỳ sát hạch lái xe;"
+          ],
+          "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+          "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+          "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+          "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+          "pdf_page": 12
+        },
+        {
+          "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_1::diem_e::0135",
+          "source_locator": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:78e44392d3b44ba98f6c308f",
+          "quotes": [
+            "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm:",
+            "e) Biên bản tổng hợp kết quả kỳ sát hạch;"
+          ],
+          "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+          "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+          "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+          "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+          "pdf_page": 12
+        },
+        {
+          "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_1::diem_g::0136",
+          "source_locator": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:bb51e0130d24de40d3ef1744",
+          "quotes": [
+            "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm:",
+            "g) Danh sách thí sinh đạt, vắng, trượt các nội dung sát hạch."
+          ],
+          "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+          "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+          "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+          "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+          "pdf_page": 12
+        }
+      ],
+      "reason": "The listed information matches the source. Where the fact expands an explicit cross-reference, the referenced local source chunks are separately pinned as dependencies; no outside legal rule is inferred.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "cdca5b178be50c04070282834b4c3702424c3289",
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:61736c47259796677d2a0459",
+      "body_sha256": "85b80cc930aaa645d0b62d9b4c64703b874f819b641412fc7a646f0a2b4febf9",
+      "fact": "Trung tâm sát hạch lái xe có trách nhiệm lưu trữ hồ sơ của kỳ sát hạch bao gồm Dữ liệu giám sát sát hạch; dữ liệu kết quả sát hạch lý thuyết, thực hành lái xe trong hình, phần mềm mô phỏng các tình huống giao thông và sát hạch thực hành lái xe trên đường.",
+      "fact_sha256": "b427b113f87792e526ab6c90d0ade91130a31e4a6ad8a6648714c0e5c8a0616a",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_3::diem_b::0139",
+        "quotes": [
+          "3. Trung tâm sát hạch lái xe lưu trữ hồ sơ của kỳ sát hạch bao gồm:",
+          "b) Dữ liệu giám sát sát hạch; dữ liệu kết quả sát hạch lý thuyết, thực hành lái xe trong hình, phần mềm mô phỏng các tình huống giao thông và sát hạch thực hành lái xe trên đường;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+        "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 13,
+        "pages": [
+          13
+        ],
+        "quote": "3. Trung tâm sát hạch lái xe lưu trữ hồ sơ của kỳ sát hạch bao gồm: b) Dữ liệu giám sát sát hạch; dữ liệu kết quả sát hạch lý thuyết, thực hành lái xe trong hình, phần mềm mô phỏng các tình huống giao thông và sát hạch thực hành lái xe trên đường;",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "heading_context_evidence": [
+        "Chương II",
+        "Điều 17. Lưu trữ hồ sơ kết quả sát hạch"
+      ],
+      "dependency_evidence": [],
+      "reason": "The listed information matches the source. Where the fact expands an explicit cross-reference, the referenced local source chunks are separately pinned as dependencies; no outside legal rule is inferred.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "6b13740492523680b6bc09296014c3f9026de4c7",
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:3ae100fac5993d1f8650bb48",
+      "body_sha256": "6341ab7597c52736b6864cfbf03b3c0d91261077be5614897f8d486fc3f0b76c",
+      "fact": "Trung tâm sát hạch lái xe có trách nhiệm lưu trữ hồ sơ của kỳ sát hạch bao gồm Danh sách, kết quả sát hạch lái xe trên phần mềm mô phỏng các tình huống giao thông.",
+      "fact_sha256": "caac07e1d604f672dbafd9aec100f6af12985582cbb6003236c5b9a1160c16d0",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_3::diem_c::0140",
+        "quotes": [
+          "3. Trung tâm sát hạch lái xe lưu trữ hồ sơ của kỳ sát hạch bao gồm:",
+          "c) Danh sách, kết quả sát hạch lái xe trên phần mềm mô phỏng các tình huống giao thông."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+        "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 13,
+        "pages": [
+          13
+        ],
+        "quote": "3. Trung tâm sát hạch lái xe lưu trữ hồ sơ của kỳ sát hạch bao gồm: c) Danh sách, kết quả sát hạch lái xe trên phần mềm mô phỏng các tình huống giao thông.",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "heading_context_evidence": [
+        "Chương II",
+        "Điều 17. Lưu trữ hồ sơ kết quả sát hạch"
+      ],
+      "dependency_evidence": [],
+      "reason": "The listed information matches the source. Where the fact expands an explicit cross-reference, the referenced local source chunks are separately pinned as dependencies; no outside legal rule is inferred.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "290ef2d563dd3279054b87eaaa2200ce95716903",
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:7899620bf88dd863c82562ba",
+      "body_sha256": "190a8360eab6df79aaa493e4b87f74e50935e241ad458f79dcf57297ac2c1d0e",
+      "fact": "Thí sinh có trách nhiệm tự bảo quản Biên bản tổng hợp kết quả sát hạch lái xe của mình.",
+      "fact_sha256": "277438077ff64496c117df8c1f6853c110409a75f337ae0713fe52ca0d905d54",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_4::0141",
+        "quotes": [
+          "4. Thí sinh tự bảo quản Biên bản tổng hợp kết quả sát hạch."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+        "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 13,
+        "pages": [
+          13
+        ],
+        "quote": "4. Thí sinh tự bảo quản Biên bản tổng hợp kết quả sát hạch.",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "heading_context_evidence": [
+        "Chương II",
+        "Điều 17. Lưu trữ hồ sơ kết quả sát hạch"
+      ],
+      "dependency_evidence": [],
+      "reason": "The listed information matches the source. Where the fact expands an explicit cross-reference, the referenced local source chunks are separately pinned as dependencies; no outside legal rule is inferred.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "78493468371071fcfcbd4ac21b2033fba8155006",
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:f7a9c91f571670d6741e1eb0",
+      "body_sha256": "0aab97864321c2fc4eba35034f8fac610fc627b8b6cea22f785b2c04efd750a2",
+      "fact": "Thời gian lưu trữ hồ sơ là 05 năm đối với các tài liệu quy định tại khoản 1 Điều 17 Thông tư số 12/2025/TT-BCA do Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ.",
+      "fact_sha256": "6e0c243c2e83c7a7174e2b7070469ca103a1da4d9baae90e6459c0e62892ab77",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_5::diem_a::0142",
+        "quotes": [
+          "5. Thời gian lưu trữ hồ sơ",
+          "a) 05 năm đối với các tài liệu quy định tại khoản 1 Điều này;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+        "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 13,
+        "pages": [
+          13
+        ],
+        "quote": "5. Thời gian lưu trữ hồ sơ a) 05 năm đối với các tài liệu quy định tại khoản 1 Điều này;",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "heading_context_evidence": [
+        "Chương II",
+        "Điều 17. Lưu trữ hồ sơ kết quả sát hạch"
+      ],
+      "dependency_evidence": [
+        {
+          "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_1::diem_a::0130",
+          "source_locator": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:3c79e242033a40495d05c398",
+          "quotes": [
+            "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm:",
+            "a) Quyết định tổ chức kỳ sát hạch lái xe;"
+          ],
+          "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+          "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+          "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+          "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+          "pdf_page": 12
+        }
+      ],
+      "reason": "The listed information matches the source. Where the fact expands an explicit cross-reference, the referenced local source chunks are separately pinned as dependencies; no outside legal rule is inferred.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "b56fa28a9d8dce88546d4f0d232c49f313e7ee30",
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:182f2f96dc8dc77cba8cf4dd",
+      "body_sha256": "cec2e28de0e8b4c13cd8eeb88f212fd193939d1486de8f22c097135fc32d6b8b",
+      "fact": "Thời gian lưu trữ hồ sơ là 02 năm đối với các tài liệu quy định tại điểm b khoản 3 Điều 17 Thông tư số 12/2025/TT-BCA (dữ liệu giám sát sát hạch; dữ liệu kết quả sát hạch lý thuyết, thực hành lái xe trong hình, phần mềm mô phỏng các tình huống giao thông và sát hạch thực hành lái xe trên đường).",
+      "fact_sha256": "d7a3929bc7b1fe12e4dcc05c5ae6014bf20ef34cb77db6e2051a216c76168627",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_5::diem_b::0143",
+        "quotes": [
+          "5. Thời gian lưu trữ hồ sơ",
+          "b) 02 năm đối với các tài liệu quy định tại điểm b khoản 3 Điều này."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+        "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 13,
+        "pages": [
+          13
+        ],
+        "quote": "5. Thời gian lưu trữ hồ sơ b) 02 năm đối với các tài liệu quy định tại điểm b khoản 3 Điều này.",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "heading_context_evidence": [
+        "Chương II",
+        "Điều 17. Lưu trữ hồ sơ kết quả sát hạch"
+      ],
+      "dependency_evidence": [
+        {
+          "chunk_id": "TT-12-2025-BCA-PART1::dieu_17::khoan_3::diem_b::0139",
+          "source_locator": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:61736c47259796677d2a0459",
+          "quotes": [
+            "3. Trung tâm sát hạch lái xe lưu trữ hồ sơ của kỳ sát hạch bao gồm:",
+            "b) Dữ liệu giám sát sát hạch; dữ liệu kết quả sát hạch lý thuyết, thực hành lái xe trong hình, phần mềm mô phỏng các tình huống giao thông và sát hạch thực hành lái xe trên đường;"
+          ],
+          "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BCA-PART1.md",
+          "source_file_sha256": "3a875fc7a050187535878dd861d640d3ddee9f8f641dac886470949b7553837e",
+          "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+          "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+          "pdf_page": 13
+        }
+      ],
+      "reason": "The listed information matches the source. Where the fact expands an explicit cross-reference, the referenced local source chunks are separately pinned as dependencies; no outside legal rule is inferred.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    }
+  ],
+  "bodies": [
+    {
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:fdc40deef9aa1d9cb1a45d89",
+      "body_sha256": "b491129216e62d4b7a491ba7f494d329d5869335206ee399583515ffe1687a78",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact were checked against the pinned source and the signed PDF page. Cross-clause expansions carry explicit source-chunk dependencies below. This does not certify the whole article or current legal validity.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 12,
+        "pages": [
+          12
+        ],
+        "quote": "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm: c) Biên bản kiểm tra hồ sơ thí sinh;",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:b601260bb223a47b72e2aafc",
+      "body_sha256": "1e07b5b87b8930d925471f2792926f2f40cc4b072ebe7c3bba3361c0ce443705",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact were checked against the pinned source and the signed PDF page. Cross-clause expansions carry explicit source-chunk dependencies below. This does not certify the whole article or current legal validity.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 12,
+        "pages": [
+          12
+        ],
+        "quote": "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm: d) Báo cáo, đề xuất tổ chức sát hạch kèm theo danh sách thí sinh dự sát hạch; báo cáo rà soát và đề xuất danh sách sát hạch viên tham gia kỳ sát hạch;",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:d059be1438be46510d3d6905",
+      "body_sha256": "0c09225c29061e9d5004d6261ca414e492f513e28e171360ec7b00046aaa7529",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact were checked against the pinned source and the signed PDF page. Cross-clause expansions carry explicit source-chunk dependencies below. This does not certify the whole article or current legal validity.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 12,
+        "pages": [
+          12
+        ],
+        "quote": "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm: đ) Biên bản phân công nhiệm vụ của Hội đồng sát hạch lái xe;",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:78e44392d3b44ba98f6c308f",
+      "body_sha256": "4594130a3b244f157a692813fa0dc3cd6da723e5fe648429c2de98b204ba4dce",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact were checked against the pinned source and the signed PDF page. Cross-clause expansions carry explicit source-chunk dependencies below. This does not certify the whole article or current legal validity.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 12,
+        "pages": [
+          12
+        ],
+        "quote": "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm: e) Biên bản tổng hợp kết quả kỳ sát hạch;",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:bb51e0130d24de40d3ef1744",
+      "body_sha256": "2f23d3d6abe6730b1d590f497bde56c9fe8c23f3e67c12aed374f0e6427268ca",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact were checked against the pinned source and the signed PDF page. Cross-clause expansions carry explicit source-chunk dependencies below. This does not certify the whole article or current legal validity.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 12,
+        "pages": [
+          12
+        ],
+        "quote": "1. Sau mỗi kỳ sát hạch, Phòng Cảnh sát giao thông chịu trách nhiệm lưu trữ hồ sơ của kỳ sát hạch, bao gồm: g) Danh sách thí sinh đạt, vắng, trượt các nội dung sát hạch.",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:5fcd1b364e7748bf79a0c94b",
+      "body_sha256": "694fee58376c47e4bcd8d9024ff2a4b834c8a862884077f5605ee4888d4b870c",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact were checked against the pinned source and the signed PDF page. Cross-clause expansions carry explicit source-chunk dependencies below. This does not certify the whole article or current legal validity.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 12,
+        "pages": [
+          12
+        ],
+        "quote": "2. Trường hợp cơ sở đào tạo lái xe có sân tập lái dùng để thực hiện sát hạch lái xe mô tô phải lưu trữ dữ liệu giám sát sát hạch; dữ liệu kết quả sát hạch lý thuyết, thực hành lái xe trong hình với thời hạn 03 năm, trừ sân tập lái quy định tại khoản 2 Điều 5 Thông tư này.",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:6d86040c13bd6cd0cd4679f3",
+      "body_sha256": "6430b31237b1f518bc7fee9e049bf0cbe8be63e76efd9bf1830838f09f005ceb",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact were checked against the pinned source and the signed PDF page. Cross-clause expansions carry explicit source-chunk dependencies below. This does not certify the whole article or current legal validity.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 13,
+        "pages": [
+          13
+        ],
+        "quote": "3. Trung tâm sát hạch lái xe lưu trữ hồ sơ của kỳ sát hạch bao gồm: a) Các tài liệu quy định tại các điểm a, e, g khoản 1 Điều này;",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:61736c47259796677d2a0459",
+      "body_sha256": "85b80cc930aaa645d0b62d9b4c64703b874f819b641412fc7a646f0a2b4febf9",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact were checked against the pinned source and the signed PDF page. Cross-clause expansions carry explicit source-chunk dependencies below. This does not certify the whole article or current legal validity.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 13,
+        "pages": [
+          13
+        ],
+        "quote": "3. Trung tâm sát hạch lái xe lưu trữ hồ sơ của kỳ sát hạch bao gồm: b) Dữ liệu giám sát sát hạch; dữ liệu kết quả sát hạch lý thuyết, thực hành lái xe trong hình, phần mềm mô phỏng các tình huống giao thông và sát hạch thực hành lái xe trên đường;",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:3ae100fac5993d1f8650bb48",
+      "body_sha256": "6341ab7597c52736b6864cfbf03b3c0d91261077be5614897f8d486fc3f0b76c",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact were checked against the pinned source and the signed PDF page. Cross-clause expansions carry explicit source-chunk dependencies below. This does not certify the whole article or current legal validity.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 13,
+        "pages": [
+          13
+        ],
+        "quote": "3. Trung tâm sát hạch lái xe lưu trữ hồ sơ của kỳ sát hạch bao gồm: c) Danh sách, kết quả sát hạch lái xe trên phần mềm mô phỏng các tình huống giao thông.",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:7899620bf88dd863c82562ba",
+      "body_sha256": "190a8360eab6df79aaa493e4b87f74e50935e241ad458f79dcf57297ac2c1d0e",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact were checked against the pinned source and the signed PDF page. Cross-clause expansions carry explicit source-chunk dependencies below. This does not certify the whole article or current legal validity.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 13,
+        "pages": [
+          13
+        ],
+        "quote": "4. Thí sinh tự bảo quản Biên bản tổng hợp kết quả sát hạch.",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:f7a9c91f571670d6741e1eb0",
+      "body_sha256": "0aab97864321c2fc4eba35034f8fac610fc627b8b6cea22f785b2c04efd750a2",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact were checked against the pinned source and the signed PDF page. Cross-clause expansions carry explicit source-chunk dependencies below. This does not certify the whole article or current legal validity.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 13,
+        "pages": [
+          13
+        ],
+        "quote": "5. Thời gian lưu trữ hồ sơ a) 05 năm đối với các tài liệu quy định tại khoản 1 Điều này;",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BCA::dieu_17::coverage_batch_1|sourcebody:182f2f96dc8dc77cba8cf4dd",
+      "body_sha256": "cec2e28de0e8b4c13cd8eeb88f212fd193939d1486de8f22c097135fc32d6b8b",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact were checked against the pinned source and the signed PDF page. Cross-clause expansions carry explicit source-chunk dependencies below. This does not certify the whole article or current legal validity.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bca\\15-bca.signed.pdf",
+        "pdf_sha256": "307f993f81e3949da59812a0cbabef58f6d1c4b62caecf8362b84c65ae949ed3",
+        "page": 13,
+        "pages": [
+          13
+        ],
+        "quote": "5. Thời gian lưu trữ hồ sơ b) 02 năm đối với các tài liệu quy định tại điểm b khoản 3 Điều này.",
+        "review_method": "Codex visual inspection of signed PDF printed pages 12-13"
+      },
+      "train_admitted": false
+    }
+  ],
+  "train_admitted": false,
+  "dataset_promotion": false,
+  "limitations": [
+    "Visually reviewed the selected TT-12-2025-BCA Article 17 bodies on printed pages 12-13. No whole-document or current-validity conclusion is made.",
+    "Cross-referenced lists were expanded only with explicit local dependencies and signed-PDF page evidence. The review adds no unsourced facts.",
+    "The bounded 613-unit tally does not establish the whole-corpus denominator, split safety, independent evaluation or TRAIN readiness."
+  ]
+}

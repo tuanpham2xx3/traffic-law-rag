@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POL-01 — Kế hoạch fix tận gốc over-refusal / “police quá chặt”</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="python-codebase-cleanup-plan.html">Python Codebase Cleanup Plan</a><a class="nav-link" href="python-import-index.html">Python Import Index</a><a class="nav-link" href="readme.html">Architecture Docs</a><a class="nav-link" href="remaining-folder-cleanup-plan.html">Remaining Folder Cleanup Plan</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="bm25-location-lock-owner-approval.html">BM25 Location-Lock Owner Approval Request</a><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="easy-native-ocr-batch-report-2026-09-06.html">Báo cáo OCR nhóm PDF dễ 2026-09-06</a><a class="nav-link" href="ingestion-readme.html">ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</a><a class="nav-link" href="nd168-ocr-official-consensus-report-2026-09-06.html">Báo cáo OCR ND-168-2024 đối chiếu nguồn chính thức</a><a class="nav-link" href="ocr-v2-overnight-batch-report-2026-09-07.html">Báo cáo OCR v2 — batch đêm 2026-09-07</a><a class="nav-link" href="ocr-v2-runbook.html">OCR v2 local runbook</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-hybrid-retrieval-design.html">Traffic-RAG hybrid retrieval design</a><a class="nav-link" href="traffic-rag-ke-hoach-pipeline-ocr-moi.html">Traffic-RAG - Ke hoach pipeline OCR moi</a><a class="nav-link" href="traffic-rag-ocr-paddle-gemini31-review-plan-2026-09-06.html">Traffic-RAG - Plan OCR Paddle + Gemini 3.1 review toàn corpus</a><a class="nav-link" href="traffic-rag-retrieval-eval-bm25-hardening-plan.html">Traffic-RAG - Retrieval Evaluation + BM25 Hardening</a><a class="nav-link" href="tt47-ocr-token-eval-report-2026-09-06.html">Báo cáo thử OCR và tiêu thụ token TT-47-2024-BGTVT</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="table-extraction-hardening-c8069501-plan.html">Kế hoạch: củng cố trích xuất bảng cho ingestion/</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a><a class="nav-link" href="traffic-rag-situation-parser-plan.html">Traffic-RAG - Situation Parser Candidate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="cit-01a-backend-citation-resolver.html">CIT-01A — Backend Citation Resolver and API</a><a class="nav-link" href="cit-01b-frontend-source-panel.html">CIT-01B — Frontend Source Panel Integration</a><a class="nav-link" href="cit-01c-r2-corpus-release-sync.html">CIT-01C — R2 Corpus Release and Sync</a><a class="nav-link" href="readme.html">CIT-01 — Public Legal Citation Detail</a><a class="nav-link" href="cit-02-citation-data-presentation-quality-plan.html">CIT-02 — Citation Data and Presentation Quality Campaign</a><a class="nav-link" href="cit-02-implementation-run-2026-07-04.html">CIT-02 implementation run — 2026-07-04</a><a class="nav-link" href="rf15-citation-recovery-improvement-plan.html">RF15 Citation Recovery Improvement Plan</a><a class="nav-link" href="rf15-claim-aware-citation-selector-plan.html">RF15 Claim-Aware Citation Selector Implementation Plan</a><a class="nav-link" href="rf15-live-benchmark-remediation-plan.html">RF15 Live-Benchmark Remediation Plan</a><a class="nav-link" href="rf15-v2-300-benchmark-remediation-plan.html">RF15 v2 — Kế hoạch khắc phục benchmark 300 câu</a><a class="nav-link" href="rf15-v2-300-evidence-first-implementation-plan.html">RF15 v2 — Evidence-first implementation plan cho benchmark 300 câu</a><a class="nav-link" href="rf15-v2-lab-benchmark-fixture-request.html">RF15 v2 — Yêu cầu tạo fixture benchmark từ corpus pháp luật</a><a class="nav-link" href="rf15-v2-scope-firewall-contract-plan.html">RF15 v2 — Scope Firewall &amp; Executable Contract Plan</a><a class="nav-link" href="rf15_v2_taxonomy_and_review.html">RF15 v2 corpus fixture — taxonomy and review</a><a class="nav-link" href="rf2-gold-owner-review-checklist-2026-07-07.html">RF2 Gold Owner Review Checklist - 2026-07-07</a><a class="nav-link" href="rf2-real-corpus-sourcing-plan.html">RF2 Real-corpus Sourcing Plan</a><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a><a class="nav-link" href="traffic-rag-live-playwright-gold-pentest-plan-2026-09-05.html">Traffic RAG Live Playwright Gold Pentest Plan</a><a class="nav-link" href="traffic-rag-parser-v2-rebuild-test-score-plan-2026-09-06.html">Traffic RAG Parser V2 Rebuild, Test and Scoring Plan</a><a class="nav-link" href="traffic-rag-rf1-implementation-run-2026-07-07.html">RF1 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf1-rag-framework-architecture-campaign-plan.html">RF1 - RAG Framework Architecture Campaign Plan</a><a class="nav-link" href="traffic-rag-rf10-1-gemini-answer-benchmark-run-2026-07-09.html">RF10.1 Gemini Answer Benchmark Run</a><a class="nav-link" href="traffic-rag-rf10-2-answer-completeness-run-2026-07-09.html">RF10.2 Answer Completeness Triage Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-3-answer-planning-run-2026-07-09.html">RF10.3 Answer Planning Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4-scale-answer-benchmark-run-2026-07-09.html">RF10.4 Scale Answer Benchmark Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-gold-expansion-and-100-case-run-2026-07-09.html">RF10.4a Gold Expansion and 100-Case Answer Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-owner-reviewed-gold-run-2026-07-09.html">RF10.4a Owner-Reviewed Gold Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-5-reviewed-answer-triage-run-2026-07-09.html">RF10.5 Reviewed Answer Triage Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-apply-run-2026-07-09.html">RF10.5a Metadata Gold Cleanup Apply Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-review-2026-07-09.html">RF10.5a Metadata Gold Cleanup Review</a><a class="nav-link" href="traffic-rag-rf10-final-closure-2026-07-09.html">RF10 Final Closure</a><a class="nav-link" href="traffic-rag-rf10-parser-framework-graphiti-ablation-plan.html">RF10 Plan - Parser, Framework &amp; Graphiti Ablation Benchmark</a><a class="nav-link" href="traffic-rag-rf10-retrieval-decision-triage-run-2026-07-08.html">RF10-D Retrieval Decision</a><a class="nav-link" href="traffic-rag-rf11-0-legal-unit-index-plan.html">RF11.0 Legal Unit Index Plan</a><a class="nav-link" href="traffic-rag-rf11-deterministic-legal-evidence-citation-guard-plan.html">RF11 Deterministic Legal Evidence &amp; Citation Guard</a><a class="nav-link" href="traffic-rag-rf12-0-conversation-context-gate-plan.html">RF12.0 Conversation Context Gate Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-plan.html">RF12.1 Context-Limited Production E2E Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-run-2026-07-09.html">RF12.1 Context-Limited Production E2E Run</a><a class="nav-link" href="traffic-rag-rf12-2-all-flow-stability-freeze-2026-07-09.html">RF12.2-F All-Flow Stability Freeze</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-plan.html">RF12.2 Official All-Flow Stability Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-run-2026-07-09.html">RF12.2 Official All-Flow Stability Benchmark Run</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-plan.html">RF13.1 Extended Canary Evidence &amp; Limited-Scope Rollout Decision Plan</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-run-2026-07-09.html">RF13.1 Extended Canary Evidence Run</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-plan.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Plan</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-run-2026-07-09.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Run</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-plan.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-run-2026-07-09.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze Run</a><a class="nav-link" href="traffic-rag-rf13-production-hardening-controlled-rollout-plan.html">RF13 Production Hardening &amp; Controlled Rollout Plan</a><a class="nav-link" href="traffic-rag-rf13-rollout-playbook.html">RF13 Rollout Playbook</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-plan.html">RF14.5 — Credential Rotation &amp; Live Sandbox Evidence Gate</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-run-2026-07-09.html">RF14.5 Gate Run — 2026-07-09</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-plan.html">RF14.6 — Security Unblock, Live Sandbox Evidence &amp; Production Go-Live Gate</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-run-2026-07-10.html">RF14.6 Gate Run — 2026-07-10</a><a class="nav-link" href="traffic-rag-rf14-pre-production-security-ai-red-team-plan.html">RF14 — Pre-Production Security &amp; AI Red-Team Assessment</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-plan.html">RF15 — Legal Situation Slot Engine &amp; Branching Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-run-2026-07-11.html">RF15 implementation run — 2026-07-11</a><a class="nav-link" href="traffic-rag-rf15-multi-issue-shared-axis-planner-plan.html">RF15-MI — Multi-Issue Shared-Axis Legal Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-scenario-coverage-clarification-plan.html">RF15 Scenario Coverage, Applicability &amp; Clarification Plan</a><a class="nav-link" href="traffic-rag-rf2-implementation-run-2026-07-07.html">RF2 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf2-scenario-answer-gold-evidence-filtering-campaign-plan.html">RF2 - Scenario Answer Gold Expansion &amp; Evidence Filtering Campaign Plan</a><a class="nav-link" href="traffic-rag-rf2-wp3-strict-issue-evidence-filtering-plan.html">RF2 WP3 Strict Issue-Level Evidence Filtering Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-candidate-vs-control-answer-eval-plan.html">RF2 WP4 Candidate vs Control Answer Eval Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix-wp3b-strict-shadow-and-route-parser-plan.html">RF2 WP4-FIX / WP3B - Strict Shadow Evidence + Route Parser Hardening</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix2-hard-case-route-answer-plan.html">RF2 WP4-FIX.2 - Hard-Case Route and Answer Coverage</a><a class="nav-link" href="traffic-rag-rf2-wp5-regression-gates-plan.html">RF2 WP5 - Regression Gates</a><a class="nav-link" href="traffic-rag-rf2-wp6-decision-plan.html">Traffic Law RAG RF2 WP6 Decision Plan</a><a class="nav-link" href="traffic-rag-rf2-wp6-rollback-rehearsal-plan.html">RF2 WP6 Rollback Rehearsal Plan</a><a class="nav-link" href="traffic-rag-rf3-canary-package-campaign-plan.html">Traffic Law RAG RF3 Canary Package Campaign Plan</a><a class="nav-link" href="traffic-rag-rf3-implementation-run-2026-07-08.html">Traffic Law RAG RF3 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf4-controlled-canary-live-evidence-campaign-plan.html">Traffic Law RAG RF4 Controlled Canary Live Evidence Campaign Plan</a><a class="nav-link" href="traffic-rag-rf4-implementation-run-2026-07-08.html">RF4 Implementation Run - Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf5-gradual-rollout-default-readiness-campaign-plan.html">Traffic Law RAG RF5 Gradual Rollout / Default Readiness Campaign Plan</a><a class="nav-link" href="traffic-rag-rf5-implementation-run-2026-07-08.html">RF5 Implementation Run - Gradual Rollout / Default Readiness</a><a class="nav-link" href="traffic-rag-rf6-explicit-default-promotion-campaign-plan.html">Traffic Law RAG RF6 Explicit Default Promotion Campaign Plan</a><a class="nav-link" href="traffic-rag-rf6-implementation-run-2026-07-08.html">RF6 Implementation Run - Explicit Default Promotion Action</a><a class="nav-link" href="traffic-rag-rf7-1-implementation-run-2026-07-08.html">RF7.1 Implementation Run - Maintenance Baseline Freeze</a><a class="nav-link" href="traffic-rag-rf7-1-maintenance-baseline-freeze-plan.html">RF7.1 Plan - Maintenance Baseline Freeze After Post-promotion Stability</a><a class="nav-link" href="traffic-rag-rf7-implementation-run-2026-07-08.html">RF7 Implementation Run - Post-promotion Monitoring and Stability</a><a class="nav-link" href="traffic-rag-rf7-post-promotion-monitoring-campaign-plan.html">Traffic Law RAG RF7 Post-promotion Monitoring and Stability Campaign Plan</a><a class="nav-link" href="traffic-rag-rf8-1-implementation-run-2026-07-08.html">RF8.1 Implementation Run - LangGraph Canary Package</a><a class="nav-link" href="traffic-rag-rf8-1-langgraph-canary-package-plan.html">RF8.1 Plan - LangGraph Canary Package for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-2-implementation-run-2026-07-08.html">RF8.2 Implementation Run - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-2-langgraph-controlled-canary-live-evidence-plan.html">RF8.2 Plan - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-3-implementation-run-2026-07-08.html">RF8.3 Implementation Run - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-3-langgraph-rollout-promotion-monitoring-freeze-plan.html">RF8.3 Plan - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-4-implementation-run-2026-07-08.html">RF8.4 Implementation Run - Production Adapter / Dispatcher Wiring</a><a class="nav-link" href="traffic-rag-rf8-4-production-adapter-dispatcher-wiring-plan.html">RF8.4 Plan - Production Adapter / Dispatcher Wiring for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-implementation-run-2026-07-08.html">RF8 Implementation Run - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf8-langgraph-orchestration-experiment-plan.html">RF8 Plan - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf9-1-graphiti-sidecar-bundle-plan.html">RF9.1 Plan - Graphiti Sidecar Canary, Rollout, Production Attach, Monitoring &amp; Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf9-1-implementation-run-2026-07-08.html">RF9.1 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-implementation-run-2026-07-08.html">RF9.2 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-repository-hygiene-release-freeze-plan.html">RF9.2 Plan - Repository Hygiene, Full-suite Status &amp; Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-full-suite-cleanup-release-freeze-plan.html">RF9.3 Plan - Full-suite Cleanup and Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-implementation-run-2026-07-09.html">RF9.3 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-4-external-worktree-cleanup-final-freeze-plan.html">RF9.4 Plan - External Worktree Cleanup &amp; Final Repository Clean Freeze</a><a class="nav-link" href="traffic-rag-rf9-4-implementation-run-2026-07-09.html">RF9.4 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-graphiti-sidecar-experiment-plan.html">RF9 Plan - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-rf9-implementation-run-2026-07-08.html">RF9 Implementation Run - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-v1-validity-metadata-coverage-campaign-plan.html">V1 Validity Metadata Coverage Campaign</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="be-live-readiness-blockers-2026-06-30.html">BE live readiness blockers — 2026-06-30</a><a class="nav-link" href="be-live-supabase-migration-runbook-2026-07-01.html">BE live Supabase migration runbook — 2026-07-01</a><a class="nav-link" href="be12-frontend-requirements.html">BE-12 frontend requirements</a><a class="nav-link" href="be12b-ga4-production-activation.html">BE-12B GA4 production activation checklist</a><a class="nav-link" href="be13-supabase-backup-restore-completion.html">BE-13 Supabase Backup and Restore Drill Completion</a><a class="nav-link" href="be13-supabase-backup-restore-plan.html">BE-13 Supabase Backup and Restore Drill Plan</a><a class="nav-link" href="be14-frontend-server-context-contract.html">BE-14 frontend contract — server-built conversation context</a><a class="nav-link" href="be14c-memory-trust-lifecycle-completion.html">BE-14C Memory Trust Lifecycle Completion Report</a><a class="nav-link" href="be14c-memory-trust-lifecycle-plan.html">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</a><a class="nav-link" href="be15-clarification-gate-completion.html">BE-15 Clarification Gate Completion Report</a><a class="nav-link" href="be15-clarification-gate-plan.html">BE-15 — Pre-RAG Clarification Gate Plan</a><a class="nav-link" href="be16-progress-sse-contract-plan.html">BE-16 Progress SSE Contract Plan</a><a class="nav-link" href="be17-plan-pricing-promotion-management-requirements.html">BE-17 — Plan, Pricing, Promotion Management Requirements</a><a class="nav-link" href="be18-gemma-intake-policy-tags-plan.html">BE-18: Gemma intake/policy agent, conversational smalltalk, and UI tags</a><a class="nav-link" href="be19-policy-clarification-source-verifier-recovery-plan.html">BE-19 — Policy, clarification, and source-verifier recovery plan</a><a class="nav-link" href="police-source-verifier-overrefusal-fix-plan-2026-07-04.html" style="background:#fff;font-weight:700">POL-01 — Kế hoạch fix tận gốc over-refusal / “police quá chặt”</a><a class="nav-link" href="rf15-controlled-production-rollout-plan.html">RF15 controlled production rollout plan</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-plan-2026-07-03.html">Kế hoạch deploy Backend local theo mô hình production-like</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-run-2026-07-03.html">BE local production-like deployment run - 2026-07-03</a><a class="nav-link" href="traffic-rag-frontend-vercel-deployment-checklist-2026-07-03.html">Traffic RAG Frontend Vercel Deployment Checklist</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-launch-campaign-plan-2026-07-03.html">Traffic-RAG Production Launch Campaign Plan</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a><a class="nav-link" href="traffic-rag-public-demo-no-auth-ip-history-plan-2026-07-28.html">Kế hoạch triển khai Public Demo không đăng nhập, lưu lịch sử theo IP</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="api-usage-backend-handoff.html">Handoff backend: API usage và model-role routing</a><a class="nav-link" href="gemini-api-usage-manager-report.html">Báo cáo bổ sung quản lý quota Gemini theo project</a><a class="nav-link" href="gemma4-api-benchmark-report.html">Báo cáo benchmark Gemma 4 API</a><a class="nav-link" href="readme.html">Gemini API usage và model routing</a><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>POL-01 — Kế hoạch fix tận gốc over-refusal / “police quá chặt”</h1>
+      <p class="meta">Source: <code>07-production/police-source-verifier-overrefusal-fix-plan-2026-07-04.md</code> - Group: Production</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="pol-01-k-ho-ch-fix-t-n-g-c-over-refusal-police-qu-ch-t">POL-01 — Kế hoạch fix tận gốc over-refusal / “police quá chặt”</h1>
+<p>Ngày lập lại: 2026-07-04 Trạng thái: Draft v2 — cần triển khai theo phase, không hotfix lẻ Phạm vi: backend runtime, clarification/intake, retriever, source verifier, error taxonomy, observability, test/eval, rollout Không thuộc phạm vi: sửa UI copy đơn thuần, tắt source verifier, hard-code câu trả lời trong FE</p>
+<h2 id="0-executive-summary">0. Executive summary</h2>
+<p>Người dùng đang gặp lỗi:</p>
+<pre><code>Vượt đèn đỏ bị phạt bao nhiêu tiền?
+→ Cần làm rõ: loại phương tiện?
+→ Xe máy
+→ Lỗi có kiểm soát</code></pre>
+<p>Kết luận từ kiểm tra runtime:</p>
+<ul><li>BE đã chạy release mới, không phải “chưa restart”.</li><li>Request mới vẫn có thể <code>status=refused</code>, <code>error_class=source_verification_failed</code>.</li><li>Root cause không nằm ở một module “police” đơn lẻ, mà là cả pipeline fail-closed:</li></ul>
+<pre><code>User message
+→ clarification/intake
+→ resolved query
+→ retriever
+→ LLM answer JSON
+→ citation/source verifier
+→ request status / FE error</code></pre>
+<p>Vấn đề chính: hệ thống đang đúng khi không cho trả lời không có nguồn, nhưng đang sai ở chỗ không cấp đủ context/evidence đúng cho verifier. Kết quả là câu hỏi hợp lệ bị từ chối quá nhiều.</p>
+<p>Mục tiêu của POL-01:</p>
+<p>1. Giảm over-refusal cho câu hỏi giao thông phổ thông. 2. Không hy sinh an toàn citation. 3. Mọi refusal phải phân loại được nguyên nhân thật. 4. Có golden/e2e tests chứng minh “chat được” chứ không chỉ “không crash”.</p>
+<h2 id="1-s-th-t-x-c-minh">1. Sự thật đã xác minh</h2>
+<h3 id="1-1-be-restart-ng-release">1.1 BE đã restart đúng release</h3>
+<p>Tại thời điểm kiểm tra:</p>
+<pre><code>traffic-rag-api RUNNING
+cwd=/home/tuan/traffic-rag-local/app/releases/clarification-original-ec156b9-20260704</code></pre>
+<p>File runtime có:</p>
+<pre><code>ORIGINAL_MESSAGE_SLOT</code></pre>
+<p>=&gt; Không được tiếp tục giả định “chưa deploy”. Lỗi còn lại nằm ở pipeline retrieval/source verification.</p>
+<h3 id="1-2-request-v-n-b-refused-db">1.2 Request vẫn bị refused ở DB</h3>
+<p>Ví dụ request gần nhất:</p>
+<pre><code>status=refused
+error_class=source_verification_failed
+citations=[]
+source_verdict=source_verification_failed
+route_decision.signals.penalty=true
+rollback_used=true
+selected_retriever_variant=bm25_safe_router</code></pre>
+<p>=&gt; Router nhận đây là câu hỏi penalty, nhưng retrieval/generation/verifier không cho ra citation hợp lệ.</p>
+<h3 id="1-3-retriever-l-y-sai-context-cho-v-t-n">1.3 Retriever lấy sai context cho “vượt đèn đỏ”</h3>
+<p>Resolved query sau fix context có dạng:</p>
+<pre><code>Original request: Vượt đèn đỏ bị phạt bao nhiêu tiền?
+User-provided facts: vehicle_type=motorcycle.
+Question: Under currently effective Vietnamese traffic law...</code></pre>
+<p>Nhưng top retrieval lại có các chunk như:</p>
+<ul><li>hàng hóa “vượt phía trước/sau”;</li><li>“vượt xe”;</li><li>“vượt quá quy định được phép chở”;</li><li>các chunk không chứa “đèn tín hiệu giao thông”.</li></ul>
+<p>=&gt; Chữ “vượt” đang gây nhiễu mạnh hơn “đèn đỏ”.</p>
+<h2 id="2-root-causes-c-n-fix">2. Root causes cần fix</h2>
+<h3 id="rc1-clarification-state-kh-ng-b-n">RC1 — Clarification state không đủ bền</h3>
+<p>Đã vá một phần bằng hidden slot <code>__original_message</code>, nhưng cần hoàn thiện:</p>
+<ul><li>pending cũ thiếu original message vẫn lỗi;</li><li>resolved query chưa có canonical intent/topic rõ;</li><li>hidden state chưa có schema/version;</li><li>chưa có fallback đọc original message từ chat history bằng <code>original_message_id</code>.</li></ul>
+<h3 id="rc2-retriever-thi-u-intent-aware-ranking">RC2 — Retriever thiếu intent-aware ranking</h3>
+<p>BM25 hiện không hiểu cụm pháp lý “vượt đèn đỏ” là shorthand cho:</p>
+<pre><code>không chấp hành hiệu lệnh của đèn tín hiệu giao thông</code></pre>
+<p>Cần query expansion + boost/dampen theo intent, không chỉ thêm synonym thô.</p>
+<h3 id="rc3-source-verifier-ang-fail-closed-ng-nh-ng-error-taxonomy-qu-th">RC3 — Source verifier đang fail-closed đúng, nhưng error taxonomy quá thô</h3>
+<p><code>source_verification_failed</code> hiện gộp nhiều lỗi:</p>
+<ul><li>retrieval không có evidence đúng;</li><li>provider trả citation rỗng;</li><li>provider cite ngoài allowed context;</li><li>answer unsupported;</li><li>validity metadata missing;</li><li>JSON/output malformed hoặc provider fallback.</li></ul>
+<p>Không phân biệt được thì không thể fix tận gốc.</p>
+<h3 id="rc4-kh-ng-c-pre-generation-evidence-gate">RC4 — Không có pre-generation evidence gate</h3>
+<p>Hệ thống vẫn gọi Gemini dù top retrieved chunks sai chủ đề. Sau đó verifier từ chối. Đây là tốn tài nguyên và tạo UX “lỗi có kiểm soát”.</p>
+<p>Cần gate trước LLM:</p>
+<pre><code>Nếu intent=traffic_light_violation mà top-k không có chunk đèn tín hiệu,
+không gọi provider; chạy fallback retrieval hoặc trả error có hướng dẫn.</code></pre>
+<h3 id="rc5-kh-ng-c-deterministic-grounded-path-cho-c-u-ph-bi-n">RC5 — Không có deterministic grounded path cho câu phổ biến</h3>
+<p>Các penalty phổ biến có cấu trúc rõ. Nếu đã retrieve đúng chunk, có thể dựng answer grounded ổn định thay vì phụ thuộc hoàn toàn vào LLM citation behavior.</p>
+<h3 id="rc6-test-coverage-thi-u-e2e-chat-c">RC6 — Test coverage thiếu e2e “chat được”</h3>
+<p>Unit tests có, nhưng chưa đủ:</p>
+<ul><li>e2e <code>/v1/ask</code> → clarification → reply slot → request completed;</li><li>citation resolver trả official text;</li><li>FE không hiện controlled error;</li><li>refusal metrics giảm trên bộ câu hỏi phổ thông.</li></ul>
+<h2 id="3-thi-t-k-m-c-ti-u">3. Thiết kế mục tiêu</h2>
+<h3 id="3-1-kh-ng-n-i-verifier-th-nh-tr-l-i-b-a">3.1 Không nới verifier thành trả lời bừa</h3>
+<p>Luật bất biến:</p>
+<ul><li>Legal answer phải có citation hợp lệ.</li><li>Citation phải nằm trong retrieved/allowed context.</li><li>Claim chính phải được support bởi chunk.</li><li>Nếu câu hỏi về hiệu lực/thời gian, cited chunks phải có validity metadata đủ.</li></ul>
+<p>Không chấp nhận:</p>
+<ul><li>Cho citation rỗng pass.</li><li>FE tự render câu trả lời hard-code.</li><li>Tắt source verifier.</li><li>Retry provider vô hạn để “may ra có citation”.</li></ul>
+<h3 id="3-2-pipeline-m-i">3.2 Pipeline mới</h3>
+<pre><code>User message
+→ Intake normalize + intent
+→ Clarification state v2
+→ Canonical resolved query
+→ Intent-aware retrieval
+→ Retrieval quality gate
+   ├─ fail → fallback retrieval
+   ├─ still fail → typed recoverable error
+   └─ pass
+→ deterministic grounded answer if eligible
+   └─ else LLM generation
+→ source verifier
+→ typed final result</code></pre>
+<h3 id="3-3-error-taxonomy-m-i">3.3 Error taxonomy mới</h3>
+<p>Giữ parent class để tương thích:</p>
+<pre><code>{
+  &quot;class&quot;: &quot;source_verification_failed&quot;,
+  &quot;subclass&quot;: &quot;provider_empty_citations&quot;
+}</code></pre>
+<p>Subclasses bắt buộc:</p>
+<ul><li><code>retrieval_no_relevant_evidence</code></li><li><code>retrieval_wrong_topic</code></li><li><code>provider_empty_citations</code></li><li><code>provider_citation_outside_context</code></li><li><code>source_required_fact_unsupported</code></li><li><code>source_validity_metadata_missing</code></li><li><code>provider_output_malformed</code></li><li><code>intake_policy_refused</code></li><li><code>intake_out_of_scope</code></li></ul>
+<p>Ưu tiên phân loại khi nhiều lỗi cùng lúc:</p>
+<p>1. Nếu retrieval quality gate fail trước khi gọi provider → <code>retrieval_no_relevant_evidence</code> hoặc <code>retrieval_wrong_topic</code>. 2. Nếu retrieval pass nhưng provider không trả citation → <code>provider_empty_citations</code>. 3. Nếu provider trả citation không nằm trong allowed set → <code>provider_citation_outside_context</code>. 4. Nếu citation hợp lệ về ID nhưng source verifier không support claim → <code>source_required_fact_unsupported</code>. 5. Nếu lỗi do hiệu lực/metadata → <code>source_validity_metadata_missing</code>.</p>
+<p>Không được ghi đè root cause sớm bằng lỗi muộn hơn. Ví dụ retrieval đã fail gate thì không gọi provider để rồi biến thành <code>provider_empty_citations</code>.</p>
+<p>User-facing copy phải dựa trên subclass, không chỉ class chung.</p>
+<h2 id="4-implementation-plan">4. Implementation plan</h2>
+<h3 id="phase-1-diagnostics-taxonomy">Phase 1 — Diagnostics + taxonomy</h3>
+<p>File chính:</p>
+<ul><li><code>traffic_rag/runtime/__init__.py</code></li><li><code>traffic_rag/runtime/source_verification.py</code></li><li><code>traffic_rag/api/app.py</code></li><li><code>traffic_rag/storage/sqlite.py</code> nếu cần lưu thêm safe meta</li></ul>
+<p>Việc làm:</p>
+<p>1. Tách các nhánh trước khi <code>_refusal(&quot;source_verification_failed&quot;)</code>. 2. Thêm <code>error.subclass</code>. 3. Thêm <code>meta.failure_stage</code>. 4. Thêm <code>meta.safe_retrieval_diagnostics</code>:</p>
+<p>5. Request status DB lưu full safe meta.</p>
+<ul><li>selected retriever;</li><li>retrieved chunk IDs;</li><li>top doc IDs;</li><li>route decision;</li><li>retrieval filters;</li><li>không chứa raw secret/token.</li></ul>
+<p>Acceptance:</p>
+<ul><li>Với provider trả citation rỗng, DB có <code>subclass=provider_empty_citations</code>.</li><li>Với citation ngoài context, DB có <code>subclass=provider_citation_outside_context</code>.</li><li>Với retrieval không có chunk đúng topic, DB có <code>subclass=retrieval_no_relevant_evidence</code> hoặc <code>retrieval_wrong_topic</code>.</li></ul>
+<h3 id="phase-2-clarification-state-v2">Phase 2 — Clarification state v2</h3>
+<p>File chính:</p>
+<ul><li><code>traffic_rag/intake/clarification.py</code></li><li><code>traffic_rag/repositories/clarification.py</code></li><li><code>traffic_rag/api/app.py</code></li><li><code>tests/production/test_clarification_gate.py</code></li></ul>
+<p>Schema encrypted slots:</p>
+<pre><code>{
+  &quot;__schema_version&quot;: &quot;clarification_state_v2&quot;,
+  &quot;__original_message&quot;: &quot;Vượt đèn đỏ bị phạt bao nhiêu tiền?&quot;,
+  &quot;__intent&quot;: &quot;traffic_light_violation&quot;,
+  &quot;__canonical_topic&quot;: &quot;traffic_signals_penalty&quot;,
+  &quot;vehicle_type&quot;: &quot;motorcycle&quot;
+}</code></pre>
+<p>Public decision must expose only:</p>
+<pre><code>{
+  &quot;vehicle_type&quot;: &quot;motorcycle&quot;
+}</code></pre>
+<p>Fallback for old pending records:</p>
+<p>1. If <code>__original_message</code> exists, use it. 2. Else fetch original user message from chat history via <code>original_message_id</code>. 3. Else return typed error:</p>
+<pre><code>clarification_context_expired</code></pre>
+<p>User message:</p>
+<pre><code>Phiên làm rõ cũ thiếu ngữ cảnh. Vui lòng bấm Hỏi câu mới.</code></pre>
+<p>Acceptance:</p>
+<ul><li>Pending created before v2 does not silently build generic query.</li><li>Resolved query always includes original request or fails with typed recoverable error.</li></ul>
+<h3 id="phase-3-intent-aware-retrieval-v2">Phase 3 — Intent-aware retrieval v2</h3>
+<p>File chính:</p>
+<ul><li><code>traffic_rag/runtime/retriever.py</code></li><li><code>tests/test_retriever_runtime.py</code></li><li><code>tests/fixtures/common-traffic-questions.yaml</code></li></ul>
+<p>Add canonical traffic-signal mapping:</p>
+<pre><code>traffic_light_violation:
+  positive_terms:
+    - &quot;đèn đỏ&quot;
+    - &quot;đèn tín hiệu&quot;
+    - &quot;tín hiệu giao thông&quot;
+    - &quot;không chấp hành hiệu lệnh của đèn tín hiệu giao thông&quot;
+  target_doc_ids:
+    - &quot;ND-168-2024&quot;
+  preferred_topics:
+    - &quot;penalty_points&quot;
+  negative_terms:
+    - &quot;vượt xe&quot;
+    - &quot;cấm vượt&quot;
+    - &quot;vượt phía trước&quot;
+    - &quot;vượt quá số người&quot;</code></pre>
+<p>Legal dimensions phải nhận diện hoặc làm rõ:</p>
+<ul><li><code>vehicle_type</code>: motorcycle, car, other; không tự áp cho mọi phương tiện.</li><li><code>signal_type</code>: red_light, yellow_light, traffic_signal_general nếu user nói mơ hồ.</li><li><code>exception_context</code>: rẽ phải khi đèn đỏ có biển/đèn phụ cho phép; hiệu lệnh người điều khiển giao thông; xe ưu tiên.</li><li><code>consequence_context</code>: có gây tai nạn hay không, nếu mức phạt/điểm phụ thuộc hậu quả.</li><li><code>validity_time</code>: hiện nay / năm cụ thể / trước-sau mốc hiệu lực.</li></ul>
+<p>Nếu thiếu dimension thật sự làm thay đổi câu trả lời, clarification phải hỏi thêm; nếu không làm thay đổi claim chính thì không hỏi lan man.</p>
+<p>Ranking rules:</p>
+<p>1. If normalized query contains <code>den do</code> or <code>den tin hieu</code>, inject canonical legal phrase. 2. Boost chunks containing <code>đèn tín hiệu giao thông</code>. 3. Prefer currently effective sanction documents via validity metadata; do not blindly hard-code <code>ND-168-2024</code> if corpus later marks replacement/amendment. 4. Dampen chunks with “vượt xe / cấm vượt / vượt phía trước” when they do not contain signal terms. 5. Keep deterministic tie-break by rank/chunk_id.</p>
+<p>Acceptance:</p>
+<ul><li>Query “Vượt đèn đỏ bị phạt bao nhiêu tiền? Xe máy” retrieves correct signal penalty chunk top 3.</li><li>Query “Ô tô vượt đèn đỏ phạt bao nhiêu?” retrieves correct car signal penalty chunk top 3.</li><li>Query “Vượt xe nơi cấm vượt phạt bao nhiêu?” must still retrieve overtaking chunks, not signal chunks.</li><li>Query không dấu/typo “vuot den do xe may phat bao nhieu” retrieves the same target class.</li><li>Query ambiguous “rẽ phải khi đèn đỏ” must not blindly answer generic red-light penalty if exception context is needed.</li></ul>
+<h3 id="phase-4-retrieval-quality-gate">Phase 4 — Retrieval quality gate</h3>
+<p>File mới đề xuất:</p>
+<ul><li><code>traffic_rag/runtime/evidence_gate.py</code></li></ul>
+<p>Contract:</p>
+<pre><code>EvidenceGateResult(
+    passed: bool,
+    reason_code: str,
+    required_terms: tuple[str, ...],
+    matched_chunk_ids: tuple[str, ...],
+)</code></pre>
+<p>For <code>traffic_light_violation</code>:</p>
+<ul><li>must match at least one retrieved chunk containing:</li><li><code>đèn tín hiệu</code>, or</li><li><code>tín hiệu giao thông</code>, or</li><li>canonical known chunk/article/metadata for traffic signal violation.</li></ul>
+<p>If fail:</p>
+<p>1. Run fallback retrieval with expanded canonical query. 2. If still fail, do not call provider. 3. Return typed error <code>retrieval_no_relevant_evidence</code>.</p>
+<p>Acceptance:</p>
+<ul><li>Provider is not called with irrelevant “vượt xe” context for red-light query.</li><li>Metrics record fallback attempt.</li><li>Gate supports canonical metadata/article IDs as well as keywords, so OCR/chunk wording differences do not create a new over-refusal.</li></ul>
+<h3 id="phase-5-deterministic-grounded-answer-path">Phase 5 — Deterministic grounded answer path</h3>
+<p>File mới đề xuất:</p>
+<ul><li><code>traffic_rag/runtime/deterministic_penalties.py</code></li></ul>
+<p>Supported first intents:</p>
+<p>1. <code>traffic_light_violation</code> 2. <code>helmet_penalty</code> 3. <code>speeding_penalty</code> 4. <code>alcohol_penalty</code></p>
+<p>Minimum viable v1: only <code>traffic_light_violation</code> and <code>helmet_penalty</code>.</p>
+<p>Rules:</p>
+<ul><li>Only answer if required citation chunks are present and resolvable.</li><li>Answer text must be assembled from structured facts extracted from verified chunks, not from hand-written legal assumptions.</li><li>Structured facts must include:</li><li>document ID and official symbol;</li><li>article/clause/point;</li><li>vehicle type applicability;</li><li>monetary penalty range;</li><li>penalty points / license consequence if present;</li><li>effective-date status.</li><li>Return citations from chunk IDs.</li><li>Still pass through source verifier, or through a deterministic verifier with an explicit contract and tests equivalent to source verifier.</li></ul>
+<p>Acceptance:</p>
+<ul><li>Red-light motorcycle flow completes without LLM dependency if citations are present.</li><li>No deterministic answer without citation.</li><li>Citation resolver must resolve returned citation to public official text shown in UI.</li></ul>
+<h3 id="phase-6-user-facing-error-contract">Phase 6 — User-facing error contract</h3>
+<p>BE response should include:</p>
+<pre><code>{
+  &quot;error&quot;: {
+    &quot;class&quot;: &quot;source_verification_failed&quot;,
+    &quot;subclass&quot;: &quot;retrieval_no_relevant_evidence&quot;,
+    &quot;user_message&quot;: &quot;Mình chưa tìm được điều khoản phù hợp trong bộ dữ liệu hiện tại. Bạn thử hỏi rõ loại xe/hành vi hơn hoặc bấm Hỏi câu mới.&quot;
+  }
+}</code></pre>
+<p>FE can render <code>user_message</code>; fallback to generic only if missing.</p>
+<p>Acceptance:</p>
+<ul><li>User never sees one generic “Lỗi có kiểm soát” for all causes.</li><li>FE does not need to infer backend failure reason.</li></ul>
+<h2 id="5-test-plan">5. Test plan</h2>
+<h3 id="5-1-unit-tests">5.1 Unit tests</h3>
+<p>Add/update:</p>
+<ul><li><code>tests/test_retriever_runtime.py</code></li><li>red-light motorcycle top-3 exact target.</li><li>red-light car top-3 exact target.</li><li>overtaking query remains overtaking, not traffic signal.</li></ul>
+<ul><li><code>tests/test_runtime_source_refusal_taxonomy.py</code></li><li>empty citations → <code>provider_empty_citations</code>.</li><li>outside citation → <code>provider_citation_outside_context</code>.</li><li>unsupported source report → <code>source_required_fact_unsupported</code>.</li><li>validity missing → <code>source_validity_metadata_missing</code>.</li></ul>
+<ul><li><code>tests/production/test_clarification_gate.py</code></li><li>v2 hidden metadata not exposed.</li><li>old pending fallback reads original message.</li><li>old pending without history returns <code>clarification_context_expired</code>.</li></ul>
+<h3 id="5-2-integration-tests">5.2 Integration tests</h3>
+<p>Add:</p>
+<ul><li><code>tests/production/test_red_light_penalty_flow.py</code></li></ul>
+<p>Cases:</p>
+<p>1. New conversation:</p>
+<pre><code>Vượt đèn đỏ bị phạt bao nhiêu tiền?
+→ Xe máy
+→ completed
+→ citation non-empty
+→ citation resolves</code></pre>
+<p>2. Direct:</p>
+<pre><code>Xe máy vượt đèn đỏ phạt bao nhiêu?
+→ completed without clarification if vehicle extracted</code></pre>
+<p>3. Car:</p>
+<pre><code>Ô tô vượt đèn đỏ phạt bao nhiêu?
+→ completed</code></pre>
+<p>4. Negative:</p>
+<pre><code>Vượt xe nơi cấm vượt phạt bao nhiêu?
+→ not routed to traffic_light_violation</code></pre>
+<p>5. Ambiguity/exception:</p>
+<pre><code>Rẽ phải khi đèn đỏ có bị phạt không?
+→ asks/handles exception context; does not blindly answer generic red-light penalty</code></pre>
+<p>6. No-diacritics:</p>
+<pre><code>xe may vuot den do phat bao nhieu
+→ completed with citation</code></pre>
+<p>7. Citation resolver:</p>
+<pre><code>final citation id
+→ /v1/citations/{id} returns official symbol, article path, verified effective date where available, and text containing traffic signal violation</code></pre>
+<h3 id="5-3-golden-suite">5.3 Golden suite</h3>
+<p>Create:</p>
+<ul><li><code>tests/fixtures/common-traffic-questions.yaml</code></li></ul>
+<p>Minimum 30 questions:</p>
+<ul><li>red-light;</li><li>helmet;</li><li>speeding;</li><li>alcohol;</li><li>GPLX;</li><li>registration;</li><li>inspection;</li><li>payment procedure;</li><li>out-of-scope.</li></ul>
+<p>Each golden case must define:</p>
+<ul><li>expected intent;</li><li>expected required legal dimensions;</li><li>expected citation/chunk/article IDs or acceptable citation set;</li><li>expected refusal subclass if refusal is correct;</li><li>whether clarification is expected.</li></ul>
+<p>Metrics:</p>
+<ul><li>retrieval expected citation top-3 ≥ 90%;</li><li>final completed rate for in-scope common questions ≥ 85%;</li><li>over-refusal ≤ 10%;</li><li>fabricated citation = 0;</li><li>out-of-scope refusal correctness ≥ 95%.</li></ul>
+<h2 id="6-rollout-plan">6. Rollout plan</h2>
+<h3 id="stage-0-local-only-diagnostics">Stage 0 — Local-only diagnostics</h3>
+<ul><li>No behavior change except taxonomy/metadata.</li><li>Confirm DB records subclasses.</li></ul>
+<h3 id="stage-1-retrieval-v2-behind-flag">Stage 1 — Retrieval v2 behind flag</h3>
+<p>Flag:</p>
+<pre><code>TRAFFIC_RAG_RETRIEVAL_INTENT_HINTS_V2=true</code></pre>
+<p>Deploy to local production-like.</p>
+<p>Checks:</p>
+<ul><li>health ready;</li><li>red-light smoke;</li><li>common-traffic suite;</li><li>request DB status.</li></ul>
+<p>Rollback immediately if:</p>
+<ul><li>exact reported red-light flow still refuses;</li><li>fabricated citation count &gt; 0;</li><li>in-scope completed rate decreases by more than 5 percentage points on golden suite;</li><li>p95 latency increases by more than 30% without completed-rate gain;</li><li>out-of-scope incorrect allow rate increases.</li></ul>
+<h3 id="stage-2-evidence-gate-behind-flag">Stage 2 — Evidence gate behind flag</h3>
+<p>Flag:</p>
+<pre><code>TRAFFIC_RAG_EVIDENCE_GATE_ENABLED=true</code></pre>
+<p>Monitor:</p>
+<ul><li>provider calls reduced for bad retrieval;</li><li><code>retrieval_no_relevant_evidence</code> not exploding;</li><li>completed rate improves.</li></ul>
+<h3 id="stage-3-deterministic-grounded-answer">Stage 3 — Deterministic grounded answer</h3>
+<p>Flag:</p>
+<pre><code>TRAFFIC_RAG_DETERMINISTIC_PENALTIES_ENABLED=true</code></pre>
+<p>Start with:</p>
+<ul><li>red-light;</li><li>helmet.</li></ul>
+<h3 id="stage-4-user-facing-copy">Stage 4 — User-facing copy</h3>
+<p>FE consumes <code>error.user_message</code>.</p>
+<h2 id="7-hard-do-not-do">7. Hard “do not do”</h2>
+<ul><li>Do not disable source verifier.</li><li>Do not allow legal answers with empty citations.</li><li>Do not hide refusal by returning fake “try again” while status is failed.</li><li>Do not hard-code answer in FE.</li><li>Do not merge retrieval changes without negative tests.</li><li>Do not deploy from dirty worktree.</li><li>Do not treat “BE restarted” as sufficient proof; always inspect DB request status.</li><li>Do not boost a fixed document ID without validating current effective source metadata.</li><li>Do not count “citation non-empty” as success unless citation resolves and supports the claim.</li><li>Do not let deterministic answer bypass verifier under an undefined “equivalent” check.</li></ul>
+<h2 id="8-acceptance-criteria-for-the-reported-bug">8. Acceptance criteria for the reported bug</h2>
+<p>The exact reported flow must pass:</p>
+<pre><code>User: Vượt đèn đỏ bị phạt bao nhiêu tiền?
+BE: Cần làm rõ loại phương tiện
+User: Xe máy
+BE: completed answer with citation</code></pre>
+<p>DB:</p>
+<pre><code>request_status.status = completed
+result_json.ok = true
+result_json.citations.length &gt; 0
+result_json.source_verdict = passed</code></pre>
+<p>Runtime:</p>
+<pre><code>retrieved_chunk_ids top-3 includes traffic-signal penalty chunk
+provider_empty_citations = false
+provider_citation_outside_context = false</code></pre>
+<p>Citation support:</p>
+<pre><code>citation resolves through citation API
+resolved text supports:
+- hành vi không chấp hành hiệu lệnh đèn tín hiệu giao thông;
+- đúng vehicle_type;
+- đúng mức phạt tiền;
+- đúng điểm GPLX / hình thức bổ sung nếu answer nêu;
+- nguồn đang hiệu lực hoặc hiệu lực được nêu rõ.</code></pre>
+<p>FE:</p>
+<pre><code>Không hiện “Lỗi có kiểm soát”.
+Không hỏi nhầm tốc độ.
+Không mất context khi user chọn option.</code></pre>
+<h2 id="9-implementation-order">9. Implementation order</h2>
+<p>1. Create failing tests for reported flow and retrieval red-light top-k. 2. Add source failure taxonomy. 3. Add safe retrieval diagnostics to request status. 4. Implement clarification state v2 + old pending fallback. 5. Implement intent-aware retrieval v2 for traffic-signal. 6. Implement evidence gate. 7. Implement deterministic grounded answer for red-light. 8. Run targeted tests. 9. Run common-traffic golden suite. 10. Deploy local production-like. 11. Verify DB + FE manually. 12. Commit/push/deploy.</p>
+<h2 id="10-review-gate">10. Review gate</h2>
+<p>Before implementation is accepted, answer these:</p>
+<p>1. Which exact subclass did the old failing request produce? 2. Which retrieved chunk IDs are expected for red-light motorcycle/car? 3. Can “vượt xe” still retrieve overtaking chunks? 4. Does old pending clarification recover original message? 5. Does source verifier still reject empty citations? 6. Does FE receive a better user message? 7. Does local production-like DB show completed for the reported flow?</p>
+<p>If any answer is missing, the fix is incomplete.</p>
+<h2 id="11-ph-n-bi-n-nghi-m-kh-c-t-ch-h-p">11. Phản biện nghiêm khắc đã tích hợp</h2>
+<p>Reviewer độc lập yêu cầu các điểm sau phải được coi là blocker, không phải nice-to-have:</p>
+<ul><li>Không được giả định root cause duy nhất là retrieval. Phase 1 taxonomy phải xác định tầng fail thật trước khi đổi behavior.</li><li>Deterministic grounded answer không được thành hard-code trá hình; mọi fact phải extract từ chunk/version/effective metadata.</li><li><code>traffic_light_violation</code> không chỉ có <code>vehicle_type</code>; cần xét signal type, exception context, consequence context, validity time.</li><li>Query boost theo <code>ND-168-2024</code> phải dựa trên nguồn đang hiệu lực, không cố định doc ID một cách mù.</li><li>Evidence gate không được chỉ dựa keyword; phải hỗ trợ canonical article/chunk/metadata.</li><li>Taxonomy phải có priority khi nhiều lỗi cùng lúc.</li><li>Rollout phải có rollback threshold định lượng.</li><li>Citation non-empty chưa đủ; citation phải resolve được và support đúng claim chính.</li><li>Golden suite aggregate không thay thế exact reported flow; reported flow là blocker riêng.</li></ul>
+</article></main>
+  </div>
+</body>
+</html>

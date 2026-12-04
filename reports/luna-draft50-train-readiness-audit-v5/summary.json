@@ -1,0 +1,47 @@
+{
+  "schema": "luna-draft50-train-readiness-audit-v5",
+  "status": "NOT_TRAIN_READY",
+  "latest_questions": "reports/luna-draft50-output-v11/questions.jsonl",
+  "questions_sha256": "d59377d82f3d44e7600a349663cacf94b4d89a03d43c0907148132365a67cf39",
+  "independent_qfact_review_sha256": "b0a3e0e6442dae10c91c7276e1aa4475ba20bbe86a1486dd5b9f9f3eca1f9227",
+  "draft": {
+    "rows": 50,
+    "source_binding_pass": 50,
+    "shape_token_pass": 50,
+    "independent_question_fact_pass": 50,
+    "corrupted_queries_fixed": 12,
+    "runtime_chunk_alignment_certified": false,
+    "reviewed_zero_fact_negatives": 0,
+    "train_admissions": 0
+  },
+  "preflight": {
+    "status": "STOP_PREREQUISITE_GATE_FAILED",
+    "authorized_train_slots": 0,
+    "baseline_lineage_verified": true,
+    "atomic_unit_denominator_reviewed": false,
+    "semantic_component_closure_reviewed": false,
+    "allocation_manifest_passed": false,
+    "coverage_targets_passed": false,
+    "split_frozen_for_authoring": false
+  },
+  "source_semantic_review": {
+    "candidate_spans": 7827,
+    "manual_receipts": 130,
+    "eligible_atomic_now": 80,
+    "needs_atomization": 26,
+    "needs_context": 4,
+    "needs_table_review": 2,
+    "needs_relation_context": 1,
+    "quarantine_relation": 3,
+    "quarantine_source_quality": 5,
+    "excluded": 9,
+    "remaining_manually_screened_candidates": 409,
+    "unreviewed_structural_spans": 7697,
+    "independent_review_receipts": 94
+  },
+  "unresolved_relations": 340,
+  "train332_unchanged": true,
+  "model_retrained_or_promoted": false,
+  "provider_calls": 0,
+  "report": "reports/luna-draft50-train-readiness-audit-v5/REPORT.md"
+}

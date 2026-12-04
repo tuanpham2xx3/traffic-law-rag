@@ -1,0 +1,36 @@
+{
+  "schema": "nd-target-resolution-v1",
+  "as_of": "2026-11-02",
+  "reviewer": "Codex /root/closure_nd_audit",
+  "provider_calls": 0,
+  "pending_rows_accounted": 168,
+  "prior_canonical_false_preserved": 168,
+  "scope_mismatch_rows": 71,
+  "historical_missing_snapshot_rows": 2,
+  "nonarticle_rows": 95,
+  "resolution_status_counts": {
+    "QUARANTINED_HISTORICAL_WEB_CONTEXT_NOT_EXACT_IN_CURRENT_ORIGINAL": 47,
+    "SCOPED_ORIGINAL_CONTEXT_QUOTE_LOCATED": 24,
+    "QUARANTINED_EXACT_NONARTICLE_SCOPE_PAYLOAD_UNBOUND": 95,
+    "SCOPED_OFFICIAL_ORIGINAL_PAYLOAD_LOCATED": 2
+  },
+  "nonarticle_artifact_keys": 81,
+  "artifact_kind_counts": {
+    "appendix": 13,
+    "non_article_other": 1,
+    "form": 77,
+    "title": 4
+  },
+  "new_canonical_promotions": 0,
+  "new_split_issued": false,
+  "train_admitted": 0,
+  "incoming_queries": 6,
+  "reverse_search_complete": false,
+  "gate": "BLOCKED_EXACT_SCOPE_EDITION_PDF_AND_REVERSE_CLOSURE",
+  "limitations": [
+    "Scoped context match does not recertify canonical target, operation, edition or protected split",
+    "All95 non-article targets remain quarantined without exact complete payload evidence",
+    "Inbound search no-results is query-specific; indexed listings do not prove legal absence",
+    "No current-law/Gold/test/TRAIN certification; old sources and artifacts unchanged"
+  ]
+}

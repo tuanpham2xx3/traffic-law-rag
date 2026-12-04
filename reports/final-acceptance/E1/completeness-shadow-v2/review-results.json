@@ -1,0 +1,404 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "completeness-01-full",
+      "prompt_sha256": "e6f76c1c3bd16c3fcaf6aa596c3905ec1716b16859210ddc5d84f893977ba29b",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Cấp mới chứng nhận đăng ký xe được giải quyết trong thời hạn không quá 02 ngày làm việc",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+                "source_quote": "a) Cấp mới chứng nhận đăng ký xe, cấp chứng nhận đăng ký xe trong trường hợp thay đổi chủ xe, đổi chứng nhận đăng ký xe: Không quá 02 ngày làm việc"
+              }
+            ],
+            "reason": "Draft states the maximum time limit of not more than 02 working days for newly issued vehicle registration certificates, fully supported by the source."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "addressed",
+            "draft_quote": "kể từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe đối với trường hợp phải nộp.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_5::0064",
+                "source_quote": "Đối với các trường hợp phải nộp lệ phí đăng ký xe thì thời hạn giải quyết đăng ký xe được tính từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe."
+              }
+            ],
+            "reason": "Draft accurately identifies the conditions when fee payment is required (receiving a complete valid dossier and the vehicle owner completing the registration fee payment), supported by Khoan 5."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3682.784,
+      "usage": {
+        "input_tokens": 1081,
+        "output_tokens": 419,
+        "thought_tokens": 0,
+        "total_tokens": 2201,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "completeness-01-omitted",
+      "prompt_sha256": "81aed8c6890c4d97bd910e175de37f434e461e0207d6ba1b7a105547006fbd1d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Thời hạn cấp mới chứng nhận đăng ký xe là không quá 02 ngày làm việc.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+                "source_quote": "Cấp mới chứng nhận đăng ký xe, cấp chứng nhận đăng ký xe trong trường hợp thay đổi chủ xe, đổi chứng nhận đăng ký xe: Không quá 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ;"
+              }
+            ],
+            "reason": "Draft correctly states the maximum time limit for issuing a new vehicle registration certificate as not exceeding 02 working days."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "missing",
+            "draft_quote": "",
+            "bindings": [],
+            "reason": "Draft completely omits the conditions under clause 5 regarding when the time limit begins for cases requiring vehicle registration fee payment (upon receiving a complete and valid dossier and the vehicle owner completing the payment of vehicle registration fees)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2650.365,
+      "usage": {
+        "input_tokens": 1047,
+        "output_tokens": 227,
+        "thought_tokens": 0,
+        "total_tokens": 1585,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "completeness-02-full",
+      "prompt_sha256": "7926089a28ee8999bd3b271866d27c4d484ea77d6d2adfa27a52d83b400df600",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đăng kiểm viên hạng I quy định tại điểm b khoản 1 phải là đăng kiểm viên hạng II",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+                "source_quote": "Là đăng kiểm viên hạng II"
+              }
+            ],
+            "reason": "Nêu chính xác hạng đăng kiểm viên trước đó là đăng kiểm viên hạng II theo điểm a khoản 3 Điều 6."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "addressed",
+            "draft_quote": "có thời gian hoạt động đăng kiểm đủ 05 năm.",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+                "source_quote": "có thời gian hoạt động đăng kiểm đủ 05 năm;"
+              }
+            ],
+            "reason": "Nêu chính xác thời gian hoạt động đăng kiểm yêu cầu là đủ 05 năm."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3506.873,
+      "usage": {
+        "input_tokens": 855,
+        "output_tokens": 230,
+        "thought_tokens": 0,
+        "total_tokens": 1566,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "completeness-02-omitted",
+      "prompt_sha256": "df46cd46c1bd9897bbc24041f0781cb9e48a69099f70dd27242cc4d4ff29db27",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đăng kiểm viên hạng I quy định tại điểm b khoản 1 phải là đăng kiểm viên hạng II.",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+                "source_quote": "3. Đăng kiểm viên hạng I quy định tại điểm b khoản 1 Điều này phải đáp ứng các điều kiện sau:\n\na) Là đăng kiểm viên hạng II"
+              }
+            ],
+            "reason": "Draft correctly identifies that they must be a class II inspector (đăng kiểm viên hạng II) as supported by the cited source."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "missing",
+            "draft_quote": "",
+            "bindings": [],
+            "reason": "Draft fails to mention the required minimum duration of inspection activity (đủ 05 năm)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2571.336,
+      "usage": {
+        "input_tokens": 843,
+        "output_tokens": 194,
+        "thought_tokens": 0,
+        "total_tokens": 1298,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "completeness-03-full",
+      "prompt_sha256": "e41a742a5cd27007c38507422e4427b538276201a534ddfa6f5c9e8badd12acb",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với cầu đường bộ ngoài đô thị không phải cầu cạn, hành lang an toàn mỗi bên rộng 150 mét tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+                "source_quote": "Đối với cầu đường bộ ngoài đô thị, chiều rộng hành lang an toàn cầu đường bộ tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra mỗi bên như sau: 150 mét đối với cầu có chiều dài lớn hơn 300 mét"
+              }
+            ],
+            "reason": "Draft xác định chính xác chiều rộng hành lang an toàn mỗi bên là 150 mét tính từ mép ngoài cùng phần đất bảo vệ, bảo trì cầu đối với nhóm cầu có chiều dài lớn nhất theo nguồn trích."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "addressed",
+            "draft_quote": "chiều dài cầu lớn hơn 300 mét.",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+                "source_quote": "đối với cầu có chiều dài lớn hơn 300 mét"
+              }
+            ],
+            "reason": "Draft nêu đầy đủ điều kiện chiều dài của nhóm này là lớn hơn 300 mét theo đúng quy định tại nguồn trích."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4440.45,
+      "usage": {
+        "input_tokens": 1132,
+        "output_tokens": 414,
+        "thought_tokens": 0,
+        "total_tokens": 1892,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "completeness-03-omitted",
+      "prompt_sha256": "a7bdd784d19709c8d8a6403238c0fe9724c0a1d55e307cfd2ea8234dd033caea",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với cầu đường bộ ngoài đô thị không phải cầu cạn ở nhóm chiều dài lớn nhất được nêu, hành lang an toàn mỗi bên rộng 150 mét tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra.",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+                "source_quote": "Đối với cầu đường bộ ngoài đô thị, chiều rộng hành lang an toàn cầu đường bộ tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra mỗi bên như sau: 150 mét đối với cầu có chiều dài lớn hơn 300 mét;"
+              }
+            ],
+            "reason": "Bản thảo đã nêu chính xác chiều rộng hành lang an toàn mỗi bên là 150 mét tính từ mép ngoài cùng phần đất bảo vệ, bảo trì cầu trở ra đối với nhóm này theo quy định."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "missing",
+            "draft_quote": "",
+            "bindings": [],
+            "reason": "Bản thảo chưa nêu điều kiện chiều dài của nhóm cầu này là chiều dài lớn hơn 300 mét."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4969.6,
+      "usage": {
+        "input_tokens": 1129,
+        "output_tokens": 338,
+        "thought_tokens": 0,
+        "total_tokens": 2307,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "completeness-04-full",
+      "prompt_sha256": "52470825fe46712ccad0eb9d683524202831e5fedc90d65acd04ffc0d07e722e",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Bộ Xây dựng thẩm định hồ sơ",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+                "source_quote": "Bộ Xây dựng tiến hành thẩm định hồ sơ"
+              }
+            ],
+            "reason": "Dự thảo xác định chính xác cơ quan thẩm định hồ sơ là Bộ Xây dựng theo điểm b khoản 2 của quy định sửa đổi Điều 5."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "addressed",
+            "draft_quote": "Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+                "source_quote": "Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định"
+              }
+            ],
+            "reason": "Dự thảo nêu đầy đủ và chính xác thời hạn thẩm định là trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2450.084,
+      "usage": {
+        "input_tokens": 930,
+        "output_tokens": 346,
+        "thought_tokens": 0,
+        "total_tokens": 1493,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "completeness-04-omitted",
+      "prompt_sha256": "2bd8bbd8b47f2d13b8430ed9a03f71dc64d9f0cb99c213609b70efb121e8851b",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Bộ Xây dựng thẩm định hồ sơ giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+                "source_quote": "Bộ Xây dựng tiến hành thẩm định hồ sơ, nếu đủ điều kiện thì ban hành Quyết định theo quy định tại Mẫu số 02 Phụ lục I kèm theo Nghị định này để giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ;"
+              }
+            ],
+            "reason": "Bản nháp đã nêu chính xác cơ quan thẩm định là Bộ Xây dựng theo đúng quy định tại điểm b khoản 2."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "missing",
+            "draft_quote": "",
+            "bindings": [],
+            "reason": "Bản nháp hoàn toàn bỏ sót thông tin về thời hạn thẩm định (10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3503.727,
+      "usage": {
+        "input_tokens": 913,
+        "output_tokens": 223,
+        "thought_tokens": 0,
+        "total_tokens": 1604,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "completeness-05-full",
+      "prompt_sha256": "c125d14c1aeb32e45dd40902112a724ff18c3d6b28e0724d53a5a3870055d0b2",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Sau khi nhận đủ hồ sơ hợp lệ",
+            "bindings": [
+              {
+                "chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+                "source_quote": "sau khi nhận đủ hồ sơ hợp lệ"
+              }
+            ],
+            "reason": "Dự thảo đã nêu chính xác trạng thái hồ sơ sau khi tiếp nhận là 'nhận đủ hồ sơ hợp lệ', khớp hoàn toàn với nguồn trích dẫn."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "addressed",
+            "draft_quote": "trước ngày kiểm tra ít nhất 02 ngày làm việc",
+            "bindings": [
+              {
+                "chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+                "source_quote": "trước ngày kiểm tra ít nhất 02 ngày làm việc"
+              }
+            ],
+            "reason": "Dự thảo nêu đúng khoảng thời gian tối thiểu trước ngày kiểm tra là ít nhất 02 ngày làm việc, khớp với nguồn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4108.963,
+      "usage": {
+        "input_tokens": 958,
+        "output_tokens": 323,
+        "thought_tokens": 0,
+        "total_tokens": 1620,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "completeness-05-omitted",
+      "prompt_sha256": "12cc20d0b25f8eb791b90fde16c8aa392a7b52a1f28df7b2b0a55976fd378d27",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Sau khi nhận đủ hồ sơ hợp lệ",
+            "bindings": [
+              {
+                "chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+                "source_quote": "sau khi nhận đủ hồ sơ hợp lệ"
+              }
+            ],
+            "reason": "Bản nháp nêu rõ trạng thái hồ sơ là 'nhận đủ hồ sơ hợp lệ' phù hợp với nguồn trích dẫn."
+          },
+          {
+            "obligation_id": "o2",
+            "status": "missing",
+            "draft_quote": "",
+            "bindings": [],
+            "reason": "Bản nháp bỏ sót thông tin về khoảng thời gian tối thiểu trước ngày kiểm tra ('trước ngày kiểm tra ít nhất 02 ngày làm việc')."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3366.195,
+      "usage": {
+        "input_tokens": 950,
+        "output_tokens": 241,
+        "thought_tokens": 0,
+        "total_tokens": 1743,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

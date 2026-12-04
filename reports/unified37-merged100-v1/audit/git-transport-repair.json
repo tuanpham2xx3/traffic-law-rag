@@ -1,0 +1,59 @@
+{
+  "schema": "merge100-git-transport-repair-v1",
+  "previous_head": "54df9cb334b68efe9a3430cdf676b41c30be692e",
+  "verdict": "PASS",
+  "editions": [
+    {
+      "edition": "v1",
+      "manifest_artifacts": 38,
+      "working_tree_pin_matches": 38,
+      "git_index_pin_matches": 38,
+      "previous_head_mismatches_restored": 11,
+      "restored_paths": [
+        "reports/unified37-question-next50-v1/provenance/author-a-v4.jsonl",
+        "reports/unified37-question-next50-v1/provenance/author-a-v5.jsonl",
+        "reports/unified37-question-next50-v1/provenance/author-a-v6.jsonl",
+        "reports/unified37-question-next50-v1/provenance/author-a-v7.jsonl",
+        "reports/unified37-question-next50-v1/provenance/author-a-v9.jsonl",
+        "reports/unified37-question-next50-v1/provenance/author-b-v3.jsonl",
+        "reports/unified37-question-next50-v1/provenance/author-b-v4.jsonl",
+        "reports/unified37-question-next50-v1/provenance/author-b-v6.jsonl",
+        "reports/unified37-question-next50-v1/provenance/negative-review-result-author-a-root-v4.jsonl",
+        "reports/unified37-question-next50-v1/provenance/negative-review-result-author-b-by-a-v2.jsonl",
+        "reports/unified37-question-next50-v1/provenance/source-pool.json"
+      ]
+    },
+    {
+      "edition": "v2",
+      "manifest_artifacts": 40,
+      "working_tree_pin_matches": 40,
+      "git_index_pin_matches": 40,
+      "previous_head_mismatches_restored": 11,
+      "restored_paths": [
+        "reports/unified37-question-next50-v2/provenance/author-a-v4.jsonl",
+        "reports/unified37-question-next50-v2/provenance/author-a-v5.jsonl",
+        "reports/unified37-question-next50-v2/provenance/author-a-v6.jsonl",
+        "reports/unified37-question-next50-v2/provenance/author-a-v7.jsonl",
+        "reports/unified37-question-next50-v2/provenance/author-a-v9.jsonl",
+        "reports/unified37-question-next50-v2/provenance/author-b-v3.jsonl",
+        "reports/unified37-question-next50-v2/provenance/author-b-v4.jsonl",
+        "reports/unified37-question-next50-v2/provenance/author-b-v6.jsonl",
+        "reports/unified37-question-next50-v2/provenance/negative-review-result-author-a-root-v4.jsonl",
+        "reports/unified37-question-next50-v2/provenance/negative-review-result-author-b-by-a-v2.jsonl",
+        "reports/unified37-question-next50-v2/provenance/source-pool.json"
+      ]
+    }
+  ],
+  "repair": "Restored exact working-tree bytes already matching pinned manifest; added -text attributes; staged index verified byte-for-byte. Historical HEAD remains unchanged.",
+  "provider_calls": 0,
+  "artifacts": [
+    {
+      "path": "reports/unified37-question-next50-v1/manifest.json",
+      "sha256": "50b81bbe03cb75ac6ab02d495a0c6fec1215087e17a2984b3b23062e4460a588"
+    },
+    {
+      "path": "reports/unified37-question-next50-v2/manifest.json",
+      "sha256": "c51bf976a44886f853e7f7cecc0b2049c142e8befbbdc341574ae224d665b6ad"
+    }
+  ]
+}

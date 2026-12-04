@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4172,
+    "completion_tokens": 443,
+    "total_tokens": 4615,
+    "completion_tokens_details": {
+      "reasoning_tokens": 813
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0343::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn văn bản chỉ đề cập đến chi phí phát sinh khi kiểm định xe cơ giới, xe máy chuyên dùng ngoài cơ sở đăng kiểm, hoàn toàn không có thông tin về thẩm quyền quy định cơ sở đào tạo lái xe cho lực lượng quân đội, công an.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn văn bản không đề cập đến thẩm quyền của Bộ trưởng Bộ Quốc phòng hay Bộ trưởng Bộ Công an trong đào tạo lái xe."
+          }
+        ]
+      },
+      {
+        "id": "s500_0369::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn văn bản chỉ quy định về chi phí phát sinh khi kiểm định xe cơ giới, xe máy chuyên dùng ngoài cơ sở đăng kiểm, không chứa thông tin về hệ thống quản lý giao thông thông minh hay việc kết nối, chia sẻ dữ liệu.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn văn bản không có bất kỳ nội dung nào về việc kết nối, chia sẻ dữ liệu của hệ thống quản lý giao thông thông minh."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 12.19,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

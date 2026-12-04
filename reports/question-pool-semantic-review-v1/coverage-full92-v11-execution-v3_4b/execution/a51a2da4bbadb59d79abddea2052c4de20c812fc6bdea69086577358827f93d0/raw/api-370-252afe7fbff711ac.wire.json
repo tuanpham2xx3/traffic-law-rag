@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-3l3kapOyFNzA694P9dgX",
+  "object": "chat.completion",
+  "created": 1793351164,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_27154f6ed0c9317a\",\n  \"source_hash\": \"bd86279e3e203279991179950049a52703cca88768ea8a2e94f9d7657d4508fa\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Nghị định này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"validity\",\n      \"subject\": \"Nghị định này\",\n      \"vehicle\": null,\n      \"action\": \"có hiệu lực thi hành\",\n      \"conditions\": [],\n      \"thresholds\": [\n        \"từ ngày 01 tháng 7 năm 2026\"\n      ],\n      \"exceptions\": [],\n      \"topic\": \"Hiệu lực thi hành của Nghị định\"\n    },\n    {\n      \"id\": \"p2\",\n      \"fact\": \"Quy định xây dựng Cơ sở dữ liệu về xe cơ giới nước ngoài do người nước ngoài điều khiển tham gia giao thông tại Việt Nam; Cơ sở dữ liệu về đơn vị kinh doanh vận tải và phù hiệu xe kinh doanh vận tải tại khoản 2 Điều 2 Nghị định này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2027.\",\n      \"source_unit_id\": \"b2\",\n      \"road_domain\": true,\n      \"classification\": \"validity\",\n      \"subject\": \"Quy định xây dựng Cơ sở dữ liệu về xe cơ giới nước ngoài do người nước ngoài điều khiển tham gia giao thông tại Việt Nam; Cơ sở dữ liệu về đơn vị kinh doanh vận tải và phù hiệu xe kinh doanh vận tải tại khoản 2 Điều 2 Nghị định này\",\n      \"vehicle\": \"xe cơ giới, xe kinh doanh vận tải\",\n      \"action\": \"có hiệu lực thi hành\",\n      \"conditions\": [],\n      \"thresholds\": [\n        \"từ ngày 01 tháng 7 năm 2027\"\n      ],\n      \"exceptions\": [],\n      \"topic\": \"Hiệu lực thi hành quy định xây dựng Cơ sở dữ liệu\"\n    },\n    {\n      \"id\": \"p3\",\n      \"fact\": \"Quy định nộp hồ sơ chấp thuận doanh nghiệp kinh doanh dịch vụ lữ hành quốc tế của Việt Nam được tổ chức cho người nước ngoài đưa xe cơ giới nước ngoài vào Việt Nam du lịch hoặc tổ chức, cá nhân đưa xe ô tô có tay lái ở bên phải vào tham gia giao thông tại Việt Nam không phải mục đích du lịch trên Cổng Dịch vụ công quốc gia, Ứng dụng định danh quốc gia tại Điều 12 Nghị định này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2027.\",\n      \"source_unit_id\": \"b3\",\n      \"road_domain\": true,\n      \"classification\": \"validity\",\n      \"subject\": \"Quy định nộp hồ sơ chấp thuận doanh nghiệp kinh doanh dịch vụ lữ hành quốc tế của Việt Nam được tổ chức cho người nước ngoài đưa xe cơ giới nước ngoài vào Việt Nam du lịch hoặc tổ chức, cá nhân đưa xe ô tô có tay lái ở bên phải vào tham gia giao thông tại Việt Nam không phải mục đích du lịch trên Cổng Dịch vụ công quốc gia, Ứng dụng định danh quốc gia tại Điều 12 Nghị định này\",\n      \"vehicle\": \"xe cơ giới, xe ô tô có tay lái ở bên phải\",\n      \"action\": \"có hiệu lực thi hành\",\n      \"conditions\": [],\n      \"thresholds\": [\n        \"từ ngày 01 tháng 7 năm 2027\"\n      ],\n      \"exceptions\": [],\n      \"topic\": \"Hiệu lực thi hành quy định nộp hồ sơ điện tử\"\n    }\n  ],\n  \"unresolved_scope\": [],\n  \"completeness_notes\": \"Đã trích xuất đầy đủ toàn bộ các quy định về hiệu lực thi hành tại Điều 18 cho các target bodies b1, b2, b3.\",\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định hiệu lực chung của Nghị định\"\n    },\n    {\n      \"source_unit_id\": \"b2\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định hiệu lực thi hành của nội dung xây dựng các cơ sở dữ liệu\"\n    },\n    {\n      \"source_unit_id\": \"b3\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định hiệu lực thi hành việc nộp hồ sơ trực tuyến trên Cổng Dịch vụ công quốc gia, Ứng dụng định danh quốc gia\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6320,
+    "completion_tokens": 1148,
+    "total_tokens": 7468,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2992
+    }
+  }
+}

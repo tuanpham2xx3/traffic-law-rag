@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "model": "ag/claude-sonnet-4-6",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2770,
+    "completion_tokens": 737,
+    "total_tokens": 3507
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0405::historical-rejudge::0",
+        "support": "partial",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": true,
+        "evidence_quotes": [
+          "Người quản lý, sử dụng đường cao tốc có trách nhiệm cung cấp các thông tin quy định tại khoản 2, các điểm a, b và c khoản 3 Điều này cho trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, Cảnh sát giao thông và các phương tiện truyền thông quy định tại điểm a khoản 4 Điều này"
+        ],
+        "reason": "The candidate passage addresses who must provide information and to whom, but the subject in the candidate is 'người quản lý, sử dụng đường cao tốc' (the manager/user of the expressway), not 'tổ chức được giao bảo trì đường cao tốc' (the organization assigned to maintain the expressway) as asked in the query. The recipients mentioned in the candidate are 'trung tâm quản lý, điều hành giao thông tuyến đường cao tốc' and 'Cảnh sát giao thông' and 'các phương tiện truyền thông' — not 'người quản lý, sử dụng đường cao tốc' as stated in the required fact. The required fact lists 'người quản lý, sử dụng đường cao tốc' as a recipient, but the candidate shows them as the provider, not recipient. Two of the three recipients in the required fact (trung tâm quản lý điều hành giao thông tuyến cao tốc, Cảnh sát giao thông) are supported, but 'người quản lý, sử dụng đường cao tốc' as a recipient is not supported — they are the subject providing information. Additionally, the subject of the obligation differs from the query. Partial support at best for the recipient list, and the subject mismatch means external context is needed to confirm whether the maintenance organization has the same obligation.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "partial",
+            "quotes": [
+              "trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, Cảnh sát giao thông"
+            ],
+            "reason": "The candidate confirms that information is provided to 'trung tâm quản lý, điều hành giao thông tuyến đường cao tốc' and 'Cảnh sát giao thông', which partially matches the required fact. However, 'người quản lý, sử dụng đường cao tốc' appears in the candidate as the provider of information, not as a recipient, contradicting the required fact which lists them as a recipient. The third recipient in the required fact is not confirmed as a recipient in the candidate."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 10.97,
+  "timeout_seconds": 90
+}

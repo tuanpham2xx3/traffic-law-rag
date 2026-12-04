@@ -15,7 +15,7 @@ from typing import Any
 from traffic_rag.runtime.source_verification import normalize_text
 
 
-CLAIM_DECOMPOSITION_VERSION = "rf15-evidence-claims-v2"
+CLAIM_DECOMPOSITION_VERSION = "rf15-evidence-claims-v4-elliptical-context"
 MAX_EVIDENCE_CLAIMS = 3
 
 CLAIM_STOPWORDS = frozenset(
@@ -28,7 +28,16 @@ CLAIM_STOPWORDS = frozenset(
 _CONNECTOR_RE = re.compile(r"\s+(?:và|va|hoặc|hoac|hay|đồng thời|dong thoi|cũng như|cung nhu)\s+", re.IGNORECASE)
 _CONDITION_RE = re.compile(r"\b(?:nếu|neu|khi|trong trường hợp|trong truong hop)\b", re.IGNORECASE)
 _EXCEPTION_RE = re.compile(r"\b(?:trừ|tru|ngoại trừ|ngoai tru|ngoại lệ|ngoai le|không áp dụng khi|khong ap dung khi)\b", re.IGNORECASE)
-_DEADLINE_RE = re.compile(r"\b(?:bao lâu|bao lau|thời hạn|thoi han|mốc|moc|ngày|ngay|tháng|thang|năm|nam)\b", re.IGNORECASE)
+_DEADLINE_RE = re.compile(
+    r"\b(?:bao lau|thoi han|moc|"
+    r"(?:\d+(?:[.,]\d+)?|bao nhieu|may)\s*(?:ngay|thang|nam)|"
+    r"(?:ngay|thang|nam)\s+nao|(?:ke tu|tu)\s+(?:ngay|thang|nam))\b",
+    re.IGNORECASE,
+)
+_ELLIPTICAL_CONDITION_RE = re.compile(
+    r"^(?:(?:can|phai)\s+)?(?:(?:dap ung|thoa man)\s+)?"
+    r"(?:dieu kien|yeu cau)\s+(?:gi|nao|nhu the nao)(?:\s+khong)?$"
+)
 _PROCEDURE_RE = re.compile(r"\b(?:thủ tục|thu tuc|phải làm gì|phai lam gi|phải nộp|phai nop|phải mang|phai mang|mang theo|mang gi|giấy tờ|giay to|cần làm gì|can lam gi)\b", re.IGNORECASE)
 _LEGAL_HINT_RE = re.compile(r"\b(?:điều|dieu|khoản|khoan|điểm|diem)\s+[\w.]+", re.IGNORECASE)
 _NUMBER_RE = re.compile(
@@ -193,6 +202,17 @@ def _split_fragments(query: str) -> tuple[str, ...]:
     raw = " ".join(str(query or "").strip().split())
     if not raw:
         return ()
+    paired = re.match(
+        r"^(.*?)\s+(?:vừa|vua)\s+(.+?)\s+(?:vừa|vua)\s+(.+)$",
+        raw, re.IGNORECASE,
+    )
+    if paired:
+        subject, first, second = paired.groups()
+        # Preserve the shared subject/condition in both obligations. Do not
+        # split a paired construction into a context-only third claim.
+        paired_fragments = tuple(f"{subject} {part}".strip(' ,;:?') for part in (first, second))
+        if all(len(_distinctive_terms(part)) >= 2 for part in paired_fragments):
+            return paired_fragments
     # "hoặc" usually joins alternatives inside one proposition (for example
     # two vehicle conditions), so only split top-level conjunctions here.
     top_level_connector = re.compile(
@@ -212,6 +232,19 @@ def _split_fragments(query: str) -> tuple[str, ...]:
             or folded_fragment.startswith("cai tao ")
         ) and "doi voi" in normalize_text(merged[-1]):
             merged[-1] = f"{merged[-1]} va {fragment}"
+        elif merged and _ELLIPTICAL_CONDITION_RE.fullmatch(folded_fragment):
+            # Actor-free follow-ups refer to the preceding situation. Copy
+            # only its stated context, not the yes/no predicate being asked
+            # about (which would otherwise become a second required action).
+            # A fully specified clause cannot match this bounded pattern.
+            context = re.split(
+                r"\s+(?:có|co)\s+(?:phải|phai|cần|can|được|duoc)\b",
+                merged[-1], maxsplit=1, flags=re.IGNORECASE,
+            )[0].strip(' ,;:?')
+            if len(_distinctive_terms(context)) >= 2:
+                merged.append(f"{context} {fragment}")
+            else:
+                merged.append(fragment)
         else:
             merged.append(fragment)
     fragments = tuple(merged)

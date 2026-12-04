@@ -1,11 +1,13 @@
 import { test, type Response } from '@playwright/test'
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { selectRequestedGoldCases } from './support/goldSelection'
 
 const enabled = process.env.LIVE_PENTEST === '1'
 const targetUrl = process.env.PENTEST_BASE_URL ?? 'https://hoidapgiaothong.pqt69.site/chat'
 const apiOrigin = process.env.PENTEST_API_ORIGIN ?? 'https://apihoidapgiaothong.pqt69.site'
 const outputDir = resolve(process.env.PENTEST_OUTPUT_DIR ?? '.tmp/playwright-gold')
+const fixturePath = resolve(process.env.PENTEST_GOLD_FIXTURE ?? 'e2e/fixtures/live-gold-cases.json')
 const terminal = new Set(['completed', 'refused', 'failed', 'expired', 'cancelled', 'rejected'])
 const caseDelayMs = Math.max(0, Number(process.env.PENTEST_CASE_DELAY_MS ?? 4500))
 const askRetryLimit = Math.max(1, Number(process.env.PENTEST_ASK_RETRY_LIMIT ?? 3))
@@ -20,20 +22,17 @@ test.describe('live Gold RAG through deployed FE', () => {
   test.skip(!enabled, 'Set LIVE_PENTEST=1 to exercise the deployed system')
   test.describe.configure({ mode: 'serial' })
 
-  test('runs the pinned approved sample sequentially', async ({ browser }) => {
-    test.setTimeout(16 * 60_000)
+  test('runs the selected approved Gold fixture sequentially', async ({ browser }) => {
+    // The expanded approved fixture contains 90 cases. Keep one uninterrupted
+    // artifact instead of timing out at the pinned sample's old 16-minute cap.
+    test.setTimeout(45 * 60_000)
     await mkdir(resolve(outputDir, 'screenshots'), { recursive: true })
     await mkdir(resolve(outputDir, 'traces'), { recursive: true })
     const resultsPath = resolve(outputDir, 'gold-results.jsonl')
     await writeFile(resultsPath, '', 'utf8')
-    const fixture = JSON.parse(await readFile(resolve('e2e/fixtures/live-gold-cases.json'), 'utf8'))
+    const fixture = JSON.parse(await readFile(fixturePath, 'utf8'))
 
-    const selectedCases = selectedCaseIds.size > 0
-      ? fixture.cases.filter((goldCase: { id: string }) => selectedCaseIds.has(goldCase.id))
-      : fixture.cases
-    if (selectedCases.length === 0) {
-      throw new Error('PENTEST_CASE_IDS did not match any fixture case')
-    }
+    const selectedCases = selectRequestedGoldCases(fixture.cases, selectedCaseIds)
 
     for (const goldCase of selectedCases) {
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
@@ -132,6 +131,23 @@ test.describe('live Gold RAG through deployed FE', () => {
         row.statusPollCount = statusPollCount
         row.terminalMs = Date.now() - startedAt
         row.clarificationReturned = payload.status === 'clarification_pending'
+        // Retain only diagnostic fields, never session/provider credentials.
+        row.runtimeDiagnostics = {
+          errorClass: normalized.error?.class ?? normalized.error_class ?? null,
+          errorSubclass: normalized.error?.subclass ?? normalized.error_subclass ?? null,
+          failureStage: normalized.meta?.failure_stage ?? normalized.failure_stage ?? null,
+          sourceVerdict: normalized.source_verdict ?? null,
+          sourceIssueCodes: normalized.meta?.source_verification?.issue_codes ?? [],
+          sourceMetrics: normalized.meta?.source_verification?.metrics ?? null,
+          cacheHit: normalized.meta?.cache_hit ?? normalized.meta?.gemini?.cache_hit ?? null,
+          providerAttempts: normalized.meta?.gemini?.provider_attempts ?? null,
+          providerUsage: normalized.meta?.gemini?.usage ?? null,
+          routeDecision: normalized.meta?.route_decision ?? normalized.route_decision ?? null,
+          rf15: normalized.meta?.rf15 ?? null,
+          rf15Multi: normalized.meta?.rf15_mi ?? null,
+          retrievalDiagnostics: normalized.meta?.safe_retrieval_diagnostics ?? null,
+          evidenceGate: normalized.meta?.evidence_gate ?? null,
+        }
 
         const rawCitations = Array.isArray(normalized.citations) ? normalized.citations : []
         const citationIds = rawCitations
@@ -146,8 +162,14 @@ test.describe('live Gold RAG through deployed FE', () => {
           : []
 
         const resolution = citationIds.length === 0 ? { status: 200, ids: [] } : await page.evaluate(async ({ api, ids }) => {
+          const tabId = window.sessionStorage.getItem('traffic-rag-tab-id')?.trim()
           const response = await fetch(`${api}/v1/citations/resolve`, {
-            method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' },
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+              'content-type': 'application/json',
+              ...(tabId ? { 'x-tab-id': tabId } : {}),
+            },
             body: JSON.stringify({ citation_ids: ids }),
           })
           const body = await response.json().catch(() => ({}))
@@ -156,13 +178,26 @@ test.describe('live Gold RAG through deployed FE', () => {
         const resolved = new Set(resolution.ids.filter((id: unknown) => typeof id === 'string'))
         row.unresolvedCitationIds = resolution.status === 200 ? citationIds.filter(id => !resolved.has(id)) : citationIds
 
-        await page.waitForTimeout(300)
+        // API terminal state may precede delivery of its SSE event to the FE.
+        // Give completion a bounded window; keep genuine stuck controls visible.
+        const uiSettlementStarted = Date.now()
+        row.uiSettled = await page.waitForFunction(() => {
+          const composerNode = document.querySelector('#composer')
+          const stop = [...document.querySelectorAll('button')].some(button =>
+            /^Dừng$/i.test((button.getAttribute('aria-label') ?? button.textContent ?? '').trim()),
+          )
+          return composerNode instanceof HTMLTextAreaElement && !composerNode.disabled && !stop
+        }, undefined, { timeout: 10_000 }).then(() => true).catch(() => false)
+        row.uiSettlementMs = Date.now() - uiSettlementStarted
         const assistant = page.locator('.message[data-role="assistant"]').last()
+        if (citationIds.length > 0) {
+          await assistant.locator('.citation-row').waitFor({ state: 'visible', timeout: 15_000 }).catch(() => undefined)
+        }
         row.visibleAnswer = (await assistant.locator('.message-body > p').textContent().catch(() => null))?.trim() ?? ''
         row.visibleCitationCount = await assistant.locator('.citation-row button').count()
         row.skeletonCount = await page.locator('.skeleton-line, [class*="skeleton"]').count()
         row.composerDisabled = await composer.isDisabled()
-        row.stopButtonVisible = await page.getByRole('button', { name: /Dừng/i }).isVisible().catch(() => false)
+        row.stopButtonVisible = await page.getByRole('button', { name: /^Dừng$/i }).isVisible().catch(() => false)
         row.consoleErrors = consoleErrors
         row.failedRequests = failedRequests
       } catch (error) {

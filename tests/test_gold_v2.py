@@ -142,6 +142,10 @@ def test_forbidden_claim_match_respects_overtaking_signal_polarity():
     correct = "Nếu không đủ an toàn, xe trước bật tín hiệu rẽ trái để báo chưa được vượt."
 
     assert not forbidden_claim_match(forbidden, correct)["triggered"]
+    assert not forbidden_claim_match(
+        forbidden,
+        "Xe trước bật tín hiệu rẽ phải để báo cho xe sau biết được vượt.",
+    )["triggered"]
     assert forbidden_claim_match(
         "Khong can tai khoan dinh danh dien tu muc do 2.",
         "- Khong can tai khoan dinh danh dien tu muc do 2.",
@@ -182,6 +186,17 @@ def test_forbidden_claim_match_respects_overtaking_signal_polarity():
         "Khoan 3 Dieu 10 da co hieu luc vao 01/06/2025.",
         "Tai ngay 01/06/2025, khoan 3 Dieu 10 chua phat sinh hieu luc.",
     )["triggered"]
+
+
+def test_forbidden_claim_match_respects_pass_fail_polarity_for_elimination_question():
+    forbidden = "Đủ tổng điểm thì vẫn đạt dù trả lời sai câu điểm liệt."
+    correct = "Dù đủ ngưỡng điểm nhưng trả lời sai câu điểm liệt thì vẫn không đạt yêu cầu."
+
+    assert not forbidden_claim_match(forbidden, correct)["triggered"]
+    assert forbidden_claim_match(
+        forbidden,
+        "Đủ tổng điểm thì vẫn đạt dù trả lời sai câu điểm liệt.",
+    )["triggered"]
     assert not forbidden_claim_match(
         "Moi thu tuc dang ky xe truc tuyen deu khong phai dua xe den kiem tra.",
         "Khi cong dan Viet Nam cap moi dang ky truc tuyen toan trinh thi khong phai dua xe den kiem tra.",
@@ -204,6 +219,53 @@ def test_fact_recall_treats_full_million_amounts_as_million_wording():
     )
 
     assert result["facts"][0]["passed"] is True
+
+
+def test_fact_recall_accepts_reviewed_legal_acronym_paraphrase():
+    case = {
+        "id": "gplx-acronym-paraphrase",
+        "answerable": True,
+        "required_facts": [{"text": "GPLX co 12 diem."}],
+        "forbidden_claims": [],
+        "expected_citations": [],
+    }
+
+    result = evaluate_answer(case, "Tong so diem quan ly ban dau cua giay phep lai xe la 12 diem.")
+
+    assert result["facts"][0]["passed"] is True
+
+
+def test_fact_recall_accepts_minimum_wait_and_pass_condition_paraphrase():
+    case = {
+        "id": "minimum-wait-paraphrase",
+        "answerable": True,
+        "required_facts": [{"text": "Thoi gian cho toi thieu la 06 thang va phai kiem tra dat yeu cau."}],
+        "forbidden_claims": [],
+        "expected_citations": [],
+    }
+
+    result = evaluate_answer(
+        case,
+        "Sau it nhat 06 thang, nguoi do duoc tham gia kiem tra; neu dat yeu cau thi duoc phuc hoi diem.",
+    )
+
+    assert result["facts"][0]["passed"] is True
+
+
+def test_fact_recall_paraphrase_guard_rejects_wrong_duration_or_missing_condition():
+    case = {
+        "id": "minimum-wait-guard",
+        "answerable": True,
+        "required_facts": [{"text": "Thoi gian cho toi thieu la 06 thang va phai kiem tra dat yeu cau."}],
+        "forbidden_claims": [],
+        "expected_citations": [],
+    }
+
+    wrong_duration = evaluate_answer(case, "Sau it nhat 03 thang va kiem tra dat yeu cau.")
+    missing_condition = evaluate_answer(case, "Sau it nhat 06 thang thi duoc phuc hoi diem.")
+
+    assert wrong_duration["facts"][0]["passed"] is False
+    assert missing_condition["facts"][0]["passed"] is False
 
 
 def test_answer_eval_reports_missing_responses(tmp_path):

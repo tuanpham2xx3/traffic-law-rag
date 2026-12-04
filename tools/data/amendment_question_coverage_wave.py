@@ -97,18 +97,32 @@ def allocate(candidates,size):
     return selected
 
 
+def previously_authored_families(h):
+    """Return canonical families already used by prior source-relative waves.
+
+    Allocation plans are not questions; keep their families available until a
+    question draft actually exists. The completed wave24 draft must be excluded
+    alongside the earlier reviewed/drafted question artifacts.
+    """
+    previous={r['canonical_family'] for d in ('expansion-authoring-pilot-v3','expansion-authoring-wave-v1')
+              for r in rows(h/d/'reviewed-rows.jsonl')}
+    previous|={r['packet']['canonical_family'] for r in rows(h/'source-relative-question-codex-v1/questions.jsonl')}
+    previous|={r['packet']['canonical_family'] for r in rows(h/'source-relative-question-wave24-draft-v1/questions.jsonl')}
+    return previous
+
+
 def run(root,output,tokenizer_path,size=24):
     if output.exists():raise FileExistsError(output)
     from tokenizers import Tokenizer
     from tools.data.amendment_train_promotion import _verify_manifest
     h=root/H;scope=h/'source-relative-authoring-eligibility-v2'
-    for folder in (scope,h/'coverage-inventory-v2',h/'train-chunk-revision-v2'):
+    prior_dirs=(h/'expansion-authoring-pilot-v3',h/'expansion-authoring-wave-v1',
+                h/'source-relative-question-codex-v1',h/'source-relative-question-wave24-draft-v1')
+    for folder in (scope,h/'coverage-inventory-v2',h/'train-chunk-revision-v2',*prior_dirs):
         issues=_verify_manifest(root,folder)
         if issues:raise ValueError(issues)
     eligible={r['canonical_family']:r for r in rows(scope/'eligible-authoring-families.jsonl')}
-    previous={r['canonical_family'] for d in ('expansion-authoring-pilot-v3','expansion-authoring-wave-v1')
-              for r in rows(h/d/'reviewed-rows.jsonl')}
-    previous|={r['packet']['canonical_family'] for r in rows(h/'source-relative-question-codex-v1/questions.jsonl')}
+    previous=previously_authored_families(h)
     chunks=rows(h/'train-chunk-revision-v2/chunks.jsonl')
     chunk_map=defaultdict(list)
     for c in chunks:chunk_map[(re.sub(r'-PART\d+$','',c['doc_id']),c['text'])].append(c)
@@ -166,6 +180,7 @@ def run(root,output,tokenizer_path,size=24):
     (output/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     inputs=[scope/'manifest.json',scope/'eligible-authoring-families.jsonl',h/'coverage-inventory-v2/answer-units.jsonl',
             h/'train-chunk-revision-v2/chunks.jsonl',tokenizer_path,*set(source_bindings)]
+    inputs.extend(p for d in prior_dirs for p in (d/'manifest.json',d/'reviewed-rows.jsonl' if (d/'reviewed-rows.jsonl').exists() else d/'questions.jsonl'))
     manifest={'inputs':{str(p.resolve()):sha(p) for p in inputs},
               'outputs':{p.name:sha(p) for p in output.iterdir() if p.is_file()},'train_admitted':False}
     (output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')

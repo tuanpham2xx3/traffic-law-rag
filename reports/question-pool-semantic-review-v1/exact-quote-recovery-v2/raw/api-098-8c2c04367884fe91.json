@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "coverage_7693d9d003e094a7",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which agency leads in coordinating with relevant ministries and branches to implement international cooperation on road traffic order and safety. The positive_visible text explicitly names 'Bộ Công an' (Ministry of Public Security) as the authority performing this exact role.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Bộ Công an",
+            "quote": "Bộ Công an chủ trì, phối hợp với các Bộ, ngành liên quan thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      {
+        "id": "s500_0010",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks how the Department of Transport (Sở Giao thông vận tải) is responsible for inspecting and evaluating the operating conditions of motorcycle and moped emission testing facilities. The positive_visible text provides the exact conditions and requirements.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Sở Giao thông vận tải",
+            "quote": "Đối với cơ sở kiểm định khí thải xe mô tô, xe gắn máy: kiểm tra, đánh giá các điều kiện theo quy định tại Nghị định này và Quy chuẩn kỹ thuật quốc gia về cơ sở đăng kiểm; sử dụng kết quả kiểm định, hiệu chuẩn phương tiện đo khí thải theo quy định của pháp luật về đo lường."
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 3593,
+    "completion_tokens": 557,
+    "total_tokens": 4150
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.22
+}

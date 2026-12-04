@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-2GTkatHaF_vh694PsYDqmQM",
+  "object": "chat.completion",
+  "created": 1793352940,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"id\": \"job_06906ac0fc555eaf\",\n  \"source_hash\": \"a2124c1852592730aaf62471a4a5325fbd2919f6f8adad0a072ac7a418786b7f\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Thông tư này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": false,\n      \"classification\": \"validity\",\n      \"subject\": \"Thông tư này\",\n      \"vehicle\": null,\n      \"action\": \"có hiệu lực thi hành\",\n      \"conditions\": [],\n      \"thresholds\": [\n        \"từ ngày 01 tháng 7 năm 2026\"\n      ],\n      \"exceptions\": [],\n      \"topic\": \"hiệu lực thi hành\"\n    }\n  ],\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"extracted\",\n      \"reason\": \"Điều khoản thi hành xác định thời điểm có hiệu lực của văn bản; phần nơi nhận và ký duyệt là thông tin hành chính không tạo thành quy phạm độc lập.\"\n    }\n  ],\n  \"unresolved_scope\": [],\n  \"completeness_notes\": null\n}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5014,
+    "completion_tokens": 355,
+    "total_tokens": 5369,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1730
+    }
+  }
+}

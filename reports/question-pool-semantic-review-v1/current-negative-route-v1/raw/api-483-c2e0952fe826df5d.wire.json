@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-tILkaszsKb-22roP3eS6iQU",
+  "object": "chat.completion",
+  "created": 1793360574,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-wave-002::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn văn bản quy định về thời hạn cấp lại chứng chỉ của cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ hoặc Sở Xây dựng (02 ngày làm việc), không đề cập và không hỗ trợ thông tin về thời hạn gia hạn lưu hành phương tiện thực hiện Hiệp định GMS theo Nghị định 218/2026/NĐ-CP.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích nói về thủ tục cấp lại chứng chỉ bồi dưỡng kiến thức pháp luật trong thời hạn 02 ngày làm việc, không liên quan đến thời hạn 01 ngày làm việc gia hạn lưu hành phương tiện GMS.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"amendment-wave-002::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn văn bản quy định trách nhiệm của cơ sở đào tạo lái xe khi bị thu hồi giấy phép, hoàn toàn không liên quan đến thời hạn gia hạn lưu hành phương tiện theo Hiệp định GMS.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích chỉ đề cập đến thời hạn 10 ngày xử lý khi thu hồi giấy phép đào tạo lái xe, không hỗ trợ thông tin về thời hạn 01 ngày làm việc gia hạn lưu hành phương tiện GMS.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4082,
+    "completion_tokens": 501,
+    "total_tokens": 4583,
+    "completion_tokens_details": {
+      "reasoning_tokens": 690
+    }
+  }
+}

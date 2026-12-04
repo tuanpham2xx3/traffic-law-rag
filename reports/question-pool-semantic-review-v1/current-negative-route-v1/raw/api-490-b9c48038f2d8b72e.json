@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4625,
+    "completion_tokens": 506,
+    "total_tokens": 5131,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1019
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "amendment-wave-008::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ quy định về chiều dài xếp hàng hóa cho phép trên phương tiện giao thông cơ giới đường bộ theo sửa đổi khoản 2 Điều 17, không đề cập đến khối lượng toàn bộ tổ hợp xe tối đa của ô tô kéo rơ moóc theo Điều 15.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Không có thông tin về khối lượng toàn bộ của tổ hợp xe (≤ 45 tấn)."
+          }
+        ]
+      },
+      {
+        "id": "amendment-wave-009::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích đề cập đến trình tự, thủ tục nộp hồ sơ của đơn vị kinh doanh vận tải lên cơ quan có thẩm quyền, hoàn toàn không có thông tin về việc cá nhân chụp ảnh trực tiếp ở đâu hay thời điểm hoàn thành nghĩa vụ nộp lệ phí theo Thông tư 12/2025/TT-BCA.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Không có thông tin về việc cá nhân chụp ảnh trực tiếp tại nơi tiếp nhận hồ sơ."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "Không có thông tin về thời điểm hoàn thành nghĩa vụ nộp lệ phí khi tiếp nhận hồ sơ."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 13.0,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 
-from tools.data.amendment_question_coverage_wave import allocate, inspect_unit
+from tools.data.amendment_question_coverage_wave import allocate, inspect_unit, previously_authored_families
 
 
 class Tokenizer:
@@ -33,3 +33,15 @@ def test_allocation_never_selects_two_units_of_same_family():
         return {'unit':{'article_family':family,'topic':topic,'instrument':'D','unit_id':identifier},'context':{'passage_tokens':40}}
     selected=allocate([candidate('D::dieu_1','a','a'),candidate('D::dieu_1','b','b'),candidate('D::dieu_2','b','c')],24)
     assert len(selected)==2
+
+
+def test_completed_wave24_families_are_excluded_from_future_allocations(tmp_path):
+    for folder in ('expansion-authoring-pilot-v3','expansion-authoring-wave-v1'):
+        path=tmp_path/folder/'reviewed-rows.jsonl';path.parent.mkdir(parents=True)
+        path.write_text('{"canonical_family":"D::dieu_1"}\n',encoding='utf-8')
+    codex=tmp_path/'source-relative-question-codex-v1'/'questions.jsonl';codex.parent.mkdir(parents=True)
+    codex.write_text('{"packet":{"canonical_family":"D::dieu_2"}}\n',encoding='utf-8')
+    wave=tmp_path/'source-relative-question-wave24-draft-v1'/'questions.jsonl';wave.parent.mkdir(parents=True)
+    wave.write_text('{"packet":{"canonical_family":"D::dieu_3"}}\n',encoding='utf-8')
+
+    assert previously_authored_families(tmp_path)=={'D::dieu_1','D::dieu_2','D::dieu_3'}

@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4147,
+    "completion_tokens": 444,
+    "total_tokens": 4591,
+    "completion_tokens_details": {
+      "reasoning_tokens": 800
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "amendment-wave-017::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ quy định về việc điều chỉnh tăng, giảm phí bảo hiểm tối đa 15% căn cứ theo lịch sử bồi thường hoặc gây tai nạn, không đề cập đến mức giảm trừ bồi thường thiệt hại tài sản do không thông báo tai nạn.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không có thông tin về việc giảm trừ tối đa 5% số tiền bồi thường thiệt hại đối với tài sản."
+          }
+        ]
+      },
+      {
+        "id": "amendment-wave-017::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ quy định về quyền chấm dứt hợp đồng bảo hiểm của chủ xe cũ khi chuyển quyền sở hữu xe cơ giới, hoàn toàn không chứa thông tin liên quan đến mức giảm trừ bồi thường thiệt hại tài sản khi không thông báo tai nạn.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không chứa thông tin về mức giảm trừ bồi thường thiệt hại đối với tài sản tối đa 5%."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 12.62,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

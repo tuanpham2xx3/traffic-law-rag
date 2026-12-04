@@ -1,0 +1,232 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7795,
+    "completion_tokens": 2534,
+    "total_tokens": 10329,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3790
+    }
+  },
+  "response": {
+    "id": "job_8912d94ed4829276",
+    "source_hash": "7f31a1c81ec673aec99e9a461c9224f2cf86e657931dcbb5c0db8690372d4711",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Tổ chức hành nghề đấu giá tài sản, đấu giá viên buộc phải dừng cuộc đấu giá khi Bộ Công an yêu cầu dừng việc tổ chức đấu giá do có căn cứ cho rằng tổ chức hành nghề đấu giá tài sản hoặc đấu giá viên có hành vi vi phạm chuẩn mực đạo đức nghề nghiệp đấu giá viên và các quy định khác trong Quy chế đấu giá.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Tổ chức hành nghề đấu giá tài sản, đấu giá viên",
+        "vehicle": null,
+        "action": "buộc phải dừng cuộc đấu giá",
+        "conditions": [
+          "Bộ Công an yêu cầu tổ chức hành nghề đấu giá tài sản dừng việc tổ chức đấu giá khi có căn cứ cho rằng tổ chức hành nghề đấu giá tài sản hoặc đấu giá viên có hành vi vi phạm chuẩn mực đạo đức nghề nghiệp đấu giá viên và các quy định khác trong Quy chế đấu giá"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Dừng cuộc đấu giá"
+      },
+      {
+        "id": "p2",
+        "fact": "Tổ chức hành nghề đấu giá tài sản, đấu giá viên buộc phải dừng cuộc đấu giá trong trường hợp xảy ra sự kiện bất khả kháng.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Tổ chức hành nghề đấu giá tài sản, đấu giá viên",
+        "vehicle": null,
+        "action": "buộc phải dừng cuộc đấu giá",
+        "conditions": [
+          "Sự kiện bất khả kháng"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Dừng cuộc đấu giá"
+      },
+      {
+        "id": "p3",
+        "fact": "Bộ Công an quyết định việc thực hiện tổ chức đấu giá lại sau khi đáp ứng đủ điều kiện tổ chức đấu giá theo quy định tại khoản 2 Điều 9 Nghị định này và quy định khác của pháp luật có liên quan.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ Công an",
+        "vehicle": null,
+        "action": "quyết định việc thực hiện tổ chức đấu giá lại",
+        "conditions": [
+          "Sau khi đáp ứng đủ điều kiện tổ chức đấu giá theo quy định tại khoản 2 Điều 9 Nghị định này và quy định khác của pháp luật có liên quan"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Tổ chức đấu giá lại"
+      },
+      {
+        "id": "p4",
+        "fact": "Người tham gia đấu giá bị truất quyền tham gia đấu giá nếu cung cấp thông tin, tài liệu sai sự thật hoặc sử dụng giấy tờ giả mạo để đăng ký tham gia đấu giá, tham gia cuộc đấu giá.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người tham gia đấu giá",
+        "vehicle": null,
+        "action": "bị truất quyền tham gia đấu giá",
+        "conditions": [
+          "Cung cấp thông tin, tài liệu sai sự thật",
+          "Sử dụng giấy tờ giả mạo để đăng ký tham gia đấu giá, tham gia cuộc đấu giá"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Truất quyền tham gia đấu giá"
+      },
+      {
+        "id": "p5",
+        "fact": "Người tham gia đấu giá bị truất quyền tham gia đấu giá nếu thông đồng, móc nối với đấu giá viên, tổ chức hành nghề đấu giá tài sản, người có tài sản đấu giá, người tham gia đấu giá khác, cá nhân, tổ chức khác để dìm giá, làm sai lệch kết quả đấu giá tài sản.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người tham gia đấu giá",
+        "vehicle": null,
+        "action": "bị truất quyền tham gia đấu giá",
+        "conditions": [
+          "Thông đồng, móc nối với đấu giá viên, tổ chức hành nghề đấu giá tài sản, người có tài sản đấu giá, người tham gia đấu giá khác, cá nhân, tổ chức khác để dìm giá, làm sai lệch kết quả đấu giá tài sản"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Truất quyền tham gia đấu giá"
+      },
+      {
+        "id": "p6",
+        "fact": "Người tham gia đấu giá bị truất quyền tham gia đấu giá nếu cản trở hoạt động đấu giá tài sản, có hành vi sử dụng phần mềm tác động đến quá trình đấu giá hoặc kết quả cuộc đấu giá, hoặc gây nhiễu loạn cuộc đấu giá.",
+        "source_unit_id": "b6",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người tham gia đấu giá",
+        "vehicle": null,
+        "action": "bị truất quyền tham gia đấu giá",
+        "conditions": [
+          "Cản trở hoạt động đấu giá tài sản, có hành vi sử dụng phần mềm tác động đến quá trình đấu giá hoặc kết quả cuộc đấu giá, hoặc gây nhiễu loạn cuộc đấu giá"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Truất quyền tham gia đấu giá"
+      },
+      {
+        "id": "p7",
+        "fact": "Người tham gia đấu giá bị truất quyền tham gia đấu giá nếu đe dọa, cưỡng ép đấu giá viên, người tham gia đấu giá khác nhằm làm sai lệch kết quả đấu giá tài sản.",
+        "source_unit_id": "b7",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người tham gia đấu giá",
+        "vehicle": null,
+        "action": "bị truất quyền tham gia đấu giá",
+        "conditions": [
+          "Đe dọa, cưỡng ép đấu giá viên, người tham gia đấu giá khác nhằm làm sai lệch kết quả đấu giá tài sản"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Truất quyền tham gia đấu giá"
+      },
+      {
+        "id": "p8",
+        "fact": "Người tham gia đấu giá bị truất quyền tham gia đấu giá khi thực hiện các hành vi bị nghiêm cấm khác theo quy định của pháp luật.",
+        "source_unit_id": "b8",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người tham gia đấu giá",
+        "vehicle": null,
+        "action": "bị truất quyền tham gia đấu giá",
+        "conditions": [
+          "Thực hiện các hành vi bị nghiêm cấm khác theo quy định của pháp luật"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Truất quyền tham gia đấu giá"
+      },
+      {
+        "id": "p9",
+        "fact": "Trường hợp người tham gia đấu giá vi phạm quy định tại khoản 3 Điều 15 Nghị định này, tổ chức hành nghề đấu giá tài sản báo cáo Bộ Công an dừng công nhận hoặc hủy kết quả đấu giá, chuyển cơ quan có thẩm quyền xử lý theo quy định.",
+        "source_unit_id": "b9",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Tổ chức hành nghề đấu giá tài sản",
+        "vehicle": null,
+        "action": "báo cáo Bộ Công an dừng công nhận hoặc hủy kết quả đấu giá, chuyển cơ quan có thẩm quyền xử lý theo quy định",
+        "conditions": [
+          "Trường hợp vi phạm quy định tại khoản 3 Điều 15 Nghị định này"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Xử lý vi phạm truất quyền tham gia đấu giá"
+      }
+    ],
+    "unresolved_scope": null,
+    "completeness_notes": "All target bodies b1 to b9 successfully extracted as discrete normative propositions regarding grounds for suspension of auction, disqualification from auction, and post-violation handling.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Normative rule on auction suspension upon request from the Ministry of Public Security due to ethical/regulatory violations."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Normative rule on auction suspension due to force majeure events."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Normative rule on the authority of the Ministry of Public Security to decide re-auctioning."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Normative ground for auction disqualification based on false information or forged documents."
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Normative ground for auction disqualification based on collusion and price manipulation."
+      },
+      {
+        "source_unit_id": "b6",
+        "status": "extracted",
+        "reason": "Normative ground for auction disqualification based on obstruction, software interference, or disruption."
+      },
+      {
+        "source_unit_id": "b7",
+        "status": "extracted",
+        "reason": "Normative ground for auction disqualification based on threat and coercion."
+      },
+      {
+        "source_unit_id": "b8",
+        "status": "extracted",
+        "reason": "Normative ground for auction disqualification based on other legally prohibited acts."
+      },
+      {
+        "source_unit_id": "b9",
+        "status": "extracted",
+        "reason": "Normative rule outlining auction organization reporting obligations and sanction referral when disqualification violations occur."
+      }
+    ]
+  },
+  "seconds": 45.11,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

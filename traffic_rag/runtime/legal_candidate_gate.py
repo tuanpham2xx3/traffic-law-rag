@@ -16,7 +16,7 @@ from typing import Any, Iterable
 from traffic_rag.runtime.source_verification import normalize_text
 
 
-GATE_VERSION = "rf15-legal-candidate-evidence-v1"
+GATE_VERSION = "rf15-legal-candidate-evidence-v3-labelled-number-provenance"
 MAX_ADMITTED_CHUNKS = 3
 OFFICIAL_DOC_ID = re.compile(r"^(?:LAW|ND|TT)-", re.IGNORECASE)
 LEGAL_LOCATION = re.compile(r"::dieu_[^:]+(?:::[^:]+)*$", re.IGNORECASE)
@@ -338,8 +338,35 @@ def verify_legal_candidate_answer(
     if answer_terms and overlap_ratio < 0.45:
         issues.append({"code": "legal_candidate_answer_low_support", "severity": "error", "message": "answer wording is insufficiently supported by cited evidence"})
 
-    answer_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)*\b", answer_folded))
-    evidence_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)*\b", evidence))
+    numeric_answer = answer_folded
+    for chunk in cited_chunks:
+        symbol = normalize_text(str(chunk.get("official_symbol") or ""))
+        if symbol:
+            # A verified document reference is provenance, not a fine/age/
+            # threshold. Strip only that labelled reference, never globally
+            # whitelist its digits (which could conceal an invented fine).
+            numeric_answer = re.sub(
+                rf"\b(?:thong tu|nghi dinh|luat)(?: so)? {re.escape(symbol)}\b",
+                " ", numeric_answer,
+            )
+        for part in str(chunk.get("chunk_id") or "").split("::"):
+            location = re.fullmatch(r"(dieu|khoan)_(\d+[a-z]?)", part)
+            if location:
+                numeric_answer = re.sub(
+                    rf"\b{location.group(1)} {re.escape(location.group(2))}\b",
+                    " ", numeric_answer,
+                )
+    def numeric_values(text: str) -> set[str]:
+        return {
+            str(int(value)) if value.isdigit() else value
+            for value in re.findall(r"\b\d+(?:[.,]\d+)*\b", text)
+        }
+    answer_numbers = numeric_values(numeric_answer)
+    numeric_evidence = normalize_text(" ".join(
+        str(chunk.get(field) or "")
+        for chunk in cited_chunks for field in ("text", "content", "excerpt")
+    ))
+    evidence_numbers = numeric_values(numeric_evidence)
     unsupported_numbers = sorted(answer_numbers - evidence_numbers)
     if unsupported_numbers:
         issues.append({"code": "legal_candidate_number_unsupported", "severity": "error", "message": "answer contains a number absent from cited evidence"})

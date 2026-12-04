@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5287,
+    "completion_tokens": 429,
+    "total_tokens": 5716,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1741
+    }
+  },
+  "response": {
+    "id": "job_f514a81a87c8a045",
+    "source_hash": "e0a61806c075613695828b3a5ea0fc9e3db373139aec4f969569d64a8a49900e",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Bộ Công an chủ trì, phối hợp với các bộ, ngành liên quan tổ chức thực hiện Nghị định số 156/2024/NĐ-CP và giao các đơn vị chức năng giám sát, bảo đảm an ninh, an toàn quá trình tổ chức đấu giá biển số xe.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "Bộ Công an",
+        "vehicle": "biển số xe",
+        "action": "chủ trì, phối hợp với các bộ, ngành liên quan tổ chức thực hiện Nghị định và giao các đơn vị chức năng giám sát, bảo đảm an ninh, an toàn quá trình tổ chức đấu giá biển số xe",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "tổ chức thực hiện đấu giá biển số xe"
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": [],
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Trích xuất trách nhiệm của Bộ Công an trong tổ chức thực hiện Nghị định và giám sát, bảo đảm an ninh, an toàn đấu giá biển số xe"
+      }
+    ]
+  },
+  "seconds": 20.7,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

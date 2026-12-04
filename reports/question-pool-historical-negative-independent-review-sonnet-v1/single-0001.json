@@ -1,0 +1,41 @@
+{
+  "request_id": "api-282-6b387808023d5dab",
+  "entry": {
+    "id": "amendment-question-005::historical-rejudge::1",
+    "packet_sha256": "e07545a093f550f9d7c39323b2e4698c34a0136cd890dd16e83fb7f4b3291517",
+    "fact_revision_sha256": "9eff80336f54cda15ae00b3a3f61cc1d769e23af122ce7cb65f8c2f5e33f048b",
+    "verdict": {
+      "id": "amendment-question-005::historical-rejudge::1",
+      "support": "none",
+      "supported_fact_indices": [],
+      "uncertain": false,
+      "needs_external_context": false,
+      "evidence_quotes": [],
+      "reason": "The candidate passage concerns regulations about open-top trucks and cargo height limits, with no mention of liên vận permits, validity periods, or trip duration limits as required by the query."
+    },
+    "decision": {
+      "schema_valid": true,
+      "verified_negative": true,
+      "label": "negative",
+      "validation_errors": []
+    },
+    "reviewer": "9router/ag/claude-sonnet-4-6",
+    "model": "ag/claude-sonnet-4-6",
+    "raw": "reports\\question-pool-semantic-review-v1\\historical-negative-independent-sonnet-v1\\api-282-6b387808023d5dab.json",
+    "raw_sha256": "80e44af295ff18f910a60f9a3f9c2b5dec3bb1a4344563a21eda6ade4e61d85f",
+    "request": "reports\\question-pool-semantic-review-v1\\historical-negative-independent-sonnet-v1\\api-282-6b387808023d5dab.request.json",
+    "prompt_sha256": "4ffa2b613cfd0686b849cc22abfb0359c9e627d67696ddd9158802fe6993b09f",
+    "batch_ids": [
+      "amendment-question-005::historical-rejudge::1"
+    ],
+    "prior_label": "negative",
+    "prior_reviewer": "9router/ag/gemini-3.8-flash-high",
+    "comparison": "agree"
+  },
+  "usage": {
+    "prompt_tokens": 2774,
+    "completion_tokens": 91,
+    "total_tokens": 2865
+  },
+  "train_admitted": false
+}

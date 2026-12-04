@@ -1,0 +1,37 @@
+{
+  "schema": "all33-r26-independent-pair-review-v2",
+  "reviewer_agent": "/root/review_r26_train_labels",
+  "files": [
+    {
+      "path": "question-reviews.jsonl",
+      "sha256": "bdbc5b2128ec426158b6d044e2bc13b3a8ff5a81a1f49086beabc7a514d8b49c"
+    },
+    {
+      "path": "negative-reviews.jsonl",
+      "sha256": "d1b61a0f2657a77ae3c70ba0e76d50f020a2d2acff3f1af80fde531ac6b7a369"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "5167b1c6d774b4e04edd8c3406a09fa3e5dedb6ac6184e1fedc7a8a117001b84"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-r26-next50-label-proposal-v2\\questions.jsonl",
+      "sha256": "639fa8b1bd244c6ed412d4021487933c3ae348deb7785cebb87123d3f881aab1"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-r26-next50-label-proposal-v2\\negative-proposals.jsonl",
+      "sha256": "0e7d6e3a4ba93f7d9a2873bec5783a87608d4453cdf3676809f568f9200fc3b0"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-r26-independent-review-v1\\question-reviews.jsonl",
+      "sha256": "7aed0df25a437057069e1df4462a202ab50f6a9bd77af39a3cf108c83c05c65f"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\tools\\data\\export_r26_independent_review_v2.py",
+      "sha256": "3145670be14289484543b195d7df4fb687c52e7312f3c02faaa979c7d40ad63e"
+    }
+  ],
+  "train_admitted": false
+}

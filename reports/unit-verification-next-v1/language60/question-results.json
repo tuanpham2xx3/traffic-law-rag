@@ -1,0 +1,272 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "pack1",
+      "prompt_sha256": "0da8b61441f8406854757b1cdd5109efb664aba763967e0a66c746824e786d72",
+      "ok": true,
+      "response": {
+        "answer": "```json\n{\"cases\":[{\"id\":\"n1\",\"question\":\"Xe bị nát hỏng k xài dc thì nộp thu hồi biển số qua mạng toàn trình kiểu j b?\",\"kind\":\"colloquial\",\"context\":[],\"source_ids\":[\"TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183\"]},{\"id\":\"n2\",\"question\":\"Muon nop giay khai thu hoi bien so truc tip o co quan thi dung mau gi zay mn?\",\"kind\":\"colloquial\",\"context\":[],\"source_ids\":[\"TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125\"]},{\"id\":\"n3\",\"question\":\"Lam thu hoi bien so mot phan thi co ke khai tren dich vu cong dc hum?\",\"kind\":\"colloquial\",\"context\":[],\"source_ids\":[\"TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185\"]},{\"id\":\"n4\",\"question\":\"Quy định mới có bãi bỏ cái điều 2 bên thông tư 28/2024 k z mn?\",\"kind\":\"colloquial\",\"context\":[],\"source_ids\":[\"TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336\"]},{\"id\":\"n5\",\"question\":\"Sang ten doi chu xe thi lay ma ho so online hay nop giay truc tiep dc v?\",\"kind\":\"colloquial\",\"context\":[],\"source_ids\":[\"TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125\"]},{\"id\":\"n6\",\"question\":\"Thủ tục thu hồi đăng ký xe thực hiện thế nào?\",\"kind\":\"underspecified\",\"context\":[],\"source_ids\":[\"TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125\",\"TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185\"]},{\"id\":\"n7\",\"question\":\"Khi nào được nộp qua dịch vụ bưu chính công ích?\",\"kind\":\"underspecified\",\"context\":[],\"source_ids\":[\"TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183\"]},{\"id\":\"n8\",\"question\":\"Giấy khai mẫu ĐKX11 dùng trong trường hợp nào?\",\"kind\":\"underspecified\",\"context\":[],\"source_ids\":[\"TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125\"]},{\"id\":\"n9\",\"question\":\"Quy định bãi bỏ văn bản nào?\",\"kind\":\"underspecified\",\"context\":[],\"source_ids\":[\"TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336\"]},{\"id\":\"n10\",\"question\":\"Dịch vụ công một phần nộp hồ sơ ở đâu?\",\"kind\":\"underspecified\",\"context\":[],\"source_ids\":[\"TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185\"]},{\"id\":\"n11\",\"question\":\"Trường hợp nào được thu hồi toàn trình và chủ xe gửi đăng ký, biển số qua dịch vụ nào?\",\"kind\":\"multi_aspect\",\"context\":[],\"source_ids\":[\"TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183\"]},{\"id\":\"n12\",\"question\":\"Khi làm thủ tục sang tên xe, việc kê khai giấy thu hồi và nhận kết quả hẹn trả thế nào?\",\"kind\":\"multi_aspect\",\"context\":[],\"source_ids\":[\"TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125\"]},{\"id\":\"n13\",\"question\":\"Thu hồi bằng dịch vụ công trực tuyến một phần khác gì so với trực tuyến toàn trình về nơi nộp?\",\"kind\":\"",
+        "citations": []
+      },
+      "error_class": null,
+      "elapsed_ms": 9789.052,
+      "usage": {
+        "input_tokens": 1166,
+        "output_tokens": 967,
+        "thought_tokens": 0,
+        "total_tokens": 4234,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2",
+      "prompt_sha256": "c0cbca3382074eb8160154869d6bdde44de32a7c10fb8bfb072bcf90ccbe1d7e",
+      "ok": true,
+      "response": {
+        "cases": [
+          {
+            "id": "n1",
+            "question": "Bị trừ hết điểm bằng lái A1 thì thi lại lý thuyết mấy phút với bao nhiêu câu z?",
+            "kind": "colloquial",
+            "context": [],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+            ]
+          },
+          {
+            "id": "n2",
+            "question": "Thi lại bằng b2/b bị trừ sạch điểm thì bao nhiêu câu là đỗ zậy, có dính câu liệt ko?",
+            "kind": "colloquial",
+            "context": [],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024"
+            ]
+          },
+          {
+            "id": "n3",
+            "question": "Bị trừ sạch điểm gplx thì bao lâu mới đc đăng kí thi phục hồi điểm?",
+            "kind": "colloquial",
+            "context": [],
+            "source_ids": [
+              "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361"
+            ]
+          },
+          {
+            "id": "n4",
+            "question": "Thi mô phỏng để lấy lại điểm bằng lái thì làm trong bao lâu và mấy điểm thì đậu ad?",
+            "kind": "colloquial",
+            "context": [],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_4::0060"
+            ]
+          },
+          {
+            "id": "n5",
+            "question": "Thi trượt lý thuyết phục hồi điểm thì mấy ngày sau đc thi lại thế?",
+            "kind": "colloquial",
+            "context": [],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029"
+            ]
+          },
+          {
+            "id": "n6",
+            "question": "Thời gian và số lượng câu hỏi trong bài kiểm tra lý thuyết hạng C1 quy định thế nào?",
+            "kind": "underspecified",
+            "context": [],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025"
+            ]
+          },
+          {
+            "id": "n7",
+            "question": "Quy định về thời gian, số câu và điểm đạt của bài kiểm tra lý thuyết giấy phép lái xe hạng C?",
+            "kind": "underspecified",
+            "context": [],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026"
+            ]
+          },
+          {
+            "id": "n8",
+            "question": "Điều kiện để đạt yêu cầu bài kiểm tra lý thuyết đối với giấy phép lái xe hạng D1 là gì?",
+            "kind": "underspecified",
+            "context": [],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+            ]
+          },
+          {
+            "id": "n9",
+            "question": "Người có giấy phép lái xe bị trừ hết điểm thì có được lái xe không và sau bao lâu được kiểm tra lại?",
+            "kind": "underspecified",
+            "context": [],
+            "source_ids": [
+              "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361"
+            ]
+          },
+          {
+            "id": "n10",
+            "question": "Thời gian bảo lưu kết quả kiểm tra lý thuyết khi thi trượt mô phỏng là bao lâu?",
+            "kind": "underspecified",
+            "context": [],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029"
+            ]
+          },
+          {
+            "id": "n11",
+            "question": "Quy định về thời gian làm bài, số lượng câu hỏi và số điểm tối thiểu để đạt bài thi lý thuyết hạng A1?",
+            "kind": "multi_aspect",
+            "context": [],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+            ]
+          },
+          {
+            "id": "n12",
+            "question": "Bài kiểm tra lý thuyết hạng B gồm bao nhiêu câu, thời gian làm bài bao lâu và xử lý câu điểm liệt thế nào?",
+            "kind": "multi_aspect",
+            "context": [],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024"
+            ]
+          },
+          {
+            "id": "n13",
+            "question": "Cấu trúc bài kiểm tra mô phỏng gồm bao nhiêu tình huống, thời gian làm bài tối đa và số điểm đạt yêu cầu là bao nhiêu?",
+            "kind": "multi_aspect",
+            "context": [],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_4::0060"
+            ]
+          },
+          {
+            "id": "n14",
+            "question": "Người có bằng lái ô tô bị trừ hết điểm phải kiểm tra nội dung gì và quy định bảo lưu kết quả lý thuyết ra sao?",
+            "kind": "multi_aspect",
+            "context": [],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029"
+            ]
+          },
+          {
+            "id": "n15",
+            "question": "Thời gian thi, tổng số câu hỏi và điều kiện điểm đạt bài lý thuyết với các hạng D1, D2, CE là gì?",
+            "kind": "multi_aspect",
+            "context": [],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+            ]
+          },
+          {
+            "id": "n16",
+            "question": "Nếu đạt 22/25 điểm nhưng sai câu điểm liệt thì có được tính là đạt yêu cầu không?",
+            "kind": "followup",
+            "context": [
+              {
+                "id": "turn1",
+                "text": "Tôi đang chuẩn bị tham gia bài kiểm tra lý thuyết phục hồi điểm cho giấy phép lái xe mô tô hạng A1."
+              }
+            ],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+            ]
+          },
+          {
+            "id": "n17",
+            "question": "Vậy đạt kết quả kiểm tra thì tôi được phục hồi lại bao nhiêu điểm?",
+            "kind": "followup",
+            "context": [
+              {
+                "id": "turn1",
+                "text": "Giấy phép lái xe của tôi đã bị trừ hết điểm và tôi phải đợi đủ 6 tháng để kiểm tra lại."
+              }
+            ],
+            "source_ids": [
+              "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361"
+            ]
+          },
+          {
+            "id": "n18",
+            "question": "Nếu thi trượt phần mô phỏng này thì kết quả lý thuyết trước đó có bị hủy không?",
+            "kind": "followup",
+            "context": [
+              {
+                "id": "turn1",
+                "text": "Tôi có giấy phép lái xe ô tô bị trừ hết điểm và đã thi đỗ phần lý thuyết pháp luật."
+              }
+            ],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029"
+            ]
+          },
+          {
+            "id": "n19",
+            "question": "Thời gian làm bài và số điểm cần đạt để vượt qua phần kiểm tra này là bao nhiêu?",
+            "kind": "followup",
+            "context": [
+              {
+                "id": "turn1",
+                "text": "Tôi muốn hỏi về bài kiểm tra lý thuyết pháp luật dành cho giấy phép lái xe hạng C."
+              }
+            ],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026"
+            ]
+          },
+          {
+            "id": "n20",
+            "question": "Nếu trượt thì sau bao lâu tôi mới được đăng ký kiểm tra lại?",
+            "kind": "followup",
+            "context": [
+              {
+                "id": "turn1",
+                "text": "Tôi chuẩn bị dự kiểm tra phục hồi điểm giấy phép lái xe ô tô."
+              },
+              {
+                "id": "turn2",
+                "text": "Tôi đang tìm hiểu các quy định nếu không đạt yêu cầu ở một trong các nội dung kiểm tra."
+              }
+            ],
+            "source_ids": [
+              "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029"
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 7335.198,
+      "usage": {
+        "input_tokens": 2464,
+        "output_tokens": 2307,
+        "thought_tokens": 0,
+        "total_tokens": 4771,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3",
+      "prompt_sha256": "2bc6db4530c90245f9c5c8ea118541140716b39810c2a96cfd9d00db2dfbac25",
+      "ok": true,
+      "response": {
+        "answer": "```json\n{\n  \"cases\": [\n    {\n      \"id\": \"n1\",\n      \"question\": \"luat trat tu an toan giao thong duong bo 2024 chug nao bat dau co hieu luc vây?\",\n      \"kind\": \"colloquial\",\n      \"context\": [],\n      \"source_ids\": [\"LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618\"]\n    },\n    {\n      \"id\": \"n2\",\n      \"question\": \"cao toc chua dat chuan theo luat duong bo ma lam theo kieu ppp thi xu ly sao ta?\",\n      \"kind\": \"colloquial\",\n      \"context\": [],\n      \"source_ids\": [\"ND-165-2024::dieu_55::khoan_1::diem_b::0566\"]\n    },\n    {\n      \"id\": \"n3\",\n      \"question\": \"đường cao tốc đầu tư công chưa đủ chuẩn kĩ thuật thì ai xin vốn để nâng cấp zậy?\",\n      \"kind\": \"colloquial\",\n      \"context\": [],\n      \"source_ids\": [\"ND-165-2024::dieu_55::khoan_1::diem_a::0565\"]\n    },\n    {\n      \"id\": \"n4\",\n      \"question\": \"tram dung nghi tren cao toc da chay rui ma chua biet dau tu kieu gi thi han chot chot phuong an la luc nao?\",\n      \"kind\": \"colloquial\",\n      \"context\": [],\n      \"source_ids\": [\"ND-165-2024::dieu_56::khoan_2::0574\"]\n    },\n    {\n      \"id\": \"n5\",\n      \"question\": \"khoan 3 dieu 10 cua luat trat tu an toan giao thong khi nao thi áp dug z b?\",\n      \"kind\": \"colloquial\",\n      \"context\": [],\n      \"",
+        "citations": []
+      },
+      "error_class": null,
+      "elapsed_ms": 9791.227,
+      "usage": {
+        "input_tokens": 1360,
+        "output_tokens": 489,
+        "thought_tokens": 0,
+        "total_tokens": 4428,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

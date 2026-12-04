@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4067,
+    "completion_tokens": 457,
+    "total_tokens": 4524
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0106::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn chỉ đề cập đến việc tạm giữ phương tiện, đồ vật khi giải quyết tai nạn giao thông chưa xác định dấu hiệu tội phạm, không chứa thông tin về đối tượng ghi lời khai."
+      },
+      {
+        "id": "s500_0106::historical-rejudge::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn chỉ đề cập đến việc truy tìm phương tiện, người điều khiển phương tiện gây tai nạn, không chứa thông tin về đối tượng được ghi lời khai."
+      },
+      {
+        "id": "s500_0106::historical-rejudge::3",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn chỉ đề cập đến giám định chuyên môn và dựng lại hiện trường, không liên quan đến đối tượng ghi lời khai trong vụ tai nạn."
+      },
+      {
+        "id": "s500_0110::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn nói về chi phí kiểm định xe cơ giới, xe máy chuyên dùng ngoài cơ sở đăng kiểm, hoàn toàn không liên quan đến việc phối hợp lồng ghép kiến thức pháp luật giao thông của các Bộ."
+      }
+    ]
+  },
+  "seconds": 1.83
+}

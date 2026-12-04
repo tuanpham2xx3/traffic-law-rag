@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "model": "ag/claude-sonnet-4-6",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2840,
+    "completion_tokens": 305,
+    "total_tokens": 3145
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0437::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage only shows the introductory sentence establishing that 'chưa xác định có dấu hiệu tội phạm' cases have specific investigation/resolution contents, and then jumps directly to sub-item h) 'Các hoạt động khác theo quy định của pháp luật.' The specific content about tạm giữ phương tiện, đồ vật, tài liệu, giấy phép, chứng chỉ hành nghề is not present anywhere in the candidate passage. The required fact cannot be supported by the visible text.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage does not contain any mention of tạm giữ phương tiện, đồ vật, tài liệu, giấy phép, or chứng chỉ hành nghề. Only the framing sentence and sub-item h) are visible, which do not address the specific items that may be temporarily seized."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 5.67,
+  "timeout_seconds": 90
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat1",
+      "prompt_sha256": "7d37ac4217a7f7eeaac2a11c6d2f96604ecfac5c1b65ba20fcefa95e640842d1",
+      "ok": true,
+      "response": {
+        "answer": "Khi giao ô tô tự lái cho khách, các điều kiện về giấy phép lái xe ràng buộc giữa các bên và bảo đảm điều kiện tham gia giao thông được quy định như sau:\n\n- Đối với đơn vị kinh doanh cho thuê phương tiện để tự lái: Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê; đồng thời phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.\n\n- Đối với người lái xe (khách thuê) tham gia giao thông đường bộ: Phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp (trừ trường hợp người lái xe gắn máy theo luật định); đồng thời khi tham gia giao thông phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3774.512,
+      "usage": {
+        "input_tokens": 1286,
+        "output_tokens": 348,
+        "thought_tokens": 0,
+        "total_tokens": 2260,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat2",
+      "prompt_sha256": "db642c702b3f81a4573062947f476b9a7e94b38b4c59deef4f1f2092bf0d7c5c",
+      "ok": true,
+      "response": {
+        "answer": "Điều kiện về giấy phép lái xe và điều kiện của người lái xe được quy định cụ thể cho từng bên như sau:\n\n- Đối với doanh nghiệp kinh doanh cho thuê phương tiện tự lái:\n  + Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê.\n  + Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.\n\n- Đối với người thuê (người lái xe tham gia giao thông đường bộ):\n  + Phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp (trừ người lái xe gắn máy theo quy định).\n  + Khi tham gia giao thông đường bộ, người lái xe phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2895.337,
+      "usage": {
+        "input_tokens": 1268,
+        "output_tokens": 346,
+        "thought_tokens": 0,
+        "total_tokens": 1949,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 .venv/
+.venv-ocr/
 venv/
 __pycache__/
 .pytest_cache/
@@ -66,3 +67,60 @@ data/laws/eval/rf11_setup_inventory/search_*.txt
 # Isolated RF14 scanner runtimes (installed locally, never committed)
 .rf14-tools/
 .rf14-*/
+
+# Local-only virtualenvs, caches, temp files, and outputs
+.venv-*/
+node_modules/
+.cloudflare/
+.uv-cache/
+.uv-python/
+tmp/
+.tmp_*
+tmp_*.png
+tmp_*.txt
+tmp_*.html
+test-results/
+output/
+
+# Heavy binary/model/archive/db/key artifacts (must stay local, not on GitHub)
+*.safetensors
+*.onnx
+*.onnx.data
+*.pt
+*.bin
+*.zip
+*.tar.gz
+*.sqlite
+*.sqlite3
+*.db
+*.pem
+*.key
+
+# Heavy local PDFs and bulk generated report/candidate artifacts
+data/laws/unified37/v1/sources/pdfs/
+data/laws/chunks-candidates/
+reports/**/bundle*/
+reports/all33-coverage-v2*/
+reports/missing12-*/
+reports/train332-*/
+reports/train382-*/
+reports/train432-*/
+reports/production-candidate-20261010/
+reports/reranker-balanced-v1/
+reports/current-law-v1/
+reports/source-aware-retrieval-next-v1/
+reports/body-window-channel-v1/
+reports/dense-channel-allocation-v1/
+reports/multi-intent-allocation-v1/
+reports/semantic-input-allocation-v1/
+reports/_superseded-incomplete/
+reports/**/*.pdf
+reports/**/*.png
+reports/**/candidate-corpus.jsonl
+reports/**/corpus_v1_chunks*.jsonl
+reports/**/generation-source-packs.json
+reports/**/contracts.json
+reports/**/source-body-inventory.jsonl
+reports/**/coverage-by-unit.jsonl
+reports/**/semantic-review-jobs.jsonl
+reports/**/source-rebind.jsonl

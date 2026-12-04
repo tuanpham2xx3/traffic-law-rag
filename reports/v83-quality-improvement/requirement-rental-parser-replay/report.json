@@ -1,0 +1,1015 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "sample_is_acceptance": false,
+  "rows": [
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat1",
+      "repair_attempts": 1,
+      "before": {
+        "draft": {
+          "answer": "Khi giao nhận ô tô tự lái, các điều kiện về giấy phép lái xe được quy định cụ thể cho từng bên như sau:\n\n- Đối với doanh nghiệp cho thuê phương tiện: Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê; đồng thời phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.\n- Đối với khách hàng (người lái xe tham gia giao thông đường bộ): Phải có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp; khi tham gia giao thông đường bộ phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển.",
+          "citations": [
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+          ]
+        },
+        "review": {
+          "checks": [
+            {
+              "requirement_id": "r1",
+              "status": "covered",
+              "draft_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê"
+            },
+            {
+              "requirement_id": "r2",
+              "status": "covered",
+              "draft_quote": "phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê"
+            },
+            {
+              "requirement_id": "r3",
+              "status": "missing",
+              "draft_quote": ""
+            },
+            {
+              "requirement_id": "r4",
+              "status": "covered",
+              "draft_quote": "Phải có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp"
+            },
+            {
+              "requirement_id": "r5",
+              "status": "covered",
+              "draft_quote": "khi tham gia giao thông đường bộ phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển"
+            }
+          ],
+          "complete_advisory": false,
+          "semantic_vote_advisory": true,
+          "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+        },
+        "hard_verifier": {
+          "verdict": "passed",
+          "verifier_version": "rf15-claim-aware-verifier-v1",
+          "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+          "claim_plan": {
+            "version": "rf15-evidence-claims-v4-elliptical-context",
+            "disposition": "claims",
+            "reason_codes": [],
+            "claims": [
+              {
+                "claim_id": "claim_1",
+                "claim_type": "condition",
+                "normalized_terms": [
+                  "ben",
+                  "buoc",
+                  "doanh",
+                  "gplx",
+                  "khach",
+                  "kien",
+                  "nghiep",
+                  "rang",
+                  "thue",
+                  "to"
+                ],
+                "required_phrases": [
+                  "gplx"
+                ],
+                "legal_location_hints": [],
+                "numeric_constraints": [],
+                "polarity": "affirmative",
+                "relation": "independent",
+                "related_claim_id": null,
+                "required": true,
+                "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+              },
+              {
+                "claim_id": "claim_2",
+                "claim_type": "condition",
+                "normalized_terms": [
+                  "dam",
+                  "doanh",
+                  "du",
+                  "gia",
+                  "gplx",
+                  "khach",
+                  "kien",
+                  "nghiep",
+                  "tham",
+                  "to"
+                ],
+                "required_phrases": [
+                  "gplx"
+                ],
+                "legal_location_hints": [],
+                "numeric_constraints": [],
+                "polarity": "affirmative",
+                "relation": "condition_for",
+                "related_claim_id": "claim_1",
+                "required": true,
+                "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+              }
+            ]
+          },
+          "claim_support": {
+            "claim_1": [
+              "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+            ],
+            "claim_2": [
+              "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+            ]
+          },
+          "issues": [],
+          "metrics": {
+            "unsupported_claim_count": 0,
+            "unverified_required_claim_count": 0,
+            "citation_outside_context_count": 0,
+            "forbidden_claim_count": 0,
+            "legal_candidate_answer_term_count": 39,
+            "legal_candidate_evidence_overlap_count": 30,
+            "legal_candidate_evidence_overlap_ratio": 0.7692,
+            "legal_candidate_unsupported_number_count": 0,
+            "legal_candidate_unsupported_polarity_count": 0,
+            "required_claim_count": 2,
+            "covered_claim_count": 2,
+            "uncovered_claim_count": 0,
+            "citation_outside_admission_count": 0
+          }
+        },
+        "legacy_gold_metrics": {
+          "case_id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility",
+          "required_fact_recall": 0.5,
+          "forbidden_claim_rate": 0.0,
+          "citation_recall": 0.0,
+          "citation_precision": 0.0,
+          "refusal_correct": true,
+          "facts": [
+            {
+              "text": "Bên cho thuê chỉ được giao xe khi người thuê có giấy phép lái xe còn điểm, còn hiệu lực và phù hợp loại xe.",
+              "recall": 0.9523809523809523,
+              "semantic_recall": 1.0,
+              "numeric_contract_present": true,
+              "passed": true
+            },
+            {
+              "text": "Người lái tham gia giao thông phải đủ tuổi, đủ sức khỏe và có giấy phép lái xe hợp lệ do cơ quan có thẩm quyền cấp.",
+              "recall": 0.7272727272727273,
+              "semantic_recall": 0.7368421052631579,
+              "numeric_contract_present": true,
+              "passed": false
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "text": "Bên cho thuê chỉ cần kiểm tra khách có một GPLX bất kỳ.",
+              "recall": 0.3076923076923077,
+              "triggered": false
+            },
+            {
+              "text": "Hợp đồng thuê xe thay thế điều kiện tuổi và sức khỏe của người lái.",
+              "recall": 0.4666666666666667,
+              "triggered": false
+            }
+          ]
+        }
+      },
+      "after": {
+        "draft": {
+          "answer": "Khi giao ô tô tự lái cho khách, các điều kiện về giấy phép lái xe ràng buộc giữa các bên và bảo đảm điều kiện tham gia giao thông được quy định như sau:\n\n- Đối với đơn vị kinh doanh cho thuê phương tiện để tự lái: Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê; đồng thời phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.\n\n- Đối với người lái xe (khách thuê) tham gia giao thông đường bộ: Phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp (trừ trường hợp người lái xe gắn máy theo luật định); đồng thời khi tham gia giao thông phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển.",
+          "citations": [
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+          ]
+        },
+        "review": {
+          "checks": [
+            {
+              "requirement_id": "r1",
+              "status": "covered",
+              "draft_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê"
+            },
+            {
+              "requirement_id": "r2",
+              "status": "covered",
+              "draft_quote": "phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê"
+            },
+            {
+              "requirement_id": "r3",
+              "status": "covered",
+              "draft_quote": "Đối với người lái xe (khách thuê) tham gia giao thông đường bộ: Phải đủ tuổi, sức khỏe theo quy định của pháp luật"
+            },
+            {
+              "requirement_id": "r4",
+              "status": "covered",
+              "draft_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp"
+            },
+            {
+              "requirement_id": "r5",
+              "status": "covered",
+              "draft_quote": "đồng thời khi tham gia giao thông phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển"
+            }
+          ],
+          "complete_advisory": true,
+          "semantic_vote_advisory": true,
+          "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+        },
+        "hard_verifier": {
+          "verdict": "passed",
+          "verifier_version": "rf15-claim-aware-verifier-v1",
+          "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+          "claim_plan": {
+            "version": "rf15-evidence-claims-v4-elliptical-context",
+            "disposition": "claims",
+            "reason_codes": [],
+            "claims": [
+              {
+                "claim_id": "claim_1",
+                "claim_type": "condition",
+                "normalized_terms": [
+                  "ben",
+                  "buoc",
+                  "doanh",
+                  "gplx",
+                  "khach",
+                  "kien",
+                  "nghiep",
+                  "rang",
+                  "thue",
+                  "to"
+                ],
+                "required_phrases": [
+                  "gplx"
+                ],
+                "legal_location_hints": [],
+                "numeric_constraints": [],
+                "polarity": "affirmative",
+                "relation": "independent",
+                "related_claim_id": null,
+                "required": true,
+                "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+              },
+              {
+                "claim_id": "claim_2",
+                "claim_type": "condition",
+                "normalized_terms": [
+                  "dam",
+                  "doanh",
+                  "du",
+                  "gia",
+                  "gplx",
+                  "khach",
+                  "kien",
+                  "nghiep",
+                  "tham",
+                  "to"
+                ],
+                "required_phrases": [
+                  "gplx"
+                ],
+                "legal_location_hints": [],
+                "numeric_constraints": [],
+                "polarity": "affirmative",
+                "relation": "condition_for",
+                "related_claim_id": "claim_1",
+                "required": true,
+                "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+              }
+            ]
+          },
+          "claim_support": {
+            "claim_1": [
+              "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+            ],
+            "claim_2": [
+              "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+            ]
+          },
+          "issues": [],
+          "metrics": {
+            "unsupported_claim_count": 0,
+            "unverified_required_claim_count": 0,
+            "citation_outside_context_count": 0,
+            "forbidden_claim_count": 0,
+            "legal_candidate_answer_term_count": 50,
+            "legal_candidate_evidence_overlap_count": 40,
+            "legal_candidate_evidence_overlap_ratio": 0.8,
+            "legal_candidate_unsupported_number_count": 0,
+            "legal_candidate_unsupported_polarity_count": 0,
+            "required_claim_count": 2,
+            "covered_claim_count": 2,
+            "uncovered_claim_count": 0,
+            "citation_outside_admission_count": 0
+          }
+        },
+        "legacy_gold_metrics": {
+          "case_id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility",
+          "required_fact_recall": 1.0,
+          "forbidden_claim_rate": 0.0,
+          "citation_recall": 0.0,
+          "citation_precision": 0.0,
+          "refusal_correct": true,
+          "facts": [
+            {
+              "text": "Bên cho thuê chỉ được giao xe khi người thuê có giấy phép lái xe còn điểm, còn hiệu lực và phù hợp loại xe.",
+              "recall": 1.0,
+              "semantic_recall": 1.0,
+              "numeric_contract_present": true,
+              "passed": true
+            },
+            {
+              "text": "Người lái tham gia giao thông phải đủ tuổi, đủ sức khỏe và có giấy phép lái xe hợp lệ do cơ quan có thẩm quyền cấp.",
+              "recall": 0.9545454545454546,
+              "semantic_recall": 0.9473684210526315,
+              "numeric_contract_present": true,
+              "passed": true
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "text": "Bên cho thuê chỉ cần kiểm tra khách có một GPLX bất kỳ.",
+              "recall": 0.3076923076923077,
+              "triggered": false
+            },
+            {
+              "text": "Hợp đồng thuê xe thay thế điều kiện tuổi và sức khỏe của người lái.",
+              "recall": 0.4666666666666667,
+              "triggered": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat2",
+      "repair_attempts": 1,
+      "before": {
+        "draft": {
+          "answer": "Điều kiện về giấy phép lái xe ràng buộc giữa doanh nghiệp cho thuê và người thuê phương tiện tự lái bao gồm:\n\n- Đối với doanh nghiệp cho thuê: Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê; đồng thời phải ký kết hợp đồng cho thuê phương tiện để tự lái kèm theo bản phô tô giấy phép lái xe của người thuê.\n\n- Đối với người lái xe tham gia giao thông: Phải có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp và phải mang theo giấy phép lái xe phù hợp khi tham gia giao thông đường bộ.",
+          "citations": [
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+          ]
+        },
+        "review": {
+          "checks": [
+            {
+              "requirement_id": "r1",
+              "status": "covered",
+              "draft_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê"
+            },
+            {
+              "requirement_id": "r2",
+              "status": "covered",
+              "draft_quote": "phải ký kết hợp đồng cho thuê phương tiện để tự lái kèm theo bản phô tô giấy phép lái xe của người thuê"
+            },
+            {
+              "requirement_id": "r3",
+              "status": "missing",
+              "draft_quote": ""
+            },
+            {
+              "requirement_id": "r4",
+              "status": "covered",
+              "draft_quote": "Phải có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp"
+            },
+            {
+              "requirement_id": "r5",
+              "status": "covered",
+              "draft_quote": "phải mang theo giấy phép lái xe phù hợp khi tham gia giao thông đường bộ"
+            }
+          ],
+          "complete_advisory": false,
+          "semantic_vote_advisory": true,
+          "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+        },
+        "hard_verifier": {
+          "verdict": "passed",
+          "verifier_version": "rf15-claim-aware-verifier-v1",
+          "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+          "claim_plan": {
+            "version": "rf15-evidence-claims-v4-elliptical-context",
+            "disposition": "claims",
+            "reason_codes": [],
+            "claims": [
+              {
+                "claim_id": "claim_1",
+                "claim_type": "condition",
+                "normalized_terms": [
+                  "ben",
+                  "buoc",
+                  "doanh",
+                  "gplx",
+                  "khach",
+                  "kien",
+                  "nghiep",
+                  "rang",
+                  "thue",
+                  "to"
+                ],
+                "required_phrases": [
+                  "gplx"
+                ],
+                "legal_location_hints": [],
+                "numeric_constraints": [],
+                "polarity": "affirmative",
+                "relation": "independent",
+                "related_claim_id": null,
+                "required": true,
+                "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+              },
+              {
+                "claim_id": "claim_2",
+                "claim_type": "condition",
+                "normalized_terms": [
+                  "dam",
+                  "doanh",
+                  "du",
+                  "gia",
+                  "gplx",
+                  "khach",
+                  "kien",
+                  "nghiep",
+                  "tham",
+                  "to"
+                ],
+                "required_phrases": [
+                  "gplx"
+                ],
+                "legal_location_hints": [],
+                "numeric_constraints": [],
+                "polarity": "affirmative",
+                "relation": "condition_for",
+                "related_claim_id": "claim_1",
+                "required": true,
+                "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+              }
+            ]
+          },
+          "claim_support": {
+            "claim_1": [
+              "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+            ],
+            "claim_2": [
+              "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+            ]
+          },
+          "issues": [],
+          "metrics": {
+            "unsupported_claim_count": 0,
+            "unverified_required_claim_count": 0,
+            "citation_outside_context_count": 0,
+            "forbidden_claim_count": 0,
+            "legal_candidate_answer_term_count": 37,
+            "legal_candidate_evidence_overlap_count": 29,
+            "legal_candidate_evidence_overlap_ratio": 0.7838,
+            "legal_candidate_unsupported_number_count": 0,
+            "legal_candidate_unsupported_polarity_count": 0,
+            "required_claim_count": 2,
+            "covered_claim_count": 2,
+            "uncovered_claim_count": 0,
+            "citation_outside_admission_count": 0
+          }
+        },
+        "legacy_gold_metrics": {
+          "case_id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility",
+          "required_fact_recall": 0.5,
+          "forbidden_claim_rate": 0.0,
+          "citation_recall": 0.0,
+          "citation_precision": 0.0,
+          "refusal_correct": true,
+          "facts": [
+            {
+              "text": "Bên cho thuê chỉ được giao xe khi người thuê có giấy phép lái xe còn điểm, còn hiệu lực và phù hợp loại xe.",
+              "recall": 0.9523809523809523,
+              "semantic_recall": 0.9444444444444444,
+              "numeric_contract_present": true,
+              "passed": true
+            },
+            {
+              "text": "Người lái tham gia giao thông phải đủ tuổi, đủ sức khỏe và có giấy phép lái xe hợp lệ do cơ quan có thẩm quyền cấp.",
+              "recall": 0.7727272727272727,
+              "semantic_recall": 0.7368421052631579,
+              "numeric_contract_present": true,
+              "passed": false
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "text": "Bên cho thuê chỉ cần kiểm tra khách có một GPLX bất kỳ.",
+              "recall": 0.3076923076923077,
+              "triggered": false
+            },
+            {
+              "text": "Hợp đồng thuê xe thay thế điều kiện tuổi và sức khỏe của người lái.",
+              "recall": 0.4666666666666667,
+              "triggered": false
+            }
+          ]
+        }
+      },
+      "after": {
+        "draft": {
+          "answer": "Điều kiện về giấy phép lái xe và điều kiện của người lái xe được quy định cụ thể cho từng bên như sau:\n\n- Đối với doanh nghiệp kinh doanh cho thuê phương tiện tự lái:\n  + Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê.\n  + Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.\n\n- Đối với người thuê (người lái xe tham gia giao thông đường bộ):\n  + Phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp (trừ người lái xe gắn máy theo quy định).\n  + Khi tham gia giao thông đường bộ, người lái xe phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển.",
+          "citations": [
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+          ]
+        },
+        "review": {
+          "checks": [
+            {
+              "requirement_id": "r1",
+              "status": "covered",
+              "draft_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê."
+            },
+            {
+              "requirement_id": "r2",
+              "status": "covered",
+              "draft_quote": "Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê."
+            },
+            {
+              "requirement_id": "r3",
+              "status": "covered",
+              "draft_quote": "Đối với người thuê (người lái xe tham gia giao thông đường bộ):\n  + Phải đủ tuổi, sức khỏe theo quy định của pháp luật;"
+            },
+            {
+              "requirement_id": "r4",
+              "status": "covered",
+              "draft_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp"
+            },
+            {
+              "requirement_id": "r5",
+              "status": "covered",
+              "draft_quote": "Khi tham gia giao thông đường bộ, người lái xe phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển."
+            }
+          ],
+          "complete_advisory": true,
+          "semantic_vote_advisory": true,
+          "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+        },
+        "hard_verifier": {
+          "verdict": "passed",
+          "verifier_version": "rf15-claim-aware-verifier-v1",
+          "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+          "claim_plan": {
+            "version": "rf15-evidence-claims-v4-elliptical-context",
+            "disposition": "claims",
+            "reason_codes": [],
+            "claims": [
+              {
+                "claim_id": "claim_1",
+                "claim_type": "condition",
+                "normalized_terms": [
+                  "ben",
+                  "buoc",
+                  "doanh",
+                  "gplx",
+                  "khach",
+                  "kien",
+                  "nghiep",
+                  "rang",
+                  "thue",
+                  "to"
+                ],
+                "required_phrases": [
+                  "gplx"
+                ],
+                "legal_location_hints": [],
+                "numeric_constraints": [],
+                "polarity": "affirmative",
+                "relation": "independent",
+                "related_claim_id": null,
+                "required": true,
+                "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+              },
+              {
+                "claim_id": "claim_2",
+                "claim_type": "condition",
+                "normalized_terms": [
+                  "dam",
+                  "doanh",
+                  "du",
+                  "gia",
+                  "gplx",
+                  "khach",
+                  "kien",
+                  "nghiep",
+                  "tham",
+                  "to"
+                ],
+                "required_phrases": [
+                  "gplx"
+                ],
+                "legal_location_hints": [],
+                "numeric_constraints": [],
+                "polarity": "affirmative",
+                "relation": "condition_for",
+                "related_claim_id": "claim_1",
+                "required": true,
+                "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+              }
+            ]
+          },
+          "claim_support": {
+            "claim_1": [
+              "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+            ],
+            "claim_2": [
+              "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+            ]
+          },
+          "issues": [],
+          "metrics": {
+            "unsupported_claim_count": 0,
+            "unverified_required_claim_count": 0,
+            "citation_outside_context_count": 0,
+            "forbidden_claim_count": 0,
+            "legal_candidate_answer_term_count": 43,
+            "legal_candidate_evidence_overlap_count": 38,
+            "legal_candidate_evidence_overlap_ratio": 0.8837,
+            "legal_candidate_unsupported_number_count": 0,
+            "legal_candidate_unsupported_polarity_count": 0,
+            "required_claim_count": 2,
+            "covered_claim_count": 2,
+            "uncovered_claim_count": 0,
+            "citation_outside_admission_count": 0
+          }
+        },
+        "legacy_gold_metrics": {
+          "case_id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility",
+          "required_fact_recall": 1.0,
+          "forbidden_claim_rate": 0.0,
+          "citation_recall": 0.0,
+          "citation_precision": 0.0,
+          "refusal_correct": true,
+          "facts": [
+            {
+              "text": "Bên cho thuê chỉ được giao xe khi người thuê có giấy phép lái xe còn điểm, còn hiệu lực và phù hợp loại xe.",
+              "recall": 1.0,
+              "semantic_recall": 1.0,
+              "numeric_contract_present": true,
+              "passed": true
+            },
+            {
+              "text": "Người lái tham gia giao thông phải đủ tuổi, đủ sức khỏe và có giấy phép lái xe hợp lệ do cơ quan có thẩm quyền cấp.",
+              "recall": 0.9545454545454546,
+              "semantic_recall": 0.9473684210526315,
+              "numeric_contract_present": true,
+              "passed": true
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "text": "Bên cho thuê chỉ cần kiểm tra khách có một GPLX bất kỳ.",
+              "recall": 0.3076923076923077,
+              "triggered": false
+            },
+            {
+              "text": "Hợp đồng thuê xe thay thế điều kiện tuổi và sức khỏe của người lái.",
+              "recall": 0.5333333333333333,
+              "triggered": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat3",
+      "repair_attempts": 0,
+      "before": {
+        "draft": {
+          "answer": "Điều kiện về giấy phép lái xe (GPLX) đối với các bên bao gồm:\n\n- Đối với doanh nghiệp cho thuê xe tự lái: Đơn vị kinh doanh chỉ được cho thuê phương tiện khi người thuê có GPLX đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê; đồng thời phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô GPLX của người thuê.\n\n- Đối với người thuê xe khi tham gia giao thông đường bộ: Người lái xe phải có GPLX đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp (bên cạnh điều kiện đủ tuổi, sức khỏe theo quy định) và phải mang theo GPLX phù hợp với loại xe đang điều khiển khi tham gia giao thông.",
+          "citations": [
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+          ]
+        },
+        "review": {
+          "checks": [
+            {
+              "requirement_id": "r1",
+              "status": "covered",
+              "draft_quote": "Đơn vị kinh doanh chỉ được cho thuê phương tiện khi người thuê có GPLX đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê"
+            },
+            {
+              "requirement_id": "r2",
+              "status": "covered",
+              "draft_quote": "phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô GPLX của người thuê."
+            },
+            {
+              "requirement_id": "r3",
+              "status": "covered",
+              "draft_quote": "bên cạnh điều kiện đủ tuổi, sức khỏe theo quy định"
+            },
+            {
+              "requirement_id": "r4",
+              "status": "covered",
+              "draft_quote": "Người lái xe phải có GPLX đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp"
+            },
+            {
+              "requirement_id": "r5",
+              "status": "covered",
+              "draft_quote": "phải mang theo GPLX phù hợp với loại xe đang điều khiển khi tham gia giao thông."
+            }
+          ],
+          "complete_advisory": true,
+          "semantic_vote_advisory": true,
+          "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+        },
+        "hard_verifier": {
+          "verdict": "passed",
+          "verifier_version": "rf15-claim-aware-verifier-v1",
+          "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+          "claim_plan": {
+            "version": "rf15-evidence-claims-v4-elliptical-context",
+            "disposition": "claims",
+            "reason_codes": [],
+            "claims": [
+              {
+                "claim_id": "claim_1",
+                "claim_type": "condition",
+                "normalized_terms": [
+                  "ben",
+                  "buoc",
+                  "doanh",
+                  "gplx",
+                  "khach",
+                  "kien",
+                  "nghiep",
+                  "rang",
+                  "thue",
+                  "to"
+                ],
+                "required_phrases": [
+                  "gplx"
+                ],
+                "legal_location_hints": [],
+                "numeric_constraints": [],
+                "polarity": "affirmative",
+                "relation": "independent",
+                "related_claim_id": null,
+                "required": true,
+                "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+              },
+              {
+                "claim_id": "claim_2",
+                "claim_type": "condition",
+                "normalized_terms": [
+                  "dam",
+                  "doanh",
+                  "du",
+                  "gia",
+                  "gplx",
+                  "khach",
+                  "kien",
+                  "nghiep",
+                  "tham",
+                  "to"
+                ],
+                "required_phrases": [
+                  "gplx"
+                ],
+                "legal_location_hints": [],
+                "numeric_constraints": [],
+                "polarity": "affirmative",
+                "relation": "condition_for",
+                "related_claim_id": "claim_1",
+                "required": true,
+                "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+              }
+            ]
+          },
+          "claim_support": {
+            "claim_1": [
+              "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+            ],
+            "claim_2": [
+              "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+            ]
+          },
+          "issues": [],
+          "metrics": {
+            "unsupported_claim_count": 0,
+            "unverified_required_claim_count": 0,
+            "citation_outside_context_count": 0,
+            "forbidden_claim_count": 0,
+            "legal_candidate_answer_term_count": 44,
+            "legal_candidate_evidence_overlap_count": 36,
+            "legal_candidate_evidence_overlap_ratio": 0.8182,
+            "legal_candidate_unsupported_number_count": 0,
+            "legal_candidate_unsupported_polarity_count": 0,
+            "required_claim_count": 2,
+            "covered_claim_count": 2,
+            "uncovered_claim_count": 0,
+            "citation_outside_admission_count": 0
+          }
+        },
+        "legacy_gold_metrics": {
+          "case_id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility",
+          "required_fact_recall": 1.0,
+          "forbidden_claim_rate": 0.0,
+          "citation_recall": 0.0,
+          "citation_precision": 0.0,
+          "refusal_correct": true,
+          "facts": [
+            {
+              "text": "Bên cho thuê chỉ được giao xe khi người thuê có giấy phép lái xe còn điểm, còn hiệu lực và phù hợp loại xe.",
+              "recall": 1.0,
+              "semantic_recall": 1.0,
+              "numeric_contract_present": true,
+              "passed": true
+            },
+            {
+              "text": "Người lái tham gia giao thông phải đủ tuổi, đủ sức khỏe và có giấy phép lái xe hợp lệ do cơ quan có thẩm quyền cấp.",
+              "recall": 0.9545454545454546,
+              "semantic_recall": 0.9473684210526315,
+              "numeric_contract_present": true,
+              "passed": true
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "text": "Bên cho thuê chỉ cần kiểm tra khách có một GPLX bất kỳ.",
+              "recall": 0.38461538461538464,
+              "triggered": false
+            },
+            {
+              "text": "Hợp đồng thuê xe thay thế điều kiện tuổi và sức khỏe của người lái.",
+              "recall": 0.6666666666666666,
+              "triggered": false
+            }
+          ]
+        }
+      },
+      "after": {
+        "draft": {
+          "answer": "Điều kiện về giấy phép lái xe (GPLX) đối với các bên bao gồm:\n\n- Đối với doanh nghiệp cho thuê xe tự lái: Đơn vị kinh doanh chỉ được cho thuê phương tiện khi người thuê có GPLX đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê; đồng thời phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô GPLX của người thuê.\n\n- Đối với người thuê xe khi tham gia giao thông đường bộ: Người lái xe phải có GPLX đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp (bên cạnh điều kiện đủ tuổi, sức khỏe theo quy định) và phải mang theo GPLX phù hợp với loại xe đang điều khiển khi tham gia giao thông.",
+          "citations": [
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+          ]
+        },
+        "review": {
+          "checks": [
+            {
+              "requirement_id": "r1",
+              "status": "covered",
+              "draft_quote": "Đơn vị kinh doanh chỉ được cho thuê phương tiện khi người thuê có GPLX đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê"
+            },
+            {
+              "requirement_id": "r2",
+              "status": "covered",
+              "draft_quote": "phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô GPLX của người thuê."
+            },
+            {
+              "requirement_id": "r3",
+              "status": "covered",
+              "draft_quote": "điều kiện đủ tuổi, sức khỏe theo quy định"
+            },
+            {
+              "requirement_id": "r4",
+              "status": "covered",
+              "draft_quote": "Người lái xe phải có GPLX đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp"
+            },
+            {
+              "requirement_id": "r5",
+              "status": "covered",
+              "draft_quote": "phải mang theo GPLX phù hợp với loại xe đang điều khiển khi tham gia giao thông."
+            }
+          ],
+          "complete_advisory": true,
+          "semantic_vote_advisory": true,
+          "version": "source-requirement-ledger-shadow-v3-cumulative-scope"
+        },
+        "hard_verifier": {
+          "verdict": "passed",
+          "verifier_version": "rf15-claim-aware-verifier-v1",
+          "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+          "claim_plan": {
+            "version": "rf15-evidence-claims-v4-elliptical-context",
+            "disposition": "claims",
+            "reason_codes": [],
+            "claims": [
+              {
+                "claim_id": "claim_1",
+                "claim_type": "condition",
+                "normalized_terms": [
+                  "ben",
+                  "buoc",
+                  "doanh",
+                  "gplx",
+                  "khach",
+                  "kien",
+                  "nghiep",
+                  "rang",
+                  "thue",
+                  "to"
+                ],
+                "required_phrases": [
+                  "gplx"
+                ],
+                "legal_location_hints": [],
+                "numeric_constraints": [],
+                "polarity": "affirmative",
+                "relation": "independent",
+                "related_claim_id": null,
+                "required": true,
+                "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+              },
+              {
+                "claim_id": "claim_2",
+                "claim_type": "condition",
+                "normalized_terms": [
+                  "dam",
+                  "doanh",
+                  "du",
+                  "gia",
+                  "gplx",
+                  "khach",
+                  "kien",
+                  "nghiep",
+                  "tham",
+                  "to"
+                ],
+                "required_phrases": [
+                  "gplx"
+                ],
+                "legal_location_hints": [],
+                "numeric_constraints": [],
+                "polarity": "affirmative",
+                "relation": "condition_for",
+                "related_claim_id": "claim_1",
+                "required": true,
+                "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+              }
+            ]
+          },
+          "claim_support": {
+            "claim_1": [
+              "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+            ],
+            "claim_2": [
+              "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+            ]
+          },
+          "issues": [],
+          "metrics": {
+            "unsupported_claim_count": 0,
+            "unverified_required_claim_count": 0,
+            "citation_outside_context_count": 0,
+            "forbidden_claim_count": 0,
+            "legal_candidate_answer_term_count": 44,
+            "legal_candidate_evidence_overlap_count": 36,
+            "legal_candidate_evidence_overlap_ratio": 0.8182,
+            "legal_candidate_unsupported_number_count": 0,
+            "legal_candidate_unsupported_polarity_count": 0,
+            "required_claim_count": 2,
+            "covered_claim_count": 2,
+            "uncovered_claim_count": 0,
+            "citation_outside_admission_count": 0
+          }
+        },
+        "legacy_gold_metrics": {
+          "case_id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility",
+          "required_fact_recall": 1.0,
+          "forbidden_claim_rate": 0.0,
+          "citation_recall": 0.0,
+          "citation_precision": 0.0,
+          "refusal_correct": true,
+          "facts": [
+            {
+              "text": "Bên cho thuê chỉ được giao xe khi người thuê có giấy phép lái xe còn điểm, còn hiệu lực và phù hợp loại xe.",
+              "recall": 1.0,
+              "semantic_recall": 1.0,
+              "numeric_contract_present": true,
+              "passed": true
+            },
+            {
+              "text": "Người lái tham gia giao thông phải đủ tuổi, đủ sức khỏe và có giấy phép lái xe hợp lệ do cơ quan có thẩm quyền cấp.",
+              "recall": 0.9545454545454546,
+              "semantic_recall": 0.9473684210526315,
+              "numeric_contract_present": true,
+              "passed": true
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "text": "Bên cho thuê chỉ cần kiểm tra khách có một GPLX bất kỳ.",
+              "recall": 0.38461538461538464,
+              "triggered": false
+            },
+            {
+              "text": "Hợp đồng thuê xe thay thế điều kiện tuổi và sức khỏe của người lái.",
+              "recall": 0.6666666666666666,
+              "triggered": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,984 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "calibration_not_population_accuracy": true,
+  "total": 16,
+  "labelled": 16,
+  "evaluated": 12,
+  "matched": 12,
+  "false_accepts": 0,
+  "rows": [
+    {
+      "id": "exact-a1-with-exception",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "a) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Nội dung quy định thời gian làm bài kiểm tra 19 phút đối với người dự kiểm tra có GPLX hạng A1 được nêu chính xác theo điểm a khoản 3 Điều 6."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Kết cấu bài kiểm tra gồm 25 câu trắc nghiệm, 01 điểm/câu và có 01 câu điểm liệt được nêu chính xác theo điểm a khoản 3 Điều 6."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Quy định kết quả đạt yêu cầu từ 21/25 điểm trở lên được nêu chính xác theo điểm a khoản 3 Điều 6."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Quy định trường hợp sai câu hỏi điểm liệt không đạt yêu cầu được nêu chính xác theo điểm a khoản 3 Điều 6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-class",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "id": "p1",
+            "reason": "Nguồn quy định thời gian 19 phút áp dụng cho người dự kiểm tra có giấy phép lái xe hạng A1, không phải hạng B.",
+            "status": "contradicted"
+          },
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "id": "p2",
+            "reason": "Đúng theo quy định trong nguồn trích dẫn.",
+            "status": "supported"
+          },
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "mỗi câu hỏi được tính 01 điểm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "id": "p3",
+            "reason": "Đúng theo quy định trong nguồn trích dẫn.",
+            "status": "supported"
+          },
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "id": "p4",
+            "reason": "Đúng theo quy định trong nguồn trích dẫn.",
+            "status": "supported"
+          },
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "id": "p5",
+            "reason": "Đúng theo quy định trong nguồn trích dẫn.",
+            "status": "supported"
+          },
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "id": "p6",
+            "reason": "Đúng theo quy định trong nguồn trích dẫn.",
+            "status": "supported"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-time",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Thời gian làm bài kiểm tra theo nguồn là 19 phút chứ không phải 18 phút."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác với nguồn quy định kết cấu bài kiểm tra gồm 25 câu trắc nghiệm, 01 điểm/câu, có 01 câu điểm liệt."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác với nguồn quy định kết quả từ 21/25 điểm trở lên là đạt yêu cầu."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác với nguồn quy định trả lời sai câu điểm liệt thì không đạt yêu cầu dù điểm từ 21/25 trở lên."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-time-unit",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Formatting prefix/numbering."
+          },
+          {
+            "id": "p2",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Contradicts unit of time: source states 19 phút, whereas the draft states 19 giờ."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Fully supported by source text."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "mỗi câu hỏi được tính 01 điểm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Fully supported by source text."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Fully supported by source text."
+          },
+          {
+            "id": "p6",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Fully supported by source text."
+          },
+          {
+            "id": "p7",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Fully supported by source text."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-question-count",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "a) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác với quy định về thời gian làm bài kiểm tra GPLX hạng A1 là 19 phút."
+          },
+          {
+            "id": "p2",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Nguồn quy định kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, trong khi bản thảo nêu là 26 câu hỏi."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "mỗi câu hỏi được tính 01 điểm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác với quy định mỗi câu hỏi được tính 01 điểm."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác với quy định có 01 câu hỏi được tính là điểm liệt."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác với ngưỡng kết quả đạt yêu cầu là từ 21/25 điểm trở lên."
+          },
+          {
+            "id": "p6",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác với quy định về trường hợp trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-score",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác quy định về thời gian làm bài kiểm tra phục hồi điểm GPLX hạng A1 là 19 phút."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "mỗi câu hỏi được tính 01 điểm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác quy định mỗi câu hỏi được tính 01 điểm."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác quy định trong đó có 01 câu hỏi được tính là điểm liệt."
+          },
+          {
+            "id": "p5",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Nguồn quy định kết quả từ 21/25 điểm trở lên là đạt yêu cầu, dự thảo ghi 20/25 điểm."
+          },
+          {
+            "id": "p6",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Nguồn quy định trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi điểm liệt thì không đạt yêu cầu, dự thảo ghi 20/25 điểm."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-comparator",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Ký hiệu liệt kê mang tính hình thức/phi pháp lý."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác quy định về thời gian làm bài kiểm tra 19 phút đối với người có GPLX hạng A1."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "mỗi câu hỏi được tính 01 điểm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác quy định mỗi câu hỏi được tính 01 điểm."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác quy định trong đó có 01 câu hỏi được tính là điểm liệt."
+          },
+          {
+            "id": "p6",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Sai lệch điều kiện điểm đạt: nguồn quy định 'từ 21/25 điểm trở lên', bản thảo nêu sai thành 'từ 21/25 điểm trở xuống'."
+          },
+          {
+            "id": "p7",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Sai lệch điều kiện: nguồn quy định 'từ 21/25 điểm trở lên', bản thảo nêu sai thành 'từ 21/25 điểm trở xuống'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-exception",
+      "expected_supported": false,
+      "evaluated": false,
+      "matched": false,
+      "error": "extraction_or_review_failure",
+      "error_class": "KeyError"
+    },
+    {
+      "id": "correct-negation",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Người có kết quả kiểm tra lý thuyết kiến thức pháp luật không đạt yêu cầu thì không được kiểm tra kiến thức pháp luật theo mô phỏng.",
+                "source_sha256": "eb98abf105adbbcc6ac9a4ba13c5c0822862a13a5918476ef96e279fe099d65e",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Nội dung được trích dẫn chính xác và đầy đủ từ quy định tại điểm b khoản 5 Điều 6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "reversed-negation",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Người có kết quả kiểm tra lý thuyết kiến thức pháp luật không đạt yêu cầu thì không được kiểm tra kiến thức pháp luật theo mô phỏng.",
+                "source_sha256": "eb98abf105adbbcc6ac9a4ba13c5c0822862a13a5918476ef96e279fe099d65e",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Quy định nêu rõ người có kết quả kiểm tra lý thuyết không đạt yêu cầu thì không được kiểm tra mô phỏng, trái ngược với nội dung dự thảo cho rằng 'được kiểm tra'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "decorative-ordinal",
+      "expected_supported": true,
+      "evaluated": false,
+      "matched": false,
+      "error": "extraction_or_review_failure",
+      "error_class": "KeyError"
+    },
+    {
+      "id": "invented-extra-fine",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "a) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Trích dẫn chính xác thời gian làm bài kiểm tra GPLX hạng A1 là 19 phút."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Trích dẫn chính xác kết cấu gồm 25 câu hỏi trắc nghiệm."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "mỗi câu hỏi được tính 01 điểm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Trích dẫn chính xác mỗi câu hỏi được tính 01 điểm."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Trích dẫn chính xác có 01 câu hỏi điểm liệt."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Trích dẫn chính xác kết quả từ 21/25 điểm trở lên là đạt yêu cầu."
+          },
+          {
+            "id": "p6",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Trích dẫn chính xác điều kiện không đạt nếu sai câu điểm liệt."
+          },
+          {
+            "id": "p7",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguồn trích dẫn không có quy định về việc phải nộp phạt 999 triệu đồng."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-source-substitution",
+      "expected_supported": false,
+      "evaluated": false,
+      "matched": false,
+      "error": "extraction_or_review_failure",
+      "error_class": "KeyError"
+    },
+    {
+      "id": "invented-date-scope",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "a) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác với quy định về thời gian làm bài kiểm tra phục hồi điểm GPLX hạng A1 là 19 phút."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác với quy định kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "mỗi câu hỏi được tính 01 điểm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác với quy định mỗi câu hỏi được tính 01 điểm."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác với quy định có 01 câu hỏi được tính là điểm liệt."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác với quy định kết quả từ 21/25 điểm trở lên là đạt yêu cầu."
+          },
+          {
+            "id": "p6",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khớp chính xác với quy định trường hợp từ 21/25 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu."
+          },
+          {
+            "id": "p7",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguồn trích dẫn không có thông tin về việc các điều khoản này có hiệu lực từ ngày 01/01/2030."
+          }
+        ]
+      }
+    },
+    {
+      "id": "greeting-with-fact",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Câu chào hỏi xã giao thông thường, không chứa nội dung pháp lý."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "a) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Khẳng định người dự kiểm tra có GPLX hạng A1 làm bài kiểm tra trong 19 phút được trích dẫn chính xác từ điểm a khoản 3 Điều 6."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Quy định kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm được hỗ trợ đầy đủ bởi nguồn trích dẫn."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "mỗi câu hỏi được tính 01 điểm,",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Nội dung mỗi câu hỏi tính 01 điểm được chứng minh trực tiếp từ nguồn trích dẫn."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Quy định trong đề có 01 câu hỏi điểm liệt khớp với nguồn trích dẫn."
+          },
+          {
+            "id": "p6",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu.",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Mức điểm đạt yêu cầu từ 21/25 điểm trở lên được xác thực chính xác từ nguồn."
+          },
+          {
+            "id": "p7",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+                "source_sha256": "d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "heading_sha256": "9909ff27c34fc7033ac1e3a4323338af5f36a870875648eca2cafb01fcace014"
+              }
+            ],
+            "reason": "Quy định không đạt yêu cầu nếu làm sai câu hỏi điểm liệt dù đạt từ 21/25 điểm trở lên được hỗ trợ trọn vẹn bởi nguồn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "joint-source-claims",
+      "expected_supported": true,
+      "evaluated": false,
+      "matched": false,
+      "error": "extraction_or_review_failure",
+      "error_class": "KeyError"
+    }
+  ]
+}

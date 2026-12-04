@@ -1,0 +1,140 @@
+{
+  "not_pipeline_latency": true,
+  "not_money_or_quota_estimate": true,
+  "attempts": 315,
+  "runs": [
+    {
+      "path": "reports\\final-acceptance\\E1\\completeness-shadow-v2\\extract-results.json",
+      "sha256": "a67d6fb267f554e48f0aa85bc97a03019c03aecb2b3f2f1a8f1a8b431251bc1d",
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "attempts": 5,
+      "ok": 5,
+      "usage_missing": 0,
+      "usage": {
+        "input_tokens": 1498,
+        "output_tokens": 1225,
+        "thought_tokens": 0,
+        "total_tokens": 5757,
+        "cached_tokens": 0
+      },
+      "reported_total_minus_input_output_thought": 3034,
+      "single_call_p50_ms": 3808.213,
+      "single_call_p95_ms": 5989.963
+    },
+    {
+      "path": "reports\\final-acceptance\\E1\\completeness-shadow-v2\\review-results.json",
+      "sha256": "410a4997cdd0ed2e9b6519a66e56822f106c81d944ed1f4e2085e7e5e03b53ee",
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "attempts": 10,
+      "ok": 10,
+      "usage_missing": 0,
+      "usage": {
+        "input_tokens": 9838,
+        "output_tokens": 2955,
+        "thought_tokens": 0,
+        "total_tokens": 17309,
+        "cached_tokens": 0
+      },
+      "reported_total_minus_input_output_thought": 4516,
+      "single_call_p50_ms": 3503.727,
+      "single_call_p95_ms": 4969.6
+    },
+    {
+      "path": "reports\\final-acceptance\\E2\\support-deterministic-v1\\review-results.json",
+      "sha256": "ccb81485914ac46e22d16bd17d1e5aa16327170a5d951424628bc46b1c5920f5",
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "attempts": 80,
+      "ok": 80,
+      "usage_missing": 0,
+      "usage": {
+        "input_tokens": 69240,
+        "output_tokens": 15506,
+        "thought_tokens": 0,
+        "total_tokens": 113508,
+        "cached_tokens": 0
+      },
+      "reported_total_minus_input_output_thought": 28762,
+      "single_call_p50_ms": 2329.021,
+      "single_call_p95_ms": 6552.288
+    },
+    {
+      "path": "reports\\final-acceptance\\E2\\completeness-shadow-v1\\extract-results.json",
+      "sha256": "5cb465db95c708b12c5eee868ae546c1555a866efdcf15625ca1f511401be13b",
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "attempts": 40,
+      "ok": 40,
+      "usage_missing": 0,
+      "usage": {
+        "input_tokens": 12870,
+        "output_tokens": 10002,
+        "thought_tokens": 0,
+        "total_tokens": 41283,
+        "cached_tokens": 0
+      },
+      "reported_total_minus_input_output_thought": 18411,
+      "single_call_p50_ms": 2842.878,
+      "single_call_p95_ms": 4270.374
+    },
+    {
+      "path": "reports\\final-acceptance\\E2\\completeness-shadow-v1\\review-results.json",
+      "sha256": "60f91bdc44eb82785ec2b4a9bc65f3388028b3f9bbc1a58c8995f1a04a98fb30",
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "attempts": 80,
+      "ok": 80,
+      "usage_missing": 0,
+      "usage": {
+        "input_tokens": 78942,
+        "output_tokens": 24275,
+        "thought_tokens": 0,
+        "total_tokens": 138570,
+        "cached_tokens": 0
+      },
+      "reported_total_minus_input_output_thought": 35353,
+      "single_call_p50_ms": 2749.165,
+      "single_call_p95_ms": 5412.061
+    },
+    {
+      "path": "reports\\final-acceptance\\E2\\support-scope-v2\\review-results.json",
+      "sha256": "1ab76c6378daaf350b0607f00199986a3620dad3bd4637ffbee2b1ab904b4b02",
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "attempts": 80,
+      "ok": 80,
+      "usage_missing": 0,
+      "usage": {
+        "input_tokens": 82760,
+        "output_tokens": 16652,
+        "thought_tokens": 0,
+        "total_tokens": 130646,
+        "cached_tokens": 0
+      },
+      "reported_total_minus_input_output_thought": 31234,
+      "single_call_p50_ms": 2235.338,
+      "single_call_p95_ms": 5051.452
+    },
+    {
+      "path": "reports\\final-acceptance\\E2\\novel20-scope-v1\\review-results.json",
+      "sha256": "1aed2744b8b88212c67da01e83446c82f0c86cf97598f20489c94063a6011ee0",
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "attempts": 20,
+      "ok": 20,
+      "usage_missing": 0,
+      "usage": {
+        "input_tokens": 19110,
+        "output_tokens": 3794,
+        "thought_tokens": 0,
+        "total_tokens": 29580,
+        "cached_tokens": 0
+      },
+      "reported_total_minus_input_output_thought": 6676,
+      "single_call_p50_ms": 2595.301,
+      "single_call_p95_ms": 3531.3
+    }
+  ]
+}

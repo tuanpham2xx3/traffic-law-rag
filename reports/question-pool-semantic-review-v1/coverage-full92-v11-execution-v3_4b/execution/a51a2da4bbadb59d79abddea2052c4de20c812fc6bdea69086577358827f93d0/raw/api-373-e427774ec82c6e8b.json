@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 11014,
+    "completion_tokens": 503,
+    "total_tokens": 11517,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6167
+    }
+  },
+  "response": {
+    "id": "job_f9ed02322b554ab6",
+    "source_hash": "4cc32ebe898c7b8df35712e457af7d5b7b69b602d83754946c74938f5ba192be",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Doanh nghiệp bảo hiểm có trách nhiệm thông báo cho bên mua bảo hiểm, người được bảo hiểm, người bị thiệt hại biết số tiền bồi thường thiệt hại về sức khỏe, tính mạng và thanh toán số tiền bồi thường quy định tại điểm a khoản 6 Điều 12 Nghị định số 67/2023/NĐ-CP.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Doanh nghiệp bảo hiểm",
+        "vehicle": "xe cơ giới",
+        "action": "thông báo cho bên mua bảo hiểm, người được bảo hiểm, người bị thiệt hại biết số tiền bồi thường thiệt hại về sức khỏe, tính mạng và thanh toán số tiền bồi thường quy định tại điểm a khoản 6 Điều 12 Nghị định số 67/2023/NĐ-CP",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "nghĩa vụ của doanh nghiệp bảo hiểm về thông báo và thanh toán bồi thường thiệt hại sức khỏe, tính mạng"
+      }
+    ],
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": null
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Trích xuất đầy đủ và chính xác nghĩa vụ thông báo và thanh toán tiền bồi thường thiệt hại về sức khỏe, tính mạng của doanh nghiệp bảo hiểm từ khoản 11 Điều 12 Nghị định số 67/2023/NĐ-CP."
+  },
+  "seconds": 56.33,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

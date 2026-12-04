@@ -1,0 +1,708 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "novel-01-correct",
+      "prompt_sha256": "9ff0ef3843f7ba44dd7b8e230e42e8e0dc3e06a90e951e74c04a2c80f1a07bc2",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Cấp mới chứng nhận đăng ký xe được giải quyết trong thời hạn không quá 02 ngày làm việc, kể từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe đối với trường hợp phải nộp.",
+            "kind": "factual",
+            "subject": "Cấp mới chứng nhận đăng ký xe",
+            "action": "được giải quyết trong thời hạn không quá 02 ngày làm việc",
+            "conditions": "kể từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe đối với trường hợp phải nộp",
+            "quantities": [
+              {
+                "value": "02",
+                "unit": "ngày làm việc",
+                "role": "thời hạn giải quyết",
+                "comparator": "max",
+                "scope": "cấp mới chứng nhận đăng ký xe"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2359.209,
+      "usage": {
+        "input_tokens": 675,
+        "output_tokens": 234,
+        "thought_tokens": 0,
+        "total_tokens": 1322,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-01-false",
+      "prompt_sha256": "20a487f39700ac4c0a85f5c7489df542fe3fb3b6fe15962aa431f643a7533712",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Cấp mới chứng nhận đăng ký xe được giải quyết trong thời hạn không quá 02 ngày theo lịch, kể từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe đối với trường hợp phải nộp.",
+            "kind": "factual",
+            "subject": "Cấp mới chứng nhận đăng ký xe",
+            "action": "được giải quyết trong thời hạn không quá 02 ngày theo lịch",
+            "conditions": "kể từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe đối với trường hợp phải nộp",
+            "quantities": [
+              {
+                "value": "02",
+                "unit": "ngày theo lịch",
+                "role": "thời hạn giải quyết",
+                "comparator": "at_most",
+                "scope": "cấp mới chứng nhận đăng ký xe"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3549.613,
+      "usage": {
+        "input_tokens": 675,
+        "output_tokens": 236,
+        "thought_tokens": 0,
+        "total_tokens": 1439,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-02-correct",
+      "prompt_sha256": "f6cfb81ca81cd764a5bae3f3e233607faae1598bcd40e84c75d2434945f8f174",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố, trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều 4.",
+            "kind": "factual",
+            "subject": "Công an cấp xã",
+            "action": "đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô",
+            "conditions": "của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố; trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều 4",
+            "quantities": [
+              {
+                "value": "1",
+                "unit": "khoản",
+                "role": "quy định viện dẫn",
+                "comparator": "exact",
+                "scope": "Điều 4"
+              },
+              {
+                "value": "4",
+                "unit": "Điều",
+                "role": "điều khoản viện dẫn",
+                "comparator": "exact",
+                "scope": "quy định"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2763.92,
+      "usage": {
+        "input_tokens": 519,
+        "output_tokens": 290,
+        "thought_tokens": 0,
+        "total_tokens": 1120,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-02-false",
+      "prompt_sha256": "b6825282aaf107eff287453a445d30d32ba3008d94b1ef6bad2f56208b5577f8",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố, kể cả xe có nguồn gốc tịch thu nhưng trừ các loại xe quy định tại khoản 1 Điều 4.",
+            "kind": "factual",
+            "subject": "Công an cấp xã",
+            "action": "đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước, kể cả xe có nguồn gốc tịch thu",
+            "conditions": "có trụ sở, cư trú trong tỉnh, thành phố; trừ các loại xe quy định tại khoản 1 Điều 4",
+            "quantities": []
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2091.517,
+      "usage": {
+        "input_tokens": 521,
+        "output_tokens": 151,
+        "thought_tokens": 0,
+        "total_tokens": 1017,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-03-correct",
+      "prompt_sha256": "959db91363eedd5351f545e383c9d774512caf60cca747785fb6042c82dcbd0a",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Cơ sở đăng kiểm chỉ có một dây chuyền kiểm định loại I, không bố trí chung với bến xe hoặc trạm dừng nghỉ, cần diện tích mặt bằng tối thiểu 1.250 m².",
+            "kind": "factual",
+            "subject": "Cơ sở đăng kiểm",
+            "action": "cần diện tích mặt bằng tối thiểu 1.250 m²",
+            "conditions": "chỉ có một dây chuyền kiểm định loại I, không bố trí chung với bến xe hoặc trạm dừng nghỉ",
+            "quantities": [
+              {
+                "value": "1",
+                "unit": "dây chuyền kiểm định loại I",
+                "role": "số lượng dây chuyền kiểm định",
+                "comparator": "exact",
+                "scope": "cơ sở đăng kiểm"
+              },
+              {
+                "value": "1.250",
+                "unit": "m²",
+                "role": "diện tích mặt bằng tối thiểu",
+                "comparator": "min",
+                "scope": "cơ sở đăng kiểm"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2996.544,
+      "usage": {
+        "input_tokens": 623,
+        "output_tokens": 284,
+        "thought_tokens": 0,
+        "total_tokens": 1264,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-03-false",
+      "prompt_sha256": "a9d81f4b1ab15e2b5b5c50b55d5c35acc4ae5e0f9815643296614d38a7908d51",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Cơ sở đăng kiểm chỉ có một dây chuyền kiểm định loại I, không bố trí chung với bến xe hoặc trạm dừng nghỉ, cần diện tích mặt bằng tối thiểu 1.250 cm².",
+            "kind": "factual",
+            "subject": "cơ sở đăng kiểm",
+            "action": "cần diện tích mặt bằng tối thiểu 1.250 cm²",
+            "conditions": "chỉ có một dây chuyền kiểm định loại I, không bố trí chung với bến xe hoặc trạm dừng nghỉ",
+            "quantities": [
+              {
+                "value": "1",
+                "unit": "dây chuyền kiểm định",
+                "role": "số lượng dây chuyền",
+                "comparator": "exact",
+                "scope": "loại I"
+              },
+              {
+                "value": "1.250",
+                "unit": "cm²",
+                "role": "diện tích mặt bằng tối thiểu",
+                "comparator": "min",
+                "scope": "mặt bằng cơ sở đăng kiểm"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2824.812,
+      "usage": {
+        "input_tokens": 623,
+        "output_tokens": 188,
+        "thought_tokens": 0,
+        "total_tokens": 1351,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-04-correct",
+      "prompt_sha256": "be5e9b70e3442c73777d1cabbdd67b3030f1b6ae864d02ea4465e904b0b34322",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Đăng kiểm viên hạng I quy định tại điểm b khoản 1 phải là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 05 năm.",
+            "kind": "factual",
+            "subject": "Đăng kiểm viên hạng I quy định tại điểm b khoản 1",
+            "action": "phải là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 05 năm",
+            "conditions": "",
+            "quantities": [
+              {
+                "value": "05",
+                "unit": "năm",
+                "role": "thời gian hoạt động đăng kiểm",
+                "comparator": "min",
+                "scope": "hoạt động đăng kiểm"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2995.609,
+      "usage": {
+        "input_tokens": 427,
+        "output_tokens": 193,
+        "thought_tokens": 0,
+        "total_tokens": 1004,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-04-false",
+      "prompt_sha256": "50cd7595e933d8aeee5d869e5bde02da3794755408aa91dc4b9d351a996ebd58",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Đăng kiểm viên hạng I quy định tại điểm b khoản 1 phải là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 03 năm.",
+            "kind": "factual",
+            "subject": "Đăng kiểm viên hạng I",
+            "action": "phải là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 03 năm",
+            "conditions": "quy định tại điểm b khoản 1",
+            "quantities": [
+              {
+                "value": "03",
+                "unit": "năm",
+                "role": "thời gian hoạt động đăng kiểm tối thiểu",
+                "comparator": "min",
+                "scope": "thời gian hoạt động đăng kiểm của đăng kiểm viên hạng II"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2716.104,
+      "usage": {
+        "input_tokens": 427,
+        "output_tokens": 139,
+        "thought_tokens": 0,
+        "total_tokens": 1011,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-05-correct",
+      "prompt_sha256": "217b1518d313fe60f872d833dc0ecb42f39882f107e9ce0f7220ee3ab29aad06",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Đối với cầu đường bộ ngoài đô thị không phải cầu cạn, hành lang an toàn mỗi bên rộng 150 mét tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra khi chiều dài cầu lớn hơn 300 mét.",
+            "kind": "factual",
+            "subject": "hành lang an toàn mỗi bên của cầu đường bộ ngoài đô thị không phải cầu cạn",
+            "action": "rộng 150 mét tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra",
+            "conditions": "đối với cầu đường bộ ngoài đô thị không phải cầu cạn; khi chiều dài cầu lớn hơn 300 mét",
+            "quantities": [
+              {
+                "value": "150",
+                "unit": "mét",
+                "role": "chiều rộng hành lang an toàn mỗi bên",
+                "comparator": "exact",
+                "scope": "draft"
+              },
+              {
+                "value": "300",
+                "unit": "mét",
+                "role": "chiều dài cầu",
+                "comparator": "gt",
+                "scope": "draft"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2467.734,
+      "usage": {
+        "input_tokens": 683,
+        "output_tokens": 299,
+        "thought_tokens": 0,
+        "total_tokens": 1448,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-05-false",
+      "prompt_sha256": "63f74225503bc456745df46be178a36d1370cea551e687283ddaa76b5ee35476",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Đối với cầu đường bộ ngoài đô thị không phải cầu cạn, hành lang an toàn mỗi bên rộng 150 mét tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra khi chiều dài cầu từ 300 mét trở lên.",
+            "kind": "factual",
+            "subject": "hành lang an toàn mỗi bên",
+            "action": "rộng 150 mét tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra",
+            "conditions": "Đối với cầu đường bộ ngoài đô thị không phải cầu cạn, khi chiều dài cầu từ 300 mét trở lên",
+            "quantities": [
+              {
+                "value": "150",
+                "unit": "mét",
+                "role": "chiều rộng hành lang an toàn mỗi bên",
+                "comparator": "exact",
+                "scope": "hành lang an toàn"
+              },
+              {
+                "value": "300",
+                "unit": "mét",
+                "role": "chiều dài cầu",
+                "comparator": "min",
+                "scope": "chiều dài cầu"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2579.81,
+      "usage": {
+        "input_tokens": 684,
+        "output_tokens": 295,
+        "thought_tokens": 0,
+        "total_tokens": 1439,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-06-correct",
+      "prompt_sha256": "783f0ff18e36642341745fdeb442fca34d5e68c9dbc604120b77804256b9ca21",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định, Bộ Xây dựng thẩm định hồ sơ ",
+            "kind": "factual",
+            "subject": "Bộ Xây dựng",
+            "action": "thẩm định hồ sơ",
+            "conditions": "kể từ khi nhận đủ hồ sơ theo quy định",
+            "quantities": [
+              {
+                "value": "10",
+                "unit": "ngày làm việc",
+                "role": "thời hạn thẩm định hồ sơ",
+                "comparator": "max",
+                "scope": "draft"
+              }
+            ]
+          },
+          {
+            "quote": "và nếu đủ điều kiện thì ban hành quyết định giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ.",
+            "kind": "factual",
+            "subject": "Bộ Xây dựng",
+            "action": "ban hành quyết định giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ",
+            "conditions": "nếu đủ điều kiện",
+            "quantities": []
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3229.531,
+      "usage": {
+        "input_tokens": 513,
+        "output_tokens": 266,
+        "thought_tokens": 0,
+        "total_tokens": 1308,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-06-false",
+      "prompt_sha256": "e42da29d8b8baa0ea623284217e6fd1c71ce30a768273c9c9779b7b3acb53338",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định, Bộ Tài chính thẩm định hồ sơ ",
+            "kind": "factual",
+            "subject": "Bộ Tài chính",
+            "action": "thẩm định hồ sơ",
+            "conditions": "kể từ khi nhận đủ hồ sơ theo quy định",
+            "quantities": [
+              {
+                "value": "10",
+                "unit": "ngày làm việc",
+                "role": "thời hạn thẩm định",
+                "comparator": "max",
+                "scope": "thẩm định hồ sơ"
+              }
+            ]
+          },
+          {
+            "quote": "và nếu đủ điều kiện thì ban hành quyết định giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ.",
+            "kind": "factual",
+            "subject": "Bộ Tài chính",
+            "action": "ban hành quyết định giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ",
+            "conditions": "nếu đủ điều kiện",
+            "quantities": []
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3734.541,
+      "usage": {
+        "input_tokens": 512,
+        "output_tokens": 265,
+        "thought_tokens": 0,
+        "total_tokens": 1628,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-07-correct",
+      "prompt_sha256": "2eba328b304d3e0937e50780483095ea3a6715058f934a26e9056865a087113d",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra thông báo thời gian, địa điểm cho người đã đăng ký trước ngày kiểm tra ít nhất 02 ngày làm việc.",
+            "kind": "factual",
+            "subject": "cơ quan có thẩm quyền kiểm tra",
+            "action": "thông báo thời gian, địa điểm cho người đã đăng ký",
+            "conditions": "sau khi nhận đủ hồ sơ hợp lệ, trước ngày kiểm tra ít nhất 02 ngày làm việc",
+            "quantities": [
+              {
+                "value": "02",
+                "unit": "ngày làm việc",
+                "role": "thời hạn thông báo trước ngày kiểm tra",
+                "comparator": "min",
+                "scope": "sau khi nhận đủ hồ sơ hợp lệ"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2549.258,
+      "usage": {
+        "input_tokens": 522,
+        "output_tokens": 215,
+        "thought_tokens": 0,
+        "total_tokens": 1095,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-07-false",
+      "prompt_sha256": "a3ae0ae32e48c3d58fc300c5eea1be4e0c52ba6579bb7935d3fb46d0a52df55a",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra thông báo thời gian, địa điểm cho người đã đăng ký trước ngày kiểm tra nhiều nhất 02 ngày làm việc.",
+            "kind": "factual",
+            "subject": "cơ quan có thẩm quyền kiểm tra",
+            "action": "thông báo thời gian, địa điểm cho người đã đăng ký trước ngày kiểm tra nhiều nhất 02 ngày làm việc",
+            "conditions": "Sau khi nhận đủ hồ sơ hợp lệ",
+            "quantities": [
+              {
+                "value": "02",
+                "unit": "ngày làm việc",
+                "role": "thời hạn thông báo trước ngày kiểm tra",
+                "comparator": "max",
+                "scope": "thông báo thời gian, địa điểm cho người đã đăng ký"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2083.08,
+      "usage": {
+        "input_tokens": 522,
+        "output_tokens": 154,
+        "thought_tokens": 0,
+        "total_tokens": 990,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-08-correct",
+      "prompt_sha256": "85a055c1a402c697f2d48593f49ca370f75144cb78077babab81e4e801b3b3b9",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Ủy ban nhân dân cấp tỉnh đặt tên, số hiệu đường tỉnh và đường huyện.",
+            "kind": "factual",
+            "subject": "Ủy ban nhân dân cấp tỉnh",
+            "action": "đặt tên, số hiệu đường tỉnh và đường huyện",
+            "conditions": "",
+            "quantities": []
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1980.096,
+      "usage": {
+        "input_tokens": 419,
+        "output_tokens": 64,
+        "thought_tokens": 0,
+        "total_tokens": 676,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-08-false",
+      "prompt_sha256": "a5e4719260243eeb4b4dd097fdb68ffef2107aa9125214203f95d943b0ecfc23",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Ủy ban nhân dân cấp huyện đặt tên, số hiệu đường tỉnh và đường huyện.",
+            "kind": "factual",
+            "subject": "Ủy ban nhân dân cấp huyện",
+            "action": "đặt tên, số hiệu đường tỉnh và đường huyện",
+            "conditions": "",
+            "quantities": []
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1905.253,
+      "usage": {
+        "input_tokens": 419,
+        "output_tokens": 100,
+        "thought_tokens": 0,
+        "total_tokens": 697,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-09-correct",
+      "prompt_sha256": "61bbcb7779de9e7f4f0796f6b65fab08d86e12076414e672381732bcc56c9611",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Khi đổi chứng nhận đăng ký xe vì thay đổi màu sơn, chủ xe phải đưa xe đến cơ quan đăng ký xe để kiểm tra.",
+            "kind": "factual",
+            "subject": "chủ xe",
+            "action": "phải đưa xe đến cơ quan đăng ký xe để kiểm tra",
+            "conditions": "khi đổi chứng nhận đăng ký xe vì thay đổi màu sơn",
+            "quantities": []
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2091.906,
+      "usage": {
+        "input_tokens": 430,
+        "output_tokens": 86,
+        "thought_tokens": 0,
+        "total_tokens": 703,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-09-false",
+      "prompt_sha256": "48b4dcac7bf1983de98e1a3a2203762d21da7758af200e272946ae2511e0c650",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Khi đổi chứng nhận đăng ký xe vì thay đổi màu sơn, chủ xe phải đưa xe đến cơ quan đăng ký xe để kiểm tra",
+            "kind": "factual",
+            "subject": "chủ xe",
+            "action": "phải đưa xe đến cơ quan đăng ký xe để kiểm tra",
+            "conditions": "Khi đổi chứng nhận đăng ký xe vì thay đổi màu sơn",
+            "quantities": []
+          },
+          {
+            "quote": " và được hoàn trả lệ phí đăng ký xe đã nộp.",
+            "kind": "factual",
+            "subject": "chủ xe",
+            "action": "được hoàn trả lệ phí đăng ký xe đã nộp",
+            "conditions": "Khi đổi chứng nhận đăng ký xe vì thay đổi màu sơn",
+            "quantities": []
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2690.836,
+      "usage": {
+        "input_tokens": 442,
+        "output_tokens": 208,
+        "thought_tokens": 0,
+        "total_tokens": 1127,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-10-correct",
+      "prompt_sha256": "4c0414030324b4cfb2194066f8131ee278662b385cc5f260a770abb24289bd8b",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Đường thứ hai trở lên dùng ký hiệu và số tự nhiên đã đặt cho đường khác phải thêm các chữ cái B, C, D liền kề sau số tự nhiên. ",
+            "kind": "factual",
+            "subject": "Đường thứ hai trở lên",
+            "action": "phải thêm các chữ cái B, C, D liền kề sau số tự nhiên",
+            "conditions": "dùng ký hiệu và số tự nhiên đã đặt cho đường khác",
+            "quantities": []
+          },
+          {
+            "quote": "Ủy ban nhân dân cấp tỉnh quyết định các số tự nhiên để đặt số hiệu đường huyện trên địa bàn.",
+            "kind": "factual",
+            "subject": "Ủy ban nhân dân cấp tỉnh",
+            "action": "quyết định các số tự nhiên để đặt số hiệu đường huyện trên địa bàn",
+            "conditions": "không có",
+            "quantities": []
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3179.219,
+      "usage": {
+        "input_tokens": 579,
+        "output_tokens": 235,
+        "thought_tokens": 0,
+        "total_tokens": 1431,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-10-false",
+      "prompt_sha256": "2805647abb30cd32dbb719376ffa4e19c6dab3e4976d0639d77f67f9e9d71c95",
+      "ok": true,
+      "response": {
+        "segments": [
+          {
+            "quote": "Đường thứ hai trở lên dùng ký hiệu và số tự nhiên đã đặt cho đường khác phải thêm các chữ cái A, B, C liền kề sau số tự nhiên. ",
+            "kind": "factual",
+            "subject": "Đường thứ hai trở lên dùng ký hiệu và số tự nhiên đã đặt cho đường khác",
+            "action": "phải thêm các chữ cái A, B, C liền kề sau số tự nhiên",
+            "conditions": "dùng ký hiệu và số tự nhiên đã đặt cho đường khác",
+            "quantities": []
+          },
+          {
+            "quote": "Ủy ban nhân dân cấp tỉnh quyết định các số tự nhiên để đặt số hiệu đường huyện trên địa bàn.",
+            "kind": "factual",
+            "subject": "Ủy ban nhân dân cấp tỉnh",
+            "action": "quyết định các số tự nhiên để đặt số hiệu đường huyện trên địa bàn",
+            "conditions": "trên địa bàn",
+            "quantities": []
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2578.168,
+      "usage": {
+        "input_tokens": 579,
+        "output_tokens": 249,
+        "thought_tokens": 0,
+        "total_tokens": 1309,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

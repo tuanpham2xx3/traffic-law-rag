@@ -1,0 +1,62 @@
+{
+  "id": "s500_0090::historical-rejudge::0",
+  "packet_sha256": "8888bc78f076db711bf636cc74fe4d9f8aa61bb8dcd466e31c22718b1dea6a7e",
+  "fact_revision_sha256": "cbbd0a3919ac40ee844d363873aa74105f39d1dff91f454bbd4dc7a58d457743",
+  "reviewer": "9router/ag/claude-sonnet-4-6",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v5\\raw\\api-446-2131bc53804557a5.request.json": "f412ada218018b9b3842c2cf4457d46bca10c455a9115303ffc9e4de161e1bbc",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v5\\raw\\api-446-2131bc53804557a5.json": "7fb0892ec7352b5387ec1f1abf622d827ce94663fcf5f29a118b3d565c5c3322",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v5\\raw\\api-446-2131bc53804557a5.wire.json": "c4fa54e616d37f7becce296fc15fbd1e8ce9632c73bbb4e186b0f586e6e0c09b"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 2955,
+    "completion_tokens": 293,
+    "total_tokens": 3248
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0090::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage discusses intelligent traffic management systems (hệ thống quản lý giao thông thông minh) and their functions for data integration, transport support, and electronic payment. It contains no mention of financial sources (nguồn tài chính), budget law (pháp luật về ngân sách nhà nước), investment law, public investment law, public-private partnership law, or public asset management law. The required fact about legal frameworks governing financial sources for road infrastructure investment, management, operation, and maintenance is entirely unsupported by this passage.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage does not address nguồn tài chính or any of the legal frameworks (ngân sách nhà nước, đầu tư, đầu tư công, đối tác công tư, quản lý sử dụng tài sản công) mentioned in the required fact. It only describes intelligent traffic management system functions."
+          }
+        ]
+      }
+    ]
+  },
+  "verdict": {
+    "id": "s500_0090::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "The candidate passage discusses intelligent traffic management systems (hệ thống quản lý giao thông thông minh) and their functions for data integration, transport support, and electronic payment. It contains no mention of financial sources (nguồn tài chính), budget law (pháp luật về ngân sách nhà nước), investment law, public investment law, public-private partnership law, or public asset management law. The required fact about legal frameworks governing financial sources for road infrastructure investment, management, operation, and maintenance is entirely unsupported by this passage.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "The candidate passage does not address nguồn tài chính or any of the legal frameworks (ngân sách nhà nước, đầu tư, đầu tư công, đối tác công tư, quản lý sử dụng tài sản công) mentioned in the required fact. It only describes intelligent traffic management system functions."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  },
+  "actual_model": "claude-sonnet-4-6"
+}

@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0322",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the deadline for registration units to review and send a report on vehicles past their service life. The positive_visible text clearly states 'Trước ngày 15 tháng 01 hằng năm', matching the fact.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ sở đăng kiểm",
+            "quote": "Trước ngày 15 tháng 01 hằng năm, rà soát và gửi báo cáo (bản giấy hoặc dữ liệu điện tử) danh sách xe hết niên hạn sử dụng của năm liền kề trước đó theo mẫu quy định tại Phụ lục XI kèm theo Nghị định này"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0342",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what the Department of Transport bases its inspection and evaluation of motor vehicle registration facility operating conditions on, and what certification result it uses if available. Both facts are fully supported by the positive_visible text with accurate quotes.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Sở Giao thông vận tải",
+            "quote": "3. Thực hiện kiểm tra, đánh giá các điều kiện hoạt động đối với cơ sở đăng kiểm:"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 3586,
+    "completion_tokens": 523,
+    "total_tokens": 4109
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 4.01
+}

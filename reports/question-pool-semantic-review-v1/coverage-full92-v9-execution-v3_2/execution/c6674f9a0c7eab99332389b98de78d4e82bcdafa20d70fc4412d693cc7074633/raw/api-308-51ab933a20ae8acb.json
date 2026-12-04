@@ -1,0 +1,276 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 10793,
+    "completion_tokens": 3584,
+    "total_tokens": 14377,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6375
+    }
+  },
+  "response": {
+    "id": "job_3cd411e8f29e39a9",
+    "source_hash": "cc33f695c62b35242450c523f187e31d30a8b16c33622fc0366f210e28b12cb1",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ và người liên quan đến vụ tai nạn giao thông đường bộ có trách nhiệm dừng ngay phương tiện, cảnh báo nguy hiểm, giữ nguyên hiện trường, trợ giúp người bị nạn và báo tin cho cơ quan Công an, cơ sở khám bệnh, chữa bệnh hoặc Ủy ban nhân dân nơi gần nhất.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan đến vụ tai nạn giao thông đường bộ",
+        "vehicle": "Phương tiện tham gia giao thông đường bộ gây tai nạn",
+        "action": "Dừng ngay phương tiện, cảnh báo nguy hiểm, giữ nguyên hiện trường, trợ giúp người bị nạn và báo tin cho cơ quan Công an, cơ sở khám bệnh, chữa bệnh hoặc Ủy ban nhân dân nơi gần nhất",
+        "conditions": [
+          "Gây ra tai nạn giao thông đường bộ hoặc là người liên quan đến vụ tai nạn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Trách nhiệm dừng xe, cảnh báo, giữ hiện trường, cứu giúp và báo tin khi xảy ra tai nạn giao thông"
+      },
+      {
+        "id": "p2",
+        "fact": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ và người liên quan đến vụ tai nạn giao thông đường bộ có trách nhiệm ở lại hiện trường cho đến khi người của cơ quan Công an đến, trừ trường hợp phải đi cấp cứu, đưa người bị nạn đi cấp cứu hoặc xét thấy bị đe dọa đến tính mạng, sức khỏe nhưng phải đến trình báo ngay cơ quan Công an hoặc Ủy ban nhân dân nơi gần nhất.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan đến vụ tai nạn giao thông đường bộ",
+        "vehicle": null,
+        "action": "Ở lại hiện trường vụ tai nạn giao thông đường bộ cho đến khi người của cơ quan Công an đến",
+        "conditions": [
+          "Gây ra tai nạn giao thông đường bộ hoặc là người liên quan đến vụ tai nạn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [
+          "Trường hợp phải đi cấp cứu, đưa người bị nạn đi cấp cứu hoặc xét thấy bị đe dọa đến tính mạng, sức khỏe nhưng phải đến trình báo ngay cơ quan Công an, Ủy ban nhân dân nơi gần nhất"
+        ],
+        "topic": "Trách nhiệm ở lại hiện trường vụ tai nạn giao thông đường bộ"
+      },
+      {
+        "id": "p3",
+        "fact": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ và người liên quan đến vụ tai nạn giao thông đường bộ có trách nhiệm cung cấp thông tin xác định danh tính về bản thân, người liên quan đến vụ tai nạn giao thông đường bộ và thông tin liên quan của vụ tai nạn giao thông đường bộ cho cơ quan có thẩm quyền.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan đến vụ tai nạn giao thông đường bộ",
+        "vehicle": null,
+        "action": "Cung cấp thông tin xác định danh tính về bản thân, người liên quan đến vụ tai nạn giao thông đường bộ và thông tin liên quan của vụ tai nạn giao thông đường bộ cho cơ quan có thẩm quyền",
+        "conditions": [
+          "Gây ra tai nạn giao thông đường bộ hoặc là người liên quan đến vụ tai nạn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Trách nhiệm cung cấp thông tin danh tính và thông tin vụ tai nạn giao thông"
+      },
+      {
+        "id": "p4",
+        "fact": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ có trách nhiệm giúp đỡ, cứu chữa kịp thời người bị nạn.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ",
+        "vehicle": null,
+        "action": "Giúp đỡ, cứu chữa kịp thời người bị nạn",
+        "conditions": [
+          "Có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Trách nhiệm giúp đỡ và cứu chữa kịp thời người bị nạn"
+      },
+      {
+        "id": "p5",
+        "fact": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ có trách nhiệm báo tin ngay cho cơ quan Công an, cơ sở khám bệnh, chữa bệnh hoặc Ủy ban nhân dân nơi gần nhất.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ",
+        "vehicle": null,
+        "action": "Báo tin ngay cho cơ quan Công an, cơ sở khám bệnh, chữa bệnh hoặc Ủy ban nhân dân nơi gần nhất",
+        "conditions": [
+          "Có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Trách nhiệm báo tin tai nạn giao thông của người có mặt tại hiện trường"
+      },
+      {
+        "id": "p6",
+        "fact": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ có trách nhiệm tham gia bảo vệ hiện trường.",
+        "source_unit_id": "b6",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ",
+        "vehicle": null,
+        "action": "Tham gia bảo vệ hiện trường",
+        "conditions": [
+          "Có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Trách nhiệm tham gia bảo vệ hiện trường tai nạn giao thông"
+      },
+      {
+        "id": "p7",
+        "fact": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ có trách nhiệm tham gia bảo vệ tài sản của người bị nạn.",
+        "source_unit_id": "b7",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ",
+        "vehicle": null,
+        "action": "Tham gia bảo vệ tài sản của người bị nạn",
+        "conditions": [
+          "Có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Trách nhiệm tham gia bảo vệ tài sản của người bị nạn"
+      },
+      {
+        "id": "p8",
+        "fact": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ có trách nhiệm cung cấp thông tin liên quan về vụ tai nạn theo yêu cầu của cơ quan có thẩm quyền.",
+        "source_unit_id": "b8",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ",
+        "vehicle": null,
+        "action": "Cung cấp thông tin liên quan về vụ tai nạn theo yêu cầu của cơ quan có thẩm quyền",
+        "conditions": [
+          "Có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ",
+          "Có yêu cầu của cơ quan có thẩm quyền"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Trách nhiệm cung cấp thông tin tai nạn giao thông theo yêu cầu"
+      },
+      {
+        "id": "p9",
+        "fact": "Người điều khiển phương tiện gây tai nạn, người liên quan và người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ chỉ được sử dụng phương tiện liên quan đến vụ tai nạn để đưa nạn nhân đi cấp cứu trong trường hợp không có phương tiện nào khác, đồng thời phải xác định vị trí phương tiện, vị trí nạn nhân tại hiện trường và không được làm thay đổi, mất dấu vết liên quan đến vụ tai nạn.",
+        "source_unit_id": "b9",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan và người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ",
+        "vehicle": "Phương tiện liên quan đến vụ tai nạn giao thông đường bộ",
+        "action": "Sử dụng phương tiện liên quan đến vụ tai nạn giao thông đường bộ để đưa nạn nhân đi cấp cứu",
+        "conditions": [
+          "Không có phương tiện nào khác",
+          "Phải xác định vị trí phương tiện, vị trí nạn nhân tại hiện trường",
+          "Không được làm thay đổi, mất dấu vết liên quan đến vụ tai nạn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Điều kiện sử dụng phương tiện liên quan đến tai nạn để đưa nạn nhân đi cấp cứu"
+      },
+      {
+        "id": "p10",
+        "fact": "Trường hợp vụ tai nạn giao thông đường bộ có người chết, người điều khiển phương tiện gây ra tai nạn, người liên quan và người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ phải giữ nguyên hiện trường và che đậy thi thể.",
+        "source_unit_id": "b9",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan và người có mặt tại nơi xảy ra vụ tai nạn giao thông đường bộ",
+        "vehicle": null,
+        "action": "Giữ nguyên hiện trường và che đậy thi thể",
+        "conditions": [
+          "Vụ tai nạn giao thông đường bộ có người chết"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Trách nhiệm giữ nguyên hiện trường và che đậy thi thể khi có người chết"
+      },
+      {
+        "id": "p11",
+        "fact": "Người điều khiển phương tiện tham gia giao thông đường bộ khác khi đi qua nơi xảy ra vụ tai nạn giao thông đường bộ có trách nhiệm chở người bị thương đi cấp cứu, trừ xe ưu tiên và xe chở người được hưởng quyền ưu đãi, miễn trừ ngoại giao.",
+        "source_unit_id": "b10",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Người điều khiển phương tiện tham gia giao thông đường bộ khác khi đi qua nơi xảy ra vụ tai nạn giao thông đường bộ",
+        "vehicle": "Phương tiện tham gia giao thông đường bộ khác",
+        "action": "Chở người bị thương đi cấp cứu",
+        "conditions": [
+          "Đi qua nơi xảy ra vụ tai nạn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [
+          "Xe ưu tiên không bắt buộc thực hiện",
+          "Xe chở người được hưởng quyền ưu đãi, miễn trừ ngoại giao không bắt buộc thực hiện"
+        ],
+        "topic": "Trách nhiệm chở người bị thương đi cấp cứu của người điều khiển phương tiện khác"
+      }
+    ],
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định nghĩa vụ dừng xe, cảnh báo, giữ hiện trường, cứu trợ và báo tin của người gây tai nạn hoặc liên quan."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định nghĩa vụ ở lại hiện trường và các trường hợp ngoại lệ cho phép rời đi của người gây tai nạn hoặc liên quan."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định nghĩa vụ cung cấp thông tin danh tính và thông tin vụ tai nạn cho cơ quan có thẩm quyền."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Quy định trách nhiệm giúp đỡ, cứu chữa người bị nạn của người có mặt tại nơi xảy ra tai nạn."
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Quy định trách nhiệm báo tin ngay cho cơ quan chức năng của người có mặt tại nơi xảy ra tai nạn."
+      },
+      {
+        "source_unit_id": "b6",
+        "status": "extracted",
+        "reason": "Quy định trách nhiệm tham gia bảo vệ hiện trường của người có mặt tại nơi xảy ra tai nạn."
+      },
+      {
+        "source_unit_id": "b7",
+        "status": "extracted",
+        "reason": "Quy định trách nhiệm tham gia bảo vệ tài sản của người bị nạn của người có mặt tại nơi xảy ra tai nạn."
+      },
+      {
+        "source_unit_id": "b8",
+        "status": "extracted",
+        "reason": "Quy định trách nhiệm cung cấp thông tin theo yêu cầu của cơ quan có thẩm quyền của người có mặt tại hiện trường."
+      },
+      {
+        "source_unit_id": "b9",
+        "status": "extracted",
+        "reason": "Quy định điều kiện sử dụng phương tiện liên quan đưa nạn nhân đi cấp cứu và nghĩa vụ giữ nguyên hiện trường, che đậy thi thể khi có người chết."
+      },
+      {
+        "source_unit_id": "b10",
+        "status": "extracted",
+        "reason": "Quy định trách nhiệm chở người bị thương đi cấp cứu của phương tiện khác đi ngang qua và đối tượng được miễn trừ."
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Đã trích xuất đầy đủ toàn bộ 10 đơn vị nội dung từ Điều 80 Luật Trật tự, an toàn giao thông đường bộ 2024; b9 được tách thành 2 đơn vị trả lời độc lập tương ứng với 2 nghĩa vụ và điều kiện áp dụng riêng biệt."
+  },
+  "seconds": 67.24,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

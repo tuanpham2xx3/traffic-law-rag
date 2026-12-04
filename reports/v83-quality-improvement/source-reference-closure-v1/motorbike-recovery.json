@@ -1,0 +1,164 @@
+{
+  "version": "source-reference-closure-shadow-v1",
+  "shadow_only": true,
+  "semantic_support_assessed": false,
+  "seed_ids": [
+    "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+    "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+  ],
+  "include_incoming": true,
+  "nodes": [
+    {
+      "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+      "doc_id": "TT-65-2024-BCA",
+      "official_symbol": "65/2024/TT-BCA",
+      "depth": 0,
+      "source_content_hash": "sha256:89336504847af9dd4a0eae62f2e3bd5b9ed86733674947ffd1b272d5870eacb9|validity:2d2fad149af23ccc",
+      "source_body_sha256": "sha256:d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+      "body_characters": 479,
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+      "doc_id": "TT-65-2024-BCA",
+      "official_symbol": "65/2024/TT-BCA",
+      "depth": 0,
+      "source_content_hash": "sha256:e420db070da15bb5068a0c006758533dcf4d0e989237318cb1a0dd9d57a03add|validity:2d2fad149af23ccc",
+      "source_body_sha256": "sha256:c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+      "body_characters": 1045,
+      "page_start": 3,
+      "page_end": 4
+    },
+    {
+      "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_b::0023",
+      "doc_id": "TT-65-2024-BCA",
+      "official_symbol": "65/2024/TT-BCA",
+      "depth": 1,
+      "source_content_hash": "sha256:8549fced4d045107e3539b821022eaec765371b1c94effbb52fb8ef328c56ba9|validity:2d2fad149af23ccc",
+      "source_body_sha256": "sha256:11b0b9d6466501b9fc196d1e30810c27e1d8cb2cbc8feb3dc15d653d92ad7836",
+      "body_characters": 486,
+      "page_start": 3,
+      "page_end": 3
+    },
+    {
+      "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0028",
+      "doc_id": "TT-65-2024-BCA",
+      "official_symbol": "65/2024/TT-BCA",
+      "depth": 1,
+      "source_content_hash": "sha256:90786fedf877179893023bbd30e0c514ed207a23d7195ce887a3a33eda87608e|validity:2d2fad149af23ccc",
+      "source_body_sha256": "sha256:7d490ae35d860db7e54e4da6274a6e45101d3d8e19f13c290a1a1d4834fd6441",
+      "body_characters": 288,
+      "page_start": 4,
+      "page_end": 4
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0028",
+      "span_start": 256,
+      "span_end": 287,
+      "source_span": "điểm a, điểm b khoản 3 Điều này",
+      "source_body_sha256": "sha256:7d490ae35d860db7e54e4da6274a6e45101d3d8e19f13c290a1a1d4834fd6441",
+      "source_content_hash": "sha256:90786fedf877179893023bbd30e0c514ed207a23d7195ce887a3a33eda87608e|validity:2d2fad149af23ccc",
+      "target_locations": [
+        [
+          "TT-65-2024-BCA",
+          "6",
+          "3",
+          "a"
+        ],
+        [
+          "TT-65-2024-BCA",
+          "6",
+          "3",
+          "b"
+        ]
+      ],
+      "refusal_reason": null,
+      "target_ids": [
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_b::0023"
+      ],
+      "missing_locations": [],
+      "ambiguous_locations": [],
+      "status": "resolved_collection",
+      "discovery": "incoming_bridge"
+    }
+  ],
+  "issues": [],
+  "incoming_scan_refusals": [
+    {
+      "source_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+      "span_start": 336,
+      "span_end": 383,
+      "source_span": "các điểm c, d, đ, e khoản 3 và khoản 4 Điều này",
+      "source_body_sha256": "sha256:eb98abf105adbbcc6ac9a4ba13c5c0822862a13a5918476ef96e279fe099d65e",
+      "source_content_hash": "sha256:74f4441c7fbb673f5a79905fbb2d895ba4b9047dbab72d72abe476787b5e5f3d|validity:2d2fad149af23ccc",
+      "target_locations": [
+        [
+          "TT-65-2024-BCA",
+          "6",
+          "3",
+          "c"
+        ],
+        [
+          "TT-65-2024-BCA",
+          "6",
+          "3",
+          "d"
+        ],
+        [
+          "TT-65-2024-BCA",
+          "6",
+          "3",
+          "dd"
+        ],
+        [
+          "TT-65-2024-BCA",
+          "6",
+          "3",
+          "e"
+        ],
+        [
+          "TT-65-2024-BCA",
+          "6",
+          "4",
+          null
+        ]
+      ],
+      "refusal_reason": null,
+      "target_ids": [
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+      ],
+      "missing_locations": [
+        [
+          "TT-65-2024-BCA",
+          "6",
+          "4",
+          null
+        ]
+      ],
+      "ambiguous_locations": [],
+      "status": "missing"
+    }
+  ],
+  "metrics": {
+    "node_count": 4,
+    "body_characters": 2298,
+    "scan_nodes": 59,
+    "scan_characters": 17679,
+    "edge_status_counts": {
+      "resolved_collection": 1
+    }
+  },
+  "input_hashes": {
+    "corpus": "f32e3c3adb2ae04fbc9654bfcc18ca7d952cde4a0054d99b00e4ab34aed63a9e",
+    "contracts": "1dd52b785b15f03e9f95953b6f00a7cb12fa8386ac522c81698834e91bb2cef9"
+  },
+  "case_id": "gqv2_mh_license_points_restore_motorbike",
+  "not_admitted_to_answer_context": true
+}

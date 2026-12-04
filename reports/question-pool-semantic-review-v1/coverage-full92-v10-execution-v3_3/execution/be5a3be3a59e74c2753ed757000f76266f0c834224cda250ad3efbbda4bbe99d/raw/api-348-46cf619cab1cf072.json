@@ -1,0 +1,278 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 9176,
+    "completion_tokens": 3439,
+    "total_tokens": 12615,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4334
+    }
+  },
+  "response": {
+    "id": "job_356d594bb4f85bec",
+    "source_hash": "d2e00f7e91e8f717c663d7457426b0e63a304eb519e08c275eab9abc4fc7f4e9",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Giấy phép vận tải đường bộ quốc tế được cơ quan có thẩm quyền cấp cho đơn vị kinh doanh vận tải thực hiện hoạt động vận tải đường bộ quốc tế.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "cơ quan có thẩm quyền",
+        "vehicle": null,
+        "action": "cấp giấy phép vận tải đường bộ quốc tế cho đơn vị kinh doanh vận tải",
+        "conditions": [
+          "đơn vị kinh doanh vận tải thực hiện hoạt động vận tải đường bộ quốc tế"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "cấp giấy phép vận tải đường bộ quốc tế"
+      },
+      {
+        "id": "p2",
+        "fact": "Đối với vận tải đường bộ quốc tế giữa Việt Nam và Trung Quốc, giấy phép vận tải đường bộ quốc tế được cơ quan có thẩm quyền cấp cho xe công vụ và phương tiện vận tải thực hiện vận tải đường bộ qua biên giới giữa Việt Nam và Trung Quốc.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "cơ quan có thẩm quyền",
+        "vehicle": "xe công vụ và phương tiện vận tải",
+        "action": "cấp giấy phép vận tải đường bộ quốc tế",
+        "conditions": [
+          "vận tải đường bộ quốc tế giữa Việt Nam và Trung Quốc",
+          "thực hiện vận tải đường bộ qua biên giới giữa Việt Nam và Trung Quốc"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "cấp giấy phép vận tải đường bộ quốc tế giữa Việt Nam và Trung Quốc"
+      },
+      {
+        "id": "p3",
+        "fact": "Giấy phép liên vận cấp cho phương tiện thương mại để thực hiện hoạt động vận tải đường bộ quốc tế được phép đi lại nhiều lần, mỗi lần không quá 30 ngày và có thời hạn 01 năm kể từ ngày cấp, trừ các trường hợp quy định tại điểm b, điểm c và điểm d khoản 2 Điều 29 Nghị định 158/2024/NĐ-CP.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "cơ quan có thẩm quyền",
+        "vehicle": "phương tiện thương mại",
+        "action": "cấp giấy phép liên vận",
+        "conditions": [
+          "phương tiện thương mại thực hiện hoạt động vận tải đường bộ quốc tế"
+        ],
+        "thresholds": [
+          "mỗi lần đi lại không quá 30 ngày",
+          "thời hạn 01 năm kể từ ngày cấp"
+        ],
+        "exceptions": [
+          "các trường hợp quy định tại điểm b, điểm c và điểm d khoản 2 Điều 29 Nghị định 158/2024/NĐ-CP"
+        ],
+        "topic": "thời hạn giấy phép liên vận cho phương tiện thương mại"
+      },
+      {
+        "id": "p4",
+        "fact": "Giấy phép liên vận giữa Việt Nam và Lào cấp cho phương tiện thuộc các doanh nghiệp phục vụ công trình, dự án, hoạt động kinh doanh của doanh nghiệp trên lãnh thổ Lào được đi lại nhiều lần, mỗi lần không quá 30 ngày và có thời hạn 01 năm kể từ ngày cấp.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "cơ quan có thẩm quyền",
+        "vehicle": "phương tiện thuộc các doanh nghiệp",
+        "action": "cấp giấy phép liên vận giữa Việt Nam và Lào",
+        "conditions": [
+          "phương tiện thuộc các doanh nghiệp phục vụ công trình, dự án, hoạt động kinh doanh của doanh nghiệp trên lãnh thổ Lào"
+        ],
+        "thresholds": [
+          "mỗi lần đi lại không quá 30 ngày",
+          "thời hạn 01 năm kể từ ngày cấp"
+        ],
+        "exceptions": [],
+        "topic": "giấy phép liên vận Việt Nam - Lào cho phương tiện phục vụ công trình dự án kinh doanh"
+      },
+      {
+        "id": "p5",
+        "fact": "Giấy phép liên vận cấp cho phương tiện thương mại giữa Việt Nam và Lào đối với xe vận tải hành khách theo hợp đồng và xe vận tải khách du lịch được phép đi lại nhiều lần và được cấp theo thời hạn chuyến đi hoặc thời gian của chuyến du lịch nhưng không vượt quá 30 ngày.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "cơ quan có thẩm quyền",
+        "vehicle": "xe vận tải hành khách theo hợp đồng và xe vận tải khách du lịch",
+        "action": "cấp giấy phép liên vận giữa Việt Nam và Lào",
+        "conditions": [
+          "phương tiện thương mại giữa Việt Nam và Lào",
+          "xe vận tải hành khách theo hợp đồng hoặc xe vận tải khách du lịch"
+        ],
+        "thresholds": [
+          "cấp theo thời hạn chuyến đi hoặc thời gian của chuyến du lịch nhưng không vượt quá 30 ngày"
+        ],
+        "exceptions": [],
+        "topic": "giấy phép liên vận Việt Nam - Lào cho xe khách hợp đồng và du lịch"
+      },
+      {
+        "id": "p6",
+        "fact": "Giấy phép liên vận cấp cho phương tiện thương mại giữa Việt Nam và Campuchia có hai loại: loại 1 cấp cho phương tiện vận tải qua lại nhiều lần, mỗi lần không quá 30 ngày, có thời hạn tối đa là 01 năm; loại 2 cấp cho phương tiện đi lại một lần với thời hạn không quá 30 ngày.",
+        "source_unit_id": "b6",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "cơ quan có thẩm quyền",
+        "vehicle": "phương tiện thương mại",
+        "action": "cấp giấy phép liên vận giữa Việt Nam và Campuchia",
+        "conditions": [
+          "phương tiện thương mại thực hiện vận tải giữa Việt Nam và Campuchia"
+        ],
+        "thresholds": [
+          "loại 1: mỗi lần qua lại không quá 30 ngày, thời hạn tối đa 01 năm",
+          "loại 2: đi lại một lần với thời hạn không quá 30 ngày"
+        ],
+        "exceptions": [],
+        "topic": "phân loại và thời hạn giấy phép liên vận thương mại Việt Nam - Campuchia"
+      },
+      {
+        "id": "p7",
+        "fact": "Giấy phép liên vận cấp cho phương tiện phi thương mại giữa Việt Nam và Lào hoặc Việt Nam - Lào - Campuchia được phép đi lại nhiều lần và có thời hạn không quá 30 ngày.",
+        "source_unit_id": "b7",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "cơ quan có thẩm quyền",
+        "vehicle": "phương tiện phi thương mại",
+        "action": "cấp giấy phép liên vận giữa Việt Nam và Lào hoặc Việt Nam - Lào - Campuchia",
+        "conditions": [
+          "phương tiện phi thương mại hoạt động tuyến Việt Nam - Lào hoặc Việt Nam - Lào - Campuchia"
+        ],
+        "thresholds": [
+          "thời hạn không quá 30 ngày"
+        ],
+        "exceptions": [],
+        "topic": "thời hạn giấy phép liên vận phi thương mại Việt Nam - Lào hoặc Việt Nam - Lào - Campuchia"
+      },
+      {
+        "id": "p8",
+        "fact": "Giấy phép liên vận cấp cho phương tiện đi công vụ, phương tiện của các cơ quan ngoại giao, tổ chức quốc tế giữa Việt Nam và Lào được phép đi lại nhiều lần và có thể cấp theo thời gian của chuyến đi nhưng không vượt quá 01 năm.",
+        "source_unit_id": "b8",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "cơ quan có thẩm quyền",
+        "vehicle": "phương tiện đi công vụ, phương tiện của các cơ quan ngoại giao, tổ chức quốc tế",
+        "action": "cấp giấy phép liên vận giữa Việt Nam và Lào",
+        "conditions": [
+          "phương tiện đi công vụ, cơ quan ngoại giao, tổ chức quốc tế giữa Việt Nam và Lào"
+        ],
+        "thresholds": [
+          "cấp theo thời gian của chuyến đi nhưng không vượt quá 01 năm"
+        ],
+        "exceptions": [],
+        "topic": "thời hạn giấy phép liên vận phương tiện công vụ ngoại giao Việt Nam - Lào"
+      },
+      {
+        "id": "p9",
+        "fact": "Giấy phép liên vận cấp cho phương tiện phi thương mại giữa Việt Nam và Campuchia (trừ xe cứu hỏa, xe cứu thương được miễn giấy phép theo quy định tại Hiệp định Vận tải đường bộ Việt Nam - Campuchia) có hai loại: loại 1 cấp cho phương tiện vận tải qua lại nhiều lần, mỗi lần không quá 30 ngày, có thời hạn tối đa là 01 năm; loại 2 cấp cho phương tiện đi lại một lần với thời hạn không quá 30 ngày.",
+        "source_unit_id": "b9",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "cơ quan có thẩm quyền",
+        "vehicle": "phương tiện phi thương mại",
+        "action": "cấp giấy phép liên vận giữa Việt Nam và Campuchia",
+        "conditions": [
+          "phương tiện phi thương mại giữa Việt Nam và Campuchia"
+        ],
+        "thresholds": [
+          "loại 1: mỗi lần qua lại không quá 30 ngày, thời hạn tối đa 01 năm",
+          "loại 2: đi lại một lần với thời hạn không quá 30 ngày"
+        ],
+        "exceptions": [
+          "xe cứu hỏa, xe cứu thương được miễn giấy phép theo quy định tại Hiệp định Vận tải đường bộ Việt Nam - Campuchia"
+        ],
+        "topic": "phân loại và thời hạn giấy phép liên vận phi thương mại Việt Nam - Campuchia"
+      },
+      {
+        "id": "p10",
+        "fact": "Thời hạn của giấy phép liên vận cấp cho phương tiện không được vượt quá niên hạn sử dụng của phương tiện.",
+        "source_unit_id": "b10",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "giấy phép liên vận cấp cho phương tiện",
+        "vehicle": "phương tiện vận tải",
+        "action": "giới hạn thời hạn cấp không vượt quá niên hạn sử dụng của phương tiện",
+        "conditions": [
+          "cấp giấy phép liên vận cho phương tiện"
+        ],
+        "thresholds": [
+          "không được vượt quá niên hạn sử dụng của phương tiện"
+        ],
+        "exceptions": [],
+        "topic": "giới hạn thời hạn giấy phép liên vận theo niên hạn sử dụng của phương tiện"
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Đã trích xuất đầy đủ tất cả các quy tắc định chuẩn từ b2 đến b10 thuộc Điều 29 Nghị định 158/2024/NĐ-CP; tiêu đề b1 và phần tiêu đề Mục 2 kèm trong b10 được ghi nhận đúng chức năng.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "heading_locator",
+        "reason": "Tiêu đề Điều 29 không chứa quy phạm độc lập."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Trích xuất quy định về cấp giấy phép vận tải đường bộ quốc tế chung và tuyến Việt Nam - Trung Quốc."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Trích xuất quy định thời hạn và điều kiện cấp giấy phép liên vận cho phương tiện thương mại."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Trích xuất quy định về giấy phép liên vận Việt Nam - Lào cho phương tiện phục vụ công trình, dự án, kinh doanh."
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Trích xuất quy định về giấy phép liên vận Việt Nam - Lào cho xe vận tải khách hợp đồng và du lịch."
+      },
+      {
+        "source_unit_id": "b6",
+        "status": "extracted",
+        "reason": "Trích xuất quy định phân loại và thời hạn giấy phép liên vận thương mại Việt Nam - Campuchia."
+      },
+      {
+        "source_unit_id": "b7",
+        "status": "extracted",
+        "reason": "Trích xuất quy định về giấy phép liên vận phi thương mại Việt Nam - Lào hoặc Việt Nam - Lào - Campuchia."
+      },
+      {
+        "source_unit_id": "b8",
+        "status": "extracted",
+        "reason": "Trích xuất quy định về giấy phép liên vận phương tiện công vụ, ngoại giao Việt Nam - Lào."
+      },
+      {
+        "source_unit_id": "b9",
+        "status": "extracted",
+        "reason": "Trích xuất quy định phân loại, thời hạn và miễn trừ đối với giấy phép liên vận phi thương mại Việt Nam - Campuchia."
+      },
+      {
+        "source_unit_id": "b10",
+        "status": "extracted",
+        "reason": "Trích xuất quy định về thời hạn giấy phép liên vận tối đa theo niên hạn sử dụng phương tiện; tiêu đề Mục 2 đi kèm là tiêu đề phân đoạn."
+      }
+    ]
+  },
+  "seconds": 54.25,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

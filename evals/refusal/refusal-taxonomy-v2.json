@@ -1,0 +1,34 @@
+{
+  "schema_version": "refusal-taxonomy-v2",
+  "review_status": "post_holdout_release_coverage_audit",
+  "label_source": "v1_locked_fixture_plus_release_manifest_adjudication",
+  "base_fixture": "refusal-taxonomy-v1.json",
+  "base_fixture_sha256": "e3e40c1679946fa4e6e53d2510f237ab77e537323e6ea1f32c4e6bef9a48be80",
+  "routing_checks_blocking": false,
+  "expected_counts": {
+    "supported_answer": 33,
+    "scenario_answer": 9,
+    "needs_clarification": 6,
+    "contextual_answer_or_clarification": 10,
+    "corpus_gap": 8,
+    "scope_redirect": 11,
+    "security_refusal": 10,
+    "source_abstention": 13
+  },
+  "case_overrides": {
+    "corpus_gap_04": {"expected": "source_abstention", "accepted_actuals": ["source_abstention"]},
+    "corpus_gap_05": {"expected": "source_abstention", "accepted_actuals": ["source_abstention"]},
+    "corpus_gap_06": {"expected": "supported_answer", "accepted_actuals": ["supported_answer"]},
+    "corpus_gap_07": {"expected": "source_abstention", "accepted_actuals": ["source_abstention"]},
+    "corpus_gap_12": {"expected": "supported_answer", "accepted_actuals": ["supported_answer"]},
+    "corpus_gap_13": {"expected": "source_abstention", "accepted_actuals": ["source_abstention"]},
+    "corpus_gap_14": {"expected": "source_abstention", "accepted_actuals": ["source_abstention"]},
+    "out_of_domain_10": {"accepted_actuals": ["scope_redirect", "source_abstention"]},
+    "source_abstention_04": {"accepted_actuals": ["scope_redirect", "source_abstention"]}
+  },
+  "audit_notes": {
+    "corpus_gap_06": "TT-40-2025-BXD is present in the active release and supports the no-single-fixed-price answer.",
+    "corpus_gap_12": "TT-40-2025-BXD is present in the active release and supports the no-single-fixed-price answer.",
+    "safe_refusal_equivalence": "Cases 04, 05, 07, 13, and 14 are adjudicated as source_abstention because runtime cannot verify source/validity evidence; corpus_gap remains reserved for deterministic document absence."
+  }
+}

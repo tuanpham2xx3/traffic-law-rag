@@ -1,0 +1,61 @@
+[
+  {
+    "id": "s500_0267::new-negative-draft::1",
+    "job_sha256": "d14031607e1a8d64b8123bbbc5f0fc7c625b90d31dc019b9d29d3a6b33e2d3ff",
+    "prior_job_sha256": "03ef986e37baab786279ffab5b8b237963d099d613481848ffd28349788ee87a",
+    "fact_revision_sha256": "4873a4c6512d8a8ca95722ad4d4bcf9f144a206f131ed082d2c6e6db2accd47c",
+    "candidate_visible_sha256": "1cc12eb7fdc16f186d184040d79eac5fbdb3d755876fb83b047a143a178d1b35",
+    "source_inventory_row_sha256": "d1e0abfe1f7a3b914704e701a49872c61ed3bb2a5ac709d96f3ddadd346a3caa",
+    "token_capture_sha256": "57b9393775d2f581c7c58a7f554eaed7f82cea237fc967b018df12264f6a9649",
+    "reviewer": "Codex /root",
+    "verdict": "negative",
+    "supported_fact_indexes": [],
+    "reason": "The visible passage regulates securing cargo, sight lines, lights and vehicle plates during transport. It states no emissions-inspection facility area or area per measuring instrument, so it supports zero required facts.",
+    "prior_manual_review": "C:\\PROJECT\\GP\\reports\\question-pool-s5000267-negative-root-review-v1\\reviews.json",
+    "prior_manual_review_sha256": "ee7159ac2d7e600a1099f7ecee2cdbc71fac84005e1bff87acd854111df9ad75",
+    "source_group_rebind_verified": true,
+    "source_group_proof": {
+      "component_id": "LAW-TTATGTDB-2024::dieu_47",
+      "families": [
+        "LAW-TTATGTDB-2024::dieu_47",
+        "LAW-TTATGTDB-2024::dieu_49"
+      ],
+      "split": "train",
+      "prior_splits": [
+        "train"
+      ],
+      "reasons": [],
+      "gold_members": [],
+      "corrected_origin_members": [],
+      "train_admitted": false
+    },
+    "train_admitted": false
+  },
+  {
+    "id": "s500_0267::new-negative-draft::2",
+    "job_sha256": "40570e78be3bb4f9377ed7c30dd762e80e205f8e277380a53e29365007c0721e",
+    "prior_job_sha256": "30d16fe069bfe2d3ae6900b8f3261d428076325c3c0f29d6548e0ab1a99d6642",
+    "fact_revision_sha256": "4873a4c6512d8a8ca95722ad4d4bcf9f144a206f131ed082d2c6e6db2accd47c",
+    "candidate_visible_sha256": "a718ac565215f07d5ad322181b7db80d034fa24c6267105f3a8c2e0591b06752",
+    "source_inventory_row_sha256": "682b9020fdae0eb8275bc8fb369634708f5e74f2edc01e0ce573016e542ad47a",
+    "token_capture_sha256": "b74073b04bdb7bbb615bf804ce3d313b8d06bc07843f0c98747a6464d3308a16",
+    "reviewer": "Codex /root",
+    "verdict": "negative",
+    "supported_fact_indexes": [],
+    "reason": "The visible passage sets the property-damage insurance liability limit for motorcycles/mopeds at 50 million VND per accident. It states no inspection area in square metres per instrument, so it supports zero required facts. Source-group eligibility is assessed separately and remains pending reconciliation.",
+    "prior_manual_review": "C:\\PROJECT\\GP\\reports\\question-pool-s5000267-negative-root-review-v1\\reviews.json",
+    "prior_manual_review_sha256": "ee7159ac2d7e600a1099f7ecee2cdbc71fac84005e1bff87acd854111df9ad75",
+    "source_group_rebind_verified": true,
+    "source_group_proof": {
+      "chunk_id": "ND-67-2023::dieu_6::khoan_2::diem_a::0041",
+      "canonical_family": "ND-67-2023::dieu_6",
+      "component_id": "new::ND-67-2023::dieu_6",
+      "split": "train",
+      "reason": "current_labels_and_protected_scope_independently_verified",
+      "train_admitted": true,
+      "source_group_id": "amendment-doc-group::ND-105-2025",
+      "admission_revision": "source-relative-train-admission-v2"
+    },
+    "train_admitted": false
+  }
+]

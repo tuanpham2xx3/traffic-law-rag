@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-gIbkasz3DNK30-kPgsqGyAY",
+  "object": "chat.completion",
+  "created": 1793361548,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"wave-b-09::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ quy định về việc Bộ Công an ký hợp đồng dịch vụ đấu giá biển số xe với tổ chức hành nghề đấu giá tài sản, không đề cập đến phạm vi điều chỉnh về lập dự toán, quản lý, sử dụng, quyết toán kinh phí bảo đảm trật tự an toàn giao thông hay các nguồn kinh phí sau khi nộp ngân sách.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có thông tin về việc quy định lập dự toán, quản lý, sử dụng, quyết toán, nội dung chi và mức chi cho bảo đảm trật tự, an toàn giao thông.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích chỉ nhắc đến đấu giá biển số xe trong quan hệ hợp đồng dịch vụ, hoàn toàn không đề cập đến nguồn kinh phí thu từ xử phạt vi phạm hoặc đấu giá biển số xe sau khi nộp ngân sách nhà nước.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"wave-b-10::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ nêu phương thức đấu giá là phương thức trả giá lên, không chứa thông tin về việc Bộ Công an được sử dụng kinh phí thu từ đấu giá biển số xe sau khi nộp vào ngân sách nhà nước.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến Bộ Công an hay việc sử dụng nguồn kinh phí từ đấu giá biển số xe nộp vào ngân sách nhà nước.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4020,
+    "completion_tokens": 558,
+    "total_tokens": 4578,
+    "completion_tokens_details": {
+      "reasoning_tokens": 743
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-YQ_kapqnNoHZjNAPurHdsQc",
+  "object": "chat.completion",
+  "created": 1793331042,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0480::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses principles of ensuring road traffic order and safety, not international cooperation principles.\"\n    },\n    {\n      \"id\": \"s500_0480::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses regulations on parking lots, which is entirely unrelated to international cooperation on road traffic order and safety.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3292,
+    "completion_tokens": 197,
+    "total_tokens": 3489
+  }
+}

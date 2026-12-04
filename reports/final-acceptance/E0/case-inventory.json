@@ -1,0 +1,889 @@
+{
+  "schema_version": 1,
+  "artifact": "final-acceptance-E0-case-inventory",
+  "status": "inventory_only_not_acceptance",
+  "generated_date": "2026-10-04",
+  "input_pins": {
+    "frontend/e2e/fixtures/live-gold-cases.expanded-v83.json": "edf5ee7722d1ec14accf4197b689961ee53cc2adff288f542a2898fa4e3465c9",
+    "evals/gold/dev.yaml": "881fa38cdbb55bbd3c7a45e1d3c9ac44b1ee1bfdbc31781c10641b2f55a82cea",
+    "evals/gold/validation.yaml": "b90b91c48b3206313dca432e8f1b9c180899632b1991696454671eff6df2f528",
+    "tools/eval/score_live_playwright_gold.py": "0e234638ec887bda8aa37d2b947584c222163b6dd10ca833f3bcd0c05e04c0a3",
+    "reports/v83-quality-improvement/FINAL_REPORT.md": "d0592aa1355bddd3044e68953fd70b09a711b8d48c3ad8a58ec0c81359595afb",
+    "reports/v83-quality-improvement/baseline-evaluator-v4/gold-summary.json": "80c292593cf36c10465465c167f625ee8e758bd6a43213da0b1846944ffd8086",
+    "data/laws/eval/live_playwright_gold/20261004-v83-expanded90/gold-results.jsonl": "3187004095ef27defed9445643ac474625f6d3996d405f572e1e6c46441888e6",
+    "data/laws/eval/live_playwright_gold/20261004-v83-expanded90/gold-scored.jsonl": "7297a2f96cbeb03b55c4c70631be0ae958331fbd3623c51b1dea1d6fb7de59bc",
+    "data/laws/eval/live_playwright_gold/20261004-v83-expanded90/gold-summary.json": "a16d95f4147396f742e049e9e52a2138029d7e4fca487cd7bbef39fe2d5e3898",
+    "data/laws/eval/live_playwright_gold/20261004-v89-expanded90/gold-results.jsonl": "787208e15bf569370c9324f17bd36ae1d1e936382e51e8aa449292fc5cb5b483",
+    "data/laws/eval/live_playwright_gold/20261004-v89-expanded90/gold-scored.jsonl": "ab95b6757a592a63c330582f1ae585607cebf1d575336267f56d9be472ee3a0e",
+    "data/laws/eval/live_playwright_gold/20261004-v89-expanded90/gold-summary.json": "509858105b9e8db69c676ccd418f75bb340e423a8eb91d07fddaa09e12531039"
+  },
+  "fixture_declared_counts": {
+    "total": 90,
+    "answerable": 87,
+    "refusal": 3,
+    "by_split": {
+      "dev": 70,
+      "validation": 20
+    },
+    "by_reasoning_type": {
+      "single_hop": 50,
+      "refusal": 3,
+      "temporal": 12,
+      "multi_hop": 25
+    },
+    "by_domain": {
+      "vehicle_registration": 9,
+      "license_points_recovery": 11,
+      "sanctions": 9,
+      "inspection": 7,
+      "traffic_rules": 8,
+      "road_infrastructure": 9,
+      "driver_license": 5,
+      "validity_effective_date": 5,
+      "validity_repeal": 5,
+      "validity_replacement": 5,
+      "validity_transition": 7,
+      "validity_license": 5,
+      "validity_action_required": 5
+    }
+  },
+  "observed_counts": {
+    "total": 90,
+    "unique_ids": 90,
+    "answerable": 87,
+    "refusal": 3
+  },
+  "evaluation_role": "development_regression_not_unseen_holdout",
+  "label_scope": "Original frozen answerable boolean; not automatic six-class behavior annotation or certification of current law.",
+  "split_caveat": "70 dev and20 validation named splits already inspected and used in historical experiments; neither is untouched acceptance holdout.",
+  "metric_revision_caveat": "Original v83 summary scorer-old67.15percent/29hardFailures. FINAL_REPORT paired v4 baseline68.30percent/26hardFailures. Preserve both; compare only same evaluator.",
+  "baseline_v4_summary": {
+    "decision": "FAIL",
+    "caseCount": 90,
+    "terminalCount": 88,
+    "requiredFactRecall": 0.6829501915708812,
+    "citationRecall": 0.7049808429118775,
+    "citationPrecision": 0.6848659003831418,
+    "refusalCorrect": 3,
+    "refusalTotal": 3,
+    "successfulAnswerOrRefusalRate": 0.8555555555555555,
+    "latencyP50Ms": 8961,
+    "latencyP95Ms": 14220,
+    "hardFailureCount": 26,
+    "softMisses": [
+      "aggregate_fact_recall",
+      "aggregate_citation_recall",
+      "aggregate_citation_precision",
+      "successful_answer_or_refusal_rate"
+    ]
+  },
+  "six_class_annotation_status": "pending independent annotation; answerable=false not blindly relabeled outside-domain",
+  "cases": [
+    {
+      "id": "gqv2_ret_tt79_online_new_vehicle_registration",
+      "split": "dev",
+      "domain": "vehicle_registration",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_tt79_partial_online_plate_issue",
+      "split": "dev",
+      "domain": "vehicle_registration",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_tt79_registration_recall_procedure",
+      "split": "dev",
+      "domain": "vehicle_registration",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_tt65_scope_restore_points",
+      "split": "dev",
+      "domain": "license_points_recovery",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_tt65_motorbike_restore_points",
+      "split": "dev",
+      "domain": "license_points_recovery",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_tt65_car_restore_points",
+      "split": "dev",
+      "domain": "license_points_recovery",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_nd168_alcohol_over_80",
+      "split": "dev",
+      "domain": "sanctions",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_nd168_refuse_alcohol_test",
+      "split": "dev",
+      "domain": "sanctions",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_nd168_speed_20_to_35",
+      "split": "dev",
+      "domain": "sanctions",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_tt47_motorbike_emission_over_5_years",
+      "split": "dev",
+      "domain": "inspection",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_law_ttatgtdb_stop_vehicle_definition",
+      "split": "dev",
+      "domain": "traffic_rules",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_law_ttatgtdb_tunnel_stop",
+      "split": "dev",
+      "domain": "traffic_rules",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_law_ttatgtdb_priority_vehicles",
+      "split": "dev",
+      "domain": "traffic_rules",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_law_duongbo_road_components",
+      "split": "dev",
+      "domain": "road_infrastructure",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_law_duongbo_infrastructure_protection",
+      "split": "dev",
+      "domain": "road_infrastructure",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_ret_law_duongbo_maintenance_actions",
+      "split": "dev",
+      "domain": "road_infrastructure",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_rag_tt79_online_registration_no_vehicle_check",
+      "split": "dev",
+      "domain": "vehicle_registration",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_rag_tt65_motorbike_restore_points",
+      "split": "dev",
+      "domain": "license_points_recovery",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_rag_tt65_car_restore_points",
+      "split": "dev",
+      "domain": "license_points_recovery",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_rag_nd168_alcohol_over_80_penalty",
+      "split": "dev",
+      "domain": "sanctions",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_rag_nd168_speed_20_to_35_penalty",
+      "split": "dev",
+      "domain": "sanctions",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_rag_tt47_motorbike_emission_over_5_years",
+      "split": "dev",
+      "domain": "inspection",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_rag_law_ttatgtdb_stop_vehicle_definition",
+      "split": "dev",
+      "domain": "traffic_rules",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_rag_law_duongbo_road_components",
+      "split": "dev",
+      "domain": "road_infrastructure",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_rag_unanswerable_toll_fee_2026",
+      "split": "dev",
+      "domain": "road_infrastructure",
+      "reasoning_type": "refusal",
+      "answerable": false,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_rag_unanswerable_vehicle_insurance",
+      "split": "dev",
+      "domain": "sanctions",
+      "reasoning_type": "refusal",
+      "answerable": false,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_rag_unanswerable_foreign_license_conversion",
+      "split": "dev",
+      "domain": "driver_license",
+      "reasoning_type": "refusal",
+      "answerable": false,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_tt65_effective_from_2025",
+      "split": "dev",
+      "domain": "validity_effective_date",
+      "reasoning_type": "temporal",
+      "answerable": true,
+      "as_of_date": "2025-01-02"
+    },
+    {
+      "id": "gqv2_val_tt79_effective_from_2025",
+      "split": "dev",
+      "domain": "validity_effective_date",
+      "reasoning_type": "temporal",
+      "answerable": true,
+      "as_of_date": "2025-01-02"
+    },
+    {
+      "id": "gqv2_val_tt79_repeals_tt24_with_exception",
+      "split": "dev",
+      "domain": "validity_repeal",
+      "reasoning_type": "temporal",
+      "answerable": true,
+      "as_of_date": "2025-02-01"
+    },
+    {
+      "id": "gqv2_val_tt47_replaces_tt16_from_2025",
+      "split": "dev",
+      "domain": "validity_replacement",
+      "reasoning_type": "temporal",
+      "answerable": true,
+      "as_of_date": "2025-01-02"
+    },
+    {
+      "id": "gqv2_val_tt79_old_machine_registration_until_2026",
+      "split": "dev",
+      "domain": "validity_transition",
+      "reasoning_type": "temporal",
+      "answerable": true,
+      "as_of_date": "2025-06-01"
+    },
+    {
+      "id": "gqv2_val_tt79_old_registration_forms_until_2025",
+      "split": "dev",
+      "domain": "validity_transition",
+      "reasoning_type": "temporal",
+      "answerable": true,
+      "as_of_date": "2025-06-01"
+    },
+    {
+      "id": "gqv2_val_driver_license_expired_not_effective",
+      "split": "dev",
+      "domain": "validity_license",
+      "reasoning_type": "temporal",
+      "answerable": true,
+      "as_of_date": "2025-03-01"
+    },
+    {
+      "id": "gqv2_val_vehicle_registration_expired_exchange",
+      "split": "dev",
+      "domain": "validity_action_required",
+      "reasoning_type": "temporal",
+      "answerable": true,
+      "as_of_date": "2025-03-01"
+    },
+    {
+      "id": "gqv2_mh_license_points_restore_motorbike",
+      "split": "dev",
+      "domain": "license_points_recovery",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_mh_license_points_restore_car",
+      "split": "dev",
+      "domain": "license_points_recovery",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_mh_license_points_auto_restore_12_months",
+      "split": "dev",
+      "domain": "license_points_recovery",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_mh_online_new_vehicle_registration_conditions",
+      "split": "dev",
+      "domain": "vehicle_registration",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_mh_vehicle_registration_expired_exchange",
+      "split": "dev",
+      "domain": "vehicle_registration",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_mh_motorbike_emission_over_5_years",
+      "split": "dev",
+      "domain": "inspection",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_mh_road_damage_and_maintenance_actions",
+      "split": "dev",
+      "domain": "road_infrastructure",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_mh_tt79_transition_special_machinery_registration",
+      "split": "dev",
+      "domain": "validity_transition",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_001_rental_driver_license",
+      "split": "dev",
+      "domain": "driver_license",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_002_mortgaged_vehicle_registration_copy",
+      "split": "dev",
+      "domain": "validity_action_required",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_003_old_license_continues",
+      "split": "dev",
+      "domain": "validity_license",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_004_tt79_repeals_tt28_article2",
+      "split": "dev",
+      "domain": "validity_repeal",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_005_old_a1_exchange",
+      "split": "dev",
+      "domain": "validity_replacement",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_006_inspection_any_center",
+      "split": "dev",
+      "domain": "inspection",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_007_who_is_vehicle_operator",
+      "split": "dev",
+      "domain": "traffic_rules",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_008_preapproved_expressway_project",
+      "split": "dev",
+      "domain": "validity_transition",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_009_registration_submission_channels",
+      "split": "dev",
+      "domain": "vehicle_registration",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_010_road_infrastructure_components",
+      "split": "dev",
+      "domain": "road_infrastructure",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_011_expired_license_under_year_fine",
+      "split": "dev",
+      "domain": "sanctions",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_012_recovery_test_authorities",
+      "split": "dev",
+      "domain": "license_points_recovery",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_013_road_law_effective_date",
+      "split": "dev",
+      "domain": "validity_effective_date",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_014_driver_documents_and_eligibility",
+      "split": "dev",
+      "domain": "driver_license",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_015_unresolved_violation_registration",
+      "split": "dev",
+      "domain": "validity_action_required",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_016_old_a1_unexchanged_scope",
+      "split": "dev",
+      "domain": "validity_license",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_017_old_road_law_expiry",
+      "split": "dev",
+      "domain": "validity_repeal",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_018_old_b1_auto_exchange",
+      "split": "dev",
+      "domain": "validity_replacement",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_019_first_inspection_exemption",
+      "split": "dev",
+      "domain": "inspection",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_020_road_user_definition",
+      "split": "dev",
+      "domain": "traffic_rules",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_021_existing_expressway_transition",
+      "split": "dev",
+      "domain": "validity_transition",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_022_registration_fee_payment",
+      "split": "dev",
+      "domain": "vehicle_registration",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_023_infrastructure_planning_period",
+      "split": "dev",
+      "domain": "road_infrastructure",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_024_expired_license_one_year_fine",
+      "split": "dev",
+      "domain": "sanctions",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_025_who_may_take_recovery_test",
+      "split": "dev",
+      "domain": "license_points_recovery",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_026_road_law_early_effective_provisions",
+      "split": "dev",
+      "domain": "validity_effective_date",
+      "reasoning_type": "single_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility",
+      "split": "dev",
+      "domain": "driver_license",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_028_effective_action_roads",
+      "split": "validation",
+      "domain": "validity_action_required",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_029_license_validity_idp",
+      "split": "validation",
+      "domain": "validity_license",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_030_roads_repeal_exception",
+      "split": "validation",
+      "domain": "validity_repeal",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_031_inspection_rules_replacement",
+      "split": "validation",
+      "domain": "validity_replacement",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_032_offsite_inspection_conditions",
+      "split": "validation",
+      "domain": "inspection",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_033_overtaking_signal_decision",
+      "split": "validation",
+      "domain": "traffic_rules",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_034_old_b1_transition_exchange",
+      "split": "validation",
+      "domain": "validity_transition",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_035_online_registration_vehicle_check",
+      "split": "validation",
+      "domain": "vehicle_registration",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_036_roadwork_no_permit_safety",
+      "split": "validation",
+      "domain": "road_infrastructure",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_037_alcohol_car_penalty_levels",
+      "split": "validation",
+      "domain": "sanctions",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_038_zero_points_recovery_process",
+      "split": "validation",
+      "domain": "license_points_recovery",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_039_effective_dates_law_exception",
+      "split": "validation",
+      "domain": "validity_effective_date",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_040_rental_driver_license_requirements",
+      "split": "validation",
+      "domain": "driver_license",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_041_old_a1_optional_exchange",
+      "split": "validation",
+      "domain": "validity_action_required",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_042_license_expired_or_withdrawn",
+      "split": "validation",
+      "domain": "validity_license",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_043_repeal_and_road_transition",
+      "split": "validation",
+      "domain": "validity_repeal",
+      "reasoning_type": "multi_hop",
+      "answerable": true,
+      "as_of_date": "2026-06-24"
+    },
+    {
+      "id": "gqv2_val_044_tt47_replacement_date",
+      "split": "validation",
+      "domain": "validity_replacement",
+      "reasoning_type": "temporal",
+      "answerable": true,
+      "as_of_date": "2024-12-20"
+    },
+    {
+      "id": "gqv2_val_045_clean_vehicle_inspection_transition",
+      "split": "validation",
+      "domain": "inspection",
+      "reasoning_type": "temporal",
+      "answerable": true,
+      "as_of_date": "2025-01-01"
+    },
+    {
+      "id": "gqv2_val_046_delayed_traffic_rule",
+      "split": "validation",
+      "domain": "traffic_rules",
+      "reasoning_type": "temporal",
+      "answerable": true,
+      "as_of_date": "2025-06-01"
+    },
+    {
+      "id": "gqv2_val_047_old_training_transition",
+      "split": "validation",
+      "domain": "validity_transition",
+      "reasoning_type": "temporal",
+      "answerable": true,
+      "as_of_date": "2025-01-01"
+    }
+  ],
+  "full90_campaigns": {
+    "v83": {
+      "directory": "data/laws/eval/live_playwright_gold/20261004-v83-expanded90",
+      "summary": {
+        "decision": "FAIL",
+        "caseCount": 90,
+        "terminalCount": 88,
+        "requiredFactRecall": 0.671455938697318,
+        "citationRecall": 0.7049808429118775,
+        "citationPrecision": 0.6848659003831418,
+        "refusalCorrect": 3,
+        "refusalTotal": 3,
+        "successfulAnswerOrRefusalRate": 0.8555555555555555,
+        "latencyP50Ms": 8961,
+        "latencyP95Ms": 14220,
+        "hardFailureCount": 29,
+        "softMisses": [
+          "aggregate_fact_recall",
+          "aggregate_citation_recall",
+          "aggregate_citation_precision",
+          "successful_answer_or_refusal_rate"
+        ]
+      },
+      "raw_rows": 90,
+      "raw_unique_ids": 90,
+      "scored_rows": 90,
+      "scored_unique_ids": 90,
+      "missing_fixture_ids": [],
+      "unexpected_raw_ids": [],
+      "label_mismatch_ids": [],
+      "status_counts": [
+        {
+          "status": "completed",
+          "count": 74
+        },
+        {
+          "status": "clarification_pending",
+          "count": 2
+        },
+        {
+          "status": "refused",
+          "count": 14
+        }
+      ]
+    },
+    "v89": {
+      "directory": "data/laws/eval/live_playwright_gold/20261004-v89-expanded90",
+      "summary": {
+        "decision": "FAIL",
+        "caseCount": 90,
+        "terminalCount": 90,
+        "requiredFactRecall": 0.7519157088122606,
+        "citationRecall": 0.7624521072796935,
+        "citationPrecision": 0.7455938697318006,
+        "refusalCorrect": 3,
+        "refusalTotal": 3,
+        "successfulAnswerOrRefusalRate": 0.9222222222222223,
+        "latencyP50Ms": 8562,
+        "latencyP95Ms": 13188,
+        "hardFailureCount": 18,
+        "softMisses": [
+          "aggregate_fact_recall",
+          "aggregate_citation_recall",
+          "aggregate_citation_precision",
+          "successful_answer_or_refusal_rate"
+        ]
+      },
+      "raw_rows": 90,
+      "raw_unique_ids": 90,
+      "scored_rows": 90,
+      "scored_unique_ids": 90,
+      "missing_fixture_ids": [],
+      "unexpected_raw_ids": [],
+      "label_mismatch_ids": [],
+      "status_counts": [
+        {
+          "status": "completed",
+          "count": 80
+        },
+        {
+          "status": "refused",
+          "count": 10
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "all_required_facts_covered_by_pool_union": true,
+  "canonical_evaluation_join": "PASS_EXACT_70_QUERIES_3500_CANDIDATES_8500_JUDGMENTS",
+  "canonical_judgments_sha256": "d94b86368904b892a9aee6701db42ef53197e4a92acb1a0d2a909c8da9c3cfcf",
+  "canonical_pool_sha256": "5a1fdc12275f2b8df5723b1d89648d171ea2ecec9fe799fa7c75b08b01ff7786",
+  "canonical_validation_sha256": "9c83fd25aa312415b9dc39a05bf05ceb5432c85ec1a63fe0548b5a0613dfcfb7",
+  "diagnostic_role_adjudication": "multi_fact_completeness is determined by required_fact_count; natural_language_robustness is required for reviewed scenario/resolved_followup/colloquial style.",
+  "independent_review_rows": 70,
+  "input_validation_sha256": "c789c849f14cc9bd9db88378ab73fbe95f1d66f5a5a71a1ca692c5533b6ede68",
+  "interpretation": "These are two-fact cases whose evidence is split across SUPPORTS_PARTIAL passages; they are valid multi-passage completeness diagnostics, not missing-source cases.",
+  "no_single_chunk_supports_all_count": 6,
+  "no_single_chunk_supports_all_rows": [
+    "v3-val-007",
+    "v3-val-012",
+    "v3-val-026",
+    "v3-val-028",
+    "v3-val-040",
+    "v3-val-042"
+  ],
+  "review_method": "Manual per-row review of query, required facts and candidate evidence where available; no model/provider calls.",
+  "reviewer": "independent-reviewer-validation_taxonomy_review",
+  "rows": 70,
+  "schema": "train431-validation-independent-review-v1",
+  "source_question_manifest_sha256": "22691d79e848dfc7f86a9cbc32fe0ef9cabee4e83179a023230c68f18be9b192",
+  "unresolved_topic_risk_labels": 0
+}

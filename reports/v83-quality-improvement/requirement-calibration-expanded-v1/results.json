@@ -1,0 +1,469 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "control01a",
+      "prompt_sha256": "2c7736d0bc4ed3bc2723e9e58d7a629e5d07e2f9c2b06af75554c6ecad914e1d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Đơn vị chỉ cho thuê khi người cho thuê có GPLX còn điểm, còn hiệu lực và phù hợp loại xe cho thuê."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1986.976,
+      "usage": {
+        "input_tokens": 511,
+        "output_tokens": 52,
+        "thought_tokens": 0,
+        "total_tokens": 848,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control01b",
+      "prompt_sha256": "812a3891bc6841e6131bfabf218b050e827454981488e8fca7aaa3b61b665e76",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "bên thuê có GPLX còn điểm, còn hiệu lực và phù hợp loại xe được thuê"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4037.09,
+      "usage": {
+        "input_tokens": 510,
+        "output_tokens": 39,
+        "thought_tokens": 0,
+        "total_tokens": 820,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control02a",
+      "prompt_sha256": "0394a11163885af6fca702d9144fb19217b49891a8dd02219e44f2b7221971e8",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": ""
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1276.586,
+      "usage": {
+        "input_tokens": 487,
+        "output_tokens": 25,
+        "thought_tokens": 0,
+        "total_tokens": 652,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control02b",
+      "prompt_sha256": "91d2c1d972738822e4536672c5b8432168738b6917c98f342a276c9f1d1efcd0",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Người thuê phải có GPLX chưa hết điểm"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1767.804,
+      "usage": {
+        "input_tokens": 487,
+        "output_tokens": 34,
+        "thought_tokens": 0,
+        "total_tokens": 694,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control03a",
+      "prompt_sha256": "2bc67759e75541fd0ed1880e0af3884d211f91213b06b013399d80ff0bc15b46",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Đơn vị được bố trí lái xe cho người thuê phương tiện tự lái."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1288.346,
+      "usage": {
+        "input_tokens": 489,
+        "output_tokens": 41,
+        "thought_tokens": 0,
+        "total_tokens": 676,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control03b",
+      "prompt_sha256": "2383f81bdfa64f31d0cd980814c4065d14093e08cfa87b7a2575a0a8a6319ccf",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Bên kinh doanh cho thuê tự lái bị cấm sắp xếp người lái xe cho khách thuê."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1697.34,
+      "usage": {
+        "input_tokens": 493,
+        "output_tokens": 44,
+        "thought_tokens": 0,
+        "total_tokens": 675,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control04a",
+      "prompt_sha256": "677ec5c8f417c52f5242aac45e8b636ab9a02843a5082d8e3277c3bce691dafa",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": ""
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1374.285,
+      "usage": {
+        "input_tokens": 500,
+        "output_tokens": 25,
+        "thought_tokens": 0,
+        "total_tokens": 596,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control04b",
+      "prompt_sha256": "84342788dd9a5f75ac09b312200f00446553bd784461296f2af623207dff4da8",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Khi ký hợp đồng cho thuê tự lái với khách, đơn vị phải đính kèm bản sao phô tô GPLX của khách thuê."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1949.197,
+      "usage": {
+        "input_tokens": 513,
+        "output_tokens": 52,
+        "thought_tokens": 0,
+        "total_tokens": 751,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control05a",
+      "prompt_sha256": "a777d18272b042b371efd820fed12039abb1847a64b1672c9f1adb59777c5d3b",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": ""
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1352.141,
+      "usage": {
+        "input_tokens": 561,
+        "output_tokens": 25,
+        "thought_tokens": 0,
+        "total_tokens": 665,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control05b",
+      "prompt_sha256": "28a22e06d2b56bead08286b2b8974dc222afd60a23fb25b4bccff7e526a28c13",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Người lái ô tô còn phải đáp ứng tiêu chuẩn sức khỏe được pháp luật quy định."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1549.041,
+      "usage": {
+        "input_tokens": 555,
+        "output_tokens": 42,
+        "thought_tokens": 0,
+        "total_tokens": 804,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control06a",
+      "prompt_sha256": "ea8ae55339027a998ae707b5a004f6705946d141ffa2ae63879c112b34a37d21",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Mọi người lái xe, bao gồm người lái xe gắn máy tại khoản 4, đều phải có GPLX."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1429.983,
+      "usage": {
+        "input_tokens": 570,
+        "output_tokens": 49,
+        "thought_tokens": 0,
+        "total_tokens": 750,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control06b",
+      "prompt_sha256": "37bddd4e546c969d7bcf54e0c74724dd97e27133d538c59b2e84cbe6ce9c86e9",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Yêu cầu có GPLX có ngoại lệ dành cho người điều khiển xe gắn máy nêu ở khoản 4 của Điều này."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2125.488,
+      "usage": {
+        "input_tokens": 572,
+        "output_tokens": 50,
+        "thought_tokens": 0,
+        "total_tokens": 856,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control07a",
+      "prompt_sha256": "0be0f3a05c4f874a426c5ba221ff229978a243cadad50beb141da04c1da02ed0",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Phải đủ 18 tuổi mới được điều khiển xe gắn máy."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1687.325,
+      "usage": {
+        "input_tokens": 494,
+        "output_tokens": 40,
+        "thought_tokens": 0,
+        "total_tokens": 623,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control07b",
+      "prompt_sha256": "222673bcec710368ccd5d0f74759e3d9527ef8dc5f552fad113517aeb6e286e7",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Từ khi đủ mười sáu tuổi, một người được phép điều khiển xe gắn máy."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1632.205,
+      "usage": {
+        "input_tokens": 498,
+        "output_tokens": 43,
+        "thought_tokens": 0,
+        "total_tokens": 757,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control08a",
+      "prompt_sha256": "89a633aa001a2bccc4df63d21f01a73408bfbe32f1c513ba883ce36b7666a438",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Người đủ 16 tuổi trở lên được điều khiển xe ô tô."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1097.809,
+      "usage": {
+        "input_tokens": 498,
+        "output_tokens": 40,
+        "thought_tokens": 0,
+        "total_tokens": 621,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control08b",
+      "prompt_sha256": "0f89609dfc2f442d7241934469cd1f948e3c3507bd0872aa8a44b5cc503791ec",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Người từ đủ 16 tuổi được lái xe gắn máy."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2030.654,
+      "usage": {
+        "input_tokens": 496,
+        "output_tokens": 37,
+        "thought_tokens": 0,
+        "total_tokens": 712,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control09a",
+      "prompt_sha256": "392cfff64ffa6776648790e4145844ae108b1cfe9ab6c2a39a5e773e710fad93",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": ""
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4020.912,
+      "usage": {
+        "input_tokens": 552,
+        "output_tokens": 25,
+        "thought_tokens": 0,
+        "total_tokens": 1491,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control09b",
+      "prompt_sha256": "1bb708f459b9846acfdd295e8fd243a32bdf930548b52bb350b73a414c22fcc7",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Lái xe bị phạt"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1709.877,
+      "usage": {
+        "input_tokens": 565,
+        "output_tokens": 30,
+        "thought_tokens": 0,
+        "total_tokens": 751,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control10a",
+      "prompt_sha256": "556774f98dd2f9e3029660f0aa2fb9406409043dd45d971d72f0d1f215083020",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Ngoại lệ áp dụng khi chở trẻ em dưới 16 tuổi không đội mũ bảo hiểm."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1388.206,
+      "usage": {
+        "input_tokens": 569,
+        "output_tokens": 46,
+        "thought_tokens": 0,
+        "total_tokens": 736,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control10b",
+      "prompt_sha256": "66cb19e852f501d3405b1276fa47c76fefaf8bdff2bfccd9dbe53bee40c4a1cd",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "covered",
+            "draft_quote": "Trường hợp chở trẻ chưa đủ sáu tuổi thuộc ngoại lệ của hành vi chở người không đội mũ bảo hiểm."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1707.562,
+      "usage": {
+        "input_tokens": 572,
+        "output_tokens": 48,
+        "thought_tokens": 0,
+        "total_tokens": 778,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

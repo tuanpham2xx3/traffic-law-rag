@@ -1,0 +1,156 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 17941,
+    "completion_tokens": 2102,
+    "total_tokens": 20043,
+    "completion_tokens_details": {
+      "reasoning_tokens": 12861
+    }
+  },
+  "response": {
+    "id": "job_444f75de887a5b2e",
+    "source_hash": "a6eeb722b3c868005a4f86261271e52407617467ce34cb96974452fcfccdf778",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Trình tự, thủ tục bổ sung, thay thế phương tiện khai thác tuyến vận tải hành khách cố định giữa Việt Nam và Lào thực hiện theo quy định tại khoản 4 Điều 56 Nghị định số 158/2024/NĐ-CP; văn bản Thông báo bổ sung, thay thế phương tiện khai thác tuyến thực hiện theo Mẫu số 12 Phụ lục XI kèm theo Nghị định này.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "đơn vị kinh doanh vận tải, cơ quan có thẩm quyền",
+        "vehicle": "phương tiện khai thác tuyến vận tải hành khách cố định giữa Việt Nam và Lào",
+        "action": "thực hiện trình tự, thủ tục và ban hành Thông báo bổ sung, thay thế phương tiện khai thác tuyến",
+        "conditions": [
+          "khi bổ sung, thay thế phương tiện khai thác tuyến vận tải hành khách cố định giữa Việt Nam và Lào"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "thủ tục bổ sung thay thế phương tiện khai thác tuyến vận tải hành khách cố định giữa Việt Nam và Lào"
+      },
+      {
+        "id": "p2",
+        "fact": "Khi có nhu cầu ngừng khai thác tuyến, ngừng phương tiện hoạt động trên tuyến vận tải hành khách cố định giữa Việt Nam và Lào, đơn vị kinh doanh vận tải phải thông báo bằng văn bản theo Mẫu số 08 Phụ lục XI kèm theo Nghị định số 158/2024/NĐ-CP cho cơ quan có thẩm quyền, bến xe đầu tuyến phía Việt Nam và nộp lại thông báo khai thác tuyến, giấy phép liên vận của các phương tiện ngừng khai thác cho cơ quan có thẩm quyền; đơn vị kinh doanh vận tải chỉ được phép ngừng khai thác tuyến, ngừng phương tiện hoạt động trên tuyến sau khi đã niêm yết tại bến xe đầu tuyến phía Việt Nam tối thiểu 10 ngày.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "đơn vị kinh doanh vận tải",
+        "vehicle": "phương tiện khai thác tuyến vận tải hành khách cố định giữa Việt Nam và Lào",
+        "action": "thông báo bằng văn bản, nộp lại thông báo khai thác tuyến và giấy phép liên vận, niêm yết tại bến xe đầu tuyến phía Việt Nam và ngừng khai thác tuyến hoặc phương tiện",
+        "conditions": [
+          "khi có nhu cầu ngừng khai thác tuyến, ngừng phương tiện hoạt động trên tuyến",
+          "sau khi đã niêm yết tại bến xe đầu tuyến phía Việt Nam"
+        ],
+        "thresholds": [
+          "tối thiểu 10 ngày"
+        ],
+        "exceptions": [],
+        "topic": "thủ tục ngừng khai thác tuyến hoặc phương tiện tuyến vận tải hành khách cố định giữa Việt Nam và Lào"
+      },
+      {
+        "id": "p3",
+        "fact": "Chậm nhất 02 ngày làm việc kể từ ngày nhận được đề nghị ngừng khai thác tuyến hoặc ngừng phương tiện của đơn vị kinh doanh vận tải, cơ quan có thẩm quyền thông báo ngừng phương tiện hoạt động trên tuyến, ngừng khai thác tuyến theo Mẫu số 12, Mẫu số 13 Phụ lục XI kèm theo Nghị định số 158/2024/NĐ-CP và thông báo công khai để các đơn vị kinh doanh vận tải khác đăng ký khai thác.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "cơ quan có thẩm quyền",
+        "vehicle": "phương tiện khai thác tuyến vận tải hành khách cố định giữa Việt Nam và Lào",
+        "action": "thông báo ngừng phương tiện hoạt động trên tuyến, ngừng khai thác tuyến và thông báo công khai để đơn vị kinh doanh vận tải khác đăng ký khai thác",
+        "conditions": [
+          "kể từ ngày nhận được đề nghị"
+        ],
+        "thresholds": [
+          "chậm nhất 02 ngày làm việc"
+        ],
+        "exceptions": [],
+        "topic": "trách nhiệm của cơ quan có thẩm quyền khi tiếp nhận đề nghị ngừng khai thác tuyến hoặc phương tiện tuyến Việt Nam - Lào"
+      },
+      {
+        "id": "p4",
+        "fact": "Trước khi điều chỉnh tần suất chạy xe trên tuyến vận tải hành khách cố định giữa Việt Nam và Lào ít nhất 10 ngày, đơn vị kinh doanh vận tải phải thông báo bằng văn bản theo Mẫu số 14 Phụ lục XI kèm theo Nghị định số 158/2024/NĐ-CP cho cơ quan có thẩm quyền và bến xe đầu tuyến phía Việt Nam.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "đơn vị kinh doanh vận tải",
+        "vehicle": "phương tiện khai thác tuyến vận tải hành khách cố định giữa Việt Nam và Lào",
+        "action": "thông báo bằng văn bản về việc điều chỉnh tần suất chạy xe trên tuyến",
+        "conditions": [
+          "trước khi điều chỉnh tần suất chạy xe trên tuyến"
+        ],
+        "thresholds": [
+          "ít nhất 10 ngày"
+        ],
+        "exceptions": [],
+        "topic": "thông báo điều chỉnh tần suất chạy xe trên tuyến vận tải hành khách cố định giữa Việt Nam và Lào"
+      },
+      {
+        "id": "p5",
+        "fact": "Chậm nhất 02 ngày làm việc kể từ ngày nhận văn bản đề nghị điều chỉnh tần suất chạy xe trên tuyến, cơ quan có thẩm quyền thông báo điều chỉnh tần suất chạy xe trên tuyến theo Mẫu số 15 Phụ lục XI kèm theo Nghị định số 158/2024/NĐ-CP.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "cơ quan có thẩm quyền",
+        "vehicle": "phương tiện khai thác tuyến vận tải hành khách cố định giữa Việt Nam và Lào",
+        "action": "thông báo điều chỉnh tần suất chạy xe trên tuyến",
+        "conditions": [
+          "kể từ ngày nhận văn bản đề nghị"
+        ],
+        "thresholds": [
+          "chậm nhất 02 ngày làm việc"
+        ],
+        "exceptions": [],
+        "topic": "trách nhiệm của cơ quan có thẩm quyền khi tiếp nhận đề nghị điều chỉnh tần suất chạy xe tuyến Việt Nam - Lào"
+      }
+    ],
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định áp dụng trình tự, thủ tục bổ sung, thay thế phương tiện theo khoản 4 Điều 56 và biểu mẫu Thông báo theo Mẫu số 12 Phụ lục XI."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định trách nhiệm, biểu mẫu thông báo, thu hồi giấy phép và điều kiện niêm yết tối thiểu 10 ngày trước khi ngừng khai thác tuyến hoặc phương tiện của đơn vị kinh doanh vận tải."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định thời hạn 02 ngày làm việc và trách nhiệm của cơ quan có thẩm quyền ban hành thông báo ngừng phương tiện, ngừng khai thác tuyến và công khai thông tin."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Quy định thời hạn tối thiểu 10 ngày và thủ tục thông báo bằng văn bản của đơn vị kinh doanh vận tải trước khi điều chỉnh tần suất chạy xe trên tuyến."
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Quy định thời hạn 02 ngày làm việc và trách nhiệm ban hành thông báo điều chỉnh tần suất chạy xe của cơ quan có thẩm quyền."
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Tất cả các target bodies (b1 đến b5) thuộc Điều 56 Nghị định số 158/2024/NĐ-CP đã được trích xuất đầy đủ thành các đơn vị quy phạm/hành chính độc lập."
+  },
+  "seconds": 113.83,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

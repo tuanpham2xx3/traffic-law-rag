@@ -21,6 +21,7 @@ class RF15Flags:
     parser_v2_mode: str = "off"
     parser_v2_canary_percent: float = 0.0
     parser_v2_kill_switch: bool = False
+    role_aware_numeric_guard: bool = False
 
     @property
     def legal_candidate_enabled(self) -> bool:
@@ -74,4 +75,5 @@ class RF15Flags:
             parser_v2_mode=parser_v2_mode,
             parser_v2_canary_percent=parser_v2_canary_percent,
             parser_v2_kill_switch=_bool("TRAFFIC_RAG_PARSER_V2_KILL_SWITCH", False),
+            role_aware_numeric_guard=_bool("TRAFFIC_RAG_ROLE_AWARE_NUMERIC_GUARD", False),
         )

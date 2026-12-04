@@ -1,0 +1,73 @@
+{
+  "schema": "merge100-root-correction-acceptance-v1",
+  "verdict": "PASS",
+  "reviewer": "Codex /root",
+  "provider_calls": 0,
+  "gold_test_contents_opened": false,
+  "questions": [
+    {
+      "question_id": "unified37-b02-b-002",
+      "parent_question_sha256": "5d2eb2a7e3378918768a75e9b400fd89aaa3c2ffd18481c3a2ee9ebeccc83f3e",
+      "corrected_question_sha256": "d6e80e745cb57bbff768d93ee1f892e49cdc8d9de667c3c5998ef945e1bfa93b",
+      "pairs_rejudged": 5,
+      "all_negative_labels_rechecked": true
+    },
+    {
+      "question_id": "unified37-b02-b-031",
+      "parent_question_sha256": "fb367f5e1604f94abc68a64d504be9dead49cc7362275d3543090e710ba27943",
+      "corrected_question_sha256": "1593ab49978abacec781e738395bc8f27522864237d745d9c05c06c429188126",
+      "pairs_rejudged": 5,
+      "all_negative_labels_rechecked": true
+    },
+    {
+      "question_id": "unified37-b02-b-033",
+      "parent_question_sha256": "11ad518ade6a18e91a8f1f904c261c65f362e5e0dc481302e7bc65a48dd1aca3",
+      "corrected_question_sha256": "4234a9d7b3dabfa534e5f5f017819ff683c760361798d8a6bf301c58bcda472b",
+      "pairs_rejudged": 5,
+      "all_negative_labels_rechecked": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "tmp/merge100-semantics/corrections/questions.jsonl",
+      "sha256": "b6e00d8797a8f880bce843851676c13fe63c7a0a0e7a67502fba46826c8ae79e"
+    },
+    {
+      "path": "tmp/merge100-semantics/corrections/reviews.jsonl",
+      "sha256": "75030fb2567c5ee76884b3e6bb184a89472f4ac25f9a310ab1d1ca0821355dcd"
+    },
+    {
+      "path": "tmp/merge100-semantics/corrections/diffs.jsonl",
+      "sha256": "8c0897c48f924b2b03aa92578ade7bb7c32537b1e7dc08810d32dd9ac89450ef"
+    },
+    {
+      "path": "tmp/merge100-semantics/corrections/context-evidence.json",
+      "sha256": "9ab84cfd9c90deed83177ea45625bff62c071bccd2b512b8f435f9536e57664f"
+    },
+    {
+      "path": "tmp/merge100-semantics/corrections/summary.json",
+      "sha256": "f4a4664a7166ffccb7af80b65d86c6eab246201862864d731bfd2bf0b0256300"
+    },
+    {
+      "path": "tmp/merge100-semantics/scope-findings.jsonl",
+      "sha256": "bf2b410b3d736f2af709951cdfdb501a48ebae5117a394c55723cc6952f97e1c"
+    }
+  ],
+  "context_reconstruction": {
+    "source_markdown": "data/laws/unified37/v1/sources/markdown/ND-158-2024-PART1.md",
+    "source_markdown_sha256": "f5f0fd0433d628bb29681df25f02830d5ba350720f491e839b313e2be932d4a4",
+    "source_unicode_range": [
+      138538,
+      139270
+    ],
+    "raw_span_sha256": "048dfcc6b2493690ac19602c0fcf3d57de5e61ad34f804ea64553bb8d6ba5f67",
+    "page_context": [
+      58,
+      59
+    ],
+    "exact_page_marker_removed_once": true,
+    "visible_runtime_sha256": "4abe52ccb08865e126a5ba0ec8c2d9d09a2d7a66a2e0109e225705da223478fd",
+    "pdf_images_reopened": false
+  },
+  "decision": "Accept three source-relative scope/fact corrections and rejudged labels for this merged candidate. This is not current-law certification or global TRAIN admission."
+}

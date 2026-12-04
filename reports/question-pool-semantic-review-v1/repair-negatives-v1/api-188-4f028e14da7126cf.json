@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4144,
+    "completion_tokens": 388,
+    "total_tokens": 4532
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0465::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses requirements and completion checks for driving training courses, which is unrelated to the inspection exception for military and police forces."
+      },
+      {
+        "id": "s500_0465::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate outlines general principles of road traffic safety and national defense/security, not mentioning inspection exceptions for specific forces."
+      },
+      {
+        "id": "s500_0476::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses data storage for driving training grounds and testing centers, not the authority setting standards for motorcycle training facilities."
+      },
+      {
+        "id": "s500_0476::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate lists general traffic safety principles and does not state who has the authority to regulate standards for motorcycle training facilities."
+      }
+    ]
+  },
+  "seconds": 2.95
+}

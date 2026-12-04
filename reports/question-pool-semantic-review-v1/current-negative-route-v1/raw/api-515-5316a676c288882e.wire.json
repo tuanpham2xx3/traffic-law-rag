@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-BYXkaqLWFL602roPy4vm4QY",
+  "object": "chat.completion",
+  "created": 1793361166,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"authoring-v3-11::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn văn bản chỉ đề cập đến việc thăm hỏi, hỗ trợ nạn nhân tai nạn giao thông và gia đình nạn nhân, hoàn toàn không có thông tin về việc kê khai, nộp thuế hay quyết toán tiền đấu giá.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến thời hạn ngày 20 hằng tháng, cơ quan kê khai nộp tiền bán đấu giá (Bộ Công an) hay cơ quan thuế.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến việc quyết toán tiền bán đấu giá theo năm.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"authoring-v3-11::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn văn bản chỉ quy định về hiệu lực thi hành của Nghị định từ ngày 01/01/2025, không chứa bất kỳ thông tin nào về việc kê khai, nộp thuế và quyết toán tiền trúng đấu giá.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không nêu hạn nộp ngày 20 hằng tháng cũng như trách nhiệm kê khai nộp tiền bán đấu giá của Bộ Công an.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến kỳ quyết toán theo năm của tiền bán đấu giá.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3826,
+    "completion_tokens": 558,
+    "total_tokens": 4384,
+    "completion_tokens_details": {
+      "reasoning_tokens": 550
+    }
+  }
+}

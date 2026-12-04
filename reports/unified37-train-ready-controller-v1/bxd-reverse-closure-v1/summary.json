@@ -1,0 +1,49 @@
+{
+  "schema": "bxd-reverse-closure-v1",
+  "reviewer": "Codex /root/bxd_reverse_closure",
+  "provider_calls": 0,
+  "input_hashes": {
+    "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/bxd-wave-v1/relations.json": "7c5133f8684754c4e214dc529b9fac8b366f7d4906faa8d31edadd8a776f0d50",
+    "reports/reranker-balanced-v1/source-expansion-v1/tvpl-crosscheck-v1/amendment-harness-v1/marker-gap-audit-v1.json": "d6d0b838a8cb94c51869188bdcff0c93532dbc55a405c9a07c55df8eba0e6379",
+    "reports/unified37-train-ready-controller-v1/appendix-payload-index-v1/index.jsonl": "fe82147f14961b0bd7e3959ac6b35da5ed99894ea191f2942459f2dc664c5519",
+    "reports/unified37-train-ready-controller-v1/table-fidelity-audit-v1/audit.jsonl": "434b990db073dc8df581013a11b1714fc46f67c2396a3bd187026d6edec6cfcc",
+    "reports/unified37-train-ready-controller-v1/appendix-structure-repair-v1/remaining-nine-dispositions.json": "03c2c7175e27172b04403bb143bf005495be9202e90daaf7921ffc35450ca0ee",
+    "reports/unified37-train-ready-controller-v1/appendix-payload-index-v1/manifest.json": "5e1048d0f9a1982f49fb2db18ae3d3b5f6e7147986c66d18da28c6cd8425ad5a",
+    "reports/unified37-train-ready-controller-v1/table-fidelity-audit-v1/manifest.json": "9ed24767d41b7773268c7d699ebf8881f0960af977b5002223f53b54db7a07a2",
+    "reports/unified37-train-ready-controller-v1/appendix-structure-repair-v1/manifest.json": "e77e255e0c4ab164e0dd669f16f97f5a4272e92af5b4caa894db14141456023b"
+  },
+  "marker_count": 50,
+  "edge_target_markers": 47,
+  "additional_identity_markers": 3,
+  "dispositions": {
+    "QUARANTINE_REVERSE_CLOSURE_PENDING": 47,
+    "QUARANTINE_GUIDANCE_SOURCE_BINDING_PENDING": 1,
+    "QUARANTINE_EXACT_PAYLOAD_AND_SCOPE_BINDING_PENDING": 1,
+    "QUARANTINE_EXACT_PAYLOAD_UNRESOLVED": 1
+  },
+  "local_search_file_count": 41,
+  "local_search_hit_file_counts": {
+    "3942/CĐBVN-TCGT": 0,
+    "3017/CĐBVN-TCGT": 0,
+    "3942": 0,
+    "3017": 0
+  },
+  "per_marker_local_probe": {
+    "markers_with_any_hits": 50,
+    "markers_no_hit": 0,
+    "hit_file_count_min": 4,
+    "hit_file_count_max": 5
+  },
+  "official_cv3942_identity_discovered": true,
+  "cv3942_payload_hash_pinned": false,
+  "cv3017_payload_resolved": false,
+  "reverse_closure_complete": false,
+  "table_fidelity_certified": 0,
+  "train_admitted": 0,
+  "gate": "QUARANTINED_BOUNDED_SEARCH_ONLY",
+  "limitations": [
+    "Search results/no-hits are query- and corpus-bounded only.",
+    "All 50 markers retain quarantine pending exact source/reverse witnesses.",
+    "Existing appendix/table artifacts have locator/scope value only; table payload fidelity remains uncertified."
+  ]
+}

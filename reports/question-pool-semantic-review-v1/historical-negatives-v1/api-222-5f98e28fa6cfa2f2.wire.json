@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-BBDkaoSaN5q31e8P_eeN2As",
+  "object": "chat.completion",
+  "created": 1793331205,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0211::historical-rejudge::3\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn chỉ quy định trách nhiệm dừng phương tiện, giữ nguyên hiện trường và báo tin khi xảy ra tai nạn, không đề cập đến việc cung cấp thông tin xác định danh tính hay thông tin liên quan.\"\n    },\n    {\n      \"id\": \"s500_0243::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn quy định về giá dịch vụ kiểm định lại xe cơ giới, xe máy chuyên dùng, hoàn toàn không liên quan đến tiêu chuẩn giáo viên dạy lái xe hay giấy phép xe tập lái.\"\n    },\n    {\n      \"id\": \"s500_0243::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn quy định về chi phí phát sinh khi cung cấp dịch vụ kiểm định ngoài cơ sở đăng kiểm, không liên quan đến nội dung hỏi về giáo viên dạy lái xe và xe tập lái.\"\n    },\n    {\n      \"id\": \"s500_0248::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn nói về trách nhiệm khi xảy ra tai nạn giao thông đường bộ, không liên quan đến quy định báo hiệu khi xe chở hàng xếp vượt phía trước và sau xe.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4033,
+    "completion_tokens": 469,
+    "total_tokens": 4502
+  }
+}

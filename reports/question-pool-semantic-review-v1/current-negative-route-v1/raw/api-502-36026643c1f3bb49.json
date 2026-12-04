@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4498,
+    "completion_tokens": 432,
+    "total_tokens": 4930,
+    "completion_tokens_details": {
+      "reasoning_tokens": 928
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "amendment-wave-018::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ quy định về khối lượng toàn bộ của tổ hợp xe ô tô kéo rơ moóc (chỉ dẫn chiếu chung tới Điều 14) mà không cung cấp quy định cụ thể về tải trọng của cụm trục kép có khoảng cách hai tâm trục dưới 1,0 mét.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không nêu mức tải trọng của cụm trục xe (≤ 11 tấn)."
+          }
+        ]
+      },
+      {
+        "id": "amendment-wave-018::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về chiều dài xếp hàng hóa cho phép trên phương tiện giao thông cơ giới đường bộ (sửa đổi Điều 17), hoàn toàn không liên quan đến tải trọng cụm trục kép theo Điều 14.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không có thông tin về tải trọng cụm trục xe ≤ 11 tấn."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 12.72,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

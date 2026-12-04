@@ -1,0 +1,126 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 9541,
+    "completion_tokens": 1841,
+    "total_tokens": 11382,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4996
+    }
+  },
+  "response": {
+    "id": "job_a9076445deaf9f76",
+    "source_hash": "60ca800335cbbcc2b265bfe952e4bf49ae7a50799675871c6d583890eb5e0060",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định về thời điểm có hiệu lực thi hành của Nghị định."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định bãi bỏ toàn bộ các Nghị định số 109/2009/NĐ-CP, Nghị định số 30/2024/NĐ-CP, Nghị định số 80/2009/NĐ-CP."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định bãi bỏ một số điều, khoản của Nghị định số 10/2020/NĐ-CP về kinh doanh và điều kiện kinh doanh vận tải bằng xe ô tô."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Quy định bãi bỏ các cụm từ liên quan đến thiết bị giám sát hành trình, camera và bãi bỏ Điều 32 Nghị định số 10/2020/NĐ-CP."
+      }
+    ],
+    "units": [
+      {
+        "id": "p1",
+        "source_unit_id": "b1",
+        "fact": "Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025.",
+        "road_domain": true,
+        "classification": "validity",
+        "subject": "Nghị định này",
+        "vehicle": null,
+        "action": "có hiệu lực thi hành",
+        "conditions": [],
+        "thresholds": [
+          "từ ngày 01 tháng 01 năm 2025"
+        ],
+        "exceptions": [],
+        "topic": "Hiệu lực thi hành của văn bản"
+      },
+      {
+        "id": "p2",
+        "source_unit_id": "b2",
+        "fact": "Kể từ ngày Nghị định này có hiệu lực thi hành, bãi bỏ Nghị định số 109/2009/NĐ-CP ngày 01 tháng 12 năm 2009 của Chính phủ quy định tín hiệu của xe được quyền ưu tiên, Nghị định số 30/2024/NĐ-CP ngày 07 tháng 3 năm 2024 của Chính phủ quy định về quản lý phương tiện giao thông cơ giới đường bộ đăng ký tại nước ngoài, do người nước ngoài đưa vào Việt Nam du lịch, Nghị định số 80/2009/NĐ-CP ngày 01 tháng 10 năm 2009 của Chính phủ quy định xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái bên phải tham gia giao thông tại Việt Nam.",
+        "road_domain": true,
+        "classification": "amendment",
+        "subject": "Nghị định này",
+        "vehicle": "xe được quyền ưu tiên, phương tiện giao thông cơ giới đường bộ đăng ký tại nước ngoài, xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái bên phải",
+        "action": "bãi bỏ văn bản",
+        "conditions": [
+          "Kế từ ngày Nghị định này có hiệu lực thi hành"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Bãi bỏ toàn bộ văn bản quy phạm pháp luật"
+      },
+      {
+        "id": "p3",
+        "source_unit_id": "b3",
+        "fact": "Kể từ ngày Nghị định này có hiệu lực thi hành, bãi bỏ Điều 12, khoản 2 Điều 13, khoản 2 Điều 14, khoản 13 Điều 22, khoản 9 Điều 23, khoản 3 Điều 26, khoản 5, khoản 8 Điều 34 Nghị định số 10/2020/NĐ-CP ngày 17 tháng 01 năm 2020 của Chính phủ quy định về kinh doanh và điều kiện kinh doanh vận tải bằng xe ô tô (đã được sửa đổi, bổ sung tại Nghị định số 47/2022/NĐ-CP ngày 19 tháng 7 năm 2022 và Nghị định số 41/2024/NĐ-CP ngày 16 tháng 4 năm 2024 của Chính phủ).",
+        "road_domain": true,
+        "classification": "amendment",
+        "subject": "Nghị định này",
+        "vehicle": "xe ô tô",
+        "action": "bãi bỏ điều, khoản trong văn bản",
+        "conditions": [
+          "Kế từ ngày Nghị định này có hiệu lực thi hành"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Bãi bỏ điều khoản về kinh doanh và điều kiện kinh doanh vận tải bằng xe ô tô"
+      },
+      {
+        "id": "p4",
+        "source_unit_id": "b4",
+        "fact": "Kể từ ngày Nghị định này có hiệu lực thi hành, bãi bỏ cụm từ “Thiết bị giám sát hành trình của xe ô tô” quy định tại khoản 4, cụm từ “Cung cấp, quản lý và sử dụng dữ liệu từ thiết bị giám sát hành trình của xe ô tô; cung cấp, quản lý và sử dụng dữ liệu hình ảnh từ camera lắp trên xe ô tô kinh doanh vận tải;” quy định tại điểm c khoản 5, cụm từ “, trong đó có hệ thống xử lý dữ liệu từ thiết bị giám sát hành trình của xe ô tô” quy định tại khoản 7 Điều 23; cụm từ “thiết bị giám sát hành trình của xe ô tô và” quy định tại khoản 1 Điều 27; cụm từ “, trong đó có hệ thống xử lý dữ liệu từ thiết bị giám sát hành trình của xe ô tô” quy định tại khoản 3 Điều 30, Điều 32 Nghị định số 10/2020/NĐ-CP ngày 17 tháng 01 năm 2020 của Chính phủ quy định về kinh doanh và điều kiện kinh doanh vận tải bằng xe ô tô (đã được sửa đổi, bổ sung theo quy định tại Nghị định số 47/2022/NĐ-CP ngày 19 tháng 7 năm 2022 và Nghị định số 41/2024/NĐ-CP ngày 16 tháng 4 năm 2024 của Chính phủ).",
+        "road_domain": true,
+        "classification": "amendment",
+        "subject": "Nghị định này",
+        "vehicle": "xe ô tô, xe ô tô kinh doanh vận tải",
+        "action": "bãi bỏ cụm từ và điều khoản trong văn bản",
+        "conditions": [
+          "Kế từ ngày Nghị định này có hiệu lực thi hành"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Bãi bỏ quy định và cụm từ về thiết bị giám sát hành trình và camera trên xe ô tô"
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Trích xuất đầy đủ 4 đơn vị quy định về hiệu lực và bãi bỏ văn bản, điều khoản, cụm từ tại Điều 38 theo đúng nguyên tắc source-relative."
+  },
+  "seconds": 48.16,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3616,
+    "completion_tokens": 462,
+    "total_tokens": 4078
+  },
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0199",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The positive_visible text explicitly establishes the subject (cơ quan Cảnh sát giao thông) and its responsibility under point a, clause 1, Article 79 when directly detecting safety risks for road structures or traffic organization irrationalities. The fact and quote are fully supported.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ quan Cảnh sát giao thông",
+            "quote": "cơ quan Cảnh sát giao thông có trách nhiệm sau đây"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0210",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The positive_visible text establishes the subject (cơ sở đăng kiểm) and clearly specifies that upon revocation, it must submit the certificate to the Sở Giao thông vận tải. The fact and quote are fully supported.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ sở đăng kiểm",
+            "quote": "Cơ sở đăng kiểm"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      }
+    ]
+  },
+  "seconds": 2.12
+}

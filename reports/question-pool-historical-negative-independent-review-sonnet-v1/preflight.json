@@ -1,0 +1,23 @@
+{
+  "revision": "historical-negative-sonnet-audit-v1",
+  "model": "ag/claude-sonnet-4-6",
+  "sample_size": 42,
+  "batch_size": 4,
+  "planned_calls": 11,
+  "shared_prior_requests": 279,
+  "shared_prior_reservation": 6146072,
+  "planned_reservation": 165839,
+  "projected_requests": 290,
+  "projected_reservation": 6311911,
+  "limits": {
+    "request_limit": 500,
+    "token_reservation_limit": 15000000,
+    "authorization": "Root bounded end-to-end extension 2026-10-30; shared cumulative history retained."
+  },
+  "authorized_by": "existing 2026-10-30 bounded campaign policy; sample reduced per root direction",
+  "api_calls_made": 0,
+  "inputs": {
+    "C:\\PROJECT\\GP\\reports\\question-pool-historical-negative-independent-review-sonnet-v1\\sampling-frame.json": "c5dd7929336f40f5bdcbcae5ff2eebb13bf5f9016ffcb6948a21393d2a0611c3",
+    "C:\\PROJECT\\GP\\reports\\question-pool-historical-negative-independent-review-sonnet-v1\\packets.json": "ad7fa6e1469a1baf4bdc41611a4a3f4d38520c1bd6560f91ed8b42c71bda327c"
+  }
+}

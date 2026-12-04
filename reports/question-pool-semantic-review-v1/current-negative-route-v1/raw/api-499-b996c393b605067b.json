@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4764,
+    "completion_tokens": 422,
+    "total_tokens": 5186,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1168
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "amendment-wave-016::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về chiều dài xếp hàng hóa cho phép trên phương tiện giao thông cơ giới đường bộ, không đề cập đến yêu cầu cố định hàng để tránh xê dịch, rơi vãi khi vận chuyển.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không chứa thông tin về việc bảo đảm không xê dịch, rơi vãi trong quá trình vận chuyển."
+          }
+        ]
+      },
+      {
+        "id": "amendment-wave-016::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về khối lượng toàn bộ của tổ hợp xe ô tô kéo rơ moóc, hoàn toàn không liên quan đến quy định cố định hàng hóa để chống xê dịch, rơi vãi.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không có thông tin về việc cố định hàng để bảo đảm không xê dịch, rơi vãi trong quá trình vận chuyển."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 15.72,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

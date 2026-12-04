@@ -1,0 +1,23 @@
+{
+  "version": "post-hotfix-source-file-verification-v1",
+  "checked_at": "2026-10-04 09:49:23 UTC",
+  "read_only": true,
+  "remote_app_mutations": 0,
+  "sandbox": "75d25fe0-ca13-4bcc-aa82-d00ab69ea1f7",
+  "source_prefix": "/home/daytona/traffic-rag/app/current/",
+  "scope": "Two actual deployed files downloaded via SDK and compared byte-for-byte with current local files. Not whole-release/codebase parity.",
+  "rows": [
+    {
+      "path": "traffic_rag/runtime/citations.py",
+      "remote_sha256": "b5ea81a511aec2b01c873aac8cefd0891e3038ff7171c9281214ddff45233105",
+      "local_sha256": "b5ea81a511aec2b01c873aac8cefd0891e3038ff7171c9281214ddff45233105",
+      "byte_equal": true
+    },
+    {
+      "path": "traffic_rag/storage/sqlite.py",
+      "remote_sha256": "1a44d906cbec2394bce85c5f4b732429fd71e588b76a413607e78787fe25cd77",
+      "local_sha256": "1a44d906cbec2394bce85c5f4b732429fd71e588b76a413607e78787fe25cd77",
+      "byte_equal": true
+    }
+  ]
+}

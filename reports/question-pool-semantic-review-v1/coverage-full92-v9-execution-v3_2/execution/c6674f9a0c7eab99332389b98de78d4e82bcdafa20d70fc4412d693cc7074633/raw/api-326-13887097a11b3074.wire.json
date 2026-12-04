@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-VE7kaqKvHf3M2roPj-LEsAY",
+  "object": "chat.completion",
+  "created": 1793347183,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_41d1fd5c6120376e\",\n  \"source_hash\": \"eb37551523a10fb578854785e5852064f13eebd964b5030902d45923cdc1d37e\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Trong thời hạn 07 ngày làm việc kể từ ngày nhận được kết quả đấu giá, biên bản đấu giá, danh sách người trúng đấu giá bằng văn bản điện tử từ tổ chức hành nghề đấu giá tài sản, Bộ Công an ban hành Quyết định phê duyệt kết quả trúng đấu giá.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"normative\",\n      \"subject\": \"Bộ Công an\",\n      \"vehicle\": null,\n      \"action\": \"ban hành Quyết định phê duyệt kết quả trúng đấu giá\",\n      \"conditions\": [\n        \"khi nhận được kết quả đấu giá, biên bản đấu giá, danh sách người trúng đấu giá bằng văn bản điện tử từ tổ chức hành nghề đấu giá tài sản\"\n      ],\n      \"thresholds\": [\n        \"thời hạn 07 ngày làm việc kể từ ngày nhận được kết quả đấu giá, biên bản đấu giá, danh sách người trúng đấu giá bằng văn bản điện tử\"\n      ],\n      \"exceptions\": [],\n      \"topic\": \"phê duyệt kết quả trúng đấu giá\"\n    }\n  ],\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định về thời hạn và thẩm quyền của Bộ Công an ban hành Quyết định phê duyệt kết quả trúng đấu giá.\"\n    }\n  ],\n  \"unresolved_scope\": [],\n  \"completeness_notes\": \"Trích xuất đầy đủ nội dung Điều 17.\"\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5883,
+    "completion_tokens": 482,
+    "total_tokens": 6365,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2891
+    }
+  }
+}

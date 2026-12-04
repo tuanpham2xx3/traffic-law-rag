@@ -1,0 +1,47 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "answer_quality_measured": false,
+  "planner_failures": [],
+  "rows": [
+    {
+      "id": "gqv2_mh_license_points_restore_motorbike:per_aspect",
+      "source_count": 9,
+      "elapsed_ms": 4491.063,
+      "usage": {
+        "input_tokens": 2257,
+        "output_tokens": 581,
+        "thought_tokens": 0,
+        "total_tokens": 3260,
+        "cached_tokens": 0
+      },
+      "coverage": [
+        {
+          "aspect_id": "a1",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+              "quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+            }
+          ],
+          "reason": "Nguồn quy định rõ thời gian làm bài (19 phút), số câu hỏi (25 câu trắc nghiệm) và ngưỡng đạt (từ 21/25 điểm trở lên, không sai câu điểm liệt) đối với bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1."
+        },
+        {
+          "aspect_id": "a2",
+          "status": "supported",
+          "supports": [
+            {
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+              "quote": "Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+            }
+          ],
+          "reason": "Nguồn quy định rõ thời gian làm bài (26 phút), số câu hỏi (45 câu trắc nghiệm) và ngưỡng đạt (từ 41/45 điểm trở lên, không sai câu điểm liệt) đối với bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng D1."
+        }
+      ],
+      "span_validation_passed": true,
+      "semantic_vote_advisory": true,
+      "version": "semantic-coverage-shadow-v3-source-context"
+    }
+  ]
+}

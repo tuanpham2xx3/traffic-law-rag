@@ -169,6 +169,61 @@ class ProfiledLeafRetriever(StubRetriever):
         }
 
 
+class AlcoholComparisonProfileRetriever(StubRetriever):
+    """Closed three-source pack for the reviewed car alcohol comparison."""
+
+    CHUNK_IDS = (
+        "LAW-TTATGTDB-2024-P1::dieu_9::khoan_2::0068",
+        "ND-168-2024::dieu_6::khoan_6::diem_c::0123",
+        "ND-168-2024::dieu_6::khoan_11::diem_a::0135",
+    )
+
+    def __init__(self):
+        super().__init__()
+        self.config.enforce_rf15_leaf_contract = True
+        texts = (
+            "Điều khiển phương tiện mà trong máu hoặc hơi thở có nồng độ cồn là hành vi bị nghiêm cấm.",
+            "Ô tô có nồng độ cồn chưa vượt quá 50 miligam/100 mililít máu bị phạt từ 6.000.000 đồng đến 8.000.000 đồng.",
+            "Ô tô có nồng độ cồn vượt quá 80 miligam/100 mililít máu bị phạt từ 30.000.000 đồng đến 40.000.000 đồng.",
+        )
+        self._chunks = [
+            {
+                "chunk_id": chunk_id,
+                "doc_id": chunk_id.split("::", 1)[0],
+                "title": "Reviewed alcohol evidence",
+                "text": text,
+                "validity": {
+                    "effective_date": "2025-01-01",
+                    "effective_date_verified": True,
+                    "status_hint": "in_force",
+                },
+            }
+            for chunk_id, text in zip(self.CHUNK_IDS, texts)
+        ]
+        self._chunks_by_id = {row["chunk_id"]: row for row in self._chunks}
+
+    def retrieve(self, query, *, request_id=None):
+        self.retrieve_calls += 1
+        return {
+            "request_id": request_id,
+            "retriever_variant": self.config.variant,
+            "config_version": self.config.config_version,
+            "top_k": len(self.CHUNK_IDS),
+            "candidate_k": None,
+            "latency_ms": 0.0,
+            "query_sha256": sha256_text(query),
+            "retrieved_chunk_ids": list(self.CHUNK_IDS),
+            "retrieved_doc_ids": ["LAW-TTATGTDB-2024-P1", "ND-168-2024"],
+            "ranked_chunks": [
+                {"rank": rank, "chunk_id": chunk_id, "doc_id": chunk_id.split("::", 1)[0]}
+                for rank, chunk_id in enumerate(self.CHUNK_IDS, start=1)
+            ],
+            "filters": {},
+            "error": None,
+            "fallback": None,
+        }
+
+
 class LegalCandidateRetriever(StubRetriever):
     CHUNK_ID = "TT-79-2024-BCA::dieu_14::khoan_1::diem_d::0096"
 
@@ -301,7 +356,7 @@ def test_parser_v2_serve_is_selected_for_lossless_request(tmp_path, monkeypatch)
     assert event["output"]["selected_parser"] == "v2"
 
 
-def test_parser_v2_non_committed_scenario_never_reaches_retrieval(tmp_path, monkeypatch):
+def test_parser_v2_non_committed_scenario_asks_for_clarification_without_retrieval(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     monkeypatch.setenv("TRAFFIC_RAG_PARSER_V2_MODE", "serve")
     retriever = StubRetriever()
@@ -309,8 +364,9 @@ def test_parser_v2_non_committed_scenario_never_reaches_retrieval(tmp_path, monk
 
     result = runtime.answer({"request_id": "parser-v2-denied", "query": "toi khong vuot den do"})
 
-    assert result["ok"] is False
-    assert result["error"]["subclass"] == "non_committed_scenario"
+    assert result["ok"] is True, result
+    assert result["status"] == "needs_clarification"
+    assert result["clarification"]["slot"] == "violation_type"
     assert retriever.retrieve_calls == 0
 
 
@@ -579,6 +635,58 @@ def test_rf15_legal_candidate_shadow_runs_gate_without_provider(tmp_path, monkey
     assert provider.calls == []
 
 
+def test_exact_document_bypass_cannot_reenter_vehicle_sanction_branches(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE", "serve")
+    retriever = StubRetriever()
+    provider = MockGeminiProvider(responses=[{"answer": "Verified answer", "citations": ["chunk-1"]}])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+    monkeypatch.setattr(runtime, "_retriever_for_variant", lambda variant: retriever)
+    result = runtime.answer({"request_id": "old-license-bypass", "query": "Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực có phải đổi ngay không?"})
+    assert retriever.retrieve_calls == 1
+    assert (result.get("error") or {}).get("subclass") != "rf15_all_branches_unverified"
+    assert result["meta"]["route_decision"].get("rf15") != "branch_scenarios"
+
+
+def test_rf15_reviewed_speed_10_to_20_uses_exact_profile(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE", "serve")
+    retriever = RuntimeRetriever(RuntimeRetrieverConfig(
+        variant=RETRIEVER_BM25_SAFE_ROUTER,
+        chunks_path=Path("data/laws/chunks/corpus_v1_chunks.jsonl"),
+        top_k=10,
+    ))
+    answer = "Ô tô chạy quá tốc độ từ 10 km/h đến 20 km/h bị phạt từ 4.000.000 đồng đến 6.000.000 đồng."
+    provider = MockGeminiProvider(responses=[{"answer": answer, "citations": []}] * 3)
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+    result = runtime.answer({"request_id": "profile-gap-speed", "query": "Ô tô chạy quá tốc độ quy định từ 10 km/h đến 20 km/h bị phạt bao nhiêu?"})
+    assert result["ok"] is True, result
+    assert result["citations"] == ["ND-168-2024::dieu_6::khoan_5::diem_dd::0095"]
+    assert result["meta"]["rf15"]["evidence_profile_id"] == "speeding_car_10_to_20"
+
+
+def test_rf15_reviewed_expired_license_under_year_uses_exact_profile(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    retriever = RuntimeRetriever(RuntimeRetrieverConfig(
+        variant=RETRIEVER_BM25_SAFE_ROUTER,
+        chunks_path=Path("data/laws/chunks/corpus_v1_chunks.jsonl"),
+        top_k=10,
+    ))
+    answer = "Lái ô tô với GPLX hết hạn dưới một năm bị phạt từ 8.000.000 đồng đến 10.000.000 đồng."
+    provider = MockGeminiProvider(responses=[{
+        "answer": answer,
+        "citations": ["ND-168-2024::dieu_18::khoan_8::diem_a::0403"],
+    }])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+    result = runtime.answer({
+        "request_id": "expired-license-under-year",
+        "query": "Lái ô tô với GPLX đã hết hạn dưới 01 năm bị phạt bao nhiêu theo Nghị định 168/2024/NĐ-CP?",
+    })
+    assert result["ok"] is True, result
+    assert result["citations"] == ["ND-168-2024::dieu_18::khoan_8::diem_a::0403"]
+    assert result["meta"]["rf15"]["evidence_profile_id"] == "expired_license_car_under_one_year"
+
+
 def test_rf15_legal_candidate_serve_answers_only_from_admitted_evidence(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     monkeypatch.setenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE", "serve")
@@ -787,14 +895,76 @@ def test_rf15_multi_issue_runtime_keeps_only_verified_leaf_citations_in_partial_
     assert len(result["citations"]) == 2
 
 
-def test_rf15_runtime_rejects_historical_question_without_validity_evidence(tmp_path, monkeypatch):
+def test_rf15_runtime_routes_historical_question_to_verified_evidence(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     retriever = StubRetriever()
-    runtime = _runtime(tmp_path, MockGeminiProvider(responses=[]), retriever=retriever)
+    runtime = _runtime(
+        tmp_path,
+        MockGeminiProvider(responses=[{"answer": "Quy định chuyển tiếp", "citations": ["chunk-1"]}]),
+        retriever=retriever,
+    )
     result = runtime.answer({"request_id": "rf15-date", "query": "vuot toc do truoc nam 2025 phat sao"})
-    assert result["ok"] is False
-    assert result["error"]["subclass"] == "rf15_validity_metadata_required"
-    assert retriever.retrieve_calls == 0
+    assert result["ok"] is True
+    assert result["citations"] == ["chunk-1"]
+    assert retriever.retrieve_calls == 1
+
+
+def test_validity_query_retries_once_when_provider_omits_citations(tmp_path):
+    provider = MockGeminiProvider(
+        responses=[
+            {"answer": "Thiếu nguồn", "citations": []},
+            {"answer": "Có nguồn", "citations": ["chunk-1"]},
+        ]
+    )
+    runtime = _runtime(tmp_path, provider)
+
+    result = runtime.answer({"request_id": "validity-retry", "query": "quy dinh nay ap dung tu khi nao?"})
+
+    assert result["ok"] is True, result
+    assert result["citations"] == ["chunk-1"]
+    assert len(provider.calls) == 2
+
+
+def test_route_temporal_query_retries_once_when_provider_omits_citations(tmp_path):
+    provider = MockGeminiProvider(
+        responses=[
+            {"answer": "Thiếu nguồn", "citations": []},
+            {"answer": "Có nguồn", "citations": ["chunk-1"]},
+        ]
+    )
+    runtime = _runtime(tmp_path, provider)
+
+    result = runtime.answer(
+        {
+            "request_id": "route-temporal-retry",
+            "query": (
+                "Bảo hành, sửa chữa cấp bách do thiên tai và việc sửa chữa, thay thế "
+                "thiết bị trong điều kiện nào không phải cấp giấy phép?"
+            ),
+        }
+    )
+
+    assert result["ok"] is True, result
+    assert result["citations"] == ["chunk-1"]
+    assert len(provider.calls) == 2
+
+
+def test_validity_query_allows_second_bounded_citation_retry(tmp_path):
+    provider = MockGeminiProvider(
+        responses=[
+            {"answer": "Thiếu nguồn", "citations": []},
+            {"answer": "Vẫn thiếu nguồn", "citations": []},
+            {"answer": "Có nguồn", "citations": ["chunk-1"]},
+        ]
+    )
+    runtime = _runtime(tmp_path, provider)
+
+    result = runtime.answer({"request_id": "validity-retry-two", "query": "quy dinh nay ap dung tu khi nao?"})
+
+    assert result["ok"] is True, result
+    assert result["citations"] == ["chunk-1"]
+    assert len(provider.calls) == 3
+    assert provider.calls[1]["prompt_sha256"] != provider.calls[2]["prompt_sha256"]
 
 
 def test_runtime_reveals_and_caches_only_verified_answers(tmp_path):
@@ -841,6 +1011,82 @@ def test_runtime_rejects_empty_provider_citations_with_subclass(tmp_path):
     assert result["error"]["class"] == "source_verification_failed"
     assert result["error"]["subclass"] == "provider_empty_citations"
     assert result["meta"]["failure_stage"] == "provider_output"
+
+
+def test_rf15_reviewed_leaf_recovers_only_its_allowed_profile_citation(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    answer = "Ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng."
+    provider = MockGeminiProvider(responses=[{"answer": answer, "citations": []}] * 3)
+    retriever = RuntimeRetriever(
+        RuntimeRetrieverConfig(
+            variant=RETRIEVER_BM25_SAFE_ROUTER,
+            chunks_path=Path("data/laws/chunks/corpus_v1_chunks.jsonl"),
+            top_k=10,
+        )
+    )
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({
+        "request_id": "rf15-speed-citation-recovery",
+        "query": "Ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt bao nhiêu?",
+    })
+
+    assert result["ok"] is True, result
+    assert result["citations"] == ["ND-168-2024::dieu_6::khoan_6::diem_a::0103"]
+    assert result["meta"]["gemini"]["citation_recovery"] == "reviewed_leaf_profile"
+    assert len(provider.calls) == 3
+
+
+def test_rf15_reviewed_alcohol_comparison_uses_focused_multi_source_profile(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    answer = (
+        "Pháp luật cấm điều khiển ô tô khi trong máu hoặc hơi thở có nồng độ cồn. "
+        "Mức chưa vượt quá 50 mg/100 ml máu bị phạt từ 6.000.000 đồng đến 8.000.000 đồng; "
+        "mức vượt quá 80 mg/100 ml máu bị phạt từ 30.000.000 đồng đến 40.000.000 đồng."
+    )
+    retriever = AlcoholComparisonProfileRetriever()
+    provider = MockGeminiProvider(responses=[{
+        "answer": answer,
+        "citations": list(retriever.CHUNK_IDS),
+    }])
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({
+        "request_id": "rf15-alcohol-comparison",
+        "query": (
+            "Theo luật, lái ô tô có nồng độ cồn nào cũng bị cấm đúng không; "
+            "nếu chưa vượt quá 50 mg/100 ml máu và nếu vượt quá 80 mg/100 ml máu thì phạt bao nhiêu?"
+        ),
+    })
+
+    assert result["meta"]["rf15"]["plan_decision"] == "single_leaf_focused"
+    assert result["meta"]["rf15"]["evidence_profile_id"] == "alcohol_car_low_high_comparison"
+    assert result["ok"] is True, result
+    assert set(result["citations"]) == set(retriever.CHUNK_IDS)
+
+
+def test_rf15_reviewed_alcohol_comparison_recovers_complete_profile_when_provider_omits_citations(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    answer = (
+        "Pháp luật cấm điều khiển ô tô khi trong máu hoặc hơi thở có nồng độ cồn. "
+        "Mức chưa vượt quá 50 mg/100 ml máu bị phạt từ 6.000.000 đồng đến 8.000.000 đồng; "
+        "mức vượt quá 80 mg/100 ml máu bị phạt từ 30.000.000 đồng đến 40.000.000 đồng."
+    )
+    retriever = AlcoholComparisonProfileRetriever()
+    provider = MockGeminiProvider(responses=[{"answer": answer, "citations": []}] * 3)
+    runtime = _runtime(tmp_path, provider, retriever=retriever)
+
+    result = runtime.answer({
+        "request_id": "rf15-alcohol-comparison-empty-citations",
+        "query": (
+            "Theo luật, lái ô tô có nồng độ cồn nào cũng bị cấm đúng không; "
+            "nếu chưa vượt quá 50 mg/100 ml máu và nếu vượt quá 80 mg/100 ml máu thì phạt bao nhiêu?"
+        ),
+    })
+
+    assert result["ok"] is True, result
+    assert set(result["citations"]) == set(retriever.CHUNK_IDS)
+    assert result["meta"]["gemini"]["citation_recovery"] == "reviewed_leaf_profile"
 
 
 def test_runtime_evidence_gate_blocks_wrong_topic_red_light_context_before_provider(tmp_path):

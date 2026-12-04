@@ -1,0 +1,3324 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "pack1-n2--support",
+      "prompt_sha256": "9c4a2262c3fe2e5776c8510095e7aaa0c3cd5deecf9e085c25e727b5b9267c22",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công, cung cấp mã hồ sơ đăng ký xe trực tuyến hoặc kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe (theo mẫu ĐKX11 ban hành kèm theo\nThông tư này) tại cơ quan đăng ký xe"
+              }
+            ],
+            "reason": "Nội dung kê khai mẫu ĐKX11 tại cơ quan đăng ký xe hoặc kê khai trên cổng dịch vụ công hoàn toàn phù hợp với quy định tại điểm a khoản 1 Điều 17."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "nộp hồ sơ thu hồi quy định tại khoản 1 Điều 16 Thông tư này và nhận giấy hẹn trả kết quả chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe theo quy định;"
+              }
+            ],
+            "reason": "Nội dung nộp hồ sơ thu hồi và nhận giấy hẹn trả kết quả hoàn toàn được chứng minh bởi trích đoạn tại điểm a khoản 1 Điều 17."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4055.856,
+      "usage": {
+        "input_tokens": 942,
+        "output_tokens": 400,
+        "thought_tokens": 0,
+        "total_tokens": 2020,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n2--completeness",
+      "prompt_sha256": "3a5a87137e58127b2cc909024899931f64ad88cf211b290dba4942f25cb6f4c2",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe theo mẫu ĐKX11 tại cơ quan đăng ký xe, hoặc kê khai trên cổng dịch vụ công và cung cấp mã hồ sơ đăng ký xe trực tuyến.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công, cung cấp mã hồ sơ đăng ký xe trực tuyến hoặc kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe (theo mẫu ĐKX11 ban hành kèm theo\nThông tư này) tại cơ quan đăng ký xe"
+              }
+            ],
+            "reason": "Dự thảo trả lời đầy đủ địa điểm/hình thức kê khai nộp mẫu ĐKX11 trong thủ tục thu hồi khi sang tên xe theo nguồn trích dẫn (kê khai tại cơ quan đăng ký xe hoặc kê khai trên cổng dịch vụ công)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2301.947,
+      "usage": {
+        "input_tokens": 847,
+        "output_tokens": 250,
+        "thought_tokens": 0,
+        "total_tokens": 1511,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n3--support",
+      "prompt_sha256": "77de18d76cf1d8497cec5f1238eb51b89e2a6db7bc9f678735d96dd3787c5ef1",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "1. Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến toàn trình đối với xe cơ giới hết niên hạn sử dụng, hư hỏng không sử dụng được; xe bị thải bỏ, bị mất không tìm được và chủ xe đề nghị thu hồi chứng nhận đăng ký xe, biển số xe.\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công và nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích;"
+              }
+            ],
+            "reason": "Nội dung hoàn toàn được hỗ trợ bởi quy định tại khoản 1 và điểm a khoản 1 Điều 26 Thông tư 79/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1797.453,
+      "usage": {
+        "input_tokens": 916,
+        "output_tokens": 230,
+        "thought_tokens": 0,
+        "total_tokens": 1442,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n3--completeness",
+      "prompt_sha256": "153c5e3dd9cd8698026509be3090d2cdd2f9d6f4e2ec97f9a90c6117824cfc5e",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Việc thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến toàn trình đối với trường hợp xe bị mất không tìm được và chủ xe đề nghị thu hồi chứng nhận đăng ký xe, biển số xe được thực hiện như sau: Chủ xe tiến hành kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công, đồng thời nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "1. Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến toàn trình đối với xe cơ giới hết niên hạn sử dụng, hư hỏng không sử dụng được; xe bị thải bỏ, bị mất không tìm được và chủ xe đề nghị thu hồi chứng nhận đăng ký xe, biển số xe.\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công và nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích;"
+              }
+            ],
+            "reason": "Draft fully and accurately answers the procedure for full online revocation of registration/license plate for a lost vehicle based on the cited provision."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3129.052,
+      "usage": {
+        "input_tokens": 863,
+        "output_tokens": 331,
+        "thought_tokens": 0,
+        "total_tokens": 1734,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n4--support",
+      "prompt_sha256": "7ab189b118e8e677791cce0d07fb66d50ba930e9ba7381c2c43f19f5dddb29c4",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336",
+                "source_quote": "2. Bãi bỏ các văn bản sau:\n\nb) Điều 2 Thông tư số 28/2024/TT-BCA"
+              }
+            ],
+            "reason": "Khẳng định việc bãi bỏ Điều 2 Thông tư 28/2024/TT-BCA được quy định tại điểm b khoản 2 Điều 38 Thông tư số 79/2024/TT-BCA hoàn toàn chính xác theo nguồn trích dẫn."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336",
+                "source_quote": "2. Bãi bỏ các văn bản sau:\n\nb) Điều 2 Thông tư số 28/2024/TT-BCA ngày 29 ngày 6 tháng 2024 sửa đổi, bổ sung một số điều của Thông tư số 32/2023/TT-BCA ngày 01 tháng 8 năm 2023 của Bộ trưởng Bộ Công an quy định nhiệm vụ, quyền hạn, hình thức, nội dung và quy trình tuần tra, kiểm soát, xử lý vi phạm hành chính về giao thông đường bộ của Cảnh sát giao thông;"
+              }
+            ],
+            "reason": "Nội dung bãi bỏ quy định này khớp từng chữ với điểm b khoản 2 Điều 38 của Thông tư 79/2024/TT-BCA."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336",
+                "source_quote": "Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới."
+              }
+            ],
+            "reason": "Nội dung phần còn lại của tên văn bản bãi bỏ khớp chính xác với nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 5351.695,
+      "usage": {
+        "input_tokens": 1310,
+        "output_tokens": 521,
+        "thought_tokens": 0,
+        "total_tokens": 3047,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n4--completeness",
+      "prompt_sha256": "6c64e94fed5e243cd4c2a208244c8b75117f5d1d3c7f0e0358bc1397aa5e58b1",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Việc bãi bỏ Điều 2 Thông tư số 28/2024/TT-BCA được quy định tại điểm b khoản 2 Điều 38 Thông tư số 79/2024/TT-BCA. Theo đó, bãi bỏ Điều 2 Thông tư số 28/2024/TT-BCA ngày 29 ngày 6 tháng 2024 sửa đổi, bổ sung một số điều của Thông tư số 32/2023/TT-BCA ngày 01 tháng 8 năm 2023 của Bộ trưởng Bộ Công an quy định nhiệm vụ, quyền hạn, hình thức, nội dung và quy trình tuần tra, kiểm soát, xử lý vi phạm hành chính về giao thông đường bộ của Cảnh sát giao thông; Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336",
+                "source_quote": "2. Bãi bỏ các văn bản sau:\n\nb) Điều 2 Thông tư số 28/2024/TT-BCA ngày 29 ngày 6 tháng 2024 sửa đổi, bổ sung một số điều của Thông tư số 32/2023/TT-BCA ngày 01 tháng 8 năm 2023 của Bộ trưởng Bộ Công an quy định nhiệm vụ, quyền hạn, hình thức, nội dung và quy trình tuần tra, kiểm soát, xử lý vi phạm hành chính về giao thông đường bộ của Cảnh sát giao thông; Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới."
+              }
+            ],
+            "reason": "Draft specifies the exact document (Thông tư số 79/2024/TT-BCA) and provision (điểm b khoản 2 Điều 38) that repeals Article 2 of Circular 28/2024/TT-BCA, fully matching the cited source."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4212.815,
+      "usage": {
+        "input_tokens": 1062,
+        "output_tokens": 546,
+        "thought_tokens": 0,
+        "total_tokens": 2164,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n5--support",
+      "prompt_sha256": "5348b52c12c50bdd97e9632e5d62c03eee4f4641282f73f143a803d9844cf508",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "2. Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư này và nhận giấy hẹn trả kết quả theo quy định;"
+              }
+            ],
+            "reason": "Nội dung dự thảo hoàn toàn phù hợp với quy định tại khoản 2 và điểm a khoản 2 Điều 26 Thông tư 79/2024/TT-BCA về thủ tục kê khai và nộp hồ sơ thu hồi trực tiếp tại cơ quan đăng ký xe."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2720.777,
+      "usage": {
+        "input_tokens": 802,
+        "output_tokens": 230,
+        "thought_tokens": 0,
+        "total_tokens": 1567,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n5--completeness",
+      "prompt_sha256": "1c8bda3213096d9b9ccdc1af47bc2f2b72f552bdb37a7f46658e687e888bf6f4",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Khi làm thủ tục thu hồi trực tiếp tại cơ quan đăng ký xe, chủ xe thực hiện kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trực tiếp tại cơ quan đăng ký xe, đồng thời nộp hồ sơ thu hồi và nhận giấy hẹn trả kết quả theo quy định.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư này và nhận giấy hẹn trả kết quả theo quy định;"
+              }
+            ],
+            "reason": "Draft accurately and fully specifies that when performing the revocation procedure directly at the vehicle registration agency, the vehicle owner declares the 'giấy khai thu hồi chứng nhận đăng ký xe, biển số xe' directly at the registration agency, fully supported by cited point a clause 2 Article 26 of Circular 79/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2651.392,
+      "usage": {
+        "input_tokens": 807,
+        "output_tokens": 272,
+        "thought_tokens": 0,
+        "total_tokens": 1404,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n7--support",
+      "prompt_sha256": "e23f8b637e844115d357954a11d70254a2811198b033e386a0abeb83796a5997",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "2. Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư này và nhận giấy hẹn trả kết quả theo quy định;"
+              }
+            ],
+            "id": "p1",
+            "reason": "Nội dung phản ánh chính xác quy định tại điểm a khoản 2 Điều 26 về việc kê khai và nộp hồ sơ thu hồi chứng nhận đăng ký xe, biển số xe.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2213.505,
+      "usage": {
+        "input_tokens": 851,
+        "output_tokens": 251,
+        "thought_tokens": 0,
+        "total_tokens": 1527,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n7--completeness",
+      "prompt_sha256": "0fc55c9837df84869acc5e95b7b646d8cdf1365dcb17700f64e2544ffee679de",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "chủ xe có thể kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, sau đó nộp hồ sơ thu hồi theo quy định và nhận giấy hẹn trả kết quả.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư này và nhận giấy hẹn trả kết quả theo quy định;"
+              }
+            ],
+            "reason": "Draft accurately answers whether the revocation declaration can be submitted online or in person, fully supported by the cited legal source."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2789.312,
+      "usage": {
+        "input_tokens": 808,
+        "output_tokens": 263,
+        "thought_tokens": 0,
+        "total_tokens": 1721,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n8--support",
+      "prompt_sha256": "7ae2a4230f0ba2908afe4fa659acfaabd3bf0617b466421152606aef2db0a9cd",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "1. Thủ tục thu hồi\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công, cung cấp mã hồ sơ đăng ký xe trực tuyến hoặc kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe (theo mẫu ĐKX11 ban hành kèm theo\nThông tư này) tại cơ quan đăng ký xe;"
+              }
+            ],
+            "reason": "Nội dung được hỗ trợ đầy đủ bởi điểm a khoản 1 Điều 17: trong thủ tục thu hồi, chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe theo mẫu ĐKX11 tại cơ quan đăng ký xe."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2727.094,
+      "usage": {
+        "input_tokens": 774,
+        "output_tokens": 205,
+        "thought_tokens": 0,
+        "total_tokens": 1375,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n8--completeness",
+      "prompt_sha256": "80c5e513edbaa2c3b6d92fbba119c0a090c4064ffda0e5d3726ad9e16dae9cbc",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Mẫu ĐKX11 là mẫu giấy khai thu hồi chứng nhận đăng ký xe, biển số xe được chủ xe sử dụng để kê khai trực tiếp tại cơ quan đăng ký xe trong thủ tục thu hồi chứng nhận đăng ký xe, biển số xe.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe (theo mẫu ĐKX11 ban hành kèm theo\nThông tư này) tại cơ quan đăng ký xe"
+              }
+            ],
+            "reason": "Câu trả lời đã nêu đầy đủ trường hợp sử dụng mẫu ĐKX11 (giấy khai thu hồi chứng nhận đăng ký xe, biển số xe khi chủ xe kê khai tại cơ quan đăng ký xe trong thủ tục thu hồi) và khớp chính xác với nội dung nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2608.766,
+      "usage": {
+        "input_tokens": 760,
+        "output_tokens": 224,
+        "thought_tokens": 0,
+        "total_tokens": 1416,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n9--support",
+      "prompt_sha256": "0e1eacc2da045deddaad13f17ef2e519388ae7de3ac7a1b7145474543537235c",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336",
+                "source_quote": "2. Bãi bỏ các văn bản sau:\n\nb) Điều 2 Thông tư số 28/2024/TT-BCA ngày 29 ngày 6 tháng 2024 sửa đổi, bổ sung một số điều của Thông tư số 32/2023/TT-BCA ngày 01 tháng 8 năm 2023 của Bộ trưởng Bộ Công an quy định nhiệm vụ, quyền hạn, hình thức, nội dung và quy trình tuần tra, kiểm soát, xử lý vi phạm hành chính về giao thông đường bộ của Cảnh sát giao thông; "
+              }
+            ],
+            "reason": "Nội dung bãi bỏ Điều 2 Thông tư 28/2024/TT-BCA được nêu chính xác theo điểm b khoản 2 Điều 38."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336",
+                "source_quote": "Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới."
+              }
+            ],
+            "reason": "Phần tiếp theo của tên văn bản sửa đổi được viện dẫn chính xác từ nguồn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3498.87,
+      "usage": {
+        "input_tokens": 1160,
+        "output_tokens": 444,
+        "thought_tokens": 0,
+        "total_tokens": 2408,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n9--completeness",
+      "prompt_sha256": "fffaadf8ea1d47dada0e72aafaf33faed1a6c07565f30035a1a163e4a255aae6",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Quy định bãi bỏ áp dụng đối với Điều 2 Thông tư số 28/2024/TT-BCA ngày 29 ngày 6 tháng 2024 sửa đổi, bổ sung một số điều của Thông tư số 32/2023/TT-BCA ngày 01 tháng 8 năm 2023 của Bộ trưởng Bộ Công an quy định nhiệm vụ, quyền hạn, hình thức, nội dung và quy trình tuần tra, kiểm soát, xử lý vi phạm hành chính về giao thông đường bộ của Cảnh sát giao thông; Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336",
+                "source_quote": "2. Bãi bỏ các văn bản sau:\n\nb) Điều 2 Thông tư số 28/2024/TT-BCA ngày 29 ngày 6 tháng 2024 sửa đổi, bổ sung một số điều của Thông tư số 32/2023/TT-BCA ngày 01 tháng 8 năm 2023 của Bộ trưởng Bộ Công an quy định nhiệm vụ, quyền hạn, hình thức, nội dung và quy trình tuần tra, kiểm soát, xử lý vi phạm hành chính về giao thông đường bộ của Cảnh sát giao thông; Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới."
+              }
+            ],
+            "reason": "Draft provides full details stating clearly that Article 2 of Circular 28/2024/TT-BCA is repealed, accurately matching the cited source."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3477.133,
+      "usage": {
+        "input_tokens": 998,
+        "output_tokens": 465,
+        "thought_tokens": 0,
+        "total_tokens": 2309,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n10--support",
+      "prompt_sha256": "2496646af2da4c230691cb47171a822d63d609647ff87b0a8398cf97e154bc76",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "2. Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư này và nhận giấy hẹn trả kết quả theo quy định;"
+              }
+            ],
+            "reason": "Nội dung phản ánh chính xác quy định về việc kê khai, nộp hồ sơ và nhận giấy hẹn khi thu hồi bằng dịch vụ công trực tuyến một phần hoặc trực tiếp theo điểm a khoản 2 Điều 26."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "1. Thủ tục thu hồi\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công, cung cấp mã hồ sơ đăng ký xe trực tuyến hoặc kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe (theo mẫu ĐKX11 ban hành kèm theo\nThông tư này) tại cơ quan đăng ký xe;"
+              }
+            ],
+            "reason": "Nội dung phản ánh chính xác quy định về việc kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trong trường hợp đăng ký sang tên xe theo điểm a khoản 1 Điều 17."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "nộp hồ sơ thu hồi quy định tại khoản 1 Điều 16 Thông tư này và nhận giấy hẹn trả kết quả chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe theo quy định;"
+              }
+            ],
+            "reason": "Nội dung phản ánh chính xác quy định về nộp hồ sơ thu hồi và nhận giấy hẹn trả kết quả chứng nhận thu hồi theo điểm a khoản 1 Điều 17."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4440.251,
+      "usage": {
+        "input_tokens": 1403,
+        "output_tokens": 658,
+        "thought_tokens": 0,
+        "total_tokens": 3072,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n10--completeness",
+      "prompt_sha256": "389ce02dba43662f3cde89f5d5460f51d59677c677cf722d3956292976363d7c",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Khi thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến một phần hoặc trực tiếp tại cơ quan đăng ký xe, chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, nộp hồ sơ thu hồi theo quy định và nhận giấy hẹn trả kết quả theo quy định.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư này và nhận giấy hẹn trả kết quả theo quy định;"
+              }
+            ],
+            "reason": "Draft provides the procedure for vehicle registration certificate revocation according to the cited legal regulations."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2704.177,
+      "usage": {
+        "input_tokens": 1154,
+        "output_tokens": 238,
+        "thought_tokens": 0,
+        "total_tokens": 1765,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n12--support",
+      "prompt_sha256": "2f2dba065c73e235193cad7f3915463fe33ba1c1e49b13bae2fbf373d46a5640",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công, cung cấp mã hồ sơ đăng ký xe trực tuyến hoặc kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe (theo mẫu ĐKX11 ban hành kèm theo\nThông tư này) tại cơ quan đăng ký xe;"
+              }
+            ],
+            "reason": "Nội dung phản ánh chính xác quy định về việc kê khai giấy khai thu hồi trên cổng dịch vụ công hoặc tại cơ quan đăng ký xe theo mẫu ĐKX11 khi làm thủ tục thu hồi trong sang tên xe."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "nộp hồ sơ thu hồi quy định tại khoản 1 Điều 16 Thông tư này và nhận giấy hẹn trả kết quả chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe theo quy định;"
+              }
+            ],
+            "reason": "Nội dung phản ánh chính xác quy định về việc nộp hồ sơ thu hồi và nhận giấy hẹn trả kết quả chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3057.416,
+      "usage": {
+        "input_tokens": 957,
+        "output_tokens": 406,
+        "thought_tokens": 0,
+        "total_tokens": 1979,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n12--completeness",
+      "prompt_sha256": "82df39bd8a19dcf4fb84d6713168466a091ba5922615762b5ac15a5aa9b019df",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công và cung cấp mã hồ sơ đăng ký xe trực tuyến, hoặc kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe theo mẫu ĐKX11 tại cơ quan đăng ký xe. Sau khi nộp hồ sơ thu hồi theo quy định, chủ xe sẽ nhận giấy hẹn trả kết quả chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe theo quy định",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công, cung cấp mã hồ sơ đăng ký xe trực tuyến hoặc kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe (theo mẫu ĐKX11 ban hành kèm theo\nThông tư này) tại cơ quan đăng ký xe; nộp hồ sơ thu hồi quy định tại khoản 1 Điều 16 Thông tư này và nhận giấy hẹn trả kết quả chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe theo quy định"
+              }
+            ],
+            "reason": "Draft fully and accurately answers where the vehicle owner declares the revocation form (on the public service portal or at the vehicle registration agency) and what document is received (the appointment slip for returning the certificate of revocation) with exact legal backing."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2807.05,
+      "usage": {
+        "input_tokens": 851,
+        "output_tokens": 337,
+        "thought_tokens": 0,
+        "total_tokens": 1593,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n13--support",
+      "prompt_sha256": "ee6873ebabf4f5513a78c3db99efc9c984b8bcd10bce6e4f6e31ede747ea7a21",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công và nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích;"
+              }
+            ],
+            "reason": "Nội dung chính xác theo quy định về thủ tục thu hồi bằng dịch vụ công trực tuyến toàn trình tại điểm a khoản 1 Điều 26."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "2. Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư này và nhận giấy hẹn trả kết quả theo quy định;"
+              }
+            ],
+            "reason": "Nội dung khớp với quy định về thủ tục thu hồi bằng dịch vụ công trực tuyến một phần hoặc trực tiếp tại khoản 2 và điểm a khoản 2 Điều 26."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2376.628,
+      "usage": {
+        "input_tokens": 1343,
+        "output_tokens": 347,
+        "thought_tokens": 0,
+        "total_tokens": 2139,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n13--completeness",
+      "prompt_sha256": "5626c903451db1c81bc391025b48380ff7a30aa48fc2f8eaf1953bfe0e03ea46",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Khi thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến toàn trình, chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công và nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích.\n\nTrong khi đó, khi thực hiện bằng dịch vụ công trực tuyến một phần (hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe), chủ xe kê khai giấy khai thu hồi trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, sau đó nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư số 79/2024/TT-BCA và nhận giấy hẹn trả kết quả theo quy định.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công và nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích;"
+              },
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư này và nhận giấy hẹn trả kết quả theo quy định;"
+              }
+            ],
+            "reason": "Dự thảo đã đối chiếu đầy đủ sự khác biệt về hình thức nộp chứng nhận đăng ký xe khi làm thủ tục thu hồi toàn trình (nộp qua dịch vụ bưu chính công ích) và một phần (nộp hồ sơ thu hồi theo quy định và nhận giấy hẹn trả kết quả) theo đúng Điều 26 Thông tư 79/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2765.667,
+      "usage": {
+        "input_tokens": 1189,
+        "output_tokens": 488,
+        "thought_tokens": 0,
+        "total_tokens": 2017,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n14--support",
+      "prompt_sha256": "ea694168140be97a464dcfcb9b205eb456624679210a22f78bd549daf9a46ece",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336",
+                "source_quote": "2. Bãi bỏ các văn bản sau:\n\nb) Điều 2 Thông tư số 28/2024/TT-BCA ngày 29 ngày 6 tháng 2024 sửa đổi, bổ sung một số điều của Thông tư số 32/2023/TT-BCA ngày 01 tháng 8 năm 2023 của Bộ trưởng Bộ Công an quy định nhiệm vụ, quyền hạn, hình thức, nội dung và quy trình tuần tra, kiểm soát, xử lý vi phạm hành chính về giao thông đường bộ của Cảnh sát giao thông;"
+              }
+            ],
+            "reason": "Nội dung bãi bỏ Điều 2 Thông tư 28/2024/TT-BCA sửa đổi Thông tư 32/2023/TT-BCA được nêu trực tiếp tại điểm b khoản 2 Điều 38."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336",
+                "source_quote": "Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới."
+              }
+            ],
+            "reason": "Nội dung tiếp nối về việc sửa đổi Thông tư 24/2023/TT-BCA được nêu trực tiếp tại điểm b khoản 2 Điều 38."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4437.421,
+      "usage": {
+        "input_tokens": 1158,
+        "output_tokens": 400,
+        "thought_tokens": 0,
+        "total_tokens": 2608,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n14--completeness",
+      "prompt_sha256": "24691bbcc3ec1fa9788b96f312017922bacee3c57a742a8bd9143810ebf595d1",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Văn bản bãi bỏ Điều 2 Thông tư số 28/2024/TT-BCA ngày 29 ngày 6 tháng 2024 sửa đổi, bổ sung một số điều của Thông tư số 32/2023/TT-BCA ngày 01 tháng 8 năm 2023 của Bộ trưởng Bộ Công an quy định nhiệm vụ, quyền hạn, hình thức, nội dung và quy trình tuần tra, kiểm soát, xử lý vi phạm hành chính về giao thông đường bộ của Cảnh sát giao thông; Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336",
+                "source_quote": "Điều 2 Thông tư số 28/2024/TT-BCA ngày 29 ngày 6 tháng 2024 sửa đổi, bổ sung một số điều của Thông tư số 32/2023/TT-BCA ngày 01 tháng 8 năm 2023 của Bộ trưởng Bộ Công an quy định nhiệm vụ, quyền hạn, hình thức, nội dung và quy trình tuần tra, kiểm soát, xử lý vi phạm hành chính về giao thông đường bộ của Cảnh sát giao thông; Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới."
+              }
+            ],
+            "reason": "Draft provides full details of the repealed text of Article 2, Circular 28/2024/TT-BCA and its subject matters directly supported by the cited source."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3207.579,
+      "usage": {
+        "input_tokens": 1020,
+        "output_tokens": 451,
+        "thought_tokens": 0,
+        "total_tokens": 1942,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n15--support",
+      "prompt_sha256": "c21ed3564674bd1031bb14b50f3ba90bf1daf45489b8537ccdacb60dba531e38",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "2. Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe"
+              }
+            ],
+            "id": "p1",
+            "reason": "Nội dung phản ánh chính xác quy định về việc kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc trực tiếp tại cơ quan đăng ký xe khi thực hiện bằng dịch vụ công trực tuyến một phần hoặc trực tiếp.",
+            "status": "supported"
+          },
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư này và nhận giấy hẹn trả kết quả theo quy định;"
+              }
+            ],
+            "id": "p2",
+            "reason": "Nội dung phản ánh chính xác quy định về việc nộp hồ sơ thu hồi và nhận giấy hẹn trả kết quả.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2335.074,
+      "usage": {
+        "input_tokens": 921,
+        "output_tokens": 385,
+        "thought_tokens": 0,
+        "total_tokens": 1705,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n15--completeness",
+      "prompt_sha256": "dff1c61f2fdd9814101e58ee6c74a0ae06114eda2b23be5c9170f35da5209364",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe. Sau đó, chủ xe nộp hồ sơ thu hồi theo quy định và nhận giấy hẹn trả kết quả theo quy định.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư này và nhận giấy hẹn trả kết quả theo quy định;"
+              }
+            ],
+            "reason": "Dự thảo nêu đầy đủ nơi kê khai (trên cổng dịch vụ công hoặc trực tiếp tại cơ quan đăng ký xe) và việc nhận kết quả (nhận giấy hẹn trả kết quả theo quy định) theo đúng Điểm a Khoản 2 Điều 26 Thông tư 79/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2942.838,
+      "usage": {
+        "input_tokens": 850,
+        "output_tokens": 268,
+        "thought_tokens": 0,
+        "total_tokens": 1576,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n17--support",
+      "prompt_sha256": "75a0726e9bb55a0846d86fd9fb257e14e5fb9a92d91962069d2b3732307b979d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "1. Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến toàn trình đối với xe cơ giới hết niên hạn sử dụng, hư hỏng không sử dụng được; xe bị thải bỏ, bị mất không tìm được và chủ xe đề nghị thu hồi chứng nhận đăng ký xe, biển số xe.\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công và nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích;"
+              }
+            ],
+            "id": "p1",
+            "reason": "Nội dung hoàn toàn được hỗ trợ bởi Khoản 1 và Điểm a Điều 26 về việc thu hồi chứng nhận đăng ký xe, biển số xe trực tuyến toàn trình đối với xe hư hỏng không sử dụng được và việc nộp chứng nhận đăng ký, biển số xe qua bưu chính công ích.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2736.867,
+      "usage": {
+        "input_tokens": 912,
+        "output_tokens": 299,
+        "thought_tokens": 0,
+        "total_tokens": 1654,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n17--completeness",
+      "prompt_sha256": "792b7738e5aff2ed1aad38437af50016e127bf9ea0c55e590d963637ee01a53e",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với trường hợp thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến toàn trình khi xe cơ giới bị hư hỏng không sử dụng được và chủ xe đề nghị thu hồi, chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công và nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến toàn trình đối với xe cơ giới hết niên hạn sử dụng, hư hỏng không sử dụng được; xe bị thải bỏ, bị mất không tìm được và chủ xe đề nghị thu hồi chứng nhận đăng ký xe, biển số xe.\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công và nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích;"
+              }
+            ],
+            "reason": "Draft answers the question accurately according to context and cited regulation, confirming that the vehicle owner submits the certificate and license plate through public postal services."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3433.285,
+      "usage": {
+        "input_tokens": 881,
+        "output_tokens": 318,
+        "thought_tokens": 0,
+        "total_tokens": 1552,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n18--support",
+      "prompt_sha256": "d360db2b820eb4bc68fb5d1af1594c802d58814f7d57be82cc206b0b217f7256",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336",
+                "source_quote": "2. Bãi bỏ các văn bản sau:\n\nb) Điều 2 Thông tư số 28/2024/TT-BCA ngày 29 ngày 6 tháng 2024 sửa đổi, bổ sung một số điều của Thông tư số 32/2023/TT-BCA ngày 01 tháng 8 năm 2023 của Bộ trưởng Bộ Công an quy định nhiệm vụ, quyền hạn, hình thức, nội dung và quy trình tuần tra, kiểm soát, xử lý vi phạm hành chính về giao thông đường bộ của Cảnh sát giao thông; Thông tư số 24/2023/TT-BCA"
+              }
+            ],
+            "reason": "Nội dung bãi bỏ Điều 2 Thông tư số 28/2024/TT-BCA được quy định rõ tại khoản 2 Điều 38 Thông tư số 79/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3121.09,
+      "usage": {
+        "input_tokens": 953,
+        "output_tokens": 266,
+        "thought_tokens": 0,
+        "total_tokens": 1903,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n18--completeness",
+      "prompt_sha256": "665cc1078212cf2bbea43c0e8e654f677745946a128f5836d13bb5bbe87f0d07",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Điều 2 Thông tư số 28/2024/TT-BCA ngày 29 tháng 6 năm 2024 (sửa đổi, bổ sung một số điều của Thông tư số 32/2023/TT-BCA và Thông tư số 24/2023/TT-BCA) bị bãi bỏ.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_38::khoan_2::diem_b::0336",
+                "source_quote": "2. Bãi bỏ các văn bản sau:\n\nb) Điều 2 Thông tư số 28/2024/TT-BCA ngày 29 ngày 6 tháng 2024 sửa đổi, bổ sung một số điều của Thông tư số 32/2023/TT-BCA ngày 01 tháng 8 năm 2023 của Bộ trưởng Bộ Công an quy định nhiệm vụ, quyền hạn, hình thức, nội dung và quy trình tuần tra, kiểm soát, xử lý vi phạm hành chính về giao thông đường bộ của Cảnh sát giao thông; Thông tư số 24/2023/TT-BCA"
+              }
+            ],
+            "reason": "Draft correctly confirms that Article 2 of Circular 28/2024/TT-BCA is repealed based on the cited provision."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2936.426,
+      "usage": {
+        "input_tokens": 938,
+        "output_tokens": 331,
+        "thought_tokens": 0,
+        "total_tokens": 1781,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n19--support",
+      "prompt_sha256": "806d17ed79914dbd2c5786b7822a58ee5b09e3fe93dc148d1344c4b75d7bc888",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "2. Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư này và nhận giấy hẹn trả kết quả theo quy định;"
+              }
+            ],
+            "reason": "Nội dung khẳng định chủ xe kê khai trên cổng dịch vụ công/trực tiếp tại cơ quan đăng ký, nộp hồ sơ và nhận giấy hẹn trả kết quả hoàn toàn trùng khớp với quy định tại Khoản 2, Điểm a Điều 26."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2208.486,
+      "usage": {
+        "input_tokens": 840,
+        "output_tokens": 269,
+        "thought_tokens": 0,
+        "total_tokens": 1546,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n19--completeness",
+      "prompt_sha256": "47cd23a22f062f695e77f8df4cfc877f0ec4b9e9801a18fc5d299cec8ceb8c7b",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Trường hợp thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến một phần, chủ xe kê khai giấy khai thu hồi trên cổng dịch vụ công hoặc trực tiếp tại cơ quan đăng ký xe, nộp hồ sơ thu hồi theo quy định và sẽ nhận giấy hẹn trả kết quả theo quy định.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_2::diem_a::0185",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công hoặc kê khai trực tiếp tại cơ quan đăng ký xe, nộp hồ sơ thu hồi theo quy định tại Điều 25 Thông tư này và nhận giấy hẹn trả kết quả theo quy định;"
+              }
+            ],
+            "reason": "Draft fully and accurately confirms that the vehicle owner will receive an appointment slip for returning results when performing revocation via partial online public services as specified in the law."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2271.856,
+      "usage": {
+        "input_tokens": 826,
+        "output_tokens": 236,
+        "thought_tokens": 0,
+        "total_tokens": 1477,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n20--support",
+      "prompt_sha256": "1c7ac8f00b0b0a71323721806630c8078786741aacb7bb884323fc92f1a22e18",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "1. Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến toàn trình đối với xe cơ giới hết niên hạn sử dụng, hư hỏng không sử dụng được; xe bị thải bỏ, bị mất không tìm được và chủ xe đề nghị thu hồi chứng nhận đăng ký xe, biển số xe.\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công"
+              }
+            ],
+            "id": "p1",
+            "reason": "Nội dung quy định được trích dẫn chính xác và đầy đủ từ Khoản 1 Điểm a Điều 26.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2048.002,
+      "usage": {
+        "input_tokens": 897,
+        "output_tokens": 232,
+        "thought_tokens": 0,
+        "total_tokens": 1544,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n20--completeness",
+      "prompt_sha256": "5662899bf3746e5bf42d58fb0ca3fbd7acc04c990211b2734e948bf7bb9b4c3b",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công.",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công"
+              }
+            ],
+            "reason": "Draft specifies directly that the declaration for certificate of vehicle registration and license plate revocation is made on the public service portal (cổng dịch vụ công), supported by the cited legal source."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1951.211,
+      "usage": {
+        "input_tokens": 863,
+        "output_tokens": 156,
+        "thought_tokens": 0,
+        "total_tokens": 1299,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n2--support",
+      "prompt_sha256": "a3087914de0f9933deffed6bfb4547a50aaeb348f0d7acf4de5658725479a3a1",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng B làm bài kiểm tra trong thời gian 20 phút. Kết cấu bài kiểm tra gồm 30 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              }
+            ],
+            "reason": "Khẳng định về thời gian làm bài 20 phút, kết cấu 30 câu hỏi trắc nghiệm, mỗi câu 01 điểm và có 01 câu hỏi điểm liệt đối với người có giấy phép lái xe hạng B hoàn toàn khớp với điểm c khoản 3 Điều 6."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+                "source_quote": "Kết quả đạt từ 27/30 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "reason": "Quy định đạt từ 27/30 điểm trở lên là đạt yêu cầu được trích dẫn chính xác từ nguồn."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+                "source_quote": "Trường hợp kết quả từ 27/30 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Quy định trường hợp đạt từ 27/30 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu được nêu rõ tại điểm c khoản 3 Điều 6."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3064.511,
+      "usage": {
+        "input_tokens": 1062,
+        "output_tokens": 538,
+        "thought_tokens": 0,
+        "total_tokens": 2117,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n2--completeness",
+      "prompt_sha256": "0c62d27c840125ff8811c4205da4036322ddd19d075cdc26a9d34739c8a1516f",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với người dự kiểm tra có giấy phép lái xe hạng B, bài kiểm tra được thực hiện trong thời gian 20 phút với kết cấu gồm 30 câu hỏi trắc nghiệm, mỗi câu hỏi tính 01 điểm và có 01 câu hỏi được tính là điểm liệt. Kết quả kiểm tra đạt từ 27/30 điểm trở lên là đạt yêu cầu. Bài kiểm tra có áp dụng câu hỏi điểm liệt, do đó trường hợp người dự kiểm tra đạt kết quả từ 27/30 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì vẫn không đạt yêu cầu.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng B làm bài kiểm tra trong thời gian 20 phút. Kết cấu bài kiểm tra gồm 30 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 27/30 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 27/30 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Bản thảo trả lời đầy đủ số điểm/câu đạt yêu cầu (từ 27/30 điểm trở lên) và quy định về câu hỏi điểm liệt đối với kiểm tra kiến thức giấy phép lái xe hạng B theo đúng nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3132.451,
+      "usage": {
+        "input_tokens": 904,
+        "output_tokens": 371,
+        "thought_tokens": 0,
+        "total_tokens": 1914,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n3--support",
+      "prompt_sha256": "39a8562698fe86649fed6ed1fab107d2cd6e7d54dcd0f9ade5c92eef83c1ccc7",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361",
+                "source_quote": "Trường hợp giấy phép lái xe bị trừ hết điểm thì người có giấy phép lái xe không được điều khiển phương tiện tham gia giao thông đường bộ theo giấy phép lái xe đó."
+              }
+            ],
+            "reason": "Khẳng định trường hợp giấy phép lái xe bị trừ hết điểm thì người có bằng không được điều khiển phương tiện tham gia giao thông đường bộ theo GPLX đó được đối chiếu chính xác từ khoản 3 Điều 58."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361",
+                "source_quote": "Sau thời hạn ít nhất là 06 tháng kể từ ngày bị trừ hết điểm, người có giấy\n\nphép lái xe được tham gia kiểm tra nội dung kiến thức pháp luật về trật tự, an toàn giao thông đường bộ theo quy định tại khoản 7 Điều 61 của Luật này do lực lượng\nCảnh sát giao thông tổ chức, có kết quả đạt yêu cầu thì được phục hồi đủ 12 điểm."
+              }
+            ],
+            "reason": "Quy định về thời hạn ít nhất 06 tháng để tham gia kiểm tra kiến thức pháp luật do CSGT tổ chức và điều kiện đạt yêu cầu để phục hồi đủ 12 điểm hoàn toàn đúng theo khoản 3 Điều 58."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2985.792,
+      "usage": {
+        "input_tokens": 955,
+        "output_tokens": 429,
+        "thought_tokens": 0,
+        "total_tokens": 1725,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n3--completeness",
+      "prompt_sha256": "52b216ceeff48f6f11db6943da4890535ca7e3fdeedd5e58a6d02f47ada4fd24",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Sau thời hạn ít nhất là 06 tháng kể từ ngày bị trừ hết điểm, người có giấy phép lái xe được tham gia kiểm tra nội dung kiến thức pháp luật về trật tự, an toàn giao thông đường bộ do lực lượng Cảnh sát giao thông tổ chức theo quy định, nếu có kết quả đạt yêu cầu thì được phục hồi đủ 12 điểm.",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361",
+                "source_quote": "Sau thời hạn ít nhất là 06 tháng kể từ ngày bị trừ hết điểm, người có giấy\n\nphép lái xe được tham gia kiểm tra nội dung kiến thức pháp luật về trật tự, an toàn giao thông đường bộ theo quy định tại khoản 7 Điều 61 của Luật này do lực lượng\nCảnh sát giao thông tổ chức, có kết quả đạt yêu cầu thì được phục hồi đủ 12 điểm."
+              }
+            ],
+            "reason": "Draft answers the question accurately and completely based on the source: after at least 6 months from the date of having all points deducted, the driver may take the test to restore points."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2406.341,
+      "usage": {
+        "input_tokens": 856,
+        "output_tokens": 326,
+        "thought_tokens": 0,
+        "total_tokens": 1416,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n4--support",
+      "prompt_sha256": "877aebb012d38ae39a5708a7c816613bb8966936c6bdf6d3e69a35b0910812fa",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+                "source_quote": "4. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra kiến thức pháp luật theo mô phỏng đạt yêu cầu:\n\nThời gian kiểm tra không quá 10 phút."
+              }
+            ],
+            "reason": "Nội dung khẳng định thời gian kiểm tra kiến thức pháp luật theo mô phỏng không quá 10 phút được hỗ trợ đầy đủ bởi nguồn."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+                "source_quote": "Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm."
+              }
+            ],
+            "reason": "Nội dung về kết cấu 10 câu hỏi mô phỏng tình huống giao thông, thang điểm tối đa 05 điểm và tối thiểu 0 điểm mỗi câu được hỗ trợ đầy đủ bởi nguồn."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+                "source_quote": "Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "reason": "Nội dung người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu được hỗ trợ trực tiếp và chính xác từ nguồn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3316.791,
+      "usage": {
+        "input_tokens": 975,
+        "output_tokens": 513,
+        "thought_tokens": 0,
+        "total_tokens": 1863,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n4--completeness",
+      "prompt_sha256": "e5cd29ad47a70632ae55ef0b406edcaee381ba9d54e797583eb6fccfd831dc02",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Thời gian kiểm tra kiến thức pháp luật theo mô phỏng là không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và tối thiểu là 0 điểm. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+                "source_quote": "Thời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "reason": "Draft fully specifies the time limit (không quá 10 phút) and the passing score (đạt từ 35/50 điểm trở lên) based on the cited source."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3263.596,
+      "usage": {
+        "input_tokens": 854,
+        "output_tokens": 330,
+        "thought_tokens": 0,
+        "total_tokens": 1579,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n5--support",
+      "prompt_sha256": "c19c967265c69f991ed2e24573328ba8f8e9c9b50bcd6c712081461402ace049",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Người dự kiểm tra có kết quả kiểm tra không đạt yêu cầu có thể đăng ký kiểm tra lại sau 07 ngày làm việc, kể từ ngày kết thúc kiểm tra trước đó."
+              }
+            ],
+            "reason": "Khẳng định chính xác thời hạn đăng ký kiểm tra lại là sau 07 ngày làm việc kể từ ngày kết thúc kiểm tra trước đó theo đúng nguồn trích dẫn."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "b) Đối với trường hợp người có giấy phép lái xe ô tô bị trừ hết điểm: được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung là kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng quy định tại các điểm c, d, đ, e khoản 3 và khoản 4 Điều này.\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật không đạt yêu cầu thì không được kiểm tra kiến thức pháp luật theo mô phỏng."
+              }
+            ],
+            "reason": "Khẳng định chính xác đối với người có GPLX ô tô bị trừ hết điểm, nếu kiểm tra lý thuyết không đạt yêu cầu thì không được kiểm tra mô phỏng."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3310.995,
+      "usage": {
+        "input_tokens": 1007,
+        "output_tokens": 430,
+        "thought_tokens": 0,
+        "total_tokens": 2040,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n5--completeness",
+      "prompt_sha256": "0315e3cf79ebe458984b3c5a85d4151fc7f79e2d46ca2be8f42fe6dcbd46a881",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Người dự kiểm tra có kết quả kiểm tra không đạt yêu cầu có thể đăng ký kiểm tra lại sau 07 ngày làm việc, kể từ ngày kết thúc kiểm tra trước đó.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Người dự kiểm tra có kết quả kiểm tra không đạt yêu cầu có thể đăng ký kiểm tra lại sau 07 ngày làm việc, kể từ ngày kết thúc kiểm tra trước đó."
+              }
+            ],
+            "reason": "Draft provides the exact timeframe (after 07 working days from the end date of the previous test) supported directly by the cited source."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1594.444,
+      "usage": {
+        "input_tokens": 920,
+        "output_tokens": 176,
+        "thought_tokens": 0,
+        "total_tokens": 1356,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n7--support",
+      "prompt_sha256": "5e3df335839e5c5425a6f560f2772d58da571b41fae40f22a2d06e38e6d5b198",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng C làm bài kiểm tra trong thời gian 24 phút."
+              }
+            ],
+            "reason": "Nội dung chính xác với quy định về thời gian làm bài kiểm tra lý thuyết đối với giấy phép lái xe hạng C là 24 phút."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+                "source_quote": "Kết cấu bài kiểm tra gồm 40 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              }
+            ],
+            "reason": "Nội dung chính xác với quy định kết cấu bài kiểm tra gồm 40 câu hỏi trắc nghiệm, 01 điểm/câu, có 01 câu điểm liệt."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+                "source_quote": "Kết quả đạt từ 36/40 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "reason": "Nội dung chính xác với quy định kết quả đạt từ 36/40 điểm trở lên là đạt yêu cầu."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+                "source_quote": "Trường hợp kết quả từ 36/40 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Nội dung chính xác với quy định về trường hợp trả lời sai câu điểm liệt thì không đạt yêu cầu dù đạt từ 36/40 điểm trở lên."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3094.447,
+      "usage": {
+        "input_tokens": 1098,
+        "output_tokens": 480,
+        "thought_tokens": 0,
+        "total_tokens": 2130,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n7--completeness",
+      "prompt_sha256": "edab727772f610c6de3c558b63408f675dbe89fc3e8d8ab71ca3271f2fb98c09",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với người dự kiểm tra có giấy phép lái xe hạng C, thời gian làm bài kiểm tra lý thuyết là 24 phút. Kết cấu bài kiểm tra gồm 40 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả bài kiểm tra đạt từ 36/40 điểm trở lên là đạt yêu cầu. Trường hợp người dự kiểm tra đạt kết quả từ 36/40 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng C làm bài kiểm tra trong thời gian 24 phút. Kết cấu bài kiểm tra gồm 40 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 36/40 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 36/40 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Draft fully and accurately answers the duration (24 minutes), number/structure of questions (40 multiple-choice questions, including 1 critical failure question), and passing score criteria (36/40 and not failing the critical question) based on the cited source."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3464.82,
+      "usage": {
+        "input_tokens": 887,
+        "output_tokens": 412,
+        "thought_tokens": 0,
+        "total_tokens": 1911,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n8--support",
+      "prompt_sha256": "97cf2f27c8c9e884047859d8920aaca563f5d918e43647b9b667475ba37a5861",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              }
+            ],
+            "id": "p1",
+            "reason": "Nguồn quy định rõ thời gian (26 phút) và kết cấu bài kiểm tra (45 câu trắc nghiệm, mỗi câu 01 điểm, 01 câu điểm liệt) đối với người có GPLX hạng D1.",
+            "status": "supported"
+          },
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "id": "p2",
+            "reason": "Nguồn quy định kết quả kiểm tra đạt từ 41/45 điểm trở lên là đạt yêu cầu.",
+            "status": "supported"
+          },
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Trường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+              }
+            ],
+            "id": "p3",
+            "reason": "Nguồn quy định trường hợp đạt từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi điểm liệt thì không đạt yêu cầu.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2857.146,
+      "usage": {
+        "input_tokens": 1066,
+        "output_tokens": 537,
+        "thought_tokens": 0,
+        "total_tokens": 2195,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n8--completeness",
+      "prompt_sha256": "026859f21a00d2880c2e6c9be53e7447b19dc1d8fc5d1ac354df53583e7aba40",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với người dự kiểm tra có giấy phép lái xe hạng D1, bài kiểm tra lý thuyết được thực hiện trong thời gian 26 phút với kết cấu gồm 45 câu hỏi trắc nghiệm (mỗi câu được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt). Kết quả kiểm tra đạt từ 41/45 điểm trở lên là đạt yêu cầu. Tuy nhiên, trường hợp đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi được tính là điểm liệt thì không đạt yêu cầu.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+              }
+            ],
+            "reason": "Bản thảo nêu đầy đủ và chính xác các điều kiện về thời gian, kết cấu đề thi, số điểm tối thiểu để đạt yêu cầu (41/45 điểm) và điều kiện loại trừ đối với câu hỏi điểm liệt cho hạng D1 theo đúng nguồn quy định."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2776.796,
+      "usage": {
+        "input_tokens": 904,
+        "output_tokens": 388,
+        "thought_tokens": 0,
+        "total_tokens": 1580,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n9--support",
+      "prompt_sha256": "161e56b4cb526929e41011bc8b7b1014c751a7a39fea1ca48d226d45a0c4ee97",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361",
+                "source_quote": "Trường hợp giấy phép lái xe bị trừ hết điểm thì người có giấy phép lái xe không được điều khiển phương tiện tham gia giao thông đường bộ theo giấy phép lái xe đó."
+              }
+            ],
+            "reason": "Khẳng định đúng theo khoản 3 Điều 58 Luật Trật tự, an toàn giao thông đường bộ 2024 về việc không được điều khiển phương tiện tham gia giao thông đường bộ theo giấy phép lái xe đã bị trừ hết điểm."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361",
+                "source_quote": "Sau thời hạn ít nhất là 06 tháng kể từ ngày bị trừ hết điểm, người có giấy\n\nphép lái xe được tham gia kiểm tra nội dung kiến thức pháp luật về trật tự, an toàn giao thông đường bộ theo quy định tại khoản 7 Điều 61 của Luật này do lực lượng\nCảnh sát giao thông tổ chức, có kết quả đạt yêu cầu thì được phục hồi đủ 12 điểm."
+              }
+            ],
+            "reason": "Khẳng định đúng theo khoản 3 Điều 58 Luật Trật tự, an toàn giao thông đường bộ 2024 về thời hạn ít nhất 06 tháng, cơ quan tổ chức kiểm tra (Cảnh sát giao thông) và điều kiện phục hồi đủ 12 điểm khi đạt yêu cầu."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3153.295,
+      "usage": {
+        "input_tokens": 954,
+        "output_tokens": 449,
+        "thought_tokens": 0,
+        "total_tokens": 1940,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n9--completeness",
+      "prompt_sha256": "e04e42b2268c964fc22ae19086c6da77f3b422ad2c7eb566a7c0d85780944731",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Trường hợp giấy phép lái xe bị trừ hết điểm thì người có giấy phép lái xe không được điều khiển phương tiện tham gia giao thông đường bộ theo giấy phép lái xe đó. Sau thời hạn ít nhất là 06 tháng kể từ ngày bị trừ hết điểm, người có giấy phép lái xe được tham gia kiểm tra nội dung kiến thức pháp luật về trật tự, an toàn giao thông đường bộ do lực lượng Cảnh sát giao thông tổ chức, nếu có kết quả đạt yêu cầu thì được phục hồi đủ 12 điểm.",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361",
+                "source_quote": "Trường hợp giấy phép lái xe bị trừ hết điểm thì người có giấy phép lái xe không được điều khiển phương tiện tham gia giao thông đường bộ theo giấy phép lái xe đó. Sau thời hạn ít nhất là 06 tháng kể từ ngày bị trừ hết điểm, người có giấy\n\nphép lái xe được tham gia kiểm tra nội dung kiến thức pháp luật về trật tự, an toàn giao thông đường bộ theo quy định tại khoản 7 Điều 61 của Luật này do lực lượng\nCảnh sát giao thông tổ chức, có kết quả đạt yêu cầu thì được phục hồi đủ 12 điểm."
+              }
+            ],
+            "reason": "Dự thảo nêu đầy đủ và chính xác theo nguồn luật: khi bị trừ hết điểm thì không được điều khiển phương tiện theo GPLX đó và sau thời hạn ít nhất 06 tháng kể từ ngày bị trừ hết điểm thì được tham gia kiểm tra lại kiến thức pháp luật."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3096.724,
+      "usage": {
+        "input_tokens": 863,
+        "output_tokens": 418,
+        "thought_tokens": 0,
+        "total_tokens": 1968,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n10--support",
+      "prompt_sha256": "41171c2498cf61ebd1646f04880c9627e5d3541e304f2ab0a6ced8ac32ad53ce",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "b) Đối với trường hợp người có giấy phép lái xe ô tô bị trừ hết điểm: được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung là kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng quy định tại các điểm c, d, đ, e khoản 3 và khoản 4 Điều này.\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật không đạt yêu cầu thì không được kiểm tra kiến thức pháp luật theo mô phỏng.\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng có kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì được bảo lưu kết quả kiểm tra lý thuyết kiến thức pháp luật trong thời gian 01 năm, kể từ ngày kiểm tra có kết quả đạt yêu cầu."
+              }
+            ],
+            "reason": "Nội dung phân đoạn được trích dẫn chính xác và đầy đủ từ điểm b khoản 5 Điều 6 Thông tư 65/2024/TT-BCA về thời gian bảo lưu kết quả kiểm tra lý thuyết (01 năm) khi không đạt yêu cầu mô phỏng đối với người có giấy phép lái xe ô tô bị trừ hết điểm."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4727.162,
+      "usage": {
+        "input_tokens": 968,
+        "output_tokens": 327,
+        "thought_tokens": 0,
+        "total_tokens": 2325,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n10--completeness",
+      "prompt_sha256": "9975339c8fb3e34cd5a51c56b225e7319401f439754a4c55f1ba359d63dbe09e",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "người có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng có kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì được bảo lưu kết quả kiểm tra lý thuyết kiến thức pháp luật trong thời gian 01 năm, kể từ ngày kiểm tra có kết quả đạt yêu cầu.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Người có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng có kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì được bảo lưu kết quả kiểm tra lý thuyết kiến thức pháp luật trong thời gian 01 năm, kể từ ngày kiểm tra có kết quả đạt yêu cầu."
+              }
+            ],
+            "reason": "Dự thảo nêu đầy đủ và chính xác thời gian bảo lưu kết quả kiểm tra lý thuyết khi không đạt kiểm tra mô phỏng là 01 năm kể từ ngày có kết quả đạt yêu cầu, phù hợp với quy định tại điểm b khoản 5 Điều 6 Thông tư 65/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1954.755,
+      "usage": {
+        "input_tokens": 939,
+        "output_tokens": 279,
+        "thought_tokens": 0,
+        "total_tokens": 1492,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n12--support",
+      "prompt_sha256": "9384d4ec13fecd3bbf00bc28dd45a9e41d6b4fc242806a2b5032d4bae7687eea",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng B làm bài kiểm tra trong thời gian 20 phút."
+              }
+            ],
+            "reason": "Khẳng định về thời gian làm bài kiểm tra lý thuyết đối với người dự kiểm tra có giấy phép lái xe hạng B là 20 phút hoàn toàn phù hợp với nguồn trích dẫn."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+                "source_quote": "Kết cấu bài kiểm tra gồm 30 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              }
+            ],
+            "reason": "Khẳng định về kết cấu bài kiểm tra gồm 30 câu hỏi trắc nghiệm, mỗi câu 01 điểm, có 01 câu điểm liệt hoàn toàn chính xác theo nguồn trích dẫn."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+                "source_quote": "Kết quả đạt từ 27/30 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "reason": "Khẳng định kết quả đạt từ 27/30 điểm trở lên là đạt yêu cầu phù hợp hoàn toàn với nguồn trích dẫn."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+                "source_quote": "Trường hợp kết quả từ 27/30 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Quy định xử lý trường hợp đạt từ 27/30 điểm trở lên nhưng sai câu điểm liệt thì không đạt yêu cầu hoàn toàn trùng khớp với nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3593.657,
+      "usage": {
+        "input_tokens": 1070,
+        "output_tokens": 653,
+        "thought_tokens": 0,
+        "total_tokens": 2307,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n12--completeness",
+      "prompt_sha256": "3b6397dd80d719b3dbfb4dcf3cb6b5ae7fcf72963fd21a25f6f34f817b71a3ba",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Người dự kiểm tra có giấy phép lái xe hạng B làm bài kiểm tra lý thuyết trong thời gian 20 phút. Kết cấu bài kiểm tra gồm 30 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 27/30 điểm trở lên là đạt yêu cầu; trường hợp kết quả từ 27/30 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng B làm bài kiểm tra trong thời gian 20 phút. Kết cấu bài kiểm tra gồm 30 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 27/30 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 27/30 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Draft fully and accurately answers the number of questions (30 questions), duration (20 minutes), and the rule on fatal questions (1 fatal question; answering it wrong results in failure even if achieving 27/30 points or higher)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3202.895,
+      "usage": {
+        "input_tokens": 878,
+        "output_tokens": 348,
+        "thought_tokens": 0,
+        "total_tokens": 1851,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n13--support",
+      "prompt_sha256": "7d6c5915f7bcfb5313cbd7df6024f58d18be671960505ac21cb758e16bcfbcfa",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+                "source_quote": "Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm."
+              }
+            ],
+            "reason": "Nội dung được xác thực chính xác theo quy định về kết cấu bài kiểm tra kiến thức pháp luật theo mô phỏng."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+                "source_quote": "Thời gian kiểm tra không quá 10 phút."
+              }
+            ],
+            "reason": "Thời gian làm bài kiểm tra được xác thực chính xác theo nguồn trích dẫn."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+                "source_quote": "Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "reason": "Điều kiện số điểm đạt yêu cầu được xác thực chính xác từ nguồn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2690.347,
+      "usage": {
+        "input_tokens": 1035,
+        "output_tokens": 317,
+        "thought_tokens": 0,
+        "total_tokens": 1864,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n13--completeness",
+      "prompt_sha256": "f69de9fcc2a56a80aaa2d23dd402b65412a71564cee89d086c600cdbbd6f5abc",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Bài kiểm tra kiến thức pháp luật theo mô phỏng được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, trong đó mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông với số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Thời gian kiểm tra tối đa không quá 10 phút. Người dự kiểm tra có kết quả đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+                "source_quote": "Thời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "reason": "Draft provides full information on the number of situations (10 situations/questions), maximum duration (not exceeding 10 minutes), and required passing score (35/50 points or above), accurately supported by the source."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3052.514,
+      "usage": {
+        "input_tokens": 907,
+        "output_tokens": 361,
+        "thought_tokens": 0,
+        "total_tokens": 1800,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n14--support",
+      "prompt_sha256": "77d05f12df33050670e4367997f8baa53cf95d29b8ea05fd84e5baf8c0369326",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Đối với trường hợp người có giấy phép lái xe ô tô bị trừ hết điểm: được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung là kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng quy định tại các điểm c, d, đ, e khoản 3 và khoản 4 Điều này."
+              }
+            ],
+            "reason": "Nội dung phản ánh chính xác quy định về việc người có giấy phép lái xe ô tô bị trừ hết điểm phải đạt cả 2 nội dung kiểm tra lý thuyết và mô phỏng để được phục hồi điểm."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Người có kết quả kiểm tra lý thuyết kiến thức pháp luật không đạt yêu cầu thì không được kiểm tra kiến thức pháp luật theo mô phỏng."
+              }
+            ],
+            "reason": "Nội dung phản ánh chính xác quy định nếu không đạt lý thuyết thì không được kiểm tra mô phỏng."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Người có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng có kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì được bảo lưu kết quả kiểm tra lý thuyết kiến thức pháp luật trong thời gian 01 năm, kể từ ngày kiểm tra có kết quả đạt yêu cầu."
+              }
+            ],
+            "reason": "Nội dung phản ánh chính xác quy định bảo lưu kết quả kiểm tra lý thuyết trong thời hạn 01 năm khi lý thuyết đạt nhưng mô phỏng không đạt."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Người dự kiểm tra có kết quả kiểm tra không đạt yêu cầu có thể đăng ký kiểm tra lại sau 07 ngày làm việc, kể từ ngày kết thúc kiểm tra trước đó."
+              }
+            ],
+            "reason": "Nội dung phản ánh chính xác quy định về việc đăng ký kiểm tra lại sau 07 ngày làm việc kể từ ngày kết thúc kiểm tra trước đó."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4459.279,
+      "usage": {
+        "input_tokens": 1374,
+        "output_tokens": 743,
+        "thought_tokens": 0,
+        "total_tokens": 3073,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n14--completeness",
+      "prompt_sha256": "d6d616ba86fbeb78060638b95c4d9add2c8019ed56451194ed4e6d770ee20a58",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Người có giấy phép lái xe ô tô bị trừ hết điểm được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung là kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng. Trong đó, nếu người tham gia có kết quả kiểm tra lý thuyết kiến thức pháp luật không đạt yêu cầu thì không được kiểm tra kiến thức pháp luật theo mô phỏng. Về quy định bảo lưu kết quả, trường hợp người dự kiểm tra có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì được bảo lưu kết quả kiểm tra lý thuyết kiến thức pháp luật trong thời hạn 01 năm, tính từ ngày kiểm tra có kết quả đạt yêu cầu.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung là kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng quy định tại các điểm c, d, đ, e khoản 3 và khoản 4 Điều này.\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật không đạt yêu cầu thì không được kiểm tra kiến thức pháp luật theo mô phỏng.\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng có kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì được bảo lưu kết quả kiểm tra lý thuyết kiến thức pháp luật trong thời gian 01 năm, kể từ ngày kiểm tra có kết quả đạt yêu cầu."
+              }
+            ],
+            "reason": "Draft trả lời đầy đủ và chính xác 2 nội dung kiểm tra đối với giấy phép lái xe ô tô bị trừ hết điểm (lý thuyết kiến thức pháp luật và kiến thức pháp luật theo mô phỏng) cùng quy định bảo lưu kết quả lý thuyết trong thời hạn 01 năm, có trích dẫn nguồn chuẩn xác."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2821.324,
+      "usage": {
+        "input_tokens": 1080,
+        "output_tokens": 482,
+        "thought_tokens": 0,
+        "total_tokens": 1990,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n15--support",
+      "prompt_sha256": "abe42e8d5686e37eb00da1f1a167fe6b157ee66b7fb888f00e9ef321f594210d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút."
+              }
+            ],
+            "reason": "Nguồn quy định rõ người dự kiểm tra có GPLX hạng D1, D2, CE (nằm trong nhóm các hạng D1, D2, D, BE, C1E, CE, D1E, D2E, DE) làm bài kiểm tra trong thời gian 26 phút."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              }
+            ],
+            "reason": "Nội dung kết cấu bài kiểm tra gồm 45 câu trắc nghiệm, mỗi câu 01 điểm và 01 câu điểm liệt được xác thực chính xác từ nguồn."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "reason": "Điều kiện đạt yêu cầu là kết quả đạt từ 41/45 điểm trở lên được quy định trực tiếp trong nguồn."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Trường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+              }
+            ],
+            "reason": "Quy định trường hợp đạt từ 41/45 điểm trở lên nhưng sai câu điểm liệt thì không đạt yêu cầu hoàn toàn trùng khớp với nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4045.478,
+      "usage": {
+        "input_tokens": 1146,
+        "output_tokens": 692,
+        "thought_tokens": 0,
+        "total_tokens": 2583,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n15--completeness",
+      "prompt_sha256": "aabc85931e336984020a0178666063aba3cd876a16f9a37af98e76aaaafde485",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với người dự kiểm tra có giấy phép lái xe các hạng D1, D2, CE, thời gian làm bài kiểm tra lý thuyết là 26 phút. Kết cấu bài kiểm tra gồm tổng số 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Điều kiện để đạt bài kiểm tra là kết quả phải đạt từ 41/45 điểm trở lên; trường hợp kết quả đạt từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+              }
+            ],
+            "reason": "Draft provides full and accurate information regarding time limit (26 minutes), total questions (45 questions with 1 point each, including 1 critical question), and passing conditions (from 41/45 points and not failing the critical question) for license classes D1, D2, CE."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2635.935,
+      "usage": {
+        "input_tokens": 934,
+        "output_tokens": 404,
+        "thought_tokens": 0,
+        "total_tokens": 1751,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n17--support",
+      "prompt_sha256": "b4c0e7d44a50d76e22c5a7adaf71a8071680401c25b8b97a4349ab0b82cf80c3",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361",
+                "source_quote": "Sau thời hạn ít nhất là 06 tháng kể từ ngày bị trừ hết điểm, người có giấy\n\nphép lái xe được tham gia kiểm tra nội dung kiến thức pháp luật về trật tự, an toàn giao thông đường bộ theo quy định tại khoản 7 Điều 61 của Luật này do lực lượng\nCảnh sát giao thông tổ chức"
+              }
+            ],
+            "reason": "Điều kiện và thời hạn tham gia kiểm tra kiến thức sau khi giấy phép lái xe bị trừ hết điểm được quy định chính xác theo khoản 3 Điều 58."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361",
+                "source_quote": "có kết quả đạt yêu cầu thì được phục hồi đủ 12 điểm."
+              }
+            ],
+            "reason": "Quy định phục hồi đủ 12 điểm khi có kết quả kiểm tra đạt yêu cầu hoàn toàn trùng khớp với khoản 3 Điều 58."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3317.573,
+      "usage": {
+        "input_tokens": 952,
+        "output_tokens": 360,
+        "thought_tokens": 0,
+        "total_tokens": 1997,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n17--completeness",
+      "prompt_sha256": "3d0356825a6a7ecefd5e41f8b03c8dd223aa27f8c7a4d45e3935b1bc22764dd7",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Khi có kết quả kiểm tra đạt yêu cầu, người có giấy phép lái xe sẽ được phục hồi đủ 12 điểm.",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_58::khoan_3::0361",
+                "source_quote": "có kết quả đạt yêu cầu thì được phục hồi đủ 12 điểm."
+              }
+            ],
+            "reason": "Draft answers directly that upon achieving satisfactory test results, the driver's license will be restored to the full 12 points, fully supported by the cited source."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1928.239,
+      "usage": {
+        "input_tokens": 858,
+        "output_tokens": 193,
+        "thought_tokens": 0,
+        "total_tokens": 1343,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n18--support",
+      "prompt_sha256": "6dda0e484799fcedbaab704f56ad92c18936ffc75bc0a830f96e173fd355ce66",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Người có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng có kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì được bảo lưu kết quả kiểm tra lý thuyết kiến thức pháp luật trong thời gian 01 năm, kể từ ngày kiểm tra có kết quả đạt yêu cầu."
+              }
+            ],
+            "reason": "Nội dung khẳng định kết quả lý thuyết được bảo lưu trong thời gian 01 năm kể từ ngày kiểm tra đạt yêu cầu được quy định rõ tại điểm b khoản 5 Điều 6."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Người dự kiểm tra có kết quả kiểm tra không đạt yêu cầu có thể đăng ký kiểm tra lại sau 07 ngày làm việc, kể từ ngày kết thúc kiểm tra trước đó."
+              }
+            ],
+            "reason": "Nội dung về thời hạn đăng ký kiểm tra lại sau 07 ngày làm việc được quy định chính xác theo nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3364.664,
+      "usage": {
+        "input_tokens": 1118,
+        "output_tokens": 297,
+        "thought_tokens": 0,
+        "total_tokens": 2183,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n18--completeness",
+      "prompt_sha256": "45ba161f20ce24b61758a28f7d34add777aecc2cbb1573c57d6caae01dd27a89",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với người có giấy phép lái xe ô tô bị trừ hết điểm, nếu kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì kết quả lý thuyết trước đó không bị hủy mà được bảo lưu trong thời gian 01 năm, kể từ ngày kiểm tra có kết quả đạt yêu cầu.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Người có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng có kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì được bảo lưu kết quả kiểm tra lý thuyết kiến thức pháp luật trong thời gian 01 năm, kể từ ngày kiểm tra có kết quả đạt yêu cầu."
+              }
+            ],
+            "reason": "Dự thảo trả lời đầy đủ câu hỏi: kết quả lý thuyết không bị hủy mà được bảo lưu trong thời gian 01 năm kể từ ngày đạt kết quả, trích dẫn đúng quy định tại điểm b khoản 5 Điều 6 Thông tư 65/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2006.357,
+      "usage": {
+        "input_tokens": 1008,
+        "output_tokens": 285,
+        "thought_tokens": 0,
+        "total_tokens": 1487,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n19--support",
+      "prompt_sha256": "dae5bdd09322df2f17f302c1737dd0df3a4d6ab8d04e20f5fe97d1f625f8bf72",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng C làm bài kiểm tra trong thời gian 24 phút."
+              }
+            ],
+            "reason": "Nội dung thời gian làm bài 24 phút đối với người dự kiểm tra có GPLX hạng C được nêu chính xác tại nguồn."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+                "source_quote": "Kết quả đạt từ 36/40 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "reason": "Điều kiện đạt yêu cầu từ 36/40 điểm trở lên được quy định chính xác theo nguồn."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+                "source_quote": "Kết cấu bài kiểm tra gồm 40 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              },
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+                "source_quote": "Trường hợp kết quả từ 36/40 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Quy định về kết cấu 40 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt) và điều kiện không đạt yêu cầu khi sai câu điểm liệt được trích dẫn chính xác."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3909.543,
+      "usage": {
+        "input_tokens": 1048,
+        "output_tokens": 566,
+        "thought_tokens": 0,
+        "total_tokens": 2629,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n19--completeness",
+      "prompt_sha256": "6b1045139eb060f972dba46237665fe325edc34a9248bc3d91386e89eb1a41d8",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với người dự kiểm tra có giấy phép lái xe hạng C, thời gian làm bài kiểm tra là 24 phút. Về kết quả, người dự kiểm tra đạt từ 36/40 điểm trở lên là đạt yêu cầu. Tuy nhiên, bài kiểm tra gồm 40 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu hỏi điểm liệt), trường hợp đạt từ 36/40 điểm trở lên nhưng trả lời sai câu hỏi được tính là điểm liệt thì không đạt yêu cầu.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_dd::0026",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng C làm bài kiểm tra trong thời gian 24 phút. Kết cấu bài kiểm tra gồm 40 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 36/40 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 36/40 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Draft trả lời đầy đủ và chính xác thời gian làm bài (24 phút), số điểm cần đạt (từ 36/40 điểm trở lên) cùng điều kiện không làm sai câu hỏi điểm liệt đối với giấy phép lái xe hạng C theo đúng quy định tại nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2435.21,
+      "usage": {
+        "input_tokens": 896,
+        "output_tokens": 360,
+        "thought_tokens": 0,
+        "total_tokens": 1613,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n20--support",
+      "prompt_sha256": "b801fad5c5864572bc2643143a430facf3db1f845bc7ed5a5f8e9c4d44b75ae2",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Người dự kiểm tra có kết quả kiểm tra không đạt yêu cầu có thể đăng ký kiểm tra lại sau 07 ngày làm việc, kể từ ngày kết thúc kiểm tra trước đó."
+              }
+            ],
+            "reason": "Nội dung được hỗ trợ đầy đủ bởi điểm b khoản 5 Điều 6 Thông tư 65/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1449.701,
+      "usage": {
+        "input_tokens": 927,
+        "output_tokens": 136,
+        "thought_tokens": 0,
+        "total_tokens": 1304,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n20--completeness",
+      "prompt_sha256": "399b0ce984766673ebfb8c0414358a49107baf953351e102ac19831987d57a3e",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Trường hợp người dự kiểm tra có kết quả kiểm tra không đạt yêu cầu thì có thể đăng ký kiểm tra lại sau 07 ngày làm việc, kể từ ngày kết thúc kiểm tra trước đó.",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+                "source_quote": "Người dự kiểm tra có kết quả kiểm tra không đạt yêu cầu có thể đăng ký kiểm tra lại sau 07 ngày làm việc, kể từ ngày kết thúc kiểm tra trước đó."
+              }
+            ],
+            "reason": "Câu trả lời nêu đầy đủ và chính xác thời hạn được đăng ký kiểm tra lại khi không đạt yêu cầu (sau 07 ngày làm việc, kể từ ngày kết thúc kiểm tra trước đó) theo đúng quy định tại nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2333.696,
+      "usage": {
+        "input_tokens": 941,
+        "output_tokens": 203,
+        "thought_tokens": 0,
+        "total_tokens": 1455,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n2--support",
+      "prompt_sha256": "48cbb6e9d22573b293f0f13d256ca0fd6ee99eb120083e5a15aaa4d415fd25c0",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_a::0565",
+                "source_quote": "1. Đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật theo khoản 1 Điều 45 Luật Đường bộ\n\na) Đối với dự án đường bộ cao tốc đầu tư theo hình thức đầu tư công và\nđường cao tốc do doanh nghiệp nhà nước đầu tư: căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật;"
+              }
+            ],
+            "reason": "Nội dung khẳng định đường cao tốc đầu tư công chưa đáp ứng tiêu chuẩn kỹ thuật sẽ do chủ đầu tư hoặc người quản lý, sử dụng báo cáo cấp có thẩm quyền bố trí vốn để đầu tư hoàn thiện hoàn toàn chính xác theo điểm a khoản 1 Điều 55."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2505.21,
+      "usage": {
+        "input_tokens": 880,
+        "output_tokens": 276,
+        "thought_tokens": 0,
+        "total_tokens": 1422,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n2--completeness",
+      "prompt_sha256": "9c93216a9749f202e4b04480f6986380774b1de22ad6061913287b0afae44592",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật mà đầu tư theo hình thức đầu tư công, căn cứ vào nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc sẽ báo cáo cấp có thẩm quyền để được bố trí vốn nhằm tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật.",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_a::0565",
+                "source_quote": "a) Đối với dự án đường bộ cao tốc đầu tư theo hình thức đầu tư công và\nđường cao tốc do doanh nghiệp nhà nước đầu tư: căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật;"
+              }
+            ],
+            "reason": "Draft fully and accurately answers the question based on the cited provision, stating that the project owner or manager/user reports to the competent authority for capital allocation."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2352.561,
+      "usage": {
+        "input_tokens": 877,
+        "output_tokens": 250,
+        "thought_tokens": 0,
+        "total_tokens": 1438,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n3--support",
+      "prompt_sha256": "b73db663c8d47769a20f4b807d6df1d83e65f2af5b9ea827e657d946cd0ae3e0",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_56::khoan_2::0574",
+                "source_quote": "Đối với dự án đầu tư xây dựng đường cao tốc đã đưa vào khai thác nhưng chưa xác định hình thức đầu tư xây dựng trạm dừng nghỉ, cơ quan có thẩm quyền có trách nhiệm xác định hình thức đầu tư trước ngày 31 tháng 12 năm 2025 và\ntổ chức triển khai theo quy định pháp luật."
+              }
+            ],
+            "reason": "Nội dung dự thảo hoàn toàn phù hợp với quy định tại khoản 2 Điều 56 Nghị định 165/2024/NĐ-CP về thời hạn trước ngày 31 tháng 12 năm 2025 để cơ quan có thẩm quyền xác định hình thức đầu tư."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2119.945,
+      "usage": {
+        "input_tokens": 777,
+        "output_tokens": 199,
+        "thought_tokens": 0,
+        "total_tokens": 1311,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n3--completeness",
+      "prompt_sha256": "eb6a8f38a237316b28307b6176feb45b9a56e53311c77733d55673069517a383",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với dự án đầu tư xây dựng đường cao tốc đã đưa vào khai thác nhưng chưa xác định hình thức đầu tư xây dựng trạm dừng nghỉ, cơ quan có thẩm quyền có trách nhiệm xác định hình thức đầu tư trước ngày 31 tháng 12 năm 2025",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_56::khoan_2::0574",
+                "source_quote": "Đối với dự án đầu tư xây dựng đường cao tốc đã đưa vào khai thác nhưng chưa xác định hình thức đầu tư xây dựng trạm dừng nghỉ, cơ quan có thẩm quyền có trách nhiệm xác định hình thức đầu tư trước ngày 31 tháng 12 năm 2025"
+              }
+            ],
+            "reason": "Dự thảo đã trả lời chính xác và đầy đủ hạn chót xác định hình thức đầu tư trạm dừng nghỉ đối với đường cao tốc đã khai thác là trước ngày 31 tháng 12 năm 2025 theo đúng quy định tại khoản 2 Điều 56 Nghị định 165/2024/NĐ-CP."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2449.186,
+      "usage": {
+        "input_tokens": 782,
+        "output_tokens": 313,
+        "thought_tokens": 0,
+        "total_tokens": 1627,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n4--support",
+      "prompt_sha256": "99bd69a788f814a1ebff04031ab3940c4fb8dab6bb9dc99cb51bd442dd8880c8",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_b::0566",
+                "source_quote": "1. Đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật theo khoản 1 Điều 45 Luật Đường bộ\n\nb) Đối với dự án đường bộ cao tốc đầu tư theo phương thức đối tác công tư: căn cứ nhu cầu, cơ quan có thẩm quyền tổ chức thực hiện theo Điều 48 Luật\nĐường bộ và quy định tại Nghị định này."
+              }
+            ],
+            "reason": "Nội dung dự thảo hoàn toàn phù hợp với quy định tại khoản 1 và điểm b khoản 1 Điều 55 Nghị định 165/2024/NĐ-CP."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1993.154,
+      "usage": {
+        "input_tokens": 859,
+        "output_tokens": 193,
+        "thought_tokens": 0,
+        "total_tokens": 1516,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n4--completeness",
+      "prompt_sha256": "a5ace040deab23235d893770866b21f60bd3ae5365e3fd7bbe0377d0b7d34be2",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật theo khoản 1 Điều 45 Luật Đường bộ thuộc dự án đường bộ cao tốc đầu tư theo phương thức đối tác công tư, căn cứ nhu cầu, cơ quan có thẩm quyền sẽ tổ chức thực hiện theo Điều 48 Luật Đường bộ và quy định tại Nghị định này.",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_b::0566",
+                "source_quote": "Đối với dự án đường bộ cao tốc đầu tư theo phương thức đối tác công tư: căn cứ nhu cầu, cơ quan có thẩm quyền tổ chức thực hiện theo Điều 48 Luật\nĐường bộ và quy định tại Nghị định này."
+              }
+            ],
+            "reason": "Draft answers the question accurately based on the cited provision, identifying 'cơ quan có thẩm quyền' as the entity responsible for implementation according to Article 48."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1928.77,
+      "usage": {
+        "input_tokens": 850,
+        "output_tokens": 231,
+        "thought_tokens": 0,
+        "total_tokens": 1423,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n5--support",
+      "prompt_sha256": "dd19604a168cedb172922840855d7c7f33a3fe9143ae4981129ba1e0bed66e00",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+                "source_quote": "Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026."
+              }
+            ],
+            "reason": "Nội dung được hỗ trợ trực tiếp từ Khoản 2 Điều 88 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1475.191,
+      "usage": {
+        "input_tokens": 627,
+        "output_tokens": 129,
+        "thought_tokens": 0,
+        "total_tokens": 1043,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n5--completeness",
+      "prompt_sha256": "9ba138cda24e9021a5c60d3a40627de3e609e364f59e8fb5d5637a06da9507e8",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Khoản 3 Điều 10 của Luật này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+                "source_quote": "Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026."
+              }
+            ],
+            "reason": "The draft clearly answers the effective date for Clause 3 Article 10, fully supported by the cited source."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2600.386,
+      "usage": {
+        "input_tokens": 664,
+        "output_tokens": 206,
+        "thought_tokens": 0,
+        "total_tokens": 1164,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n7--support",
+      "prompt_sha256": "807d7a61bf6bc81436a88f953d35c12620a2a40f09a5e44ba8c5a3c9274b058b",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_86::khoan_2::0755",
+                "source_quote": "Đối với đường cao tốc đưa vào khai thác trước ngày Luật này có hiệu lực thi hành mà chưa đáp ứng quy định tại khoản 1 Điều 45, khoản 2 Điều 47 của Luật này và các tuyến đường cao tốc quy định tại khoản 1 Điều này thì lộ trình đầu tư xây dựng đáp ứng quy định của Luật này thực hiện theo quy định của Chính phủ."
+              }
+            ],
+            "reason": "Nội dung phù hợp với quy định tại khoản 2 Điều 86 Luật Đường bộ 2024."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_a::0565",
+                "source_quote": "1. Đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật theo khoản 1 Điều 45 Luật Đường bộ\n\na) Đối với dự án đường bộ cao tốc đầu tư theo hình thức đầu tư công và\nđường cao tốc do doanh nghiệp nhà nước đầu tư: căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật;"
+              }
+            ],
+            "reason": "Nội dung phù hợp với điểm a khoản 1 Điều 55 Nghị định 165/2024/NĐ-CP."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_b::0566",
+                "source_quote": "b) Đối với dự án đường bộ cao tốc đầu tư theo phương thức đối tác công tư: căn cứ nhu cầu, cơ quan có thẩm quyền tổ chức thực hiện theo Điều 48 Luật\nĐường bộ và quy định tại Nghị định này."
+              }
+            ],
+            "reason": "Nội dung phù hợp với điểm b khoản 1 Điều 55 Nghị định 165/2024/NĐ-CP."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3880.109,
+      "usage": {
+        "input_tokens": 1720,
+        "output_tokens": 502,
+        "thought_tokens": 0,
+        "total_tokens": 3197,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n7--completeness",
+      "prompt_sha256": "85d055d9875455c6138657f2fc984a5bc5650807df415155ef106901d187967b",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với đường cao tốc đưa vào khai thác trước ngày Luật Đường bộ có hiệu lực thi hành mà chưa đáp ứng quy định thì lộ trình đầu tư xây dựng đáp ứng quy định thực hiện theo quy định của Chính phủ. Cụ thể, đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật, đối với dự án đường bộ cao tốc đầu tư theo hình thức đầu tư công và đường cao tốc do doanh nghiệp nhà nước đầu tư thì căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật. Đối với dự án đường bộ cao tốc đầu tư theo phương thức đối tác công tư thì căn cứ nhu cầu, cơ quan có thẩm quyền tổ chức thực hiện theo quy định.",
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_86::khoan_2::0755",
+                "source_quote": "Đối với đường cao tốc đưa vào khai thác trước ngày Luật này có hiệu lực thi hành mà chưa đáp ứng quy định tại khoản 1 Điều 45, khoản 2 Điều 47 của Luật này và các tuyến đường cao tốc quy định tại khoản 1 Điều này thì lộ trình đầu tư xây dựng đáp ứng quy định của Luật này thực hiện theo quy định của Chính phủ."
+              },
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_a::0565",
+                "source_quote": "a) Đối với dự án đường bộ cao tốc đầu tư theo hình thức đầu tư công và\nđường cao tốc do doanh nghiệp nhà nước đầu tư: căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật;"
+              },
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_b::0566",
+                "source_quote": "b) Đối với dự án đường bộ cao tốc đầu tư theo phương thức đối tác công tư: căn cứ nhu cầu, cơ quan có thẩm quyền tổ chức thực hiện theo Điều 48 Luật\nĐường bộ và quy định tại Nghị định này."
+              }
+            ],
+            "reason": "Draft provides full coverage of the roadmap for investment in expressways that do not meet technical standards/regulations, covering both public/SOE investment and PPP projects based on the provided law and decree provisions."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3344.293,
+      "usage": {
+        "input_tokens": 1492,
+        "output_tokens": 571,
+        "thought_tokens": 0,
+        "total_tokens": 2630,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n8--support",
+      "prompt_sha256": "10a785f87cb8f2181dd9ff5b66bfe8e97578a0a30ade066d80015a5f9eb219a3",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_56::khoan_2::0574",
+                "source_quote": "Đối với dự án đầu tư xây dựng đường cao tốc đã đưa vào khai thác nhưng chưa xác định hình thức đầu tư xây dựng trạm dừng nghỉ, cơ quan có thẩm quyền có trách nhiệm xác định hình thức đầu tư trước ngày 31 tháng 12 năm 2025 và\ntổ chức triển khai theo quy định pháp luật."
+              }
+            ],
+            "reason": "Nội dung khớp hoàn toàn với quy định tại khoản 2 Điều 56 Nghị định 165/2024/NĐ-CP về trách nhiệm và thời hạn xác định hình thức đầu tư trạm dừng nghỉ đối với các dự án đường cao tốc đã khai thác."
+          },
+          {
+            "id": "p2",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Câu thuyết minh mang tính siêu ngôn ngữ/hội thoại về phạm vi nguồn dữ liệu cung cấp."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2684.839,
+      "usage": {
+        "input_tokens": 934,
+        "output_tokens": 295,
+        "thought_tokens": 0,
+        "total_tokens": 1609,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n8--completeness",
+      "prompt_sha256": "4f9aae845aa88a44d2ccf7f1a73b42ecf540d3db27e2d1bee7f0c993d592c70d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với dự án đầu tư xây dựng đường cao tốc đã đưa vào khai thác nhưng chưa xác định hình thức đầu tư xây dựng trạm dừng nghỉ, cơ quan có thẩm quyền có trách nhiệm xác định hình thức đầu tư trước ngày 31 tháng 12 năm 2025 và tổ chức triển khai theo quy định của pháp luật.",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_56::khoan_2::0574",
+                "source_quote": "Đối với dự án đầu tư xây dựng đường cao tốc đã đưa vào khai thác nhưng chưa xác định hình thức đầu tư xây dựng trạm dừng nghỉ, cơ quan có thẩm quyền có trách nhiệm xác định hình thức đầu tư trước ngày 31 tháng 12 năm 2025 và\ntổ chức triển khai theo quy định pháp luật."
+              }
+            ],
+            "reason": "Dự thảo nêu đúng quy định về lộ trình xác định hình thức đầu tư trạm dừng nghỉ trên các tuyến đường cao tốc đã đưa vào khai thác dựa trên nguồn trích dẫn và đồng thời nêu rõ phạm vi giới hạn của nguồn tài liệu."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3034.364,
+      "usage": {
+        "input_tokens": 786,
+        "output_tokens": 262,
+        "thought_tokens": 0,
+        "total_tokens": 1761,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n9--support",
+      "prompt_sha256": "d7ec51c772855ea255ae2da22685fdc41591b0af628c959765c6ff0efc521511",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_86::khoan_2::0755",
+                "source_quote": "Đối với đường cao tốc đưa vào khai thác trước ngày Luật này có hiệu lực thi hành mà chưa đáp ứng quy định tại khoản 1 Điều 45, khoản 2 Điều 47 của Luật này và các tuyến đường cao tốc quy định tại khoản 1 Điều này thì lộ trình đầu tư xây dựng đáp ứng quy định của Luật này thực hiện theo quy định của Chính phủ."
+              }
+            ],
+            "reason": "Nội dung hoàn toàn phù hợp với khoản 2 Điều 86 Luật Đường bộ."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1753.006,
+      "usage": {
+        "input_tokens": 870,
+        "output_tokens": 159,
+        "thought_tokens": 0,
+        "total_tokens": 1282,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n9--completeness",
+      "prompt_sha256": "337093384680fd9b86bad8e3be8cb8005caba9087be8dfbd43a5574b87b096dc",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với đường cao tốc đã đưa vào khai thác trước ngày Luật Đường bộ có hiệu lực thi hành mà chưa đáp ứng quy định tại khoản 1 Điều 45, khoản 2 Điều 47 của Luật này và các tuyến đường cao tốc quy định tại khoản 1 Điều 86 thì lộ trình đầu tư xây dựng đáp ứng quy định của Luật này được thực hiện theo quy định của Chính phủ.",
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_86::khoan_2::0755",
+                "source_quote": "Đối với đường cao tốc đưa vào khai thác trước ngày Luật này có hiệu lực thi hành mà chưa đáp ứng quy định tại khoản 1 Điều 45, khoản 2 Điều 47 của Luật này và các tuyến đường cao tốc quy định tại khoản 1 Điều này thì lộ trình đầu tư xây dựng đáp ứng quy định của Luật này thực hiện theo quy định của Chính phủ."
+              }
+            ],
+            "reason": "The draft fully and accurately addresses the transition provision for expressways based on Clause 2, Article 86 of the Road Law 2024."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2773.289,
+      "usage": {
+        "input_tokens": 822,
+        "output_tokens": 312,
+        "thought_tokens": 0,
+        "total_tokens": 1613,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n10--support",
+      "prompt_sha256": "5fe4b088613b1d3138dbc20ad5a02ce3a8180d20f0c480c632dd27be96702caa",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_b::0566",
+                "source_quote": "1. Đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật theo khoản 1 Điều 45 Luật Đường bộ\n\nb) Đối với dự án đường bộ cao tốc đầu tư theo phương thức đối tác công tư: căn cứ nhu cầu, cơ quan có thẩm quyền tổ chức thực hiện theo Điều 48 Luật\nĐường bộ và quy định tại Nghị định này."
+              }
+            ],
+            "reason": "Nội dung dự thảo hoàn toàn chính xác và đầy đủ theo quy định tại điểm b khoản 1 Điều 55 Nghị định số 165/2024/NĐ-CP."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3012.519,
+      "usage": {
+        "input_tokens": 838,
+        "output_tokens": 193,
+        "thought_tokens": 0,
+        "total_tokens": 1533,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n10--completeness",
+      "prompt_sha256": "988c21cc1b4c03dbca53efb3933b2109785756f3c7fdbf81147e51635b04b43e",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật theo quy định, trường hợp dự án đường bộ cao tốc đầu tư theo phương thức đối tác công tư thì căn cứ vào nhu cầu, cơ quan có thẩm quyền sẽ tổ chức thực hiện theo Điều 48 Luật Đường bộ và các quy định tại Nghị định này.",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_b::0566",
+                "source_quote": "1. Đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật theo khoản 1 Điều 45 Luật Đường bộ\n\nb) Đối với dự án đường bộ cao tốc đầu tư theo phương thức đối tác công tư: căn cứ nhu cầu, cơ quan có thẩm quyền tổ chức thực hiện theo Điều 48 Luật\nĐường bộ và quy định tại Nghị định này."
+              }
+            ],
+            "reason": "Draft fully addresses the handling of PPP expressway projects not meeting standards based on the cited provision."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2137.168,
+      "usage": {
+        "input_tokens": 807,
+        "output_tokens": 247,
+        "thought_tokens": 0,
+        "total_tokens": 1475,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n12--support",
+      "prompt_sha256": "2811a40ee8c643ede7bdc310b351e4af4866f6a391ddf45ef193af63ba2cae0d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [],
+            "id": "p1",
+            "reason": "Lời dẫn mở đầu phân loại nội dung trả lời, mang tính hội thoại.",
+            "status": "nonlegal"
+          },
+          {
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_a::0565",
+                "source_quote": "a) Đối với dự án đường bộ cao tốc đầu tư theo hình thức đầu tư công và\nđường cao tốc do doanh nghiệp nhà nước đầu tư: căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật;"
+              }
+            ],
+            "id": "p2",
+            "reason": "Nội dung khớp chính xác với quy định tại điểm a khoản 1 Điều 55 Nghị định số 165/2024/NĐ-CP.",
+            "status": "supported"
+          },
+          {
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_b::0566",
+                "source_quote": "b) Đối với dự án đường bộ cao tốc đầu tư theo phương thức đối tác công tư: căn cứ nhu cầu, cơ quan có thẩm quyền tổ chức thực hiện theo Điều 48 Luật\nĐường bộ và quy định tại Nghị định này."
+              }
+            ],
+            "id": "p3",
+            "reason": "Nội dung khớp chính xác với quy định tại điểm b khoản 1 Điều 55 Nghị định số 165/2024/NĐ-CP.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2794.572,
+      "usage": {
+        "input_tokens": 1457,
+        "output_tokens": 453,
+        "thought_tokens": 0,
+        "total_tokens": 2431,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n12--completeness",
+      "prompt_sha256": "f61d5e466df718854ed2c41223b0481d5f0727bd972f2fbb12b2629342e03530",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với dự án đường bộ cao tốc đầu tư theo hình thức đầu tư công (và đường cao tốc do doanh nghiệp nhà nước đầu tư): Căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật.\n\nĐối với dự án đường bộ cao tốc đầu tư theo phương thức đối tác công tư: Căn cứ nhu cầu, cơ quan có thẩm quyền tổ chức thực hiện theo Điều 48 Luật Đường bộ và quy định tại Nghị định số 165/2024/NĐ-CP.",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_a::0565",
+                "source_quote": "a) Đối với dự án đường bộ cao tốc đầu tư theo hình thức đầu tư công và\nđường cao tốc do doanh nghiệp nhà nước đầu tư: căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật;"
+              },
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_b::0566",
+                "source_quote": "b) Đối với dự án đường bộ cao tốc đầu tư theo phương thức đối tác công tư: căn cứ nhu cầu, cơ quan có thẩm quyền tổ chức thực hiện theo Điều 48 Luật\nĐường bộ và quy định tại Nghị định này."
+              }
+            ],
+            "reason": "Draft nêu đầy đủ và chính xác sự khác nhau về quy trình, thủ tục đầu tư bổ sung đối với đường cao tốc chưa đáp ứng tiêu chuẩn giữa hình thức đầu tư công và phương thức đối tác công tư theo đúng quy định tại điểm a và điểm b khoản 1 Điều 55 Nghị định 165/2024/NĐ-CP."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2869.528,
+      "usage": {
+        "input_tokens": 1267,
+        "output_tokens": 454,
+        "thought_tokens": 0,
+        "total_tokens": 2099,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n13--support",
+      "prompt_sha256": "c9b5322a4677e79d1d88b1c2586fd6fc3ee410ad9c3c7ed43c7d7f39e0fdc0ec",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_56::khoan_2::0574",
+                "source_quote": "Đối với dự án đầu tư xây dựng đường cao tốc đã đưa vào khai thác nhưng chưa xác định hình thức đầu tư xây dựng trạm dừng nghỉ, cơ quan có thẩm quyền có trách nhiệm xác định hình thức đầu tư trước ngày 31 tháng 12 năm 2025 và\ntổ chức triển khai theo quy định pháp luật."
+              }
+            ],
+            "reason": "Nội dung được hỗ trợ đầy đủ và chính xác theo quy định tại Khoản 2 Điều 56 Nghị định 165/2024/NĐ-CP."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2516.478,
+      "usage": {
+        "input_tokens": 782,
+        "output_tokens": 172,
+        "thought_tokens": 0,
+        "total_tokens": 1470,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n13--completeness",
+      "prompt_sha256": "fa400314ec981523ff716ebe4c1d6aab44aa78481037626bcd6078a02a4bdf55",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với dự án đầu tư xây dựng đường cao tốc đã đưa vào khai thác nhưng chưa xác định hình thức đầu tư xây dựng trạm dừng nghỉ, cơ quan có thẩm quyền có trách nhiệm xác định hình thức đầu tư trước ngày 31 tháng 12 năm 2025 và tổ chức triển khai theo quy định của pháp luật.",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_56::khoan_2::0574",
+                "source_quote": "Đối với dự án đầu tư xây dựng đường cao tốc đã đưa vào khai thác nhưng chưa xác định hình thức đầu tư xây dựng trạm dừng nghỉ, cơ quan có thẩm quyền có trách nhiệm xác định hình thức đầu tư trước ngày 31 tháng 12 năm 2025 và\ntổ chức triển khai theo quy định pháp luật."
+              }
+            ],
+            "reason": "Draft correctly identifies that the competent authority (cơ quan có thẩm quyền) is responsible for determining the investment form and the deadline is before December 31, 2025 for expressways already in operation, fully supported by the source."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2353.307,
+      "usage": {
+        "input_tokens": 799,
+        "output_tokens": 261,
+        "thought_tokens": 0,
+        "total_tokens": 1314,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n14--support",
+      "prompt_sha256": "e46bc011f9a6bfb9a12351c037388db7e2c45e056dee0bb52f134c7d41f44d50",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_86::khoan_2::0755",
+                "source_quote": "Đối với đường cao tốc đưa vào khai thác trước ngày Luật này có hiệu lực thi hành mà chưa đáp ứng quy định tại khoản 1 Điều 45, khoản 2 Điều 47 của Luật này và các tuyến đường cao tốc quy định tại khoản 1 Điều này thì lộ trình đầu tư xây dựng đáp ứng quy định của Luật này thực hiện theo quy định của Chính phủ."
+              }
+            ],
+            "reason": "Nội dung hoàn toàn được hỗ trợ bởi khoản 2 Điều 86 Luật Đường bộ 2024 về quy định chuyển tiếp đối với đường cao tốc khai thác trước khi Luật có hiệu lực."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2687.853,
+      "usage": {
+        "input_tokens": 883,
+        "output_tokens": 183,
+        "thought_tokens": 0,
+        "total_tokens": 1463,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n14--completeness",
+      "prompt_sha256": "960958122cdfe2c72f4014a32649585af96703e7f4d9a4b0bd594310138ede38",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với đường cao tốc đưa vào khai thác trước ngày Luật Đường bộ có hiệu lực thi hành mà chưa đáp ứng quy định tại khoản 1 Điều 45, khoản 2 Điều 47 và các tuyến đường cao tốc quy định tại khoản 1 Điều 86 thì lộ trình đầu tư xây dựng đáp ứng quy định của Luật này được thực hiện theo quy định của Chính phủ.",
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_86::khoan_2::0755",
+                "source_quote": "Đối với đường cao tốc đưa vào khai thác trước ngày Luật này có hiệu lực thi hành mà chưa đáp ứng quy định tại khoản 1 Điều 45, khoản 2 Điều 47 của Luật này và các tuyến đường cao tốc quy định tại khoản 1 Điều này thì lộ trình đầu tư xây dựng đáp ứng quy định của Luật này thực hiện theo quy định của Chính phủ."
+              }
+            ],
+            "reason": "Bản thảo trả lời đầy đủ và chính xác theo nguồn luật rằng lộ trình đầu tư xây dựng đáp ứng quy định được thực hiện theo quy định của Chính phủ."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2120.058,
+      "usage": {
+        "input_tokens": 884,
+        "output_tokens": 262,
+        "thought_tokens": 0,
+        "total_tokens": 1413,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n15--support",
+      "prompt_sha256": "9a6fda1d57da8f460a69c9ba0df7cab1beee01cb1587855c6edcb7ebb33e75c6",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_a::0565",
+                "source_quote": "đường cao tốc do doanh nghiệp nhà nước đầu tư: căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật;"
+              }
+            ],
+            "reason": "Nội dung hoàn toàn trùng khớp với quy định tại điểm a khoản 1 Điều 55 Nghị định 165/2024/NĐ-CP đối với đường cao tốc do doanh nghiệp nhà nước đầu tư chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2059.08,
+      "usage": {
+        "input_tokens": 875,
+        "output_tokens": 177,
+        "thought_tokens": 0,
+        "total_tokens": 1392,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n15--completeness",
+      "prompt_sha256": "e9c3e8e512b8804bf0939fd06424824494e78e72b664010030796b3614ea8c19",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với đường cao tốc do doanh nghiệp nhà nước đầu tư chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật, căn cứ vào nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc sẽ báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật.",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_a::0565",
+                "source_quote": "đường cao tốc do doanh nghiệp nhà nước đầu tư: căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật;"
+              }
+            ],
+            "reason": "Draft correctly and fully identifies who reports (chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc) and to whom (cấp có thẩm quyền bố trí vốn) according to the cited legal text."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1719.169,
+      "usage": {
+        "input_tokens": 892,
+        "output_tokens": 235,
+        "thought_tokens": 0,
+        "total_tokens": 1355,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n17--support",
+      "prompt_sha256": "50590e14560820d255caf699f1dbaa491cd1eb3984dad6beed83cbb2bf6d6aa4",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_a::0565",
+                "source_quote": "1. Đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật theo khoản 1 Điều 45 Luật Đường bộ\n\na) Đối với dự án đường bộ cao tốc đầu tư theo hình thức đầu tư công và\nđường cao tốc do doanh nghiệp nhà nước đầu tư: căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật;"
+              }
+            ],
+            "id": "p1",
+            "reason": "Nội dung phản ánh chính xác quy định tại điểm a khoản 1 Điều 55 Nghị định 165/2024/NĐ-CP về lộ trình và quy trình báo cáo cấp có thẩm quyền bố trí vốn đầu tư đáp ứng quy chuẩn kỹ thuật đối với cả dự án đầu tư công và dự án do doanh nghiệp nhà nước đầu tư.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2574.833,
+      "usage": {
+        "input_tokens": 937,
+        "output_tokens": 292,
+        "thought_tokens": 0,
+        "total_tokens": 1664,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n17--completeness",
+      "prompt_sha256": "f769a8bcd23190f9f61d513e8e50e0a6a3a3f86c28a4a184198f23e3de8d0f2c",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với đường cao tốc do doanh nghiệp nhà nước đầu tư khi chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật theo quy định, quy trình cũng tương tự dự án đầu tư theo hình thức đầu tư công: căn cứ vào nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc sẽ báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật.",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_a::0565",
+                "source_quote": "Đối với dự án đường bộ cao tốc đầu tư theo hình thức đầu tư công và\nđường cao tốc do doanh nghiệp nhà nước đầu tư: căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật;"
+              }
+            ],
+            "reason": "Dự thảo trả lời đầy đủ và chính xác theo nguồn trích dẫn: đường cao tốc do doanh nghiệp nhà nước đầu tư áp dụng cùng quy định với dự án đầu tư công (căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng báo cáo cấp có thẩm quyền bố trí vốn để đầu tư đáp ứng quy chuẩn, tiêu chuẩn kỹ thuật)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3403.424,
+      "usage": {
+        "input_tokens": 922,
+        "output_tokens": 355,
+        "thought_tokens": 0,
+        "total_tokens": 1859,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n18--support",
+      "prompt_sha256": "1870dfec3cccb9e2da787d331df15d67bb8a8d7f78a547426c2430ad6b387928",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_b::0566",
+                "source_quote": "1. Đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật theo khoản 1 Điều 45 Luật Đường bộ\n\nb) Đối với dự án đường bộ cao tốc đầu tư theo phương thức đối tác công tư: căn cứ nhu cầu, cơ quan có thẩm quyền tổ chức thực hiện theo Điều 48 Luật\nĐường bộ và quy định tại Nghị định này."
+              }
+            ],
+            "reason": "Nội dung dự thảo phản ánh chính xác quy định tại điểm b khoản 1 Điều 55 Nghị định 165/2024/NĐ-CP về lộ trình thực hiện đối với dự án đường bộ cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật đầu tư theo phương thức PPP."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2898.172,
+      "usage": {
+        "input_tokens": 899,
+        "output_tokens": 217,
+        "thought_tokens": 0,
+        "total_tokens": 1753,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n18--completeness",
+      "prompt_sha256": "f6d73f97cc153fdf00382c171619ed526efb81d22416583e701ed7c892852825",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với dự án đường bộ cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật đầu tư theo phương thức đối tác công tư, căn cứ vào nhu cầu, cơ quan có thẩm quyền sẽ tổ chức thực hiện theo quy định tại Điều 48 Luật Đường bộ và quy định tại Nghị định này.",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_b::0566",
+                "source_quote": "Đối với dự án đường bộ cao tốc đầu tư theo phương thức đối tác công tư: căn cứ nhu cầu, cơ quan có thẩm quyền tổ chức thực hiện theo Điều 48 Luật\nĐường bộ và quy định tại Nghị định này."
+              }
+            ],
+            "reason": "Nội dung trả lời đầy đủ hướng xử lý đối với dự án cao tốc chưa đạt chuẩn đầu tư theo phương thức PPP theo đúng điểm b khoản 1 Điều 55 Nghị định 165/2024/NĐ-CP."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2043.79,
+      "usage": {
+        "input_tokens": 887,
+        "output_tokens": 286,
+        "thought_tokens": 0,
+        "total_tokens": 1540,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n19--support",
+      "prompt_sha256": "424504dcbbbd5d5c1213220d037855f9c2f9c72a5a75be88b92cc321936a2a90",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_56::khoan_2::0574",
+                "source_quote": "Đối với dự án đầu tư xây dựng đường cao tốc đã đưa vào khai thác nhưng chưa xác định hình thức đầu tư xây dựng trạm dừng nghỉ, cơ quan có thẩm quyền có trách nhiệm xác định hình thức đầu tư trước ngày 31 tháng 12 năm 2025 và\ntổ chức triển khai theo quy định pháp luật."
+              }
+            ],
+            "reason": "Nội dung hoàn toàn được xác thực bởi Khoản 2 Điều 56 Nghị định 165/2024/NĐ-CP về thời hạn trước ngày 31/12/2025 đối với việc xác định hình thức đầu tư trạm dừng nghỉ trên đường cao tốc đã đưa vào khai thác."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2839.631,
+      "usage": {
+        "input_tokens": 806,
+        "output_tokens": 249,
+        "thought_tokens": 0,
+        "total_tokens": 1429,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n19--completeness",
+      "prompt_sha256": "8383b5e01a650644081e9c7680c6b583a1c3f1176209c9e43fd041eff979196c",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "Đối với dự án đầu tư xây dựng đường cao tốc đã đưa vào khai thác nhưng chưa xác định hình thức đầu tư xây dựng trạm dừng nghỉ, cơ quan có thẩm quyền có trách nhiệm xác định hình thức đầu tư trước ngày 31 tháng 12 năm 2025",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_56::khoan_2::0574",
+                "source_quote": "Đối với dự án đầu tư xây dựng đường cao tốc đã đưa vào khai thác nhưng chưa xác định hình thức đầu tư xây dựng trạm dừng nghỉ, cơ quan có thẩm quyền có trách nhiệm xác định hình thức đầu tư trước ngày 31 tháng 12 năm 2025"
+              }
+            ],
+            "reason": "Draft fully and accurately answers the deadline to determine the investment form for rest stops on expressways already in operation as prior to December 31, 2025, supported directly by the cited source."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3033.7,
+      "usage": {
+        "input_tokens": 794,
+        "output_tokens": 228,
+        "thought_tokens": 0,
+        "total_tokens": 1672,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n20--support",
+      "prompt_sha256": "7053b71877d7edc668c695433f35eedfd73c9e34c33a8a9c90399f57b4810441",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_a::0565",
+                "source_quote": "1. Đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật theo khoản 1 Điều 45 Luật Đường bộ"
+              }
+            ],
+            "id": "p1",
+            "reason": "Nội dung phản ánh chính xác quy định về lộ trình đầu tư xây dựng đối với đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật tại Nghị định số 165/2024/NĐ-CP.",
+            "status": "supported"
+          },
+          {
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_a::0565",
+                "source_quote": "1. Đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật theo khoản 1 Điều 45 Luật Đường bộ\n\na) Đối với dự án đường bộ cao tốc đầu tư theo hình thức đầu tư công và\nđường cao tốc do doanh nghiệp nhà nước đầu tư: căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật;"
+              }
+            ],
+            "id": "p2",
+            "reason": "Nội dung hoàn toàn trùng khớp với quy định tại khoản 1 và điểm a khoản 1 Điều 55 Nghị định số 165/2024/NĐ-CP.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4165.364,
+      "usage": {
+        "input_tokens": 1363,
+        "output_tokens": 430,
+        "thought_tokens": 0,
+        "total_tokens": 2723,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n20--completeness",
+      "prompt_sha256": "4d90f56ab00c446d3b650a7e4ac2e4935fc63063cec597f2f63a5149ee6d94c0",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "obligation_id": "o1",
+            "status": "addressed",
+            "draft_quote": "đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật theo khoản 1 Điều 45 Luật Đường bộ, trường hợp dự án đường bộ cao tốc đầu tư theo hình thức đầu tư công và đường cao tốc do doanh nghiệp nhà nước đầu tư thì căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật.",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_55::khoan_1::diem_a::0565",
+                "source_quote": "Đối với công trình đường cao tốc chưa đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật theo khoản 1 Điều 45 Luật Đường bộ\n\na) Đối với dự án đường bộ cao tốc đầu tư theo hình thức đầu tư công và\nđường cao tốc do doanh nghiệp nhà nước đầu tư: căn cứ nhu cầu, chủ đầu tư hoặc người quản lý, sử dụng đường cao tốc báo cáo cấp có thẩm quyền bố trí vốn để tổ chức đầu tư đáp ứng tiêu chuẩn, quy chuẩn kỹ thuật;"
+              }
+            ],
+            "reason": "Draft correctly names the relevant Government decree (Nghị định số 165/2024/NĐ-CP) and provides the specific regulation detailing the roadmap for upgrading highways that do not yet meet technical standards/regulations under point a clause 1 Article 55."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2627.829,
+      "usage": {
+        "input_tokens": 1220,
+        "output_tokens": 337,
+        "thought_tokens": 0,
+        "total_tokens": 1930,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

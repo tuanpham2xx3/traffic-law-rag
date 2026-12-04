@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-mILkav-YOIW20-kP8v-9uAg",
+  "object": "chat.completion",
+  "created": 1793360550,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-question-011::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn văn bản chỉ quy định về việc xuất trình hợp đồng thuê phương tiện khi phương tiện không thuộc quyền sở hữu, hoàn toàn không chứa thông tin về tỷ lệ nộp lệ phí vào ngân sách trung ương, tiền lãi phát sinh hay nguồn kinh phí bố trí chi phí thu lệ phí theo Thông tư 155/2025/TT-BTC.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn bản không đề cập đến việc tổ chức thu lệ phí nộp 100% số tiền lệ phí thu được vào ngân sách nhà nước, ngân sách trung ương.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn bản không đề cập đến tiền lãi phát sinh trên số dư tài khoản trong quá trình thu lệ phí.\"\n        },\n        {\n          \"fact_index\": 2,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn bản không đề cập đến việc ngân sách nhà nước bố trí chi phí thu trong dự toán của tổ chức thu lệ phí.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"amendment-question-012::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn văn bản là điều khoản thi hành của một Thông tư khác, chỉ nêu hiệu lực thi hành từ ngày 01/7/2026 và nơi nhận, hoàn toàn không chứa thông tin về điểm a khoản 2 Điều 38 Nghị định 151/2024/NĐ-CP hay ba nghị định bị bãi bỏ.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn bản không nhắc đến Nghị định số 109/2009/NĐ-CP.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn bản không nhắc đến Nghị định số 30/2024/NĐ-CP.\"\n        },\n        {\n          \"fact_index\": 2,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn bản không nhắc đến Nghị định số 80/2009/NĐ-CP.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4458,
+    "completion_tokens": 741,
+    "total_tokens": 5199,
+    "completion_tokens_details": {
+      "reasoning_tokens": 881
+    }
+  }
+}

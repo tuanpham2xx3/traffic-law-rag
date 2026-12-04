@@ -4,6 +4,19 @@ Date: 2026-11-05
 Owner of next stage: Luna
 Current stage: terminal RETAIN_BASELINE (user-supplied Colab validation results, 2026-11-06)
 
+## Active follow-up: anchoring-v1
+
+The original six-checkpoint experiment remains terminal RETAIN_BASELINE. The user authorized a
+separate bounded anchoring follow-up. Current handoff is `anchoring-v1/contract.json` and
+`anchoring-v1/TRAIN431_Anchored.ipynb`. Runner: `tools/eval/train431_anchored.py`.
+One S431 run, two epochs maximum, BCE + 0.1 MSE against frozen baseline TRAIN-pair logits.
+Local verification: 17 focused tests pass; original role-aware bundle verifier passes.
+GPU execution and real loss behavior remain unverified until the user runs Colab.
+State: NEEDS_USER_COLAB_RUN. No new optimizer steps have occurred locally.
+Detailed scope: `docs/superpowers/plans/2026-11-06-train431-colab-pro-plus-roadmap.md`.
+The one-positive-per-query audit supports a supervision-mismatch hypothesis; it does not establish
+causality or prove incorrect labels. Anchoring is an experiment, not a guaranteed repair.
+
 Six checkpoint summaries and validation selection were supplied by the user. Decision RETAIN_BASELINE; eligible=[]; locked_test_read=false. S431 epoch2 has the highest nDCG (0.894230 vs base 0.891102), but complete-fact coverage@10 falls from 70/70 to 68/70, exceeding the predeclared 1-percentage-point drop limit. Other five checkpoints have nDCG below baseline. See `COLAB_RESULT_2026-11-06.md`. Checkpoint bytes have not been retrieved independently. The execution instructions below describe the completed experiment and are historical continuation instructions; do not rerun or open test automatically.
 
 ## Direct-download bridge — 2026-11-06

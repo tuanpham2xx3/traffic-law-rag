@@ -123,6 +123,7 @@ describe('resolveCitations', () => {
       headers: {
         accept: 'application/json',
         'content-type': 'application/json',
+        'x-tab-id': expect.any(String),
       },
       body: JSON.stringify({ citation_ids: ['LAW-TEST::dieu_6::0001'] }),
     })
@@ -250,6 +251,21 @@ describe('commercial APIs', () => {
 describe('answerTextFromPayload', () => {
   it('uses a controlled refused fallback when no answer is present', () => {
     expect(answerTextFromPayload({ status: 'refused' })).toContain('từ chối trả lời')
+  })
+
+  it('prefers the typed refusal message over the legacy generic fallback', () => {
+    expect(answerTextFromPayload({
+      ok: false,
+      status: 'refused',
+      outcome: {
+        category: 'refusal',
+        type: 'corpus_gap',
+        reason_code: 'corpus_document_missing',
+        retryable: true,
+        user_action: 'rephrase_or_view_scope',
+        user_message: 'Bộ tài liệu hiện tại chưa đủ căn cứ.',
+      },
+    })).toBe('Bộ tài liệu hiện tại chưa đủ căn cứ.')
   })
 
   it('uses a controlled failed fallback when no answer is present', () => {
@@ -889,7 +905,7 @@ describe('request status, errors, and feedback API', () => {
     expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/v1/citations/resolve', {
       method: 'POST',
       credentials: 'include',
-      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      headers: { 'content-type': 'application/json', accept: 'application/json', 'x-tab-id': expect.any(String) },
       body: JSON.stringify({ citation_ids: ['chunk-1'] }),
     })
     expect(Object.keys(JSON.parse(fetchMock.mock.calls[0][1].body))).toEqual(['citation_ids'])

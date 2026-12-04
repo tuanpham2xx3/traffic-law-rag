@@ -1,0 +1,26 @@
+{
+  "gate_version": "v83-quality-campaign-targets-v2-fixture-identity",
+  "decision": "FAIL",
+  "expected_count": 15,
+  "false_refusals": 0,
+  "over_clarifications": 0,
+  "checks": {
+    "complete_fixture": true,
+    "fixture_composition": true,
+    "summary_matches_scored_rows": true,
+    "complete_valid_latency_observations": true,
+    "no_hard_failures": true,
+    "fact_recall_85": true,
+    "citation_recall_90": false,
+    "citation_precision_85": true,
+    "success_rate_95": true,
+    "false_refusal_at_most_2": true,
+    "no_over_clarification": true,
+    "expected_refusals_correct": true,
+    "p95_at_most_15s": true
+  },
+  "failed_checks": [
+    "citation_recall_90"
+  ],
+  "fixture_sha256": "08e9d761d779a944e01d40cd2334565205b642ee10e6d78f09ef9df03e115caa"
+}

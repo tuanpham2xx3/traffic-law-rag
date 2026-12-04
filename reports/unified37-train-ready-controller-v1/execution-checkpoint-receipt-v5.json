@@ -1,0 +1,161 @@
+{
+  "schema": "unified37-execution-checkpoint-receipt-v5",
+  "as_of": "2026-11-02",
+  "reviewer": "Codex /root",
+  "provider_calls": 0,
+  "inputs": {
+    "reports/unified37-train-ready-controller-v1/execution-checkpoint-receipt-v2.json": "94e885f0cbd77a0ec5c939ceaa343d3751aec3696ddf0e94c22e4ad87c311538",
+    "reports/unified37-train-ready-controller-v1/bca-target-provision-review-v3/manifest.json": "0e0394d4c94f5f07c41ea60d40028566c222caf474121a6a04e55f03a2bf62c7",
+    "reports/unified37-train-ready-controller-v1/bca-target-provision-review-v3/summary.json": "120ad0b3682b4e02dabc98778718b42b5b4d0f49b1c0ff02620b0b1b4bd0769c",
+    "reports/unified37-train-ready-controller-v1/bca-target-quote-audit-v2/manifest.json": "f5a342e5d33ca960cc52536479df9c8d3baf7d43107ee6f909a995acbc3d6048",
+    "reports/unified37-train-ready-controller-v1/bxd-reverse-closure-v1/manifest.json": "ca8b9228762aba297753765749f1ac0d8e3f257ffb01f6b544faf0dffab85bec",
+    "reports/unified37-train-ready-controller-v1/table-fidelity-audit-v1/manifest.json": "9ed24767d41b7773268c7d699ebf8881f0960af977b5002223f53b54db7a07a2",
+    "reports/unified37-train-ready-controller-v1/appendix-payload-index-v1/manifest.json": "5e1048d0f9a1982f49fb2db18ae3d3b5f6e7147986c66d18da28c6cd8425ad5a",
+    "reports/unified37-train-ready-controller-v1/nd-target-resolution-v1/manifest.json": "2532eae91f7b359cdcb32247d95d0a8666334debe69798409437e8021cf1a36a",
+    "reports/unified37-train-ready-controller-v1/nd218-220-closure-v1/manifest.json": "393be776ffdd43b43c326d483080c362b2a97c5bc88441558bf390f9695b5799",
+    "reports/unified37-train-ready-controller-v1/appendix-structure-repair-v2/manifest.json": "ef532e2e4aa0e6923a6c989c6c22dc7fd31cb58f3dc758e68a022054bc550d9f",
+    "reports/unified37-train-ready-controller-v1/bca-target-provision-review-dispositions-v1.json": "ff217769885f2cf52cdaf38cc8a486967516ca41fe4bda95c074bb0b8c27db35",
+    "reports/unified37-train-ready-controller-v1/bca-reverse-closure-v3/manifest.json": "08596e29e8af297b646e02a32ca99feffdbd979b2d0eafcda917ede291d06720",
+    "reports/unified37-train-ready-controller-v1/tt19-appendix06-table-repair-v1/manifest.json": "57f9c58bca1260238815e9286fae266b67b3766863e27ba8a19cef3c87c8dee9",
+    "reports/unified37-train-ready-controller-v1/obligation-ledger-v2/manifest.json": "958f2b1ff84f595fec81a39562bb02db44bc8ee904f80b2d7ba4a2422b7d56fe"
+  },
+  "checkpoints": {
+    "C0": "PASS",
+    "C1": "PASS",
+    "C2": "IN_PROGRESS",
+    "C3": "IN_PROGRESS",
+    "C4": "IN_PROGRESS",
+    "C5": "PENDING",
+    "C6": "PENDING",
+    "C7": "PENDING",
+    "C8": "PENDING",
+    "C9": "PENDING",
+    "C10": "PENDING",
+    "C11": "PENDING",
+    "C12": "PENDING"
+  },
+  "counts": {
+    "canonical_instruments": 33,
+    "relation_obligations_total": 15,
+    "resolved_scoped_obligations": 6,
+    "blocked_remaining_evidence": 9,
+    "new_splits": 0,
+    "new_questions": 0,
+    "train_admitted": 0
+  },
+  "C2_progress": {
+    "BCA_outgoing_edges": 102,
+    "target_provision_rows_reviewed": 20,
+    "addition_absence_bound_to_selected_original_parent": 8,
+    "original_article_clause_locators_visually_bound_to_selected_PDF": 8,
+    "replacement_appendix_ids_bound_marker_only_payload_quarantined": 4,
+    "article_rows_visually_checked": 16,
+    "target_edition_reconciled": false,
+    "bidirectional_relation_closure": false,
+    "source_files_mutated": false,
+    "verified_by": "tools/data/verify_unified37_bca_target_provision_review_v3.py",
+    "reverse_incoming_leads_disposed": 2,
+    "newly_discovered_official_sources_hash_pinned": 2,
+    "ND236_relations_amend_or_repeal_confirmed": 0,
+    "local_implementation_source_outside_selected37": 1,
+    "reverse_closure_complete": false
+  },
+  "C3_progress": {
+    "appendix_operations": 15,
+    "bounded_field_inventory_pass": 2,
+    "diagram_quarantines": 2,
+    "ragged_table_quarantines": 2,
+    "payload_unverified": 9,
+    "table_fidelity_certified": 1,
+    "tt17_narrow_grid_repair": "PASS_V2_ONLY; 34 source markers preserved; no appendix-wide fidelity claim",
+    "closure_complete": false,
+    "bounded_table_serialization_repair": "TT-19-2026-BXD Appendix 06: 8/8 rows, 4 leaf columns, PDF p.16 visually checked; appendix payload remains uncertified"
+  },
+  "C4_progress": {
+    "target_edges": 339,
+    "inherited_canonical_true_preserved": 171,
+    "canonical_false_remaining": 168,
+    "reason_counts": {
+      "web_or_original_scope_not_exactly_bound": 71,
+      "non_article_appendix_form_needs_separate_scope_review": 95,
+      "historical_target_snapshot_missing": 2
+    },
+    "new_scoped_original_payload_bindings": 2,
+    "ND218_220_reverse_candidates": 0,
+    "ND218_220_quarantined_targets": 2,
+    "canonical_promotions": 0,
+    "reverse_closure_complete": false,
+    "bounded_reverse_search_tasks_closed_scoped": 2,
+    "target_canonical_gold_binding_tasks_blocked": 2
+  },
+  "verification_commands": [
+    {
+      "command": "py -3 tools/data/unified37_train_ready_controller.py verify",
+      "result": "PASS C0/C1: 74 source hashes; 15 obligations=4 scoped/11 blocked; new TRAIN=0"
+    },
+    {
+      "command": "py -3 tools/data/verify_unified37_bca_target_quote_audit_v2.py",
+      "result": "PASS: 102 BCA bindings; 56 unique-text bindings; 8 additions gated; 8 quote mismatches; 4 appendix replacements gated; 26 external; closure/TRAIN=0"
+    },
+    {
+      "command": "py -3 tools/data/verify_unified37_bca_target_provision_review_v3.py",
+      "result": "PASS: 20 rows; 16/16 article rows visually bound; 4 appendix payloads quarantined; closure/TRAIN=0"
+    },
+    {
+      "command": "py -3 tools/data/verify_unified37_tt17_input_grid_repair_v2.py",
+      "result": "PASS: 6 input rows; 34 source markers preserved; no appendix-wide fidelity or TRAIN claim"
+    },
+    {
+      "command": "py -3 reports/unified37-train-ready-controller-v1/bxd-reverse-closure-v1/verify_audit.py",
+      "result": "PASS_BOUNDED: 50 unique markers; all quarantined; provider/TRAIN=0"
+    },
+    {
+      "command": "py -3 reports/unified37-train-ready-controller-v1/table-fidelity-audit-v1/verify_audit.py",
+      "result": "PASS: 15 source-bound structural audits; table fidelity=0; C3 incomplete"
+    },
+    {
+      "command": "py -3 reports/unified37-train-ready-controller-v1/appendix-payload-index-v1/verify_index.py",
+      "result": "PASS: 15 heading boundaries/slices; 9 native/6 pinned OCR; table fidelity=0; no admission"
+    },
+    {
+      "command": "py -3 reports/unified37-train-ready-controller-v1/nd-target-resolution-v1/build_resolution.py verify",
+      "result": "PASS: 168 pending accounted; 95 nonarticle quarantine; 6 inbound queries; canonical/TRAIN=0"
+    },
+    {
+      "command": "py -3 reports/unified37-train-ready-controller-v1/nd218-220-closure-v1/build_closure.py verify",
+      "result": "PASS: 2 targets; 0 inbound candidates; both queues quarantined; canonical/split/TRAIN=0"
+    },
+    {
+      "command": "py -3 tools/data/verify_unified37_bca_reverse_closure_v3.py",
+      "result": "PASS: 2/2 discovered leads hash-pinned; both reference ND236 only; no amend/repeal; exhaustive closure not claimed"
+    },
+    {
+      "command": "py -3 tools/data/verify_unified37_tt19_appendix06_table_repair_v1.py",
+      "result": "PASS_BOUNDED_TABLE_SERIALIZATION: 8/8 rows and 4 leaf columns match pinned PDF page 16; source immutable; no TRAIN"
+    }
+  ],
+  "lessons_and_corrections": [
+    "A persisted JSONL receipt must contain exactly one compact JSON object per line; v2 remains immutable and invalidated by its disposition.",
+    "Bind every PDF page to the selected target instrument and pinned PDF hash; page-number coincidence across documents is not evidence.",
+    "Only the 16 article rows with complete rendered page evidence are counted visually reviewed. Appendix IDs are marker-bound only; payloads stay quarantined.",
+    "A no-hit reverse search is bounded search evidence, not proof that no legal relation exists.",
+    "A corrected table header can be serialized as a narrow derivative when the PDF page is visually clear and all body cells match; this does not certify the surrounding appendix or legal relation.",
+    "Two external incoming leads that cite ND236 are not amendments to ND236; source identity and operative legal effect must be kept distinct.",
+    "C4 bounded reverse-search ledger and quarantine disposition for ND218/ND220 meet those two scoped search-task exit gates; this is not proof of global absence or target/Gold/split safety, which remain separate blockers."
+  ],
+  "limitations": [
+    "BCA target locator checks do not reconcile later amended editions or current legal effect.",
+    "All four replacement appendix payloads remain unverified.",
+    "C3 tables/appendices and C4 target/incoming queues remain incomplete.",
+    "No exact new split witnesses exist; do not draft or admit new questions.",
+    "The two ND236 incoming leads are a bounded discovery set, not exhaustive reverse legal research.",
+    "TT-19 Appendix 06 table repair covers only the p.16 table; Appendix 06 narrative and Appendix 01-05 payloads remain under review.",
+    "The derivative obligation ledger records 6 scoped-resolved and 9 blocked; pinned baseline state v1 remains immutable at 4/11. No questions or TRAIN rows admitted."
+  ],
+  "next_locked_actions": [
+    "Close the remaining 9 obligation rows using their exact source/payload/protected-scope exit evidence; do not count a side artifact as closure.",
+    "Prioritize C2 ND236 target/temporal phrase binding and all BCA markers; then C3 exact appendix payloads and all 50 reverse markers.",
+    "Resolve C4 target canonical/Gold impact for ND218/ND220; retain quarantine where no exact evidence exists.",
+    "Continue C5 ND135 target binding and bidirectional ND38/ND61 effects; keep C5-C12 authoring/split/train gates locked."
+  ]
+}

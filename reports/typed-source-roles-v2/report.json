@@ -1,0 +1,350 @@
+{
+  "provider_calls": 0,
+  "promoted": false,
+  "serving_changed": false,
+  "full_trial_expanded": false,
+  "may_override_guard": false,
+  "unchanged_frozen_canary": {
+    "count": 12,
+    "new_hard_approvals": 0
+  },
+  "date_cases_with_bounded_source_excerpts": 2,
+  "swapped_date_controls_inconsistent": 2,
+  "exam_source_rules_extracted": 2,
+  "interpretation_or_full_prose_coverage_certified": false,
+  "independent_gold": false,
+  "current_validity_certified": false,
+  "date_rows": [
+    {
+      "id": "pack3-n11",
+      "facts": {
+        "version": "typed-effective-dates-shadow-v1",
+        "shadow_only": true,
+        "facts": [
+          {
+            "document": {
+              "doc_id": "LAW-TTATGTDB-2024-P2",
+              "official_symbol": "36/2024/QH15"
+            },
+            "role": "general_start",
+            "target": {
+              "kind": "whole_document"
+            },
+            "date": "2025-01-01",
+            "exception": {
+              "article": "Điều 88",
+              "clause": "2"
+            },
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618",
+            "source_sha256": "f02c352e34b85de7865c9975e1d61a21d983196e72165b5fe4cc7c4c1b1558a5",
+            "source_start": 0,
+            "source_end": 108,
+            "source_quote": "1. Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025, trừ trường hợp quy định tại khoản 2 Điều này.",
+            "current_validity_verified": false
+          },
+          {
+            "document": {
+              "doc_id": "LAW-TTATGTDB-2024-P2",
+              "official_symbol": "36/2024/QH15"
+            },
+            "role": "provision_start",
+            "target": {
+              "kind": "provision",
+              "article": "10",
+              "clause": "3"
+            },
+            "date": "2026-01-01",
+            "exception": null,
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+            "source_sha256": "a3d29ace0a96dce1e3a9683883c60d893a6d9de4b03cf28ea228522c5d6412a3",
+            "source_start": 0,
+            "source_end": 82,
+            "source_quote": "2. Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.",
+            "current_validity_verified": false
+          }
+        ],
+        "unresolved": [],
+        "may_override_guard": false
+      },
+      "server_fact_self_check": {
+        "version": "typed-effective-dates-shadow-v1",
+        "shadow_only": true,
+        "rows": [
+          {
+            "status": "source_relative_consistent",
+            "reason": "exact_role_bound_match"
+          },
+          {
+            "status": "source_relative_consistent",
+            "reason": "exact_role_bound_match"
+          }
+        ],
+        "unresolved_sources": [],
+        "complete_answer_coverage_verified": false,
+        "may_override_guard": false,
+        "current_validity_verified": false
+      },
+      "adversarial_swapped_roles": {
+        "version": "typed-effective-dates-shadow-v1",
+        "shadow_only": true,
+        "rows": [
+          {
+            "status": "inconsistent",
+            "reason": "date_target_or_exception_mismatch"
+          },
+          {
+            "status": "inconsistent",
+            "reason": "date_target_or_exception_mismatch"
+          }
+        ],
+        "unresolved_sources": [],
+        "complete_answer_coverage_verified": false,
+        "may_override_guard": false,
+        "current_validity_verified": false
+      },
+      "bounded_source_summary": {
+        "version": "typed-effective-dates-shadow-v1",
+        "shadow_only": true,
+        "status": "source_excerpt",
+        "intro": "Các đoạn văn bản được truy xuất quy định như sau:",
+        "items": [
+          {
+            "quote": "1. Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025, trừ trường hợp quy định tại khoản 2 Điều này.",
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618",
+            "source_sha256": "f02c352e34b85de7865c9975e1d61a21d983196e72165b5fe4cc7c4c1b1558a5"
+          },
+          {
+            "quote": "2. Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.",
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+            "source_sha256": "a3d29ace0a96dce1e3a9683883c60d893a6d9de4b03cf28ea228522c5d6412a3"
+          }
+        ],
+        "notice": "Đây là trích đoạn nguồn; chưa xác minh toàn bộ sửa đổi và hiệu lực tại thời điểm áp dụng.",
+        "fully_answered": false,
+        "may_override_guard": false,
+        "current_validity_verified": false
+      },
+      "cached_model_answer_approved": false
+    },
+    {
+      "id": "pack3-n16",
+      "facts": {
+        "version": "typed-effective-dates-shadow-v1",
+        "shadow_only": true,
+        "facts": [
+          {
+            "document": {
+              "doc_id": "LAW-TTATGTDB-2024-P2",
+              "official_symbol": "36/2024/QH15"
+            },
+            "role": "general_start",
+            "target": {
+              "kind": "whole_document"
+            },
+            "date": "2025-01-01",
+            "exception": {
+              "article": "Điều 88",
+              "clause": "2"
+            },
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618",
+            "source_sha256": "f02c352e34b85de7865c9975e1d61a21d983196e72165b5fe4cc7c4c1b1558a5",
+            "source_start": 0,
+            "source_end": 108,
+            "source_quote": "1. Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025, trừ trường hợp quy định tại khoản 2 Điều này.",
+            "current_validity_verified": false
+          },
+          {
+            "document": {
+              "doc_id": "LAW-TTATGTDB-2024-P2",
+              "official_symbol": "36/2024/QH15"
+            },
+            "role": "provision_start",
+            "target": {
+              "kind": "provision",
+              "article": "10",
+              "clause": "3"
+            },
+            "date": "2026-01-01",
+            "exception": null,
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+            "source_sha256": "a3d29ace0a96dce1e3a9683883c60d893a6d9de4b03cf28ea228522c5d6412a3",
+            "source_start": 0,
+            "source_end": 82,
+            "source_quote": "2. Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.",
+            "current_validity_verified": false
+          }
+        ],
+        "unresolved": [],
+        "may_override_guard": false
+      },
+      "server_fact_self_check": {
+        "version": "typed-effective-dates-shadow-v1",
+        "shadow_only": true,
+        "rows": [
+          {
+            "status": "source_relative_consistent",
+            "reason": "exact_role_bound_match"
+          },
+          {
+            "status": "source_relative_consistent",
+            "reason": "exact_role_bound_match"
+          }
+        ],
+        "unresolved_sources": [],
+        "complete_answer_coverage_verified": false,
+        "may_override_guard": false,
+        "current_validity_verified": false
+      },
+      "adversarial_swapped_roles": {
+        "version": "typed-effective-dates-shadow-v1",
+        "shadow_only": true,
+        "rows": [
+          {
+            "status": "inconsistent",
+            "reason": "date_target_or_exception_mismatch"
+          },
+          {
+            "status": "inconsistent",
+            "reason": "date_target_or_exception_mismatch"
+          }
+        ],
+        "unresolved_sources": [],
+        "complete_answer_coverage_verified": false,
+        "may_override_guard": false,
+        "current_validity_verified": false
+      },
+      "bounded_source_summary": {
+        "version": "typed-effective-dates-shadow-v1",
+        "shadow_only": true,
+        "status": "source_excerpt",
+        "intro": "Các đoạn văn bản được truy xuất quy định như sau:",
+        "items": [
+          {
+            "quote": "1. Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025, trừ trường hợp quy định tại khoản 2 Điều này.",
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618",
+            "source_sha256": "f02c352e34b85de7865c9975e1d61a21d983196e72165b5fe4cc7c4c1b1558a5"
+          },
+          {
+            "quote": "2. Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.",
+            "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+            "source_sha256": "a3d29ace0a96dce1e3a9683883c60d893a6d9de4b03cf28ea228522c5d6412a3"
+          }
+        ],
+        "notice": "Đây là trích đoạn nguồn; chưa xác minh toàn bộ sửa đổi và hiệu lực tại thời điểm áp dụng.",
+        "fully_answered": false,
+        "may_override_guard": false,
+        "current_validity_verified": false
+      },
+      "cached_model_answer_approved": false
+    }
+  ],
+  "exam_rows": [
+    {
+      "id": "pack2-n11",
+      "source_rule": {
+        "version": "typed-exam-rule-shadow-v1",
+        "shadow_only": true,
+        "status": "source_rule",
+        "document": {
+          "doc_id": "TT-65-2024-BCA",
+          "official_symbol": "65/2024/TT-BCA"
+        },
+        "class": "A1",
+        "test_kind": "theory",
+        "duration": {
+          "value": 19,
+          "unit": "minute"
+        },
+        "question_count": 25,
+        "point_per_question": 1,
+        "fatal_question_count": 1,
+        "threshold": {
+          "role": "statutory_minimum",
+          "unit": "point",
+          "numerator": 21,
+          "denominator": 25,
+          "comparator": "ge"
+        },
+        "exception": {
+          "condition": "wrong_fatal_question",
+          "result": "not_pass"
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "source_sha256": "774a051b4a9a1621bd5ab9617ed091c5bf43dc98be1a3515df2604938b84b5f8",
+        "source_start": 0,
+        "source_end": 479,
+        "source_quote": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+        "may_override_guard": false,
+        "current_validity_verified": false
+      },
+      "cached_model_answer_approved": false
+    },
+    {
+      "id": "pack2-n16",
+      "source_rule": {
+        "version": "typed-exam-rule-shadow-v1",
+        "shadow_only": true,
+        "status": "source_rule",
+        "document": {
+          "doc_id": "TT-65-2024-BCA",
+          "official_symbol": "65/2024/TT-BCA"
+        },
+        "class": "A1",
+        "test_kind": "theory",
+        "duration": {
+          "value": 19,
+          "unit": "minute"
+        },
+        "question_count": 25,
+        "point_per_question": 1,
+        "fatal_question_count": 1,
+        "threshold": {
+          "role": "statutory_minimum",
+          "unit": "point",
+          "numerator": 21,
+          "denominator": 25,
+          "comparator": "ge"
+        },
+        "exception": {
+          "condition": "wrong_fatal_question",
+          "result": "not_pass"
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "source_sha256": "774a051b4a9a1621bd5ab9617ed091c5bf43dc98be1a3515df2604938b84b5f8",
+        "source_start": 0,
+        "source_end": 479,
+        "source_quote": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+        "may_override_guard": false,
+        "current_validity_verified": false
+      },
+      "cached_model_answer_approved": false,
+      "arithmetic_control": {
+        "version": "typed-exam-rule-shadow-v1",
+        "shadow_only": true,
+        "status": "calculated_under_assumptions",
+        "result": "not_pass",
+        "scenario_score": {
+          "role": "user_assumption",
+          "numerator": 22,
+          "denominator": 25,
+          "unit": "point"
+        },
+        "wrong_fatal_question_assumed": true,
+        "statutory_threshold": {
+          "role": "statutory_minimum",
+          "unit": "point",
+          "numerator": 21,
+          "denominator": 25,
+          "comparator": "ge"
+        },
+        "licence_class": "A1",
+        "source_sha256": "774a051b4a9a1621bd5ab9617ed091c5bf43dc98be1a3515df2604938b84b5f8",
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "user_assumptions_verified": false,
+        "complete_answer_coverage_verified": false,
+        "current_validity_verified": false,
+        "may_override_guard": false
+      }
+    }
+  ]
+}

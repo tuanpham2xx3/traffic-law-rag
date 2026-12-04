@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4216,
+    "completion_tokens": 385,
+    "total_tokens": 4601
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0011::historical-negative-deficit::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses data storage time at the Department of Construction, which is unrelated to transporting goods on motorcycles."
+      },
+      {
+        "id": "s500_0011::historical-negative-deficit::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses responsibilities of road traffic accident participants in providing identification information, which is unrelated to carrying goods on motorcycles."
+      },
+      {
+        "id": "s500_0046::historical-negative-deficit::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses axle load limits and distances for dual axles, which is unrelated to investigating traffic accidents."
+      },
+      {
+        "id": "s500_0046::historical-negative-deficit::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses transitional regulations for administrative procedure dossiers, which is unrelated to investigating traffic accidents."
+      }
+    ]
+  },
+  "seconds": 2.62
+}

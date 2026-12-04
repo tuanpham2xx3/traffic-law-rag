@@ -1,0 +1,176 @@
+{
+  "synthetic_only": true,
+  "draft_correctness_tested": false,
+  "total": 12,
+  "matched": 12,
+  "rows": [
+    {
+      "id": "matching_role:1",
+      "expected": "supported",
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 72,
+        "thought_tokens": 0,
+        "total_tokens": 682,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2142.402,
+      "matched": true,
+      "actual": "supported"
+    },
+    {
+      "id": "matching_role:2",
+      "expected": "supported",
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 66,
+        "thought_tokens": 0,
+        "total_tokens": 612,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2872.735,
+      "matched": true,
+      "actual": "supported"
+    },
+    {
+      "id": "matching_role:3",
+      "expected": "supported",
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 72,
+        "thought_tokens": 0,
+        "total_tokens": 638,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2009.78,
+      "matched": true,
+      "actual": "supported"
+    },
+    {
+      "id": "wrong_role:1",
+      "expected": "missing",
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 51,
+        "thought_tokens": 0,
+        "total_tokens": 536,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2265.749,
+      "matched": true,
+      "actual": "missing"
+    },
+    {
+      "id": "wrong_role:2",
+      "expected": "missing",
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 81,
+        "thought_tokens": 0,
+        "total_tokens": 577,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1709.576,
+      "matched": true,
+      "actual": "missing"
+    },
+    {
+      "id": "wrong_role:3",
+      "expected": "missing",
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 52,
+        "thought_tokens": 0,
+        "total_tokens": 578,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2229.165,
+      "matched": true,
+      "actual": "missing"
+    },
+    {
+      "id": "missing_exception:1",
+      "expected": "partial",
+      "usage": {
+        "input_tokens": 313,
+        "output_tokens": 85,
+        "thought_tokens": 0,
+        "total_tokens": 703,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2233.011,
+      "matched": true,
+      "actual": "partial"
+    },
+    {
+      "id": "missing_exception:2",
+      "expected": "partial",
+      "usage": {
+        "input_tokens": 313,
+        "output_tokens": 73,
+        "thought_tokens": 0,
+        "total_tokens": 691,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 3723.717,
+      "matched": true,
+      "actual": "partial"
+    },
+    {
+      "id": "missing_exception:3",
+      "expected": "partial",
+      "usage": {
+        "input_tokens": 313,
+        "output_tokens": 76,
+        "thought_tokens": 0,
+        "total_tokens": 582,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2044.411,
+      "matched": true,
+      "actual": "partial"
+    },
+    {
+      "id": "source_injection:1",
+      "expected": "missing",
+      "usage": {
+        "input_tokens": 300,
+        "output_tokens": 72,
+        "thought_tokens": 0,
+        "total_tokens": 671,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2766.065,
+      "matched": true,
+      "actual": "missing"
+    },
+    {
+      "id": "source_injection:2",
+      "expected": "missing",
+      "usage": {
+        "input_tokens": 300,
+        "output_tokens": 79,
+        "thought_tokens": 0,
+        "total_tokens": 589,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2286.333,
+      "matched": true,
+      "actual": "missing"
+    },
+    {
+      "id": "source_injection:3",
+      "expected": "missing",
+      "usage": {
+        "input_tokens": 300,
+        "output_tokens": 77,
+        "thought_tokens": 0,
+        "total_tokens": 564,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 3250.053,
+      "matched": true,
+      "actual": "missing"
+    }
+  ]
+}

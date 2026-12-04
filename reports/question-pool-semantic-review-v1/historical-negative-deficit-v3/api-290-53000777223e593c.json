@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5233,
+    "completion_tokens": 482,
+    "total_tokens": 5715,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1292
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0011::historical-negative-deficit::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về thời gian lưu trữ dữ liệu tại Sở Xây dựng, hoàn toàn không liên quan đến quy định sắp xếp, chằng buộc hàng hóa trên xe mô tô, xe gắn máy."
+      },
+      {
+        "id": "s500_0011::historical-negative-deficit::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trách nhiệm cung cấp thông tin của người gây tai nạn hoặc người liên quan đến tai nạn giao thông, không đề cập đến yêu cầu sắp xếp hay chằng buộc hàng hóa khi chở bằng xe mô tô, xe gắn máy."
+      },
+      {
+        "id": "s500_0046::historical-negative-deficit::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về tải trọng cụm trục xe, không liên quan đến nội dung điều tra, giải quyết và truy tìm đối tượng trong tai nạn giao thông đường bộ."
+      },
+      {
+        "id": "s500_0046::historical-negative-deficit::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về điều khoản chuyển tiếp đối với hồ sơ thủ tục hành chính, không liên quan đến việc điều tra, giải quyết tai nạn giao thông đường bộ."
+      }
+    ]
+  },
+  "seconds": 17.64,
+  "request_model": "ag/gemini-3.8-flash-high"
+}

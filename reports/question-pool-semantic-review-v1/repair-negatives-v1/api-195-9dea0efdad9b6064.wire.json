@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-XA_kaonmC_nH3LUPzpqSoAY",
+  "object": "chat.completion",
+  "created": 1793331037,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0322::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses dimensions of cargo on motor vehicles, completely unrelated to vehicle inspection facility reports for expired vehicles.\"\n    },\n    {\n      \"id\": \"s500_0322::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses investigation of road traffic accidents, unrelated to vehicle inspection facility reports for expired vehicles.\"\n    },\n    {\n      \"id\": \"s500_0372::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses cargo dimensions and inspection certificates, unrelated to cutting corners of inspection certificates due to major or dangerous defects.\"\n    },\n    {\n      \"id\": \"s500_0372::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses principles of road traffic safety and environmental protection, unrelated to cutting corners of inspection certificates for failed inspections.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4342,
+    "completion_tokens": 380,
+    "total_tokens": 4722
+  }
+}

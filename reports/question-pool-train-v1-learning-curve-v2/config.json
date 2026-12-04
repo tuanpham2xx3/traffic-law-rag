@@ -1,0 +1,70 @@
+{
+  "base_model_files": {
+    "config.json": "cc2cfe51aa3fd759d21d21acf5dfd6994aa67a3c9210636d22e143699d336c77",
+    "model.safetensors": "5daeca2481a76b5976a2bdc32f0a78532b6716da4f8cd3ff59460ef8d2f359b4",
+    "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "special_tokens_map.json": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+    "tokenizer.json": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+    "tokenizer_config.json": "e7fbfbfa6347b4e414c1cee50d142e2c2f9a895dad68b068ae83a8b564c3837e"
+  },
+  "base_model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "baseline_model_sha256": "6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052",
+  "baseline_per_query_sha256": "768c84156b008ba8eb806aaf65df261245d77c0aead6cc0babcdf43d8b82e5b3",
+  "baseline_selection_contract_sha256": "f57cad0fe6e9a335a5d512969facadfc23f6bb166b82d79131042e224860d8d5",
+  "baseline_tokenizer_sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+  "batch_size": 2,
+  "candidate_k": 20,
+  "corpus_sha256": "b57c93aabcf57fca9c89fade67f76c99b4b68f3543d73bf2c2263320e79448c5",
+  "dataset_manifest_sha256": "49dba40e4f99f4549c2a187764a0bd93bff5168d9113e2573305daafec7771b9",
+  "environment_sha256": "ced19ec15a777eabf3260cac524679814a4b84f0e4f844c27c26cbb3071f4f47",
+  "epochs": 2,
+  "eval_role": "validation",
+  "fractions": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "gradient_accumulation": 2,
+  "learning_rate": 1e-05,
+  "max_length": 384,
+  "provider_calls": 0,
+  "schema": "question-pool-train-v1-learning-curve-config-v1",
+  "sealed_test_gold_contents_opened": false,
+  "seed": 20261101,
+  "selection_contract": {
+    "baseline_model_sha256": "6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052",
+    "baseline_value": 0.9469575501741733,
+    "minimum_absolute_improvement": 0.02,
+    "minimum_candidate_value": 0.9669575501741733,
+    "non_regression_gates": {
+      "candidate_recall_at_20": 1.0,
+      "require_no_validation_case_top10_regression": true,
+      "require_zero_reranker_fallbacks": true,
+      "reranked_recall_at_10": 1.0
+    },
+    "primary_metric": "validation conditional reranker nDCG@10",
+    "schema": "question-pool-train-v1-model-selection-contract-v1",
+    "sealed_test_gold_contents_opened": false,
+    "test_policy": "Keep sealed during model selection; open once only after candidate and release manifest are frozen.",
+    "threshold_basis": "Conservative project decision for this small fixed validation set; not a published universal threshold.",
+    "validation_case_count": 17,
+    "validation_scope": "source-relative pinned validation only; no test data; candidate and conditional reranking metrics are separated"
+  },
+  "slice_pair_rows": [
+    63,
+    123,
+    186,
+    246
+  ],
+  "slice_queries": [
+    21,
+    41,
+    62,
+    82
+  ],
+  "top_k": 10,
+  "train_sha256": "997f9db33a135b83eacbe34770287092e5076135d3821580f54417a69fb2efff",
+  "validation_manifest_sha256": "f7d722ab0495cebc65bd7d47dbb370e39e5c104758080b114c0cb36f43f677f4",
+  "validation_sha256": "c89ea3182c995c8ab4f125895996358741bf25d2c728d5ed3fdd28595b85fdd0"
+}

@@ -1,0 +1,85 @@
+{
+  "accepted_components_by_unfrozen_proposal_split": {
+    "test": 7,
+    "train": 26,
+    "validation": 7
+  },
+  "authoring_authorized": false,
+  "candidate_pdf_hash_and_page_bounds": "85/85 PASS",
+  "candidate_pdf_text_layer": {
+    "exact_quote": 44,
+    "no_text_layer_visual_review_required": 39,
+    "text_present_quote_mismatch": 2
+  },
+  "candidate_pools_created": 0,
+  "candidate_rows_reviewed": 85,
+  "gate": "HOLD_INSUFFICIENT_TOPIC_COVERAGE_AND_UNFROZEN_SPLIT",
+  "independent_review": {
+    "rows_1_29": {
+      "exact_family_overlap_with_S431_and_known_eval": 0,
+      "hold": 6,
+      "pass_including_topic_reclassification": 23,
+      "visual_review": "29 candidate page locators inspected"
+    },
+    "rows_30_57": {
+      "exact_family_overlap_with_S431_and_known_eval": 0,
+      "hold": 13,
+      "pass": 15,
+      "unique_units": 27,
+      "visual_review": "bound cited page instances reported inspected"
+    },
+    "rows_58_85": {
+      "exact_family_overlap_with_S431_and_checked_historical_receipt": 0,
+      "hold": 14,
+      "pass": 14,
+      "visual_review": "19 available bound pages inspected"
+    }
+  },
+  "interpretation": "Source-candidate review only. It neither certifies evaluation-v2 readiness nor grants question/pool authoring. Exact-family checks do not establish exhaustive semantic novelty.",
+  "locked_test_content_read": false,
+  "missing_topics_at_source_candidate_stage": [
+    "licensing_points_training",
+    "sanctions_violations"
+  ],
+  "optimizer_steps": 0,
+  "passed": false,
+  "provider_calls": 0,
+  "questions_created": 0,
+  "remaining_blockers": [
+    "registration_plates, sanctions_violations, and licensing_points_training have fewer than five reviewed source candidates",
+    "amendment_validity has fewer than five source candidates and is source-relative only",
+    "table_row_interpretation has no strict source candidate in this packet; 1,267 generic exact-table chunks exist but have not passed separate source/family/question review",
+    "49 accepted source candidates are not questions and have no reviewed 50-candidate pools",
+    "candidate source components are concentrated in the proposed TRAIN bucket; split proposal is not frozen",
+    "current locked-test component identity remains unavailable without opening or transforming sealed test data",
+    "global current-law/effect closure is uncertified"
+  ],
+  "row_dispositions": {
+    "HOLD": 33,
+    "PASS_SOURCE_CANDIDATE": 52
+  },
+  "schema": "train431-all-topic-source-review-v1",
+  "source_candidate_topic_counts": {
+    "amendment_validity": 2,
+    "fees_finance": 6,
+    "inspection_technical": 17,
+    "registration_plates": 1,
+    "road_infrastructure": 8,
+    "traffic_rules_safety": 12,
+    "transport_business": 3
+  },
+  "table_row_diagnostic_status": {
+    "context_v3_exact_table_row_chunks": 1267,
+    "evaluation_source_review": "NOT_DONE_FOR_CONTEXT_V3_TABLE_CHUNKS",
+    "r6_unverified_table_fact_units": 68,
+    "r6_unverified_table_facts_marked_eligible": 0,
+    "strict_source_candidates_from_85_row_packet": 0
+  },
+  "unique_candidate_units": 80,
+  "unique_source_candidates_after_conservative_dedup": 49,
+  "unique_unit_dispositions": {
+    "HOLD": 27,
+    "HOLD_DUPLICATE_OR_REVIEW_CONFLICT": 4,
+    "PASS_SOURCE_CANDIDATE": 49
+  }
+}

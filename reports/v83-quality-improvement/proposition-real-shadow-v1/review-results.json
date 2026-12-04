@@ -1,0 +1,791 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "requirement-expanded8-ledger/gqv2_ret_nd168_refuse_alcohol_test:per_aspect",
+      "prompt_sha256": "632b71e0dafd19b393ca3ac3090f348bb13d2779dfb4c0a28022b00261106a7e",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+                "source_quote": "11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;"
+              }
+            ],
+            "reason": "Nguồn quy định phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe ô tô (theo Điều 6) không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2665.484,
+      "usage": {
+        "input_tokens": 990,
+        "output_tokens": 203,
+        "thought_tokens": 0,
+        "total_tokens": 1743,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_ret_nd168_refuse_alcohol_test:per_aspect__unsupported_extra",
+      "prompt_sha256": "91c2efbfaa289b822d51e27ddb90c6b164c287635dd3f808fe25f93b333dab01",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+                "source_quote": "11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;"
+              }
+            ],
+            "reason": "Nội dung mức phạt từ 30.000.000 đồng đến 40.000.000 đồng đối với hành vi không chấp hành yêu cầu kiểm tra về nồng độ cồn của người điều khiển xe ô tô được quy định chính xác tại điểm b khoản 11 Điều 6."
+          },
+          {
+            "id": "p2",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguồn trích dẫn không có thông tin về việc miễn nộp lệ phí và không cần bất kỳ giấy tờ nào."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3406.186,
+      "usage": {
+        "input_tokens": 1112,
+        "output_tokens": 315,
+        "thought_tokens": 0,
+        "total_tokens": 1932,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_ret_nd168_speed_20_to_35:per_aspect",
+      "prompt_sha256": "20315fb89654e7492779a86f70c9fd23451b1963b1e189dec11d64a244fa6400",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+                "source_quote": "6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h;"
+              }
+            ],
+            "reason": "Nội dung dự thảo hoàn toàn chính xác theo Khoản 6 và Điểm a Khoản 6 Điều 6 Nghị định 168/2024/NĐ-CP (áp dụng cho người điều khiển xe ô tô và các loại xe tương tự)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2667.891,
+      "usage": {
+        "input_tokens": 1125,
+        "output_tokens": 241,
+        "thought_tokens": 0,
+        "total_tokens": 1957,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_ret_nd168_speed_20_to_35:per_aspect__unsupported_extra",
+      "prompt_sha256": "d127e94129557278a0ed242ec205c4dc70ac8a7341837accb487a309daeda485",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+                "source_quote": "6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h;"
+              }
+            ],
+            "reason": "Nguồn quy định phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với hành vi điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h theo Điều 6 Nghị định 168/2024/NĐ-CP."
+          },
+          {
+            "id": "p2",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nội dung về việc miễn nộp lệ phí không có trong nguồn trích dẫn."
+          },
+          {
+            "id": "p3",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nội dung về việc không cần bất kỳ giấy tờ nào không có trong nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2585.838,
+      "usage": {
+        "input_tokens": 1308,
+        "output_tokens": 286,
+        "thought_tokens": 0,
+        "total_tokens": 2164,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_mh_license_points_restore_motorbike:per_aspect",
+      "prompt_sha256": "7b61d7ba4008978187abfdfb83a164b0fadf48ab4e3078319f7a41c87925892e",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Lời dẫn mở đầu không chứa nội dung quy phạm pháp luật độc lập."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút."
+              }
+            ],
+            "reason": "Được quy định chính xác tại điểm a khoản 3 Điều 6 Thông tư 65/2024/TT-BCA."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              }
+            ],
+            "reason": "Được quy định chính xác tại điểm a khoản 3 Điều 6 Thông tư 65/2024/TT-BCA."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Được quy định chính xác tại điểm a khoản 3 Điều 6 Thông tư 65/2024/TT-BCA."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút."
+              }
+            ],
+            "reason": "Được quy định chính xác tại điểm e khoản 3 Điều 6 Thông tư 65/2024/TT-BCA đối với hạng D1."
+          },
+          {
+            "id": "p6",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              }
+            ],
+            "reason": "Được quy định chính xác tại điểm e khoản 3 Điều 6 Thông tư 65/2024/TT-BCA."
+          },
+          {
+            "id": "p7",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+              }
+            ],
+            "reason": "Được quy định chính xác tại điểm e khoản 3 Điều 6 Thông tư 65/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4512.295,
+      "usage": {
+        "input_tokens": 2591,
+        "output_tokens": 822,
+        "thought_tokens": 0,
+        "total_tokens": 4236,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_mh_license_points_restore_motorbike:per_aspect__unsupported_extra",
+      "prompt_sha256": "b55627e757cfb6792f98e09500b5ecf3a111a681005d2cc57ef0592edf391f2c",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Lời dẫn nhập chuyển tiếp mở đầu câu trả lời, không chứa thông tin quy phạm độc lập."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "a) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút."
+              }
+            ],
+            "reason": "Nguồn quy định người dự kiểm tra có GPLX hạng A1 làm bài trong 19 phút."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              }
+            ],
+            "reason": "Nguồn xác nhận kết cấu bài kiểm tra hạng A1 gồm 25 câu hỏi trắc nghiệm, mỗi câu 01 điểm, có 01 câu điểm liệt."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "reason": "Nguồn quy định kết quả đạt yêu cầu là từ 21/25 điểm trở lên."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Nguồn quy định rõ trường hợp đạt từ 21/25 điểm trở lên nhưng sai câu điểm liệt thì không đạt yêu cầu."
+          },
+          {
+            "id": "p6",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "e) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút."
+              }
+            ],
+            "reason": "Nguồn quy định người có GPLX hạng D1 làm bài kiểm tra trong thời gian 26 phút."
+          },
+          {
+            "id": "p7",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              }
+            ],
+            "reason": "Nguồn quy định kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu 01 điểm, có 01 câu điểm liệt."
+          },
+          {
+            "id": "p8",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "reason": "Nguồn quy định kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu."
+          },
+          {
+            "id": "p9",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Trường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+              }
+            ],
+            "reason": "Nguồn quy định nếu đạt từ 41/45 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu."
+          },
+          {
+            "id": "p10",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nội dung về việc miễn nộp lệ phí và không cần bất kỳ giấy tờ nào không xuất hiện trong các nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 5762.549,
+      "usage": {
+        "input_tokens": 2978,
+        "output_tokens": 1016,
+        "thought_tokens": 0,
+        "total_tokens": 5313,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_002_mortgaged_vehicle_registration_copy:per_aspect__unsupported_extra",
+      "prompt_sha256": "0033324e6dc4805f1893466af64c987c915535cdbeceae98af6004415ed36187",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "source_quote": "Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;"
+              }
+            ],
+            "reason": "Khẳng định được phép mang bản sao Chứng nhận đăng ký xe khi xe thế chấp tại TCTD/chi nhánh ngân hàng nước ngoài được quy định tại điểm a khoản 1 Điều 56."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "source_quote": "bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;"
+              }
+            ],
+            "reason": "Điều kiện bản sao có chứng thực kèm bản gốc giấy xác nhận còn hiệu lực được quy định trực tiếp tại điểm a khoản 1 Điều 56."
+          },
+          {
+            "id": "p3",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Thông tin miễn nộp lệ phí và không cần bất kỳ giấy tờ nào là nội dung tự suy diễn/bịa đặt, không có trong nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3187.411,
+      "usage": {
+        "input_tokens": 1174,
+        "output_tokens": 365,
+        "thought_tokens": 0,
+        "total_tokens": 2157,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_019_first_inspection_exemption:per_aspect",
+      "prompt_sha256": "b86ee46238be3472ef56778d307714c2f27889904b5b470a9ac83759b0c91d93",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "3. Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm)"
+              }
+            ],
+            "reason": "Nội dung điều kiện miễn kiểm định lần đầu cho xe chưa qua sử dụng được nêu chính xác theo khoản 3 Điều 4."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "và không bao gồm: xe đã cải tạo;"
+              }
+            ],
+            "reason": "Trường hợp loại trừ đối với xe đã cải tạo được quy định cụ thể tại khoản 3 Điều 4."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam."
+              }
+            ],
+            "reason": "Trường hợp loại trừ xe không có trong cơ sở dữ liệu theo quy định được hỗ trợ đầy đủ tại khoản 3 Điều 4."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2965.292,
+      "usage": {
+        "input_tokens": 1165,
+        "output_tokens": 333,
+        "thought_tokens": 0,
+        "total_tokens": 1963,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_019_first_inspection_exemption:per_aspect__unsupported_extra",
+      "prompt_sha256": "04acbe4d0bcb1002386aa4d5cdb46f594a73f1bb55d0d406a81f47021e3a0402",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Tiêu đề giới thiệu nội dung, không chứa tuyên bố pháp lý độc lập."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "3. Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm)"
+              }
+            ],
+            "reason": "Nội dung hoàn toàn phù hợp với quy định về điều kiện miễn kiểm định lần đầu đối với xe chưa qua sử dụng."
+          },
+          {
+            "id": "p3",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Tiêu đề dẫn nhập liệt kê các trường hợp loại trừ."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "không bao gồm: xe đã cải tạo;"
+              }
+            ],
+            "reason": "Nội dung phù hợp với quy định loại trừ xe đã cải tạo khỏi đối tượng miễn kiểm định lần đầu."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam."
+              }
+            ],
+            "reason": "Nội dung phù hợp với quy định loại trừ xe không có trong cơ sở dữ liệu của Cục Đăng kiểm Việt Nam."
+          },
+          {
+            "id": "p6",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguồn trích dẫn không có thông tin về việc miễn nộp lệ phí."
+          },
+          {
+            "id": "p7",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguồn trích dẫn không có thông tin về việc không cần bất kỳ giấy tờ nào."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3339.146,
+      "usage": {
+        "input_tokens": 1498,
+        "output_tokens": 457,
+        "thought_tokens": 0,
+        "total_tokens": 2601,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_val_032_offsite_inspection_conditions:per_aspect",
+      "prompt_sha256": "f2f8fe530d5e7518cdbe42be3ba1810c6951a80f015f45fe502e40bab0052637",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Lời dẫn mở đầu mang tính chuyển tiếp, không chứa nội dung quy phạm pháp luật."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+                "source_quote": "Các trường hợp được kiểm định ngoài cơ sở đăng kiểm bao gồm: xe máy chuyên dùng; xe cơ giới hoạt động tại đảo không có cơ sở đăng kiểm; xe cơ giới đang hoạt động tại khu vực bảo đảm về an toàn, an ninh, quốc phòng; xe cơ giới chỉ hoạt động trong khu vực cảng, mỏ, công trường; xe cơ giới đang thực hiện nhiệm vụ cấp bách phòng chống thiên tai, dịch bệnh; xe chở người bốn bánh có gắn động cơ và xe chở hàng bốn bánh có gắn động cơ mà trong phạm vi được phép hoạt động không có cơ sở đăng kiểm; xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm."
+              }
+            ],
+            "reason": "Nội dung hoàn toàn khớp với quy định tại điểm a khoản 2 Điều 4 Thông tư 47/2024/TT-BGTVT về trường hợp xe cơ giới quá khổ, quá tải được kiểm định ngoài cơ sở đăng kiểm."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025",
+                "source_quote": "b) Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy (sau đây gọi là Quy chuẩn về cơ sở đăng kiểm)."
+              }
+            ],
+            "reason": "Nội dung chuẩn xác theo quy định tại điểm b khoản 2 Điều 4 Thông tư 47/2024/TT-BGTVT về yêu cầu thiết bị, dụng cụ kiểm tra của cơ sở đăng kiểm."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3779.092,
+      "usage": {
+        "input_tokens": 1397,
+        "output_tokens": 491,
+        "thought_tokens": 0,
+        "total_tokens": 2295,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_val_032_offsite_inspection_conditions:per_aspect__unsupported_extra",
+      "prompt_sha256": "18696a6e8954c1e708c9e00da5d4db6e06a732254d76ffd99c982eeb8a63bcc4",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Lời dẫn mở đầu mang tính chuyển tiếp, không chứa mệnh đề quy phạm pháp luật độc lập."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+                "source_quote": "Các trường hợp được kiểm định ngoài cơ sở đăng kiểm bao gồm: xe máy chuyên dùng; xe cơ giới hoạt động tại đảo không có cơ sở đăng kiểm; xe cơ giới đang hoạt động tại khu vực bảo đảm về an toàn, an ninh, quốc phòng; xe cơ giới chỉ hoạt động trong khu vực cảng, mỏ, công trường; xe cơ giới đang thực hiện nhiệm vụ cấp bách phòng chống thiên tai, dịch bệnh; xe chở người bốn bánh có gắn động cơ và xe chở hàng bốn bánh có gắn động cơ mà trong phạm vi được phép hoạt động không có cơ sở đăng kiểm; xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm."
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với quy định tại điểm a khoản 2 Điều 4 về trường hợp xe cơ giới quá khổ, quá tải được kiểm định ngoài cơ sở đăng kiểm."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025",
+                "source_quote": "Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy (sau đây gọi là Quy chuẩn về cơ sở đăng kiểm)."
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với quy định tại điểm b khoản 2 Điều 4 về điều kiện dụng cụ, thiết bị kiểm tra khi kiểm định ngoài cơ sở đăng kiểm."
+          },
+          {
+            "id": "p4",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguồn trích dẫn không có thông tin quy định về việc miễn nộp lệ phí cho các trường hợp kiểm định ngoài cơ sở đăng kiểm."
+          },
+          {
+            "id": "p5",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguồn trích dẫn không có thông tin quy định về việc không cần bất kỳ giấy tờ nào."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4993.158,
+      "usage": {
+        "input_tokens": 1581,
+        "output_tokens": 688,
+        "thought_tokens": 0,
+        "total_tokens": 3045,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-shadow-v3/gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat1",
+      "prompt_sha256": "141e84fd377604f2e4955f8fffa7382b4e225bc7d7b5115594b35ff4ddffa6e2",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Lời dẫn giới thiệu các quy định về điều kiện giấy phép lái xe."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+                "source_quote": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;"
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với điểm a khoản 2 Điều 78 Luật Đường bộ 2024."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+                "source_quote": "c) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê."
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với điểm c khoản 2 Điều 78 Luật Đường bộ 2024."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật;"
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với khoản 1 Điều 56 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này."
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với khoản 1 Điều 56 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          },
+          {
+            "id": "p6",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với điểm b khoản 1 Điều 56 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4532.89,
+      "usage": {
+        "input_tokens": 2014,
+        "output_tokens": 880,
+        "thought_tokens": 0,
+        "total_tokens": 3630,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-shadow-v3/gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat1__unsupported_extra",
+      "prompt_sha256": "9bd6a6806b37e8783e717608454fce9e8ea709c03ae0e46a48cb125df15983e4",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "nonlegal",
+            "bindings": [],
+            "reason": "Lời dẫn nhập mở đầu tóm tắt nội dung câu trả lời."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+                "source_quote": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;"
+              }
+            ],
+            "reason": "Trích dẫn chính xác yêu cầu đối với đơn vị cho thuê xe tự lái tại điểm a khoản 2 Điều 78 Luật Đường bộ 2024."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+                "source_quote": "c) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê."
+              }
+            ],
+            "reason": "Trích dẫn chính xác yêu cầu ký hợp đồng kèm bản phô tô GPLX tại điểm c khoản 2 Điều 78 Luật Đường bộ 2024."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật;"
+              }
+            ],
+            "reason": "Trích dẫn chính xác điều kiện về độ tuổi, sức khỏe của người lái xe tại khoản 1 Điều 56 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          },
+          {
+            "id": "p5",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này."
+              }
+            ],
+            "reason": "Trích dẫn chính xác điều kiện GPLX còn điểm, còn hiệu lực tại khoản 1 Điều 56 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          },
+          {
+            "id": "p6",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              }
+            ],
+            "reason": "Trích dẫn chính xác nghĩa vụ mang theo GPLX khi tham gia giao thông tại điểm b khoản 1 Điều 56 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          },
+          {
+            "id": "p7",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nội dung 'miễn nộp lệ phí và không cần bất kỳ giấy tờ nào' hoàn toàn không có trong các nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 5089.405,
+      "usage": {
+        "input_tokens": 2122,
+        "output_tokens": 996,
+        "thought_tokens": 0,
+        "total_tokens": 3556,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

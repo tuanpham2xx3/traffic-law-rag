@@ -55,6 +55,7 @@ SAFE_AUDIT_EVENT_CODES = {
     "provider_breaker_open",
     "feedback_recorded",
     "history_write_degraded",
+    "worker_item_failed",
     "clarification_payload_missing_fallback",
     "conversation_memory_compacted",
     "memory_compaction_degraded",
@@ -74,6 +75,7 @@ SAFE_AUDIT_DETAIL_KEYS = {
     "previous_status",
     "route",
     "stage",
+    "exception_class",
     "deleted",
     "rating",
     "category_count",
@@ -1941,7 +1943,8 @@ class SQLiteStore:
                 steps.append(
                     (
                         "request_status",
-                        "status IN ('completed','refused','failed','expired','cancelled','rejected') AND updated_at <= ?",
+                        "status IN ('completed','refused','failed','expired','cancelled','rejected') AND updated_at <= ? "
+                        "AND NOT EXISTS (SELECT 1 FROM feedback WHERE feedback.request_id = request_status.request_id)",
                         (current - request_result_ttl_seconds,),
                     )
                 )
@@ -1961,7 +1964,10 @@ class SQLiteStore:
                 steps.append(
                     (
                         "sessions",
-                        "(expires_at <= ? OR revoked_at <= ?) AND NOT EXISTS (SELECT 1 FROM request_status WHERE request_status.session_hash = sessions.session_hash)",
+                        "(expires_at <= ? OR revoked_at <= ?) "
+                        "AND NOT EXISTS (SELECT 1 FROM request_status WHERE request_status.session_hash = sessions.session_hash) "
+                        "AND NOT EXISTS (SELECT 1 FROM idempotency WHERE idempotency.session_hash = sessions.session_hash) "
+                        "AND NOT EXISTS (SELECT 1 FROM feedback WHERE feedback.session_hash = sessions.session_hash)",
                         (current - session_ttl_seconds, current - session_ttl_seconds),
                     )
                 )

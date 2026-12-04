@@ -482,6 +482,7 @@ function App() {
       content: '',
       createdAt: Date.now(),
       stage: 'accepted',
+      animateResponse: true,
     }
     const nextTitle = active.messages.length === 0 ? titleFromQuestion(message) : active.title
     const baseMessages = [...active.messages, userMessage]
@@ -633,7 +634,7 @@ function App() {
       return
     }
     const citations = normalizeCitations(payload)
-    const finalStage = payload.ok === false ? 'failed' : terminalStage
+    const finalStage = terminalStage === 'refused' ? 'refused' : payload.ok === false ? 'failed' : terminalStage
     updateAssistant(conversationId, id, {
       content: answerTextFromPayload(payload),
       citations,
@@ -641,6 +642,8 @@ function App() {
       backendMessageId: payload.assistant_message_id ?? payload.message_id,
       traceId: payload.safe_trace_id ?? payload.request_id,
       errorClass: payload.error?.class,
+      outcome: payload.outcome,
+      animateResponse: true,
       stage: finalStage,
     })
     trackAnswerCompleted({

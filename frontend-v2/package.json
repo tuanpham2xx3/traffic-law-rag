@@ -1,0 +1,47 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "test:e2e": "playwright test e2e/route-smoke.spec.ts",
+    "test:e2e:citations:live": "playwright test e2e/live-citation-viewer.spec.ts --reporter=line",
+    "test:e2e:analytics": "playwright test e2e/analytics-smoke.spec.ts",
+    "pentest:live": "node scripts/live-pentest.mjs",
+    "pentest:gold:live": "node scripts/run-live-suite.mjs gold",
+    "pentest:functional:live": "node scripts/run-live-suite.mjs functional",
+    "pentest:load:live": "node scripts/run-live-suite.mjs load",
+    "pentest:demo:live": "node scripts/run-live-suite.mjs demo",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@assistant-ui/react": "^0.14.24",
+    "@radix-ui/react-dialog": "^1.1.17",
+    "@radix-ui/react-tooltip": "^1.2.10",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.21.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@tailwindcss/vite": "^4.3.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^24.13.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.2",
+    "jsdom": "^29.1.1",
+    "oxlint": "^1.69.0",
+    "tailwindcss": "^4.3.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.0",
+    "vitest": "^4.1.9"
+  }
+}

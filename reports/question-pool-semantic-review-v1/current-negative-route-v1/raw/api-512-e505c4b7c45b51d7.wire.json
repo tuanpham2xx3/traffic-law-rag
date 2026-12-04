@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-3oTkaoK8JvPprfcPk4u3-Q0",
+  "object": "chat.completion",
+  "created": 1793361131,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"authoring-v3-06::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ đề cập đến việc thăm hỏi, hỗ trợ nạn nhân tai nạn giao thông và gia đình nạn nhân, không chứa thông tin về ngày có hiệu lực của Nghị định 176/2024/NĐ-CP.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn bản không đề cập đến thời điểm có hiệu lực của Nghị định.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"authoring-v3-08::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích nói về việc hoàn lại tiền cho người tham gia đấu giá thanh toán không đúng quy định trong đấu giá tài sản, hoàn toàn không chứa thông tin về việc lập, quyết định phương án phân bổ kinh phí xử phạt giao thông hay quản lý, quyết toán theo Luật Ngân sách nhà nước.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có thông tin về việc Ủy ban nhân dân cấp tỉnh lập phương án phân bổ ngân sách.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có thông tin về việc Hội đồng nhân dân cùng cấp quyết định phương án.\"\n        },\n        {\n          \"fact_index\": 2,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có thông tin về việc quản lý, sử dụng và quyết toán theo Luật Ngân sách nhà nước.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4414,
+    "completion_tokens": 555,
+    "total_tokens": 4969,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1060
+    }
+  }
+}

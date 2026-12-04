@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 12348,
+    "completion_tokens": 1150,
+    "total_tokens": 13498,
+    "completion_tokens_details": {
+      "reasoning_tokens": 9122
+    }
+  },
+  "response": {
+    "id": "job_14a14fd49197aed8",
+    "source_hash": "856425392c25b1874241d764756f1998c509e66a00a71a75b1424182f2ae7bf9",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Bổ sung quy định: Đối với rơ moóc, sơ mi rơ moóc được kéo bởi xe ô tô (không chở công te nơ), tùy thuộc vào kiểu loại có mui hoặc không có mui và khối lượng hàng hóa chuyên chở theo thiết kế được ghi trong Giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của phương tiện, chiều cao xếp hàng hóa (tính từ mặt đường đến điểm cao nhất của hàng hóa) tương ứng theo quy định tại khoản 1, khoản 2 Điều 16.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "amendment",
+        "subject": "chiều cao xếp hàng hóa đối với rơ moóc, sơ mi rơ moóc [source-context]",
+        "vehicle": "rơ moóc, sơ mi rơ moóc được kéo bởi xe ô tô (không chở công te nơ)",
+        "action": "được xác định tương ứng theo quy định tại khoản 1, khoản 2 Điều 16 tùy thuộc vào kiểu loại có mui hoặc không có mui và khối lượng hàng hóa chuyên chở theo thiết kế ghi trong Giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của phương tiện",
+        "conditions": [
+          "rơ moóc, sơ mi rơ moóc được kéo bởi xe ô tô",
+          "tùy thuộc vào kiểu loại có mui hoặc không có mui và khối lượng hàng hóa chuyên chở theo thiết kế được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của phương tiện"
+        ],
+        "thresholds": [
+          "chiều cao xếp hàng hóa tính từ mặt đường đến điểm cao nhất của hàng hóa tương ứng theo quy định tại khoản 1, khoản 2 Điều 16"
+        ],
+        "exceptions": [
+          "không chở công te nơ"
+        ],
+        "topic": "chiều cao xếp hàng hóa trên rơ moóc, sơ mi rơ moóc"
+      },
+      {
+        "id": "p2",
+        "fact": "Bổ sung quy định: Việc xếp hàng hóa đối với rơ moóc, sơ mi rơ moóc được kéo bởi xe ô tô (không chở công te nơ) phải bảo đảm phù hợp với đặc tính của hàng hóa, được chằng buộc, cố định chắc chắn, bảo đảm không xê dịch, rơi vãi trong quá trình vận chuyển và tuân thủ các quy định của pháp luật về bảo đảm trật tự, an toàn giao thông đường bộ.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "amendment",
+        "subject": "việc xếp hàng hóa đối với rơ moóc, sơ mi rơ moóc được kéo bởi xe ô tô [source-context]",
+        "vehicle": "rơ moóc, sơ mi rơ moóc được kéo bởi xe ô tô (không chở công te nơ)",
+        "action": "phải bảo đảm phù hợp với đặc tính của hàng hóa, được chằng buộc, cố định chắc chắn, bảo đảm không xê dịch, rơi vãi trong quá trình vận chuyển và tuân thủ các quy định của pháp luật về bảo đảm trật tự, an toàn giao thông đường bộ",
+        "conditions": [
+          "khi xếp hàng hóa và vận chuyển bằng rơ moóc, sơ mi rơ moóc được kéo bởi xe ô tô"
+        ],
+        "thresholds": [],
+        "exceptions": [
+          "không chở công te nơ"
+        ],
+        "topic": "yêu cầu chằng buộc và an toàn khi xếp hàng hóa trên rơ moóc, sơ mi rơ moóc"
+      }
+    ],
+    "unresolved_scope": "Các ngưỡng chiều cao xếp hàng hóa chi tiết tại khoản 1 và khoản 2 Điều 16 không nằm trong văn bản sửa đổi này mà thuộc văn bản gốc được bổ sung.",
+    "completeness_notes": "Trích xuất đầy đủ các quy định sửa đổi, bổ sung tại Điều 2 (khoản 6 Điều 16).",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Điều 2 bổ sung khoản 6 Điều 16 quy định về chiều cao xếp hàng hóa và yêu cầu bảo đảm an toàn, chằng buộc cố định hàng hóa trên rơ moóc, sơ mi rơ moóc kéo bởi xe ô tô không chở công te nơ."
+      }
+    ]
+  },
+  "seconds": 78.78,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

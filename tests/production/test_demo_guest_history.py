@@ -8,6 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from traffic_rag.api import create_fastapi_app
+from traffic_rag.api.app import _terminal_assistant_text
 from traffic_rag.auth.security import AccessVerifier, AuthError, DemoIdentityResolver
 from traffic_rag.config import API_HOST, PUBLIC_HOST, ConfigError, ProductionConfig, load_production_config
 from traffic_rag.repositories.demo_history import DemoGuestHistoryRepository
@@ -153,6 +154,24 @@ def test_guest_history_cleanup_removes_expired_rows(tmp_path) -> None:
     assert deleted["conversations"] == 1
 
 
+def test_terminal_assistant_text_persists_refusal_message_shown_by_frontend() -> None:
+    result = {
+        "ok": False,
+        "status": "refused",
+        "answer": "",
+        "outcome": {"user_message": "MÃ¬nh chÆ°a xÃ¡c minh Ä‘á»§ cÄƒn cá»© phÃ¡p lÃ½."},
+        "error": {"user_message": "fallback"},
+    }
+
+    assert _terminal_assistant_text(result) == "MÃ¬nh chÆ°a xÃ¡c minh Ä‘á»§ cÄƒn cá»© phÃ¡p lÃ½."
+
+
+def test_terminal_assistant_text_persists_failed_error_message() -> None:
+    result = {"ok": False, "status": "failed", "answer": "", "error": {"message": "Thá»­ láº¡i sau."}}
+
+    assert _terminal_assistant_text(result) == "Thá»­ láº¡i sau."
+
+
 def test_demo_api_persists_and_restores_guest_conversation(tmp_path) -> None:
     corpus = tmp_path / "corpus"
     corpus.mkdir()
@@ -221,3 +240,68 @@ def test_demo_api_persists_and_restores_guest_conversation(tmp_path) -> None:
     assert conversations.status_code == 200
     assert conversations.json()["conversations"][0]["conversation_id"] == conversation_id
     assert [message["role"] for message in messages.json()["messages"]] == ["user", "assistant"]
+
+
+def test_demo_api_persists_refusal_assistant_for_reload(tmp_path) -> None:
+    class RefusalRuntime:
+        ready = True
+
+        def warm(self):
+            return None
+
+        def health(self):
+            return {"ready": True}
+
+        def answer(self, payload):
+            return {
+                "ok": False,
+                "status": "refused",
+                "answer": "",
+                "citations": [],
+                "source_verdict": "insufficient",
+                "outcome": {"user_message": "MÃ¬nh chÆ°a xÃ¡c minh Ä‘á»§ cÄƒn cá»© phÃ¡p lÃ½."},
+                "error": {"class": "source_verification_failed"},
+            }
+
+    config = ProductionConfig(
+        app_mode="demo_ip",
+        history_backend="sqlite_demo",
+        sqlite_path=tmp_path / "runtime.sqlite3",
+        demo_history_path=tmp_path / "demo-history.sqlite3",
+        dry_run_auth=True,
+    )
+    cipher = ContentCipher(key=b"k" * 32, key_version=1)
+    app = create_fastapi_app(
+        config,
+        runtime=RefusalRuntime(),
+        session_secret="test-session-secret-must-be-at-least-32-chars",
+        access=AccessVerifier(owner_email="owner@example.com"),
+        content_cipher=cipher,
+        demo_identity=DemoIdentityResolver("s" * 32),
+        demo_history=DemoGuestHistoryRepository(config.demo_history_path, cipher),
+    )
+    tab_id = str(uuid4())
+    headers = {"host": API_HOST, "origin": f"https://{PUBLIC_HOST}", "x-tab-id": tab_id}
+
+    with TestClient(app, base_url=f"https://{API_HOST}", client=("127.0.0.1", 50000)) as client:
+        session = client.post("/v1/session", headers=headers, json={"action": "chat_session"})
+        asked = client.post(
+            "/v1/ask",
+            headers={**headers, "x-csrf-token": session.json()["csrf_token"]},
+            json={"message": "bá»‘c Ä‘áº§u xe mÃ¡y pháº¡t máº¥y", "idempotency_key": str(uuid4())},
+        )
+        request_id = asked.json()["request_id"]
+        conversation_id = asked.json()["conversation_id"]
+        for _ in range(100):
+            status = client.get(f"/v1/requests/{request_id}", headers={"host": API_HOST})
+            if status.json().get("status") in {"completed", "refused", "failed"}:
+                break
+            time.sleep(0.01)
+        messages = client.get(
+            f"/v1/conversations/{conversation_id}/messages",
+            headers={"host": API_HOST, "x-tab-id": tab_id},
+        )
+
+    assert status.json()["status"] == "refused"
+    assert [message["role"] for message in messages.json()["messages"]] == ["user", "assistant"]
+    assert messages.json()["messages"][1]["content"] == "MÃ¬nh chÆ°a xÃ¡c minh Ä‘á»§ cÄƒn cá»© phÃ¡p lÃ½."

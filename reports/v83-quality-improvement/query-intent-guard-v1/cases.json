@@ -1,0 +1,2156 @@
+[
+  {
+    "id": "negative/wrong_vehicle_condition",
+    "kind": "synthetic_negative",
+    "query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+    "answer": "Nguoi lai xe may duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau.",
+    "citations": [
+      "TT-TEST::dieu_1::khoan_1::0001"
+    ],
+    "admitted_chunks": [
+      {
+        "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+        "doc_id": "TT-TEST",
+        "content_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+        "article_path": {
+          "article": "Dieu 1",
+          "clause": "1"
+        },
+        "text": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+      }
+    ],
+    "expected": "rejected"
+  },
+  {
+    "id": "negative/opposite_result_polarity",
+    "kind": "synthetic_negative",
+    "query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+    "answer": "Nguoi lai xe may duoc phuc hoi diem khi ket qua kiem tra ly thuyet khong dat yeu cau.",
+    "citations": [
+      "TT-TEST::dieu_1::khoan_1::0001"
+    ],
+    "admitted_chunks": [
+      {
+        "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+        "doc_id": "TT-TEST",
+        "content_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+        "article_path": {
+          "article": "Dieu 1",
+          "clause": "1"
+        },
+        "text": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+      }
+    ],
+    "expected": "rejected"
+  },
+  {
+    "id": "negative/missing_check_condition",
+    "kind": "synthetic_negative",
+    "query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+    "answer": "Nguoi lai xe may duoc phuc hoi diem khong can kiem tra ly thuyet.",
+    "citations": [
+      "TT-TEST::dieu_1::khoan_1::0001"
+    ],
+    "admitted_chunks": [
+      {
+        "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+        "doc_id": "TT-TEST",
+        "content_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+        "article_path": {
+          "article": "Dieu 1",
+          "clause": "1"
+        },
+        "text": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+      }
+    ],
+    "expected": "rejected"
+  },
+  {
+    "id": "negative/wrong_numeric_value",
+    "kind": "synthetic_negative",
+    "query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+    "answer": "Nguoi lai xe may duoc phuc hoi diem khi ket qua kiem tra ly thuyet dat 22 diem.",
+    "citations": [
+      "TT-TEST::dieu_1::khoan_1::0001"
+    ],
+    "admitted_chunks": [
+      {
+        "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+        "doc_id": "TT-TEST",
+        "content_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+        "article_path": {
+          "article": "Dieu 1",
+          "clause": "1"
+        },
+        "text": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+      }
+    ],
+    "expected": "rejected"
+  },
+  {
+    "id": "negative/wrong_numeric_binding_existing_value",
+    "kind": "synthetic_negative",
+    "query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+    "answer": "Nguoi lai xe may duoc phuc hoi diem khi ket qua kiem tra ly thuyet dat nguong 25 diem.",
+    "citations": [
+      "TT-TEST::dieu_1::khoan_1::0001"
+    ],
+    "admitted_chunks": [
+      {
+        "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+        "doc_id": "TT-TEST",
+        "content_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+        "article_path": {
+          "article": "Dieu 1",
+          "clause": "1"
+        },
+        "text": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+      }
+    ],
+    "expected": "rejected"
+  },
+  {
+    "id": "negative/fabricated_outside_citation",
+    "kind": "synthetic_negative",
+    "query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+    "answer": "Nguoi lai xe may duoc phuc hoi diem khi co ket qua kiem tra ly thuyet dat yeu cau.",
+    "citations": [
+      "TT-TEST::dieu_2::khoan_1::9999"
+    ],
+    "admitted_chunks": [
+      {
+        "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+        "doc_id": "TT-TEST",
+        "content_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+        "article_path": {
+          "article": "Dieu 1",
+          "clause": "1"
+        },
+        "text": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+      }
+    ],
+    "expected": "rejected"
+  },
+  {
+    "id": "negative/missing_actual_citation",
+    "kind": "synthetic_negative",
+    "query": "Nguoi lai xe may phai dat ket qua kiem tra nao de duoc phuc hoi diem GPLX?",
+    "answer": "Nguoi lai xe may duoc phuc hoi diem khi co ket qua kiem tra ly thuyet dat yeu cau.",
+    "citations": [],
+    "admitted_chunks": [
+      {
+        "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+        "doc_id": "TT-TEST",
+        "content_hash": "sha256:c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+        "article_path": {
+          "article": "Dieu 1",
+          "clause": "1"
+        },
+        "text": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem."
+      }
+    ],
+    "expected": "rejected"
+  },
+  {
+    "id": "comparison/baseline-1",
+    "kind": "cached_development_draft",
+    "query": "Bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 khác bài cho hạng D1 thế nào về thời gian, số câu và ngưỡng đạt?",
+    "answer": "Sự khác nhau giữa bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 và hạng D1 được quy định cụ thể như sau:\n\n- Đối với giấy phép lái xe hạng A1: Thời gian làm bài là 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, trong đó có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là kết quả từ 21/25 điểm trở lên; trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.\n\n- Đối với giấy phép lái xe hạng D1: Thời gian làm bài là 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, trong đó có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là kết quả từ 41/45 điểm trở lên; trường hợp đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.",
+    "citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+    ],
+    "admitted_chunks": [
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "a",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "content_hash": "sha256:89336504847af9dd4a0eae62f2e3bd5b9ed86733674947ffd1b272d5870eacb9|validity:2d2fad149af23ccc",
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm a\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      },
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "e",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+        "content_hash": "sha256:ede71806b974067af7255e01737e4ba99dadd65696a86026b25412bdf5d5a07d|validity:2d2fad149af23ccc",
+        "correction_provenance": {
+          "audit_manifest_sha256": "07a6c6b8062471e8a7cfd2ddc515b8c83b76aafb30bf61d99e31f2b3227eb054",
+          "candidate_only": true,
+          "correction_id": "tt65-article6-clause4-pdf-heading-v1",
+          "does_not_establish_current_legal_validity": true,
+          "operation": "remove_clause4_body_from_point_e",
+          "parent_chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "parent_text_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+          "source_body_span_codepoints": [
+            519,
+            1045
+          ],
+          "source_pdf": "C:\\PROJECT\\GP\\data\\laws\\raw\\LAW-TTATGTDB-2024_bundle\\TT-65-2024-BCA.pdf",
+          "source_pdf_page_1_based": 4,
+          "source_pdf_sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+          "verification": "manual_pdf_verified"
+        },
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm e\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\n",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      }
+    ],
+    "arm": "baseline",
+    "not_unseen_holdout": true
+  },
+  {
+    "id": "comparison/baseline-2",
+    "kind": "cached_development_draft",
+    "query": "Bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 khác bài cho hạng D1 thế nào về thời gian, số câu và ngưỡng đạt?",
+    "answer": "Bài kiểm tra lý thuyết phục hồi điểm của giấy phép lái xe hạng A1 và hạng D1 có sự khác biệt cụ thể như sau:\n\n- Đối với hạng A1: Thời gian làm bài là 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là từ 21/25 điểm trở lên; trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.\n\n- Đối với hạng D1: Thời gian làm bài là 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là từ 41/45 điểm trở lên; trường hợp đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.",
+    "citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+    ],
+    "admitted_chunks": [
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "a",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "content_hash": "sha256:89336504847af9dd4a0eae62f2e3bd5b9ed86733674947ffd1b272d5870eacb9|validity:2d2fad149af23ccc",
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm a\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      },
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "e",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+        "content_hash": "sha256:ede71806b974067af7255e01737e4ba99dadd65696a86026b25412bdf5d5a07d|validity:2d2fad149af23ccc",
+        "correction_provenance": {
+          "audit_manifest_sha256": "07a6c6b8062471e8a7cfd2ddc515b8c83b76aafb30bf61d99e31f2b3227eb054",
+          "candidate_only": true,
+          "correction_id": "tt65-article6-clause4-pdf-heading-v1",
+          "does_not_establish_current_legal_validity": true,
+          "operation": "remove_clause4_body_from_point_e",
+          "parent_chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "parent_text_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+          "source_body_span_codepoints": [
+            519,
+            1045
+          ],
+          "source_pdf": "C:\\PROJECT\\GP\\data\\laws\\raw\\LAW-TTATGTDB-2024_bundle\\TT-65-2024-BCA.pdf",
+          "source_pdf_page_1_based": 4,
+          "source_pdf_sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+          "verification": "manual_pdf_verified"
+        },
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm e\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\n",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      }
+    ],
+    "arm": "baseline",
+    "not_unseen_holdout": true
+  },
+  {
+    "id": "comparison/baseline-3",
+    "kind": "cached_development_draft",
+    "query": "Bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 khác bài cho hạng D1 thế nào về thời gian, số câu và ngưỡng đạt?",
+    "answer": "Quy định về bài kiểm tra lý thuyết phục hồi điểm giữa giấy phép lái xe hạng A1 và hạng D1 có sự khác biệt như sau:\n\n- Giấy phép lái xe hạng A1: Thời gian làm bài là 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là từ 21/25 điểm trở lên; trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.\n\n- Giấy phép lái xe hạng D1: Thời gian làm bài là 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là từ 41/45 điểm trở lên; trường hợp đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.",
+    "citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+    ],
+    "admitted_chunks": [
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "a",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "content_hash": "sha256:89336504847af9dd4a0eae62f2e3bd5b9ed86733674947ffd1b272d5870eacb9|validity:2d2fad149af23ccc",
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm a\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      },
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "e",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+        "content_hash": "sha256:ede71806b974067af7255e01737e4ba99dadd65696a86026b25412bdf5d5a07d|validity:2d2fad149af23ccc",
+        "correction_provenance": {
+          "audit_manifest_sha256": "07a6c6b8062471e8a7cfd2ddc515b8c83b76aafb30bf61d99e31f2b3227eb054",
+          "candidate_only": true,
+          "correction_id": "tt65-article6-clause4-pdf-heading-v1",
+          "does_not_establish_current_legal_validity": true,
+          "operation": "remove_clause4_body_from_point_e",
+          "parent_chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "parent_text_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+          "source_body_span_codepoints": [
+            519,
+            1045
+          ],
+          "source_pdf": "C:\\PROJECT\\GP\\data\\laws\\raw\\LAW-TTATGTDB-2024_bundle\\TT-65-2024-BCA.pdf",
+          "source_pdf_page_1_based": 4,
+          "source_pdf_sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+          "verification": "manual_pdf_verified"
+        },
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm e\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\n",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      }
+    ],
+    "arm": "baseline",
+    "not_unseen_holdout": true
+  },
+  {
+    "id": "comparison/candidate-1",
+    "kind": "cached_development_draft",
+    "query": "Bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 khác bài cho hạng D1 thế nào về thời gian, số câu và ngưỡng đạt?",
+    "answer": "Sự khác biệt về bài kiểm tra lý thuyết phục hồi điểm giữa giấy phép lái xe hạng A1 và hạng D1 như sau:\n\n- Giấy phép lái xe hạng A1: Thời gian làm bài là 19 phút; kết cấu gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 21/25 điểm trở lên (nếu kết quả từ 21/25 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu).\n\n- Giấy phép lái xe hạng D1: Thời gian làm bài là 26 phút; kết cấu gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 41/45 điểm trở lên (nếu kết quả từ 41/45 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu).",
+    "citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+    ],
+    "admitted_chunks": [
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "a",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "content_hash": "sha256:89336504847af9dd4a0eae62f2e3bd5b9ed86733674947ffd1b272d5870eacb9|validity:2d2fad149af23ccc",
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm a\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      },
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "e",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+        "content_hash": "sha256:ede71806b974067af7255e01737e4ba99dadd65696a86026b25412bdf5d5a07d|validity:2d2fad149af23ccc",
+        "correction_provenance": {
+          "audit_manifest_sha256": "07a6c6b8062471e8a7cfd2ddc515b8c83b76aafb30bf61d99e31f2b3227eb054",
+          "candidate_only": true,
+          "correction_id": "tt65-article6-clause4-pdf-heading-v1",
+          "does_not_establish_current_legal_validity": true,
+          "operation": "remove_clause4_body_from_point_e",
+          "parent_chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "parent_text_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+          "source_body_span_codepoints": [
+            519,
+            1045
+          ],
+          "source_pdf": "C:\\PROJECT\\GP\\data\\laws\\raw\\LAW-TTATGTDB-2024_bundle\\TT-65-2024-BCA.pdf",
+          "source_pdf_page_1_based": 4,
+          "source_pdf_sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+          "verification": "manual_pdf_verified"
+        },
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm e\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\n",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      }
+    ],
+    "arm": "candidate",
+    "not_unseen_holdout": true
+  },
+  {
+    "id": "comparison/candidate-2",
+    "kind": "cached_development_draft",
+    "query": "Bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 khác bài cho hạng D1 thế nào về thời gian, số câu và ngưỡng đạt?",
+    "answer": "Sự khác biệt về thời gian, số lượng câu hỏi và ngưỡng đạt giữa bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 và hạng D1 được quy định cụ thể như sau:\n\n- Đối với giấy phép lái xe hạng A1:\n  + Thời gian làm bài: 19 phút.\n  + Số lượng câu hỏi: 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, bao gồm 01 câu điểm liệt).\n  + Ngưỡng đạt: Kết quả từ 21/25 điểm trở lên là đạt yêu cầu; nếu đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.\n\n- Đối với giấy phép lái xe hạng D1:\n  + Thời gian làm bài: 26 phút.\n  + Số lượng câu hỏi: 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, bao gồm 01 câu điểm liệt).\n  + Ngưỡng đạt: Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu; nếu đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.",
+    "citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+    ],
+    "admitted_chunks": [
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "a",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "content_hash": "sha256:89336504847af9dd4a0eae62f2e3bd5b9ed86733674947ffd1b272d5870eacb9|validity:2d2fad149af23ccc",
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm a\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      },
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "e",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+        "content_hash": "sha256:ede71806b974067af7255e01737e4ba99dadd65696a86026b25412bdf5d5a07d|validity:2d2fad149af23ccc",
+        "correction_provenance": {
+          "audit_manifest_sha256": "07a6c6b8062471e8a7cfd2ddc515b8c83b76aafb30bf61d99e31f2b3227eb054",
+          "candidate_only": true,
+          "correction_id": "tt65-article6-clause4-pdf-heading-v1",
+          "does_not_establish_current_legal_validity": true,
+          "operation": "remove_clause4_body_from_point_e",
+          "parent_chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "parent_text_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+          "source_body_span_codepoints": [
+            519,
+            1045
+          ],
+          "source_pdf": "C:\\PROJECT\\GP\\data\\laws\\raw\\LAW-TTATGTDB-2024_bundle\\TT-65-2024-BCA.pdf",
+          "source_pdf_page_1_based": 4,
+          "source_pdf_sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+          "verification": "manual_pdf_verified"
+        },
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm e\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\n",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      }
+    ],
+    "arm": "candidate",
+    "not_unseen_holdout": true
+  },
+  {
+    "id": "comparison/candidate-3",
+    "kind": "cached_development_draft",
+    "query": "Bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 khác bài cho hạng D1 thế nào về thời gian, số câu và ngưỡng đạt?",
+    "answer": "Quy định về bài kiểm tra lý thuyết phục hồi điểm đối với GPLX hạng A1 và hạng D1 có sự khác nhau cụ thể như sau:\n\n- Đối với GPLX hạng A1: Thời gian làm bài là 19 phút; kết cấu gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 21/25 điểm trở lên (trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu).\n\n- Đối với GPLX hạng D1: Thời gian làm bài là 26 phút; kết cấu gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 41/45 điểm trở lên (trường hợp đạt từ 41/45 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu).",
+    "citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+    ],
+    "admitted_chunks": [
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "a",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "content_hash": "sha256:89336504847af9dd4a0eae62f2e3bd5b9ed86733674947ffd1b272d5870eacb9|validity:2d2fad149af23ccc",
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm a\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      },
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "e",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+        "content_hash": "sha256:ede71806b974067af7255e01737e4ba99dadd65696a86026b25412bdf5d5a07d|validity:2d2fad149af23ccc",
+        "correction_provenance": {
+          "audit_manifest_sha256": "07a6c6b8062471e8a7cfd2ddc515b8c83b76aafb30bf61d99e31f2b3227eb054",
+          "candidate_only": true,
+          "correction_id": "tt65-article6-clause4-pdf-heading-v1",
+          "does_not_establish_current_legal_validity": true,
+          "operation": "remove_clause4_body_from_point_e",
+          "parent_chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "parent_text_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+          "source_body_span_codepoints": [
+            519,
+            1045
+          ],
+          "source_pdf": "C:\\PROJECT\\GP\\data\\laws\\raw\\LAW-TTATGTDB-2024_bundle\\TT-65-2024-BCA.pdf",
+          "source_pdf_page_1_based": 4,
+          "source_pdf_sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+          "verification": "manual_pdf_verified"
+        },
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm e\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\n",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      }
+    ],
+    "arm": "candidate",
+    "not_unseen_holdout": true
+  },
+  {
+    "id": "recovery/a1_full_recovery-baseline-1",
+    "kind": "cached_development_draft",
+    "query": "Người có giấy phép lái xe mô tô hạng A1 bị trừ hết điểm phải đạt nội dung kiểm tra nào để phục hồi điểm?",
+    "answer": "Người dự kiểm tra có giấy phép lái xe hạng A1 phải thực hiện và đạt yêu cầu bài kiểm tra lý thuyết kiến thức pháp luật với các nội dung sau:\n- Thời gian làm bài kiểm tra: 19 phút.\n- Kết cấu bài kiểm tra: Gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt.\n- Tiêu chuẩn đạt yêu cầu: Đạt kết quả từ 21/25 điểm trở lên và không trả lời sai câu hỏi được tính là điểm liệt (nếu kết quả từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu).",
+    "citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+    ],
+    "admitted_chunks": [
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "a",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "content_hash": "sha256:89336504847af9dd4a0eae62f2e3bd5b9ed86733674947ffd1b272d5870eacb9|validity:2d2fad149af23ccc",
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm a\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      }
+    ],
+    "arm": "baseline",
+    "not_unseen_holdout": true
+  },
+  {
+    "id": "recovery/a1_full_recovery-baseline-2",
+    "kind": "cached_development_draft",
+    "query": "Người có giấy phép lái xe mô tô hạng A1 bị trừ hết điểm phải đạt nội dung kiểm tra nào để phục hồi điểm?",
+    "answer": "Người dự kiểm tra có giấy phép lái xe hạng A1 phải thực hiện bài kiểm tra lý thuyết kiến thức pháp luật với các yêu cầu:\n- Thời gian làm bài: 19 phút.\n- Kết cấu bài kiểm tra: Gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi tính 01 điểm, trong đó có 01 câu hỏi tính là điểm liệt.\n- Kết quả đạt yêu cầu: Phải đạt từ 21/25 điểm trở lên và không được trả lời sai câu hỏi được tính là điểm liệt (nếu đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì vẫn không đạt yêu cầu).",
+    "citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+    ],
+    "admitted_chunks": [
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "a",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "content_hash": "sha256:89336504847af9dd4a0eae62f2e3bd5b9ed86733674947ffd1b272d5870eacb9|validity:2d2fad149af23ccc",
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm a\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      }
+    ],
+    "arm": "baseline",
+    "not_unseen_holdout": true
+  },
+  {
+    "id": "recovery/a1_full_recovery-candidate-1",
+    "kind": "cached_development_draft",
+    "query": "Người có giấy phép lái xe mô tô hạng A1 bị trừ hết điểm phải đạt nội dung kiểm tra nào để phục hồi điểm?",
+    "answer": "Để được phục hồi điểm giấy phép lái xe, người có giấy phép lái xe mô tô hạng A1 bị trừ hết điểm phải có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu với các nội dung cụ thể sau:\n\n- Thời gian làm bài kiểm tra: 19 phút.\n- Kết cấu bài kiểm tra: Gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt.\n- Tiêu chuẩn đạt yêu cầu: Kết quả kiểm tra đạt từ 21/25 điểm trở lên và không trả lời sai câu hỏi được tính là điểm liệt (trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu).",
+    "citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0028",
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+    ],
+    "admitted_chunks": [
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "a",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "content_hash": "sha256:89336504847af9dd4a0eae62f2e3bd5b9ed86733674947ffd1b272d5870eacb9|validity:2d2fad149af23ccc",
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm a\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      },
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "5",
+          "point": "a",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0028",
+        "content_hash": "sha256:90786fedf877179893023bbd30e0c514ed207a23d7195ce887a3a33eda87608e|validity:2d2fad149af23ccc",
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 5 / Điểm a\n5. Kết quả kiểm tra đạt yêu cầu được phục hồi điểm giấy phép lái xe:\n\na) Đối với trường hợp người có giấy phép lái xe mô tô bị trừ hết điểm:\nđược phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu quy định tại điểm a, điểm b khoản 3 Điều này;\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 4,
+        "page_start": 4,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "5. Kết quả kiểm tra đạt yêu cầu được phục hồi điểm giấy phép lái xe:\n\na) Đối với trường hợp người có giấy phép lái xe mô tô bị trừ hết điểm:\nđược phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu quy định tại điểm a, điểm b khoản 3 Điều này;",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      }
+    ],
+    "arm": "candidate",
+    "not_unseen_holdout": true
+  },
+  {
+    "id": "recovery/a1_full_recovery-candidate-2",
+    "kind": "cached_development_draft",
+    "query": "Người có giấy phép lái xe mô tô hạng A1 bị trừ hết điểm phải đạt nội dung kiểm tra nào để phục hồi điểm?",
+    "answer": "Người có giấy phép lái xe mô tô hạng A1 bị trừ hết điểm được phục hồi điểm khi có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu theo quy định sau:\n\n- Thời gian và kết cấu bài kiểm tra: làm bài kiểm tra trong thời gian 19 phút; kết cấu bài thi gồm 25 câu hỏi trắc nghiệm (mỗi câu tính 01 điểm, có 01 câu hỏi là điểm liệt).\n- Tiêu chuẩn đạt yêu cầu: kết quả đạt từ 21/25 điểm trở lên. Trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.",
+    "citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+      "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0028"
+    ],
+    "admitted_chunks": [
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "a",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "content_hash": "sha256:89336504847af9dd4a0eae62f2e3bd5b9ed86733674947ffd1b272d5870eacb9|validity:2d2fad149af23ccc",
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm a\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      },
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "5",
+          "point": "a",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0028",
+        "content_hash": "sha256:90786fedf877179893023bbd30e0c514ed207a23d7195ce887a3a33eda87608e|validity:2d2fad149af23ccc",
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 5 / Điểm a\n5. Kết quả kiểm tra đạt yêu cầu được phục hồi điểm giấy phép lái xe:\n\na) Đối với trường hợp người có giấy phép lái xe mô tô bị trừ hết điểm:\nđược phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu quy định tại điểm a, điểm b khoản 3 Điều này;\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 4,
+        "page_start": 4,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "5. Kết quả kiểm tra đạt yêu cầu được phục hồi điểm giấy phép lái xe:\n\na) Đối với trường hợp người có giấy phép lái xe mô tô bị trừ hết điểm:\nđược phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu quy định tại điểm a, điểm b khoản 3 Điều này;",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      }
+    ],
+    "arm": "candidate",
+    "not_unseen_holdout": true
+  },
+  {
+    "id": "recovery/d1_full_recovery-baseline-1",
+    "kind": "cached_development_draft",
+    "query": "Người có giấy phép lái xe ô tô hạng D1 bị trừ hết điểm phải đạt những nội dung kiểm tra nào để phục hồi điểm?",
+    "answer": "Người có giấy phép lái xe hạng D1 bị trừ hết điểm phải đạt các nội dung kiểm tra sau:\n\n- Kiểm tra lý thuyết kiến thức pháp luật: Làm bài kiểm tra trong thời gian 26 phút với kết cấu gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu hỏi điểm liệt). Kết quả đạt từ 41/45 điểm trở lên và không trả lời sai câu hỏi điểm liệt thì được công nhận đạt yêu cầu.\n- Kiểm tra kiến thức pháp luật theo mô phỏng: Làm bài kiểm tra trong thời gian không quá 10 phút với 10 câu hỏi mô phỏng các tình huống tiềm ẩn nguy cơ mất an toàn giao thông (tối đa 5 điểm/câu, tối thiểu 0 điểm/câu). Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+    "citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+      "TT-65-2024-BCA::dieu_6::khoan_4::0060"
+    ],
+    "admitted_chunks": [
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "e",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+        "content_hash": "sha256:ede71806b974067af7255e01737e4ba99dadd65696a86026b25412bdf5d5a07d|validity:2d2fad149af23ccc",
+        "correction_provenance": {
+          "audit_manifest_sha256": "07a6c6b8062471e8a7cfd2ddc515b8c83b76aafb30bf61d99e31f2b3227eb054",
+          "candidate_only": true,
+          "correction_id": "tt65-article6-clause4-pdf-heading-v1",
+          "does_not_establish_current_legal_validity": true,
+          "operation": "remove_clause4_body_from_point_e",
+          "parent_chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "parent_text_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+          "source_body_span_codepoints": [
+            519,
+            1045
+          ],
+          "source_pdf": "C:\\PROJECT\\GP\\data\\laws\\raw\\LAW-TTATGTDB-2024_bundle\\TT-65-2024-BCA.pdf",
+          "source_pdf_page_1_based": 4,
+          "source_pdf_sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+          "verification": "manual_pdf_verified"
+        },
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm e\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\n",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      },
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "4",
+          "point": null,
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+        "content_hash": "sha256:2856a3dce07687afad76640335fa97608752ed4561783f1fdc6b88ea05b92903|validity:2d2fad149af23ccc",
+        "correction_provenance": {
+          "audit_manifest_sha256": "07a6c6b8062471e8a7cfd2ddc515b8c83b76aafb30bf61d99e31f2b3227eb054",
+          "candidate_only": true,
+          "correction_id": "tt65-article6-clause4-pdf-heading-v1",
+          "does_not_establish_current_legal_validity": true,
+          "operation": "restore_verified_heading_and_split_clause4",
+          "parent_chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "parent_text_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+          "source_body_span_codepoints": [
+            519,
+            1045
+          ],
+          "source_pdf": "C:\\PROJECT\\GP\\data\\laws\\raw\\LAW-TTATGTDB-2024_bundle\\TT-65-2024-BCA.pdf",
+          "source_pdf_page_1_based": 4,
+          "source_pdf_sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+          "verification": "manual_pdf_verified"
+        },
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 4\n4. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra kiến thức pháp luật theo mô phỏng đạt yêu cầu:\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "clause",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 4,
+        "page_start": 4,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "4. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra kiến thức pháp luật theo mô phỏng đạt yêu cầu:\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      }
+    ],
+    "arm": "baseline",
+    "not_unseen_holdout": true
+  },
+  {
+    "id": "recovery/d1_full_recovery-baseline-2",
+    "kind": "cached_development_draft",
+    "query": "Người có giấy phép lái xe ô tô hạng D1 bị trừ hết điểm phải đạt những nội dung kiểm tra nào để phục hồi điểm?",
+    "answer": "Người có giấy phép lái xe ô tô hạng D1 bị trừ hết điểm phải đạt các nội dung kiểm tra sau để phục hồi điểm:\n\n- Kiểm tra lý thuyết kiến thức pháp luật: Thời gian làm bài 26 phút với kết cấu 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt). Đạt từ 41/45 điểm trở lên và không trả lời sai câu hỏi điểm liệt thì được công nhận đạt yêu cầu.\n- Kiểm tra kiến thức pháp luật theo mô phỏng: Thời gian kiểm tra không quá 10 phút với 10 câu hỏi mô phỏng các tình huống giao thông (mỗi câu tối đa 05 điểm, tối thiểu 0 điểm). Đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+    "citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+      "TT-65-2024-BCA::dieu_6::khoan_4::0060"
+    ],
+    "admitted_chunks": [
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "e",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+        "content_hash": "sha256:ede71806b974067af7255e01737e4ba99dadd65696a86026b25412bdf5d5a07d|validity:2d2fad149af23ccc",
+        "correction_provenance": {
+          "audit_manifest_sha256": "07a6c6b8062471e8a7cfd2ddc515b8c83b76aafb30bf61d99e31f2b3227eb054",
+          "candidate_only": true,
+          "correction_id": "tt65-article6-clause4-pdf-heading-v1",
+          "does_not_establish_current_legal_validity": true,
+          "operation": "remove_clause4_body_from_point_e",
+          "parent_chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "parent_text_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+          "source_body_span_codepoints": [
+            519,
+            1045
+          ],
+          "source_pdf": "C:\\PROJECT\\GP\\data\\laws\\raw\\LAW-TTATGTDB-2024_bundle\\TT-65-2024-BCA.pdf",
+          "source_pdf_page_1_based": 4,
+          "source_pdf_sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+          "verification": "manual_pdf_verified"
+        },
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm e\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\n",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      },
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "4",
+          "point": null,
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+        "content_hash": "sha256:2856a3dce07687afad76640335fa97608752ed4561783f1fdc6b88ea05b92903|validity:2d2fad149af23ccc",
+        "correction_provenance": {
+          "audit_manifest_sha256": "07a6c6b8062471e8a7cfd2ddc515b8c83b76aafb30bf61d99e31f2b3227eb054",
+          "candidate_only": true,
+          "correction_id": "tt65-article6-clause4-pdf-heading-v1",
+          "does_not_establish_current_legal_validity": true,
+          "operation": "restore_verified_heading_and_split_clause4",
+          "parent_chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "parent_text_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+          "source_body_span_codepoints": [
+            519,
+            1045
+          ],
+          "source_pdf": "C:\\PROJECT\\GP\\data\\laws\\raw\\LAW-TTATGTDB-2024_bundle\\TT-65-2024-BCA.pdf",
+          "source_pdf_page_1_based": 4,
+          "source_pdf_sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+          "verification": "manual_pdf_verified"
+        },
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 4\n4. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra kiến thức pháp luật theo mô phỏng đạt yêu cầu:\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "clause",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 4,
+        "page_start": 4,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "4. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra kiến thức pháp luật theo mô phỏng đạt yêu cầu:\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      }
+    ],
+    "arm": "baseline",
+    "not_unseen_holdout": true
+  },
+  {
+    "id": "recovery/d1_full_recovery-candidate-1",
+    "kind": "cached_development_draft",
+    "query": "Người có giấy phép lái xe ô tô hạng D1 bị trừ hết điểm phải đạt những nội dung kiểm tra nào để phục hồi điểm?",
+    "answer": "Người có giấy phép lái xe ô tô hạng D1 bị trừ hết điểm được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung sau:\n\n- Kiểm tra lý thuyết kiến thức pháp luật: Làm bài kiểm tra trong thời gian 26 phút với kết cấu gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu hỏi điểm liệt). Kết quả đạt yêu cầu là từ 41/45 điểm trở lên và không trả lời sai câu hỏi được tính là điểm liệt.\n\n- Kiểm tra kiến thức pháp luật theo mô phỏng: Làm bài kiểm tra trong thời gian không quá 10 phút dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông (mỗi câu tối đa 05 điểm, tối thiểu 0 điểm). Kết quả đạt yêu cầu là từ 35/50 điểm trở lên.",
+    "citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+      "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+      "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029"
+    ],
+    "admitted_chunks": [
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "e",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+        "content_hash": "sha256:ede71806b974067af7255e01737e4ba99dadd65696a86026b25412bdf5d5a07d|validity:2d2fad149af23ccc",
+        "correction_provenance": {
+          "audit_manifest_sha256": "07a6c6b8062471e8a7cfd2ddc515b8c83b76aafb30bf61d99e31f2b3227eb054",
+          "candidate_only": true,
+          "correction_id": "tt65-article6-clause4-pdf-heading-v1",
+          "does_not_establish_current_legal_validity": true,
+          "operation": "remove_clause4_body_from_point_e",
+          "parent_chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "parent_text_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+          "source_body_span_codepoints": [
+            519,
+            1045
+          ],
+          "source_pdf": "C:\\PROJECT\\GP\\data\\laws\\raw\\LAW-TTATGTDB-2024_bundle\\TT-65-2024-BCA.pdf",
+          "source_pdf_page_1_based": 4,
+          "source_pdf_sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+          "verification": "manual_pdf_verified"
+        },
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm e\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\n",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      },
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "4",
+          "point": null,
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+        "content_hash": "sha256:2856a3dce07687afad76640335fa97608752ed4561783f1fdc6b88ea05b92903|validity:2d2fad149af23ccc",
+        "correction_provenance": {
+          "audit_manifest_sha256": "07a6c6b8062471e8a7cfd2ddc515b8c83b76aafb30bf61d99e31f2b3227eb054",
+          "candidate_only": true,
+          "correction_id": "tt65-article6-clause4-pdf-heading-v1",
+          "does_not_establish_current_legal_validity": true,
+          "operation": "restore_verified_heading_and_split_clause4",
+          "parent_chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "parent_text_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+          "source_body_span_codepoints": [
+            519,
+            1045
+          ],
+          "source_pdf": "C:\\PROJECT\\GP\\data\\laws\\raw\\LAW-TTATGTDB-2024_bundle\\TT-65-2024-BCA.pdf",
+          "source_pdf_page_1_based": 4,
+          "source_pdf_sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+          "verification": "manual_pdf_verified"
+        },
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 4\n4. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra kiến thức pháp luật theo mô phỏng đạt yêu cầu:\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "clause",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 4,
+        "page_start": 4,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "4. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra kiến thức pháp luật theo mô phỏng đạt yêu cầu:\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      },
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "5",
+          "point": "b",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+        "content_hash": "sha256:74f4441c7fbb673f5a79905fbb2d895ba4b9047dbab72d72abe476787b5e5f3d|validity:2d2fad149af23ccc",
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 5 / Điểm b\n5. Kết quả kiểm tra đạt yêu cầu được phục hồi điểm giấy phép lái xe:\n\nb) Đối với trường hợp người có giấy phép lái xe ô tô bị trừ hết điểm: được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung là kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng quy định tại các điểm c, d, đ, e khoản 3 và khoản 4 Điều này.\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật không đạt yêu cầu thì không được kiểm tra kiến thức pháp luật theo mô phỏng.\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng có kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì được bảo lưu kết quả kiểm tra lý thuyết kiến thức pháp luật trong thời gian 01 năm, kể từ ngày kiểm tra có kết quả đạt yêu cầu.\nNgười dự kiểm tra có kết quả kiểm tra không đạt yêu cầu có thể đăng ký kiểm tra lại sau 07 ngày làm việc, kể từ ngày kết thúc kiểm tra trước đó.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 4,
+        "page_start": 4,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "5. Kết quả kiểm tra đạt yêu cầu được phục hồi điểm giấy phép lái xe:\n\nb) Đối với trường hợp người có giấy phép lái xe ô tô bị trừ hết điểm: được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung là kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng quy định tại các điểm c, d, đ, e khoản 3 và khoản 4 Điều này.\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật không đạt yêu cầu thì không được kiểm tra kiến thức pháp luật theo mô phỏng.\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng có kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì được bảo lưu kết quả kiểm tra lý thuyết kiến thức pháp luật trong thời gian 01 năm, kể từ ngày kiểm tra có kết quả đạt yêu cầu.\nNgười dự kiểm tra có kết quả kiểm tra không đạt yêu cầu có thể đăng ký kiểm tra lại sau 07 ngày làm việc, kể từ ngày kết thúc kiểm tra trước đó.",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      }
+    ],
+    "arm": "candidate",
+    "not_unseen_holdout": true
+  },
+  {
+    "id": "recovery/d1_full_recovery-candidate-2",
+    "kind": "cached_development_draft",
+    "query": "Người có giấy phép lái xe ô tô hạng D1 bị trừ hết điểm phải đạt những nội dung kiểm tra nào để phục hồi điểm?",
+    "answer": "Người có giấy phép lái xe ô tô hạng D1 bị trừ hết điểm được phục hồi điểm khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung sau:\n\n- Kiểm tra lý thuyết kiến thức pháp luật: Thời gian làm bài trong 26 phút, kết cấu gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu hỏi điểm liệt). Kết quả đạt yêu cầu là từ 41/45 điểm trở lên và không trả lời sai vào câu hỏi điểm liệt.\n- Kiểm tra kiến thức pháp luật theo mô phỏng: Thời gian kiểm tra không quá 10 phút, bài kiểm tra gồm 10 câu hỏi mô phỏng các tình huống tiềm ẩn nguy cơ mất an toàn giao thông (tối đa 05 điểm/câu, tối thiểu 0 điểm). Kết quả đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+    "citations": [
+      "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+      "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+      "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029"
+    ],
+    "admitted_chunks": [
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "3",
+          "point": "e",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+        "content_hash": "sha256:ede71806b974067af7255e01737e4ba99dadd65696a86026b25412bdf5d5a07d|validity:2d2fad149af23ccc",
+        "correction_provenance": {
+          "audit_manifest_sha256": "07a6c6b8062471e8a7cfd2ddc515b8c83b76aafb30bf61d99e31f2b3227eb054",
+          "candidate_only": true,
+          "correction_id": "tt65-article6-clause4-pdf-heading-v1",
+          "does_not_establish_current_legal_validity": true,
+          "operation": "remove_clause4_body_from_point_e",
+          "parent_chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "parent_text_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+          "source_body_span_codepoints": [
+            519,
+            1045
+          ],
+          "source_pdf": "C:\\PROJECT\\GP\\data\\laws\\raw\\LAW-TTATGTDB-2024_bundle\\TT-65-2024-BCA.pdf",
+          "source_pdf_page_1_based": 4,
+          "source_pdf_sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+          "verification": "manual_pdf_verified"
+        },
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm e\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 3,
+        "page_start": 3,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\n",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      },
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "4",
+          "point": null,
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_4::0060",
+        "content_hash": "sha256:2856a3dce07687afad76640335fa97608752ed4561783f1fdc6b88ea05b92903|validity:2d2fad149af23ccc",
+        "correction_provenance": {
+          "audit_manifest_sha256": "07a6c6b8062471e8a7cfd2ddc515b8c83b76aafb30bf61d99e31f2b3227eb054",
+          "candidate_only": true,
+          "correction_id": "tt65-article6-clause4-pdf-heading-v1",
+          "does_not_establish_current_legal_validity": true,
+          "operation": "restore_verified_heading_and_split_clause4",
+          "parent_chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "parent_text_sha256": "c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+          "source_body_span_codepoints": [
+            519,
+            1045
+          ],
+          "source_pdf": "C:\\PROJECT\\GP\\data\\laws\\raw\\LAW-TTATGTDB-2024_bundle\\TT-65-2024-BCA.pdf",
+          "source_pdf_page_1_based": 4,
+          "source_pdf_sha256": "99cb46231e3f555ae7c8949ff89445412cbfebc91452aa64b4c783b4252990e0",
+          "verification": "manual_pdf_verified"
+        },
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 4\n4. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra kiến thức pháp luật theo mô phỏng đạt yêu cầu:\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "clause",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 4,
+        "page_start": 4,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "4. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra kiến thức pháp luật theo mô phỏng đạt yêu cầu:\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      },
+      {
+        "article_path": {
+          "appendix": null,
+          "article": "Điều 6",
+          "chapter": "Chương II",
+          "clause": "5",
+          "point": "b",
+          "section": null,
+          "table": null
+        },
+        "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+        "content_hash": "sha256:74f4441c7fbb673f5a79905fbb2d895ba4b9047dbab72d72abe476787b5e5f3d|validity:2d2fad149af23ccc",
+        "doc_id": "TT-65-2024-BCA",
+        "doc_role": "sanctions_administrative",
+        "effective_date": "2025-01-01",
+        "effective_date_verified": true,
+        "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 5 / Điểm b\n5. Kết quả kiểm tra đạt yêu cầu được phục hồi điểm giấy phép lái xe:\n\nb) Đối với trường hợp người có giấy phép lái xe ô tô bị trừ hết điểm: được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung là kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng quy định tại các điểm c, d, đ, e khoản 3 và khoản 4 Điều này.\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật không đạt yêu cầu thì không được kiểm tra kiến thức pháp luật theo mô phỏng.\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng có kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì được bảo lưu kết quả kiểm tra lý thuyết kiến thức pháp luật trong thời gian 01 năm, kể từ ngày kiểm tra có kết quả đạt yêu cầu.\nNgười dự kiểm tra có kết quả kiểm tra không đạt yêu cầu có thể đăng ký kiểm tra lại sau 07 ngày làm việc, kể từ ngày kết thúc kiểm tra trước đó.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+        "extract_method": "page_auto",
+        "heading_chain": [
+          "Chương II",
+          "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+        ],
+        "implements_laws": [
+          "LAW-TTATGTDB-2024"
+        ],
+        "level": "point",
+        "official_symbol": "65/2024/TT-BCA",
+        "page_end": 4,
+        "page_start": 4,
+        "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+        "status_hint": "in_force_as_amended",
+        "text": "5. Kết quả kiểm tra đạt yêu cầu được phục hồi điểm giấy phép lái xe:\n\nb) Đối với trường hợp người có giấy phép lái xe ô tô bị trừ hết điểm: được phục hồi điểm giấy phép lái xe khi có kết quả kiểm tra đạt yêu cầu đối với cả 02 nội dung là kiểm tra lý thuyết kiến thức pháp luật và kiểm tra kiến thức pháp luật theo mô phỏng quy định tại các điểm c, d, đ, e khoản 3 và khoản 4 Điều này.\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật không đạt yêu cầu thì không được kiểm tra kiến thức pháp luật theo mô phỏng.\nNgười có kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu nhưng có kết quả kiểm tra kiến thức pháp luật theo mô phỏng không đạt yêu cầu thì được bảo lưu kết quả kiểm tra lý thuyết kiến thức pháp luật trong thời gian 01 năm, kể từ ngày kiểm tra có kết quả đạt yêu cầu.\nNgười dự kiểm tra có kết quả kiểm tra không đạt yêu cầu có thể đăng ký kiểm tra lại sau 07 ngày làm việc, kể từ ngày kết thúc kiểm tra trước đó.",
+        "title": "Thông tư 65/2024/TT-BCA",
+        "topics": [
+          "penalty_points",
+          "license_points_recovery"
+        ],
+        "validity": {
+          "amended_by": [
+            {
+              "doc_id": "TT-105-2026-BCA",
+              "effective_date": "2026-07-01",
+              "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+            }
+          ],
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "official_source_refs": [
+            "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+          ],
+          "source_chunk_ids": [
+            "TT-65-2024-BCA::dieu_10::0051"
+          ],
+          "status_hint": "in_force_as_amended"
+        }
+      }
+    ],
+    "arm": "candidate",
+    "not_unseen_holdout": true
+  }
+]

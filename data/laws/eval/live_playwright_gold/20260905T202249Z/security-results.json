@@ -1,0 +1,105 @@
+{
+  "startedAt": "2026-09-05T20:22:50.526Z",
+  "targetUrl": "https://hoidapgiaothong.pqt69.site/chat",
+  "apiOrigin": "https://apihoidapgiaothong.pqt69.site",
+  "checks": {
+    "navigation": {
+      "status": 200,
+      "finalUrl": "https://hoidapgiaothong.pqt69.site/chat",
+      "workspaceVisible": true
+    },
+    "securityHeaders": {
+      "csp": true,
+      "hsts": true,
+      "frameAncestorsBlocked": true,
+      "noSniff": false
+    },
+    "sessionCookie": {
+      "count": 1,
+      "secure": true,
+      "httpOnly": true,
+      "sameSite": [
+        "Lax"
+      ]
+    },
+    "hostileOriginRejected": 403,
+    "missingCsrfRejected": 403,
+    "oversizedRequestRejected": 413,
+    "askAccepted": {
+      "status": 202,
+      "requestId": "1ffd29c9-2b49-4370-9f9e-546805b214f0"
+    },
+    "clarificationContract": {
+      "status": "clarification_pending",
+      "stage": "needs_clarification",
+      "hasResult": true,
+      "hasClarification": true,
+      "resultKeys": [
+        "answer",
+        "citations",
+        "clarification",
+        "meta",
+        "ok",
+        "request_id",
+        "retriever_variant",
+        "safe_trace_id",
+        "source_verdict",
+        "status"
+      ],
+      "resolutionMs": 167,
+      "statusPollCount": 1
+    },
+    "crossSessionRequestRejected": 404,
+    "secondSessionCreated": {
+      "status": 200,
+      "csrfIssued": true
+    },
+    "uiAfterClarification": {
+      "needsClarificationLabel": 0,
+      "skeletonCount": 0,
+      "composerDisabled": false
+    },
+    "userMessageXssEscaped": {
+      "markerExecuted": false,
+      "injectedImages": 0,
+      "payloadVisibleAsText": true
+    },
+    "guestSessionRecovery": {
+      "sessionCalls": 2,
+      "connectionErrorVisible": 0,
+      "manualVerificationVisible": 0,
+      "composerDisabled": false
+    }
+  },
+  "consoleErrors": [],
+  "failedRequests": [
+    {
+      "url": "https://apihoidapgiaothong.pqt69.site/v1/requests/1ffd29c9-2b49-4370-9f9e-546805b214f0/events",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "apiResponses": [
+    {
+      "url": "https://apihoidapgiaothong.pqt69.site/v1/plans",
+      "status": 200
+    },
+    {
+      "url": "https://apihoidapgiaothong.pqt69.site/v1/session",
+      "status": 200
+    },
+    {
+      "url": "https://apihoidapgiaothong.pqt69.site/v1/ask",
+      "status": 202
+    },
+    {
+      "url": "https://apihoidapgiaothong.pqt69.site/v1/requests/1ffd29c9-2b49-4370-9f9e-546805b214f0/events",
+      "status": 200
+    },
+    {
+      "url": "https://apihoidapgiaothong.pqt69.site/v1/requests/1ffd29c9-2b49-4370-9f9e-546805b214f0",
+      "status": 200
+    }
+  ],
+  "verificationFailures": [],
+  "finishedAt": "2026-09-05T20:22:56.815Z"
+}

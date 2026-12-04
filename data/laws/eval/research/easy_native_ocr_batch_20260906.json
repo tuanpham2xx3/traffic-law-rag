@@ -1,0 +1,18 @@
+{
+  "schema_version": "easy-native-ocr-batch-v1",
+  "date": "2026-09-06",
+  "model": "ag/gemini-3.1-pro-low",
+  "review_mode": "text-only",
+  "documents": [
+    {"id": "LAW-TTATGTDB-2024-P2", "pages": 61, "markers": 61, "articles": 66, "chunks": 651, "suspicious_hits": 0, "deterministic_issues": 0, "provider_tokens": 300934},
+    {"id": "LAW-TTATGTDB-2024-P1", "pages": 21, "markers": 21, "articles": 23, "chunks": 228, "suspicious_hits": 0, "deterministic_issues": 0, "provider_tokens": 106564},
+    {"id": "LAW-DUONGBO-2024", "pages": 69, "markers": 69, "articles": 86, "chunks": 755, "suspicious_hits": 0, "deterministic_issues": 0, "provider_tokens": 347895},
+    {"id": "TT-13-2025-BCA-P2", "pages": 12, "markers": 12, "articles": 6, "chunks": 7, "suspicious_hits": 0, "deterministic_issues": 0, "provider_tokens": 80113},
+    {"id": "TT-13-2025-BCA-P1", "pages": 95, "markers": 95, "articles": 16, "chunks": 249, "suspicious_hits": 0, "deterministic_issues": 12, "provider_tokens": 631112, "targeted_provider_tokens": 35420},
+    {"id": "TT-51-2025-BCA", "pages": 4, "markers": 4, "articles": 2, "chunks": 17, "suspicious_hits": 0, "deterministic_issues": 0, "provider_tokens": 63305},
+    {"id": "TT-105-2026-BCA", "pages": 8, "markers": 8, "articles": 6, "chunks": 34, "suspicious_hits": 0, "deterministic_issues": 0, "provider_tokens": 119792},
+    {"id": "TT-65-2024-BCA", "pages": 9, "markers": 9, "articles": 11, "chunks": 59, "suspicious_hits": 0, "deterministic_issues": 2, "provider_tokens": 113267}
+  ],
+  "totals": {"documents": 8, "pages": 279, "chunks": 2000, "chunks_with_page_provenance": 2000, "provider_tokens": 1798402},
+  "promotion": "hold_for_gold_rag_eval"
+}

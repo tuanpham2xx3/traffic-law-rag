@@ -1,0 +1,1499 @@
+{
+  "reviews": [
+    {
+      "id": "coverage_7693d9d003e094a7",
+      "packet_sha256": "e0c64c308f1d76fbeddd8c2c2ca59a5fbf6fc2dab6f934ff229f9f123e2ee1e1",
+      "verdict": {
+        "id": "coverage_7693d9d003e094a7",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which agency leads in coordinating with relevant ministries and branches to implement international cooperation on road traffic order and safety. The positive_visible text explicitly names 'Bộ Công an' (Ministry of Public Security) as the authority performing this exact role.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Bộ Công an",
+            "quote": "Bộ Công an chủ trì, phối hợp với các Bộ, ngành liên quan thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": false,
+        "positive_pass": false,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-098-8c2c04367884fe91.json",
+      "raw_sha256": "ffe5dbcdd443dafb6468d78625336b26ba5426c1281afc4a14142a3f76f832d6",
+      "prompt_sha256": "ed17ec08ef13061eb83ae4ad67de52209eb1f1937a6d16d719eb190253e45f09",
+      "batch_ids": [
+        "coverage_7693d9d003e094a7",
+        "s500_0010"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0010",
+      "packet_sha256": "53e5962a31c8b4ab536dd432befb53f95fdecbc09ccbc1e0c0f6e6d32a33fa98",
+      "verdict": {
+        "id": "s500_0010",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks how the Department of Transport (Sở Giao thông vận tải) is responsible for inspecting and evaluating the operating conditions of motorcycle and moped emission testing facilities. The positive_visible text provides the exact conditions and requirements.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Sở Giao thông vận tải",
+            "quote": "Đối với cơ sở kiểm định khí thải xe mô tô, xe gắn máy: kiểm tra, đánh giá các điều kiện theo quy định tại Nghị định này và Quy chuẩn kỹ thuật quốc gia về cơ sở đăng kiểm; sử dụng kết quả kiểm định, hiệu chuẩn phương tiện đo khí thải theo quy định của pháp luật về đo lường."
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": false,
+        "positive_pass": false,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-098-8c2c04367884fe91.json",
+      "raw_sha256": "ffe5dbcdd443dafb6468d78625336b26ba5426c1281afc4a14142a3f76f832d6",
+      "prompt_sha256": "ed17ec08ef13061eb83ae4ad67de52209eb1f1937a6d16d719eb190253e45f09",
+      "batch_ids": [
+        "coverage_7693d9d003e094a7",
+        "s500_0010"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0017",
+      "packet_sha256": "7d28459d427c618bb3d9d5f958c2902cf84af1a590788905522e25ee18d81c9e",
+      "verdict": {
+        "id": "s500_0017",
+        "answerable": false,
+        "complete": false,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": false,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The visible passage lists tasks under a numbered item '2.' without naming 'Cục Đăng kiểm Việt Nam' in the text itself. Therefore, the required subject cannot be proven from positive_visible.",
+        "subject_scope_supported": false,
+        "subject_evidence": [],
+        "facts_concrete": [
+          false
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": false,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-099-1397db7d131edea7.json",
+      "raw_sha256": "8262e6e95165b124cde713657dd541236a5d50d1b98d5afbf5d7c0b208937ab1",
+      "prompt_sha256": "2b27d2a5a88a1577b4b8b9046ec24137e59f17d22a9858321297088df1c1ff8f",
+      "batch_ids": [
+        "s500_0017",
+        "s500_0018"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0018",
+      "packet_sha256": "00ea986df472d08810ae9a2f7477987b4b636669bf94aa712c61a9445e159d97",
+      "verdict": {
+        "id": "s500_0018",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query is fully and concretely answered by the positive_visible text, and the fact matches the quote and conditions accurately.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường",
+            "quote": "người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường đề nghị tổ chức, cá nhân nước ngoài hỗ trợ, giúp đỡ để thực hiện nhiệm vụ theo quy định của pháp luật Việt Nam và điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-099-1397db7d131edea7.json",
+      "raw_sha256": "8262e6e95165b124cde713657dd541236a5d50d1b98d5afbf5d7c0b208937ab1",
+      "prompt_sha256": "2b27d2a5a88a1577b4b8b9046ec24137e59f17d22a9858321297088df1c1ff8f",
+      "batch_ids": [
+        "s500_0017",
+        "s500_0018"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0020",
+      "packet_sha256": "a824bf4771c21db97a1474a7b809233f510a2b9ed1a949a0eab7626fb72e92e1",
+      "verdict": {
+        "id": "s500_0020",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the maximum service fee for re-inspection within the same day for motor vehicles or specialized motorcycles that fail. The positive_visible text explicitly provides this condition and the rate (50% of the specific inspection service price of the inspection facility), which is accurately reflected in the fact and supported by the exact quote.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "xe cơ giới, xe máy chuyên dùng",
+            "quote": "a) Trường hợp xe cơ giới, xe máy chuyên dùng được kiểm định lại ngay trong ngày: giá dịch vụ mỗi lần kiểm định lại xe cơ giới, xe máy chuyên dùng thu tối đa bằng 50% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-100-cf9bcefeeb78698f.json",
+      "raw_sha256": "ce7e41b68d3190d99f0e3d9315fa8e53fca8ceaf9ef65da84608858c68bb3871",
+      "prompt_sha256": "c69d80b7df321383df53a9c985bce8e2324b5d715b093637a73114d6f9bccccb",
+      "batch_ids": [
+        "s500_0020",
+        "s500_0032"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0032",
+      "packet_sha256": "7f31a9e7bb6a440d62c6733669182bbfec3e4d732e6a56a0c88412a835b23ffa",
+      "verdict": {
+        "id": "s500_0032",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which authority has the competence to regulate the standards for motorcycle driver training facilities. The positive_visible text explicitly states that the Minister of Transport (Bộ trưởng Bộ Giao thông vận tải) regulates this, which matches the fact and is supported by the exact quote.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Bộ trưởng Bộ Giao thông vận tải",
+            "quote": "Bộ trưởng Bộ Giao thông vận tải quy định hình thức, nội dung, chương trình đào tạo lái xe, thời gian lái xe an toàn cho từng hạng giấy phép lái xe quy định tại khoản 4 Điều này và quy định tiêu chuẩn của cơ sở đào tạo lái xe mô tô"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-100-cf9bcefeeb78698f.json",
+      "raw_sha256": "ce7e41b68d3190d99f0e3d9315fa8e53fca8ceaf9ef65da84608858c68bb3871",
+      "prompt_sha256": "c69d80b7df321383df53a9c985bce8e2324b5d715b093637a73114d6f9bccccb",
+      "batch_ids": [
+        "s500_0020",
+        "s500_0032"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0038",
+      "packet_sha256": "f50081e55347c4cdbd93c6524a826a5b35814d24ee7de37277e0e52e176b58e1",
+      "verdict": {
+        "id": "s500_0038",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Query asks which legal documents regulate the use of service provision invoices by registration units. The positive_visible text explicitly names Nghị định số 123/2020/NĐ-CP and Thông tư số 78/2021/TT-BTC, matching the fact and quote.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Đơn vị đăng kiểm",
+            "quote": "Đơn vị đăng kiểm sử dụng hóa đơn cung ứng dịch vụ theo quy định tại Nghị định số 123/2020/NĐ-CP"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-101-2ffd19b7bc9df8d9.json",
+      "raw_sha256": "cb9b94ed6d0ecbb6253c09b4e81daef941fc859f7051ac2f3125c7ee08ab5c4c",
+      "prompt_sha256": "acd4d0235f58506454f51f16fb64e481bd6380636fe79be33d4706a30d227efe",
+      "batch_ids": [
+        "s500_0038",
+        "s500_0095"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0095",
+      "packet_sha256": "d0788e8c8046b08570dec3db4ca2119159047af1cab28be38f6383453e2fb2fa",
+      "verdict": {
+        "id": "s500_0095",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "Query asks about the defects causing a vehicle to fail inspection that require the inspection center to cut the corner of the inspection certificate. The positive_visible text explicitly lists khiếm khuyết, hư hỏng quan trọng (MaD) and khiếm khuyết, hư hỏng nguy hiểm (DD), fully supporting the fact.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ sở đăng kiểm",
+            "quote": "cắt góc giấy chứng nhận kiểm định đối với trường hợp phương tiện có kết quả kiểm định không đạt do: khiếm khuyết, hư hỏng quan trọng (MaD); khiếm khuyết, hư hỏng nguy hiểm (DD)."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-101-2ffd19b7bc9df8d9.json",
+      "raw_sha256": "cb9b94ed6d0ecbb6253c09b4e81daef941fc859f7051ac2f3125c7ee08ab5c4c",
+      "prompt_sha256": "acd4d0235f58506454f51f16fb64e481bd6380636fe79be33d4706a30d227efe",
+      "batch_ids": [
+        "s500_0038",
+        "s500_0095"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0116",
+      "packet_sha256": "02a9fde2428e8b55b80ef987cc12c4f8fbc14c031333ef66944993eb8270a124",
+      "verdict": {
+        "id": "s500_0116",
+        "answerable": false,
+        "complete": false,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": false,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The visible text does not establish that 'Sở Giao thông vận tải' is the actor performing this inspection, as the subject is omitted from the visible passage (only clause 3 is present without the introductory authority). Therefore, subject_scope_supported is false.",
+        "subject_scope_supported": false,
+        "subject_evidence": [],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": false,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-102-5938be3864cbf232.json",
+      "raw_sha256": "8004dffc8c5c2f05b22ee56e7fde6bf2eab92545360dc6b006395907ab216b24",
+      "prompt_sha256": "14d35555fc5e91de12ef8679cfc69cdceee4d3e81da9b60dd72263d1b37f004b",
+      "batch_ids": [
+        "s500_0116",
+        "s500_0123"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0123",
+      "packet_sha256": "70437cbb90532a3272592ec7141d501caa5cc601731b9db323b086da3b4ab08e",
+      "verdict": {
+        "id": "s500_0123",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query is fully answered by the positive_visible text, specifying the exact type of vehicle for green inspection certificates and stamps.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Phôi giấy chứng nhận kiểm định, tem kiểm định màu xanh lá cây",
+            "quote": "Phôi giấy chứng nhận kiểm định, tem kiểm định màu xanh lá cây dùng cho xe cơ giới sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường theo mẫu số 01 Phụ lục IV kèm theo Nghị định này"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-102-5938be3864cbf232.json",
+      "raw_sha256": "8004dffc8c5c2f05b22ee56e7fde6bf2eab92545360dc6b006395907ab216b24",
+      "prompt_sha256": "14d35555fc5e91de12ef8679cfc69cdceee4d3e81da9b60dd72263d1b37f004b",
+      "batch_ids": [
+        "s500_0116",
+        "s500_0123"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0131",
+      "packet_sha256": "205078fa66387d767c2268207318376b0dd14a15d461f965bba10ebd5917f2dc",
+      "verdict": {
+        "id": "s500_0131",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the definition/understanding of road traffic control, which is fully and concretely answered by the positive_visible text and fact.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Điều khiển giao thông đường bộ",
+            "quote": "Điều khiển giao thông đường bộ là hoạt động trực tiếp hướng dẫn giao thông đường bộ bảo đảm trật tự, an toàn, thông suốt, được thực hiện thông qua người điều khiển giao thông; thông báo, thực hiện phương án phân luồng giao thông tạm thời; quản lý vận hành, khai thác hệ thống đèn tín hiệu giao thông, các báo hiệu đường bộ khác, thiết bị thông minh hỗ trợ chỉ huy, điều khiển giao thông đường bộ."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-103-1e2d16e5f999ac3c.json",
+      "raw_sha256": "16aad1f3f038ee98ab3a7fc32a53763df22d092a0254037b2e7f223c4d2ba5ae",
+      "prompt_sha256": "fd77e6ccc607e239e2e630068e86114974ac61050739711b970e59f5edec1c05",
+      "batch_ids": [
+        "s500_0131",
+        "s500_0137"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0137",
+      "packet_sha256": "ebc586a8cad414d22ee794394b8957caa56064d3ccb6e8ae2d69ca070ab38948",
+      "verdict": {
+        "id": "s500_0137",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks until what time old inspection certificate blanks and stamps produced can continue to be used, and the text explicitly provides the date June 30, 2025.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Phôi giấy chứng nhận kiểm định và tem kiểm định theo mẫu cũ đã sản xuất",
+            "quote": "Các phôi giấy chứng nhận kiểm định và tem kiểm định theo mẫu tại Thông tư số 16/2021/TT-BGTVT ngày 12 tháng 8 năm 2021 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm định an toàn kỹ thuật và bảo vệ môi trường phương tiện giao thông cơ giới đường bộ, Thông tư số 16/2014/TT-BGTVT ngày 13 tháng 5 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về điều kiện đối với xe chở hàng bốn bánh có gắn động cơ và người điều khiển tham gia giao thông đường bộ, Thông tư số 86/2014/TT-BGTVT ngày 31 tháng 12 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về điều kiện đối với xe chở người bốn bánh có gắn động cơ và người điều khiển tham gia giao thông trong phạm vi hạn chế, Thông tư số 89/2015/TT-BGTVT ngày 31 tháng 12 năm 2015 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng đã sản xuất thì được tiếp tục sử dụng đến hết ngày 30 tháng 6 năm 2025."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-103-1e2d16e5f999ac3c.json",
+      "raw_sha256": "16aad1f3f038ee98ab3a7fc32a53763df22d092a0254037b2e7f223c4d2ba5ae",
+      "prompt_sha256": "fd77e6ccc607e239e2e630068e86114974ac61050739711b970e59f5edec1c05",
+      "batch_ids": [
+        "s500_0131",
+        "s500_0137"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0138",
+      "packet_sha256": "812ab2e51ee8d8aaedb6dba91395cb878c32bfc3b932145ceca38130789f9295",
+      "verdict": {
+        "id": "s500_0138",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks who to notify upon discovering an unexpected traffic order and safety situation. The positive_visible text clearly answers this by stating they must promptly report to the nearest police authority or road management agency.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ quan, tổ chức, cá nhân",
+            "quote": "Cơ quan, tổ chức, cá nhân khi phát hiện tình huống quy định tại khoản 1\nĐiều này kịp thời báo cho cơ quan Công an nơi gần nhất hoặc cơ quan quản lý đường bộ;"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-104-07518038500a3888.json",
+      "raw_sha256": "2c0c999aeb2530145d8f1a316baea065ae924949b4522a0a4e16a45f662283ab",
+      "prompt_sha256": "630285c04b3125641261c76cc0b3db319e320651898ed34cf39e724a23cc1d0e",
+      "batch_ids": [
+        "s500_0138",
+        "s500_0172"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0172",
+      "packet_sha256": "b9e81fc0c14edb57c311fb80ce13530c2d936175ecc0706bf165e3df088da935",
+      "verdict": {
+        "id": "s500_0172",
+        "answerable": false,
+        "complete": false,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": false,
+        "conditions_correct": false,
+        "no_external_context": true,
+        "reason": "The visible passage enumerates duties in a clause (khoản 2) but does not establish that the named authority is 'Cục Đăng kiểm Việt Nam' (the name comes from external context/heading not present in positive_visible). Therefore, subject_scope_supported is false.",
+        "negatives": [],
+        "subject_scope_supported": false,
+        "subject_evidence": [],
+        "facts_concrete": [
+          false
+        ],
+        "complete_enumeration": false
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": false,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-104-07518038500a3888.json",
+      "raw_sha256": "2c0c999aeb2530145d8f1a316baea065ae924949b4522a0a4e16a45f662283ab",
+      "prompt_sha256": "630285c04b3125641261c76cc0b3db319e320651898ed34cf39e724a23cc1d0e",
+      "batch_ids": [
+        "s500_0138",
+        "s500_0172"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0223",
+      "packet_sha256": "2833949debc391a2c2754806bd3c981ee6f47e402af72391bcea19459d550515",
+      "verdict": {
+        "id": "s500_0223",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks about the subjects or means through which road traffic command activities are carried out, which is fully answered by the positive_visible text and supported by the exact quote.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Chỉ huy giao thông đường bộ",
+            "quote": "người có thẩm quyền chỉ huy giao thông; trung tâm chỉ huy giao thông; thiết bị thông minh hỗ trợ chỉ huy, điều khiển giao thông đường bộ."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-105-b26bbc5c2f7e0039.json",
+      "raw_sha256": "3a656cc91764ec9246a8344cdfa1d505089cd30adaf83d79a6ceeacd80965057",
+      "prompt_sha256": "65aaf18cc9c779cbe2bd791cb76ff15dab11a122b93e191f11fb1e871fddf4ed",
+      "batch_ids": [
+        "s500_0223",
+        "s500_0232"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0232",
+      "packet_sha256": "dddb33785d981bdd8281771288d1dcc85f993367cc69dc16821d58b00d104ce7",
+      "verdict": {
+        "id": "s500_0232",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which regulations the registry unit must use for service provision invoices, and the positive_visible text directly provides the specific decrees and circulars with an exact quote.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Đơn vị đăng kiểm",
+            "quote": "Đơn vị đăng kiểm sử dụng hóa đơn cung ứng dịch vụ theo quy định tại Nghị định số 123/2020/NĐ-CP ngày 19/10/2020 của Chính phủ quy định về hóa đơn, chứng từ; Thông tư số 78/2021/TT-BTC ngày 17/9/2021 của Bộ trưởng Bộ Tài chính hướng dẫn thực hiện một số điều của Luật Quản lý thuế ngày 13/6/2019, Nghị định số 123/2020/NĐ-CP ngày 19/10/2020 của Chính phủ quy định về hóa đơn, chứng từ."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-105-b26bbc5c2f7e0039.json",
+      "raw_sha256": "3a656cc91764ec9246a8344cdfa1d505089cd30adaf83d79a6ceeacd80965057",
+      "prompt_sha256": "65aaf18cc9c779cbe2bd791cb76ff15dab11a122b93e191f11fb1e871fddf4ed",
+      "batch_ids": [
+        "s500_0223",
+        "s500_0232"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0257",
+      "packet_sha256": "b3fbf62e337ceaa8177f82367fb84070ca3454df691bee581ac7d90c820881b9",
+      "verdict": {
+        "id": "s500_0257",
+        "answerable": false,
+        "complete": false,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": false,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The visible passage lists functions within a paragraph without explicitly establishing 'Cục Đăng kiểm Việt Nam' as the named actor/authority within positive_visible itself, failing the mandatory failure control for named authorities.",
+        "subject_scope_supported": false,
+        "subject_evidence": [],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": false,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-106-a4a878bbf4f7f3bd.json",
+      "raw_sha256": "cc5f4fe0a1bef4d6d83769845bc0660209b012ac7f07655902cf90430884d82f",
+      "prompt_sha256": "83977b705913650a57857c0880154aca304d7ec69eb05212cbdcb4616a02b6ef",
+      "batch_ids": [
+        "s500_0257",
+        "s500_0267"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0267",
+      "packet_sha256": "60f0136c640f5cb1530a24c0096db08a7672d75a69a4a132bebd996d6bdf0f78",
+      "verdict": {
+        "id": "s500_0267",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the minimum area for a fixed motorcycle emission inspection facility per measuring device, which is fully answered by the fact and exact quote.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ sở kiểm định khí thải cố định",
+            "quote": "1. Đối đối cơ sở kiểm định khí thải cố định\nKhu vực kiểm định khí thải xe mô tô, xe gắn máy có diện tích tối thiểu là 15 m² tương ứng với 01 phương tiện đo khí thải."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": false,
+        "positive_pass": false,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-106-a4a878bbf4f7f3bd.json",
+      "raw_sha256": "cc5f4fe0a1bef4d6d83769845bc0660209b012ac7f07655902cf90430884d82f",
+      "prompt_sha256": "83977b705913650a57857c0880154aca304d7ec69eb05212cbdcb4616a02b6ef",
+      "batch_ids": [
+        "s500_0257",
+        "s500_0267"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0277",
+      "packet_sha256": "090e5535f8b8aef9c0e2bd6f78208dbe2f3936b74fc3e1e437ec1a25299b7ec3",
+      "verdict": {
+        "id": "s500_0277",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the types of inspection certificates. The positive_visible text explicitly lists all 3 types of certificates. The facts and quote match the source accurately.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "giấy chứng nhận kiểm định",
+            "quote": "giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe cơ giới; giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng; giấy chứng nhận kiểm định khí thải xe mô tô, xe gắn máy."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-107-6f455c765f5da02e.json",
+      "raw_sha256": "48a3c3058af07460c44320539ba6569a71f2ff0cb948b6d7f39001739c5109ee",
+      "prompt_sha256": "18c75d88394e497119a77fe8b190ae44e6b546d65f35fae07d689e78b34ee183",
+      "batch_ids": [
+        "s500_0277",
+        "s500_0278"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0278",
+      "packet_sha256": "6b6546411a3381ea78410cbd0b0062aa31c0d12e5f41907399912c4543ee4676",
+      "verdict": {
+        "id": "s500_0278",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks which agency presides over integrating traffic safety legal knowledge into preschool and general education curriculums. The positive_visible text explicitly names Bộ Giáo dục và Đào tạo and Bộ Lao động, Thương binh và Xã hội.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Bộ Giáo dục và Đào tạo, Bộ Lao động, Thương binh và Xã hội",
+            "quote": "Bộ Giáo dục và Đào tạo, Bộ Lao động, Thương binh và Xã hội, trong phạm vi nhiệm vụ, quyền hạn của mình, chủ trì, phối hợp với Bộ Công an và Bộ, cơ quan ngang Bộ có liên quan xây dựng, tích hợp, lồng ghép kiến thức pháp luật về trật tự,\n\nan toàn giao thông đường bộ vào chương trình giảng dạy trong cơ sở giáo dục mầm non, cơ sở giáo dục phổ thông, cơ sở giáo dục nghề nghiệp phù hợp với từng cấp học, ngành học."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-107-6f455c765f5da02e.json",
+      "raw_sha256": "48a3c3058af07460c44320539ba6569a71f2ff0cb948b6d7f39001739c5109ee",
+      "prompt_sha256": "18c75d88394e497119a77fe8b190ae44e6b546d65f35fae07d689e78b34ee183",
+      "batch_ids": [
+        "s500_0277",
+        "s500_0278"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0282",
+      "packet_sha256": "32335eec1b71cda8b100cbfa51cde37b7e514dc650edcf74742e57481ed2d553",
+      "verdict": {
+        "id": "s500_0282",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ sở đăng kiểm",
+            "quote": "Nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy cho Sở Giao thông vận tải trong trường hợp bị thu hồi giấy chứng nhận."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asks which agency a motor vehicle inspection facility must return its certificate of eligibility to when revoked. The positive_visible text explicitly states they must return it to the Department of Transport ('Sở Giao thông vận tải') in case of revocation. The subject and conditions are fully supported by the text.",
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-108-35104b3717b20d16.json",
+      "raw_sha256": "5769c38feac55952d49a94a3e4901769e52ace1958844cb784b6d58873c783cb",
+      "prompt_sha256": "18bbf29588ec75aa37bd3081d5067745ccf9a5b980236ae26326a07ae8ead696",
+      "batch_ids": [
+        "s500_0282",
+        "s500_0283"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0283",
+      "packet_sha256": "20e9bf23838eb5fa42fc451aa9ad2e753de0cffe2955f7741c99e8e36d2980f8",
+      "verdict": {
+        "id": "s500_0283",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ quan, tổ chức, cá nhân",
+            "quote": "trường hợp tình huống đột xuất có thể gây mất an toàn cho người, phương tiện tham gia giao thông đường bộ phải thực hiện biện pháp cảnh báo an toàn ngay cho người tham gia giao thông đường bộ biết."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asks what measures must be taken when an unexpected situation that may cause safety hazards to road users and vehicles is discovered. The positive_visible text explicitly states that safety warning measures must be immediately implemented to let road users know. Subject, condition, and action are fully supported.",
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-108-35104b3717b20d16.json",
+      "raw_sha256": "5769c38feac55952d49a94a3e4901769e52ace1958844cb784b6d58873c783cb",
+      "prompt_sha256": "18bbf29588ec75aa37bd3081d5067745ccf9a5b980236ae26326a07ae8ead696",
+      "batch_ids": [
+        "s500_0282",
+        "s500_0283"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0297",
+      "packet_sha256": "cae5b31e55e03b70a4ece6ce05479b759f1c67e5703c344dca1de7cd93256be3",
+      "verdict": {
+        "id": "s500_0297",
+        "answerable": false,
+        "complete": false,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": false,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The visible passage states the action of checking and assessing conditions, but does not establish that 'Sở Giao thông vận tải' is the authority performing this action within the text. Subject scope is not supported.",
+        "subject_scope_supported": false,
+        "subject_evidence": [],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": false,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-109-9b174a68c6c00ea7.json",
+      "raw_sha256": "747466a53a46afbd9496c3c286825348e1b54e25f48d08552a2792c59a5a95c0",
+      "prompt_sha256": "daf2ea999f605d9d74b61b82cba6afe63c6920acbb93c5207dd7bae22d4074b7",
+      "batch_ids": [
+        "s500_0297",
+        "s500_0312"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0312",
+      "packet_sha256": "fc30878021ae64be370a95fdce948fb8495961659d3725f8696764c4a939819c",
+      "verdict": {
+        "id": "s500_0312",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query is fully answered by the positive_visible text, which specifies the exact deadline (hết ngày 30 tháng 6 năm 2025) for using the manufactured inspection certificate and stamp blanks.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Các phôi giấy chứng nhận kiểm định và tem kiểm định",
+            "quote": "Các phôi giấy chứng nhận kiểm định và tem kiểm định theo mẫu tại Thông tư số 16/2021/TT-BGTVT ngày 12 tháng 8 năm 2021 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm định an toàn kỹ thuật và bảo vệ môi trường phương tiện giao thông cơ giới đường bộ, Thông tư số 16/2014/TT-BGTVT ngày 13 tháng 5 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về điều kiện đối với xe chở hàng bốn bánh có gắn động cơ và người điều khiển tham gia giao thông đường bộ, Thông tư số 86/2014/TT-BGTVT ngày 31 tháng 12 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về điều kiện đối với xe chở người bốn bánh có gắn động cơ và người điều khiển tham gia giao thông trong phạm vi hạn chế, Thông tư số 89/2015/TT-BGTVT ngày 31 tháng 12 năm 2015 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng đã sản xuất thì được tiếp tục sử dụng đến hết ngày 30 tháng 6 năm 2025."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-109-9b174a68c6c00ea7.json",
+      "raw_sha256": "747466a53a46afbd9496c3c286825348e1b54e25f48d08552a2792c59a5a95c0",
+      "prompt_sha256": "daf2ea999f605d9d74b61b82cba6afe63c6920acbb93c5207dd7bae22d4074b7",
+      "batch_ids": [
+        "s500_0297",
+        "s500_0312"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0322",
+      "packet_sha256": "8316c58bd0198504ac895d66743cb420e4024e713e503fa30818d2fa0603f1fb",
+      "verdict": {
+        "id": "s500_0322",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the deadline for registration units to review and send a report on vehicles past their service life. The positive_visible text clearly states 'Trước ngày 15 tháng 01 hằng năm', matching the fact.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ sở đăng kiểm",
+            "quote": "Trước ngày 15 tháng 01 hằng năm, rà soát và gửi báo cáo (bản giấy hoặc dữ liệu điện tử) danh sách xe hết niên hạn sử dụng của năm liền kề trước đó theo mẫu quy định tại Phụ lục XI kèm theo Nghị định này"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-110-b7870fc0d774c798.json",
+      "raw_sha256": "0a60e5535d4b08550437f64956ed81e2e9b8781e381180c63c104dc598d1ff0f",
+      "prompt_sha256": "4fc526a5922ab64a10b28d2430973c6e244238388bdde5188fafbb2941957cb4",
+      "batch_ids": [
+        "s500_0322",
+        "s500_0342"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0342",
+      "packet_sha256": "cf031f4729c4ec04a5ac550007795aaa7b2c9af625bc9fc1c5628cb96307dbbb",
+      "verdict": {
+        "id": "s500_0342",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what the Department of Transport bases its inspection and evaluation of motor vehicle registration facility operating conditions on, and what certification result it uses if available. Both facts are fully supported by the positive_visible text with accurate quotes.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Sở Giao thông vận tải",
+            "quote": "3. Thực hiện kiểm tra, đánh giá các điều kiện hoạt động đối với cơ sở đăng kiểm:"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": false,
+        "positive_pass": false,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-110-b7870fc0d774c798.json",
+      "raw_sha256": "0a60e5535d4b08550437f64956ed81e2e9b8781e381180c63c104dc598d1ff0f",
+      "prompt_sha256": "4fc526a5922ab64a10b28d2430973c6e244238388bdde5188fafbb2941957cb4",
+      "batch_ids": [
+        "s500_0322",
+        "s500_0342"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0372",
+      "packet_sha256": "3d7d7138acf708fe493ee32c5b7873d26d1cdf8d51fbfea2410b0592ac8185b0",
+      "verdict": {
+        "id": "s500_0372",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ sở đăng kiểm",
+            "quote": "cắt góc giấy chứng nhận kiểm định đối với trường hợp phương tiện có kết quả kiểm định không đạt do: khiếm khuyết, hư hỏng quan trọng (MaD); khiếm khuyết, hư hỏng nguy hiểm (DD)."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query is fully and accurately answered by the positive visible passage, establishing both the subject and the precise conditions (MaD and DD defects) for cutting the corner of the inspection certificate.",
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-111-41001ec3a63febdb.json",
+      "raw_sha256": "10acb9b2e01955a2d91c9db89f6bf91d29ccd63d0f3e87799a9b8b42aed07ce6",
+      "prompt_sha256": "c2ddd6f4fe4e15ca4a37defdc37b0e1b0a2036b7d54d8673497473eadf10adb1",
+      "batch_ids": [
+        "s500_0372",
+        "s500_0399"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0399",
+      "packet_sha256": "779e69917e0e0f6f6d4b28a0e95a020fdbbf6c524d507436eb2324530a038b52",
+      "verdict": {
+        "id": "s500_0399",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "phôi giấy chứng nhận kiểm định và tem kiểm định",
+            "quote": "Các phôi giấy chứng nhận kiểm định và tem kiểm định theo mẫu tại Thông tư số 16/2021/TT-BGTVT ngày 12 tháng 8 năm 2021 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm định an toàn kỹ thuật và bảo vệ môi trường phương tiện giao thông cơ giới đường bộ, Thông tư số 16/2014/TT-BGTVT ngày 13 tháng 5 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về điều kiện đối với xe chở hàng bốn bánh có gắn động cơ và người điều khiển tham gia giao thông đường bộ, Thông tư số 86/2014/TT-BGTVT ngày 31 tháng 12 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về điều kiện đối với xe chở người bốn bánh có gắn động cơ và người điều khiển tham gia giao thông trong phạm vi hạn chế, Thông tư số 89/2015/TT-BGTVT ngày 31 tháng 12 năm 2015 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng đã sản xuất thì được tiếp tục sử dụng đến hết ngày 30 tháng 6 năm 2025."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query is fully answerable using the positive visible text, providing the exact expiration date for the continued use of the specified inspection blanks and stamps.",
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-111-41001ec3a63febdb.json",
+      "raw_sha256": "10acb9b2e01955a2d91c9db89f6bf91d29ccd63d0f3e87799a9b8b42aed07ce6",
+      "prompt_sha256": "c2ddd6f4fe4e15ca4a37defdc37b0e1b0a2036b7d54d8673497473eadf10adb1",
+      "batch_ids": [
+        "s500_0372",
+        "s500_0399"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0407",
+      "packet_sha256": "6014388671b05bd27e7b6597acbb0f372cbb2db553cc0633ac0330a18262a811",
+      "verdict": {
+        "id": "s500_0407",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks about the recipients of the report of vehicles past their service life before January 15 annually. The positive_visible text explicitly lists 'Cục Đăng kiểm Việt Nam, Sở Giao thông vận tải và Phòng Cảnh sát giao thông địa phương', fully matching the facts and query conditions.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ sở đăng kiểm",
+            "quote": "Trước ngày 15 tháng 01 hằng năm, rà soát và gửi báo cáo (bản giấy hoặc dữ liệu điện tử) danh sách xe hết niên hạn sử dụng của năm liền kề trước đó theo mẫu quy định tại Phụ lục XI kèm theo Nghị định này đến Cục Đăng kiểm Việt Nam, Sở Giao thông vận tải và Phòng Cảnh sát giao thông địa phương"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-112-803841999078c3b9.json",
+      "raw_sha256": "427835e99a7e623ffc27eb04020c47ba694d40eecbdb3e4097bc6f7a905ec014",
+      "prompt_sha256": "ea814269808176a3deae33d99fcd43c3b98e2baf2df11e1c3e4ef4e84b30f908",
+      "batch_ids": [
+        "s500_0407",
+        "s500_0423"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0423",
+      "packet_sha256": "8661d6dcbe88c58fec01bb91a294935a64e1d8cb723434b5980f9dec833b2b40",
+      "verdict": {
+        "id": "s500_0423",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks about the responsibilities of the Sở Giao thông vận tải when inspecting and evaluating operating conditions of motorcycle and moped emission testing facilities. The positive_visible passage explicitly establishes this authority and details the inspection duties.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Sở Giao thông vận tải",
+            "quote": "3. Thực hiện kiểm tra, đánh giá các điều kiện hoạt động đối với cơ sở đăng kiểm:\n\nb) Đối với cơ sở kiểm định khí thải xe mô tô, xe gắn máy: kiểm tra, đánh giá các điều kiện theo quy định tại Nghị định này và Quy chuẩn kỹ thuật quốc gia về cơ sở đăng kiểm; sử dụng kết quả kiểm định, hiệu chuẩn phương tiện đo khí thải theo quy định của pháp luật về đo lường."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": false,
+        "positive_pass": false,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-112-803841999078c3b9.json",
+      "raw_sha256": "427835e99a7e623ffc27eb04020c47ba694d40eecbdb3e4097bc6f7a905ec014",
+      "prompt_sha256": "ea814269808176a3deae33d99fcd43c3b98e2baf2df11e1c3e4ef4e84b30f908",
+      "batch_ids": [
+        "s500_0407",
+        "s500_0423"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0425",
+      "packet_sha256": "056616ad4000eb13db61afb5f584a6f30bc6990841940e49fd2e1eeb8d9610ea",
+      "verdict": {
+        "id": "s500_0425",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks whether road inspection has the authority to inspect and handle violations regarding technical safety and environmental protection inspections for vehicles of the Vietnam People's Army performing defense missions. The positive_visible text explicitly excludes 'hoạt động kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe của lực lượng Quân đội nhân dân, Công an nhân dân làm nhiệm vụ quốc phòng, an ninh'. Thus, the answer is fully supported.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Thanh tra đường bộ",
+            "quote": "Thanh tra, kiểm tra, xử lý vi phạm pháp luật về hoạt động đào tạo, sát hạch, cấp giấy phép lái xe cơ giới đường bộ, hoạt động kiểm định an toàn kỹ thuật và\nbảo vệ môi trường đối với xe cơ giới"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-113-da3352314f0469e8.json",
+      "raw_sha256": "3670a971d96b4568c7d181be5d41ea06431d9ad0f4e963c4ff4e5bbbc0f14d52",
+      "prompt_sha256": "4f967050edc64df8eab25f664c30a10852810aaf4a3dd1eb0afa8dd080f9ecb3",
+      "batch_ids": [
+        "s500_0425",
+        "s500_0436"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0436",
+      "packet_sha256": "b7cb88f7f20dd4521f9f8013f860b0f1dd2c3596c9e29c86ccef26f501779e23",
+      "verdict": {
+        "id": "s500_0436",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks what certification result the Department of Transport uses when inspecting and evaluating operating conditions of a motor vehicle registration facility if a Conformity Assessment Body is present. The positive_visible text explicitly provides: 'khi có Tổ chức đánh giá sự phù hợp theo quy định tại khoản 10 Điều 22 của Nghị định này thì sử dụng kết quả chứng nhận của Tổ chức này'.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Sở Giao thông vận tải",
+            "quote": "3. Thực hiện kiểm tra, đánh giá các điều kiện hoạt động đối với cơ sở đăng kiểm:\n\na) Đối với cơ sở đăng kiểm xe cơ giới: kiểm tra, đánh giá điều kiện quy định tại Nghị định này; Quy chuẩn kỹ thuật quốc gia về cơ sở đăng kiểm, khi có Tổ chức đánh giá sự phù hợp theo quy định tại khoản 10 Điều 22 của Nghị định này thì sử dụng kết quả chứng nhận của Tổ chức này;"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": false,
+        "positive_pass": false,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-113-da3352314f0469e8.json",
+      "raw_sha256": "3670a971d96b4568c7d181be5d41ea06431d9ad0f4e963c4ff4e5bbbc0f14d52",
+      "prompt_sha256": "4f967050edc64df8eab25f664c30a10852810aaf4a3dd1eb0afa8dd080f9ecb3",
+      "batch_ids": [
+        "s500_0425",
+        "s500_0436"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0460",
+      "packet_sha256": "0a4860918dc181e8c00c16359c7227928f607039d8ef58002931b25c9f9f182d",
+      "verdict": {
+        "id": "s500_0460",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks about the signal required when transporting goods exceeding the front and back of motorcycles, motorbikes, or rudimentary vehicles during the day. The positive visible passage explicitly and completely supports this requirement.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "xe mô tô, xe gắn máy, xe thô sơ",
+            "quote": "1. Việc sử dụng xe mô tô, xe gắn máy, xe thô sơ để vận chuyển hành khách, hàng hóa phải thực hiện các quy định sau đây:"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-114-a92880b263438f4f.json",
+      "raw_sha256": "e1e437941a4e984847e2736b3c1dbb8ef3195d4083c54e01647fc6c734b5d442",
+      "prompt_sha256": "2822527e7d3f696846cbf29d52313a1d8f866cdb0bd2acc30001c8e45856737c",
+      "batch_ids": [
+        "s500_0460",
+        "s500_0480"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "s500_0480",
+      "packet_sha256": "e6965aad9eaf93f8697752a50b6eff3b5a3546043faa6aab82881631627ab557",
+      "verdict": {
+        "id": "s500_0480",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the basic principles of international cooperation on road traffic order and safety. The positive visible passage lists these principles fully and accurately.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Hợp tác quốc tế về trật tự, an toàn giao thông đường bộ",
+            "quote": "1. Thực hiện hợp tác quốc tế về trật tự, an toàn giao thông đường bộ trên cơ sở tuân thủ pháp luật Việt Nam và điều ước quốc tế có liên quan mà nước Cộng hòa\n\nxã hội chủ nghĩa Việt Nam là thành viên; tôn trọng các nguyên tắc cơ bản của pháp luật quốc tế; bảo đảm độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Tổ quốc; bảo vệ lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-114-a92880b263438f4f.json",
+      "raw_sha256": "e1e437941a4e984847e2736b3c1dbb8ef3195d4083c54e01647fc6c734b5d442",
+      "prompt_sha256": "2822527e7d3f696846cbf29d52313a1d8f866cdb0bd2acc30001c8e45856737c",
+      "batch_ids": [
+        "s500_0460",
+        "s500_0480"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "wave-b-08",
+      "packet_sha256": "c985c6df209e29d5f3c483951f609e9d08762d98a12391a7066cbbcf9330b959",
+      "verdict": {
+        "id": "wave-b-08",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks where the auction organization selection notice must be published. The positive_visible text explicitly lists 'Cổng Đấu giá tài sản quốc gia và Cổng thông tin điện tử Bộ Công an', which fully and concretely supports the fact and answers the query.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Thông báo về việc lựa chọn tổ chức hành nghề đấu giá tài sản",
+            "quote": "Thông báo về việc lựa chọn tổ chức hành nghề đấu giá tài sản trên Cổng\nĐấu giá tài sản quốc gia và Cổng thông tin điện tử Bộ Công an;"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-115-ac146462f94bde41.json",
+      "raw_sha256": "6e51357c5dfb0788e376f7369608b2ff23f868e01b9bf099983618fbd52e87b7",
+      "prompt_sha256": "aaa7579bfb54e32fa6185725d4fb69208cb579d121321ffbc2dbc2e6c8a75202",
+      "batch_ids": [
+        "wave-b-08",
+        "wave-b-09"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    },
+    {
+      "id": "wave-b-09",
+      "packet_sha256": "81391a95b5d7f656fbef9f1f15577a011fe69854a584eee6aedf401b9bb1a18d",
+      "verdict": {
+        "id": "wave-b-09",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks about the scope of Decree 176 and the funding sources applied after budget submission. Both parts of the query are fully answered by the positive_visible text and supported by the facts with exact quotes.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Nghị định này",
+            "quote": "Nghị định này quy định về lập dự toán, quản lý, sử dụng, quyết toán kinh phí; nội dung chi, mức chi cho hoạt động bảo đảm trật tự, an toàn giao thông đối với kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước."
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      "decision": {
+        "schema_valid": true,
+        "positive_pass": true,
+        "protocol": "question-pool-semantic-subject-atomic-v2",
+        "independent_semantic_certification": false
+      },
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\exact-quote-recovery-v2\\raw\\api-115-ac146462f94bde41.json",
+      "raw_sha256": "6e51357c5dfb0788e376f7369608b2ff23f868e01b9bf099983618fbd52e87b7",
+      "prompt_sha256": "aaa7579bfb54e32fa6185725d4fb69208cb579d121321ffbc2dbc2e6c8a75202",
+      "batch_ids": [
+        "wave-b-08",
+        "wave-b-09"
+      ],
+      "reviewer": "9router/ag/gemini-3-flash"
+    }
+  ],
+  "semantic_stage_complete": false,
+  "wave_locked": true
+}

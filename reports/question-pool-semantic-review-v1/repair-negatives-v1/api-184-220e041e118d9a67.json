@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4099,
+    "completion_tokens": 403,
+    "total_tokens": 4502
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0373::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage deals with providing information regarding highway maintenance and traffic incidents, which is unrelated to the definition and forms of traffic control."
+      },
+      {
+        "id": "s500_0373::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses inspection fees for motor vehicles outside working hours, which is completely unrelated to traffic control activities."
+      },
+      {
+        "id": "s500_0387::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage details the responsibilities of drivers involved in traffic accidents, which does not contain any information about the Department of Transport publishing lists of registrars."
+      },
+      {
+        "id": "s500_0387::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage is about driving training centers storing examination monitoring data and results, which is unrelated to the publication of registrar lists by the Department of Transport."
+      }
+    ]
+  },
+  "seconds": 2.92
+}

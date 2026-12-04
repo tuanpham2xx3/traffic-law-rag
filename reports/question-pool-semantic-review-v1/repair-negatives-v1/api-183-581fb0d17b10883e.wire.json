@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-Ow_kataJEpaB694Pu_m-sAg",
+  "object": "chat.completion",
+  "created": 1793331004,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0323::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses inspection and licensing of motor vehicles for military and police, which is completely unrelated to the mobilization of civil persons and equipment by traffic police.\"\n    },\n    {\n      \"id\": \"s500_0323::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate covers road transport support services (bus stations, parking lots, cargo agents, etc.), which has nothing to do with mobilizing people or vehicles in urgent situations.\"\n    },\n    {\n      \"id\": \"s500_0358::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate specifies rules on cargo dimensions on motor vehicles, entirely unrelated to international cooperation on road traffic safety.\"\n    },\n    {\n      \"id\": \"s500_0358::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate pertains to fees for inspection services outside working hours or on holidays, which is unrelated to the basis for international cooperation on road traffic safety.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4564,
+    "completion_tokens": 407,
+    "total_tokens": 4971
+  }
+}

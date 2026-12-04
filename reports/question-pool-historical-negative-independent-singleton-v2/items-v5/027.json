@@ -1,0 +1,62 @@
+{
+  "id": "s500_0253::historical-rejudge::0",
+  "packet_sha256": "efeb602962debe92d7e6c8e8201b1aed81d334b54573b3447b316a2a51846007",
+  "fact_revision_sha256": "e85ac731501673b510beaf279832c9ff251e251c35ccc13642feef7d18a38b78",
+  "reviewer": "9router/ag/claude-sonnet-4-6",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v5\\raw\\api-449-d4cdca4369b6f6f4.request.json": "a2beb93aeec25a38c836ccf9281556d4f74b2a614ff5bd1b2cb1353a99602d52",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v5\\raw\\api-449-d4cdca4369b6f6f4.json": "8034696e64c072a99db0b2109f4c6c940d74cd7e8dd702d89328824a80c6138f",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v5\\raw\\api-449-d4cdca4369b6f6f4.wire.json": "1990535185bbffde9a7d07b13fcd06733bceb4f03c0869e02ff8aa395406c269"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 2911,
+    "completion_tokens": 224,
+    "total_tokens": 3135
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0253::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage only discusses general principles of international cooperation on road traffic safety (compliance with Vietnamese law, international treaties, sovereignty, etc.). It does not mention Bộ Công an, nor any agency's responsibility to lead negotiations or signing of international treaties on road traffic order and safety. The required fact about Bộ Công an's role is entirely absent from the candidate passage.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage contains no mention of Bộ Công an, no mention of leading (chủ trì) negotiations, and no mention of signing international treaties or agreements on road traffic order and safety. The passage only states general principles of international cooperation."
+          }
+        ]
+      }
+    ]
+  },
+  "verdict": {
+    "id": "s500_0253::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "The candidate passage only discusses general principles of international cooperation on road traffic safety (compliance with Vietnamese law, international treaties, sovereignty, etc.). It does not mention Bộ Công an, nor any agency's responsibility to lead negotiations or signing of international treaties on road traffic order and safety. The required fact about Bộ Công an's role is entirely absent from the candidate passage.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "The candidate passage contains no mention of Bộ Công an, no mention of leading (chủ trì) negotiations, and no mention of signing international treaties or agreements on road traffic order and safety. The passage only states general principles of international cooperation."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  },
+  "actual_model": "claude-sonnet-4-6"
+}

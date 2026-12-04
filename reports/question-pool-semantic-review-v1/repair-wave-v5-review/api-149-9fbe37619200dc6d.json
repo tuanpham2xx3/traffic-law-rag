@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3662,
+    "completion_tokens": 551,
+    "total_tokens": 4213
+  },
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0478",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks whether traffic police (CSGT) can temporarily suspend traffic on a route when necessary and ensuring traffic safety is not guaranteed, upon receiving info of infrastructure damage or safety risks. The positive_visible text explicitly confirms this authority for the traffic police under point b. Subject evidence is established.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "cơ quan Cảnh sát giao thông",
+            "quote": "cơ quan Cảnh sát giao thông có trách nhiệm sau đây"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      {
+        "id": "s500_0494",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks how a person causing an accident must stop, warn, protect the scene, assist, and report according to point a. The positive_visible text provides the exact obligations: stop immediately, warn of danger, keep the scene intact, assist victims, and report to the nearest police authority, medical establishment, or People's Committee.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan đến vụ tai nạn giao thông đường bộ",
+            "quote": "1. Người điều khiển phương tiện tham gia giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan đến vụ tai nạn giao thông đường bộ có trách nhiệm sau đây"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      }
+    ]
+  },
+  "seconds": 3.28
+}

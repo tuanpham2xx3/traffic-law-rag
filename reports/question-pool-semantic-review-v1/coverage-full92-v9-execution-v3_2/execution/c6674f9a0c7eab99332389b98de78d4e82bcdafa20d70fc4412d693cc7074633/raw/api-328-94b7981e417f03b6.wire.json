@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-lk7kauTcBaWl0-kPiIjXwQ4",
+  "object": "chat.completion",
+  "created": 1793347249,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_26d306e9b45a4965\",\n  \"source_hash\": \"dfe56bc22c56a86a218c2a36490cd0a51ce8f4a233ee1acccc2acca2385aeefc\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Trong thời hạn 30 ngày kể từ ngày có văn bản điện tử Thông báo kết quả trúng đấu giá, người trúng đấu giá phải nộp toàn bộ số tiền trúng đấu giá sau khi đã trừ số tiền đặt trước vào tài khoản chuyên thu của Bộ Công an mở tại ngân hàng, chi nhánh ngân hàng nước ngoài; tiền trúng đấu giá không bao gồm lệ phí đăng ký xe.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"normative\",\n      \"subject\": \"người trúng đấu giá\",\n      \"vehicle\": \"xe cơ giới\",\n      \"action\": \"nộp toàn bộ số tiền trúng đấu giá sau khi đã trừ số tiền đặt trước vào tài khoản chuyên thu của Bộ Công an mở tại ngân hàng, chi nhánh ngân hàng nước ngoài\",\n      \"conditions\": [\n        \"kể từ ngày có văn bản điện tử Thông báo kết quả trúng đấu giá\"\n      ],\n      \"thresholds\": [\n        \"thời hạn 30 ngày\"\n      ],\n      \"exceptions\": [\n        \"trừ số tiền đặt trước\",\n        \"tiền trúng đấu giá không bao gồm lệ phí đăng ký xe\"\n      ],\n      \"topic\": \"nộp tiền trúng đấu giá biển số xe\"\n    }\n  ],\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định nghĩa vụ, thời hạn và tài khoản nộp tiền trúng đấu giá biển số xe của người trúng đấu giá.\"\n    }\n  ],\n  \"unresolved_scope\": [],\n  \"completeness_notes\": \"Trích xuất đầy đủ nghĩa vụ nộp tiền trúng đấu giá theo Điều 19 từ nguồn b1.\"\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5645,
+    "completion_tokens": 524,
+    "total_tokens": 6169,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2626
+    }
+  }
+}

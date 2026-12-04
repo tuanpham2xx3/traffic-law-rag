@@ -1,0 +1,157 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7612,
+    "completion_tokens": 1969,
+    "total_tokens": 9581,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4033
+    }
+  },
+  "response": {
+    "id": "job_836abd14b6a42486",
+    "source_hash": "5e5666064255cc28569f56b44d44259cebeef1e7cebea8d6907ae2bb84411210",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định về thẩm quyền và điều kiện người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường huy động người, phương tiện, thiết bị dân sự trong trường hợp cấp bách."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định về trách nhiệm hoàn trả phương tiện, thiết bị dân sự và quyền được hưởng chế độ, bồi thường thiệt hại cùng trách nhiệm bồi thường của đơn vị có người huy động."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định về nghĩa vụ chấp hành của cơ quan, tổ chức, cá nhân được huy động và thẩm quyền đề nghị tổ chức, cá nhân nước ngoài hỗ trợ trong trường hợp cấp bách."
+      }
+    ],
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Khi thực hiện nhiệm vụ tuần tra, kiểm soát, chỉ huy, điều khiển giao thông đường bộ, giải quyết tai nạn giao thông đường bộ, trong trường hợp cấp bách để bảo vệ an ninh quốc gia, bảo đảm trật tự, an toàn xã hội hoặc để ngăn chặn hậu quả thiệt hại cho xã hội đang xảy ra hoặc có nguy cơ xảy ra, người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường được huy động người, phương tiện, thiết bị dân sự và người đang sử dụng, điều khiển phương tiện, thiết bị đó.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường",
+        "vehicle": "phương tiện dân sự",
+        "action": "huy động người, phương tiện, thiết bị dân sự và người đang sử dụng, điều khiển phương tiện, thiết bị đó",
+        "conditions": [
+          "khi thực hiện nhiệm vụ tuần tra, kiểm soát, chỉ huy, điều khiển giao thông đường bộ, giải quyết tai nạn giao thông đường bộ",
+          "trong trường hợp cấp bách để bảo vệ an ninh quốc gia, bảo đảm trật tự, an toàn xã hội hoặc để ngăn chặn hậu quả thiệt hại cho xã hội đang xảy ra hoặc có nguy cơ xảy ra"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "quyen_huy_dong_nguoi_phuong_tien_thiet_bi_dan_su"
+      },
+      {
+        "id": "p2",
+        "fact": "Người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường huy động người, phương tiện, thiết bị dân sự có trách nhiệm hoàn trả ngay sau khi trường hợp cấp bách chấm dứt.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường huy động người, phương tiện, thiết bị dân sự",
+        "vehicle": "phương tiện dân sự",
+        "action": "hoàn trả người, phương tiện, thiết bị dân sự",
+        "conditions": [
+          "sau khi trường hợp cấp bách chấm dứt"
+        ],
+        "thresholds": [
+          "ngay sau khi trường hợp cấp bách chấm dứt"
+        ],
+        "exceptions": [],
+        "topic": "trach_nhiem_hoan_tra_phuong_tien_thiet_bi_huy_dong"
+      },
+      {
+        "id": "p3",
+        "fact": "Người, phương tiện, thiết bị dân sự được huy động làm nhiệm vụ nếu bị thiệt hại thì được hưởng chế độ, chính sách, đền bù theo quy định của pháp luật.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "người, phương tiện, thiết bị dân sự được huy động làm nhiệm vụ",
+        "vehicle": "phương tiện dân sự",
+        "action": "được hưởng chế độ, chính sách, đền bù theo quy định của pháp luật",
+        "conditions": [
+          "bị thiệt hại khi được huy động làm nhiệm vụ"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "che_do_chinh_sach_den_bu_thiet_hai"
+      },
+      {
+        "id": "p4",
+        "fact": "Đơn vị có người huy động có trách nhiệm giải quyết việc đền bù theo quy định của pháp luật trong trường hợp người, phương tiện, thiết bị dân sự được huy động làm nhiệm vụ bị thiệt hại.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "đơn vị có người huy động",
+        "vehicle": "phương tiện dân sự",
+        "action": "giải quyết việc đền bù theo quy định của pháp luật",
+        "conditions": [
+          "người, phương tiện, thiết bị dân sự được huy động làm nhiệm vụ bị thiệt hại"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "trach_nhiem_giai_quyet_den_bu_thiet_hai"
+      },
+      {
+        "id": "p5",
+        "fact": "Cơ quan, tổ chức, cá nhân được huy động có trách nhiệm chấp hành quyết định, yêu cầu của Cảnh sát giao thông theo quy định tại khoản 1 Điều 68 Luật Trật tự, an toàn giao thông đường bộ.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "cơ quan, tổ chức, cá nhân được huy động",
+        "vehicle": null,
+        "action": "chấp hành quyết định, yêu cầu của Cảnh sát giao thông",
+        "conditions": [
+          "theo quy định tại khoản 1 Điều 68 Luật Trật tự, an toàn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "nghia_vu_chap_hanh_quyet_dinh_huy_dong"
+      },
+      {
+        "id": "p6",
+        "fact": "Trong trường hợp cấp bách theo quy định tại khoản 1 Điều 68 Luật Trật tự, an toàn giao thông đường bộ, người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường đề nghị tổ chức, cá nhân nước ngoài hỗ trợ, giúp đỡ để thực hiện nhiệm vụ theo quy định của pháp luật Việt Nam và điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường",
+        "vehicle": null,
+        "action": "đề nghị tổ chức, cá nhân nước ngoài hỗ trợ, giúp đỡ để thực hiện nhiệm vụ",
+        "conditions": [
+          "trong trường hợp cấp bách theo quy định tại khoản 1 Điều 68 Luật Trật tự, an toàn giao thông đường bộ",
+          "theo quy định của pháp luật Việt Nam và điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "de_nghi_to_chuc_ca_nhan_nuoc_ngoai_ho_tro"
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Trích xuất đầy đủ các mệnh đề độc lập từ các khoản 1, 2, 3 Điều 68; không bỏ sót điều kiện hay thẩm quyền."
+  },
+  "seconds": 46.03,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

@@ -1,0 +1,22 @@
+{
+  "revision": "coverage-model-identity-audit-v1",
+  "root_semantic_gate": "PASS_CONTROL_PILOT_SEMANTICS",
+  "provider_identity_receipts_pass": 3,
+  "provider_identity_receipts_total": 3,
+  "all_actual_wire_aliases_approved": true,
+  "packet_lineage_matches": 3,
+  "prompt_lineage_matches": 0,
+  "reusable_control_count": 0,
+  "fresh_controls_required": 3,
+  "runner_adapter_ready": false,
+  "blockers": [
+    "execution_v2 hardcodes ag/claude-sonnet-4-6 for bulk",
+    "verify_attempt allowlist excludes ag/gemini-3.8-flash-high",
+    "verify_attempt does not inspect .wire.json actual response alias",
+    "run still points at old v3 root gate; Gemini38 normalizer root gate not integrated"
+  ],
+  "test_command": "py -X utf8 -m pytest tests/test_question_pool_historical_negative_deficit_v2.py -q",
+  "test_result": "6 passed in 3.62s",
+  "next_gate": "Root review adapter adaptation and exact preflight, then authorize fresh 3 controls; no bulk before fresh controls PASS",
+  "bulk_or_training_permitted": false
+}

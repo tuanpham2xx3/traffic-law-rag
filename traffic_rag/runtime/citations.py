@@ -12,7 +12,7 @@ from typing import Any, Iterable
 from traffic_rag.corpus_release import CorpusReleaseError, validate_release
 
 
-_SAFE_CITATION_ID_RE = re.compile(r"^[A-Za-z0-9_.:=-]+$")
+_SAFE_CITATION_ID_RE = re.compile(r"^[A-Za-z0-9_.:=()\-]+$")
 _LOCAL_PATH_RE = re.compile(
     r"(?:^|[\s\"'])"
     r"(?:[A-Za-z]:\\|\\\\[^\\\s]+\\|/(?:home|root|mnt)/|data/laws/)",
@@ -228,7 +228,14 @@ _PDF_KEYS = {
     "ND-241-2026": "amendments/ND-241-2026.pdf",
     "TT-105-2026-BCA": "amendments/TT-105-2026-BCA.pdf",
     "TT-13-2025-BCA": "amendments/TT-13-2025-BCA__phan1.pdf",
+    "TT-13-2025-BCA-P1": "amendments/TT-13-2025-BCA__phan1.pdf",
+    "TT-13-2025-BCA-P2": "amendments/TT-13-2025-BCA__phan2.pdf",
     "TT-51-2025-BCA": "amendments/TT-51-2025-BCA.pdf",
+    "08-VBHN-BTC-2023": "fees/08-VBHN-BTC-2023.pdf",
+    "TT-11-2024-BGTVT": "fees/TT-11-2024-BGTVT.pdf",
+    "TT-238-2016-TT-BTC": "fees/TT-238-2016-TT-BTC.pdf",
+    "TT-40-2025-BXD": "fees/TT-40-2025-BXD.pdf",
+    "TT-55-2022-TT-BTC": "fees/TT-55-2022-TT-BTC.pdf",
 }
 
 

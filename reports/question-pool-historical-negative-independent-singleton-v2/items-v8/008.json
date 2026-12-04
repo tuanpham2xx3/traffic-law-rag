@@ -1,0 +1,74 @@
+{
+  "id": "authoring-v3-12::historical-rejudge::0",
+  "packet_sha256": "e2d073e067c9c8989f8c2bc56e6b00e04a9c2bf6a9bc83d26772e87d573ab5d2",
+  "fact_revision_sha256": "d9741e1a4f96462c67cfd7ca1f8acb743bfae44f7a38988a7f67f469f576c6a2",
+  "reviewer": "9router/ag/claude-sonnet-4-6",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-426-16970b703344fce2.request.json": "1816d9023c478a9d3a7c6f21a61f15543aa835c144331c12c462232896195bf6",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-426-16970b703344fce2.json": "f28a57a123897819c4c137ea66f3562df9347d1e3e26eb9c1db838753cddcd26",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-426-16970b703344fce2.wire.json": "255fe5ad0791c6ebb922c79d9592a72f5e163e7ee6e902f015fd833569cbe0b3"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 2938,
+    "completion_tokens": 305,
+    "total_tokens": 3243
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "authoring-v3-12::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage discusses compensation rates for overtime work by local officials involved in traffic safety enforcement. It contains no information about auction organizations, responsibility for collecting/managing/using proceeds from license plate auction dossier sales, or any provisions of the Law on Asset Auction (khoản 3 Điều 66 or điểm d khoản 2 Điều 78). Neither required fact is supported in any way by this passage.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The passage makes no mention of tổ chức hành nghề đấu giá tài sản or any responsibility for collecting, managing, or using proceeds from auction dossier sales."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "The passage contains no reference to khoản 3 Điều 66 or điểm d khoản 2 Điều 78 of the Law on Asset Auction 2016 (amended 2024), nor any related legal provisions."
+          }
+        ]
+      }
+    ]
+  },
+  "verdict": {
+    "id": "authoring-v3-12::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "The candidate passage discusses compensation rates for overtime work by local officials involved in traffic safety enforcement. It contains no information about auction organizations, responsibility for collecting/managing/using proceeds from license plate auction dossier sales, or any provisions of the Law on Asset Auction (khoản 3 Điều 66 or điểm d khoản 2 Điều 78). Neither required fact is supported in any way by this passage.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "The passage makes no mention of tổ chức hành nghề đấu giá tài sản or any responsibility for collecting, managing, or using proceeds from auction dossier sales."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "The passage contains no reference to khoản 3 Điều 66 or điểm d khoản 2 Điều 78 of the Law on Asset Auction 2016 (amended 2024), nor any related legal provisions."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  },
+  "actual_model": "claude-sonnet-4-6"
+}

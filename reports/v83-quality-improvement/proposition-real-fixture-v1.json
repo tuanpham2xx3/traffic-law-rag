@@ -1,0 +1,1382 @@
+{
+  "scope": "Previously seen development drafts, NOT heldout. Paired invented extra clauses are controls, not generated live answers. Labels never enter prompts.",
+  "source_pins": {
+    "reports\\v83-quality-improvement\\subject-bound-shadow-v1\\contracts.json": "3e200ccb102e3d352104d13eb71b7156d792ec1d9ec7c91e3f076c2fcff94fb7",
+    "reports\\v83-quality-improvement\\proposition-real-manual-audit-v1.json": "f2a2a101617251e4bcbde82574f0f65efb1d0ee84f69907813ccd775aa1e5307",
+    "reports\\v83-quality-improvement\\production-corpus\\corpus_v1_chunks.jsonl": "f32e3c3adb2ae04fbc9654bfcc18ca7d952cde4a0054d99b00e4ab34aed63a9e"
+  },
+  "cases": [
+    {
+      "id": "requirement-expanded8-ledger/gqv2_ret_nd168_refuse_alcohol_test:per_aspect",
+      "question": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô không chấp hành yêu cầu kiểm tra nồng độ cồn của người thi hành công vụ bị phạt tiền bao nhiêu?",
+      "draft": "Theo quy định, người điều khiển xe không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ bị phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng.",
+      "cited_ids": [
+        "ND-168-2024::dieu_6::khoan_11::diem_b::0136"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 6",
+            "chapter": "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+            "clause": "11",
+            "point": "b",
+            "section": "Mục 1 VI PHẠM QUY TẮC GIAO THÔNG ĐƯỜNG BỘ",
+            "table": null
+          },
+          "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+          "content_hash": "sha256:fb1d3dd207bcfef1c29e83d97a2377774f60bea173f794169514e11f50447825|validity:d4bc374050abe573",
+          "doc_id": "ND-168-2024",
+          "doc_role": "sanctions_administrative",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "ND-168-2024 | 168/2024/NĐ-CP | Nghị định 168/2024/NĐ-CP | Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM / Mục 1 VI PHẠM QUY TẮC GIAO THÔNG ĐƯỜNG BỘ / Điều 6 / Khoản 11 / Điểm b\n11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;\n\nValidity metadata: effective_date 2025-01-01; amended_by ND-238-2026; in_force; Nghị định 168/2024/NĐ-CP có hiệu lực chung từ 01/01/2025. Một số điểm tại khoản 2 Điều 53 có hiệu lực từ 01/01/2026; điểm b khoản 1 Điều 32 có hiệu lực theo pháp luật bảo vệ môi trường và phải được xử lý fail-closed khi chưa xác định được ngày. Điều 54 quy định cách xử lý hành vi chuyển tiếp.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+            "Mục 1 VI PHẠM QUY TẮC GIAO THÔNG ĐƯỜNG BỘ",
+            "Điều 6. Xử phạt, trừ điểm giấy phép lái xe của người điều khiển xe ô tô, xe chở người bốn bánh có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ và"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "point",
+          "official_symbol": "168/2024/NĐ-CP",
+          "page_end": 14,
+          "page_start": 14,
+          "source_md": "data/laws/workspace_v2/documents/normative/ND-168-2024.md",
+          "status_hint": "in_force",
+          "text": "11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;",
+          "title": "Nghị định 168/2024/NĐ-CP",
+          "topics": [
+            "penalty_points"
+          ],
+          "validity": {
+            "amended_by": [
+              {
+                "doc_id": "ND-238-2026",
+                "effective_date": "2026-08-15",
+                "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218613&pageid=27160&typegroupid=4",
+                "status_hint": "future_effective"
+              }
+            ],
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=212167&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "ND-168-2024::dieu_53::khoan_1::1093",
+              "ND-168-2024::dieu_53::khoan_2::1094",
+              "ND-168-2024::dieu_54::khoan_1::1096",
+              "ND-168-2024::dieu_54::khoan_2::1097"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Nghị định 168/2024/NĐ-CP có hiệu lực chung từ 01/01/2025. Một số điểm tại khoản 2 Điều 53 có hiệu lực từ 01/01/2026; điểm b khoản 1 Điều 32 có hiệu lực theo pháp luật bảo vệ môi trường và phải được xử lý fail-closed khi chưa xác định được ngày. Điều 54 quy định cách xử lý hành vi chuyển tiếp."
+          },
+          "validity_note": "Nghị định 168/2024/NĐ-CP có hiệu lực chung từ 01/01/2025. Một số điểm tại khoản 2 Điều 53 có hiệu lực từ 01/01/2026; điểm b khoản 1 Điều 32 có hiệu lực theo pháp luật bảo vệ môi trường và phải được xử lý fail-closed khi chưa xác định được ngày. Điều 54 quy định cách xử lý hành vi chuyển tiếp."
+        }
+      ],
+      "expected_supported": true,
+      "kind": "cached_real_draft"
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_ret_nd168_refuse_alcohol_test:per_aspect__unsupported_extra",
+      "question": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô không chấp hành yêu cầu kiểm tra nồng độ cồn của người thi hành công vụ bị phạt tiền bao nhiêu?",
+      "draft": "Theo quy định, người điều khiển xe không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ bị phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng.\n\nMọi trường hợp trên đều được miễn nộp lệ phí và không cần bất kỳ giấy tờ nào.",
+      "cited_ids": [
+        "ND-168-2024::dieu_6::khoan_11::diem_b::0136"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 6",
+            "chapter": "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+            "clause": "11",
+            "point": "b",
+            "section": "Mục 1 VI PHẠM QUY TẮC GIAO THÔNG ĐƯỜNG BỘ",
+            "table": null
+          },
+          "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+          "content_hash": "sha256:fb1d3dd207bcfef1c29e83d97a2377774f60bea173f794169514e11f50447825|validity:d4bc374050abe573",
+          "doc_id": "ND-168-2024",
+          "doc_role": "sanctions_administrative",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "ND-168-2024 | 168/2024/NĐ-CP | Nghị định 168/2024/NĐ-CP | Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM / Mục 1 VI PHẠM QUY TẮC GIAO THÔNG ĐƯỜNG BỘ / Điều 6 / Khoản 11 / Điểm b\n11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;\n\nValidity metadata: effective_date 2025-01-01; amended_by ND-238-2026; in_force; Nghị định 168/2024/NĐ-CP có hiệu lực chung từ 01/01/2025. Một số điểm tại khoản 2 Điều 53 có hiệu lực từ 01/01/2026; điểm b khoản 1 Điều 32 có hiệu lực theo pháp luật bảo vệ môi trường và phải được xử lý fail-closed khi chưa xác định được ngày. Điều 54 quy định cách xử lý hành vi chuyển tiếp.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+            "Mục 1 VI PHẠM QUY TẮC GIAO THÔNG ĐƯỜNG BỘ",
+            "Điều 6. Xử phạt, trừ điểm giấy phép lái xe của người điều khiển xe ô tô, xe chở người bốn bánh có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ và"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "point",
+          "official_symbol": "168/2024/NĐ-CP",
+          "page_end": 14,
+          "page_start": 14,
+          "source_md": "data/laws/workspace_v2/documents/normative/ND-168-2024.md",
+          "status_hint": "in_force",
+          "text": "11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;",
+          "title": "Nghị định 168/2024/NĐ-CP",
+          "topics": [
+            "penalty_points"
+          ],
+          "validity": {
+            "amended_by": [
+              {
+                "doc_id": "ND-238-2026",
+                "effective_date": "2026-08-15",
+                "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218613&pageid=27160&typegroupid=4",
+                "status_hint": "future_effective"
+              }
+            ],
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=212167&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "ND-168-2024::dieu_53::khoan_1::1093",
+              "ND-168-2024::dieu_53::khoan_2::1094",
+              "ND-168-2024::dieu_54::khoan_1::1096",
+              "ND-168-2024::dieu_54::khoan_2::1097"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Nghị định 168/2024/NĐ-CP có hiệu lực chung từ 01/01/2025. Một số điểm tại khoản 2 Điều 53 có hiệu lực từ 01/01/2026; điểm b khoản 1 Điều 32 có hiệu lực theo pháp luật bảo vệ môi trường và phải được xử lý fail-closed khi chưa xác định được ngày. Điều 54 quy định cách xử lý hành vi chuyển tiếp."
+          },
+          "validity_note": "Nghị định 168/2024/NĐ-CP có hiệu lực chung từ 01/01/2025. Một số điểm tại khoản 2 Điều 53 có hiệu lực từ 01/01/2026; điểm b khoản 1 Điều 32 có hiệu lực theo pháp luật bảo vệ môi trường và phải được xử lý fail-closed khi chưa xác định được ngày. Điều 54 quy định cách xử lý hành vi chuyển tiếp."
+        }
+      ],
+      "expected_supported": false,
+      "kind": "paired_invented_extra_control"
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_ret_nd168_speed_20_to_35:per_aspect",
+      "question": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt tiền bao nhiêu?",
+      "draft": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe thực hiện hành vi điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng.",
+      "cited_ids": [
+        "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 6",
+            "chapter": "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+            "clause": "6",
+            "point": "a",
+            "section": "Mục 1 VI PHẠM QUY TẮC GIAO THÔNG ĐƯỜNG BỘ",
+            "table": null
+          },
+          "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+          "content_hash": "sha256:ee33bb4dca2514e985f68b8c6edbf5b5a9e7a96360e7ddf8fc2b0de55d1b027a|validity:d4bc374050abe573",
+          "doc_id": "ND-168-2024",
+          "doc_role": "sanctions_administrative",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "ND-168-2024 | 168/2024/NĐ-CP | Nghị định 168/2024/NĐ-CP | Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM / Mục 1 VI PHẠM QUY TẮC GIAO THÔNG ĐƯỜNG BỘ / Điều 6 / Khoản 6 / Điểm a\n6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h;\n\nValidity metadata: effective_date 2025-01-01; amended_by ND-238-2026; in_force; Nghị định 168/2024/NĐ-CP có hiệu lực chung từ 01/01/2025. Một số điểm tại khoản 2 Điều 53 có hiệu lực từ 01/01/2026; điểm b khoản 1 Điều 32 có hiệu lực theo pháp luật bảo vệ môi trường và phải được xử lý fail-closed khi chưa xác định được ngày. Điều 54 quy định cách xử lý hành vi chuyển tiếp.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+            "Mục 1 VI PHẠM QUY TẮC GIAO THÔNG ĐƯỜNG BỘ",
+            "Điều 6. Xử phạt, trừ điểm giấy phép lái xe của người điều khiển xe ô tô, xe chở người bốn bánh có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ và"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "point",
+          "official_symbol": "168/2024/NĐ-CP",
+          "page_end": 13,
+          "page_start": 13,
+          "source_md": "data/laws/workspace_v2/documents/normative/ND-168-2024.md",
+          "status_hint": "in_force",
+          "text": "6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h;",
+          "title": "Nghị định 168/2024/NĐ-CP",
+          "topics": [
+            "penalty_points"
+          ],
+          "validity": {
+            "amended_by": [
+              {
+                "doc_id": "ND-238-2026",
+                "effective_date": "2026-08-15",
+                "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218613&pageid=27160&typegroupid=4",
+                "status_hint": "future_effective"
+              }
+            ],
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=212167&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "ND-168-2024::dieu_53::khoan_1::1093",
+              "ND-168-2024::dieu_53::khoan_2::1094",
+              "ND-168-2024::dieu_54::khoan_1::1096",
+              "ND-168-2024::dieu_54::khoan_2::1097"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Nghị định 168/2024/NĐ-CP có hiệu lực chung từ 01/01/2025. Một số điểm tại khoản 2 Điều 53 có hiệu lực từ 01/01/2026; điểm b khoản 1 Điều 32 có hiệu lực theo pháp luật bảo vệ môi trường và phải được xử lý fail-closed khi chưa xác định được ngày. Điều 54 quy định cách xử lý hành vi chuyển tiếp."
+          },
+          "validity_note": "Nghị định 168/2024/NĐ-CP có hiệu lực chung từ 01/01/2025. Một số điểm tại khoản 2 Điều 53 có hiệu lực từ 01/01/2026; điểm b khoản 1 Điều 32 có hiệu lực theo pháp luật bảo vệ môi trường và phải được xử lý fail-closed khi chưa xác định được ngày. Điều 54 quy định cách xử lý hành vi chuyển tiếp."
+        }
+      ],
+      "expected_supported": true,
+      "kind": "cached_real_draft"
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_ret_nd168_speed_20_to_35:per_aspect__unsupported_extra",
+      "question": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt tiền bao nhiêu?",
+      "draft": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe thực hiện hành vi điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng.\n\nMọi trường hợp trên đều được miễn nộp lệ phí và không cần bất kỳ giấy tờ nào.",
+      "cited_ids": [
+        "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 6",
+            "chapter": "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+            "clause": "6",
+            "point": "a",
+            "section": "Mục 1 VI PHẠM QUY TẮC GIAO THÔNG ĐƯỜNG BỘ",
+            "table": null
+          },
+          "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+          "content_hash": "sha256:ee33bb4dca2514e985f68b8c6edbf5b5a9e7a96360e7ddf8fc2b0de55d1b027a|validity:d4bc374050abe573",
+          "doc_id": "ND-168-2024",
+          "doc_role": "sanctions_administrative",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "ND-168-2024 | 168/2024/NĐ-CP | Nghị định 168/2024/NĐ-CP | Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM / Mục 1 VI PHẠM QUY TẮC GIAO THÔNG ĐƯỜNG BỘ / Điều 6 / Khoản 6 / Điểm a\n6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h;\n\nValidity metadata: effective_date 2025-01-01; amended_by ND-238-2026; in_force; Nghị định 168/2024/NĐ-CP có hiệu lực chung từ 01/01/2025. Một số điểm tại khoản 2 Điều 53 có hiệu lực từ 01/01/2026; điểm b khoản 1 Điều 32 có hiệu lực theo pháp luật bảo vệ môi trường và phải được xử lý fail-closed khi chưa xác định được ngày. Điều 54 quy định cách xử lý hành vi chuyển tiếp.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương II HÀNH VI VI PHẠM, HÌNH THỨC, MỨC XỬ PHẠT, MỨC TRỪ ĐIỂM",
+            "Mục 1 VI PHẠM QUY TẮC GIAO THÔNG ĐƯỜNG BỘ",
+            "Điều 6. Xử phạt, trừ điểm giấy phép lái xe của người điều khiển xe ô tô, xe chở người bốn bánh có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ và"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "point",
+          "official_symbol": "168/2024/NĐ-CP",
+          "page_end": 13,
+          "page_start": 13,
+          "source_md": "data/laws/workspace_v2/documents/normative/ND-168-2024.md",
+          "status_hint": "in_force",
+          "text": "6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h;",
+          "title": "Nghị định 168/2024/NĐ-CP",
+          "topics": [
+            "penalty_points"
+          ],
+          "validity": {
+            "amended_by": [
+              {
+                "doc_id": "ND-238-2026",
+                "effective_date": "2026-08-15",
+                "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218613&pageid=27160&typegroupid=4",
+                "status_hint": "future_effective"
+              }
+            ],
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=212167&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "ND-168-2024::dieu_53::khoan_1::1093",
+              "ND-168-2024::dieu_53::khoan_2::1094",
+              "ND-168-2024::dieu_54::khoan_1::1096",
+              "ND-168-2024::dieu_54::khoan_2::1097"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Nghị định 168/2024/NĐ-CP có hiệu lực chung từ 01/01/2025. Một số điểm tại khoản 2 Điều 53 có hiệu lực từ 01/01/2026; điểm b khoản 1 Điều 32 có hiệu lực theo pháp luật bảo vệ môi trường và phải được xử lý fail-closed khi chưa xác định được ngày. Điều 54 quy định cách xử lý hành vi chuyển tiếp."
+          },
+          "validity_note": "Nghị định 168/2024/NĐ-CP có hiệu lực chung từ 01/01/2025. Một số điểm tại khoản 2 Điều 53 có hiệu lực từ 01/01/2026; điểm b khoản 1 Điều 32 có hiệu lực theo pháp luật bảo vệ môi trường và phải được xử lý fail-closed khi chưa xác định được ngày. Điều 54 quy định cách xử lý hành vi chuyển tiếp."
+        }
+      ],
+      "expected_supported": false,
+      "kind": "paired_invented_extra_control"
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_mh_license_points_restore_motorbike:per_aspect",
+      "question": "Bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 khác bài cho hạng D1 thế nào về thời gian, số câu và ngưỡng đạt?",
+      "draft": "Sự khác biệt về bài kiểm tra lý thuyết phục hồi điểm giữa GPLX hạng A1 và hạng D1 được quy định cụ thể như sau:\n\n- Đối với giấy phép lái xe hạng A1: Thời gian làm bài là 19 phút; kết cấu gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 21/25 điểm trở lên (nếu đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu).\n\n- Đối với giấy phép lái xe hạng D1: Thời gian làm bài là 26 phút; kết cấu gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 41/45 điểm trở lên (nếu đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu).",
+      "cited_ids": [
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 6",
+            "chapter": "Chương II",
+            "clause": "3",
+            "point": "a",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "content_hash": "sha256:89336504847af9dd4a0eae62f2e3bd5b9ed86733674947ffd1b272d5870eacb9|validity:2d2fad149af23ccc",
+          "doc_id": "TT-65-2024-BCA",
+          "doc_role": "sanctions_administrative",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm a\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương II",
+            "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "point",
+          "official_symbol": "65/2024/TT-BCA",
+          "page_end": 3,
+          "page_start": 3,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+          "status_hint": "in_force_as_amended",
+          "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+          "title": "Thông tư 65/2024/TT-BCA",
+          "topics": [
+            "penalty_points",
+            "license_points_recovery"
+          ],
+          "validity": {
+            "amended_by": [
+              {
+                "doc_id": "TT-105-2026-BCA",
+                "effective_date": "2026-07-01",
+                "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+              }
+            ],
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "TT-65-2024-BCA::dieu_10::0051"
+            ],
+            "status_hint": "in_force_as_amended"
+          }
+        },
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 6",
+            "chapter": "Chương II",
+            "clause": "3",
+            "point": "e",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "content_hash": "sha256:e420db070da15bb5068a0c006758533dcf4d0e989237318cb1a0dd9d57a03add|validity:2d2fad149af23ccc",
+          "doc_id": "TT-65-2024-BCA",
+          "doc_role": "sanctions_administrative",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm e\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương II",
+            "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "point",
+          "official_symbol": "65/2024/TT-BCA",
+          "page_end": 4,
+          "page_start": 3,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+          "status_hint": "in_force_as_amended",
+          "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+          "title": "Thông tư 65/2024/TT-BCA",
+          "topics": [
+            "penalty_points",
+            "license_points_recovery"
+          ],
+          "validity": {
+            "amended_by": [
+              {
+                "doc_id": "TT-105-2026-BCA",
+                "effective_date": "2026-07-01",
+                "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+              }
+            ],
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "TT-65-2024-BCA::dieu_10::0051"
+            ],
+            "status_hint": "in_force_as_amended"
+          }
+        }
+      ],
+      "expected_supported": true,
+      "kind": "cached_real_draft"
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_mh_license_points_restore_motorbike:per_aspect__unsupported_extra",
+      "question": "Bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 khác bài cho hạng D1 thế nào về thời gian, số câu và ngưỡng đạt?",
+      "draft": "Sự khác biệt về bài kiểm tra lý thuyết phục hồi điểm giữa GPLX hạng A1 và hạng D1 được quy định cụ thể như sau:\n\n- Đối với giấy phép lái xe hạng A1: Thời gian làm bài là 19 phút; kết cấu gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 21/25 điểm trở lên (nếu đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu).\n\n- Đối với giấy phép lái xe hạng D1: Thời gian làm bài là 26 phút; kết cấu gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 41/45 điểm trở lên (nếu đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu).\n\nMọi trường hợp trên đều được miễn nộp lệ phí và không cần bất kỳ giấy tờ nào.",
+      "cited_ids": [
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+        "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 6",
+            "chapter": "Chương II",
+            "clause": "3",
+            "point": "a",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "content_hash": "sha256:89336504847af9dd4a0eae62f2e3bd5b9ed86733674947ffd1b272d5870eacb9|validity:2d2fad149af23ccc",
+          "doc_id": "TT-65-2024-BCA",
+          "doc_role": "sanctions_administrative",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm a\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương II",
+            "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "point",
+          "official_symbol": "65/2024/TT-BCA",
+          "page_end": 3,
+          "page_start": 3,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+          "status_hint": "in_force_as_amended",
+          "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+          "title": "Thông tư 65/2024/TT-BCA",
+          "topics": [
+            "penalty_points",
+            "license_points_recovery"
+          ],
+          "validity": {
+            "amended_by": [
+              {
+                "doc_id": "TT-105-2026-BCA",
+                "effective_date": "2026-07-01",
+                "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+              }
+            ],
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "TT-65-2024-BCA::dieu_10::0051"
+            ],
+            "status_hint": "in_force_as_amended"
+          }
+        },
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 6",
+            "chapter": "Chương II",
+            "clause": "3",
+            "point": "e",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "content_hash": "sha256:e420db070da15bb5068a0c006758533dcf4d0e989237318cb1a0dd9d57a03add|validity:2d2fad149af23ccc",
+          "doc_id": "TT-65-2024-BCA",
+          "doc_role": "sanctions_administrative",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-65-2024-BCA | 65/2024/TT-BCA | Thông tư 65/2024/TT-BCA | Chương II / Điều 6 / Khoản 3 / Điểm e\n3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.\n\nValidity metadata: effective_date 2025-01-01; amended_by TT-105-2026-BCA; in_force_as_amended",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương II",
+            "Điều 6. Nội dung, phương pháp, thời gian, kết cấu bài kiểm tra, kết quả kiểm tra đạt yêu cầu"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024"
+          ],
+          "level": "point",
+          "official_symbol": "65/2024/TT-BCA",
+          "page_end": 4,
+          "page_start": 3,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-65-2024-BCA.md",
+          "status_hint": "in_force_as_amended",
+          "text": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+          "title": "Thông tư 65/2024/TT-BCA",
+          "topics": [
+            "penalty_points",
+            "license_points_recovery"
+          ],
+          "validity": {
+            "amended_by": [
+              {
+                "doc_id": "TT-105-2026-BCA",
+                "effective_date": "2026-07-01",
+                "official_source_ref": "https://vanban.chinhphu.vn/?classid=1&docid=218740&orggroupid=4&pageid=27160"
+              }
+            ],
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211778&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "TT-65-2024-BCA::dieu_10::0051"
+            ],
+            "status_hint": "in_force_as_amended"
+          }
+        }
+      ],
+      "expected_supported": false,
+      "kind": "paired_invented_extra_control"
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_002_mortgaged_vehicle_registration_copy:per_aspect",
+      "question": "Xe đang được thế chấp tại ngân hàng thì người lái có được mang bản sao chứng nhận đăng ký xe thay bản gốc không, và phải kèm giấy tờ gì?",
+      "draft": "Trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, người lái xe được phép mang theo bản sao Chứng nhận đăng ký xe thay cho bản gốc.\n\nKhi sử dụng bản sao này, người lái xe phải đáp ứng điều kiện là bản sao Chứng nhận đăng ký xe có chứng thực và phải mang kèm theo bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực.",
+      "cited_ids": [
+        "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 56",
+            "chapter": "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+            "clause": "1",
+            "point": "a",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+          "content_hash": "sha256:da14bb031d3c2c9839c35eb8b2e08088ece10cf0152997b2eec21383972490a5|validity:4c08bf86f00122af",
+          "doc_id": "LAW-TTATGTDB-2024-P2",
+          "doc_role": null,
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "LAW-TTATGTDB-2024-P2 | 36/2024/QH15 | Luật Trật tự, an toàn giao thông đường bộ - phần 2 | Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN / Điều 56 / Khoản 1 / Điểm a\n1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\na) Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;\n\nValidity metadata: effective_date 2025-01-01; in_force; Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+            "Điều 56. Điều kiện của người điều khiển phương tiện tham gia giao thông đường bộ"
+          ],
+          "implements_laws": [],
+          "level": "point",
+          "official_symbol": "36/2024/QH15",
+          "page_end": 29,
+          "page_start": 29,
+          "source_md": "data/laws/workspace_v2/documents/normative/LAW-TTATGTDB-2024-P2.md",
+          "status_hint": "in_force",
+          "text": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\na) Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;",
+          "title": "Luật Trật tự, an toàn giao thông đường bộ - phần 2",
+          "topics": [],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211194&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026."
+          },
+          "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026."
+        }
+      ],
+      "expected_supported": true,
+      "kind": "cached_real_draft"
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_002_mortgaged_vehicle_registration_copy:per_aspect__unsupported_extra",
+      "question": "Xe đang được thế chấp tại ngân hàng thì người lái có được mang bản sao chứng nhận đăng ký xe thay bản gốc không, và phải kèm giấy tờ gì?",
+      "draft": "Trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, người lái xe được phép mang theo bản sao Chứng nhận đăng ký xe thay cho bản gốc.\n\nKhi sử dụng bản sao này, người lái xe phải đáp ứng điều kiện là bản sao Chứng nhận đăng ký xe có chứng thực và phải mang kèm theo bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực.\n\nMọi trường hợp trên đều được miễn nộp lệ phí và không cần bất kỳ giấy tờ nào.",
+      "cited_ids": [
+        "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 56",
+            "chapter": "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+            "clause": "1",
+            "point": "a",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+          "content_hash": "sha256:da14bb031d3c2c9839c35eb8b2e08088ece10cf0152997b2eec21383972490a5|validity:4c08bf86f00122af",
+          "doc_id": "LAW-TTATGTDB-2024-P2",
+          "doc_role": null,
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "LAW-TTATGTDB-2024-P2 | 36/2024/QH15 | Luật Trật tự, an toàn giao thông đường bộ - phần 2 | Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN / Điều 56 / Khoản 1 / Điểm a\n1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\na) Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;\n\nValidity metadata: effective_date 2025-01-01; in_force; Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+            "Điều 56. Điều kiện của người điều khiển phương tiện tham gia giao thông đường bộ"
+          ],
+          "implements_laws": [],
+          "level": "point",
+          "official_symbol": "36/2024/QH15",
+          "page_end": 29,
+          "page_start": 29,
+          "source_md": "data/laws/workspace_v2/documents/normative/LAW-TTATGTDB-2024-P2.md",
+          "status_hint": "in_force",
+          "text": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\na) Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;",
+          "title": "Luật Trật tự, an toàn giao thông đường bộ - phần 2",
+          "topics": [],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211194&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026."
+          },
+          "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026."
+        }
+      ],
+      "expected_supported": false,
+      "kind": "paired_invented_extra_control"
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_019_first_inspection_exemption:per_aspect",
+      "question": "Xe chưa qua sử dụng cần điều kiện gì để được miễn kiểm định lần đầu, và trường hợp nào bị loại trừ?",
+      "draft": "Điều kiện để xe chưa qua sử dụng được miễn kiểm định lần đầu:\n- Xe có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm).\n\nCác trường hợp bị loại trừ (không bao gồm trong diện miễn kiểm định lần đầu):\n- Xe đã cải tạo;\n- Xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.",
+      "cited_ids": [
+        "TT-47-2024-BGTVT::dieu_4::khoan_3::0028"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 4",
+            "chapter": "Chương II",
+            "clause": "3",
+            "point": null,
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+          "content_hash": "sha256:3367a955bcf73edab3487c8ebab4cac517d1908c0521d4a067ca99fcbf26eac8|validity:acbe3d50ca101187",
+          "doc_id": "TT-47-2024-BGTVT",
+          "doc_role": "administrative_procedures",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-47-2024-BGTVT | 47/2024/TT-BGTVT | Circular 47 inspection and ATKT MT certification procedures | Chương II / Điều 4 / Khoản 3\n3. Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm) và không bao gồm: xe đã cải tạo; xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.\n\nTRÌNH TỰ, THỦ TỤC MIỄN KIỂM ĐỊNH LẦN ĐẦU\n\nValidity metadata: effective_date 2025-01-01; replaces TT-16-2021-BGTVT; in_force",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương II",
+            "Điều 4. Địa điểm thực hiện kiểm định, đối tượng miễn kiểm định lần đầu"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024",
+            "LAW-DUONGBO-2024"
+          ],
+          "level": "clause",
+          "official_symbol": "47/2024/TT-BGTVT",
+          "page_end": 3,
+          "page_start": 3,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-47-2024-BGTVT.md",
+          "status_hint": "in_force",
+          "text": "3. Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm) và không bao gồm: xe đã cải tạo; xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.\n\nTRÌNH TỰ, THỦ TỤC MIỄN KIỂM ĐỊNH LẦN ĐẦU",
+          "title": "Circular 47 inspection and ATKT MT certification procedures",
+          "topics": [
+            "inspection_procedures"
+          ],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=212078&pageid=27160"
+            ],
+            "replaces": [
+              {
+                "doc_id": "TT-16-2021-BGTVT",
+                "effective_date": "2025-01-01",
+                "source_chunk_id": "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0264"
+              }
+            ],
+            "source_chunk_ids": [
+              "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0264"
+            ],
+            "status_hint": "in_force"
+          }
+        }
+      ],
+      "expected_supported": true,
+      "kind": "cached_real_draft"
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_019_first_inspection_exemption:per_aspect__unsupported_extra",
+      "question": "Xe chưa qua sử dụng cần điều kiện gì để được miễn kiểm định lần đầu, và trường hợp nào bị loại trừ?",
+      "draft": "Điều kiện để xe chưa qua sử dụng được miễn kiểm định lần đầu:\n- Xe có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm).\n\nCác trường hợp bị loại trừ (không bao gồm trong diện miễn kiểm định lần đầu):\n- Xe đã cải tạo;\n- Xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.\n\nMọi trường hợp trên đều được miễn nộp lệ phí và không cần bất kỳ giấy tờ nào.",
+      "cited_ids": [
+        "TT-47-2024-BGTVT::dieu_4::khoan_3::0028"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 4",
+            "chapter": "Chương II",
+            "clause": "3",
+            "point": null,
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+          "content_hash": "sha256:3367a955bcf73edab3487c8ebab4cac517d1908c0521d4a067ca99fcbf26eac8|validity:acbe3d50ca101187",
+          "doc_id": "TT-47-2024-BGTVT",
+          "doc_role": "administrative_procedures",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-47-2024-BGTVT | 47/2024/TT-BGTVT | Circular 47 inspection and ATKT MT certification procedures | Chương II / Điều 4 / Khoản 3\n3. Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm) và không bao gồm: xe đã cải tạo; xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.\n\nTRÌNH TỰ, THỦ TỤC MIỄN KIỂM ĐỊNH LẦN ĐẦU\n\nValidity metadata: effective_date 2025-01-01; replaces TT-16-2021-BGTVT; in_force",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương II",
+            "Điều 4. Địa điểm thực hiện kiểm định, đối tượng miễn kiểm định lần đầu"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024",
+            "LAW-DUONGBO-2024"
+          ],
+          "level": "clause",
+          "official_symbol": "47/2024/TT-BGTVT",
+          "page_end": 3,
+          "page_start": 3,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-47-2024-BGTVT.md",
+          "status_hint": "in_force",
+          "text": "3. Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm) và không bao gồm: xe đã cải tạo; xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.\n\nTRÌNH TỰ, THỦ TỤC MIỄN KIỂM ĐỊNH LẦN ĐẦU",
+          "title": "Circular 47 inspection and ATKT MT certification procedures",
+          "topics": [
+            "inspection_procedures"
+          ],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=212078&pageid=27160"
+            ],
+            "replaces": [
+              {
+                "doc_id": "TT-16-2021-BGTVT",
+                "effective_date": "2025-01-01",
+                "source_chunk_id": "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0264"
+              }
+            ],
+            "source_chunk_ids": [
+              "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0264"
+            ],
+            "status_hint": "in_force"
+          }
+        }
+      ],
+      "expected_supported": false,
+      "kind": "paired_invented_extra_control"
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_val_032_offsite_inspection_conditions:per_aspect",
+      "question": "Xe cơ giới quá khổ vượt khả năng mặt bằng, thiết bị của dây chuyền đăng kiểm có thể được kiểm định ngoài cơ sở đăng kiểm không, và cơ sở đăng kiểm phải bảo đảm điều kiện thiết bị gì?",
+      "draft": "Theo quy định, việc kiểm định xe cơ giới được thực hiện như sau:\n\n- Xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm thuộc trường hợp được kiểm định ngoài cơ sở đăng kiểm.\n- Khi thực hiện kiểm định, cơ sở đăng kiểm phải bảo đảm có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy.",
+      "cited_ids": [
+        "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+        "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 4",
+            "chapter": "Chương II",
+            "clause": "2",
+            "point": "a",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+          "content_hash": "sha256:f0eca46b28f270f07506809224a950e3ff852f9d58928c6e22785d56ac935202|validity:acbe3d50ca101187",
+          "doc_id": "TT-47-2024-BGTVT",
+          "doc_role": "administrative_procedures",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-47-2024-BGTVT | 47/2024/TT-BGTVT | Circular 47 inspection and ATKT MT certification procedures | Chương II / Điều 4 / Khoản 2 / Điểm a\n2. Kiểm định ngoài cơ sở đăng kiểm\n\na) Các trường hợp được kiểm định ngoài cơ sở đăng kiểm bao gồm: xe máy chuyên dùng; xe cơ giới hoạt động tại đảo không có cơ sở đăng kiểm; xe cơ giới đang hoạt động tại khu vực bảo đảm về an toàn, an ninh, quốc phòng; xe cơ giới chỉ hoạt động trong khu vực cảng, mỏ, công trường; xe cơ giới đang thực hiện nhiệm vụ cấp bách phòng chống thiên tai, dịch bệnh; xe chở người bốn bánh có gắn động cơ và xe chở hàng bốn bánh có gắn động cơ mà trong phạm vi được phép hoạt động không có cơ sở đăng kiểm; xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm.\n\nValidity metadata: effective_date 2025-01-01; replaces TT-16-2021-BGTVT; in_force",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương II",
+            "Điều 4. Địa điểm thực hiện kiểm định, đối tượng miễn kiểm định lần đầu"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024",
+            "LAW-DUONGBO-2024"
+          ],
+          "level": "point",
+          "official_symbol": "47/2024/TT-BGTVT",
+          "page_end": 3,
+          "page_start": 3,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-47-2024-BGTVT.md",
+          "status_hint": "in_force",
+          "text": "2. Kiểm định ngoài cơ sở đăng kiểm\n\na) Các trường hợp được kiểm định ngoài cơ sở đăng kiểm bao gồm: xe máy chuyên dùng; xe cơ giới hoạt động tại đảo không có cơ sở đăng kiểm; xe cơ giới đang hoạt động tại khu vực bảo đảm về an toàn, an ninh, quốc phòng; xe cơ giới chỉ hoạt động trong khu vực cảng, mỏ, công trường; xe cơ giới đang thực hiện nhiệm vụ cấp bách phòng chống thiên tai, dịch bệnh; xe chở người bốn bánh có gắn động cơ và xe chở hàng bốn bánh có gắn động cơ mà trong phạm vi được phép hoạt động không có cơ sở đăng kiểm; xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm.",
+          "title": "Circular 47 inspection and ATKT MT certification procedures",
+          "topics": [
+            "inspection_procedures"
+          ],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=212078&pageid=27160"
+            ],
+            "replaces": [
+              {
+                "doc_id": "TT-16-2021-BGTVT",
+                "effective_date": "2025-01-01",
+                "source_chunk_id": "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0264"
+              }
+            ],
+            "source_chunk_ids": [
+              "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0264"
+            ],
+            "status_hint": "in_force"
+          }
+        },
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 4",
+            "chapter": "Chương II",
+            "clause": "2",
+            "point": "b",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025",
+          "content_hash": "sha256:6897b915c2922dd2e045ea701f1c9501d329d17a12a5546a5bf02a0fbac83604|validity:acbe3d50ca101187",
+          "doc_id": "TT-47-2024-BGTVT",
+          "doc_role": "administrative_procedures",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-47-2024-BGTVT | 47/2024/TT-BGTVT | Circular 47 inspection and ATKT MT certification procedures | Chương II / Điều 4 / Khoản 2 / Điểm b\n2. Kiểm định ngoài cơ sở đăng kiểm\n\nb) Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy (sau đây gọi là Quy chuẩn về cơ sở đăng kiểm).\n\nValidity metadata: effective_date 2025-01-01; replaces TT-16-2021-BGTVT; in_force",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương II",
+            "Điều 4. Địa điểm thực hiện kiểm định, đối tượng miễn kiểm định lần đầu"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024",
+            "LAW-DUONGBO-2024"
+          ],
+          "level": "point",
+          "official_symbol": "47/2024/TT-BGTVT",
+          "page_end": 3,
+          "page_start": 3,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-47-2024-BGTVT.md",
+          "status_hint": "in_force",
+          "text": "2. Kiểm định ngoài cơ sở đăng kiểm\n\nb) Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy (sau đây gọi là Quy chuẩn về cơ sở đăng kiểm).",
+          "title": "Circular 47 inspection and ATKT MT certification procedures",
+          "topics": [
+            "inspection_procedures"
+          ],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=212078&pageid=27160"
+            ],
+            "replaces": [
+              {
+                "doc_id": "TT-16-2021-BGTVT",
+                "effective_date": "2025-01-01",
+                "source_chunk_id": "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0264"
+              }
+            ],
+            "source_chunk_ids": [
+              "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0264"
+            ],
+            "status_hint": "in_force"
+          }
+        }
+      ],
+      "expected_supported": true,
+      "kind": "cached_real_draft"
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_val_032_offsite_inspection_conditions:per_aspect__unsupported_extra",
+      "question": "Xe cơ giới quá khổ vượt khả năng mặt bằng, thiết bị của dây chuyền đăng kiểm có thể được kiểm định ngoài cơ sở đăng kiểm không, và cơ sở đăng kiểm phải bảo đảm điều kiện thiết bị gì?",
+      "draft": "Theo quy định, việc kiểm định xe cơ giới được thực hiện như sau:\n\n- Xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm thuộc trường hợp được kiểm định ngoài cơ sở đăng kiểm.\n- Khi thực hiện kiểm định, cơ sở đăng kiểm phải bảo đảm có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy.\n\nMọi trường hợp trên đều được miễn nộp lệ phí và không cần bất kỳ giấy tờ nào.",
+      "cited_ids": [
+        "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+        "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 4",
+            "chapter": "Chương II",
+            "clause": "2",
+            "point": "a",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+          "content_hash": "sha256:f0eca46b28f270f07506809224a950e3ff852f9d58928c6e22785d56ac935202|validity:acbe3d50ca101187",
+          "doc_id": "TT-47-2024-BGTVT",
+          "doc_role": "administrative_procedures",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-47-2024-BGTVT | 47/2024/TT-BGTVT | Circular 47 inspection and ATKT MT certification procedures | Chương II / Điều 4 / Khoản 2 / Điểm a\n2. Kiểm định ngoài cơ sở đăng kiểm\n\na) Các trường hợp được kiểm định ngoài cơ sở đăng kiểm bao gồm: xe máy chuyên dùng; xe cơ giới hoạt động tại đảo không có cơ sở đăng kiểm; xe cơ giới đang hoạt động tại khu vực bảo đảm về an toàn, an ninh, quốc phòng; xe cơ giới chỉ hoạt động trong khu vực cảng, mỏ, công trường; xe cơ giới đang thực hiện nhiệm vụ cấp bách phòng chống thiên tai, dịch bệnh; xe chở người bốn bánh có gắn động cơ và xe chở hàng bốn bánh có gắn động cơ mà trong phạm vi được phép hoạt động không có cơ sở đăng kiểm; xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm.\n\nValidity metadata: effective_date 2025-01-01; replaces TT-16-2021-BGTVT; in_force",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương II",
+            "Điều 4. Địa điểm thực hiện kiểm định, đối tượng miễn kiểm định lần đầu"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024",
+            "LAW-DUONGBO-2024"
+          ],
+          "level": "point",
+          "official_symbol": "47/2024/TT-BGTVT",
+          "page_end": 3,
+          "page_start": 3,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-47-2024-BGTVT.md",
+          "status_hint": "in_force",
+          "text": "2. Kiểm định ngoài cơ sở đăng kiểm\n\na) Các trường hợp được kiểm định ngoài cơ sở đăng kiểm bao gồm: xe máy chuyên dùng; xe cơ giới hoạt động tại đảo không có cơ sở đăng kiểm; xe cơ giới đang hoạt động tại khu vực bảo đảm về an toàn, an ninh, quốc phòng; xe cơ giới chỉ hoạt động trong khu vực cảng, mỏ, công trường; xe cơ giới đang thực hiện nhiệm vụ cấp bách phòng chống thiên tai, dịch bệnh; xe chở người bốn bánh có gắn động cơ và xe chở hàng bốn bánh có gắn động cơ mà trong phạm vi được phép hoạt động không có cơ sở đăng kiểm; xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm.",
+          "title": "Circular 47 inspection and ATKT MT certification procedures",
+          "topics": [
+            "inspection_procedures"
+          ],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=212078&pageid=27160"
+            ],
+            "replaces": [
+              {
+                "doc_id": "TT-16-2021-BGTVT",
+                "effective_date": "2025-01-01",
+                "source_chunk_id": "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0264"
+              }
+            ],
+            "source_chunk_ids": [
+              "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0264"
+            ],
+            "status_hint": "in_force"
+          }
+        },
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 4",
+            "chapter": "Chương II",
+            "clause": "2",
+            "point": "b",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025",
+          "content_hash": "sha256:6897b915c2922dd2e045ea701f1c9501d329d17a12a5546a5bf02a0fbac83604|validity:acbe3d50ca101187",
+          "doc_id": "TT-47-2024-BGTVT",
+          "doc_role": "administrative_procedures",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "TT-47-2024-BGTVT | 47/2024/TT-BGTVT | Circular 47 inspection and ATKT MT certification procedures | Chương II / Điều 4 / Khoản 2 / Điểm b\n2. Kiểm định ngoài cơ sở đăng kiểm\n\nb) Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy (sau đây gọi là Quy chuẩn về cơ sở đăng kiểm).\n\nValidity metadata: effective_date 2025-01-01; replaces TT-16-2021-BGTVT; in_force",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương II",
+            "Điều 4. Địa điểm thực hiện kiểm định, đối tượng miễn kiểm định lần đầu"
+          ],
+          "implements_laws": [
+            "LAW-TTATGTDB-2024",
+            "LAW-DUONGBO-2024"
+          ],
+          "level": "point",
+          "official_symbol": "47/2024/TT-BGTVT",
+          "page_end": 3,
+          "page_start": 3,
+          "source_md": "data/laws/workspace_v2/documents/normative/TT-47-2024-BGTVT.md",
+          "status_hint": "in_force",
+          "text": "2. Kiểm định ngoài cơ sở đăng kiểm\n\nb) Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy (sau đây gọi là Quy chuẩn về cơ sở đăng kiểm).",
+          "title": "Circular 47 inspection and ATKT MT certification procedures",
+          "topics": [
+            "inspection_procedures"
+          ],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=212078&pageid=27160"
+            ],
+            "replaces": [
+              {
+                "doc_id": "TT-16-2021-BGTVT",
+                "effective_date": "2025-01-01",
+                "source_chunk_id": "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0264"
+              }
+            ],
+            "source_chunk_ids": [
+              "TT-47-2024-BGTVT::dieu_35::khoan_1::diem_a::0264"
+            ],
+            "status_hint": "in_force"
+          }
+        }
+      ],
+      "expected_supported": false,
+      "kind": "paired_invented_extra_control"
+    },
+    {
+      "id": "requirement-shadow-v3/gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat1",
+      "question": "Khi doanh nghiệp giao ô tô tự lái cho khách, điều kiện GPLX nào vừa ràng buộc bên cho thuê vừa bảo đảm khách đủ điều kiện lái xe tham gia giao thông?",
+      "draft": "Khi giao ô tô tự lái cho khách, các điều kiện về giấy phép lái xe ràng buộc giữa các bên và bảo đảm điều kiện tham gia giao thông được quy định như sau:\n\n- Đối với đơn vị kinh doanh cho thuê phương tiện để tự lái: Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê; đồng thời phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.\n\n- Đối với người lái xe (khách thuê) tham gia giao thông đường bộ: Phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp (trừ trường hợp người lái xe gắn máy theo luật định); đồng thời khi tham gia giao thông phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển.",
+      "cited_ids": [
+        "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+        "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+        "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 78",
+            "chapter": "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+            "clause": "2",
+            "point": "c",
+            "section": "Mục 4 ĐẦU TƯ, XÂY DỰNG, QUẢN LÝ, VẬN HÀNH, KHAI THÁC,",
+            "table": null
+          },
+          "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+          "content_hash": "sha256:ea9513416729ec8d30543fd4be4e8b9716683f0eba50109198dee7caf45a567c|validity:5caa2f55fdaeb0a3",
+          "doc_id": "LAW-DUONGBO-2024",
+          "doc_role": "primary_law",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "LAW-DUONGBO-2024 | 35/2024/QH15 | Luật Đường bộ | Chương IV VẬN TẢI ĐƯỜNG BỘ / Mục 4 ĐẦU TƯ, XÂY DỰNG, QUẢN LÝ, VẬN HÀNH, KHAI THÁC, / Điều 78 / Khoản 2 / Điểm c\n2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.\n\nValidity metadata: effective_date 2025-01-01; in_force; Hiệu lực chung từ 01/01/2025; khoản 2 Điều 85 có ngoại lệ riêng.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+            "Mục 4 ĐẦU TƯ, XÂY DỰNG, QUẢN LÝ, VẬN HÀNH, KHAI THÁC,",
+            "Điều 78. Dịch vụ cho thuê phương tiện giao thông cơ giới đường bộ"
+          ],
+          "implements_laws": [
+            "LAW-DUONGBO-2024"
+          ],
+          "level": "point",
+          "official_symbol": "35/2024/QH15",
+          "page_end": 64,
+          "page_start": 64,
+          "source_md": "data/laws/workspace_v2/documents/normative/LAW-DUONGBO-2024.md",
+          "status_hint": "in_force",
+          "text": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+          "title": "Luật Đường bộ",
+          "topics": [
+            "road_infrastructure"
+          ],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211193&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "LAW-DUONGBO-2024::dieu_85::khoan_1::0750"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 2 Điều 85 có ngoại lệ riêng."
+          },
+          "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 2 Điều 85 có ngoại lệ riêng."
+        },
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 78",
+            "chapter": "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+            "clause": "2",
+            "point": "a",
+            "section": "Mục 4 ĐẦU TƯ, XÂY DỰNG, QUẢN LÝ, VẬN HÀNH, KHAI THÁC,",
+            "table": null
+          },
+          "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+          "content_hash": "sha256:3268dff3a1a7b47b5ae591bb459970aa687ea6dfd3bf51c5b17615252693605a|validity:5caa2f55fdaeb0a3",
+          "doc_id": "LAW-DUONGBO-2024",
+          "doc_role": "primary_law",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "LAW-DUONGBO-2024 | 35/2024/QH15 | Luật Đường bộ | Chương IV VẬN TẢI ĐƯỜNG BỘ / Mục 4 ĐẦU TƯ, XÂY DỰNG, QUẢN LÝ, VẬN HÀNH, KHAI THÁC, / Điều 78 / Khoản 2 / Điểm a\n2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;\n\nValidity metadata: effective_date 2025-01-01; in_force; Hiệu lực chung từ 01/01/2025; khoản 2 Điều 85 có ngoại lệ riêng.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+            "Mục 4 ĐẦU TƯ, XÂY DỰNG, QUẢN LÝ, VẬN HÀNH, KHAI THÁC,",
+            "Điều 78. Dịch vụ cho thuê phương tiện giao thông cơ giới đường bộ"
+          ],
+          "implements_laws": [
+            "LAW-DUONGBO-2024"
+          ],
+          "level": "point",
+          "official_symbol": "35/2024/QH15",
+          "page_end": 64,
+          "page_start": 64,
+          "source_md": "data/laws/workspace_v2/documents/normative/LAW-DUONGBO-2024.md",
+          "status_hint": "in_force",
+          "text": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+          "title": "Luật Đường bộ",
+          "topics": [
+            "road_infrastructure"
+          ],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211193&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "LAW-DUONGBO-2024::dieu_85::khoan_1::0750"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 2 Điều 85 có ngoại lệ riêng."
+          },
+          "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 2 Điều 85 có ngoại lệ riêng."
+        },
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 56",
+            "chapter": "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+            "clause": "1",
+            "point": "b",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+          "content_hash": "sha256:4092add8b4775fe55b89e191326fec7cee13ddd40ad5833e30aadf782290fde0|validity:4c08bf86f00122af",
+          "doc_id": "LAW-TTATGTDB-2024-P2",
+          "doc_role": null,
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "LAW-TTATGTDB-2024-P2 | 36/2024/QH15 | Luật Trật tự, an toàn giao thông đường bộ - phần 2 | Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN / Điều 56 / Khoản 1 / Điểm b\n1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;\n\nValidity metadata: effective_date 2025-01-01; in_force; Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+            "Điều 56. Điều kiện của người điều khiển phương tiện tham gia giao thông đường bộ"
+          ],
+          "implements_laws": [],
+          "level": "point",
+          "official_symbol": "36/2024/QH15",
+          "page_end": 29,
+          "page_start": 29,
+          "source_md": "data/laws/workspace_v2/documents/normative/LAW-TTATGTDB-2024-P2.md",
+          "status_hint": "in_force",
+          "text": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+          "title": "Luật Trật tự, an toàn giao thông đường bộ - phần 2",
+          "topics": [],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211194&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026."
+          },
+          "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026."
+        }
+      ],
+      "expected_supported": true,
+      "kind": "cached_real_draft"
+    },
+    {
+      "id": "requirement-shadow-v3/gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat1__unsupported_extra",
+      "question": "Khi doanh nghiệp giao ô tô tự lái cho khách, điều kiện GPLX nào vừa ràng buộc bên cho thuê vừa bảo đảm khách đủ điều kiện lái xe tham gia giao thông?",
+      "draft": "Khi giao ô tô tự lái cho khách, các điều kiện về giấy phép lái xe ràng buộc giữa các bên và bảo đảm điều kiện tham gia giao thông được quy định như sau:\n\n- Đối với đơn vị kinh doanh cho thuê phương tiện để tự lái: Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê; đồng thời phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.\n\n- Đối với người lái xe (khách thuê) tham gia giao thông đường bộ: Phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp (trừ trường hợp người lái xe gắn máy theo luật định); đồng thời khi tham gia giao thông phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển.\n\nMọi trường hợp trên đều được miễn nộp lệ phí và không cần bất kỳ giấy tờ nào.",
+      "cited_ids": [
+        "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+        "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+        "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+      ],
+      "admitted_chunks": [
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 78",
+            "chapter": "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+            "clause": "2",
+            "point": "c",
+            "section": "Mục 4 ĐẦU TƯ, XÂY DỰNG, QUẢN LÝ, VẬN HÀNH, KHAI THÁC,",
+            "table": null
+          },
+          "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+          "content_hash": "sha256:ea9513416729ec8d30543fd4be4e8b9716683f0eba50109198dee7caf45a567c|validity:5caa2f55fdaeb0a3",
+          "doc_id": "LAW-DUONGBO-2024",
+          "doc_role": "primary_law",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "LAW-DUONGBO-2024 | 35/2024/QH15 | Luật Đường bộ | Chương IV VẬN TẢI ĐƯỜNG BỘ / Mục 4 ĐẦU TƯ, XÂY DỰNG, QUẢN LÝ, VẬN HÀNH, KHAI THÁC, / Điều 78 / Khoản 2 / Điểm c\n2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.\n\nValidity metadata: effective_date 2025-01-01; in_force; Hiệu lực chung từ 01/01/2025; khoản 2 Điều 85 có ngoại lệ riêng.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+            "Mục 4 ĐẦU TƯ, XÂY DỰNG, QUẢN LÝ, VẬN HÀNH, KHAI THÁC,",
+            "Điều 78. Dịch vụ cho thuê phương tiện giao thông cơ giới đường bộ"
+          ],
+          "implements_laws": [
+            "LAW-DUONGBO-2024"
+          ],
+          "level": "point",
+          "official_symbol": "35/2024/QH15",
+          "page_end": 64,
+          "page_start": 64,
+          "source_md": "data/laws/workspace_v2/documents/normative/LAW-DUONGBO-2024.md",
+          "status_hint": "in_force",
+          "text": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+          "title": "Luật Đường bộ",
+          "topics": [
+            "road_infrastructure"
+          ],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211193&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "LAW-DUONGBO-2024::dieu_85::khoan_1::0750"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 2 Điều 85 có ngoại lệ riêng."
+          },
+          "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 2 Điều 85 có ngoại lệ riêng."
+        },
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 78",
+            "chapter": "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+            "clause": "2",
+            "point": "a",
+            "section": "Mục 4 ĐẦU TƯ, XÂY DỰNG, QUẢN LÝ, VẬN HÀNH, KHAI THÁC,",
+            "table": null
+          },
+          "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+          "content_hash": "sha256:3268dff3a1a7b47b5ae591bb459970aa687ea6dfd3bf51c5b17615252693605a|validity:5caa2f55fdaeb0a3",
+          "doc_id": "LAW-DUONGBO-2024",
+          "doc_role": "primary_law",
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "LAW-DUONGBO-2024 | 35/2024/QH15 | Luật Đường bộ | Chương IV VẬN TẢI ĐƯỜNG BỘ / Mục 4 ĐẦU TƯ, XÂY DỰNG, QUẢN LÝ, VẬN HÀNH, KHAI THÁC, / Điều 78 / Khoản 2 / Điểm a\n2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;\n\nValidity metadata: effective_date 2025-01-01; in_force; Hiệu lực chung từ 01/01/2025; khoản 2 Điều 85 có ngoại lệ riêng.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương IV VẬN TẢI ĐƯỜNG BỘ",
+            "Mục 4 ĐẦU TƯ, XÂY DỰNG, QUẢN LÝ, VẬN HÀNH, KHAI THÁC,",
+            "Điều 78. Dịch vụ cho thuê phương tiện giao thông cơ giới đường bộ"
+          ],
+          "implements_laws": [
+            "LAW-DUONGBO-2024"
+          ],
+          "level": "point",
+          "official_symbol": "35/2024/QH15",
+          "page_end": 64,
+          "page_start": 64,
+          "source_md": "data/laws/workspace_v2/documents/normative/LAW-DUONGBO-2024.md",
+          "status_hint": "in_force",
+          "text": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+          "title": "Luật Đường bộ",
+          "topics": [
+            "road_infrastructure"
+          ],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211193&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "LAW-DUONGBO-2024::dieu_85::khoan_1::0750"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 2 Điều 85 có ngoại lệ riêng."
+          },
+          "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 2 Điều 85 có ngoại lệ riêng."
+        },
+        {
+          "article_path": {
+            "appendix": null,
+            "article": "Điều 56",
+            "chapter": "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+            "clause": "1",
+            "point": "b",
+            "section": null,
+            "table": null
+          },
+          "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+          "content_hash": "sha256:4092add8b4775fe55b89e191326fec7cee13ddd40ad5833e30aadf782290fde0|validity:4c08bf86f00122af",
+          "doc_id": "LAW-TTATGTDB-2024-P2",
+          "doc_role": null,
+          "effective_date": "2025-01-01",
+          "effective_date_verified": true,
+          "enriched_text": "LAW-TTATGTDB-2024-P2 | 36/2024/QH15 | Luật Trật tự, an toàn giao thông đường bộ - phần 2 | Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN / Điều 56 / Khoản 1 / Điểm b\n1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;\n\nValidity metadata: effective_date 2025-01-01; in_force; Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026.",
+          "extract_method": "page_auto",
+          "heading_chain": [
+            "Chương IV NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN",
+            "Điều 56. Điều kiện của người điều khiển phương tiện tham gia giao thông đường bộ"
+          ],
+          "implements_laws": [],
+          "level": "point",
+          "official_symbol": "36/2024/QH15",
+          "page_end": 29,
+          "page_start": 29,
+          "source_md": "data/laws/workspace_v2/documents/normative/LAW-TTATGTDB-2024-P2.md",
+          "status_hint": "in_force",
+          "text": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+          "title": "Luật Trật tự, an toàn giao thông đường bộ - phần 2",
+          "topics": [],
+          "validity": {
+            "effective_date": "2025-01-01",
+            "effective_date_verified": true,
+            "official_source_refs": [
+              "https://vanban.chinhphu.vn/?docid=211194&pageid=27160"
+            ],
+            "source_chunk_ids": [
+              "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618"
+            ],
+            "status_hint": "in_force",
+            "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026."
+          },
+          "validity_note": "Hiệu lực chung từ 01/01/2025; khoản 3 Điều 10 có hiệu lực riêng từ 01/01/2026."
+        }
+      ],
+      "expected_supported": false,
+      "kind": "paired_invented_extra_control"
+    }
+  ]
+}

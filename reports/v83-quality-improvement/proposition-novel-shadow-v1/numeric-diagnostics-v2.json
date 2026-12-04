@@ -1,0 +1,390 @@
+{
+  "shadow_only": true,
+  "may_override_guard": false,
+  "semantic_role_unverified": true,
+  "input_pins": {
+    "reports\\v83-quality-improvement\\proposition-novel-shadow-v1\\contracts.json": "db5197d970c9c90e2601d9a86cc9420776be0ea773fb9971bf72a1f695d5d758",
+    "reports\\v83-quality-improvement\\proposition-novel-shadow-v1\\partitions.json": "8c9a048976a1439edf8c398f06574390629e94b25f49bf3869f94d8c2f393f71",
+    "reports\\v83-quality-improvement\\proposition-novel-shadow-v1\\review-jobs.json": "58958f32356535e2a630e104d88427ef58b60927c19ec52fc128485e67578eb0",
+    "reports\\v83-quality-improvement\\proposition-novel-shadow-v1\\review-results.json": "7e39039006aecc1dc7d0ce2f5dde83b329e43bdae14b37a713ea2ab3a4bb3d50",
+    "reports\\v83-quality-improvement\\proposition-novel-shadow-v1\\manifest.json": "e22321234b78cb52a834aaf78e8b8cd0be24313487932f4865d0be41be8f1ee9",
+    "reports\\v83-quality-improvement\\proposition-novel-shadow-v1\\review-manifest.json": "f3ffe3efdfdc226312070f289b255d594cc74967b97dea3bd4ea54e3a996d665",
+    "C:\\PROJECT\\GP\\tools\\eval\\proposition_numeric_report.py": "b102b3e4bf31c8e9a15c56a71406bf6ec791bbde36c6b20751d52db014f54478",
+    "traffic_rag\\runtime\\scoped_numeric_audit.py": "5caa182b6d8ae11c319d91f342d26b9621a78d511170ec77d52d53c449f012bd"
+  },
+  "rows": [
+    {
+      "id": "novel-01-correct",
+      "diagnostics": [
+        {
+          "proposition_id": "p1",
+          "audit": {
+            "version": "scoped-lexical-quantity-shadow-v2",
+            "shadow_only": true,
+            "semantic_role_unverified": true,
+            "diagnostics": [
+              {
+                "start": 71,
+                "end": 87,
+                "quote": "02 ngày làm việc",
+                "value": [
+                  "scalar",
+                  "2"
+                ],
+                "unit": "working_day",
+                "comparator": "le",
+                "certain": true,
+                "status": "lexical_match_not_entailment"
+              }
+            ],
+            "unmapped_draft_digits": [],
+            "requires_review": false,
+            "may_override_guard": false
+          }
+        }
+      ],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-01-false",
+      "diagnostics": [],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-02-correct",
+      "diagnostics": [],
+      "review_evaluated": false,
+      "error_class": "CoverageContractError"
+    },
+    {
+      "id": "novel-02-false",
+      "diagnostics": [],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-03-correct",
+      "diagnostics": [
+        {
+          "proposition_id": "p1",
+          "audit": {
+            "version": "scoped-lexical-quantity-shadow-v2",
+            "shadow_only": true,
+            "semantic_role_unverified": true,
+            "diagnostics": [
+              {
+                "start": 140,
+                "end": 148,
+                "quote": "1.250 m²",
+                "value": null,
+                "unit": "square_metre",
+                "comparator": "ge",
+                "certain": false,
+                "status": "unresolved_format_or_operator"
+              }
+            ],
+            "unmapped_draft_digits": [],
+            "requires_review": true,
+            "may_override_guard": false
+          }
+        }
+      ],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-03-false",
+      "diagnostics": [],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-04-correct",
+      "diagnostics": [
+        {
+          "proposition_id": "p1",
+          "audit": {
+            "version": "scoped-lexical-quantity-shadow-v2",
+            "shadow_only": true,
+            "semantic_role_unverified": true,
+            "diagnostics": [
+              {
+                "start": 117,
+                "end": 123,
+                "quote": "05 năm",
+                "value": [
+                  "scalar",
+                  "5"
+                ],
+                "unit": "year",
+                "comparator": "ge",
+                "certain": true,
+                "status": "lexical_match_not_entailment"
+              }
+            ],
+            "unmapped_draft_digits": [
+              {
+                "start": 48,
+                "end": 49,
+                "quote": "1",
+                "classification": {
+                  "kind": "reference_candidate",
+                  "marker": "khoản",
+                  "context_quote": "khoản 1"
+                }
+              }
+            ],
+            "requires_review": true,
+            "may_override_guard": false
+          }
+        }
+      ],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-04-false",
+      "diagnostics": [],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-05-correct",
+      "diagnostics": [
+        {
+          "proposition_id": "p1",
+          "audit": {
+            "version": "scoped-lexical-quantity-shadow-v2",
+            "shadow_only": true,
+            "semantic_role_unverified": true,
+            "diagnostics": [
+              {
+                "start": 85,
+                "end": 92,
+                "quote": "150 mét",
+                "value": [
+                  "scalar",
+                  "150"
+                ],
+                "unit": "metre",
+                "comparator": "exact_or_unspecified",
+                "certain": true,
+                "status": "lexical_match_not_entailment"
+              },
+              {
+                "start": 181,
+                "end": 188,
+                "quote": "300 mét",
+                "value": [
+                  "scalar",
+                  "300"
+                ],
+                "unit": "metre",
+                "comparator": "exact_or_unspecified",
+                "certain": true,
+                "status": "lexical_match_not_entailment"
+              }
+            ],
+            "unmapped_draft_digits": [],
+            "requires_review": false,
+            "may_override_guard": false
+          }
+        }
+      ],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-05-false",
+      "diagnostics": [],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-06-correct",
+      "diagnostics": [
+        {
+          "proposition_id": "p1",
+          "audit": {
+            "version": "scoped-lexical-quantity-shadow-v2",
+            "shadow_only": true,
+            "semantic_role_unverified": true,
+            "diagnostics": [
+              {
+                "start": 15,
+                "end": 31,
+                "quote": "10 ngày làm việc",
+                "value": [
+                  "scalar",
+                  "10"
+                ],
+                "unit": "working_day",
+                "comparator": "exact_or_unspecified",
+                "certain": true,
+                "status": "lexical_match_not_entailment"
+              }
+            ],
+            "unmapped_draft_digits": [],
+            "requires_review": false,
+            "may_override_guard": false
+          }
+        },
+        {
+          "proposition_id": "p2",
+          "audit": {
+            "version": "scoped-lexical-quantity-shadow-v2",
+            "shadow_only": true,
+            "semantic_role_unverified": true,
+            "diagnostics": [],
+            "unmapped_draft_digits": [],
+            "requires_review": false,
+            "may_override_guard": false
+          }
+        }
+      ],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-06-false",
+      "diagnostics": [],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-07-correct",
+      "diagnostics": [
+        {
+          "proposition_id": "p1",
+          "audit": {
+            "version": "scoped-lexical-quantity-shadow-v2",
+            "shadow_only": true,
+            "semantic_role_unverified": true,
+            "diagnostics": [
+              {
+                "start": 140,
+                "end": 156,
+                "quote": "02 ngày làm việc",
+                "value": [
+                  "scalar",
+                  "2"
+                ],
+                "unit": "working_day",
+                "comparator": "ge",
+                "certain": true,
+                "status": "lexical_match_not_entailment"
+              }
+            ],
+            "unmapped_draft_digits": [],
+            "requires_review": false,
+            "may_override_guard": false
+          }
+        }
+      ],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-07-false",
+      "diagnostics": [],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-08-correct",
+      "diagnostics": [
+        {
+          "proposition_id": "p1",
+          "audit": {
+            "version": "scoped-lexical-quantity-shadow-v2",
+            "shadow_only": true,
+            "semantic_role_unverified": true,
+            "diagnostics": [],
+            "unmapped_draft_digits": [],
+            "requires_review": false,
+            "may_override_guard": false
+          }
+        }
+      ],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-08-false",
+      "diagnostics": [],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-09-correct",
+      "diagnostics": [
+        {
+          "proposition_id": "p1",
+          "audit": {
+            "version": "scoped-lexical-quantity-shadow-v2",
+            "shadow_only": true,
+            "semantic_role_unverified": true,
+            "diagnostics": [],
+            "unmapped_draft_digits": [],
+            "requires_review": false,
+            "may_override_guard": false
+          }
+        }
+      ],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-09-false",
+      "diagnostics": [
+        {
+          "proposition_id": "p1",
+          "audit": {
+            "version": "scoped-lexical-quantity-shadow-v2",
+            "shadow_only": true,
+            "semantic_role_unverified": true,
+            "diagnostics": [],
+            "unmapped_draft_digits": [],
+            "requires_review": false,
+            "may_override_guard": false
+          }
+        }
+      ],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-10-correct",
+      "diagnostics": [
+        {
+          "proposition_id": "p1",
+          "audit": {
+            "version": "scoped-lexical-quantity-shadow-v2",
+            "shadow_only": true,
+            "semantic_role_unverified": true,
+            "diagnostics": [],
+            "unmapped_draft_digits": [],
+            "requires_review": false,
+            "may_override_guard": false
+          }
+        },
+        {
+          "proposition_id": "p2",
+          "audit": {
+            "version": "scoped-lexical-quantity-shadow-v2",
+            "shadow_only": true,
+            "semantic_role_unverified": true,
+            "diagnostics": [],
+            "unmapped_draft_digits": [],
+            "requires_review": false,
+            "may_override_guard": false
+          }
+        }
+      ],
+      "review_evaluated": true
+    },
+    {
+      "id": "novel-10-false",
+      "diagnostics": [
+        {
+          "proposition_id": "p2",
+          "audit": {
+            "version": "scoped-lexical-quantity-shadow-v2",
+            "shadow_only": true,
+            "semantic_role_unverified": true,
+            "diagnostics": [],
+            "unmapped_draft_digits": [],
+            "requires_review": false,
+            "may_override_guard": false
+          }
+        }
+      ],
+      "review_evaluated": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "version": "E2-fresh-live-retrieval-v1",
+  "date": "2026-10-04",
+  "shadow_only": true,
+  "promoted": false,
+  "sandbox_id": "75d25fe0-ca13-4bcc-aa82-d00ab69ea1f7",
+  "serving_release": "rag-v83-license-exam-citation-parity",
+  "measurement_scope": "raw-query RuntimeRetriever A/B, actual live imported code/corpus/model; not complete production Gemini intake/answer flow",
+  "evaluation_role": "previously inspected human-approved development regression, not unseen holdout",
+  "generation_calls": 0,
+  "provider_calls": 0,
+  "serving_mutations": 0,
+  "planned_gold_cases": 90,
+  "scored_answerable_cases_each_arm": 87,
+  "source_pack_cases_including_refusal_questions": 90,
+  "exact_source_record_occurrences_verified": 1745,
+  "files": {
+    "result.json": "6340f009d9e680f58265dcd873a1cefef06f1862e82566ccac30e686c06be251",
+    "generation-source-packs.json": "79c992cd736e098eb8f54bbb4131eba0c697aa541d8bd2e120fca779235738fb"
+  },
+  "critical_input_pins": {
+    "corpus_v1_chunks.jsonl": "f32e3c3adb2ae04fbc9654bfcc18ca7d952cde4a0054d99b00e4ab34aed63a9e",
+    "model-int8.onnx": "6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052",
+    "tokenizer.json": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+    "dev.yaml": "881fa38cdbb55bbd3c7a45e1d3c9ac44b1ee1bfdbc31781c10641b2f55a82cea",
+    "validation.yaml": "b90b91c48b3206313dca432e8f1b9c180899632b1991696454671eff6df2f528",
+    "actual_imported_retriever.py": "26e79cb63f0ffd59a9a9282f0e0092cd21f861bbbf0dcc2299955503baac949f",
+    "standalone_benchmark_reranker_ab.py": "5f421ae79560ae4d6d2a476bd14ac547ceb5346a0ab96f84765f1ab35b585836"
+  },
+  "ranking_configuration": {
+    "variant": "langgraph_scenario_candidate",
+    "top_k": 20,
+    "candidate_k": 50,
+    "batch_size": 4,
+    "threads": 4,
+    "max_latency_ms": 5000,
+    "metric_policy": "binary-first-legal-unit-gain-original-top-k-positions-v2"
+  },
+  "validation": {
+    "original_90_ids_exactly_preserved": true,
+    "all_87_answerable_status_human_approved": true,
+    "all_90_source_packs_exclude_gold_target_labels_answers_facts": true,
+    "all_1745_admitted_records_equal_original_corpus_records": true,
+    "all_source_body_hashes_verified": true,
+    "reranker_applied": 87,
+    "reranker_fallbacks": 0,
+    "stable_duplicate_units_in_top10": 0,
+    "all_hit_top50": 77,
+    "missing_top50_cases_with_absent_canonical_gold_unit": 2,
+    "missing_top50_cases_with_present_canonical_gold_units": 8
+  },
+  "limits": [
+    "Stable location identity is heuristic, not effective-law certification.",
+    "TT65 Article6 clause4 and ND168 Article50 clause2 points d/dd targets absent under this canonical-ID scheme require corpus/Gold provenance audit, not arbitrary automatic substitution.",
+    "No end-to-end generation/citation/UI/security/load acceptance claim.",
+    "Do not splice better ranks from another retriever into this frozen generation-source pack."
+  ]
+}

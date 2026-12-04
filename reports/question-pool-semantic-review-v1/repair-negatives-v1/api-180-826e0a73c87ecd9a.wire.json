@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-NA_kaqjhB--F694P6-_MkQ8",
+  "object": "chat.completion",
+  "created": 1793330996,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0199::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage is about vehicle traffic license application procedures, which is unrelated to the responsibilities of traffic police regarding road safety hazards.\"\n    },\n    {\n      \"id\": \"s500_0199::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses maximum and specific prices for motor vehicle inspection services, which is unrelated to traffic police responsibilities.\"\n    },\n    {\n      \"id\": \"s500_0210::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage concerns cargo loading dimensions on motor vehicles, which is unrelated to the revocation or return of motor vehicle inspection facility certificates.\"\n    },\n    {\n      \"id\": \"s500_0210::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage outlines general principles of road traffic safety, which does not contain provisions about returning revoked inspection facility certificates.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4410,
+    "completion_tokens": 392,
+    "total_tokens": 4802
+  }
+}

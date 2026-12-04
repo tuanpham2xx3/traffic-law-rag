@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3481,
+    "completion_tokens": 512,
+    "total_tokens": 3993
+  },
+  "response": {
+    "reviews": [
+      {
+        "id": "authoring-wave-10",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The positive_visible text explicitly answers the query regarding the exception reference article/clause, and the fact accurately captures this information.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Biển số xe trúng đấu giá",
+            "quote": "Biển số xe trúng đấu giá"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "authoring-wave-13",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The positive_visible text directly answers the query concerning the article reference for the exception regarding the repeal of Nghị định 39/2023/NĐ-CP, and the fact is fully supported.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Nghị định số 39/2023/NĐ-CP",
+            "quote": "Nghị định số 39/2023/NĐ-CP ngày 26 tháng 6 năm 2023 của Chính phủ quy định chi tiết một số điều Nghị quyết số 73/2022/QH15 ngày 15 tháng 11 năm 2022 của Quốc hội về thí điểm đấu giá biển số xe ô tô"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      }
+    ]
+  },
+  "seconds": 2.91
+}

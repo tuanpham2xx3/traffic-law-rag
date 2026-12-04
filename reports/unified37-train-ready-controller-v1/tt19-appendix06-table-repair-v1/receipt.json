@@ -1,0 +1,45 @@
+{
+  "schema": "unified37-bounded-table-serialization-repair-v1",
+  "status": "PASS_BOUNDED_TABLE_SERIALIZATION",
+  "source_doc": "TT-19-2026-BXD-PART1",
+  "source_appendix": "Phụ lục số 06",
+  "edge_id": "rel_61ea0d33b83dc5bc78d8639d",
+  "source": {
+    "markdown": "data/laws/unified37/v1/sources/markdown/TT-19-2026-BXD-PART1.md",
+    "sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+    "pdf": "data/laws/unified37/v1/sources/pdfs/9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af.pdf",
+    "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af"
+  },
+  "visual_evidence": {
+    "image": "reports/unified37-train-ready-controller-v1/table-fidelity-audit-v1/review-pages/TT-19-2026-BXD-p0016.png",
+    "sha256": "21dfe9283b6bbc3c45155689a00bcc821f1cb28c2af3373ee6cf659734ea083e",
+    "physical_pdf_page": 16,
+    "reviewer": "Codex /root",
+    "visual_review_json": "reports/unified37-train-ready-controller-v1/table-fidelity-audit-v1/visual-review.json",
+    "visual_review_sha256": "4ef0fae23b20fa1440dcad6988f04f37270b46496151a649fdd93bed4504ae09"
+  },
+  "comparison": {
+    "source_body_rows": 8,
+    "visual_transcribed_rows": 8,
+    "exact_body_values_match": true,
+    "leaf_columns": 4,
+    "group_header": "Kích thước bao ngoài của xe, tổ hợp xe (mét)",
+    "grouped_columns": [
+      "Chiều cao",
+      "Chiều rộng"
+    ]
+  },
+  "scope": {
+    "table_serialization_repaired": true,
+    "appendix_payload_certified": false,
+    "other_appendix_content_reviewed": false,
+    "relation_closure_complete": false,
+    "train_admitted": false,
+    "source_markdown_modified": false
+  },
+  "provider_calls": 0,
+  "output": {
+    "path": "table.md",
+    "sha256": "945f010b7378267caa2cf413f3792ee93771c3197335fa7e1fcaa562c08b54a4"
+  }
+}

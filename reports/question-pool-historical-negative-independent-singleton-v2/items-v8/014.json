@@ -1,0 +1,74 @@
+{
+  "id": "s500_0011::historical-rejudge::0",
+  "packet_sha256": "4001df6f5d75505b941adf4c9f8e251540676c8ede73d6a3d46c5cf3d36a1c53",
+  "fact_revision_sha256": "1f5db80b986719bafe8b7cbf547ca858cedf63793cb23201d2ed1d412ed36e81",
+  "reviewer": "9router/ag/claude-sonnet-4-6",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-433-893dde00e3c74838.request.json": "9f68777c80addae1a7633371de56ff158b90a3147eaf57c268e649a16d866be7",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-433-893dde00e3c74838.json": "6f2617933bbd2bacf0452f14a8536f429122e4c7b5b5e50fa989f8ab8b649fbd",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-433-893dde00e3c74838.wire.json": "8e745ec8b15cc5e655a63edff52c3007f57be2caf4e97272a9a943f3ca083e3b"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 2815,
+    "completion_tokens": 230,
+    "total_tokens": 3045
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0011::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage discusses minimum area requirements for motorcycle emission inspection stations and conditions for shared spaces with maintenance activities. It contains no information about arranging or securing cargo on motorcycles, safety requirements for cargo, visibility obstruction, or license plate/light coverage. Neither required fact is supported by the candidate passage.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage does not mention arranging or securing cargo neatly and safely on motorcycles. It only discusses emission inspection facility area requirements."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage does not mention cargo obstructing the driver's view or covering lights and license plates. It only discusses physical space requirements for emission inspection stations."
+          }
+        ]
+      }
+    ]
+  },
+  "verdict": {
+    "id": "s500_0011::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "The candidate passage discusses minimum area requirements for motorcycle emission inspection stations and conditions for shared spaces with maintenance activities. It contains no information about arranging or securing cargo on motorcycles, safety requirements for cargo, visibility obstruction, or license plate/light coverage. Neither required fact is supported by the candidate passage.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "The candidate passage does not mention arranging or securing cargo neatly and safely on motorcycles. It only discusses emission inspection facility area requirements."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "The candidate passage does not mention cargo obstructing the driver's view or covering lights and license plates. It only discusses physical space requirements for emission inspection stations."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  },
+  "actual_model": "claude-sonnet-4-6"
+}

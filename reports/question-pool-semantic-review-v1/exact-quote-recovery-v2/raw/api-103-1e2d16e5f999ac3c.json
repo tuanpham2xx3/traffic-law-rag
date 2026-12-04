@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0131",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks for the definition/understanding of road traffic control, which is fully and concretely answered by the positive_visible text and fact.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Điều khiển giao thông đường bộ",
+            "quote": "Điều khiển giao thông đường bộ là hoạt động trực tiếp hướng dẫn giao thông đường bộ bảo đảm trật tự, an toàn, thông suốt, được thực hiện thông qua người điều khiển giao thông; thông báo, thực hiện phương án phân luồng giao thông tạm thời; quản lý vận hành, khai thác hệ thống đèn tín hiệu giao thông, các báo hiệu đường bộ khác, thiết bị thông minh hỗ trợ chỉ huy, điều khiển giao thông đường bộ."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0137",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks until what time old inspection certificate blanks and stamps produced can continue to be used, and the text explicitly provides the date June 30, 2025.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Phôi giấy chứng nhận kiểm định và tem kiểm định theo mẫu cũ đã sản xuất",
+            "quote": "Các phôi giấy chứng nhận kiểm định và tem kiểm định theo mẫu tại Thông tư số 16/2021/TT-BGTVT ngày 12 tháng 8 năm 2021 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm định an toàn kỹ thuật và bảo vệ môi trường phương tiện giao thông cơ giới đường bộ, Thông tư số 16/2014/TT-BGTVT ngày 13 tháng 5 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về điều kiện đối với xe chở hàng bốn bánh có gắn động cơ và người điều khiển tham gia giao thông đường bộ, Thông tư số 86/2014/TT-BGTVT ngày 31 tháng 12 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về điều kiện đối với xe chở người bốn bánh có gắn động cơ và người điều khiển tham gia giao thông trong phạm vi hạn chế, Thông tư số 89/2015/TT-BGTVT ngày 31 tháng 12 năm 2015 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng đã sản xuất thì được tiếp tục sử dụng đến hết ngày 30 tháng 6 năm 2025."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 3881,
+    "completion_tokens": 809,
+    "total_tokens": 4690
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 3.45
+}

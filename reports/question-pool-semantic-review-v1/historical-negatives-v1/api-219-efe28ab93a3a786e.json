@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4108,
+    "completion_tokens": 483,
+    "total_tokens": 4591
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0193::historical-rejudge::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản đề cập đến chi phí kiểm định xe cơ giới, không liên quan đến thẩm quyền ban hành tiêu chuẩn giáo viên dạy lái xe hay giấy phép đào tạo lái xe."
+      },
+      {
+        "id": "s500_0205::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định trách nhiệm chấp hành yêu cầu của Cảnh sát giao thông và việc huy động hỗ trợ từ tổ chức, cá nhân nước ngoài trong trường hợp cấp bách, không đề cập đến chế độ đền bù thiệt hại cho phương tiện dân sự được huy động."
+      },
+      {
+        "id": "s500_0205::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định về chương trình đào tạo lái xe và tiêu chuẩn cơ sở đào tạo lái xe, không liên quan đến việc đền bù thiệt hại phương tiện dân sự."
+      },
+      {
+        "id": "s500_0205::historical-rejudge::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định thẩm quyền huy động phương tiện, thiết bị dân sự trong trường hợp cấp bách nhưng không chứa thông tin về việc đền bù hay giải quyết quyền lợi khi phương tiện bị thiệt hại."
+      }
+    ]
+  },
+  "seconds": 2.3
+}

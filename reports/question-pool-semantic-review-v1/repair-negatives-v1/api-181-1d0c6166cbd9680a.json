@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4229,
+    "completion_tokens": 428,
+    "total_tokens": 4657
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0216::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses driver training standards for motor vehicles set by the Minister of Transport, which is completely unrelated to the publishing location of lists of inspection centers and suspended inspectors by the Department of Transport."
+      },
+      {
+        "id": "s500_0216::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage deals with the extension of vehicle circulation time under the GMS Agreement, which is completely unrelated to publishing lists of inspection centers and suspended inspectors."
+      },
+      {
+        "id": "s500_0252::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses cargo loading length limits and inspection certificates for trailers/semi-trailers, which is unrelated to the conditions for cutting the corners of inspection certificates due to vehicle defects."
+      },
+      {
+        "id": "s500_0252::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage outlines general principles of road traffic safety and order, which is completely unrelated to cutting corners of inspection certificates for failing vehicles."
+      }
+    ]
+  },
+  "seconds": 2.44
+}

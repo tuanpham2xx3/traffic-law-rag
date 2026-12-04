@@ -1,0 +1,46 @@
+{
+  "inputs": {
+    "C:\\PROJECT\\GP-corpus-clean-v2\\data\\laws\\workspace_v2\\build\\base\\corpus_v1_chunks.jsonl": "b57c93aabcf57fca9c89fade67f76c99b4b68f3543d73bf2c2263320e79448c5",
+    "C:\\PROJECT\\GP\\reports\\production-candidate-20261010\\P4\\source-corpus.jsonl": "f32e3c3adb2ae04fbc9654bfcc18ca7d952cde4a0054d99b00e4ab34aed63a9e",
+    "C:\\PROJECT\\GP\\reports\\question-pool-train-v1-split-v4\\component-registry.json": "8ea05075968d13104db0a61f185166241e9a4bad87d3251b78f4042e7406cba0",
+    "C:\\PROJECT\\GP\\reports\\question-pool-train-v1-split-v4\\source-relation-closure.json": "13c4cbe3b1d6b3e9330fc8c0fd2b20057930c55d26391b4d1ab93441c8bbe698",
+    "C:\\PROJECT\\GP\\reports\\reranker-source-correction-20261027\\relations-v2\\family-decisions.json": "c5175bb4559cfe971e5620be5f57c9c8ff04e2139e9378c276668ec79aed1608",
+    "C:\\PROJECT\\GP\\reports\\reranker-source-correction-20261027\\relations-v2\\relation-edges.json": "a52993d34e0cd144587a97f94c94a80e2933abb78ff80db0c059128280e7c080",
+    "C:\\PROJECT\\GP\\reports\\synthetic-500-20261025\\split-manifest.json": "9313ee0302fcaf932624ef983bce0c5d5b24e8bd2f13bf6b39be8ab82ea491de",
+    "C:\\PROJECT\\GP\\tools\\data\\question_pool_train_v1_holdout_source.py": "4416f3fabf75e0a765586eb032c352089a4bde743844f1d091b3266d214b3fe1",
+    "C:\\PROJECT\\GP\\tools\\data\\question_pool_train_v1_split_v4.py": "cacd579027f51d054b4b04c4aace0156e3db497771e71b6452fe65949e5cf96b"
+  },
+  "outputs": {
+    "source-rebind.jsonl": "8a8e26ae227443bb6353bda54f40e558b04d37b661243f90cc3c15626d155973",
+    "summary.json": "c571bfcd83362c35657ff0bf1dff604c680f370a19405c62593b0dd0fcee1bdb"
+  },
+  "provider_calls": 0,
+  "reviewer": "Codex /root",
+  "schema": "question-pool-train-v1-holdout-source-manifest-v1",
+  "summary": {
+    "current_relation_closure_families": 508,
+    "current_relation_edge_rows": 1450,
+    "current_train_component_overlap": 0,
+    "evaluation_questions_admitted": 0,
+    "exact_text_rebinds": 28,
+    "excluded_groups": 28,
+    "gate": "PASS_SOURCE_REBIND_CANDIDATE_GROUPS_NEED_QUERY_AUTHORING",
+    "gold_protected_groups": 28,
+    "historical_test_groups": 21,
+    "historical_validation_groups": 21,
+    "is_question_dataset": false,
+    "legal_validity_certified": false,
+    "missing_chunks": 0,
+    "provider_calls": 0,
+    "rebound_test_groups": 8,
+    "rebound_validation_groups": 6,
+    "reviewer": "Codex /root",
+    "schema": "question-pool-train-v1-holdout-source-summary-v1",
+    "sealed_test_sha256": "67ce3570dcb94333944e7c74e6c4d611e84ad79c40f5cca4c12a0dd6e0001ad4",
+    "test_components": 8,
+    "test_gold_opened": false,
+    "text_drift_chunks": 0,
+    "validation_components": 6,
+    "validation_test_component_overlap": 0
+  }
+}

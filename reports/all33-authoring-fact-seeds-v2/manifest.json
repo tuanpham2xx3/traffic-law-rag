@@ -1,0 +1,40 @@
+{
+  "schema": "reviewed50-authoring-fact-seeds-manifest-v1",
+  "passed": true,
+  "files": [
+    {
+      "path": "fact-seeds.jsonl",
+      "sha256": "92999e9661a4784912588b64cd3eaa403e5e9dc8b95b3254aab8fbeb71f4b113",
+      "size_bytes": 139560
+    },
+    {
+      "path": "summary.json",
+      "sha256": "e2e2a00f966757f0f723ede94a08a4e515b51ed65ca92da8fa52c617246a08b3",
+      "size_bytes": 745
+    }
+  ],
+  "inputs": [
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-source-scope-review-v2\\source-scope-approved-units.jsonl",
+      "sha256": "785119d93957af2c30c01cbbc01b4117ceac9c317a5ce318220348f165d04f1d"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-lineage-repaired-split-v2\\component-split.jsonl",
+      "sha256": "537e3a12afa15fc24e3112419e8f788aa1078b68c0de06fcb0d2a6e5d5dd2949"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-coverage-v2-r5\\02-answer-units\\answer-units.jsonl",
+      "sha256": "f4e9e0423e384f67238325f3a0879f5bffe102ee57509c1435da5ec5be194dc9"
+    },
+    {
+      "path": "C:\\PROJECT\\GP-corpus-clean-v2\\models\\legal-reranker-v2-int8\\tokenizer.json",
+      "sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\tools\\data\\all33_authoring_fact_seeds.py",
+      "sha256": "18a995ff98556a631cf44436f648bd1e93e3228ba6941a921ffceb39949422c8"
+    }
+  ],
+  "train_admitted": false,
+  "current_law_certified": false
+}

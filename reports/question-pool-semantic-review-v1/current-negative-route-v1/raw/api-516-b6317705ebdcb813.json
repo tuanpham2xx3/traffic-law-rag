@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4450,
+    "completion_tokens": 541,
+    "total_tokens": 4991,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1094
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "authoring-v3-12::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ đề cập đến công tác điều tra, giải quyết tai nạn giao thông, xử lý vi phạm hành chính và chống ùn tắc giao thông, không chứa thông tin về chủ thể chịu trách nhiệm hay căn cứ pháp lý thu, quản lý, sử dụng tiền bán hồ sơ đấu giá biển số xe.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không có thông tin về tổ chức hành nghề đấu giá tài sản hay trách nhiệm thu, quản lý, sử dụng tiền bán hồ sơ."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không đề cập đến khoản 3 Điều 66 và điểm d khoản 2 Điều 78 Luật Đấu giá tài sản."
+          }
+        ]
+      },
+      {
+        "id": "authoring-wave-01::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ quy định về việc Bộ Công an ký hợp đồng dịch vụ đấu giá biển số xe với tổ chức hành nghề đấu giá tài sản, hoàn toàn không có thông tin về thời hạn công khai, niêm yết quy chế đấu giá và danh sách biển số xe.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không nhắc tới thời hạn công khai, niêm yết quy chế đấu giá và danh sách biển số xe ít nhất 30 ngày trước ngày tổ chức phiên đấu giá."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 12.53,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

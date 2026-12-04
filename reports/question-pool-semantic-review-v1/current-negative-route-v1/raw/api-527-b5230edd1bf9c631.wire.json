@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-mYXkao_1FbnQ0-kPibSOmQY",
+  "object": "chat.completion",
+  "created": 1793361318,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"authoring-wave-manual-03::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ quy định về hiệu lực thi hành của Nghị định kể từ ngày 01/01/2025, hoàn toàn không chứa thông tin về địa điểm đăng tải và thời hạn công khai kế hoạch đấu giá biển số.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến việc kế hoạch đấu giá phải công khai trên Cổng thông tin Bộ Công an hay Trang thông tin Cục Cảnh sát giao thông.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến thời hạn công khai là 05 ngày làm việc kể từ ngày phê duyệt.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"authoring-wave-manual-04::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ quy định về mức chi bồi dưỡng làm thêm giờ cho cán bộ, công chức, viên chức và các lực lượng khác tham gia bảo đảm trật tự an toàn giao thông, không đề cập đến cơ quan chủ trì thực hiện Nghị định hay việc giám sát an ninh, an toàn đấu giá biển số.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có thông tin về việc Bộ Công an chủ trì thực hiện Nghị định và giao đơn vị giám sát, bảo đảm an ninh, an toàn quá trình đấu giá biển số.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4367,
+    "completion_tokens": 537,
+    "total_tokens": 4904,
+    "completion_tokens_details": {
+      "reasoning_tokens": 968
+    }
+  }
+}

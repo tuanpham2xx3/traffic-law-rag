@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-ezrkata0D-nNrfcP7LHsqAQ",
+  "object": "chat.completion",
+  "created": 1793342076,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0011::historical-negative-deficit::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses data storage time at the Department of Construction, which is unrelated to transporting goods on motorcycles.\"\n    },\n    {\n      \"id\": \"s500_0011::historical-negative-deficit::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses responsibilities of road traffic accident participants in providing identification information, which is unrelated to carrying goods on motorcycles.\"\n    },\n    {\n      \"id\": \"s500_0046::historical-negative-deficit::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses axle load limits and distances for dual axles, which is unrelated to investigating traffic accidents.\"\n    },\n    {\n      \"id\": \"s500_0046::historical-negative-deficit::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses transitional regulations for administrative procedure dossiers, which is unrelated to investigating traffic accidents.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4216,
+    "completion_tokens": 385,
+    "total_tokens": 4601
+  }
+}

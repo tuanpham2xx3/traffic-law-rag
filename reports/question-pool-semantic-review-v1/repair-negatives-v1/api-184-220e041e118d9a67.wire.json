@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-Pg_kaqOlL43Uz7sP0b6MsQw",
+  "object": "chat.completion",
+  "created": 1793331007,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0373::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage deals with providing information regarding highway maintenance and traffic incidents, which is unrelated to the definition and forms of traffic control.\"\n    },\n    {\n      \"id\": \"s500_0373::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses inspection fees for motor vehicles outside working hours, which is completely unrelated to traffic control activities.\"\n    },\n    {\n      \"id\": \"s500_0387::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage details the responsibilities of drivers involved in traffic accidents, which does not contain any information about the Department of Transport publishing lists of registrars.\"\n    },\n    {\n      \"id\": \"s500_0387::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage is about driving training centers storing examination monitoring data and results, which is unrelated to the publication of registrar lists by the Department of Transport.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4099,
+    "completion_tokens": 403,
+    "total_tokens": 4502
+  }
+}

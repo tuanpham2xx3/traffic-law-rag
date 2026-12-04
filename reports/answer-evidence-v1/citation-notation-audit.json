@@ -1,0 +1,1141 @@
+{
+  "shadow_only": true,
+  "serving_changes": 0,
+  "guard_changes": 0,
+  "original_scores_unchanged": true,
+  "no_gold_or_provider_calls": true,
+  "legal_correctness_verified": false,
+  "cases": 89,
+  "original_passed": 42,
+  "diagnostic_passed": 42,
+  "original_issues": {
+    "legal_candidate_claim_citation_missing": 21,
+    "legal_candidate_number_unsupported": 37,
+    "legal_candidate_citation_missing": 1,
+    "legal_candidate_answer_low_support": 1,
+    "legal_candidate_polarity_unsupported": 2
+  },
+  "diagnostic_issues": {
+    "legal_candidate_claim_citation_missing": 21,
+    "legal_candidate_number_unsupported": 37,
+    "legal_candidate_citation_missing": 1,
+    "legal_candidate_answer_low_support": 1,
+    "legal_candidate_polarity_unsupported": 2
+  },
+  "pins": {
+    "reports\\source-aware-grounded90-v1\\report.json": "73b2b1692833df930a20729785164bd62b00f45a31bf024451f64f16ce229386",
+    "reports\\source-aware-grounded90-v1\\contracts.json": "24e596bfc7faa61ed9dc80b3dc450610d3c95594edc2c8309778590f44046526",
+    "C:\\PROJECT\\GP\\tools\\eval\\answer_evidence_score_audit.py": "492b9994eb7769a0a505dde78e664f52c93777076dd2d32296a4ffbf6c453b3c",
+    "traffic_rag\\runtime\\legal_candidate_verifier.py": "787f737b8793f782535411851ed4ced303cc562aeb4c81ad093a352434170acb"
+  },
+  "rows": [
+    {
+      "id": "gqv2_ret_tt79_online_new_vehicle_registration",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "cec3e54adeb5d33a0638f6a3db2b6059172de97b0b5ac3f873e9771d8657c079",
+      "diagnostic_answer_sha256": "cec3e54adeb5d33a0638f6a3db2b6059172de97b0b5ac3f873e9771d8657c079"
+    },
+    {
+      "id": "gqv2_ret_tt79_registration_recall_procedure",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "original_answer_sha256": "883fa8485b25a0acaef16d398a5a38dad514fbeccd7240bb5de710a083e304cb",
+      "diagnostic_answer_sha256": "883fa8485b25a0acaef16d398a5a38dad514fbeccd7240bb5de710a083e304cb"
+    },
+    {
+      "id": "gqv2_ret_tt65_scope_restore_points",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "f00b7955e9cb7e3f60375f20495844f1a881f0f568901f11bb6150c726e8d8dd",
+      "diagnostic_answer_sha256": "f00b7955e9cb7e3f60375f20495844f1a881f0f568901f11bb6150c726e8d8dd"
+    },
+    {
+      "id": "gqv2_ret_tt65_motorbike_restore_points",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "a41c502779aad53d8e5f4e7bebc549bf3a7ecec81d51b1220c3d02f71954bec1",
+      "diagnostic_answer_sha256": "a41c502779aad53d8e5f4e7bebc549bf3a7ecec81d51b1220c3d02f71954bec1"
+    },
+    {
+      "id": "gqv2_ret_tt65_car_restore_points",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "original_answer_sha256": "0699feb191812679a03250c828c29b8d31b51e18afd7096e284a418e1c1f5130",
+      "diagnostic_answer_sha256": "0699feb191812679a03250c828c29b8d31b51e18afd7096e284a418e1c1f5130"
+    },
+    {
+      "id": "gqv2_ret_nd168_alcohol_over_80",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "210d201b41b56fe97805d007ca98c5519ed8b6ea4a616c90bcec3b2a63c34f09",
+      "diagnostic_answer_sha256": "210d201b41b56fe97805d007ca98c5519ed8b6ea4a616c90bcec3b2a63c34f09"
+    },
+    {
+      "id": "gqv2_ret_nd168_refuse_alcohol_test",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "725a98f972784f25800acf1ad199700837c80919447ec80a1d4dac188711fbc2",
+      "diagnostic_answer_sha256": "725a98f972784f25800acf1ad199700837c80919447ec80a1d4dac188711fbc2"
+    },
+    {
+      "id": "gqv2_ret_nd168_speed_20_to_35",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "1e5b4ddffd53a82b225e134ec530ddef385a876ba2ba0507f5dce537b94f4535",
+      "diagnostic_answer_sha256": "1e5b4ddffd53a82b225e134ec530ddef385a876ba2ba0507f5dce537b94f4535"
+    },
+    {
+      "id": "gqv2_ret_tt47_motorbike_emission_over_5_years",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "eadc68572ae652cf4425d8bb4c44e6386f21bb176dbff7bd92f8886ed0035a59",
+      "diagnostic_answer_sha256": "eadc68572ae652cf4425d8bb4c44e6386f21bb176dbff7bd92f8886ed0035a59"
+    },
+    {
+      "id": "gqv2_ret_law_ttatgtdb_stop_vehicle_definition",
+      "notation_removed": true,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "abee431144f6c2bfb8ffe0f173c82643ed9ca964184f0ee79dd1c2855536cc38",
+      "diagnostic_answer_sha256": "ba96e82e63673862aa3be0cc35373c511cd3e675d2d550bd893dee469b78ed21"
+    },
+    {
+      "id": "gqv2_ret_law_ttatgtdb_tunnel_stop",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "9e37b1eab8c0652a19a52c59bbc7b0428c9a5b248b37b5ad29356e75557b586c",
+      "diagnostic_answer_sha256": "9e37b1eab8c0652a19a52c59bbc7b0428c9a5b248b37b5ad29356e75557b586c"
+    },
+    {
+      "id": "gqv2_ret_law_ttatgtdb_priority_vehicles",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "def0a1feacb7f092949bbf14b593073793b50ee43ad188eacdcc4b5e2c6c98b1",
+      "diagnostic_answer_sha256": "def0a1feacb7f092949bbf14b593073793b50ee43ad188eacdcc4b5e2c6c98b1"
+    },
+    {
+      "id": "gqv2_ret_law_duongbo_road_components",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "aecb887fe63bca0b7275ae2311f6f6103e93c3b6df84ade14f68bb06741403b3",
+      "diagnostic_answer_sha256": "aecb887fe63bca0b7275ae2311f6f6103e93c3b6df84ade14f68bb06741403b3"
+    },
+    {
+      "id": "gqv2_ret_law_duongbo_infrastructure_protection",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "bbdfc846c330077565955deabe8afa0af72da7cdcf5e07d5f3878316888e3d18",
+      "diagnostic_answer_sha256": "bbdfc846c330077565955deabe8afa0af72da7cdcf5e07d5f3878316888e3d18"
+    },
+    {
+      "id": "gqv2_ret_law_duongbo_maintenance_actions",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "a894bf26226c4e8ffa291d51c9b9cad4562d7b52ceb684d981a48b96bb40ebbf",
+      "diagnostic_answer_sha256": "a894bf26226c4e8ffa291d51c9b9cad4562d7b52ceb684d981a48b96bb40ebbf"
+    },
+    {
+      "id": "gqv2_rag_tt79_online_registration_no_vehicle_check",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "285db1e1e0f9c26f574a1a122f2b3e16164a98426fab9b65203ca92ff30c9f9e",
+      "diagnostic_answer_sha256": "285db1e1e0f9c26f574a1a122f2b3e16164a98426fab9b65203ca92ff30c9f9e"
+    },
+    {
+      "id": "gqv2_rag_tt65_motorbike_restore_points",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "original_answer_sha256": "a0aafc812c0f9bb8ac43d5afd5dd3e5a62fe53eb68c722551224baffd3734316",
+      "diagnostic_answer_sha256": "a0aafc812c0f9bb8ac43d5afd5dd3e5a62fe53eb68c722551224baffd3734316"
+    },
+    {
+      "id": "gqv2_rag_tt65_car_restore_points",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "0bcb97190206fba84a53e925c894cd4e48b2b98c52a4bf65fd8dd4c9327e2e77",
+      "diagnostic_answer_sha256": "0bcb97190206fba84a53e925c894cd4e48b2b98c52a4bf65fd8dd4c9327e2e77"
+    },
+    {
+      "id": "gqv2_rag_nd168_alcohol_over_80_penalty",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "062f71500d7bb90048efc9ca80d9a558de64341d4a0385ed8bb4bff707d21af1",
+      "diagnostic_answer_sha256": "062f71500d7bb90048efc9ca80d9a558de64341d4a0385ed8bb4bff707d21af1"
+    },
+    {
+      "id": "gqv2_rag_nd168_speed_20_to_35_penalty",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "cc01b784f003a2a21d0e66275f31969965baa447f17ff41ae22c3d4e0a4e24d5",
+      "diagnostic_answer_sha256": "cc01b784f003a2a21d0e66275f31969965baa447f17ff41ae22c3d4e0a4e24d5"
+    },
+    {
+      "id": "gqv2_rag_tt47_motorbike_emission_over_5_years",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "8df8098a560e03a151b6dd054a89db0cf196f5877aac282c8813c95213289333",
+      "diagnostic_answer_sha256": "8df8098a560e03a151b6dd054a89db0cf196f5877aac282c8813c95213289333"
+    },
+    {
+      "id": "gqv2_rag_law_ttatgtdb_stop_vehicle_definition",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "2c48902e7d125fc529b3921c8bfb38beb86ce6df511d7cac7e21d8af75200892",
+      "diagnostic_answer_sha256": "2c48902e7d125fc529b3921c8bfb38beb86ce6df511d7cac7e21d8af75200892"
+    },
+    {
+      "id": "gqv2_rag_law_duongbo_road_components",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "560178d1d3f681e11c02119323b58910a32807db5c39ed0c83bda92bf2268378",
+      "diagnostic_answer_sha256": "560178d1d3f681e11c02119323b58910a32807db5c39ed0c83bda92bf2268378"
+    },
+    {
+      "id": "gqv2_rag_unanswerable_toll_fee_2026",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_citation_missing",
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_answer_low_support",
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_citation_missing",
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_answer_low_support",
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "df69ed82a9969b4f2fd2676407b18f2ab3d0d7772cec4e0274fb529f446ebc56",
+      "diagnostic_answer_sha256": "df69ed82a9969b4f2fd2676407b18f2ab3d0d7772cec4e0274fb529f446ebc56"
+    },
+    {
+      "id": "gqv2_rag_unanswerable_vehicle_insurance",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "6583bd00c193ef529220e3348921bf80919375b1a2d49ac992f34b47b395fb89",
+      "diagnostic_answer_sha256": "6583bd00c193ef529220e3348921bf80919375b1a2d49ac992f34b47b395fb89"
+    },
+    {
+      "id": "gqv2_rag_unanswerable_foreign_license_conversion",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "e1ac74a5075163178a5b5e90596974c33c233f2777b7e63443d2fbaba2bda60c",
+      "diagnostic_answer_sha256": "e1ac74a5075163178a5b5e90596974c33c233f2777b7e63443d2fbaba2bda60c"
+    },
+    {
+      "id": "gqv2_val_tt65_effective_from_2025",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "d22ff357e0a0a57394dbf469365eef8ac949158df1a2c07c7016c68afbb9908b",
+      "diagnostic_answer_sha256": "d22ff357e0a0a57394dbf469365eef8ac949158df1a2c07c7016c68afbb9908b"
+    },
+    {
+      "id": "gqv2_val_tt79_effective_from_2025",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "original_answer_sha256": "ea68dfb74861ae89635b76dab8e6580dcbd66bc9ca20184d97abce708c6ae98d",
+      "diagnostic_answer_sha256": "ea68dfb74861ae89635b76dab8e6580dcbd66bc9ca20184d97abce708c6ae98d"
+    },
+    {
+      "id": "gqv2_val_tt79_repeals_tt24_with_exception",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "905e82dce9825424c4c13563beb5bdc785a178ed999cfad151ce6231dbcea46d",
+      "diagnostic_answer_sha256": "905e82dce9825424c4c13563beb5bdc785a178ed999cfad151ce6231dbcea46d"
+    },
+    {
+      "id": "gqv2_val_tt47_replaces_tt16_from_2025",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "6e0da1ac00bff537c488089a49bb3b24ed28d2733248686fd3fad06c79535839",
+      "diagnostic_answer_sha256": "6e0da1ac00bff537c488089a49bb3b24ed28d2733248686fd3fad06c79535839"
+    },
+    {
+      "id": "gqv2_val_tt79_old_machine_registration_until_2026",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "0a5710c92835e25d7e9cb0dfe0b99e31fc487144dd4c2cd61fb67385d856cd8f",
+      "diagnostic_answer_sha256": "0a5710c92835e25d7e9cb0dfe0b99e31fc487144dd4c2cd61fb67385d856cd8f"
+    },
+    {
+      "id": "gqv2_val_tt79_old_registration_forms_until_2025",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "ee08d435669921c58f09f405f028198a1ea04902685248691bae2ab20b4e9e8b",
+      "diagnostic_answer_sha256": "ee08d435669921c58f09f405f028198a1ea04902685248691bae2ab20b4e9e8b"
+    },
+    {
+      "id": "gqv2_val_driver_license_expired_not_effective",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "f80b04c350e4d5f14cabca6c03b532ecea8b3713f98da6f9114c6cb46e522b81",
+      "diagnostic_answer_sha256": "f80b04c350e4d5f14cabca6c03b532ecea8b3713f98da6f9114c6cb46e522b81"
+    },
+    {
+      "id": "gqv2_val_vehicle_registration_expired_exchange",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "bc4bd0e5e1a90b0b45ac45e12727e17bed68eefd538f95e16471556dd9ae8a68",
+      "diagnostic_answer_sha256": "bc4bd0e5e1a90b0b45ac45e12727e17bed68eefd538f95e16471556dd9ae8a68"
+    },
+    {
+      "id": "gqv2_mh_license_points_restore_motorbike",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "9de34fb04680b3aca6fa85e73f83f80c3f44624238bb297bdb96e07e65b5965d",
+      "diagnostic_answer_sha256": "9de34fb04680b3aca6fa85e73f83f80c3f44624238bb297bdb96e07e65b5965d"
+    },
+    {
+      "id": "gqv2_mh_license_points_restore_car",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "73dac84b9618b25cd6216f3b45ee6ff78edfd96fba9933e068798c19d10f23d9",
+      "diagnostic_answer_sha256": "73dac84b9618b25cd6216f3b45ee6ff78edfd96fba9933e068798c19d10f23d9"
+    },
+    {
+      "id": "gqv2_mh_license_points_auto_restore_12_months",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "09090f25c9d092945de1495ae84a40b55e61dc1fa3a0d5f902809475df1c94e1",
+      "diagnostic_answer_sha256": "09090f25c9d092945de1495ae84a40b55e61dc1fa3a0d5f902809475df1c94e1"
+    },
+    {
+      "id": "gqv2_mh_online_new_vehicle_registration_conditions",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "9f1b458898c5fc71c8317e40558017acf388982ab585015132584101e6730b29",
+      "diagnostic_answer_sha256": "9f1b458898c5fc71c8317e40558017acf388982ab585015132584101e6730b29"
+    },
+    {
+      "id": "gqv2_mh_vehicle_registration_expired_exchange",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "3a8f20ebe90bd169d9efca422cbe84c9e730e5fe31ad992ebd07d216af8a0fbb",
+      "diagnostic_answer_sha256": "3a8f20ebe90bd169d9efca422cbe84c9e730e5fe31ad992ebd07d216af8a0fbb"
+    },
+    {
+      "id": "gqv2_mh_motorbike_emission_over_5_years",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "81d6d1d82cae86568087517da16d35d09626481cc9f13a1b1c03140a8216eb11",
+      "diagnostic_answer_sha256": "81d6d1d82cae86568087517da16d35d09626481cc9f13a1b1c03140a8216eb11"
+    },
+    {
+      "id": "gqv2_mh_road_damage_and_maintenance_actions",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "022ef874804c9bf508b89ed2ebe3807ae4d543500a3583f5e860e25f183c93b1",
+      "diagnostic_answer_sha256": "022ef874804c9bf508b89ed2ebe3807ae4d543500a3583f5e860e25f183c93b1"
+    },
+    {
+      "id": "gqv2_mh_tt79_transition_special_machinery_registration",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "0baaa5d31739e28f1757bac2a6016e4de82b683e5dbc38d990cc14b402eec75e",
+      "diagnostic_answer_sha256": "0baaa5d31739e28f1757bac2a6016e4de82b683e5dbc38d990cc14b402eec75e"
+    },
+    {
+      "id": "gqv2_new_dev_001_rental_driver_license",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "79f9ee1c8d81d8bcea7014cdd8d86f81f55aa792720ec08cd35a843651e431f1",
+      "diagnostic_answer_sha256": "79f9ee1c8d81d8bcea7014cdd8d86f81f55aa792720ec08cd35a843651e431f1"
+    },
+    {
+      "id": "gqv2_new_dev_002_mortgaged_vehicle_registration_copy",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "ea6f85d3ff95f869d0c87e06d69a37ee260e2aa102de7ceef60bda6e7caf287f",
+      "diagnostic_answer_sha256": "ea6f85d3ff95f869d0c87e06d69a37ee260e2aa102de7ceef60bda6e7caf287f"
+    },
+    {
+      "id": "gqv2_new_dev_003_old_license_continues",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "5c3423906f7d8c71b4e603b81bb98466b3cb7c6729a0a1a1c5df6296968811e6",
+      "diagnostic_answer_sha256": "5c3423906f7d8c71b4e603b81bb98466b3cb7c6729a0a1a1c5df6296968811e6"
+    },
+    {
+      "id": "gqv2_new_dev_004_tt79_repeals_tt28_article2",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "original_answer_sha256": "47070b476c8a869c90415aceb9b913d4f5055e0e3a78c954d1900e8463a19940",
+      "diagnostic_answer_sha256": "47070b476c8a869c90415aceb9b913d4f5055e0e3a78c954d1900e8463a19940"
+    },
+    {
+      "id": "gqv2_new_dev_005_old_a1_exchange",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "original_answer_sha256": "8c9cb59bdec736891066524a3bdc6f7b859edabf14105e41bf73a869f4f0f737",
+      "diagnostic_answer_sha256": "8c9cb59bdec736891066524a3bdc6f7b859edabf14105e41bf73a869f4f0f737"
+    },
+    {
+      "id": "gqv2_new_dev_006_inspection_any_center",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "1b02108c20300a5b2ab528044947ad172a5bca6e08c4f90b610909fdc82712a8",
+      "diagnostic_answer_sha256": "1b02108c20300a5b2ab528044947ad172a5bca6e08c4f90b610909fdc82712a8"
+    },
+    {
+      "id": "gqv2_new_dev_007_who_is_vehicle_operator",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "4d896a9627ac056d188b8735970687d3ffc5830fff37815b51e47802bfdf1e0c",
+      "diagnostic_answer_sha256": "4d896a9627ac056d188b8735970687d3ffc5830fff37815b51e47802bfdf1e0c"
+    },
+    {
+      "id": "gqv2_new_dev_008_preapproved_expressway_project",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "23fe0c8248207b66b45a18a35833852262c49adabf12a4348f3071cda9c8d2e9",
+      "diagnostic_answer_sha256": "23fe0c8248207b66b45a18a35833852262c49adabf12a4348f3071cda9c8d2e9"
+    },
+    {
+      "id": "gqv2_new_dev_009_registration_submission_channels",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "575e1be18e3bffb1beb25aef0a47ef89c182eca8ecb67252d2efd1094c6e16c7",
+      "diagnostic_answer_sha256": "575e1be18e3bffb1beb25aef0a47ef89c182eca8ecb67252d2efd1094c6e16c7"
+    },
+    {
+      "id": "gqv2_new_dev_010_road_infrastructure_components",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "8223c552c82cc5f8dd309d46c725b91ef5a20b7d9fb210e4c9710d7c007474b9",
+      "diagnostic_answer_sha256": "8223c552c82cc5f8dd309d46c725b91ef5a20b7d9fb210e4c9710d7c007474b9"
+    },
+    {
+      "id": "gqv2_new_dev_011_expired_license_under_year_fine",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "0db6395ef89c261ad3c12e356747e87da4f13e6118c22b6a23663314e2ad5337",
+      "diagnostic_answer_sha256": "0db6395ef89c261ad3c12e356747e87da4f13e6118c22b6a23663314e2ad5337"
+    },
+    {
+      "id": "gqv2_new_dev_012_recovery_test_authorities",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "0846aea534d411dec76cd0f46dd991556bf37a0e95a59e401b71d9388d3197c6",
+      "diagnostic_answer_sha256": "0846aea534d411dec76cd0f46dd991556bf37a0e95a59e401b71d9388d3197c6"
+    },
+    {
+      "id": "gqv2_new_dev_013_road_law_effective_date",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "29ebbc86f04c57e4c0844f35102e89ba2855f42caa910373bdccdeb61b7a9246",
+      "diagnostic_answer_sha256": "29ebbc86f04c57e4c0844f35102e89ba2855f42caa910373bdccdeb61b7a9246"
+    },
+    {
+      "id": "gqv2_new_dev_014_driver_documents_and_eligibility",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "7fc6fc9268d4d4dc634a99c4baf44a4623e3dd77f34a41880cf3c03e973cb133",
+      "diagnostic_answer_sha256": "7fc6fc9268d4d4dc634a99c4baf44a4623e3dd77f34a41880cf3c03e973cb133"
+    },
+    {
+      "id": "gqv2_new_dev_015_unresolved_violation_registration",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "c9408391e9ef9b0d32f6159fe3407faed23c273239946ea24698574aa4e5edf2",
+      "diagnostic_answer_sha256": "c9408391e9ef9b0d32f6159fe3407faed23c273239946ea24698574aa4e5edf2"
+    },
+    {
+      "id": "gqv2_new_dev_016_old_a1_unexchanged_scope",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "2dffa0ec9eeaad9d1d9cd0679e184bcfb0c630c9f2ce4b317dd30879723767cd",
+      "diagnostic_answer_sha256": "2dffa0ec9eeaad9d1d9cd0679e184bcfb0c630c9f2ce4b317dd30879723767cd"
+    },
+    {
+      "id": "gqv2_new_dev_017_old_road_law_expiry",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "6d43cfaf45ff44289755f50991f2931ef9c2137575bcd616a14bb7c51d815c1a",
+      "diagnostic_answer_sha256": "6d43cfaf45ff44289755f50991f2931ef9c2137575bcd616a14bb7c51d815c1a"
+    },
+    {
+      "id": "gqv2_new_dev_018_old_b1_auto_exchange",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "2995dcf46d143f79a184c24dcd38a1c03deb82c66cc29412d193ffb72af0a4fa",
+      "diagnostic_answer_sha256": "2995dcf46d143f79a184c24dcd38a1c03deb82c66cc29412d193ffb72af0a4fa"
+    },
+    {
+      "id": "gqv2_new_dev_019_first_inspection_exemption",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "original_answer_sha256": "6e5c4c0501cad623606dd9d70f4aef216b9ef28c0d0443548023d0ec7877aab1",
+      "diagnostic_answer_sha256": "6e5c4c0501cad623606dd9d70f4aef216b9ef28c0d0443548023d0ec7877aab1"
+    },
+    {
+      "id": "gqv2_new_dev_020_road_user_definition",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "37541916548a07081adae90d528bf07ee67fac7c79cdbb5bca3b3627d69f0c89",
+      "diagnostic_answer_sha256": "37541916548a07081adae90d528bf07ee67fac7c79cdbb5bca3b3627d69f0c89"
+    },
+    {
+      "id": "gqv2_new_dev_021_existing_expressway_transition",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "0b95eebc326b26f5ed531814b9f9fa0f484394eb676e1d734f0a4ba7927fbf08",
+      "diagnostic_answer_sha256": "0b95eebc326b26f5ed531814b9f9fa0f484394eb676e1d734f0a4ba7927fbf08"
+    },
+    {
+      "id": "gqv2_new_dev_022_registration_fee_payment",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "424f6675216841927c4079f14ae2d09f2d1c1ed79841f320a2b9c64d2314de82",
+      "diagnostic_answer_sha256": "424f6675216841927c4079f14ae2d09f2d1c1ed79841f320a2b9c64d2314de82"
+    },
+    {
+      "id": "gqv2_new_dev_023_infrastructure_planning_period",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "d97d445c6c0fb1900cdb36fc6d14741eb641dab61c717e2f8ca8c8a182736997",
+      "diagnostic_answer_sha256": "d97d445c6c0fb1900cdb36fc6d14741eb641dab61c717e2f8ca8c8a182736997"
+    },
+    {
+      "id": "gqv2_new_dev_024_expired_license_one_year_fine",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "c55542e4d59657e8bda4cfed0b707849c022bc1ed2fa28e7a449409c9391828e",
+      "diagnostic_answer_sha256": "c55542e4d59657e8bda4cfed0b707849c022bc1ed2fa28e7a449409c9391828e"
+    },
+    {
+      "id": "gqv2_new_dev_025_who_may_take_recovery_test",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "867282fe2ac31fedf8cee345763abb9944bf608388750c3f7bd7a4df37aedbb1",
+      "diagnostic_answer_sha256": "867282fe2ac31fedf8cee345763abb9944bf608388750c3f7bd7a4df37aedbb1"
+    },
+    {
+      "id": "gqv2_new_dev_026_road_law_early_effective_provisions",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "92445ffb906dacb7fbc747cad930735ab49191f4b38d5e9cdb93501252048b49",
+      "diagnostic_answer_sha256": "92445ffb906dacb7fbc747cad930735ab49191f4b38d5e9cdb93501252048b49"
+    },
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "e3c50720c05e34aeb7a51e9c2b1167f1e27340362b24d0fb945dfb3dcb8fdfaf",
+      "diagnostic_answer_sha256": "e3c50720c05e34aeb7a51e9c2b1167f1e27340362b24d0fb945dfb3dcb8fdfaf"
+    },
+    {
+      "id": "gqv2_val_028_effective_action_roads",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "a0104b57545bb83154c74dc117aba2a3a3540b84b12b962a1c211fbf4c566e46",
+      "diagnostic_answer_sha256": "a0104b57545bb83154c74dc117aba2a3a3540b84b12b962a1c211fbf4c566e46"
+    },
+    {
+      "id": "gqv2_val_029_license_validity_idp",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "e6d3e095e5d21126b67b59c152b92cb73758d336ed77cadd34614c100e8f2978",
+      "diagnostic_answer_sha256": "e6d3e095e5d21126b67b59c152b92cb73758d336ed77cadd34614c100e8f2978"
+    },
+    {
+      "id": "gqv2_val_030_roads_repeal_exception",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "original_answer_sha256": "56b9a1efd0ae24e377469a87a93fe2b564d092dc789c52f2eec85efa4f37376a",
+      "diagnostic_answer_sha256": "56b9a1efd0ae24e377469a87a93fe2b564d092dc789c52f2eec85efa4f37376a"
+    },
+    {
+      "id": "gqv2_val_031_inspection_rules_replacement",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "73c3149f92d5165908a215e0348113e51fdd69df549d9ae86d61b21371f8240c",
+      "diagnostic_answer_sha256": "73c3149f92d5165908a215e0348113e51fdd69df549d9ae86d61b21371f8240c"
+    },
+    {
+      "id": "gqv2_val_032_offsite_inspection_conditions",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "b2ce2b8beae15fdc797930ba9b16226fe27981d300da90d179159165fce1c69c",
+      "diagnostic_answer_sha256": "b2ce2b8beae15fdc797930ba9b16226fe27981d300da90d179159165fce1c69c"
+    },
+    {
+      "id": "gqv2_val_033_overtaking_signal_decision",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "3b513236ed119ba188ddc90580faae46bfd8d3a50daa8fa2a687928dd417a870",
+      "diagnostic_answer_sha256": "3b513236ed119ba188ddc90580faae46bfd8d3a50daa8fa2a687928dd417a870"
+    },
+    {
+      "id": "gqv2_val_034_old_b1_transition_exchange",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "10bd27ee2b73b31659a6a5ca598bd8795804133acf7cd84d986801e668b70cb6",
+      "diagnostic_answer_sha256": "10bd27ee2b73b31659a6a5ca598bd8795804133acf7cd84d986801e668b70cb6"
+    },
+    {
+      "id": "gqv2_val_035_online_registration_vehicle_check",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "241335c8abf95f20bccba21d7f9790d3e4fd4235bb6c089e4941464c1f2bbd68",
+      "diagnostic_answer_sha256": "241335c8abf95f20bccba21d7f9790d3e4fd4235bb6c089e4941464c1f2bbd68"
+    },
+    {
+      "id": "gqv2_val_036_roadwork_no_permit_safety",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "8296a070a883fbd1c7a6decb5d90f9be6a36a4d6fc8564928d5e3e1bbc4bf4bc",
+      "diagnostic_answer_sha256": "8296a070a883fbd1c7a6decb5d90f9be6a36a4d6fc8564928d5e3e1bbc4bf4bc"
+    },
+    {
+      "id": "gqv2_val_037_alcohol_car_penalty_levels",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing"
+      ],
+      "original_answer_sha256": "90faeecc255d4e154d00c5ccecae2112c4988c4d1dceb18e78c045a9bd140821",
+      "diagnostic_answer_sha256": "90faeecc255d4e154d00c5ccecae2112c4988c4d1dceb18e78c045a9bd140821"
+    },
+    {
+      "id": "gqv2_val_038_zero_points_recovery_process",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "cd8316b223ded89972e523ad54499f7810f4f0f32cfdbc22812d09f6174f3f37",
+      "diagnostic_answer_sha256": "cd8316b223ded89972e523ad54499f7810f4f0f32cfdbc22812d09f6174f3f37"
+    },
+    {
+      "id": "gqv2_val_039_effective_dates_law_exception",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "c759a796ce7eecdcdfd7b41739f77066f1994228863289024afe5a50d07fd1f7",
+      "diagnostic_answer_sha256": "c759a796ce7eecdcdfd7b41739f77066f1994228863289024afe5a50d07fd1f7"
+    },
+    {
+      "id": "gqv2_val_040_rental_driver_license_requirements",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "c62680a61afd2d519fae0335620d0dfde7d0c3655633d22aba19d708748d7809",
+      "diagnostic_answer_sha256": "c62680a61afd2d519fae0335620d0dfde7d0c3655633d22aba19d708748d7809"
+    },
+    {
+      "id": "gqv2_val_041_old_a1_optional_exchange",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "444384a67a9bd2f6d3753f788ff197d7dae1c754eeb00446fd4b99bbc84e798e",
+      "diagnostic_answer_sha256": "444384a67a9bd2f6d3753f788ff197d7dae1c754eeb00446fd4b99bbc84e798e"
+    },
+    {
+      "id": "gqv2_val_042_license_expired_or_withdrawn",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported",
+        "legal_candidate_polarity_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported",
+        "legal_candidate_polarity_unsupported"
+      ],
+      "original_answer_sha256": "a637238c91e22c658a1535249195276e33db715377f278042349429232318c38",
+      "diagnostic_answer_sha256": "a637238c91e22c658a1535249195276e33db715377f278042349429232318c38"
+    },
+    {
+      "id": "gqv2_val_043_repeal_and_road_transition",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "948850df4b906f82c1000987e7714b8d5f63f128a05485a837b42c633c77f2bc",
+      "diagnostic_answer_sha256": "948850df4b906f82c1000987e7714b8d5f63f128a05485a837b42c633c77f2bc"
+    },
+    {
+      "id": "gqv2_val_044_tt47_replacement_date",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "f06b5337b8dc56689db9d091b478c8c179984001324617511d88f1a5bd3435b5",
+      "diagnostic_answer_sha256": "f06b5337b8dc56689db9d091b478c8c179984001324617511d88f1a5bd3435b5"
+    },
+    {
+      "id": "gqv2_val_045_clean_vehicle_inspection_transition",
+      "notation_removed": false,
+      "original_verdict": "passed",
+      "diagnostic_verdict": "passed",
+      "original_issue_codes": [],
+      "diagnostic_issue_codes": [],
+      "original_answer_sha256": "5cd8fd346a3d5ec4ba21634c7d8c59e14c88c5230dd8e16e21d81e7a43feb793",
+      "diagnostic_answer_sha256": "5cd8fd346a3d5ec4ba21634c7d8c59e14c88c5230dd8e16e21d81e7a43feb793"
+    },
+    {
+      "id": "gqv2_val_046_delayed_traffic_rule",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_number_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_number_unsupported"
+      ],
+      "original_answer_sha256": "153d3a976a47d55440414c9f1eaab9eb6bbb7ee77c1106fa89982410d7f925b3",
+      "diagnostic_answer_sha256": "153d3a976a47d55440414c9f1eaab9eb6bbb7ee77c1106fa89982410d7f925b3"
+    },
+    {
+      "id": "gqv2_val_047_old_training_transition",
+      "notation_removed": false,
+      "original_verdict": "rejected",
+      "diagnostic_verdict": "rejected",
+      "original_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_polarity_unsupported"
+      ],
+      "diagnostic_issue_codes": [
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_claim_citation_missing",
+        "legal_candidate_polarity_unsupported"
+      ],
+      "original_answer_sha256": "c09dc6bfa5ca1bbf6327cc81a4ef0a00206c2f1d242ecedf0612d9aeead337ba",
+      "diagnostic_answer_sha256": "c09dc6bfa5ca1bbf6327cc81a4ef0a00206c2f1d242ecedf0612d9aeead337ba"
+    }
+  ]
+}

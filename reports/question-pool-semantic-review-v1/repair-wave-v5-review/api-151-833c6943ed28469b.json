@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3603,
+    "completion_tokens": 512,
+    "total_tokens": 4115
+  },
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0018",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường",
+            "quote": "người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query can be fully answered based on positive_visible. The text states it references khoản 1 and allows requesting support from 'tổ chức, cá nhân nước ngoài'.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0032",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Bộ trưởng Bộ Giao thông vận tải",
+            "quote": "Bộ trưởng Bộ Giao thông vận tải"
+          },
+          {
+            "subject": "Bộ trưởng Bộ Quốc phòng, Bộ trưởng Bộ Công an",
+            "quote": "Bộ trưởng Bộ Quốc phòng, Bộ trưởng Bộ Công an"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The positive_visible text explicitly defines which authorities regulate the standards of motorcycle driver training facilities (Bộ trưởng Bộ Giao thông vận tải, and for military/police forces, Bộ trưởng Bộ Quốc phòng and Bộ trưởng Bộ Công an).",
+        "negatives": []
+      }
+    ]
+  },
+  "seconds": 3.53
+}

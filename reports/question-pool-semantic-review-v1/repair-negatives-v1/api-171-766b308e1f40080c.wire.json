@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-Gg_kavYxu9HPuw_Jz8OxCQ",
+  "object": "chat.completion",
+  "created": 1793330971,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0257::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses service fees for inspection outside working hours, which is completely unrelated to sharing database of motor vehicles.\"\n    },\n    {\n      \"id\": \"s500_0257::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses highway maintenance information and traffic status provision, which does not address the Cục Đăng kiểm Việt Nam sharing database.\"\n    },\n    {\n      \"id\": \"s500_0297::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses rules for transporting goods on motorbikes/bicycles, which is unrelated to the evaluation of emission testing facilities by the Department of Transport.\"\n    },\n    {\n      \"id\": \"s500_0297::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage outlines general principles of road traffic safety and order, containing no information about inspecting emission testing facilities.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4125,
+    "completion_tokens": 397,
+    "total_tokens": 4522
+  }
+}

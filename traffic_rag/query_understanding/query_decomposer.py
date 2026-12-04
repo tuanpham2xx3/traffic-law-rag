@@ -21,6 +21,20 @@ def _no_driver_license(folded: str) -> bool:
     )
 
 
+def _expired_driver_license(folded: str) -> bool:
+    return "het han" in folded and any(
+        term in folded for term in ("giay phep lai xe", "gplx", "bang lai")
+    )
+
+
+def _rental_driver_license_condition(folded: str) -> bool:
+    return (
+        any(term in folded for term in ("cho thue xe tu lai", "thue xe tu lai"))
+        and any(term in folded for term in ("giay phep lai xe", "gplx", "bang lai"))
+        and any(term in folded for term in ("dieu kien", "dap ung", "duoc giao xe"))
+    )
+
+
 def _alcohol_violation(folded: str) -> bool:
     return (
         "nong do con" in folded
@@ -186,8 +200,16 @@ def detect_actions(query: str) -> tuple[str, ...]:
         actions.append("ngoai le cho toi da hai nguoi tren xe may")
     if _speeding_violation(folded):
         actions.append("điều khiển xe chạy quá tốc độ quy định")
-    if _no_driver_license(folded):
+    if _expired_driver_license(folded):
+        actions.append(
+            "giấy phép lái xe hết hạn dưới một năm"
+            if re.search(r"\bduoi\s+(?:0?1|mot)\s+nam\b", folded)
+            else "giấy phép lái xe hết hạn"
+        )
+    elif _no_driver_license(folded):
         actions.append("không có giấy phép lái xe")
+    if _rental_driver_license_condition(folded):
+        actions.append("điều kiện giấy phép lái xe khi thuê xe tự lái")
     if "mat bang" in folded:
         actions.append("mất giấy phép lái xe")
     if _alcohol_violation(folded):
@@ -314,8 +336,22 @@ def decompose_query(
     if _speeding_violation(folded):
         add_issue("điều khiển xe chạy quá tốc độ quy định", source_span="quá tốc độ")
 
-    if _no_driver_license(folded):
+    if _expired_driver_license(folded):
+        expired_action = (
+            "giấy phép lái xe hết hạn dưới một năm"
+            if re.search(r"\bduoi\s+(?:0?1|mot)\s+nam\b", folded)
+            else "giấy phép lái xe hết hạn"
+        )
+        add_issue(expired_action, source_span="giấy phép lái xe hết hạn")
+    elif _no_driver_license(folded):
         add_issue("không có giấy phép lái xe", source_span="không có giấy phép lái xe")
+
+    if _rental_driver_license_condition(folded):
+        add_issue(
+            "điều kiện giấy phép lái xe khi thuê xe tự lái",
+            actor=("đơn vị cho thuê xe tự lái", "người thuê xe"),
+            source_span="giấy phép lái xe của người thuê xe tự lái",
+        )
 
     if "mat bang" in folded:
         add_issue("mất giấy phép lái xe", source_span="mất bằng")

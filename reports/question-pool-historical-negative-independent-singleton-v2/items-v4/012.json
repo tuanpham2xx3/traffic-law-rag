@@ -1,0 +1,62 @@
+{
+  "id": "coverage_e5011d79e583e973::historical-rejudge::0",
+  "packet_sha256": "1db55c2c3cda1280410670daaa4ba351d30233456d3b5811ad87848661ece49d",
+  "fact_revision_sha256": "0847fde8635b4f1719651e6a8ddbe83b3967822f42c0ec3711d93c6e22d19fd0",
+  "reviewer": "9router/ag/claude-sonnet-4-6",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-430-d6132d71b83b90c9.request.json": "2a864a4227e21d7e413b88dbbb38b9337cc32cf6609b90e166d6f399c1958d2e",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-430-d6132d71b83b90c9.json": "f3e662feb126e49c623ad090a713076372d7e1a81b6de1998fe657dc51ab54a5",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v4\\raw\\api-430-d6132d71b83b90c9.wire.json": "99d6b423bf30cfb63617ba04833d9aec79276053e3c5efa5139a95a7f7ee6c57"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 2969,
+    "completion_tokens": 228,
+    "total_tokens": 3197
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "coverage_e5011d79e583e973::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage (Điều 71) only lists types of road transport support services such as bus stations, rest stops, parking lots, freight agencies, etc. It contains no information about the obligations of freight transport hirers regarding packaging, labeling, or delivery of goods to transport operators. The required fact is entirely unsupported by this passage.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The passage discusses categories of road transport support services and does not mention any obligations of the person hiring freight transport (người thuê vận tải hàng hóa) regarding packaging goods correctly, marking symbols/codes, or delivering goods at the agreed time and place to the transport operator."
+          }
+        ]
+      }
+    ]
+  },
+  "verdict": {
+    "id": "coverage_e5011d79e583e973::historical-rejudge::0",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "The candidate passage (Điều 71) only lists types of road transport support services such as bus stations, rest stops, parking lots, freight agencies, etc. It contains no information about the obligations of freight transport hirers regarding packaging, labeling, or delivery of goods to transport operators. The required fact is entirely unsupported by this passage.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "The passage discusses categories of road transport support services and does not mention any obligations of the person hiring freight transport (người thuê vận tải hàng hóa) regarding packaging goods correctly, marking symbols/codes, or delivering goods at the agreed time and place to the transport operator."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  },
+  "actual_model": "claude-sonnet-4-6"
+}

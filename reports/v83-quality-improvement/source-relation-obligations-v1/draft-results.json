@@ -1,0 +1,135 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "baseline-1",
+      "prompt_sha256": "eafafe5406bc3e64d23e3b30e49e6e542ebe2ff09e9bd77ed8eb4ee79d4f44a6",
+      "ok": true,
+      "response": {
+        "answer": "Sự khác nhau giữa bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 và hạng D1 được quy định cụ thể như sau:\n\n- Đối với giấy phép lái xe hạng A1: Thời gian làm bài là 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, trong đó có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là kết quả từ 21/25 điểm trở lên; trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.\n\n- Đối với giấy phép lái xe hạng D1: Thời gian làm bài là 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, trong đó có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là kết quả từ 41/45 điểm trở lên; trường hợp đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3106.522,
+      "usage": {
+        "input_tokens": 1046,
+        "output_tokens": 334,
+        "thought_tokens": 0,
+        "total_tokens": 1755,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "baseline-2",
+      "prompt_sha256": "eafafe5406bc3e64d23e3b30e49e6e542ebe2ff09e9bd77ed8eb4ee79d4f44a6",
+      "ok": true,
+      "response": {
+        "answer": "Bài kiểm tra lý thuyết phục hồi điểm của giấy phép lái xe hạng A1 và hạng D1 có sự khác biệt cụ thể như sau:\n\n- Đối với hạng A1: Thời gian làm bài là 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là từ 21/25 điểm trở lên; trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.\n\n- Đối với hạng D1: Thời gian làm bài là 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là từ 41/45 điểm trở lên; trường hợp đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4958.482,
+      "usage": {
+        "input_tokens": 1046,
+        "output_tokens": 316,
+        "thought_tokens": 0,
+        "total_tokens": 1760,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "baseline-3",
+      "prompt_sha256": "eafafe5406bc3e64d23e3b30e49e6e542ebe2ff09e9bd77ed8eb4ee79d4f44a6",
+      "ok": true,
+      "response": {
+        "answer": "Quy định về bài kiểm tra lý thuyết phục hồi điểm giữa giấy phép lái xe hạng A1 và hạng D1 có sự khác biệt như sau:\n\n- Giấy phép lái xe hạng A1: Thời gian làm bài là 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là từ 21/25 điểm trở lên; trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.\n\n- Giấy phép lái xe hạng D1: Thời gian làm bài là 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là từ 41/45 điểm trở lên; trường hợp đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2675.786,
+      "usage": {
+        "input_tokens": 1046,
+        "output_tokens": 324,
+        "thought_tokens": 0,
+        "total_tokens": 1592,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "candidate-1",
+      "prompt_sha256": "38772a301a85ed44ded4b71cfb98c13e9c33e52ed05361ba65b875a836e8829d",
+      "ok": true,
+      "response": {
+        "answer": "Sự khác biệt về bài kiểm tra lý thuyết phục hồi điểm giữa giấy phép lái xe hạng A1 và hạng D1 như sau:\n\n- Giấy phép lái xe hạng A1: Thời gian làm bài là 19 phút; kết cấu gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 21/25 điểm trở lên (nếu kết quả từ 21/25 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu).\n\n- Giấy phép lái xe hạng D1: Thời gian làm bài là 26 phút; kết cấu gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 41/45 điểm trở lên (nếu kết quả từ 41/45 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu).",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2829.026,
+      "usage": {
+        "input_tokens": 1142,
+        "output_tokens": 308,
+        "thought_tokens": 0,
+        "total_tokens": 1811,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "candidate-2",
+      "prompt_sha256": "38772a301a85ed44ded4b71cfb98c13e9c33e52ed05361ba65b875a836e8829d",
+      "ok": true,
+      "response": {
+        "answer": "Sự khác biệt về thời gian, số lượng câu hỏi và ngưỡng đạt giữa bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 và hạng D1 được quy định cụ thể như sau:\n\n- Đối với giấy phép lái xe hạng A1:\n  + Thời gian làm bài: 19 phút.\n  + Số lượng câu hỏi: 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, bao gồm 01 câu điểm liệt).\n  + Ngưỡng đạt: Kết quả từ 21/25 điểm trở lên là đạt yêu cầu; nếu đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.\n\n- Đối với giấy phép lái xe hạng D1:\n  + Thời gian làm bài: 26 phút.\n  + Số lượng câu hỏi: 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, bao gồm 01 câu điểm liệt).\n  + Ngưỡng đạt: Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu; nếu đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2600.566,
+      "usage": {
+        "input_tokens": 1142,
+        "output_tokens": 362,
+        "thought_tokens": 0,
+        "total_tokens": 1958,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "candidate-3",
+      "prompt_sha256": "38772a301a85ed44ded4b71cfb98c13e9c33e52ed05361ba65b875a836e8829d",
+      "ok": true,
+      "response": {
+        "answer": "Quy định về bài kiểm tra lý thuyết phục hồi điểm đối với GPLX hạng A1 và hạng D1 có sự khác nhau cụ thể như sau:\n\n- Đối với GPLX hạng A1: Thời gian làm bài là 19 phút; kết cấu gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 21/25 điểm trở lên (trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu).\n\n- Đối với GPLX hạng D1: Thời gian làm bài là 26 phút; kết cấu gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 41/45 điểm trở lên (trường hợp đạt từ 41/45 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu).",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2465.929,
+      "usage": {
+        "input_tokens": 1142,
+        "output_tokens": 310,
+        "thought_tokens": 0,
+        "total_tokens": 1818,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5165,
+    "completion_tokens": 780,
+    "total_tokens": 5945,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2022
+    }
+  },
+  "response": {
+    "id": "job_c79668572304964d",
+    "source_hash": "310ef0bca868fba6376543c830017699c7b2758e0f2381bf65a4960af7be9b38",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "validity",
+        "subject": "Nghị định này",
+        "vehicle": null,
+        "action": "có hiệu lực thi hành",
+        "conditions": [],
+        "thresholds": [
+          "từ ngày 01 tháng 01 năm 2025"
+        ],
+        "exceptions": [],
+        "topic": "hiệu lực thi hành"
+      },
+      {
+        "id": "p2",
+        "fact": "Nghị định số 39/2023/NĐ-CP ngày 26 tháng 6 năm 2023 của Chính phủ quy định chi tiết một số điều Nghị quyết số 73/2022/QH15 ngày 15 tháng 11 năm 2022 của Quốc hội về thí điểm đấu giá biển số xe ô tô hết hiệu lực kể từ ngày Nghị định này có hiệu lực thi hành, trừ trường hợp quy định tại Điều 28 Nghị định này.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "validity",
+        "subject": "Nghị định số 39/2023/NĐ-CP ngày 26 tháng 6 năm 2023 của Chính phủ",
+        "vehicle": "xe ô tô",
+        "action": "hết hiệu lực",
+        "conditions": [
+          "kể từ ngày Nghị định này có hiệu lực thi hành"
+        ],
+        "thresholds": [],
+        "exceptions": [
+          "trường hợp quy định tại Điều 28 Nghị định này"
+        ],
+        "topic": "hiệu lực thi hành"
+      }
+    ],
+    "unresolved_scope": [
+      "Quy định chuyển tiếp/ngoại lệ cụ thể tại Điều 28 Nghị định này chưa nằm trong gói nội dung trích xuất"
+    ],
+    "completeness_notes": "Trích xuất đầy đủ các quy định về hiệu lực thi hành tại Điều 27 gồm thời điểm có hiệu lực và việc hết hiệu lực của văn bản trước đó.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định về thời điểm có hiệu lực thi hành của Nghị định"
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định về việc hết hiệu lực của Nghị định số 39/2023/NĐ-CP và trường hợp ngoại lệ"
+      }
+    ]
+  },
+  "seconds": 25.19,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

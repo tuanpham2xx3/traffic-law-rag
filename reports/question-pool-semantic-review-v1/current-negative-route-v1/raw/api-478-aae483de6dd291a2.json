@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3957,
+    "completion_tokens": 460,
+    "total_tokens": 4417,
+    "completion_tokens_details": {
+      "reasoning_tokens": 544
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "amendment-question-008::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn văn bản quy định về thời hạn lưu trữ dữ liệu sát hạch lái xe của cơ sở đào tạo lái xe (03 năm), không liên quan đến quy định lưu trữ dữ liệu của Sở Xây dựng theo Thông tư 14/2025/TT-BXD và không chứa thông tin về thời gian lưu trữ tối thiểu 50 năm.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn văn bản không đề cập đến thời gian lưu trữ tối thiểu là 50 năm mà chỉ đề cập đến thời hạn 03 năm đối với dữ liệu sát hạch lái xe."
+          }
+        ]
+      },
+      {
+        "id": "amendment-question-008::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn văn bản quy định về quản lý thu, nộp lệ phí vào ngân sách nhà nước, hoàn toàn không liên quan đến thời hạn lưu trữ dữ liệu thông tin của Sở Xây dựng.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn văn bản không chứa thông tin về thời gian lưu trữ tối thiểu 50 năm của Sở Xây dựng."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 10.95,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

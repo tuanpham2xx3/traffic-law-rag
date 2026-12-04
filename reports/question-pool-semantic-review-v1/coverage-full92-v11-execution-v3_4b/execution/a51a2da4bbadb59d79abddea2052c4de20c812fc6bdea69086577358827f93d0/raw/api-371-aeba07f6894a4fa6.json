@@ -1,0 +1,273 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 16935,
+    "completion_tokens": 3787,
+    "total_tokens": 20722,
+    "completion_tokens_details": {
+      "reasoning_tokens": 11130
+    }
+  },
+  "response": {
+    "id": "job_0e530e0bdecc5160",
+    "source_hash": "b0162e7a96d1dadac7512f581c08e8a6c46a153c70f17f3eae1a001a0efcc8af",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "reference_dependency",
+        "reason": "Điều khoản dẫn nhập nêu nguyên tắc chung giải quyết bồi thường theo pháp luật kinh doanh bảo hiểm và dẫn chiếu đến các nguyên tắc cụ thể tiếp theo, không chứa quy tắc xử sự độc lập."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định trách nhiệm của bên mua bảo hiểm, người được bảo hiểm phải thông báo ngay qua đường dây nóng và cứu chữa, bảo vệ hiện trường khi xảy ra tai nạn."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định điều cấm và ngoại lệ đối với việc di chuyển, tháo gỡ hoặc sửa chữa tài sản khi chưa có chấp thuận của doanh nghiệp bảo hiểm."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Quy định nghĩa vụ chủ động thu thập và cung cấp tài liệu hồ sơ bồi thường thuộc trách nhiệm cho doanh nghiệp bảo hiểm."
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Quy định trách nhiệm tạo điều kiện thuận lợi cho doanh nghiệp bảo hiểm xác minh các tài liệu đã cung cấp."
+      },
+      {
+        "source_unit_id": "b6",
+        "status": "extracted",
+        "reason": "Quy định thời hạn 1 giờ để hướng dẫn an toàn, thủ tục và thời hạn 24 giờ để tổ chức giám định tổn thất của doanh nghiệp bảo hiểm."
+      },
+      {
+        "source_unit_id": "b7",
+        "status": "extracted",
+        "reason": "Quy định thời hạn và các tỷ lệ tạm ứng bồi thường thiệt hại về sức khỏe, tính mạng khi đã xác định tai nạn thuộc phạm vi bảo hiểm."
+      },
+      {
+        "source_unit_id": "b8",
+        "status": "extracted",
+        "reason": "Quy định tỷ lệ tạm ứng bồi thường khi chưa xác định phạm vi bảo hiểm và quyền yêu cầu Quỹ bảo hiểm xe cơ giới hoàn trả."
+      },
+      {
+        "source_unit_id": "b9",
+        "status": "extracted",
+        "reason": "Quy định thời hạn 5 ngày làm việc và hình thức gửi thông báo tai nạn cùng các trường hợp ngoại lệ."
+      }
+    ],
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Khi tai nạn xảy ra, bên mua bảo hiểm, người được bảo hiểm phải có trách nhiệm thông báo ngay cho doanh nghiệp bảo hiểm vào đường dây nóng để phối hợp giải quyết, tích cực cứu chữa, hạn chế thiệt hại về sức khỏe, tính mạng và tài sản, bảo vệ hiện trường tai nạn.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "bên mua bảo hiểm, người được bảo hiểm",
+        "vehicle": "xe cơ giới",
+        "action": "thông báo ngay cho doanh nghiệp bảo hiểm vào đường dây nóng để phối hợp giải quyết, tích cực cứu chữa, hạn chế thiệt hại về sức khỏe, tính mạng và tài sản, bảo vệ hiện trường tai nạn",
+        "conditions": [
+          "khi tai nạn xảy ra"
+        ],
+        "thresholds": [
+          "thông báo ngay"
+        ],
+        "exceptions": [],
+        "topic": "Trách nhiệm của bên mua bảo hiểm, người được bảo hiểm khi xảy ra tai nạn"
+      },
+      {
+        "id": "p2",
+        "fact": "Khi tai nạn xảy ra, bên mua bảo hiểm, người được bảo hiểm không được di chuyển, tháo gỡ hoặc sửa chữa tài sản khi chưa có ý kiến chấp thuận của doanh nghiệp bảo hiểm, trừ trường hợp cần thiết để đảm bảo an toàn, đề phòng hạn chế thiệt hại về sức khỏe, tính mạng và tài sản hoặc phải thi hành theo yêu cầu của cơ quan có thẩm quyền.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "bên mua bảo hiểm, người được bảo hiểm",
+        "vehicle": "xe cơ giới",
+        "action": "không được di chuyển, tháo gỡ hoặc sửa chữa tài sản khi chưa có ý kiến chấp thuận của doanh nghiệp bảo hiểm",
+        "conditions": [
+          "khi tai nạn xảy ra",
+          "chưa có ý kiến chấp thuận của doanh nghiệp bảo hiểm"
+        ],
+        "thresholds": [],
+        "exceptions": [
+          "trường hợp cần thiết để đảm bảo an toàn, đề phòng hạn chế thiệt hại về sức khỏe, tính mạng và tài sản",
+          "phải thi hành theo yêu cầu của cơ quan có thẩm quyền"
+        ],
+        "topic": "Trách nhiệm bảo vệ tài sản và hiện trường tai nạn"
+      },
+      {
+        "id": "p3",
+        "fact": "Khi tai nạn xảy ra, bên mua bảo hiểm, người được bảo hiểm có trách nhiệm chủ động thu thập và cung cấp các tài liệu quy định trong hồ sơ bồi thường bảo hiểm thuộc trách nhiệm của bên mua bảo hiểm, người được bảo hiểm cho doanh nghiệp bảo hiểm theo quy định tại Điều 13 Nghị định số 67/2023/NĐ-CP.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "bên mua bảo hiểm, người được bảo hiểm",
+        "vehicle": "xe cơ giới",
+        "action": "chủ động thu thập và cung cấp các tài liệu quy định trong hồ sơ bồi thường bảo hiểm thuộc trách nhiệm của mình cho doanh nghiệp bảo hiểm theo quy định tại Điều 13 Nghị định số 67/2023/NĐ-CP",
+        "conditions": [
+          "khi tai nạn xảy ra"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Trách nhiệm cung cấp tài liệu hồ sơ bồi thường bảo hiểm"
+      },
+      {
+        "id": "p4",
+        "fact": "Khi tai nạn xảy ra, bên mua bảo hiểm, người được bảo hiểm có trách nhiệm tạo điều kiện thuận lợi cho doanh nghiệp bảo hiểm trong quá trình xác minh các tài liệu do mình cung cấp.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "bên mua bảo hiểm, người được bảo hiểm",
+        "vehicle": "xe cơ giới",
+        "action": "tạo điều kiện thuận lợi cho doanh nghiệp bảo hiểm trong quá trình xác minh các tài liệu do mình cung cấp",
+        "conditions": [
+          "khi tai nạn xảy ra",
+          "trong quá trình doanh nghiệp bảo hiểm xác minh các tài liệu do bên mua bảo hiểm, người được bảo hiểm cung cấp"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Trách nhiệm tạo điều kiện xác minh tài liệu bồi thường"
+      },
+      {
+        "id": "p5",
+        "fact": "Khi nhận được thông báo về tai nạn, trong vòng 1 giờ doanh nghiệp bảo hiểm phải hướng dẫn bên mua bảo hiểm, người được bảo hiểm các biện pháp bảo đảm an toàn, đề phòng hạn chế thiệt hại về người và tài sản, hướng dẫn hồ sơ, thủ tục yêu cầu bồi thường bảo hiểm.",
+        "source_unit_id": "b6",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "doanh nghiệp bảo hiểm",
+        "vehicle": "xe cơ giới",
+        "action": "hướng dẫn bên mua bảo hiểm, người được bảo hiểm các biện pháp bảo đảm an toàn, đề phòng hạn chế thiệt hại về người và tài sản, hướng dẫn hồ sơ, thủ tục yêu cầu bồi thường bảo hiểm",
+        "conditions": [
+          "khi nhận được thông báo về tai nạn"
+        ],
+        "thresholds": [
+          "trong vòng 1 giờ kể từ khi nhận được thông báo về tai nạn"
+        ],
+        "exceptions": [],
+        "topic": "Thời hạn và trách nhiệm hướng dẫn thủ tục bồi thường của doanh nghiệp bảo hiểm"
+      },
+      {
+        "id": "p6",
+        "fact": "Khi nhận được thông báo về tai nạn, doanh nghiệp bảo hiểm phải phối hợp chặt chẽ với bên mua bảo hiểm, người được bảo hiểm, người thứ ba và các bên liên quan trong vòng 24 giờ tổ chức thực hiện việc giám định tổn thất xác định nguyên nhân và mức độ tổn thất làm căn cứ giải quyết bồi thường bảo hiểm.",
+        "source_unit_id": "b6",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "doanh nghiệp bảo hiểm",
+        "vehicle": "xe cơ giới",
+        "action": "phối hợp chặt chẽ với bên mua bảo hiểm, người được bảo hiểm, người thứ ba và các bên liên quan tổ chức thực hiện việc giám định tổn thất xác định nguyên nhân và mức độ tổn thất làm căn cứ giải quyết bồi thường bảo hiểm",
+        "conditions": [
+          "khi nhận được thông báo về tai nạn"
+        ],
+        "thresholds": [
+          "trong vòng 24 giờ kể từ khi nhận được thông báo về tai nạn"
+        ],
+        "exceptions": [],
+        "topic": "Thời hạn và trách nhiệm tổ chức giám định tổn thất của doanh nghiệp bảo hiểm"
+      },
+      {
+        "id": "p7",
+        "fact": "Trong vòng 3 ngày làm việc kể từ ngày nhận được thông báo của bên mua bảo hiểm, người được bảo hiểm về vụ tai nạn, trường hợp đã xác định được vụ tai nạn thuộc phạm vi bồi thường thiệt hại, doanh nghiệp bảo hiểm phải tạm ứng bồi thường đối với thiệt hại về sức khỏe, tính mạng là 70% mức bồi thường bảo hiểm ước tính theo quy định cho một người trong một vụ tai nạn đối với trường hợp tử vong và 50% mức bồi thường bảo hiểm ước tính theo quy định cho một người trong một vụ tai nạn đối với trường hợp tổn thương bộ phận.",
+        "source_unit_id": "b7",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "doanh nghiệp bảo hiểm",
+        "vehicle": "xe cơ giới",
+        "action": "tạm ứng bồi thường đối với thiệt hại về sức khỏe, tính mạng",
+        "conditions": [
+          "nhận được thông báo của bên mua bảo hiểm, người được bảo hiểm về vụ tai nạn",
+          "đã xác định được vụ tai nạn thuộc phạm vi bồi thường thiệt hại"
+        ],
+        "thresholds": [
+          "trong vòng 3 ngày làm việc kể từ ngày nhận được thông báo về vụ tai nạn",
+          "70% mức bồi thường bảo hiểm ước tính theo quy định cho một người trong một vụ tai nạn đối với trường hợp tử vong",
+          "50% mức bồi thường bảo hiểm ước tính theo quy định cho một người trong một vụ tai nạn đối với trường hợp tổn thương bộ phận"
+        ],
+        "exceptions": [],
+        "topic": "Mức và thời hạn tạm ứng bồi thường khi đã xác định thuộc phạm vi bảo hiểm"
+      },
+      {
+        "id": "p8",
+        "fact": "Trong vòng 3 ngày làm việc kể từ ngày nhận được thông báo của bên mua bảo hiểm, người được bảo hiểm về vụ tai nạn, trường hợp chưa xác định được vụ tai nạn thuộc phạm vi bồi thường thiệt hại, doanh nghiệp bảo hiểm phải tạm ứng bồi thường đối với thiệt hại về sức khỏe, tính mạng là 30% giới hạn trách nhiệm bảo hiểm theo quy định cho một người trong một vụ tai nạn đối với trường hợp tử vong và ước tính tỷ lệ tổn thương từ 81% trở lên, hoặc 10% giới hạn trách nhiệm bảo hiểm theo quy định cho một người trong một vụ tai nạn đối với trường hợp ước tính tỷ lệ tổn thương từ 31% đến dưới 81%.",
+        "source_unit_id": "b8",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "doanh nghiệp bảo hiểm",
+        "vehicle": "xe cơ giới",
+        "action": "tạm ứng bồi thường đối với thiệt hại về sức khỏe, tính mạng",
+        "conditions": [
+          "nhận được thông báo của bên mua bảo hiểm, người được bảo hiểm về vụ tai nạn",
+          "chưa xác định được vụ tai nạn thuộc phạm vi bồi thường thiệt hại"
+        ],
+        "thresholds": [
+          "trong vòng 3 ngày làm việc kể từ ngày nhận được thông báo về vụ tai nạn",
+          "30% giới hạn trách nhiệm bảo hiểm theo quy định cho một người trong một vụ tai nạn đối với trường hợp tử vong và ước tính tỷ lệ tổn thương từ 81% trở lên",
+          "10% giới hạn trách nhiệm bảo hiểm theo quy định cho một người trong một vụ tai nạn đối với trường hợp ước tính tỷ lệ tổn thương từ 31% đến dưới 81%"
+        ],
+        "exceptions": [],
+        "topic": "Mức và thời hạn tạm ứng bồi thường khi chưa xác định thuộc phạm vi bảo hiểm"
+      },
+      {
+        "id": "p9",
+        "fact": "Sau khi đã thực hiện tạm ứng bồi thường, doanh nghiệp bảo hiểm có quyền yêu cầu Quỹ bảo hiểm xe cơ giới hoàn trả số tiền đã tạm ứng bồi thường trong trường hợp tai nạn được xác định thuộc loại trừ trách nhiệm bảo hiểm hoặc không thuộc phạm vi bảo hiểm.",
+        "source_unit_id": "b8",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "doanh nghiệp bảo hiểm",
+        "vehicle": "xe cơ giới",
+        "action": "yêu cầu Quỹ bảo hiểm xe cơ giới hoàn trả số tiền đã tạm ứng bồi thường",
+        "conditions": [
+          "đã thực hiện tạm ứng bồi thường",
+          "tai nạn được xác định thuộc loại trừ trách nhiệm bảo hiểm hoặc không thuộc phạm vi bảo hiểm"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Quyền yêu cầu Quỹ bảo hiểm xe cơ giới hoàn trả tiền tạm ứng bồi thường"
+      },
+      {
+        "id": "p10",
+        "fact": "Trong thời hạn 5 ngày làm việc kể từ ngày xảy ra tai nạn trừ trường hợp bất khả kháng hoặc trở ngại khách quan, bên mua bảo hiểm, người được bảo hiểm phải gửi thông báo tai nạn bằng văn bản hoặc thông qua hình thức điện tử cho doanh nghiệp bảo hiểm.",
+        "source_unit_id": "b9",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "bên mua bảo hiểm, người được bảo hiểm",
+        "vehicle": "xe cơ giới",
+        "action": "gửi thông báo tai nạn bằng văn bản hoặc thông qua hình thức điện tử cho doanh nghiệp bảo hiểm",
+        "conditions": [
+          "kể từ ngày xảy ra tai nạn"
+        ],
+        "thresholds": [
+          "trong thời hạn 5 ngày làm việc"
+        ],
+        "exceptions": [
+          "trường hợp bất khả kháng hoặc trở ngại khách quan"
+        ],
+        "topic": "Thời hạn và hình thức gửi thông báo tai nạn"
+      }
+    ],
+    "unresolved_scope": null,
+    "completeness_notes": "Đã xử lý đầy đủ các target bodies từ b1 đến b9. Thân b1 là điều khoản dẫn nhập/tham chiếu được ghi nhận trạng thái reference_dependency. Các thân b2 đến b9 được bóc tách đầy đủ theo từng nhánh hành vi, thời hạn, điều kiện và ngoại lệ."
+  },
+  "seconds": 104.11,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

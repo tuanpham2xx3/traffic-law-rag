@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-71jkauONPIrKrfcPlcDmiAY",
+  "object": "chat.completion",
+  "created": 1793349886,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_596d1160160dfc00\",\n  \"source_hash\": \"95f4ff2ae20dfd322424157b590190b6dfec1d4a3fd88202c96aee811b1a67be\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"validity\",\n      \"subject\": \"Nghị định này\",\n      \"vehicle\": null,\n      \"action\": \"có hiệu lực thi hành\",\n      \"conditions\": [],\n      \"thresholds\": [\n        \"kể từ ngày 01 tháng 01 năm 2025\"\n      ],\n      \"exceptions\": [],\n      \"topic\": \"Hiệu lực thi hành\"\n    }\n  ],\n  \"unresolved_scope\": [],\n  \"completeness_notes\": \"Trích xuất hoàn tất điều khoản hiệu lực thi hành của văn bản.\",\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định rõ thời điểm có hiệu lực thi hành của Nghị định kể từ ngày 01 tháng 01 năm 2025.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4168,
+    "completion_tokens": 380,
+    "total_tokens": 4548,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1263
+    }
+  }
+}

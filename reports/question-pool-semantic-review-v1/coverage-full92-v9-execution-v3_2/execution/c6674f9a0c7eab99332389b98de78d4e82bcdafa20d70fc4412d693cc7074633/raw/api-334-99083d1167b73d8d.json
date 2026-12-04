@@ -1,0 +1,221 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 19900,
+    "completion_tokens": 2763,
+    "total_tokens": 22663,
+    "completion_tokens_details": {
+      "reasoning_tokens": 15475
+    }
+  },
+  "response": {
+    "id": "job_59cefb9f60dc2204",
+    "source_hash": "20b9042c635fa3d9e7a5ecf188663dedeee77ef10b95d8b99ecc10f22817c581",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định thẩm quyền và trách nhiệm của Bộ Công an mở tài khoản chuyên thu tiền trúng đấu giá."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định nội dung chi phí tổ chức đấu giá trước khi nộp vào ngân sách nhà nước."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định nội dung chi phí quảng cáo phục vụ hoạt động đấu giá trước khi nộp vào ngân sách nhà nước."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Quy định nội dung chi phí quản trị Hệ thống quản lý đấu giá biển số xe trước khi nộp vào ngân sách nhà nước."
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Quy định quản lý của cơ quan thuế, thủ tục kê khai nộp hàng tháng và quyết toán theo năm của Bộ Công an đối với tiền bán đấu giá."
+      },
+      {
+        "source_unit_id": "b6",
+        "status": "extracted",
+        "reason": "Quy định nộp toàn bộ tiền bán đấu giá vào ngân sách trung ương."
+      },
+      {
+        "source_unit_id": "b7",
+        "status": "extracted",
+        "reason": "Quy định nộp toàn bộ tiền lãi phát sinh trên tài khoản chuyên thu vào ngân sách trung ương cùng tiền bán đấu giá."
+      }
+    ],
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Bộ Công an mở tài khoản chuyên thu tại ngân hàng, chi nhánh ngân hàng nước ngoài để thu tiền trúng đấu giá biển số xe.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ Công an",
+        "vehicle": null,
+        "action": "mở tài khoản chuyên thu tại ngân hàng, chi nhánh ngân hàng nước ngoài để thu tiền trúng đấu giá",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "tài khoản chuyên thu tiền trúng đấu giá"
+      },
+      {
+        "id": "p2",
+        "fact": "Nội dung chi phục vụ hoạt động đấu giá biển số xe trước khi nộp vào ngân sách nhà nước bao gồm các khoản chi phí tổ chức đấu giá (giá dịch vụ đấu giá, chi phí đấu giá thanh toán cho tổ chức hành nghề đấu giá tài sản theo quy định tại khoản 2 Điều 10 Nghị định 156/2024/NĐ-CP, chi phí gửi tin nhắn, chi phí hóa đơn, chi phí giải đáp thắc mắc trong quá trình tổ chức đấu giá và các chi phí hợp lệ khác).",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "nội dung chi phục vụ hoạt động đấu giá trước khi nộp vào ngân sách nhà nước",
+        "vehicle": null,
+        "action": "bao gồm các khoản chi phí tổ chức đấu giá (giá dịch vụ đấu giá, chi phí đấu giá thanh toán cho tổ chức hành nghề đấu giá tài sản theo quy định tại khoản 2 Điều 10 Nghị định 156/2024/NĐ-CP, chi phí gửi tin nhắn, chi phí hóa đơn, chi phí giải đáp thắc mắc trong quá trình tổ chức đấu giá và các chi phí hợp lệ khác)",
+        "conditions": [
+          "trước khi nộp vào ngân sách nhà nước"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "chi phí tổ chức đấu giá biển số xe"
+      },
+      {
+        "id": "p3",
+        "fact": "Nội dung chi phục vụ hoạt động đấu giá biển số xe trước khi nộp vào ngân sách nhà nước bao gồm chi phí quảng cáo.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "nội dung chi phục vụ hoạt động đấu giá trước khi nộp vào ngân sách nhà nước",
+        "vehicle": null,
+        "action": "bao gồm chi phí quảng cáo",
+        "conditions": [
+          "trước khi nộp vào ngân sách nhà nước"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "chi phí quảng cáo đấu giá biển số xe"
+      },
+      {
+        "id": "p4",
+        "fact": "Nội dung chi phục vụ hoạt động đấu giá biển số xe trước khi nộp vào ngân sách nhà nước bao gồm chi phí quản trị Hệ thống quản lý đấu giá biển số xe.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "nội dung chi phục vụ hoạt động đấu giá trước khi nộp vào ngân sách nhà nước",
+        "vehicle": null,
+        "action": "bao gồm chi phí quản trị Hệ thống quản lý đấu giá biển số xe",
+        "conditions": [
+          "trước khi nộp vào ngân sách nhà nước"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "chi phí quản trị hệ thống quản lý đấu giá biển số xe"
+      },
+      {
+        "id": "p5",
+        "fact": "Cơ quan thuế quản lý việc kê khai, nộp, quyết toán số tiền thu được từ đấu giá biển số xe sau khi trừ các khoản chi phục vụ hoạt động đấu giá và tiền lãi phát sinh (nếu có) trên số dư tài khoản chuyên thu của Bộ Công an theo quy định pháp luật về quản lý thuế.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "cơ quan thuế",
+        "vehicle": null,
+        "action": "quản lý kê khai, nộp, quyết toán tiền bán đấu giá và tiền lãi phát sinh (nếu có) trên số dư tài khoản chuyên thu của Bộ Công an theo quy định pháp luật về quản lý thuế",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "quản lý thuế đối với tiền bán đấu giá biển số xe"
+      },
+      {
+        "id": "p6",
+        "fact": "Chậm nhất ngày 20 hàng tháng, Bộ Công an (hoặc cơ quan được Bộ Công an giao quản lý thu, nộp tiền bán đấu giá) kê khai, nộp tiền bán đấu giá thu được tháng trước với cơ quan thuế theo Mẫu số 02 ban hành kèm theo Nghị định 156/2024/NĐ-CP.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ Công an (hoặc cơ quan được Bộ Công an giao quản lý thu, nộp tiền bán đấu giá)",
+        "vehicle": null,
+        "action": "kê khai, nộp tiền bán đấu giá thu được tháng trước với cơ quan thuế theo Mẫu số 02 ban hành kèm theo Nghị định 156/2024/NĐ-CP",
+        "conditions": [
+          "tiền bán đấu giá là số tiền thu được từ đấu giá biển số xe sau khi trừ các khoản chi phục vụ hoạt động đấu giá"
+        ],
+        "thresholds": [
+          "chậm nhất ngày 20 hàng tháng"
+        ],
+        "exceptions": [],
+        "topic": "kê khai và nộp tiền bán đấu giá biển số xe hàng tháng"
+      },
+      {
+        "id": "p7",
+        "fact": "Bộ Công an (hoặc cơ quan được Bộ Công an giao quản lý thu, nộp tiền bán đấu giá) thực hiện quyết toán tiền bán đấu giá theo năm theo Mẫu số 03 ban hành kèm theo Nghị định 156/2024/NĐ-CP theo quy định pháp luật quản lý thuế.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ Công an (hoặc cơ quan được Bộ Công an giao quản lý thu, nộp tiền bán đấu giá)",
+        "vehicle": null,
+        "action": "thực hiện quyết toán tiền bán đấu giá theo năm theo Mẫu số 03 ban hành kèm theo Nghị định 156/2024/NĐ-CP theo quy định pháp luật quản lý thuế",
+        "conditions": [
+          "tiền bán đấu giá là số tiền thu được từ đấu giá biển số xe sau khi trừ các khoản chi phục vụ hoạt động đấu giá"
+        ],
+        "thresholds": [
+          "theo năm"
+        ],
+        "exceptions": [],
+        "topic": "quyết toán tiền bán đấu giá biển số xe theo năm"
+      },
+      {
+        "id": "p8",
+        "fact": "Số tiền bán đấu giá biển số xe (sau khi trừ các khoản chi phục vụ hoạt động đấu giá) nộp toàn bộ vào ngân sách trung ương.",
+        "source_unit_id": "b6",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "số tiền bán đấu giá biển số xe",
+        "vehicle": null,
+        "action": "nộp toàn bộ vào ngân sách trung ương",
+        "conditions": [
+          "sau khi trừ các khoản chi phục vụ hoạt động đấu giá"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "nộp tiền bán đấu giá vào ngân sách trung ương"
+      },
+      {
+        "id": "p9",
+        "fact": "Tiền lãi phát sinh (nếu có) trên số dư tài khoản chuyên thu của Bộ Công an tại ngân hàng, chi nhánh ngân hàng nước ngoài phải nộp toàn bộ vào ngân sách trung ương, cùng với số tiền bán đấu giá thu được trong tháng phát sinh.",
+        "source_unit_id": "b7",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "tiền lãi phát sinh trên số dư tài khoản chuyên thu của Bộ Công an tại ngân hàng, chi nhánh ngân hàng nước ngoài",
+        "vehicle": null,
+        "action": "nộp toàn bộ vào ngân sách trung ương cùng với số tiền bán đấu giá thu được trong tháng phát sinh",
+        "conditions": [
+          "có phát sinh tiền lãi trên số dư tài khoản chuyên thu"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "nộp tiền lãi phát sinh vào ngân sách trung ương"
+      }
+    ],
+    "unresolved_scope": null,
+    "completeness_notes": "Trích xuất đầy đủ toàn bộ 7 target bodies (b1 đến b7) của Điều 24 Nghị định 156/2024/NĐ-CP, phân tách rõ ràng các nghĩa vụ mở tài khoản, các nội dung chi phí được trừ, quản lý thuế, kê khai/nộp hàng tháng, quyết toán năm và các khoản nộp ngân sách trung ương."
+  },
+  "seconds": 124.47,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

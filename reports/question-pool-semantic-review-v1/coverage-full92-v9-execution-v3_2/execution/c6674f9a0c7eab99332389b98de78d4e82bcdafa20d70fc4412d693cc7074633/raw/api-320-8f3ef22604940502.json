@@ -1,0 +1,181 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7254,
+    "completion_tokens": 1791,
+    "total_tokens": 9045,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3783
+    }
+  },
+  "response": {
+    "id": "job_d33b582f94ac09a3",
+    "source_hash": "d2bf37698e5b4591d0d40b6be11f495a7968256f59bf78a2f646a1db41f2d261",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Bộ trưởng Bộ Công an có thẩm quyền phê duyệt kế hoạch tổ chức đấu giá biển số xe cho từng phiên đấu giá.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ trưởng Bộ Công an",
+        "vehicle": "xe",
+        "action": "phê duyệt kế hoạch tổ chức đấu giá biển số xe cho từng phiên đấu giá",
+        "conditions": [
+          "Áp dụng cho từng phiên đấu giá"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thẩm quyền phê duyệt kế hoạch tổ chức đấu giá biển số xe"
+      },
+      {
+        "id": "p2",
+        "fact": "Kế hoạch tổ chức đấu giá biển số xe bao gồm nội dung chính là danh sách biển số xe đưa ra đấu giá.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Kế hoạch tổ chức đấu giá",
+        "vehicle": "xe",
+        "action": "bao gồm nội dung chính là danh sách biển số xe đưa ra đấu giá",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Nội dung kế hoạch tổ chức đấu giá biển số xe"
+      },
+      {
+        "id": "p3",
+        "fact": "Kế hoạch tổ chức đấu giá biển số xe bao gồm các nội dung chính là giá khởi điểm, bước giá và tiền đặt trước.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Kế hoạch tổ chức đấu giá",
+        "vehicle": "xe",
+        "action": "bao gồm các nội dung chính là giá khởi điểm, bước giá và tiền đặt trước",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Nội dung kế hoạch tổ chức đấu giá biển số xe"
+      },
+      {
+        "id": "p4",
+        "fact": "Kế hoạch tổ chức đấu giá biển số xe bao gồm nội dung chính là hình thức, phương thức tổ chức đấu giá.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Kế hoạch tổ chức đấu giá",
+        "vehicle": "xe",
+        "action": "bao gồm nội dung chính là hình thức, phương thức tổ chức đấu giá",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Nội dung kế hoạch tổ chức đấu giá biển số xe"
+      },
+      {
+        "id": "p5",
+        "fact": "Kế hoạch tổ chức đấu giá biển số xe bao gồm nội dung chính là thời gian tổ chức đấu giá.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Kế hoạch tổ chức đấu giá",
+        "vehicle": "xe",
+        "action": "bao gồm nội dung chính là thời gian tổ chức đấu giá",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Nội dung kế hoạch tổ chức đấu giá biển số xe"
+      },
+      {
+        "id": "p6",
+        "fact": "Kế hoạch tổ chức đấu giá biển số xe bao gồm các nội dung khác có liên quan.",
+        "source_unit_id": "b6",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Kế hoạch tổ chức đấu giá",
+        "vehicle": "xe",
+        "action": "bao gồm các nội dung khác có liên quan",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Nội dung kế hoạch tổ chức đấu giá biển số xe"
+      },
+      {
+        "id": "p7",
+        "fact": "Kế hoạch tổ chức đấu giá biển số xe phải được thông báo công khai trên Cổng thông tin điện tử của Bộ Công an, Trang thông tin điện tử Cục Cảnh sát giao thông có đường dẫn đến Trang thông tin đấu giá trực tuyến của tổ chức hành nghề đấu giá tài sản trong thời hạn 05 ngày làm việc kể từ ngày phê duyệt.",
+        "source_unit_id": "b7",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Kế hoạch tổ chức đấu giá",
+        "vehicle": "xe",
+        "action": "phải được thông báo công khai trên Cổng thông tin điện tử của Bộ Công an, Trang thông tin điện tử Cục Cảnh sát giao thông có đường dẫn đến Trang thông tin đấu giá trực tuyến của tổ chức hành nghề đấu giá tài sản",
+        "conditions": [
+          "Kể từ ngày phê duyệt kế hoạch"
+        ],
+        "thresholds": [
+          "05 ngày làm việc kể từ ngày phê duyệt"
+        ],
+        "exceptions": [],
+        "topic": "Thông báo công khai kế hoạch tổ chức đấu giá biển số xe"
+      }
+    ],
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định thẩm quyền phê duyệt kế hoạch tổ chức đấu giá của Bộ trưởng Bộ Công an."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định nội dung danh sách biển số xe đưa ra đấu giá trong kế hoạch tổ chức đấu giá."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định nội dung giá khởi điểm, bước giá và tiền đặt trước trong kế hoạch tổ chức đấu giá."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Quy định nội dung hình thức, phương thức tổ chức đấu giá trong kế hoạch tổ chức đấu giá."
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Quy định nội dung thời gian tổ chức đấu giá trong kế hoạch tổ chức đấu giá."
+      },
+      {
+        "source_unit_id": "b6",
+        "status": "extracted",
+        "reason": "Quy định các nội dung khác có liên quan trong kế hoạch tổ chức đấu giá."
+      },
+      {
+        "source_unit_id": "b7",
+        "status": "extracted",
+        "reason": "Quy định địa điểm và thời hạn thông báo công khai kế hoạch tổ chức đấu giá kể từ ngày phê duyệt."
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Toàn bộ 7 bodies mục tiêu của Điều 11 đã được trích xuất đầy đủ và phân tách chính xác theo từng quy định độc lập."
+  },
+  "seconds": 43.7,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

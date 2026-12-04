@@ -1,0 +1,40 @@
+{
+  "schema": "all33-lineage-repaired-split-v1",
+  "passed": true,
+  "baseline_lineage_overlap_after_repair": [],
+  "components": 971,
+  "component_split_counts": {
+    "excluded": 64,
+    "quarantine": 670,
+    "train": 232,
+    "test": 3,
+    "validation": 2
+  },
+  "candidate_unit_split_counts": {
+    "excluded": 0,
+    "quarantine": 5994,
+    "test": 10,
+    "train": 1796,
+    "validation": 27
+  },
+  "semantic_duplicate_closure_reviewed": false,
+  "split_frozen_for_authoring": false,
+  "authoring_authorized": false,
+  "protected_instruments": [
+    "ND-184-2025",
+    "ND-236-2026",
+    "TT-11-2024-BGTVT",
+    "TT-73-2024-BCA"
+  ],
+  "protected_components_quarantined": 87,
+  "protected_split_leaks": 0,
+  "baseline_eval_leaks": 0,
+  "reviewed_source_scope_witnesses": 50,
+  "reviewed_scope_proposal_split_counts": {
+    "quarantine": 26,
+    "train": 24
+  },
+  "current_law_certified": false,
+  "train_admitted": false,
+  "note": "Proposal derivative only. Applies protected-source locks and recovered baseline lineage; does not authorize questions."
+}

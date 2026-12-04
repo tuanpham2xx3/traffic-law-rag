@@ -1,0 +1,40 @@
+{
+  "schema": "luna-draft50-negative-candidate-review-manifest-v1",
+  "passed": true,
+  "files": [
+    {
+      "path": "candidates.jsonl",
+      "sha256": "1c3798f61d0198e7739321f547e06162ec475d76924886b70e4e1d53b88a2849",
+      "size_bytes": 290562
+    },
+    {
+      "path": "summary.json",
+      "sha256": "02e35410c2aef7b546a34578ba25b00dc05fbeaa97427a3ba499a67d17efeb3f",
+      "size_bytes": 1669
+    }
+  ],
+  "inputs": [
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\luna-draft50-output-v11\\questions.jsonl",
+      "sha256": "d59377d82f3d44e7600a349663cacf94b4d89a03d43c0907148132365a67cf39"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-luna-draft50-release-v1\\fact-seeds.jsonl",
+      "sha256": "92999e9661a4784912588b64cd3eaa403e5e9dc8b95b3254aab8fbeb71f4b113"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\train332-freeze-v1\\train.jsonl",
+      "sha256": "8010278abc16cb2da7515e53b984f28898310e45f6ba764c23eb064fc9defe5b"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\train332-freeze-v1\\manifest.json",
+      "sha256": "ad6bd66c83ae03ef0b4ac82dfc18364d033bd75268a77891409edee3879cd6b0"
+    },
+    {
+      "path": "C:\\PROJECT\\GP-corpus-clean-v2\\models\\legal-reranker-v2-int8\\tokenizer.json",
+      "sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7"
+    }
+  ],
+  "train_admitted": false,
+  "current_law_certified": false
+}

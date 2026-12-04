@@ -1,0 +1,51 @@
+{
+  "version": "fresh-grounded90-component-shadow-v1",
+  "shadow_only": true,
+  "promoted": false,
+  "component_research_not_acceptance": true,
+  "maximum_provider_attempts": 180,
+  "retry_attempts": 0,
+  "repair_attempts": 0,
+  "iteration_prior_attempts": 315,
+  "iteration_cap": 500,
+  "remaining_attempt_budget": 185,
+  "unused_reserve": 5,
+  "planned_case_denominator": 90,
+  "planned_diagnostic_denominator": 0,
+  "deferred_diagnostic_design_count": 10,
+  "full90_completeness_measured": false,
+  "input_pins": {
+    "reports\\source-aware-retrieval-next-v1\\source-aware-verification.json": "c5ef418a530a069821b303847e4692fdad00996e24a657d05738cf7abef15ae4",
+    "reports\\source-aware-retrieval-next-v1\\source-aware-request.json": "b64f50b78cdc97a1a579e3a02663f83afc2501fb56ac537e7cfccc1150d1b61d",
+    "reports\\source-aware-retrieval-next-v1\\source-aware-result.json": "01f00bb56bdeb4dad6dba8b5b9780801000a2ed209fb530dd7e25560ef5d216f",
+    "reports\\source-aware-retrieval-next-v1\\source-aware-sources.json": "82e824667098fc78ba3e61febf5f8c53f05a8d40319f5ad1ec363a6782b01620",
+    "reports\\source-aware-retrieval-next-v1\\PROTOCOL.md": "e8109066eac8133837a0891810f7575c4a3b94218b81692390a4ed65c3d29558",
+    "frontend\\e2e\\fixtures\\live-gold-cases.expanded-v83.json": "edf5ee7722d1ec14accf4197b689961ee53cc2adff288f542a2898fa4e3465c9",
+    "reports\\source-aware-retrieval-next-v1\\generation-k-v1\\generation-source-packs.json": "f335fa7d615cc9daa8874cbbc9bbc17d587eb642a0f41516bf756d2342e22f31",
+    "reports\\final-acceptance-next-v1\\corpus\\tt65-split-v1\\corpus_v1_chunks.candidate.jsonl": "0b76514fd2987e6d5b085e8c1a6a3e025efd448e6b46295f6c9cc83069cf9f21"
+  },
+  "code_pins": {
+    "C:\\PROJECT\\GP\\tools\\eval\\final_grounded_shadow.py": "276481973b4f107d54002db0a7a45906e6516bf2aadf0e12f521d12b7687dc45",
+    "C:\\PROJECT\\GP\\traffic_rag\\runtime\\proposition_review.py": "b1544b2e32fc41a8487a974b8dd7d257ca2e6999722c5d199ec6d09fe8dad337",
+    "C:\\PROJECT\\GP\\traffic_rag\\runtime\\answer_completeness.py": "09bf2257835d5f448529fc26352fa50cf15b3c0faeeaf951d246cbf29ff8a4b0",
+    "reports\\final-acceptance\\E2\\fresh-generation-protocol-v1.md": "1798b98cc0cac79f5011c1a68e6f3ae9cfe3c06769737b537dbeae5cf271fec0",
+    "tools\\eval\\proposition_shadow.py": "c680f14cee3283278e798620d6f67abf0554b1ebc47d1f9b995e0bab590f658e",
+    "tools\\eval\\proposition_scope_replay.py": "ada0e10bcb86e169842508e4aad30f9c2d5f2acb78705cb64ec9f282b818419a",
+    "traffic_rag\\runtime\\semantic_coverage.py": "a9830de083d95dc51f51433c250d1a9a2a5107a7e29e308d619043961aa88fa6",
+    "traffic_rag\\runtime\\gemini.py": "76b1c376330644fa18488a763f175f1aa3305faa3d6ebdba96f30a992dbbf1c9",
+    "traffic_rag\\runtime\\legal_candidate_verifier.py": "787f737b8793f782535411851ed4ced303cc562aeb4c81ad093a352434170acb",
+    "traffic_rag\\runtime\\legal_candidate_gate.py": "f0a426d398d3d125cc847551211c7297a8b83251e67e1b82caa93323f1ae2e98",
+    "traffic_rag\\runtime\\legal_candidate_selector.py": "1d67bb3ca256d0a85986fccc37858e2b869c97740ff352e876cfec5fe94ace4c",
+    "traffic_rag\\runtime\\legal_claims.py": "ffe452fe5c2b71cd0303096ee02e59ea688abf6673a916b61b0c062da16958df"
+  },
+  "pins": {
+    "contracts.json": "24e596bfc7faa61ed9dc80b3dc450610d3c95594edc2c8309778590f44046526",
+    "labels.json": "7190e5b9632191bf0d7a2500e6c2f4a78c8f45daba5714b23b914edff5a827c6",
+    "generation-jobs.json": "56360a3a31607c6ba7ee9c677efd6efbc68b14bd0666bc1807ada1688db40f5d",
+    "obligation-jobs.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "preparation-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "diagnostic-selection.json": "a5d21d8937febe4218d5a7440597c5c959bac5b4d7652e662db4db2b57f82d42"
+  },
+  "source_text_truncation": false,
+  "partition_mode": "deterministic_whole_draft_not_model_extraction"
+}

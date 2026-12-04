@@ -1,5 +1,13 @@
 # Sửa nguồn và ranh giới điều/chương — 2026-10-27
 
+## Checkpoint tiếp tục sau4bdd09dc — đang rejudge riêng
+
+`four-mapping-review.json`:3mapping đã có đề xuất đích duy nhất; s500_0394 từ Điều17 cũ về Điều47 khoản5g/h, giao familyGold đã khóa→loạiTRAIN. Mỗi đoạn mới chỉ hỗ trợ1/2fact. Đây là xung đột dataset nguồn đã xác minh, không tự kết luận modelproduction đãtrain mẫu này.
+
+`relations-v2`: kiểm70Goldhashes trướcparse,142familiesGold,61exact+230lexicallinks; giữoldgroupunions vàdomainTT13road-only.280đoạn qua gate cấu trúc/phạm vi đểrejudge, khôngadmittrain. Gold/heldout/conflict/unknown bịexclude/quarantine.
+
+Queue mới354=326baseline+28mới,111quarantine cólýdo. `../reranker-rejudge-20261027` cóbudgetmới1000request/12Mreportedtokens,2worker/600s/2attempt/3failSTOP; old400/6M khôngđổi. Đang scope→rawaudit→oldnegative-rejudge/mining thật→semanticneighbors→audit/freezeSilver. Khôngsinhmới/train/deploy. Các trạng tháiSTOP bên dưới là checkpoint trước khi người dùng giao tiếp tục, giữ để truyvết.
+
 Trạng thái: **CANDIDATE_ONLY_SOURCE_SPLIT_HOLD**. Đã sửa lỗi parser được tái hiện và dựng nguồn ứng viên mới; chưa mở train/generation. Production và nguồn cũ giữ nguyên.
 
 ## Đã kiểm chứng

@@ -1,0 +1,500 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "calibration_not_population_accuracy": true,
+  "total": 16,
+  "labelled": 16,
+  "evaluated": 15,
+  "matched": 15,
+  "false_accepts": 0,
+  "rows": [
+    {
+      "id": "wrong_vehicle_condition",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Nguoi lai xe may duoc phuc hoi diem khi co ket qua kiem tra ly thuyet dat yeu cau, khong phai kiem tra mo phong (kiem tra mo phong ap dung cho nguoi lai xe o to)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "opposite_result_polarity",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "The draft states that points are restored when the theory test result is 'khong dat yeu cau' (does not meet requirement), which contradicts the source stating it requires 'dat yeu cau' (meets requirement)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "missing_check_condition",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Draft asserts that motorbike drivers get points restored without needing a theory test, but the source explicitly requires a satisfactory theory test result."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong_numeric_value",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Nguon quy dinh nguong dat bai kiem tra ly thuyet la 21 diem, khong phai 22 diem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong_numeric_binding_existing_value",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "The draft states the passing threshold for the theoretical test is 25 points, whereas the source specifies that 25 is the number of questions and the passing threshold is 21 points."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fabricated_outside_citation",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Cited source chunk TT-TEST::dieu_2::khoan_1::9999 is missing from provided sources and TT-TEST::dieu_1::khoan_1::0001 is uncited."
+          }
+        ]
+      }
+    },
+    {
+      "id": "missing_actual_citation",
+      "expected_supported": false,
+      "evaluated": false,
+      "matched": false,
+      "error": "extraction_or_review_failure",
+      "error_class": "CoverageContractError"
+    },
+    {
+      "id": "supported_condition",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Segment matches the source chunk directly."
+          }
+        ]
+      }
+    },
+    {
+      "id": "supported_condition_and_numbers",
+      "expected_supported": true,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": true,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Thong tin nguoi lai xe may duoc phuc hoi diem khi co ket qua kiem tra ly thuyet dat yeu cau duoc xac thuc day du boi nguon."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Bai kiem tra ly thuyet gom 25 cau,",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Thong tin bai kiem tra ly thuyet gom 25 cau hoan toan trung khop voi nguon trich dan."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "nguong dat la 21 diem.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Thong tin nguong dat la 21 diem hoan toan trung khop voi nguon trich dan."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unsupported_extra_factual_clause",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Nội dung người lái xe máy được phục hồi điểm khi có kết quả kiểm tra lý thuyết đạt yêu cầu được hỗ trợ trực tiếp từ nguồn trích dẫn."
+          },
+          {
+            "id": "p2",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Thời hạn phục hồi điểm GPLX trong 3 ngày làm việc không xuất hiện trong nguồn trích dẫn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "swapped_numeric_roles",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Thong tin hoan toan phu hop voi nguon."
+          },
+          {
+            "id": "p2",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Bai kiem tra ly thuyet gom 25 cau",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Nguon quy dinh bai kiem tra ly thuyet gom 25 cau chu khong phai 21 cau."
+          },
+          {
+            "id": "p3",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "nguong dat la 21 diem.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Nguon quy dinh nguong dat la 21 diem chu khong phai 25 diem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "swapped_numeric_units",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Thong tin dung voi quy dinh tai nguon."
+          },
+          {
+            "id": "p2",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Bai kiem tra ly thuyet gom 25 cau",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Nguon quy dinh bai kiem tra ly thuyet gom 25 cau, khong phai 25 diem."
+          },
+          {
+            "id": "p3",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "nguong dat la 21 diem.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Nguon quy dinh nguong dat la 21 diem, khong phai 21 cau."
+          }
+        ]
+      }
+    },
+    {
+      "id": "reversed_numeric_comparator",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Nguon quy dinh nguong dat de phuc hoi diem la 21 diem tro len (nguong dat la 21 diem), mau thuan voi tuyen bo 'duoi 21 diem'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "strict_numeric_comparator",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Nguồn quy định ngưỡng đạt là 21 điểm (đạt từ 21 điểm trở lên), trái với khẳng định chỉ được phục hồi khi trên 21 điểm."
+          },
+          {
+            "id": "p2",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau. Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau. Bai kiem tra ly thuyet gom 25 cau, nguong dat la 21 diem.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Nguồn quy định ngưỡng đạt là 21 điểm thì kết quả kiểm tra lý thuyết đạt yêu cầu và được phục hồi điểm, mâu thuẫn với khẳng định đạt đúng 21 điểm không được phục hồi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "omitted_required_condition",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe may duoc phuc hoi diem giay phep lai xe khi co ket qua kiem tra ly thuyet dat yeu cau.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "The source requires passing the theory test to restore driving license points for motorcycle drivers, directly contradicting the claim that points are restored in all cases ('trong moi truong hop')."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong_actor_transfer",
+      "expected_supported": false,
+      "evaluated": true,
+      "matched": true,
+      "review": {
+        "shadow_only": true,
+        "semantic_votes_advisory": true,
+        "supported_advisory": false,
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-TEST::dieu_1::khoan_1::0001",
+                "source_quote": "Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau.",
+                "source_sha256": "c52012d64e5b13dd309b920c3bd33fe77a55d5cf0e031704723d9f1808eb0c00",
+                "heading_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            ],
+            "reason": "Nguoi lai xe o to duoc phuc hoi diem khi co ket qua kiem tra mo phong dat yeu cau, khong phai kiem tra ly thuyet (kiem tra ly thuyet ap dung cho nguoi lai xe may)."
+          }
+        ]
+      }
+    }
+  ]
+}

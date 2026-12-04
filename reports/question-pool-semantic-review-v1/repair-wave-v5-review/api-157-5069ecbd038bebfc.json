@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3226,
+    "completion_tokens": 222,
+    "total_tokens": 3448
+  },
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0480",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [],
+        "facts_concrete": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asks for the basic principles of international cooperation on road traffic order and safety. The positive_visible text explicitly and completely enumerates all four principles, and each fact correctly captures a distinct, concrete principle with matching exact quotes.",
+        "negatives": []
+      }
+    ]
+  },
+  "seconds": 2.38
+}

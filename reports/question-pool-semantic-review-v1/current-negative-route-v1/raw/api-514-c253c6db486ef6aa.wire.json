@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl--ITkaqyyFJ7G0-kPvN-hgQ8",
+  "object": "chat.completion",
+  "created": 1793361155,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"authoring-v3-10::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ đề cập đến phương thức đấu giá trả giá lên, không chứa bất kỳ thông tin nào về kinh phí bảo đảm trật tự, an toàn giao thông.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có thông tin về nội dung chi kinh phí cho công tác bảo đảm trật tự, an toàn giao thông.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"authoring-v3-10::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ quy định về hiệu lực thi hành của nghị định, không đề cập đến việc sử dụng kinh phí bảo đảm trật tự, an toàn giao thông.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không chứa nội dung nào liên quan đến các công việc được sử dụng kinh phí bảo đảm trật tự, an toàn giao thông.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3965,
+    "completion_tokens": 408,
+    "total_tokens": 4373,
+    "completion_tokens_details": {
+      "reasoning_tokens": 731
+    }
+  }
+}

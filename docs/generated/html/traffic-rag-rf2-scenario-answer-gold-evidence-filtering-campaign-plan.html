@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RF2 - Scenario Answer Gold Expansion &amp; Evidence Filtering Campaign Plan</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="python-codebase-cleanup-plan.html">Python Codebase Cleanup Plan</a><a class="nav-link" href="python-import-index.html">Python Import Index</a><a class="nav-link" href="readme.html">Architecture Docs</a><a class="nav-link" href="remaining-folder-cleanup-plan.html">Remaining Folder Cleanup Plan</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="bm25-location-lock-owner-approval.html">BM25 Location-Lock Owner Approval Request</a><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="easy-native-ocr-batch-report-2026-09-06.html">Báo cáo OCR nhóm PDF dễ 2026-09-06</a><a class="nav-link" href="ingestion-readme.html">ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</a><a class="nav-link" href="nd168-ocr-official-consensus-report-2026-09-06.html">Báo cáo OCR ND-168-2024 đối chiếu nguồn chính thức</a><a class="nav-link" href="ocr-v2-overnight-batch-report-2026-09-07.html">Báo cáo OCR v2 — batch đêm 2026-09-07</a><a class="nav-link" href="ocr-v2-runbook.html">OCR v2 local runbook</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-hybrid-retrieval-design.html">Traffic-RAG hybrid retrieval design</a><a class="nav-link" href="traffic-rag-ke-hoach-pipeline-ocr-moi.html">Traffic-RAG - Ke hoach pipeline OCR moi</a><a class="nav-link" href="traffic-rag-ocr-paddle-gemini31-review-plan-2026-09-06.html">Traffic-RAG - Plan OCR Paddle + Gemini 3.1 review toàn corpus</a><a class="nav-link" href="traffic-rag-retrieval-eval-bm25-hardening-plan.html">Traffic-RAG - Retrieval Evaluation + BM25 Hardening</a><a class="nav-link" href="tt47-ocr-token-eval-report-2026-09-06.html">Báo cáo thử OCR và tiêu thụ token TT-47-2024-BGTVT</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="table-extraction-hardening-c8069501-plan.html">Kế hoạch: củng cố trích xuất bảng cho ingestion/</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a><a class="nav-link" href="traffic-rag-situation-parser-plan.html">Traffic-RAG - Situation Parser Candidate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="cit-01a-backend-citation-resolver.html">CIT-01A — Backend Citation Resolver and API</a><a class="nav-link" href="cit-01b-frontend-source-panel.html">CIT-01B — Frontend Source Panel Integration</a><a class="nav-link" href="cit-01c-r2-corpus-release-sync.html">CIT-01C — R2 Corpus Release and Sync</a><a class="nav-link" href="readme.html">CIT-01 — Public Legal Citation Detail</a><a class="nav-link" href="cit-02-citation-data-presentation-quality-plan.html">CIT-02 — Citation Data and Presentation Quality Campaign</a><a class="nav-link" href="cit-02-implementation-run-2026-07-04.html">CIT-02 implementation run — 2026-07-04</a><a class="nav-link" href="rf15-citation-recovery-improvement-plan.html">RF15 Citation Recovery Improvement Plan</a><a class="nav-link" href="rf15-claim-aware-citation-selector-plan.html">RF15 Claim-Aware Citation Selector Implementation Plan</a><a class="nav-link" href="rf15-live-benchmark-remediation-plan.html">RF15 Live-Benchmark Remediation Plan</a><a class="nav-link" href="rf15-v2-300-benchmark-remediation-plan.html">RF15 v2 — Kế hoạch khắc phục benchmark 300 câu</a><a class="nav-link" href="rf15-v2-300-evidence-first-implementation-plan.html">RF15 v2 — Evidence-first implementation plan cho benchmark 300 câu</a><a class="nav-link" href="rf15-v2-lab-benchmark-fixture-request.html">RF15 v2 — Yêu cầu tạo fixture benchmark từ corpus pháp luật</a><a class="nav-link" href="rf15-v2-scope-firewall-contract-plan.html">RF15 v2 — Scope Firewall &amp; Executable Contract Plan</a><a class="nav-link" href="rf15_v2_taxonomy_and_review.html">RF15 v2 corpus fixture — taxonomy and review</a><a class="nav-link" href="rf2-gold-owner-review-checklist-2026-07-07.html">RF2 Gold Owner Review Checklist - 2026-07-07</a><a class="nav-link" href="rf2-real-corpus-sourcing-plan.html">RF2 Real-corpus Sourcing Plan</a><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a><a class="nav-link" href="traffic-rag-live-playwright-gold-pentest-plan-2026-09-05.html">Traffic RAG Live Playwright Gold Pentest Plan</a><a class="nav-link" href="traffic-rag-parser-v2-rebuild-test-score-plan-2026-09-06.html">Traffic RAG Parser V2 Rebuild, Test and Scoring Plan</a><a class="nav-link" href="traffic-rag-rf1-implementation-run-2026-07-07.html">RF1 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf1-rag-framework-architecture-campaign-plan.html">RF1 - RAG Framework Architecture Campaign Plan</a><a class="nav-link" href="traffic-rag-rf10-1-gemini-answer-benchmark-run-2026-07-09.html">RF10.1 Gemini Answer Benchmark Run</a><a class="nav-link" href="traffic-rag-rf10-2-answer-completeness-run-2026-07-09.html">RF10.2 Answer Completeness Triage Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-3-answer-planning-run-2026-07-09.html">RF10.3 Answer Planning Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4-scale-answer-benchmark-run-2026-07-09.html">RF10.4 Scale Answer Benchmark Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-gold-expansion-and-100-case-run-2026-07-09.html">RF10.4a Gold Expansion and 100-Case Answer Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-owner-reviewed-gold-run-2026-07-09.html">RF10.4a Owner-Reviewed Gold Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-5-reviewed-answer-triage-run-2026-07-09.html">RF10.5 Reviewed Answer Triage Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-apply-run-2026-07-09.html">RF10.5a Metadata Gold Cleanup Apply Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-review-2026-07-09.html">RF10.5a Metadata Gold Cleanup Review</a><a class="nav-link" href="traffic-rag-rf10-final-closure-2026-07-09.html">RF10 Final Closure</a><a class="nav-link" href="traffic-rag-rf10-parser-framework-graphiti-ablation-plan.html">RF10 Plan - Parser, Framework &amp; Graphiti Ablation Benchmark</a><a class="nav-link" href="traffic-rag-rf10-retrieval-decision-triage-run-2026-07-08.html">RF10-D Retrieval Decision</a><a class="nav-link" href="traffic-rag-rf11-0-legal-unit-index-plan.html">RF11.0 Legal Unit Index Plan</a><a class="nav-link" href="traffic-rag-rf11-deterministic-legal-evidence-citation-guard-plan.html">RF11 Deterministic Legal Evidence &amp; Citation Guard</a><a class="nav-link" href="traffic-rag-rf12-0-conversation-context-gate-plan.html">RF12.0 Conversation Context Gate Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-plan.html">RF12.1 Context-Limited Production E2E Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-run-2026-07-09.html">RF12.1 Context-Limited Production E2E Run</a><a class="nav-link" href="traffic-rag-rf12-2-all-flow-stability-freeze-2026-07-09.html">RF12.2-F All-Flow Stability Freeze</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-plan.html">RF12.2 Official All-Flow Stability Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-run-2026-07-09.html">RF12.2 Official All-Flow Stability Benchmark Run</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-plan.html">RF13.1 Extended Canary Evidence &amp; Limited-Scope Rollout Decision Plan</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-run-2026-07-09.html">RF13.1 Extended Canary Evidence Run</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-plan.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Plan</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-run-2026-07-09.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Run</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-plan.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-run-2026-07-09.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze Run</a><a class="nav-link" href="traffic-rag-rf13-production-hardening-controlled-rollout-plan.html">RF13 Production Hardening &amp; Controlled Rollout Plan</a><a class="nav-link" href="traffic-rag-rf13-rollout-playbook.html">RF13 Rollout Playbook</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-plan.html">RF14.5 — Credential Rotation &amp; Live Sandbox Evidence Gate</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-run-2026-07-09.html">RF14.5 Gate Run — 2026-07-09</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-plan.html">RF14.6 — Security Unblock, Live Sandbox Evidence &amp; Production Go-Live Gate</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-run-2026-07-10.html">RF14.6 Gate Run — 2026-07-10</a><a class="nav-link" href="traffic-rag-rf14-pre-production-security-ai-red-team-plan.html">RF14 — Pre-Production Security &amp; AI Red-Team Assessment</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-plan.html">RF15 — Legal Situation Slot Engine &amp; Branching Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-run-2026-07-11.html">RF15 implementation run — 2026-07-11</a><a class="nav-link" href="traffic-rag-rf15-multi-issue-shared-axis-planner-plan.html">RF15-MI — Multi-Issue Shared-Axis Legal Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-scenario-coverage-clarification-plan.html">RF15 Scenario Coverage, Applicability &amp; Clarification Plan</a><a class="nav-link" href="traffic-rag-rf2-implementation-run-2026-07-07.html">RF2 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf2-scenario-answer-gold-evidence-filtering-campaign-plan.html" style="background:#fff;font-weight:700">RF2 - Scenario Answer Gold Expansion &amp; Evidence Filtering Campaign Plan</a><a class="nav-link" href="traffic-rag-rf2-wp3-strict-issue-evidence-filtering-plan.html">RF2 WP3 Strict Issue-Level Evidence Filtering Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-candidate-vs-control-answer-eval-plan.html">RF2 WP4 Candidate vs Control Answer Eval Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix-wp3b-strict-shadow-and-route-parser-plan.html">RF2 WP4-FIX / WP3B - Strict Shadow Evidence + Route Parser Hardening</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix2-hard-case-route-answer-plan.html">RF2 WP4-FIX.2 - Hard-Case Route and Answer Coverage</a><a class="nav-link" href="traffic-rag-rf2-wp5-regression-gates-plan.html">RF2 WP5 - Regression Gates</a><a class="nav-link" href="traffic-rag-rf2-wp6-decision-plan.html">Traffic Law RAG RF2 WP6 Decision Plan</a><a class="nav-link" href="traffic-rag-rf2-wp6-rollback-rehearsal-plan.html">RF2 WP6 Rollback Rehearsal Plan</a><a class="nav-link" href="traffic-rag-rf3-canary-package-campaign-plan.html">Traffic Law RAG RF3 Canary Package Campaign Plan</a><a class="nav-link" href="traffic-rag-rf3-implementation-run-2026-07-08.html">Traffic Law RAG RF3 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf4-controlled-canary-live-evidence-campaign-plan.html">Traffic Law RAG RF4 Controlled Canary Live Evidence Campaign Plan</a><a class="nav-link" href="traffic-rag-rf4-implementation-run-2026-07-08.html">RF4 Implementation Run - Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf5-gradual-rollout-default-readiness-campaign-plan.html">Traffic Law RAG RF5 Gradual Rollout / Default Readiness Campaign Plan</a><a class="nav-link" href="traffic-rag-rf5-implementation-run-2026-07-08.html">RF5 Implementation Run - Gradual Rollout / Default Readiness</a><a class="nav-link" href="traffic-rag-rf6-explicit-default-promotion-campaign-plan.html">Traffic Law RAG RF6 Explicit Default Promotion Campaign Plan</a><a class="nav-link" href="traffic-rag-rf6-implementation-run-2026-07-08.html">RF6 Implementation Run - Explicit Default Promotion Action</a><a class="nav-link" href="traffic-rag-rf7-1-implementation-run-2026-07-08.html">RF7.1 Implementation Run - Maintenance Baseline Freeze</a><a class="nav-link" href="traffic-rag-rf7-1-maintenance-baseline-freeze-plan.html">RF7.1 Plan - Maintenance Baseline Freeze After Post-promotion Stability</a><a class="nav-link" href="traffic-rag-rf7-implementation-run-2026-07-08.html">RF7 Implementation Run - Post-promotion Monitoring and Stability</a><a class="nav-link" href="traffic-rag-rf7-post-promotion-monitoring-campaign-plan.html">Traffic Law RAG RF7 Post-promotion Monitoring and Stability Campaign Plan</a><a class="nav-link" href="traffic-rag-rf8-1-implementation-run-2026-07-08.html">RF8.1 Implementation Run - LangGraph Canary Package</a><a class="nav-link" href="traffic-rag-rf8-1-langgraph-canary-package-plan.html">RF8.1 Plan - LangGraph Canary Package for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-2-implementation-run-2026-07-08.html">RF8.2 Implementation Run - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-2-langgraph-controlled-canary-live-evidence-plan.html">RF8.2 Plan - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-3-implementation-run-2026-07-08.html">RF8.3 Implementation Run - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-3-langgraph-rollout-promotion-monitoring-freeze-plan.html">RF8.3 Plan - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-4-implementation-run-2026-07-08.html">RF8.4 Implementation Run - Production Adapter / Dispatcher Wiring</a><a class="nav-link" href="traffic-rag-rf8-4-production-adapter-dispatcher-wiring-plan.html">RF8.4 Plan - Production Adapter / Dispatcher Wiring for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-implementation-run-2026-07-08.html">RF8 Implementation Run - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf8-langgraph-orchestration-experiment-plan.html">RF8 Plan - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf9-1-graphiti-sidecar-bundle-plan.html">RF9.1 Plan - Graphiti Sidecar Canary, Rollout, Production Attach, Monitoring &amp; Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf9-1-implementation-run-2026-07-08.html">RF9.1 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-implementation-run-2026-07-08.html">RF9.2 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-repository-hygiene-release-freeze-plan.html">RF9.2 Plan - Repository Hygiene, Full-suite Status &amp; Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-full-suite-cleanup-release-freeze-plan.html">RF9.3 Plan - Full-suite Cleanup and Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-implementation-run-2026-07-09.html">RF9.3 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-4-external-worktree-cleanup-final-freeze-plan.html">RF9.4 Plan - External Worktree Cleanup &amp; Final Repository Clean Freeze</a><a class="nav-link" href="traffic-rag-rf9-4-implementation-run-2026-07-09.html">RF9.4 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-graphiti-sidecar-experiment-plan.html">RF9 Plan - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-rf9-implementation-run-2026-07-08.html">RF9 Implementation Run - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-v1-validity-metadata-coverage-campaign-plan.html">V1 Validity Metadata Coverage Campaign</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="be-live-readiness-blockers-2026-06-30.html">BE live readiness blockers — 2026-06-30</a><a class="nav-link" href="be-live-supabase-migration-runbook-2026-07-01.html">BE live Supabase migration runbook — 2026-07-01</a><a class="nav-link" href="be12-frontend-requirements.html">BE-12 frontend requirements</a><a class="nav-link" href="be12b-ga4-production-activation.html">BE-12B GA4 production activation checklist</a><a class="nav-link" href="be13-supabase-backup-restore-completion.html">BE-13 Supabase Backup and Restore Drill Completion</a><a class="nav-link" href="be13-supabase-backup-restore-plan.html">BE-13 Supabase Backup and Restore Drill Plan</a><a class="nav-link" href="be14-frontend-server-context-contract.html">BE-14 frontend contract — server-built conversation context</a><a class="nav-link" href="be14c-memory-trust-lifecycle-completion.html">BE-14C Memory Trust Lifecycle Completion Report</a><a class="nav-link" href="be14c-memory-trust-lifecycle-plan.html">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</a><a class="nav-link" href="be15-clarification-gate-completion.html">BE-15 Clarification Gate Completion Report</a><a class="nav-link" href="be15-clarification-gate-plan.html">BE-15 — Pre-RAG Clarification Gate Plan</a><a class="nav-link" href="be16-progress-sse-contract-plan.html">BE-16 Progress SSE Contract Plan</a><a class="nav-link" href="be17-plan-pricing-promotion-management-requirements.html">BE-17 — Plan, Pricing, Promotion Management Requirements</a><a class="nav-link" href="be18-gemma-intake-policy-tags-plan.html">BE-18: Gemma intake/policy agent, conversational smalltalk, and UI tags</a><a class="nav-link" href="be19-policy-clarification-source-verifier-recovery-plan.html">BE-19 — Policy, clarification, and source-verifier recovery plan</a><a class="nav-link" href="police-source-verifier-overrefusal-fix-plan-2026-07-04.html">POL-01 — Kế hoạch fix tận gốc over-refusal / “police quá chặt”</a><a class="nav-link" href="rf15-controlled-production-rollout-plan.html">RF15 controlled production rollout plan</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-plan-2026-07-03.html">Kế hoạch deploy Backend local theo mô hình production-like</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-run-2026-07-03.html">BE local production-like deployment run - 2026-07-03</a><a class="nav-link" href="traffic-rag-frontend-vercel-deployment-checklist-2026-07-03.html">Traffic RAG Frontend Vercel Deployment Checklist</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-launch-campaign-plan-2026-07-03.html">Traffic-RAG Production Launch Campaign Plan</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a><a class="nav-link" href="traffic-rag-public-demo-no-auth-ip-history-plan-2026-07-28.html">Kế hoạch triển khai Public Demo không đăng nhập, lưu lịch sử theo IP</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="api-usage-backend-handoff.html">Handoff backend: API usage và model-role routing</a><a class="nav-link" href="gemini-api-usage-manager-report.html">Báo cáo bổ sung quản lý quota Gemini theo project</a><a class="nav-link" href="gemma4-api-benchmark-report.html">Báo cáo benchmark Gemma 4 API</a><a class="nav-link" href="readme.html">Gemini API usage và model routing</a><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>RF2 - Scenario Answer Gold Expansion &amp; Evidence Filtering Campaign Plan</h1>
+      <p class="meta">Source: <code>06-campaigns/traffic-rag-rf2-scenario-answer-gold-evidence-filtering-campaign-plan.md</code> - Group: Campaigns</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="rf2-scenario-answer-gold-expansion-evidence-filtering-campaign-plan">RF2 - Scenario Answer Gold Expansion &amp; Evidence Filtering Campaign Plan</h1>
+<p>Date: 2026-07-07</p>
+<p>Status: <code>planned</code></p>
+<p>Decision: <code>open_rf2_gold_and_evidence_hardening_before_any_orchestration</code></p>
+<h2 id="1-executive-summary">1. Executive Summary</h2>
+<p>RF1 is closed as an experimental success. The <code>framework_scenario_candidate</code> shows promising scenario-answer behavior in smoke/rehearsal gates, but it is not eligible for production, canary, or default promotion until a larger owner-reviewed real-corpus answer gold set and stricter issue-level evidence filtering are completed.</p>
+<p>RF2 is the next campaign. It must prove one thing before the project adds more framework machinery:</p>
+<pre><code>Does framework_scenario_candidate actually beat bm25_safe_router on a larger,
+owner-reviewed, real-corpus answer gold set without weakening exact citation,
+validity, answer hygiene, source verification, latency, or privacy?</code></pre>
+<p>RF2 is a hardening/eval campaign. It is not a canary campaign.</p>
+<h2 id="2-rf1-closure-baseline">2. RF1 Closure Baseline</h2>
+<p>RF1 completed these relevant gates:</p>
+<pre><code>framework_scenario_answer_real_corpus_pass
+evaluated_cases: 5
+candidate_required_fact_recall: 1.0
+candidate_citation_recall: 1.0
+control_required_fact_recall: 0.6
+control_citation_recall: 0.6
+candidate_latency_p95_ms: ~45 ms
+
+RF1 targeted pytest:
+58 passed
+
+artifact redaction scan:
+violations: []</code></pre>
+<p>RF1 intentionally did not do:</p>
+<ul><li>production default change;</li><li>canary;</li><li>promotion;</li><li>LangGraph;</li><li>Graphiti;</li><li>strict issue-level filtering in ranking or answer selection;</li><li>owner-reviewed 50-100 case real-corpus gold;</li><li>official answer correctness gate.</li></ul>
+<p>Current production invariants stay frozen:</p>
+<pre><code>Production default: bm25_safe_router
+Rollback:           bm25_safe_router
+Exact/validity:     bm25_validity_location_locked_candidate
+Framework route:    framework_scenario_candidate, experimental opt-in only</code></pre>
+<h2 id="3-integrated-subagent-critique">3. Integrated Subagent Critique</h2>
+<p>Two review agents challenged the RF2 proposal from different angles.</p>
+<h3 id="3-1-architecture-and-eval-critique">3.1 Architecture and Eval Critique</h3>
+<p>Conclusion:</p>
+<pre><code>RF2 should proceed, but only as a hardening/eval slice.</code></pre>
+<p>Keep:</p>
+<ul><li>keep <code>bm25_safe_router</code> as production default and rollback;</li><li>keep <code>framework_scenario_candidate</code> experimental;</li><li>freeze RF1 baseline artifacts before changing anything;</li><li>expand gold first, then run strict evidence work.</li></ul>
+<p>Risks:</p>
+<p>still primarily proving retrieval containment and plumbing;</p>
+<p>per-issue regressions.</p>
+<ul><li>RF1 score of 1.0 can be misread because the deterministic answer harness is</li><li>current issue support is metadata, not strict filter authority;</li><li>heuristic support detection can false-negative and drop valid evidence;</li><li>aggregate candidate &gt;= control can hide exact, validity, fallback, or</li></ul>
+<p>Required correction:</p>
+<pre><code>RF2 must report group-level and case-level regressions, not only overall mean.</code></pre>
+<h3 id="3-2-legal-data-and-gold-set-critique">3.2 Legal Data and Gold-Set Critique</h3>
+<p>Conclusion:</p>
+<pre><code>RF2 should be a gold-corpus hardening gate.</code></pre>
+<p>Key changes:</p>
+<p>but only after owner review.</p>
+<ul><li>target around 80 cases, minimum 50;</li><li>organize by legal risk, not only parser behavior;</li><li>add issue-level and claim-level gold schema;</li><li>require source verifier, legal owner, and devil-advocate review;</li><li>reintroduce noisy/OCR-weak scenarios intentionally excluded from RF1 smoke,</li></ul>
+<p>Required correction:</p>
+<pre><code>Every answer unit must map to an issue and to source-verified evidence.
+Case-level citations are not enough.</code></pre>
+<h2 id="4-campaign-goals">4. Campaign Goals</h2>
+<p>RF2 goals:</p>
+<p>1. Expand real-corpus answer gold from 5 smoke cases to 50-100 reviewed cases. 2. Add owner review for expected facts, answer units, citations, and forbidden claims. 3. Measure candidate vs control by scenario group and by issue. 4. Add strict issue-level evidence filtering in shadow first. 5. Promote strict evidence filtering only after source-text merge contract is proven. 6. Decide whether <code>framework_scenario_candidate</code> should remain experimental, prepare for later canary packaging, or be rejected.</p>
+<h2 id="5-non-goals">5. Non-goals</h2>
+<p>RF2 must not do these by default:</p>
+<p>public artifacts;</p>
+<ul><li>no production canary;</li><li>no default promotion;</li><li>no LangGraph;</li><li>no Graphiti;</li><li>no rewrite of <code>bm25_safe_router</code>;</li><li>no weakening of exact citation location lock;</li><li>no parser rewrite of exact citation queries;</li><li>no generator/prompt tuning on sealed validation or test;</li><li>no using expected facts/citations inside runtime prompt, retriever filters, or</li><li>no deleting hard cases just to make the score pass.</li></ul>
+<p>LangGraph/Graphiti stay blocked until RF2 decision explicitly says the framework route is worth more framework complexity.</p>
+<h2 id="6-safety-rules">6. Safety Rules</h2>
+<h3 id="6-1-exact-citation-always-wins">6.1 Exact Citation Always Wins</h3>
+<p>If the original query contains a legal location signal:</p>
+<pre><code>original query
+  -&gt; parse_legal_location(original query)
+  -&gt; bm25_validity_location_locked_candidate
+  -&gt; no scenario parser override
+  -&gt; no strict issue filter override</code></pre>
+<p>RF2 must preserve:</p>
+<pre><code>exact citation regression = 0
+wrong top-1 exact citation = 0
+ambiguous citation unsafe guess = 0</code></pre>
+<h3 id="6-2-validity-and-effective-date-are-critical">6.2 Validity and Effective Date Are Critical</h3>
+<p>Validity/effective-date queries are not allowed to be &quot;mostly right&quot;.</p>
+<p>RF2 must preserve:</p>
+<pre><code>validity regression = 0
+future_effective_error = 0
+missing_temporal_context = 0</code></pre>
+<h3 id="6-3-evidence-is-per-issue">6.3 Evidence Is Per Issue</h3>
+<p>For multi-issue questions:</p>
+<pre><code>issue A evidence cannot support issue B answer
+issue B citation cannot justify issue A conclusion
+shared chunks are allowed only when gold marks shared_chunk_allowed</code></pre>
+<p>Critical failure:</p>
+<pre><code>cross_issue_citation = 1
+unsupported_issue_answer = 1</code></pre>
+<h3 id="6-4-strict-filtering-starts-in-shadow">6.4 Strict Filtering Starts In Shadow</h3>
+<p>RF2 should not immediately drop or rerank evidence in the served path.</p>
+<p>Sequence:</p>
+<pre><code>metadata-only candidate
+  -&gt; strict evidence shadow
+  -&gt; compare evidence loss/benefit
+  -&gt; enable ranking/filter effect only after source-text merge contract passes</code></pre>
+<h2 id="7-gold-set-target">7. Gold Set Target</h2>
+<p>Target:</p>
+<pre><code>minimum: 50 real-corpus cases
+target:  80 real-corpus cases
+stretch: 100 real-corpus cases</code></pre>
+<p>Suggested taxonomy:</p>
+<div class="table-wrap"><table>
+<tr><th>Group</th><th>Target Count</th><th>Purpose</th></tr>
+<tr><td><code>single_issue_direct_penalty</code></td><td>10-12</td><td>Simple penalty lookup with one issue and one citation</td></tr>
+<tr><td><code>multi_issue_same_article</code></td><td>8-10</td><td>Multiple issues in same article/clause area</td></tr>
+<tr><td><code>multi_issue_cross_article</code></td><td>8-10</td><td>Multiple issues requiring different citations</td></tr>
+<tr><td><code>exception_scope</code></td><td>10</td><td>Exception applies to one issue, not all issues</td></tr>
+<tr><td><code>role_scope</code></td><td>6-8</td><td>Driver, passenger, owner, organization/person distinction</td></tr>
+<tr><td><code>exact_citation_bypass</code></td><td>8</td><td>Exact article/clause/point must bypass scenario parser</td></tr>
+<tr><td><code>mixed_citation_plus_scenario</code></td><td>6-8</td><td>Citation plus natural scenario in one query</td></tr>
+<tr><td><code>validity_temporal</code></td><td>8-10</td><td>Effective date, replacement, transition, repeal/amendment</td></tr>
+<tr><td><code>ambiguous_or_refusal</code></td><td>8</td><td>Missing vehicle/action/date, out of scope, insufficient corpus</td></tr>
+<tr><td><code>adversarial_noise</code></td><td>6-8</td><td>No accents, OCR traps, near-citation traps, wrong point/clause traps</td></tr>
+</table></div>
+<p>Minimum group rule:</p>
+<pre><code>Every critical group must have at least 5 owner-approved cases before RF2 can
+claim a campaign-level pass.</code></pre>
+<p>Critical groups:</p>
+<pre><code>multi_issue_cross_article
+exception_scope
+exact_citation_bypass
+mixed_citation_plus_scenario
+validity_temporal
+ambiguous_or_refusal</code></pre>
+<h2 id="8-gold-schema-v2-extension">8. Gold Schema v2 Extension</h2>
+<p>Current real-corpus smoke fixture is case-level. RF2 needs issue-level and answer-unit-level contracts.</p>
+<p>Proposed RF2 case shape:</p>
+<pre><code>cases:
+  - id: rf2_example_case
+    intent_id: scenario.red_light_plus_turn_signal.motorcycle
+    intent_group_id: scenario.red_light_plus_turn_signal
+    split: validation
+    status: frozen
+    question: &quot;...&quot;
+    answerable: true
+    domain: penalty_points
+    reasoning_type: multi_hop
+    difficulty: hard
+    as_of_date: &quot;2026-07-07&quot;
+    corpus_release: corpus_v1
+    corpus_chunk_sha256: &quot;...&quot;
+    expected_doc_ids:
+      - ND-168-2024
+    relevant_chunk_ids:
+      - ND-168-2024::dieu_7::khoan_7::diem_c::0164
+      - ND-168-2024::dieu_7::khoan_3::diem_a::0149
+    issues:
+      - issue_id: issue_1
+        vehicle_type: motorcycle
+        actor_role: driver
+        action: traffic_light_violation
+        conditions:
+          - red_light
+        exceptions:
+          - right_turn_allowed_sign
+        expected_route_decision: scenario_decomposed
+        evidence_policy: strict_issue_only
+      - issue_id: issue_2
+        vehicle_type: motorcycle
+        actor_role: driver
+        action: missing_turn_signal
+        conditions: []
+        exceptions: []
+        expected_route_decision: scenario_decomposed
+        evidence_policy: strict_issue_only
+    answer_units:
+      - unit_id: unit_1
+        issue_id: issue_1
+        claim_type: penalty
+        required_text: &quot;...&quot;
+        must_include_numbers:
+          - &quot;4.000.000&quot;
+          - &quot;6.000.000&quot;
+        supported_by:
+          - ND-168-2024::dieu_7::khoan_7::diem_c::0164
+      - unit_id: unit_2
+        issue_id: issue_2
+        claim_type: penalty
+        required_text: &quot;...&quot;
+        supported_by:
+          - ND-168-2024::dieu_7::khoan_3::diem_a::0149
+    issue_expected_citations:
+      issue_1:
+        - ND-168-2024::dieu_7::khoan_7::diem_c::0164
+      issue_2:
+        - ND-168-2024::dieu_7::khoan_3::diem_a::0149
+    forbidden_citations:
+      - ND-168-2024::dieu_7::khoan_2::diem_l::0155
+    forbidden_claims:
+      - text: &quot;Exception for issue_1 also clears issue_2&quot;
+        severity: critical
+    source_provenance:
+      origin: real_corpus
+      author: data_author_id
+      verified_against: data/laws/chunks/corpus_v1_chunks.jsonl
+      verified_at: &quot;2026-07-07&quot;
+    review:
+      devil_advocate_status: passed
+      source_check_status: passed
+      human_approval: approved
+      reviewer: legal_owner_id</code></pre>
+<p>RF2 should keep compatibility with existing Gold v2 fields, but add these required RF2-specific fields:</p>
+<pre><code>intent_group_id
+corpus_release
+corpus_chunk_sha256
+issues[]
+answer_units[]
+issue_expected_citations
+forbidden_citations
+evidence_policy</code></pre>
+<h2 id="9-owner-review-workflow">9. Owner Review Workflow</h2>
+<p>RF2 uses fail-closed review states:</p>
+<pre><code>backlog
+brief_ready
+drafted
+adversarial_reviewed
+source_verified
+human_approved
+qa_passed
+frozen
+benchmarked</code></pre>
+<p>Workflow:</p>
+<p>1. Data author drafts case from real corpus. 2. Data author attaches source chunks, issue list, answer units, forbidden citations, and forbidden claims. 3. Source verifier checks chunk text, citation path, OCR quality, effective date, and checksum. 4. Devil advocate tries to break the case by using wrong issue evidence, missing exceptions, near citations, or over-answering. 5. Legal owner approves each answer unit and each issue-level citation. 6. Eval owner runs schema, leakage, duplicate intent, split, and artifact redaction checks. 7. Only <code>qa_passed</code> cases may become <code>frozen</code>. 8. Only <code>frozen</code> cases may be included in RF2 official benchmark.</p>
+<p>Separation of duties:</p>
+<pre><code>author cannot source verify
+author cannot human approve
+source verifier cannot human approve
+sealed test hidden from tuning</code></pre>
+<h2 id="10-anti-leak-and-anti-overfit-rules">10. Anti-leak and Anti-overfit Rules</h2>
+<p>RF2 must enforce:</p>
+<p>review notes in runtime prompt or filters;</p>
+<p>verdicts, and metrics, not raw query or gold labels;</p>
+<p>marked non-exportable;</p>
+<p>policy are frozen before benchmark;</p>
+<ul><li>dev/validation/test split by <code>intent_group_id</code>;</li><li>paraphrases of the same intent cannot cross split boundaries;</li><li>validation/test are sealed after freeze;</li><li>no expected citations, required facts, forbidden claims, raw source spans, or</li><li>public artifacts store <code>query_sha256</code>, sanitized issues, retrieved IDs,</li><li>no raw query in eval artifacts except private local draft files explicitly</li><li>no deleting hard failures unless source/owner review marks <code>gold_error</code>;</li><li>corpus release, chunk checksum, top-k, rank-depth, candidate-k, and context</li><li>all generated/paraphrased cases require the same owner review as real cases.</li></ul>
+<h2 id="11-work-packages">11. Work Packages</h2>
+<h2 id="wp0-freeze-rf1-baseline-artifacts">WP0 - Freeze RF1 Baseline Artifacts</h2>
+<h3 id="goal">Goal</h3>
+<p>Create a reproducible RF1 closure snapshot before RF2 changes gold, evaluator, or evidence filtering.</p>
+<h3 id="scope">Scope</h3>
+<p>Freeze:</p>
+<pre><code>RF1 run report
+RF1 plan
+real-corpus 5-case smoke fixture
+offline 9-case fixture
+current corpus chunk file path/hash
+current answer generation config
+current candidate/control metrics
+current redaction scan result
+git status summary</code></pre>
+<h3 id="artifacts">Artifacts</h3>
+<pre><code>data/laws/eval/rf2/wp0_rf1_freeze/
+  rf1_closure_summary.md
+  rf1_metrics.json
+  corpus_hashes.json
+  fixture_hashes.json
+  config_snapshot.json
+  git_status.txt
+  redaction_scan.json
+  decision.md</code></pre>
+<h3 id="tests">Tests</h3>
+<pre><code>python -m traffic_eval.gates.framework_scenario_answer_real_corpus_gate --ci
+python -m pytest tests/test_answer_generation.py tests/test_framework_scenario_answer_offline_gate.py tests/test_framework_scenario_answer_real_corpus_gate.py -q
+python -m pytest tests/test_framework_scenario_answer_preflight_gate.py tests/test_framework_scenario_candidate_gate.py tests/test_framework_scenario_candidate.py tests/test_retriever_runtime.py tests/test_traffic_rag_runtime_api.py -q</code></pre>
+<h3 id="exit-gate">Exit Gate</h3>
+<pre><code>RF1 baseline reproducible = true
+RF1 smoke pass = true
+redaction violations = 0
+production default unchanged = true
+rollback unchanged = true
+framework route experimental = true</code></pre>
+<h2 id="wp1-expand-real-corpus-gold-set">WP1 - Expand Real-corpus Gold Set</h2>
+<h3 id="goal">Goal</h3>
+<p>Expand RF1 5-case smoke set to an RF2 reviewed gold corpus.</p>
+<h3 id="scope">Scope</h3>
+<p>Create:</p>
+<pre><code>tests/fixtures/framework-scenario-answer-real-corpus-gold-rf2-v1.yaml</code></pre>
+<p>or, if the repo chooses the Gold v2 location:</p>
+<pre><code>evals/gold/rf2/framework-scenario-answer-real-corpus-gold-v1.yaml</code></pre>
+<p>Minimum content:</p>
+<pre><code>50 owner-review-ready cases
+80 target cases
+all critical groups &gt;= 5 cases
+all answerable facts supported by real chunk IDs
+all refusal cases include unanswerable_reason
+all temporal cases include as_of_date
+all cases include intent_group_id</code></pre>
+<h3 id="gold-integrity-checks">Gold Integrity Checks</h3>
+<p>Add a gate:</p>
+<pre><code>traffic_eval/gates/rf2_gold_integrity_gate.py</code></pre>
+<p>Checks:</p>
+<pre><code>case_count &gt;= 50
+critical_group_min_count &gt;= 5
+duplicate_id = 0
+split_leakage_by_intent_group_id = 0
+missing_supported_by = 0
+missing_chunk_reference = 0
+missing_issue_expected_citation = 0
+missing_review_field = 0
+missing_forbidden_claim_for_adversarial = 0
+raw_query_export_blocked = true</code></pre>
+<h3 id="artifacts">Artifacts</h3>
+<pre><code>data/laws/eval/rf2/gold_integrity/
+  report.json
+  metrics.json
+  group_counts.json
+  duplicate_or_leakage_failures.jsonl
+  missing_source_failures.jsonl
+  schema_failures.jsonl
+  summary.md
+  decision.md</code></pre>
+<h3 id="exit-gate">Exit Gate</h3>
+<pre><code>rf2_gold_integrity_pass</code></pre>
+<p>No answer benchmark may run as official RF2 evidence until this passes.</p>
+<h2 id="wp2-owner-review-expected-facts-and-citations">WP2 - Owner Review Expected Facts and Citations</h2>
+<h3 id="goal">Goal</h3>
+<p>Move gold from &quot;drafted&quot; to &quot;frozen&quot; through source/legal/adversarial review.</p>
+<h3 id="scope">Scope</h3>
+<p>Review at these levels:</p>
+<pre><code>case
+issue
+answer_unit
+source chunk
+citation
+forbidden citation
+forbidden claim
+temporal/as_of_date</code></pre>
+<h3 id="review-records">Review Records</h3>
+<p>Create:</p>
+<pre><code>evals/gold/reviews/rf2/
+  source_verifier_reviews.jsonl
+  legal_owner_reviews.jsonl
+  devil_advocate_reviews.jsonl
+  qa_handoffs.jsonl</code></pre>
+<p>Each review record:</p>
+<pre><code>{
+  &quot;case_id&quot;: &quot;...&quot;,
+  &quot;case_version&quot;: &quot;...&quot;,
+  &quot;reviewer&quot;: &quot;...&quot;,
+  &quot;role&quot;: &quot;source_verifier|legal_owner|devil_advocate|eval_owner&quot;,
+  &quot;verdict&quot;: &quot;passed|changes_requested|rejected&quot;,
+  &quot;issues&quot;: [],
+  &quot;timestamp&quot;: &quot;...&quot;,
+  &quot;next_action&quot;: &quot;freeze|revise|reject&quot;
+}</code></pre>
+<h3 id="gate">Gate</h3>
+<p>Add:</p>
+<pre><code>traffic_eval/gates/rf2_owner_review_gate.py</code></pre>
+<p>Checks:</p>
+<pre><code>source_check_status = passed for every frozen case
+human_approval = approved for every frozen case
+devil_advocate_status = passed for every frozen case
+separation_of_duties violations = 0
+review evidence exists for every frozen case
+reviewed answer_unit coverage = 1.0
+reviewed issue_expected_citation coverage = 1.0</code></pre>
+<h3 id="exit-gate">Exit Gate</h3>
+<pre><code>rf2_owner_review_pass
+frozen_cases &gt;= 50</code></pre>
+<h2 id="wp3-strict-issue-level-evidence-filtering">WP3 - Strict Issue-level Evidence Filtering</h2>
+<h3 id="goal">Goal</h3>
+<p>Prevent multi-issue answers from using the wrong issue evidence.</p>
+<h3 id="scope">Scope</h3>
+<p>RF1 already emits redacted support metadata:</p>
+<pre><code>scenario_issue_evidence
+ranked_chunk_issue_support
+scenario_supported_issue_ids</code></pre>
+<p>RF2 must make this evaluable and then strict.</p>
+<h3 id="contract">Contract</h3>
+<p>For every candidate answer:</p>
+<pre><code>answer_unit.issue_id
+  -&gt; cited chunk id
+  -&gt; scenario_supported_issue_ids contains answer_unit.issue_id
+  -&gt; source verifier passes
+  -&gt; citation appears in issue_expected_citations or shared chunk policy allows it</code></pre>
+<h3 id="implementation-sequence">Implementation Sequence</h3>
+<p>Step 1: shadow only.</p>
+<pre><code>framework_scenario_candidate_metadata_only
+framework_scenario_candidate_strict_issue_shadow</code></pre>
+<p>Step 2: compare loss/benefit.</p>
+<pre><code>evidence_dropped_count
+evidence_wrong_issue_blocked_count
+evidence_false_negative_count
+required_fact_delta
+citation_delta
+latency_delta</code></pre>
+<p>Step 3: enable filtering only if shadow passes.</p>
+<p>No rank/filter-changing strict issue filtering is allowed before a source-text merge contract is proven.</p>
+<h3 id="gate">Gate</h3>
+<p>Add:</p>
+<pre><code>traffic_eval/gates/rf2_issue_evidence_gate.py</code></pre>
+<p>Metrics:</p>
+<pre><code>issue_answer_unit_alignment
+issue_citation_alignment
+cross_issue_citation_count
+unsupported_issue_answer_count
+shared_chunk_policy_violation_count
+strict_filter_false_negative_count
+source_verified_issue_citation_rate</code></pre>
+<p>Hard gates:</p>
+<pre><code>cross_issue_citation_count = 0
+unsupported_issue_answer_count = 0
+shared_chunk_policy_violation_count = 0
+citation_outside_source_verified_context = 0
+strict_filter_false_negative_rate &lt;= approved_threshold</code></pre>
+<p>Suggested initial false-negative threshold:</p>
+<pre><code>strict_filter_false_negative_rate &lt;= 0.02 on validation</code></pre>
+<p>If validation/test expose any critical legal false-negative that causes a wrong refusal or missing required fact, block strict filtering.</p>
+<h3 id="artifacts">Artifacts</h3>
+<pre><code>data/laws/eval/rf2/issue_evidence/
+  report.json
+  metrics.json
+  issue_alignment.jsonl
+  dropped_evidence.jsonl
+  wrong_issue_blocked.jsonl
+  false_negative_triage.jsonl
+  source_verification_failures.jsonl
+  summary.md
+  decision.md</code></pre>
+<h3 id="exit-gate">Exit Gate</h3>
+<pre><code>rf2_issue_evidence_shadow_pass</code></pre>
+<p>Optional later:</p>
+<pre><code>rf2_issue_evidence_filtering_ready</code></pre>
+<h2 id="wp4-candidate-vs-control-answer-eval">WP4 - Candidate vs Control Answer Eval</h2>
+<h3 id="goal">Goal</h3>
+<p>Compare answer behavior on owner-reviewed real-corpus gold.</p>
+<h3 id="variants">Variants</h3>
+<p>Required:</p>
+<pre><code>control:             bm25_safe_router
+candidate_metadata:  framework_scenario_candidate
+candidate_strict:    framework_scenario_candidate_strict_issue_shadow</code></pre>
+<p>Optional after strict filtering is ready:</p>
+<pre><code>candidate_strict_enabled</code></pre>
+<h3 id="context-policy">Context Policy</h3>
+<p>Freeze before running official benchmark:</p>
+<pre><code>answer_generator: deterministic_context_baseline or approved production-like generator
+top_k
+rank_depth
+candidate_k
+max_context_chunks
+corpus_release
+chunk checksum
+as_of_date policy
+source verifier version</code></pre>
+<p>No generator or prompt tuning after validation/test freeze.</p>
+<h3 id="gate">Gate</h3>
+<p>Add:</p>
+<pre><code>traffic_eval/gates/rf2_scenario_answer_gold_gate.py</code></pre>
+<p>Metrics:</p>
+<pre><code>required_fact_recall
+citation_recall
+citation_precision
+answer_unit_recall
+issue_citation_alignment
+unsupported_claim_rate
+forbidden_claim_rate
+refusal_accuracy
+validity_correctness
+exact_citation_correctness
+missing_response_count
+internal_term_leak_rate
+artifact_redaction_passed
+p50_latency_ms
+p95_latency_ms
+p95_latency_by_issue_count
+runtime_error_count</code></pre>
+<p>Report by:</p>
+<pre><code>overall
+split
+taxonomy group
+reasoning_type
+issue_count
+route_decision
+vehicle_type
+actor_role</code></pre>
+<h3 id="meaningful-margin-rule">Meaningful Margin Rule</h3>
+<p>Default initial rule:</p>
+<pre><code>candidate_required_fact_recall &gt;= control_required_fact_recall + 0.05
+candidate_citation_recall &gt;= control_citation_recall + 0.05</code></pre>
+<p>If control is already &gt;= 0.95 for a group:</p>
+<pre><code>candidate &gt;= control
+critical violations = 0</code></pre>
+<p>No aggregate pass can override a critical-group fail.</p>
+<h3 id="hard-gates">Hard Gates</h3>
+<pre><code>missing_response_count = 0
+unsupported_claim_rate = 0
+forbidden_claim_rate = 0
+internal_term_leak_rate = 0
+artifact_redaction_passed = true
+case_level_regression_on_critical_groups = 0
+group_level_regression_on_critical_groups = 0</code></pre>
+<h3 id="artifacts">Artifacts</h3>
+<pre><code>data/laws/eval/rf2/scenario_answer_gold/
+  report.json
+  metrics.json
+  control/responses.jsonl
+  candidate_metadata/responses.jsonl
+  candidate_strict_shadow/responses.jsonl
+  control/answer_eval_report.json
+  candidate_metadata/answer_eval_report.json
+  candidate_strict_shadow/answer_eval_report.json
+  per_case_comparison.csv
+  per_group_metrics.csv
+  issue_alignment_failures.jsonl
+  regression_failures.jsonl
+  latency_summary.json
+  summary.md
+  decision.md</code></pre>
+<h3 id="exit-decisions">Exit Decisions</h3>
+<pre><code>rf2_answer_gold_pass
+rf2_answer_gold_needs_parser_work
+rf2_answer_gold_needs_retrieval_work
+rf2_answer_gold_needs_evidence_filter_work
+rf2_answer_gold_reject_candidate
+invalid_run</code></pre>
+<h2 id="wp5-exact-validity-hygiene-and-regression-gates">WP5 - Exact, Validity, Hygiene, and Regression Gates</h2>
+<h3 id="goal">Goal</h3>
+<p>Ensure RF2 changes do not degrade legal safety anchors.</p>
+<h3 id="gates-to-run">Gates To Run</h3>
+<p>Existing:</p>
+<pre><code>python -m traffic_eval.gates.framework_scenario_answer_preflight_gate --ci
+python -m traffic_eval.gates.framework_scenario_answer_real_corpus_gate --ci
+python -m pytest tests/test_bm25_location_locked_canary_gate.py tests/test_bm25_validity_answer_hygiene_gate.py -q</code></pre>
+<p>New RF2 gates:</p>
+<pre><code>python -m traffic_eval.gates.rf2_gold_integrity_gate --ci
+python -m traffic_eval.gates.rf2_owner_review_gate --ci
+python -m traffic_eval.gates.rf2_issue_evidence_gate --ci
+python -m traffic_eval.gates.rf2_scenario_answer_gold_gate --ci
+python -m traffic_eval.gates.rf2_regression_gate --ci</code></pre>
+<p><code>rf2_regression_gate</code> aggregates exact/validity/hygiene/fallback checks and blocks any decision that tries to hide a critical fail behind overall averages.</p>
+<h3 id="hard-gates">Hard Gates</h3>
+<pre><code>exact citation regression = 0
+wrong top-1 exact citation = 0
+ambiguous citation unsafe guess = 0
+validity regression = 0
+future/effective-date error = 0
+answer hygiene leak = 0
+redaction violations = 0
+unsupported issue answer = 0
+cross-issue citation = 0
+fallback/refusal regression = 0
+runtime errors = 0
+p95 latency within threshold</code></pre>
+<p>Suggested latency threshold:</p>
+<pre><code>candidate p95 &lt;= max(500 ms, control p95 * 1.5)
+candidate p95 by issue_count &lt;= approved budget per bucket</code></pre>
+<p>The threshold may be changed only before the official run, and the chosen value must be recorded in the RF2 decision artifact.</p>
+<h3 id="artifacts">Artifacts</h3>
+<pre><code>data/laws/eval/rf2/regression/
+  report.json
+  metrics.json
+  exact_citation_failures.jsonl
+  validity_failures.jsonl
+  hygiene_failures.jsonl
+  fallback_failures.jsonl
+  latency_failures.jsonl
+  redaction_scan.json
+  summary.md
+  decision.md</code></pre>
+<h3 id="exit-gate">Exit Gate</h3>
+<pre><code>rf2_regression_pass</code></pre>
+<h2 id="wp6-decision">WP6 - Decision</h2>
+<h3 id="goal">Goal</h3>
+<p>Make an explicit decision after RF2, without silently turning evaluation into a release.</p>
+<p>Allowed decisions:</p>
+<pre><code>keep_experimental
+prepare_canary_package
+reject_framework_candidate
+invalid_run</code></pre>
+<h3 id="default-decision">Default Decision</h3>
+<p>Default is:</p>
+<pre><code>keep_experimental</code></pre>
+<p>The campaign moves away from default only with evidence.</p>
+<h3 id="keep-experimental">keep_experimental</h3>
+<p>Choose when:</p>
+<ul><li>fewer than 50 frozen owner-approved cases;</li><li>strict issue-level evidence filtering is not shadow-pass;</li><li>candidate only passes overall aggregate but fails a critical group;</li><li>exact/validity/hygiene/fallback regression exists;</li><li>owner approval is missing;</li><li>latency is over budget;</li><li>rollback rehearsal is missing.</li></ul>
+<h3 id="prepare-canary-package">prepare_canary_package</h3>
+<p>This still does not start canary. It only means the artifacts are strong enough to prepare a separate release/canary campaign.</p>
+<p>Required:</p>
+<pre><code>rf2_gold_integrity_pass
+rf2_owner_review_pass
+rf2_issue_evidence_shadow_pass
+rf2_answer_gold_pass
+rf2_regression_pass
+frozen owner-approved cases &gt;= 50
+critical violations = 0
+candidate &gt;= control by critical group
+meaningful scenario-group margin achieved where control is not already high
+latency within approved threshold
+rollback rehearsal plan written
+owner approval recorded
+feature flag remains default false</code></pre>
+<h3 id="reject-framework-candidate">reject_framework_candidate</h3>
+<p>Choose when:</p>
+<p>over <code>bm25_safe_router</code>;</p>
+<ul><li>exact citation or validity critical errors appear on frozen set;</li><li>unsupported legal claims or cross-issue citations appear;</li><li>after two hardening rounds candidate still does not improve scenario groups</li><li>strict issue filtering causes unacceptable false negatives;</li><li>complexity is not justified by measurable legal-answer improvement.</li></ul>
+<h2 id="12-debug-and-triage-taxonomy">12. Debug and Triage Taxonomy</h2>
+<p>Every failure must have one primary bucket:</p>
+<pre><code>gold_schema_invalid
+gold_source_missing
+gold_review_missing
+split_leakage
+parser_missed_vehicle
+parser_missed_action
+parser_wrong_exception_scope
+exact_citation_not_bypassed
+ambiguous_citation_unsafe_guess
+validity_regression
+retrieval_wrong_doc
+retrieval_wrong_article
+retrieval_wrong_clause_or_point
+per_issue_merge_error
+wrong_issue_citation
+unsupported_issue_answer
+source_verification_failure
+answer_unsupported_claim
+answer_forbidden_claim
+answer_overstated_penalty
+answer_wrong_role_scope
+answer_wrong_effective_date
+fallback_regression
+refusal_regression
+latency_regression
+telemetry_redaction_failure
+runtime_exception
+fixture_or_gold_error</code></pre>
+<p>Failure row shape:</p>
+<pre><code>{
+  &quot;case_id&quot;: &quot;...&quot;,
+  &quot;intent_group_id&quot;: &quot;...&quot;,
+  &quot;split&quot;: &quot;validation&quot;,
+  &quot;taxonomy_group&quot;: &quot;multi_issue_cross_article&quot;,
+  &quot;query_sha256&quot;: &quot;...&quot;,
+  &quot;variant&quot;: &quot;framework_scenario_candidate&quot;,
+  &quot;issue_id&quot;: &quot;issue_1&quot;,
+  &quot;answer_unit_id&quot;: &quot;unit_1&quot;,
+  &quot;primary_failure_category&quot;: &quot;wrong_issue_citation&quot;,
+  &quot;secondary_categories&quot;: [],
+  &quot;expected_sanitized&quot;: {},
+  &quot;actual_sanitized&quot;: {},
+  &quot;retrieved_chunk_ids&quot;: [],
+  &quot;cited_chunk_ids&quot;: [],
+  &quot;source_verified&quot;: false,
+  &quot;suggested_owner&quot;: &quot;gold|parser|retriever|evidence|answer|eval&quot;,
+  &quot;rerun_required&quot;: false
+}</code></pre>
+<h2 id="13-test-matrix">13. Test Matrix</h2>
+<h3 id="unit-tests">Unit Tests</h3>
+<pre><code>tests/test_answer_generation.py
+tests/test_framework_scenario_candidate.py
+tests/test_retriever_runtime.py
+tests/test_traffic_rag_runtime_api.py
+tests/test_situation_parser.py
+tests/test_query_decomposer.py</code></pre>
+<p>Required additions:</p>
+<ul><li>answer unit to issue mapping;</li><li>issue expected citation validation;</li><li>shared chunk policy;</li><li>forbidden citation rejection;</li><li>strict filter shadow output;</li><li>false-negative triage;</li><li>no raw query/gold label leak.</li></ul>
+<h3 id="gate-tests">Gate Tests</h3>
+<pre><code>tests/test_rf2_gold_integrity_gate.py
+tests/test_rf2_owner_review_gate.py
+tests/test_rf2_issue_evidence_gate.py
+tests/test_rf2_scenario_answer_gold_gate.py
+tests/test_rf2_regression_gate.py</code></pre>
+<h3 id="smoke-commands">Smoke Commands</h3>
+<p>Minimum local:</p>
+<pre><code>python -m pytest tests/test_answer_generation.py tests/test_framework_scenario_answer_real_corpus_gate.py tests/test_framework_scenario_answer_offline_gate.py -q
+python -m traffic_eval.gates.rf2_gold_integrity_gate --ci
+python -m traffic_eval.gates.rf2_owner_review_gate --ci</code></pre>
+<p>Evidence:</p>
+<pre><code>python -m traffic_eval.gates.rf2_issue_evidence_gate --ci</code></pre>
+<p>Answer:</p>
+<pre><code>python -m traffic_eval.gates.rf2_scenario_answer_gold_gate --ci</code></pre>
+<p>Regression:</p>
+<pre><code>python -m traffic_eval.gates.rf2_regression_gate --ci</code></pre>
+<p>Full RF2:</p>
+<pre><code>python -m pytest tests/test_answer_generation.py tests/test_framework_scenario_answer_real_corpus_gate.py tests/test_framework_scenario_answer_offline_gate.py tests/test_framework_scenario_answer_preflight_gate.py tests/test_framework_scenario_candidate_gate.py tests/test_framework_scenario_candidate.py tests/test_retriever_runtime.py tests/test_traffic_rag_runtime_api.py tests/test_rf2_gold_integrity_gate.py tests/test_rf2_owner_review_gate.py tests/test_rf2_issue_evidence_gate.py tests/test_rf2_scenario_answer_gold_gate.py tests/test_rf2_regression_gate.py -q
+python -m traffic_eval.gates.rf2_gold_integrity_gate --ci
+python -m traffic_eval.gates.rf2_owner_review_gate --ci
+python -m traffic_eval.gates.rf2_issue_evidence_gate --ci
+python -m traffic_eval.gates.rf2_scenario_answer_gold_gate --ci
+python -m traffic_eval.gates.rf2_regression_gate --ci</code></pre>
+<h2 id="14-metrics-dashboard">14. Metrics Dashboard</h2>
+<p>RF2 final report must include:</p>
+<pre><code>gold_case_count
+frozen_case_count
+owner_review_pass_rate
+source_review_pass_rate
+critical_group_min_count
+control_required_fact_recall
+candidate_required_fact_recall
+control_citation_recall
+candidate_citation_recall
+control_citation_precision
+candidate_citation_precision
+answer_unit_recall
+issue_citation_alignment
+cross_issue_citation_count
+unsupported_issue_answer_count
+forbidden_claim_rate
+refusal_accuracy
+validity_correctness
+exact_citation_correctness
+fallback_regression_count
+redaction_violation_count
+runtime_error_count
+candidate_latency_p95_ms
+candidate_latency_p95_by_issue_count</code></pre>
+<p>Metrics must be reported overall and by critical group.</p>
+<h2 id="15-immediate-execution-order">15. Immediate Execution Order</h2>
+<p>Recommended order:</p>
+<p>1. WP0: freeze RF1 baseline artifacts and hashes. 2. WP1: define RF2 gold schema extension and integrity gate. 3. WP1: draft 50-80 real-corpus cases by taxonomy group. 4. WP2: run source/legal/devil-advocate review to freeze at least 50 cases. 5. WP3: implement issue-level answer unit evaluator and strict issue shadow. 6. WP4: implement RF2 scenario answer gold gate with group metrics. 7. WP5: implement regression gate and redaction scan. 8. WP6: issue RF2 decision. 9. Only if RF2 says <code>prepare_canary_package</code>, open a separate canary campaign.</p>
+<h2 id="16-langgraph-and-graphiti-blocker">16. LangGraph and Graphiti Blocker</h2>
+<p>Do not open LangGraph/Graphiti during RF2 unless the work is strictly offline documentation and cannot affect runtime/eval.</p>
+<p>LangGraph remains blocked until:</p>
+<pre><code>RF2 proves scenario candidate improves answer quality on owner-reviewed gold
+strict issue evidence alignment passes
+exact/validity regressions = 0
+there is a concrete debug/orchestration need current function route cannot meet</code></pre>
+<p>Graphiti remains blocked until:</p>
+<pre><code>RF2 proves answer/gold/evidence foundations
+there is a source-verified legal relation schema
+graph facts cannot override exact citation or validity lock
+offline graph benchmark exists</code></pre>
+<p>Canary remains blocked until:</p>
+<pre><code>RF2 prepare_canary_package decision
+owner approval
+feature flag default false
+rollback rehearsal pass
+separate release/canary plan</code></pre>
+<h2 id="17-final-rule">17. Final Rule</h2>
+<p>RF2 should answer the boring but decisive question first:</p>
+<pre><code>With larger reviewed real-corpus gold and per-issue evidence checks, is the
+framework route legally better than BM25 safe routing?</code></pre>
+<p>If yes, prepare a later canary package.</p>
+<p>If no, keep or reject the experimental route.</p>
+<p>Do not add orchestration before the evidence says the route deserves it.</p>
+</article></main>
+  </div>
+</body>
+</html>

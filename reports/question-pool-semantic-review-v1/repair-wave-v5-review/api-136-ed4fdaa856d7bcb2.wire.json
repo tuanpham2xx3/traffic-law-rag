@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-xg3kapekLZWN1e8PsoPQoQk",
+  "object": "chat.completion",
+  "created": 1793330632,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"s500_0109\",\n      \"answerable\": true,\n      \"complete\": true,\n      \"facts_supported\": [\n        true\n      ],\n      \"scope_correct\": true,\n      \"conditions_correct\": true,\n      \"no_external_context\": true,\n      \"reason\": \"The query is fully answered by the positive_visible text, which explicitly states that upon revocation, the inspection facility must return the certificate to the Department of Transport (Sở Giao thông vận tải). The subject is established, and the fact is concrete and directly supported.\",\n      \"negatives\": [],\n      \"subject_scope_supported\": true,\n      \"subject_evidence\": [\n        {\n          \"subject\": \"cơ sở đăng kiểm\",\n          \"quote\": \"Nộp lại giấy chứng nhận đủ điều kiện hoạt động kiểm định xe cơ giới, giấy chứng nhận đủ điều kiện hoạt động kiểm định khí thải xe mô tô, xe gắn máy cho Sở Giao thông vận tải trong trường hợp bị thu hồi giấy chứng nhận.\"\n        }\n      ],\n      \"facts_concrete\": [\n        true\n      ],\n      \"complete_enumeration\": true\n    },\n    {\n      \"id\": \"s500_0165\",\n      \"answerable\": true,\n      \"complete\": true,\n      \"facts_supported\": [\n        true\n      ],\n      \"scope_correct\": true,\n      \"conditions_correct\": true,\n      \"no_external_context\": true,\n      \"reason\": \"The query asks for the recipients and deadline for the report on vehicles reaching the end of their service life, which are fully answered in the positive_visible text (Cục Đăng kiểm Việt Nam, Sở Giao thông vận tải và Phòng Cảnh sát giao thông địa phương; before January 15 annually).\",\n      \"negatives\": [],\n      \"subject_scope_supported\": true,\n      \"subject_evidence\": [\n        {\n          \"subject\": \"cơ sở đăng kiểm\",\n          \"quote\": \"Điều 26. Trách nhiệm của cơ sở đăng kiểm\"\n        }\n      ],\n      \"facts_concrete\": [\n        true\n      ],\n      \"complete_enumeration\": true\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3647,
+    "completion_tokens": 524,
+    "total_tokens": 4171
+  }
+}

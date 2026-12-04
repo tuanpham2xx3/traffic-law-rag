@@ -1,0 +1,99 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "gqv2_ret_tt79_online_new_vehicle_registration",
+      "prompt_sha256": "ef9dec9787eb1db2b9a59cf1dd59e7b4ffa11963acf173a78ef1ae2ad5a57ba1",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "id": "a1",
+            "source_span": "có phải đưa xe đến kiểm tra không",
+            "role": "quy định về kiểm tra thực tế xe khi đăng ký trực tuyến toàn trình",
+            "query": "Công dân Việt Nam làm thủ tục cấp mới đăng ký, biển số cho xe sản xuất, lắp ráp hoặc xe nhập khẩu bằng dịch vụ công trực tuyến toàn trình có phải đưa xe đến kiểm tra không?"
+          },
+          {
+            "id": "a2",
+            "source_span": "cần đáp ứng điều kiện gì",
+            "role": "điều kiện thực hiện thủ tục đăng ký xe trực tuyến toàn trình",
+            "query": "Công dân Việt Nam làm thủ tục cấp mới đăng ký, biển số cho xe sản xuất, lắp ráp hoặc xe nhập khẩu bằng dịch vụ công trực tuyến toàn trình cần đáp ứng điều kiện gì?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3167.932,
+      "usage": {
+        "input_tokens": 205,
+        "output_tokens": 162,
+        "thought_tokens": 0,
+        "total_tokens": 992,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_vehicle_registration_expired_exchange",
+      "prompt_sha256": "9de30b5a021dbcfb60c582d7591e7a55d99a86fa75ed2af22291dafd09f4f2db",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "id": "a1",
+            "source_span": "Cấp lại chứng nhận đăng ký xe",
+            "role": "Quy trình và thời hạn cấp lại chứng nhận đăng ký xe",
+            "query": "Quy trình và thời hạn xác minh, cấp lại chứng nhận đăng ký xe được quy định như thế nào?"
+          },
+          {
+            "id": "a2",
+            "source_span": "cấp lại biển số xe",
+            "role": "Quy trình và thời hạn cấp lại biển số xe",
+            "query": "Quy trình và thời hạn xác minh, cấp lại biển số xe được quy định như thế nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2722.723,
+      "usage": {
+        "input_tokens": 182,
+        "output_tokens": 118,
+        "thought_tokens": 0,
+        "total_tokens": 833,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_040_rental_driver_license_requirements",
+      "prompt_sha256": "037ce4045ebd4533ab4d2420968ee40ba41c798ce4ecb854367fa06569485a16",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "id": "a1",
+            "source_span": "Với giấy phép lái xe tích hợp cả phần không thời hạn cho mô tô và phần có thời hạn cho ô tô, điểm bị trừ vào phần nào khi vi phạm bằng từng loại xe",
+            "role": "Quy tắc trừ điểm đối với giấy phép lái xe tích hợp khi vi phạm bằng từng loại xe",
+            "query": "Giấy phép lái xe tích hợp cả phần không thời hạn cho mô tô và phần có thời hạn cho ô tô bị trừ điểm vào phần nào khi vi phạm giao thông bằng từng loại xe?"
+          },
+          {
+            "id": "a2",
+            "source_span": "có trừ điểm khi phần giấy phép đó đang bị tước quyền sử dụng không?",
+            "role": "Quy định về việc trừ điểm khi giấy phép lái xe đang trong thời gian bị tước quyền sử dụng",
+            "query": "Có thực hiện trừ điểm giấy phép lái xe khi phần giấy phép đó đang bị tước quyền sử dụng không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3538.892,
+      "usage": {
+        "input_tokens": 211,
+        "output_tokens": 198,
+        "thought_tokens": 0,
+        "total_tokens": 894,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

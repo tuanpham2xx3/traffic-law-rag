@@ -1,0 +1,34 @@
+{
+  "run_id": "20260907T180046Z",
+  "raw_root": "C:/PROJECT/GP/data/laws/raw",
+  "input_manifest": "C:/PROJECT/GP/data/laws/corpus_v1_manifest.yaml",
+  "ocr_runs_root": "C:/PROJECT/GP/data/laws/preprocessed/_runs/ocr_v2",
+  "ocr_candidate_index": "C:/PROJECT/GP/data/laws/preprocessed/_runs/ocr_v2/final_candidates_20260907.json",
+  "pdf_paths_scanned": 14,
+  "unique_pdf_contents": 14,
+  "duplicate_pdf_paths": 0,
+  "pdfs_with_candidates": 7,
+  "pdfs_with_missing_text_layer": 10,
+  "pdfs_all_text_layer_missing": 1,
+  "pdfs_partial_text_layer": 9,
+  "pages_without_text_layer": 367,
+  "ocr_augmented_pdfs": 10,
+  "ocr_augmented_pages": 366,
+  "candidates": 60,
+  "accepted": 25,
+  "needs_review": 35,
+  "by_class": {
+    "attached_form": 39,
+    "certificate_template": 18,
+    "reference_table": 2,
+    "mixed_appendix": 1
+  },
+  "scan_errors_or_warnings": 1,
+  "outputs": {
+    "candidate_inventory": "C:/PROJECT/GP/data/laws/curation/appendices_v1/ocr_v2_augmented_final_20260907/appendix_candidate_inventory.jsonl",
+    "page_map": "C:/PROJECT/GP/data/laws/curation/appendices_v1/ocr_v2_augmented_final_20260907/appendix_page_map.jsonl",
+    "pdf_inventory": "C:/PROJECT/GP/data/laws/curation/appendices_v1/ocr_v2_augmented_final_20260907/appendix_pdf_inventory.jsonl",
+    "manual_review": "C:/PROJECT/GP/data/laws/curation/appendices_v1/ocr_v2_augmented_final_20260907/appendix_manual_review.md",
+    "errors": "C:/PROJECT/GP/data/laws/eval/research/appendix_scan_errors_ocr_v2_augmented_final_20260907.jsonl"
+  }
+}

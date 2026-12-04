@@ -1,0 +1,53 @@
+{
+  "schema": "luna-draft50-train-readiness-audit-manifest-v1",
+  "passed": false,
+  "files": [
+    {
+      "path": "summary.json",
+      "sha256": "073048d0c89354c2d3e66e1aed68fbc3a3cc4d484368cb80c855624413ee550b",
+      "size_bytes": 2157
+    },
+    {
+      "path": "REPORT.md",
+      "sha256": "5a127ce6b8b23956f62c713f1c5120f506d1b96d8b9f0b639aa7c963a5fae221",
+      "size_bytes": 1931
+    },
+    {
+      "path": "integrity.json",
+      "sha256": "6b5eb0f9ab635d5bcd819ea68718fefcea4e23aef934d93c0fdb647b6827d7ef",
+      "size_bytes": 77
+    }
+  ],
+  "inputs": [
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\luna-draft50-output-v11\\questions.jsonl",
+      "sha256": "d59377d82f3d44e7600a349663cacf94b4d89a03d43c0907148132365a67cf39"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\luna-draft50-train-readiness-audit-v7\\summary.json",
+      "sha256": "f7eb30dd9fea6d09fdba566f6482906420e04f5a1eb7cfc3a24553c7fc1f7008"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-slot-semantic-review-batch-v24\\manifest.json",
+      "sha256": "4049dd20ad531168cd44d614a8e45e7d4e9d1230c0f6b85f4cac855b3424480d"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-coverage-v2-r5\\02-answer-units\\summary.json",
+      "sha256": "eeba001129c33d44090769cd7306e9ec90feb25b38b88554eab54cf03a02a20a"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-coverage-v2-r5\\03-components\\summary.json",
+      "sha256": "ce1b0b7cc2e8454e2ddd755f3e67fc515df112fa6632f6c6c359b38244816fba"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-coverage-v2-r5\\04-split\\split-audit.json",
+      "sha256": "2e9275b9111b7d0f23563a171b90546693487506ac2ebe8f6b3017fadd6c21b1"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-coverage-v2-r5\\05-allocation\\coverage-targets.json",
+      "sha256": "b1397d460e490cb24ecf9053e82d59c5920761c77ad304c9fa4c4a6968ce994a"
+    }
+  ],
+  "train_admitted": false,
+  "current_law_certified": false
+}

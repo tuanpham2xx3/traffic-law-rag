@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3977,
+    "completion_tokens": 465,
+    "total_tokens": 4442
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0120::historical-rejudge::3",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn nói về việc tổ chức bảo trì đường cao tốc cung cấp thông tin cho Cảnh sát giao thông, trái ngược với yêu cầu truy vấn là Cảnh sát giao thông cung cấp thông tin cho ai."
+      },
+      {
+        "id": "s500_0140::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định về giá dịch vụ kiểm định lại xe cơ giới không đạt yêu cầu, không chứa thông tin về thuế và lệ phí chưa bao gồm trong giá kiểm định."
+      },
+      {
+        "id": "s500_0140::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định về giá kiểm định lại xe vào ngày khác hoặc cơ sở khác, không liên quan đến thuế giá trị gia tăng hay lệ phí cấp giấy chứng nhận."
+      },
+      {
+        "id": "s500_0140::historical-rejudge::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định về trách nhiệm của Bộ Công an trong hợp tác quốc tế về trật tự, an toàn giao thông, hoàn toàn không liên quan đến giá dịch vụ kiểm định xe cơ giới."
+      }
+    ]
+  },
+  "seconds": 1.81
+}

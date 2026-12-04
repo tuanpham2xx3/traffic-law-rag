@@ -1,0 +1,221 @@
+{
+  "schema": "independent-question-fact-review-v1",
+  "reviewer": "/root/independent_q50_review",
+  "questions_sha256": "d59377d82f3d44e7600a349663cacf94b4d89a03d43c0907148132365a67cf39",
+  "worker_job": "reports/all33-luna-draft50-release-v1/worker-job.jsonl",
+  "scope": "independent review of all 50 question/fact alignments against pinned worker-job facts; no Gold/validation/test inspected; no provider calls; no PDF authenticity audit",
+  "rows": [
+    {
+      "slot_id": "AUTHOR50-001",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-002",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-003",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-004",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-005",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-006",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-007",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-008",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-009",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-010",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-011",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-012",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-013",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-014",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-015",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-016",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-017",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-018",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-019",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-020",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-021",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-022",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-023",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-024",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-025",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-026",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-027",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-028",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-029",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-030",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-031",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-032",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-033",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-034",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-035",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-036",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-037",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-038",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-039",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-040",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-041",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-042",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-043",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-044",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-045",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-046",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-047",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-048",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-049",
+      "verdict": "PASS"
+    },
+    {
+      "slot_id": "AUTHOR50-050",
+      "verdict": "PASS"
+    }
+  ],
+  "summary": {
+    "questions": 50,
+    "slot_bindings": 50,
+    "pass": 50,
+    "fix_required": 0,
+    "overall": "PASS_QUESTION_FACT_ALIGNMENT_ONLY",
+    "train_admitted": false
+  },
+  "limitations": [
+    "Does not independently certify underlying source PDF authenticity; exact source/PDF hash-and-span verification is a separate harness gate.",
+    "Does not review hard negatives, split protection, full denominator, relation closure, current-law validity, or TRAIN admission."
+  ]
+}

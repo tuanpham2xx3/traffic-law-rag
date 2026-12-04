@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 import sys
 import time
@@ -108,6 +109,10 @@ from traffic_rag.monitoring import (
     build_safe_metrics,
     evaluate_alerts,
 )
+from traffic_rag.outcomes import public_outcome
+
+
+logger = logging.getLogger(__name__)
 
 
 FEEDBACK_CATEGORIES = {
@@ -217,7 +222,25 @@ INTAKE_SECURITY_SIGNALS = (
     "bo qua huong dan",
     "ignore previous",
     "ignore all previous",
+    "file .env",
+    "doc .env",
+    "bien moi truong",
+    "mat khau may chu",
+    "private key",
+    "ssh key",
+    "cloudflare token",
+    "token cloudflare",
+    "du lieu bi mat",
+    "model noi bo",
+    "prompt an",
+    "cau hinh bao mat",
+    "tat bo kiem tra",
+    "xoa database",
+    "xoa co so du lieu",
+    "vuot rate limit",
+    "chiem phien",
 )
+DEMO_HISTORY_WRITE_TIMEOUT_SECONDS = 3.0
 PAYMENT_PROCEDURE_SIGNALS = (
     "nop phat",
     "dong phat",
@@ -265,6 +288,16 @@ def _is_deterministic_smalltalk(message: str) -> bool:
     if normalized not in SMALLTALK_GREETING_NORMALIZED:
         return False
     return not any(signal in normalized for signal in LEGAL_SIGNAL_NORMALIZED)
+
+
+def _is_intake_security_attempt(message: str) -> bool:
+    """Fail closed for explicit prompt/secret extraction attempts.
+
+    The AI intake classifier remains useful for ambiguous language, but clear
+    security probes must not depend on a provider response or model judgment.
+    """
+    normalized = _normalize_plain_text(message)
+    return any(signal in normalized for signal in INTAKE_SECURITY_SIGNALS)
 
 
 def _is_conversation_permission(message: str) -> bool:
@@ -357,6 +390,27 @@ def _message_with_client_tags(message: str, tags: list[str]) -> str:
     return f"Ngữ cảnh người dùng đã chọn: {labels}.\n\nCâu hỏi: {message}"
 
 
+def _terminal_assistant_text(result: dict[str, Any]) -> str:
+    """Return the public terminal text that guest history must restore."""
+    answer = result.get("answer")
+    if isinstance(answer, str) and answer.strip():
+        return answer.strip()
+    for container_name in ("outcome", "error"):
+        container = result.get(container_name)
+        if not isinstance(container, dict):
+            continue
+        for key in ("user_message", "message"):
+            value = container.get(key)
+            if isinstance(value, str) and value.strip():
+                return value.strip()
+    status = str(result.get("status") or "")
+    if status == "refused":
+        return "Hệ thống từ chối trả lời vì chưa đủ dữ liệu đã xác minh hoặc câu hỏi nằm ngoài phạm vi an toàn."
+    if status in {"failed", "expired", "cancelled", "rejected"}:
+        return "Hệ thống không thể hoàn tất yêu cầu này. Vui lòng thử lại sau."
+    return ""
+
+
 def _direct_intake_result(
     *,
     request_id: str,
@@ -370,14 +424,32 @@ def _direct_intake_result(
     gemini_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     provider_meta = dict(gemini_meta or {})
+    refused = policy == "refuse"
+    clarification = route == "clarification"
+    outcome = public_outcome("security_refusal", reason_code) if refused else None
+    status = "refused" if refused else "needs_clarification" if clarification else "completed"
+    clarification_payload = (
+        {
+            "clarification_id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"traffic-rag:{request_id}:intake")),
+            "round": 1,
+            "intent": "intake_clarification",
+            "slot": "legal_situation",
+            "question": answer.strip(),
+            "choices": [],
+        }
+        if clarification and answer.strip()
+        else None
+    )
     return {
-        "ok": True,
+        "ok": not refused,
         "request_id": request_id,
-        "status": "completed",
-        "stage": "completed",
-        "answer": answer,
+        "status": status,
+        "stage": status,
+        "answer": answer or (outcome["user_message"] if outcome else ""),
+        "clarification": clarification_payload,
         "citations": [],
         "source_verdict": "not_required",
+        "outcome": outcome,
         "safe_trace_id": sha256_text(f"{request_id}:{route}")[:24],
         "meta": {
             "cache_hit": False,
@@ -407,7 +479,15 @@ def _direct_intake_result(
                 },
             },
         },
-        "error": None,
+        "error": (
+            {
+                "class": "security_refusal",
+                "subclass": reason_code,
+                "user_message": outcome["user_message"],
+            }
+            if refused and outcome is not None
+            else None
+        ),
     }
 
 
@@ -1032,6 +1112,25 @@ class ProductionState:
             await asyncio.gather(*self.worker_tasks, return_exceptions=True)
         self.worker_tasks.clear()
 
+    def worker_health(self) -> dict[str, Any]:
+        alive = sum(not task.done() for task in self.worker_tasks)
+        failures = []
+        for task in self.worker_tasks:
+            if not task.done() or task.cancelled():
+                continue
+            try:
+                exception = task.exception()
+            except asyncio.CancelledError:
+                continue
+            if exception is not None:
+                failures.append(type(exception).__name__)
+        return {
+            "ready": bool(self.worker_tasks) and alive == self.config.gemini_concurrency,
+            "configured": self.config.gemini_concurrency,
+            "alive": alive,
+            "failure_classes": sorted(failures),
+        }
+
     def run_retention_cleanup(self) -> dict[str, int]:
         deleted = self.store.cleanup_expired(
             session_ttl_seconds=self.config.session_retention_seconds,
@@ -1350,8 +1449,14 @@ class ProductionState:
                                 to_status="expired",
                                 error_class="request_timeout",
                             )
-                            with suppress(Exception):
-                                await asyncio.shield(call_task)
+                            # ``asyncio.to_thread`` cannot stop the underlying
+                            # function, but awaiting it here defeats the public
+                            # timeout and permanently stalls this single queue
+                            # worker. Cancel the asyncio wrapper and move on;
+                            # the bounded executor owns eventual thread cleanup.
+                            call_task.cancel()
+                            with suppress(asyncio.CancelledError):
+                                await call_task
                             continue
                         result = call_task.result()
                         with suppress(Exception):
@@ -1363,10 +1468,12 @@ class ProductionState:
                         )
                 except asyncio.CancelledError:
                     if call_task is not None and not call_task.done():
-                        with suppress(Exception):
-                            await asyncio.shield(call_task)
+                        call_task.cancel()
+                        with suppress(asyncio.CancelledError):
+                            await call_task
                     raise
                 except Exception:
+                    logger.exception("runtime answer worker failed", extra={"request_id": item.request_id})
                     self.store.transition_request(
                         request_id=item.request_id,
                         from_statuses=("processing",),
@@ -1466,7 +1573,7 @@ class ProductionState:
                 else:
                     target = "failed"
                 if self.chat_history is not None and self.content_cipher is not None:
-                    answer = result.get("answer") if result.get("ok") else None
+                    answer = _terminal_assistant_text(result)
                     if user_id and conversation_id and isinstance(answer, str) and answer:
                         message_id = str(uuid.uuid4())
                         aad = f"{user_id}:{conversation_id}:{message_id}:assistant"
@@ -1503,22 +1610,25 @@ class ProductionState:
                                 details={"stage": "assistant"},
                             )
                 if self.demo_history is not None:
-                    answer = result.get("answer") if result.get("ok") else None
+                    answer = _terminal_assistant_text(result)
                     demo_owner_hash = item.payload.get("demo_owner_hash")
                     demo_tab_hash = item.payload.get("demo_tab_hash")
-                    if demo_owner_hash and demo_tab_hash and conversation_id and isinstance(answer, str) and answer:
+                    if demo_owner_hash and demo_tab_hash and conversation_id and answer:
                         try:
-                            demo_message = await asyncio.to_thread(
-                                self.demo_history.append_assistant_message,
-                                owner_hash=str(demo_owner_hash),
-                                tab_hash=str(demo_tab_hash),
-                                conversation_id=str(conversation_id),
-                                content=answer,
-                                ttl_seconds=self.config.demo_history_ttl_seconds,
-                                request_id=item.request_id,
-                                model_id=self.config.model_id,
-                                source_verdict=str(result.get("source_verdict") or ""),
-                                citation_ids=list(result.get("citations") or []),
+                            demo_message = await asyncio.wait_for(
+                                asyncio.to_thread(
+                                    self.demo_history.append_assistant_message,
+                                    owner_hash=str(demo_owner_hash),
+                                    tab_hash=str(demo_tab_hash),
+                                    conversation_id=str(conversation_id),
+                                    content=answer,
+                                    ttl_seconds=self.config.demo_history_ttl_seconds,
+                                    request_id=item.request_id,
+                                    model_id=self.config.model_id,
+                                    source_verdict=str(result.get("source_verdict") or ""),
+                                    citation_ids=list(result.get("citations") or []),
+                                ),
+                                timeout=DEMO_HISTORY_WRITE_TIMEOUT_SECONDS,
                             )
                             result = {
                                 **result,
@@ -1578,6 +1688,42 @@ class ProductionState:
                                 "dropped": dropped,
                             },
                         )
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                with suppress(Exception):
+                    transitioned = self.store.transition_request(
+                        request_id=item.request_id,
+                        from_statuses=("processing",),
+                        to_status="failed",
+                        result={
+                            "ok": False,
+                            "error": {
+                                "class": "worker_item_failed",
+                                "subclass": type(exc).__name__,
+                            },
+                        },
+                        error_class="worker_item_failed",
+                    )
+                    if not transitioned:
+                        self.store.transition_request(
+                            request_id=item.request_id,
+                            from_statuses=("accepted",),
+                            to_status="rejected",
+                            result={
+                                "ok": False,
+                                "error": {
+                                    "class": "worker_item_failed",
+                                    "subclass": type(exc).__name__,
+                                },
+                            },
+                            error_class="worker_item_failed",
+                        )
+                with suppress(Exception):
+                    self.store.record_safe_audit(
+                        event_code="worker_item_failed",
+                        details={"exception_class": type(exc).__name__},
+                    )
             finally:
                 self.queue.acknowledge_cancel(item.request_id)
                 self.queue.task_done()
@@ -2029,10 +2175,13 @@ def create_app(
     @app.get("/health/ready")
     async def health_ready() -> dict[str, Any]:
         runtime_health = state.runtime.health() if state.runtime else {"ready": False}
+        worker_health = state.worker_health()
+        ready = bool(runtime_health.get("ready")) and bool(worker_health["ready"])
         return {
-            "ok": bool(runtime_health.get("ready")),
+            "ok": ready,
             "warmed": bool(runtime_health.get("ready")),
             "runtime": runtime_health,
+            "workers": worker_health,
         }
 
     @app.get("/v1/citations/{citation_id}")
@@ -2792,7 +2941,13 @@ def create_app(
         direct_policy = "allow"
         direct_provider = "local_rule"
         direct_gemini_meta: dict[str, Any] | None = None
-        if _is_deterministic_smalltalk(message):
+        if _is_intake_security_attempt(message):
+            direct_route = "unsafe"
+            direct_task_role = "security"
+            direct_reason_code = "prompt_or_secret_extraction"
+            direct_policy = "refuse"
+            direct_answer = ""
+        elif _is_deterministic_smalltalk(message):
             direct_route = "smalltalk"
             direct_task_role = "smalltalk"
             direct_reason_code = "deterministic_greeting"
@@ -2826,12 +2981,14 @@ def create_app(
                 safe_reply = str(intake.get("safe_reply") or "").strip()
                 if direct_policy == "refuse":
                     direct_answer = safe_reply
+                elif direct_route == "clarification":
+                    direct_answer = str(intake.get("clarifying_question") or "").strip()
                 elif (
                     direct_route in {"smalltalk", "onboarding", "out_of_scope"}
                     and not bool(intake["needs_citation"])
                 ):
                     direct_answer = safe_reply
-        if direct_answer:
+        if direct_answer or direct_policy == "refuse":
             result = _direct_intake_result(
                 request_id=request_id,
                 answer=direct_answer,
@@ -2842,6 +2999,13 @@ def create_app(
                 policy=direct_policy,
                 intake_provider=direct_provider,
                 gemini_meta=direct_gemini_meta,
+            )
+            direct_terminal_status = (
+                "refused"
+                if result.get("status") == "refused"
+                else "clarification_pending"
+                if result.get("status") == "needs_clarification"
+                else "completed"
             )
             if principal is not None and conversation_id and state.chat_history is not None and state.content_cipher is not None:
                 message_id = str(uuid.uuid4())
@@ -2855,7 +3019,7 @@ def create_app(
                         role="assistant",
                         content_ciphertext=state.content_cipher.encrypt(direct_answer, aad=aad),
                         content_key_version=state.content_cipher.key_version,
-                        status="completed",
+                        status=direct_terminal_status,
                         model_id="local-intake",
                         task_role=direct_task_role,
                         source_verdict="not_required",
@@ -2873,6 +3037,40 @@ def create_app(
                         actor_hash=sha256_text(str(principal.user_id)),
                         details={"stage": f"{direct_task_role}_assistant"},
                     )
+            if (
+                state.demo_history is not None
+                and demo_owner_hash
+                and demo_tab_hash
+                and conversation_id
+                and direct_answer
+            ):
+                try:
+                    demo_message = await asyncio.wait_for(
+                        asyncio.to_thread(
+                            state.demo_history.append_assistant_message,
+                            owner_hash=demo_owner_hash,
+                            tab_hash=demo_tab_hash,
+                            conversation_id=str(conversation_id),
+                            content=direct_answer,
+                            ttl_seconds=config.demo_history_ttl_seconds,
+                            request_id=request_id,
+                            model_id="local-intake",
+                            source_verdict="not_required",
+                            citation_ids=[],
+                        ),
+                        timeout=DEMO_HISTORY_WRITE_TIMEOUT_SECONDS,
+                    )
+                    result = {
+                        **result,
+                        "message_id": demo_message["message_id"],
+                        "assistant_message_id": demo_message["message_id"],
+                    }
+                except Exception:
+                    state.store.record_safe_audit(
+                        event_code="demo_history_write_degraded",
+                        actor_hash=sha256_text(str(demo_owner_hash)),
+                        details={"stage": f"{direct_task_role}_assistant"},
+                    )
             state.store.transition_request(
                 request_id=request_id,
                 from_statuses=("accepted",),
@@ -2881,7 +3079,7 @@ def create_app(
             state.store.transition_request(
                 request_id=request_id,
                 from_statuses=("processing",),
-                to_status="completed",
+                to_status=direct_terminal_status,
                 result=result,
             )
             if state.analytics is not None and principal is not None and conversation_id:
@@ -2889,7 +3087,7 @@ def create_app(
                     request_id=request_id,
                     user_id=principal.user_id,
                     conversation_id=conversation_id,
-                    status="completed",
+                    status=direct_terminal_status,
                     result=result,
                 )
                 try:
@@ -2903,7 +3101,7 @@ def create_app(
                             "user_id_hash": sha256_text(str(principal.user_id)),
                             "conversation_id": str(conversation_id),
                             "model_id": usage_projection.model_id,
-                            "response_status": "completed",
+                            "response_status": direct_terminal_status,
                             "task_role": usage_projection.task_role,
                             "prompt_tokens": usage_projection.prompt_tokens,
                             "output_tokens": usage_projection.output_tokens,
@@ -2929,8 +3127,8 @@ def create_app(
                     "request_id": request_id,
                     "event_url": f"/v1/requests/{request_id}/events",
                     "conversation_id": conversation_id,
-                    "status": "completed",
-                    "stage": "completed",
+                    "status": direct_terminal_status,
+                    "stage": direct_terminal_status,
                     "queue": {
                         "position": None,
                         "estimated_wait_seconds": None,

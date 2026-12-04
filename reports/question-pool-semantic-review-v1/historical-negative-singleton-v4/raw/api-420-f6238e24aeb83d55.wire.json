@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-msg_vrtx_011CgYJqDyssMqARQhv4ZiWD",
+  "object": "chat.completion",
+  "created": 1793358132,
+  "model": "claude-sonnet-4-6",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\"verdicts\":[{\"id\":\"amendment-wave-008::historical-rejudge::1\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"The candidate passage discusses cụm trục kép (double axle groups) and their load limits based on axle spacing, specifically the case where d < 1.0 meter with a load limit of ≤ 11 tấn. It contains no information about ô tô kéo rơ moóc một cụm trục, khoảng cách chốt kéo đến giữa cụm trục, or khối lượng toàn bộ tổ hợp xe ≤ 45 tấn as required by the query.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage does not mention khối lượng toàn bộ tổ hợp xe, the 45-tấn limit, ô tô kéo rơ moóc, or any single axle group (một cụm trục) configuration with kingpin distance criteria. The passage only addresses double axle group (cụm trục kép) load limits.\"}]}]}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2716,
+    "completion_tokens": 317,
+    "total_tokens": 3033
+  }
+}

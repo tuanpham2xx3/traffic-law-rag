@@ -1,0 +1,175 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 23422,
+    "completion_tokens": 2284,
+    "total_tokens": 25706,
+    "completion_tokens_details": {
+      "reasoning_tokens": 19532
+    }
+  },
+  "response": {
+    "id": "job_c6ecf9d03f2751c5",
+    "source_hash": "9b18356f3f201008d84ec629a71e3a374909fe88d0210234721ef412c9514ae1",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định trách nhiệm và yêu cầu đối với Bộ Công an khi lựa chọn tổ chức hành nghề đấu giá tài sản để tổ chức đấu giá biển số xe."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định cơ sở xác định điều kiện lựa chọn tổ chức hành nghề đấu giá tài sản để tổ chức đấu giá biển số xe."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "reference_dependency",
+        "reason": "Quy định dẫn chiếu biểu mẫu thông báo lựa chọn và kết quả lựa chọn tại Phụ lục III, Phụ lục IV mà không chứa nội dung quy phạm độc lập."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Quy định bước thông báo việc lựa chọn tổ chức hành nghề đấu giá tài sản trong trình tự lựa chọn."
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Quy định bước thành lập Tổ tư vấn xét duyệt hồ sơ lựa chọn tổ chức hành nghề đấu giá tài sản trong trình tự lựa chọn."
+      },
+      {
+        "source_unit_id": "b6",
+        "status": "extracted",
+        "reason": "Quy định bước tiến hành lựa chọn và thông báo kết quả lựa chọn tổ chức hành nghề đấu giá tài sản trong trình tự lựa chọn."
+      },
+      {
+        "source_unit_id": "b7",
+        "status": "extracted",
+        "reason": "Quy định các trường hợp Bộ Công an lựa chọn lại tổ chức hành nghề đấu giá tài sản."
+      }
+    ],
+    "units": [
+      {
+        "id": "p1",
+        "source_unit_id": "b1",
+        "fact": "Bộ Công an lựa chọn tổ chức hành nghề đấu giá tài sản có Trang thông tin đấu giá trực tuyến, bảo đảm điều kiện an toàn, an ninh mạng khi kết nối với Hệ thống quản lý đấu giá biển số xe để tổ chức đấu giá biển số xe.",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ Công an",
+        "vehicle": "xe",
+        "action": "lựa chọn tổ chức hành nghề đấu giá tài sản có Trang thông tin đấu giá trực tuyến, bảo đảm điều kiện an toàn, an ninh mạng khi kết nối với Hệ thống quản lý đấu giá biển số xe để tổ chức đấu giá biển số xe",
+        "conditions": [
+          "tổ chức hành nghề đấu giá tài sản có Trang thông tin đấu giá trực tuyến",
+          "bảo đảm điều kiện an toàn, an ninh mạng khi kết nối với Hệ thống quản lý đấu giá biển số xe"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Lựa chọn tổ chức hành nghề đấu giá tài sản"
+      },
+      {
+        "id": "p2",
+        "source_unit_id": "b2",
+        "fact": "Điều kiện lựa chọn tổ chức hành nghề đấu giá tài sản để tổ chức đấu giá biển số xe được thực hiện trên cơ sở tiêu chí, đánh giá, chấm điểm tổ chức hành nghề đấu giá tài sản và yêu cầu tính năng kỹ thuật Trang thông tin đấu giá trực tuyến được quy định tại Phụ lục I, Phụ lục II ban hành kèm theo Nghị định 156/2024/NĐ-CP.",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ Công an (nguồn: Điều 9)",
+        "vehicle": "xe",
+        "action": "thực hiện xác định điều kiện lựa chọn tổ chức hành nghề đấu giá tài sản để tổ chức đấu giá biển số xe trên cơ sở tiêu chí, đánh giá, chấm điểm tổ chức hành nghề đấu giá tài sản và yêu cầu tính năng kỹ thuật Trang thông tin đấu giá trực tuyến",
+        "conditions": [
+          "thực hiện trên cơ sở tiêu chí, đánh giá, chấm điểm tổ chức hành nghề đấu giá tài sản quy định tại Phụ lục I ban hành kèm theo Nghị định 156/2024/NĐ-CP",
+          "thực hiện trên cơ sở yêu cầu tính năng kỹ thuật Trang thông tin đấu giá trực tuyến quy định tại Phụ lục II ban hành kèm theo Nghị định 156/2024/NĐ-CP"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Điều kiện lựa chọn tổ chức hành nghề đấu giá tài sản"
+      },
+      {
+        "id": "p3",
+        "source_unit_id": "b4",
+        "fact": "Trong trình tự lựa chọn tổ chức hành nghề đấu giá tài sản để tổ chức đấu giá biển số xe, thông báo về việc lựa chọn tổ chức hành nghề đấu giá tài sản được thực hiện trên Cổng Đấu giá tài sản quốc gia và Cổng thông tin điện tử Bộ Công an.",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "Bộ Công an (nguồn: Điều 9)",
+        "vehicle": "xe",
+        "action": "thông báo về việc lựa chọn tổ chức hành nghề đấu giá tài sản trên Cổng Đấu giá tài sản quốc gia và Cổng thông tin điện tử Bộ Công an",
+        "conditions": [
+          "trong trình tự lựa chọn tổ chức hành nghề đấu giá tài sản để tổ chức đấu giá biển số xe"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thông báo lựa chọn tổ chức hành nghề đấu giá tài sản"
+      },
+      {
+        "id": "p4",
+        "source_unit_id": "b5",
+        "fact": "Trong trình tự lựa chọn tổ chức hành nghề đấu giá tài sản để tổ chức đấu giá biển số xe, thành lập Tổ tư vấn xét duyệt hồ sơ lựa chọn tổ chức hành nghề đấu giá tài sản gồm các đơn vị nghiệp vụ có liên quan trực thuộc Bộ Công an.",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "Bộ Công an (nguồn: Điều 9)",
+        "vehicle": "xe",
+        "action": "thành lập Tổ tư vấn xét duyệt hồ sơ lựa chọn tổ chức hành nghề đấu giá tài sản gồm các đơn vị nghiệp vụ có liên quan trực thuộc Bộ Công an",
+        "conditions": [
+          "trong trình tự lựa chọn tổ chức hành nghề đấu giá tài sản để tổ chức đấu giá biển số xe"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thành lập Tổ tư vấn xét duyệt hồ sơ lựa chọn tổ chức hành nghề đấu giá tài sản"
+      },
+      {
+        "id": "p5",
+        "source_unit_id": "b6",
+        "fact": "Trong trình tự lựa chọn tổ chức hành nghề đấu giá tài sản để tổ chức đấu giá biển số xe, tiến hành lựa chọn, thông báo kết quả lựa chọn tổ chức hành nghề đấu giá tài sản trên Cổng Đấu giá tài sản quốc gia và Cổng thông tin điện tử Bộ Công an.",
+        "road_domain": true,
+        "classification": "administrative",
+        "subject": "Bộ Công an (nguồn: Điều 9)",
+        "vehicle": "xe",
+        "action": "tiến hành lựa chọn, thông báo kết quả lựa chọn tổ chức hành nghề đấu giá tài sản trên Cổng Đấu giá tài sản quốc gia và Cổng thông tin điện tử Bộ Công an",
+        "conditions": [
+          "trong trình tự lựa chọn tổ chức hành nghề đấu giá tài sản để tổ chức đấu giá biển số xe"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thông báo kết quả lựa chọn tổ chức hành nghề đấu giá tài sản"
+      },
+      {
+        "id": "p6",
+        "source_unit_id": "b7",
+        "fact": "Bộ Công an lựa chọn lại tổ chức hành nghề đấu giá tài sản trong trường hợp tổ chức hành nghề đấu giá tài sản đã được lựa chọn chấm dứt hoạt động, không đáp ứng tiêu chuẩn, điều kiện để tổ chức đấu giá biển số xe hoặc hợp đồng bị chấm dứt thực hiện theo quy định của pháp luật.",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ Công an",
+        "vehicle": "xe",
+        "action": "lựa chọn lại tổ chức hành nghề đấu giá tài sản",
+        "conditions": [
+          "tổ chức hành nghề đấu giá tài sản đã được lựa chọn chấm dứt hoạt động, không đáp ứng tiêu chuẩn, điều kiện để tổ chức đấu giá biển số xe hoặc hợp đồng bị chấm dứt thực hiện theo quy định của pháp luật"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Lựa chọn lại tổ chức hành nghề đấu giá tài sản"
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Trích xuất đầy đủ các mệnh đề độc lập tại Điều 9 Nghị định 156/2024/NĐ-CP. Thân b3 là dẫn chiếu nguồn thuần túy tới Phụ lục biểu mẫu (không chứa quy phạm thực chất độc lập) nên được xếp loại reference_dependency."
+  },
+  "seconds": 158.77,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

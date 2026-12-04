@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-gVfkapC9KaWl0-kPiIjXwQ4",
+  "object": "chat.completion",
+  "created": 1793349535,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_f22b69c71f753ac5\",\n  \"source_hash\": \"3a2736e6e45e8b414d2e4a56445a17d2cee6828d2be59e52acf815e69d0fe1ca\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Đối với cơ sở kiểm định khí thải cố định, khu vực kiểm định khí thải xe mô tô, xe gắn máy phải có diện tích tối thiểu là 15 m² tương ứng với 01 phương tiện đo khí thải.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"normative\",\n      \"subject\": \"cơ sở kiểm định khí thải cố định\",\n      \"vehicle\": \"xe mô tô, xe gắn máy\",\n      \"action\": \"bảo đảm khu vực kiểm định khí thải có diện tích tối thiểu 15 m² tương ứng với 01 phương tiện đo khí thải\",\n      \"conditions\": [\n        \"áp dụng đối với cơ sở kiểm định khí thải cố định\"\n      ],\n      \"thresholds\": [\n        \"diện tích tối thiểu 15 m² tương ứng với 01 phương tiện đo khí thải\"\n      ],\n      \"exceptions\": [],\n      \"topic\": \"điều kiện diện tích khu vực kiểm định khí thải cố định\"\n    },\n    {\n      \"id\": \"p2\",\n      \"fact\": \"Đối với cơ sở kiểm định khí thải cố định, trường hợp diện tích của khu vực kiểm định được sử dụng chung với hoạt động bảo dưỡng, sửa chữa xe mô tô, xe gắn máy thì không được gây cản trở cho việc di chuyển của phương tiện và thao tác của đăng kiểm viên.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"normative\",\n      \"subject\": \"cơ sở kiểm định khí thải cố định\",\n      \"vehicle\": \"xe mô tô, xe gắn máy\",\n      \"action\": \"không được gây cản trở cho việc di chuyển của phương tiện và thao tác của đăng kiểm viên\",\n      \"conditions\": [\n        \"áp dụng đối với cơ sở kiểm định khí thải cố định\",\n        \"diện tích của khu vực kiểm định được sử dụng chung với hoạt động bảo dưỡng, sửa chữa xe mô tô, xe gắn máy\"\n      ],\n      \"thresholds\": [],\n      \"exceptions\": [],\n      \"topic\": \"yêu cầu khi sử dụng chung diện tích khu vực kiểm định khí thải cố định\"\n    },\n    {\n      \"id\": \"p3\",\n      \"fact\": \"Cơ sở kiểm định khí thải lưu động không phải đáp ứng quy định về diện tích tối thiểu của khu vực kiểm định khí thải tại khoản 1 Điều 7 Nghị định này.\",\n      \"source_unit_id\": \"b2\",\n      \"road_domain\": true,\n      \"classification\": \"normative\",\n      \"subject\": \"cơ sở kiểm định khí thải lưu động\",\n      \"vehicle\": \"xe mô tô, xe gắn máy\",\n      \"action\": \"không phải đáp ứng quy định diện tích tối thiểu của khu vực kiểm định cố định\",\n      \"conditions\": [\n        \"áp dụng đối với cơ sở kiểm định khí thải lưu động\"\n      ],\n      \"thresholds\": [],\n      \"exceptions\": [\n        \"không phải đáp ứng quy định tại khoản 1 Điều 7\"\n      ],\n      \"topic\": \"miễn trừ điều kiện diện tích đối với cơ sở kiểm định khí thải lưu động\"\n    },\n    {\n      \"id\": \"p4\",\n      \"fact\": \"Đối với cơ sở kiểm định khí thải lưu động, trang thiết bị và phương tiện đo phục vụ cho việc kiểm định khí thải phải được lắp đặt cố định trên xe chuyên dùng kiểm định khí thải lưu động.\",\n      \"source_unit_id\": \"b2\",\n      \"road_domain\": true,\n      \"classification\": \"normative\",\n      \"subject\": \"cơ sở kiểm định khí thải lưu động\",\n      \"vehicle\": \"xe chuyên dùng kiểm định khí thải lưu động\",\n      \"action\": \"lắp đặt cố định trang thiết bị và phương tiện đo phục vụ việc kiểm định khí thải trên xe chuyên dùng kiểm định khí thải lưu động\",\n      \"conditions\": [\n        \"áp dụng đối với cơ sở kiểm định khí thải lưu động\"\n      ],\n      \"thresholds\": [],\n      \"exceptions\": [],\n      \"topic\": \"yêu cầu lắp đặt thiết bị trên xe chuyên dùng kiểm định khí thải lưu động\"\n    }\n  ],\n  \"unresolved_scope\": [],\n  \"completeness_notes\": \"Đã trích xuất đầy đủ các quy định về điều kiện diện tích và lắp đặt thiết bị cho cơ sở kiểm định khí thải cố định và lưu động tại Điều 7.\",\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định về diện tích tối thiểu và điều kiện sử dụng chung mặt bằng đối với cơ sở kiểm định khí thải cố định.\"\n    },\n    {\n      \"source_unit_id\": \"b2\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định về miễn trừ diện tích tối thiểu và yêu cầu lắp đặt thiết bị trên xe chuyên dùng đối với cơ sở kiểm định khí thải lưu động.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5865,
+    "completion_tokens": 1266,
+    "total_tokens": 7131,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2667
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 6547,
+    "completion_tokens": 1344,
+    "total_tokens": 7891,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2749
+    }
+  },
+  "response": {
+    "id": "job_90926d9dd8569214",
+    "source_hash": "c6dcfee04fd736c38c9051507be52d954ad9f403ab466f3ba2d4c2e40e93f2a1",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Việc lập dự toán, quản lý, sử dụng và quyết toán kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước của Bộ Công an được thực hiện theo quy định về quản lý, sử dụng ngân sách nhà nước đối với hoạt động thuộc lĩnh vực an ninh và trật tự, an toàn xã hội.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ Công an",
+        "vehicle": null,
+        "action": "thực hiện việc lập dự toán, quản lý, sử dụng và quyết toán kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước theo quy định về quản lý, sử dụng ngân sách nhà nước đối với hoạt động thuộc lĩnh vực an ninh và trật tự, an toàn xã hội",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Quản lý kinh phí an toàn giao thông của Bộ Công an"
+      },
+      {
+        "id": "p2",
+        "fact": "Căn cứ vào kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ được bố trí, Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương lập phương án phân bổ ngân sách cho các cơ quan tại địa phương quy định tại điểm b khoản 1 Điều 2 Nghị định này, trình Hội đồng nhân dân cùng cấp quyết định và gửi Bộ Công an, cơ quan có liên quan tổng hợp theo quy định; việc quản lý, sử dụng và quyết toán kinh phí đã bố trí thực hiện theo quy định của Luật Ngân sách nhà nước và văn bản quy phạm pháp luật có liên quan.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương",
+        "vehicle": null,
+        "action": "lập phương án phân bổ ngân sách cho các cơ quan tại địa phương quy định tại điểm b khoản 1 Điều 2 Nghị định này, trình Hội đồng nhân dân cùng cấp quyết định và gửi Bộ Công an, cơ quan có liên quan tổng hợp theo quy định; thực hiện quản lý, sử dụng và quyết toán kinh phí đã bố trí theo quy định của Luật Ngân sách nhà nước và văn bản quy phạm pháp luật có liên quan",
+        "conditions": [
+          "Căn cứ vào kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ được bố trí"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Phân bổ và quản lý kinh phí an toàn giao thông tại địa phương"
+      },
+      {
+        "id": "p3",
+        "fact": "Trường hợp nguồn kinh phí chi thường xuyên hoặc các nguồn khác từ ngân sách nhà nước bố trí cho hoạt động bảo đảm trật tự, an toàn giao thông chưa đáp ứng yêu cầu thì được sử dụng nguồn kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ quan, đơn vị thực hiện hoạt động bảo đảm trật tự, an toàn giao thông",
+        "vehicle": null,
+        "action": "sử dụng nguồn kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước",
+        "conditions": [
+          "Nguồn kinh phí chi thường xuyên hoặc các nguồn khác từ ngân sách nhà nước bố trí cho hoạt động bảo đảm trật tự, an toàn giao thông chưa đáp ứng yêu cầu"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Sử dụng nguồn kinh phí thu từ xử phạt và đấu giá biển số xe"
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Đoạn văn b3 chứa văn bản tiêu đề chương/mục bị gộp ở phần cuối ('TRẬT TỰ, AN TOÀN GIAO THÔNG ĐỐI VỚI KINH PHÍ THU...'), đã trích xuất nội dung quy phạm cốt lõi tại khoản 3.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định nguyên tắc quản lý, sử dụng và quyết toán kinh phí của Bộ Công an."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định trách nhiệm phân bổ, quản lý, sử dụng và quyết toán kinh phí của Ủy ban nhân dân cấp tỉnh."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định điều kiện sử dụng nguồn kinh phí thu từ xử phạt vi phạm giao thông và đấu giá biển số xe."
+      }
+    ]
+  },
+  "seconds": 32.55,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

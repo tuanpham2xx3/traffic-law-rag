@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "model": "ag/claude-sonnet-4-6",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2865,
+    "completion_tokens": 296,
+    "total_tokens": 3161
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0492::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage only mentions item c) about temporarily seizing vehicles, objects, documents, licenses, and professional certificates of vehicle operators. It does not contain any content about examining traces on victims, checking vehicle conditions, checking drivers, inspecting passengers, cargo, or related documents — which are the specific elements required by the fact. The passage is a partial excerpt of a list and does not support the required fact.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The required fact states that investigation content includes examining traces on victims, checking vehicle conditions, the driver, and inspecting passengers, cargo, and related documents. The candidate passage only covers item c) about temporary seizure of vehicles, objects, documents, licenses, and professional certificates. None of the specific elements in the required fact (dấu vết người bị nạn, điều kiện phương tiện, người điều khiển, hành khách, hàng hóa, giấy tờ liên quan) are mentioned in the candidate passage."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 5.56,
+  "timeout_seconds": 90
+}

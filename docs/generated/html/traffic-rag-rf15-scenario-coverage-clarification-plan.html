@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RF15 Scenario Coverage, Applicability &amp; Clarification Plan</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="python-codebase-cleanup-plan.html">Python Codebase Cleanup Plan</a><a class="nav-link" href="python-import-index.html">Python Import Index</a><a class="nav-link" href="readme.html">Architecture Docs</a><a class="nav-link" href="remaining-folder-cleanup-plan.html">Remaining Folder Cleanup Plan</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="bm25-location-lock-owner-approval.html">BM25 Location-Lock Owner Approval Request</a><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="easy-native-ocr-batch-report-2026-09-06.html">Báo cáo OCR nhóm PDF dễ 2026-09-06</a><a class="nav-link" href="ingestion-readme.html">ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</a><a class="nav-link" href="nd168-ocr-official-consensus-report-2026-09-06.html">Báo cáo OCR ND-168-2024 đối chiếu nguồn chính thức</a><a class="nav-link" href="ocr-v2-overnight-batch-report-2026-09-07.html">Báo cáo OCR v2 — batch đêm 2026-09-07</a><a class="nav-link" href="ocr-v2-runbook.html">OCR v2 local runbook</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-hybrid-retrieval-design.html">Traffic-RAG hybrid retrieval design</a><a class="nav-link" href="traffic-rag-ke-hoach-pipeline-ocr-moi.html">Traffic-RAG - Ke hoach pipeline OCR moi</a><a class="nav-link" href="traffic-rag-ocr-paddle-gemini31-review-plan-2026-09-06.html">Traffic-RAG - Plan OCR Paddle + Gemini 3.1 review toàn corpus</a><a class="nav-link" href="traffic-rag-retrieval-eval-bm25-hardening-plan.html">Traffic-RAG - Retrieval Evaluation + BM25 Hardening</a><a class="nav-link" href="tt47-ocr-token-eval-report-2026-09-06.html">Báo cáo thử OCR và tiêu thụ token TT-47-2024-BGTVT</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="table-extraction-hardening-c8069501-plan.html">Kế hoạch: củng cố trích xuất bảng cho ingestion/</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a><a class="nav-link" href="traffic-rag-situation-parser-plan.html">Traffic-RAG - Situation Parser Candidate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="cit-01a-backend-citation-resolver.html">CIT-01A — Backend Citation Resolver and API</a><a class="nav-link" href="cit-01b-frontend-source-panel.html">CIT-01B — Frontend Source Panel Integration</a><a class="nav-link" href="cit-01c-r2-corpus-release-sync.html">CIT-01C — R2 Corpus Release and Sync</a><a class="nav-link" href="readme.html">CIT-01 — Public Legal Citation Detail</a><a class="nav-link" href="cit-02-citation-data-presentation-quality-plan.html">CIT-02 — Citation Data and Presentation Quality Campaign</a><a class="nav-link" href="cit-02-implementation-run-2026-07-04.html">CIT-02 implementation run — 2026-07-04</a><a class="nav-link" href="rf15-citation-recovery-improvement-plan.html">RF15 Citation Recovery Improvement Plan</a><a class="nav-link" href="rf15-claim-aware-citation-selector-plan.html">RF15 Claim-Aware Citation Selector Implementation Plan</a><a class="nav-link" href="rf15-live-benchmark-remediation-plan.html">RF15 Live-Benchmark Remediation Plan</a><a class="nav-link" href="rf15-v2-300-benchmark-remediation-plan.html">RF15 v2 — Kế hoạch khắc phục benchmark 300 câu</a><a class="nav-link" href="rf15-v2-300-evidence-first-implementation-plan.html">RF15 v2 — Evidence-first implementation plan cho benchmark 300 câu</a><a class="nav-link" href="rf15-v2-lab-benchmark-fixture-request.html">RF15 v2 — Yêu cầu tạo fixture benchmark từ corpus pháp luật</a><a class="nav-link" href="rf15-v2-scope-firewall-contract-plan.html">RF15 v2 — Scope Firewall &amp; Executable Contract Plan</a><a class="nav-link" href="rf15_v2_taxonomy_and_review.html">RF15 v2 corpus fixture — taxonomy and review</a><a class="nav-link" href="rf2-gold-owner-review-checklist-2026-07-07.html">RF2 Gold Owner Review Checklist - 2026-07-07</a><a class="nav-link" href="rf2-real-corpus-sourcing-plan.html">RF2 Real-corpus Sourcing Plan</a><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a><a class="nav-link" href="traffic-rag-live-playwright-gold-pentest-plan-2026-09-05.html">Traffic RAG Live Playwright Gold Pentest Plan</a><a class="nav-link" href="traffic-rag-parser-v2-rebuild-test-score-plan-2026-09-06.html">Traffic RAG Parser V2 Rebuild, Test and Scoring Plan</a><a class="nav-link" href="traffic-rag-rf1-implementation-run-2026-07-07.html">RF1 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf1-rag-framework-architecture-campaign-plan.html">RF1 - RAG Framework Architecture Campaign Plan</a><a class="nav-link" href="traffic-rag-rf10-1-gemini-answer-benchmark-run-2026-07-09.html">RF10.1 Gemini Answer Benchmark Run</a><a class="nav-link" href="traffic-rag-rf10-2-answer-completeness-run-2026-07-09.html">RF10.2 Answer Completeness Triage Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-3-answer-planning-run-2026-07-09.html">RF10.3 Answer Planning Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4-scale-answer-benchmark-run-2026-07-09.html">RF10.4 Scale Answer Benchmark Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-gold-expansion-and-100-case-run-2026-07-09.html">RF10.4a Gold Expansion and 100-Case Answer Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-owner-reviewed-gold-run-2026-07-09.html">RF10.4a Owner-Reviewed Gold Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-5-reviewed-answer-triage-run-2026-07-09.html">RF10.5 Reviewed Answer Triage Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-apply-run-2026-07-09.html">RF10.5a Metadata Gold Cleanup Apply Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-review-2026-07-09.html">RF10.5a Metadata Gold Cleanup Review</a><a class="nav-link" href="traffic-rag-rf10-final-closure-2026-07-09.html">RF10 Final Closure</a><a class="nav-link" href="traffic-rag-rf10-parser-framework-graphiti-ablation-plan.html">RF10 Plan - Parser, Framework &amp; Graphiti Ablation Benchmark</a><a class="nav-link" href="traffic-rag-rf10-retrieval-decision-triage-run-2026-07-08.html">RF10-D Retrieval Decision</a><a class="nav-link" href="traffic-rag-rf11-0-legal-unit-index-plan.html">RF11.0 Legal Unit Index Plan</a><a class="nav-link" href="traffic-rag-rf11-deterministic-legal-evidence-citation-guard-plan.html">RF11 Deterministic Legal Evidence &amp; Citation Guard</a><a class="nav-link" href="traffic-rag-rf12-0-conversation-context-gate-plan.html">RF12.0 Conversation Context Gate Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-plan.html">RF12.1 Context-Limited Production E2E Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-run-2026-07-09.html">RF12.1 Context-Limited Production E2E Run</a><a class="nav-link" href="traffic-rag-rf12-2-all-flow-stability-freeze-2026-07-09.html">RF12.2-F All-Flow Stability Freeze</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-plan.html">RF12.2 Official All-Flow Stability Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-run-2026-07-09.html">RF12.2 Official All-Flow Stability Benchmark Run</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-plan.html">RF13.1 Extended Canary Evidence &amp; Limited-Scope Rollout Decision Plan</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-run-2026-07-09.html">RF13.1 Extended Canary Evidence Run</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-plan.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Plan</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-run-2026-07-09.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Run</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-plan.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-run-2026-07-09.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze Run</a><a class="nav-link" href="traffic-rag-rf13-production-hardening-controlled-rollout-plan.html">RF13 Production Hardening &amp; Controlled Rollout Plan</a><a class="nav-link" href="traffic-rag-rf13-rollout-playbook.html">RF13 Rollout Playbook</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-plan.html">RF14.5 — Credential Rotation &amp; Live Sandbox Evidence Gate</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-run-2026-07-09.html">RF14.5 Gate Run — 2026-07-09</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-plan.html">RF14.6 — Security Unblock, Live Sandbox Evidence &amp; Production Go-Live Gate</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-run-2026-07-10.html">RF14.6 Gate Run — 2026-07-10</a><a class="nav-link" href="traffic-rag-rf14-pre-production-security-ai-red-team-plan.html">RF14 — Pre-Production Security &amp; AI Red-Team Assessment</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-plan.html">RF15 — Legal Situation Slot Engine &amp; Branching Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-run-2026-07-11.html">RF15 implementation run — 2026-07-11</a><a class="nav-link" href="traffic-rag-rf15-multi-issue-shared-axis-planner-plan.html">RF15-MI — Multi-Issue Shared-Axis Legal Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-scenario-coverage-clarification-plan.html" style="background:#fff;font-weight:700">RF15 Scenario Coverage, Applicability &amp; Clarification Plan</a><a class="nav-link" href="traffic-rag-rf2-implementation-run-2026-07-07.html">RF2 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf2-scenario-answer-gold-evidence-filtering-campaign-plan.html">RF2 - Scenario Answer Gold Expansion &amp; Evidence Filtering Campaign Plan</a><a class="nav-link" href="traffic-rag-rf2-wp3-strict-issue-evidence-filtering-plan.html">RF2 WP3 Strict Issue-Level Evidence Filtering Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-candidate-vs-control-answer-eval-plan.html">RF2 WP4 Candidate vs Control Answer Eval Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix-wp3b-strict-shadow-and-route-parser-plan.html">RF2 WP4-FIX / WP3B - Strict Shadow Evidence + Route Parser Hardening</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix2-hard-case-route-answer-plan.html">RF2 WP4-FIX.2 - Hard-Case Route and Answer Coverage</a><a class="nav-link" href="traffic-rag-rf2-wp5-regression-gates-plan.html">RF2 WP5 - Regression Gates</a><a class="nav-link" href="traffic-rag-rf2-wp6-decision-plan.html">Traffic Law RAG RF2 WP6 Decision Plan</a><a class="nav-link" href="traffic-rag-rf2-wp6-rollback-rehearsal-plan.html">RF2 WP6 Rollback Rehearsal Plan</a><a class="nav-link" href="traffic-rag-rf3-canary-package-campaign-plan.html">Traffic Law RAG RF3 Canary Package Campaign Plan</a><a class="nav-link" href="traffic-rag-rf3-implementation-run-2026-07-08.html">Traffic Law RAG RF3 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf4-controlled-canary-live-evidence-campaign-plan.html">Traffic Law RAG RF4 Controlled Canary Live Evidence Campaign Plan</a><a class="nav-link" href="traffic-rag-rf4-implementation-run-2026-07-08.html">RF4 Implementation Run - Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf5-gradual-rollout-default-readiness-campaign-plan.html">Traffic Law RAG RF5 Gradual Rollout / Default Readiness Campaign Plan</a><a class="nav-link" href="traffic-rag-rf5-implementation-run-2026-07-08.html">RF5 Implementation Run - Gradual Rollout / Default Readiness</a><a class="nav-link" href="traffic-rag-rf6-explicit-default-promotion-campaign-plan.html">Traffic Law RAG RF6 Explicit Default Promotion Campaign Plan</a><a class="nav-link" href="traffic-rag-rf6-implementation-run-2026-07-08.html">RF6 Implementation Run - Explicit Default Promotion Action</a><a class="nav-link" href="traffic-rag-rf7-1-implementation-run-2026-07-08.html">RF7.1 Implementation Run - Maintenance Baseline Freeze</a><a class="nav-link" href="traffic-rag-rf7-1-maintenance-baseline-freeze-plan.html">RF7.1 Plan - Maintenance Baseline Freeze After Post-promotion Stability</a><a class="nav-link" href="traffic-rag-rf7-implementation-run-2026-07-08.html">RF7 Implementation Run - Post-promotion Monitoring and Stability</a><a class="nav-link" href="traffic-rag-rf7-post-promotion-monitoring-campaign-plan.html">Traffic Law RAG RF7 Post-promotion Monitoring and Stability Campaign Plan</a><a class="nav-link" href="traffic-rag-rf8-1-implementation-run-2026-07-08.html">RF8.1 Implementation Run - LangGraph Canary Package</a><a class="nav-link" href="traffic-rag-rf8-1-langgraph-canary-package-plan.html">RF8.1 Plan - LangGraph Canary Package for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-2-implementation-run-2026-07-08.html">RF8.2 Implementation Run - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-2-langgraph-controlled-canary-live-evidence-plan.html">RF8.2 Plan - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-3-implementation-run-2026-07-08.html">RF8.3 Implementation Run - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-3-langgraph-rollout-promotion-monitoring-freeze-plan.html">RF8.3 Plan - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-4-implementation-run-2026-07-08.html">RF8.4 Implementation Run - Production Adapter / Dispatcher Wiring</a><a class="nav-link" href="traffic-rag-rf8-4-production-adapter-dispatcher-wiring-plan.html">RF8.4 Plan - Production Adapter / Dispatcher Wiring for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-implementation-run-2026-07-08.html">RF8 Implementation Run - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf8-langgraph-orchestration-experiment-plan.html">RF8 Plan - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf9-1-graphiti-sidecar-bundle-plan.html">RF9.1 Plan - Graphiti Sidecar Canary, Rollout, Production Attach, Monitoring &amp; Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf9-1-implementation-run-2026-07-08.html">RF9.1 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-implementation-run-2026-07-08.html">RF9.2 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-repository-hygiene-release-freeze-plan.html">RF9.2 Plan - Repository Hygiene, Full-suite Status &amp; Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-full-suite-cleanup-release-freeze-plan.html">RF9.3 Plan - Full-suite Cleanup and Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-implementation-run-2026-07-09.html">RF9.3 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-4-external-worktree-cleanup-final-freeze-plan.html">RF9.4 Plan - External Worktree Cleanup &amp; Final Repository Clean Freeze</a><a class="nav-link" href="traffic-rag-rf9-4-implementation-run-2026-07-09.html">RF9.4 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-graphiti-sidecar-experiment-plan.html">RF9 Plan - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-rf9-implementation-run-2026-07-08.html">RF9 Implementation Run - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-v1-validity-metadata-coverage-campaign-plan.html">V1 Validity Metadata Coverage Campaign</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="be-live-readiness-blockers-2026-06-30.html">BE live readiness blockers — 2026-06-30</a><a class="nav-link" href="be-live-supabase-migration-runbook-2026-07-01.html">BE live Supabase migration runbook — 2026-07-01</a><a class="nav-link" href="be12-frontend-requirements.html">BE-12 frontend requirements</a><a class="nav-link" href="be12b-ga4-production-activation.html">BE-12B GA4 production activation checklist</a><a class="nav-link" href="be13-supabase-backup-restore-completion.html">BE-13 Supabase Backup and Restore Drill Completion</a><a class="nav-link" href="be13-supabase-backup-restore-plan.html">BE-13 Supabase Backup and Restore Drill Plan</a><a class="nav-link" href="be14-frontend-server-context-contract.html">BE-14 frontend contract — server-built conversation context</a><a class="nav-link" href="be14c-memory-trust-lifecycle-completion.html">BE-14C Memory Trust Lifecycle Completion Report</a><a class="nav-link" href="be14c-memory-trust-lifecycle-plan.html">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</a><a class="nav-link" href="be15-clarification-gate-completion.html">BE-15 Clarification Gate Completion Report</a><a class="nav-link" href="be15-clarification-gate-plan.html">BE-15 — Pre-RAG Clarification Gate Plan</a><a class="nav-link" href="be16-progress-sse-contract-plan.html">BE-16 Progress SSE Contract Plan</a><a class="nav-link" href="be17-plan-pricing-promotion-management-requirements.html">BE-17 — Plan, Pricing, Promotion Management Requirements</a><a class="nav-link" href="be18-gemma-intake-policy-tags-plan.html">BE-18: Gemma intake/policy agent, conversational smalltalk, and UI tags</a><a class="nav-link" href="be19-policy-clarification-source-verifier-recovery-plan.html">BE-19 — Policy, clarification, and source-verifier recovery plan</a><a class="nav-link" href="police-source-verifier-overrefusal-fix-plan-2026-07-04.html">POL-01 — Kế hoạch fix tận gốc over-refusal / “police quá chặt”</a><a class="nav-link" href="rf15-controlled-production-rollout-plan.html">RF15 controlled production rollout plan</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-plan-2026-07-03.html">Kế hoạch deploy Backend local theo mô hình production-like</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-run-2026-07-03.html">BE local production-like deployment run - 2026-07-03</a><a class="nav-link" href="traffic-rag-frontend-vercel-deployment-checklist-2026-07-03.html">Traffic RAG Frontend Vercel Deployment Checklist</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-launch-campaign-plan-2026-07-03.html">Traffic-RAG Production Launch Campaign Plan</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a><a class="nav-link" href="traffic-rag-public-demo-no-auth-ip-history-plan-2026-07-28.html">Kế hoạch triển khai Public Demo không đăng nhập, lưu lịch sử theo IP</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="api-usage-backend-handoff.html">Handoff backend: API usage và model-role routing</a><a class="nav-link" href="gemini-api-usage-manager-report.html">Báo cáo bổ sung quản lý quota Gemini theo project</a><a class="nav-link" href="gemma4-api-benchmark-report.html">Báo cáo benchmark Gemma 4 API</a><a class="nav-link" href="readme.html">Gemini API usage và model routing</a><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>RF15 Scenario Coverage, Applicability &amp; Clarification Plan</h1>
+      <p class="meta">Source: <code>06-campaigns/traffic-rag-rf15-scenario-coverage-clarification-plan.md</code> - Group: Campaigns</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="rf15-scenario-coverage-applicability-clarification-plan">RF15 Scenario Coverage, Applicability &amp; Clarification Plan</h1>
+<p>Date: 2026-07-12 Status: <code>implemented_pending_review_commit</code> Scope: RF15 core, BE15 clarification continuity, internal RAG Lab and RF15 gates.</p>
+<h2 id="1-decision">1. Decision</h2>
+<p>RF15 will treat every planned legal leaf as exactly one of four dispositions before retrieval:</p>
+<div class="table-wrap"><table>
+<tr><th>Disposition</th><th>Meaning</th><th>Retrieval/provider</th><th>User experience</th></tr>
+<tr><td><code>answer</code></td><td>Reviewed profile and all material slots are present</td><td>Per-leaf retrieval, evidence, answer and verifier</td><td>Verified answer with leaf citations</td></tr>
+<tr><td><code>clarify</code></td><td>A known material slot is absent</td><td>No retrieval or answer generation for that leaf</td><td>Partial verified answer plus one targeted question</td></tr>
+<tr><td><code>not_applicable</code></td><td>Action does not apply to the scenario/vehicle/role</td><td>No retrieval, provider, citation or clarification</td><td>Omit the leaf from that scenario</td></tr>
+<tr><td><code>unsupported_scope</code></td><td>The action might apply but lacks a reviewed profile or policy</td><td>No legal conclusion</td><td>Controlled unavailable message or bounded clarification</td></tr>
+</table></div>
+<p><code>source_verification_failed</code> remains distinct: it means an otherwise executable leaf did not obtain evidence that satisfies its contract. It is never converted to a clarification unless a deterministic missing-slot policy identifies a material fact that would make the leaf executable.</p>
+<h2 id="2-problem-statements">2. Problem statements</h2>
+<p>1. A multi-action input can contain one answerable leaf and one leaf with a missing material fact. The current safe partial response must evolve from &quot;Chưa đủ nguồn...&quot; into a durable, issue-scoped clarification. 2. A vehicle branch can contain an action that is not applicable, such as <code>car × helmet_violation</code>. This must be removed before retrieval rather than rendered as an evidence failure. 3. New action/vehicle/slot combinations are currently found too often through manual Lab testing. Coverage must be generated and gated before Lab. 4. Wording in reviewed law chunks can differ from user or canonical action wording. Synonym validation must be corpus-grounded and regression-tested.</p>
+<h2 id="3-invariants">3. Invariants</h2>
+<p>or answer provider.</p>
+<p>result. Citations never cross leaf boundaries.</p>
+<p>failure.</p>
+<p>already verified leaves unnecessarily.</p>
+<p>applicability, profile or citation.</p>
+<ul><li>Exact citation and validity bypasses run before RF15 planning.</li><li>No <code>clarify</code>, <code>not_applicable</code> or <code>unsupported_scope</code> leaf reaches retriever</li><li>Every <code>answer</code> leaf owns its query, allowed citations, profile and verifier</li><li><code>not_applicable</code> is not a legal conclusion and is not shown as a source</li><li>A partial answer contains citations only from verified <code>answer</code> leaves.</li><li>A follow-up answer updates and re-runs only the pending leaf, never re-runs</li><li>LLM output is advisory/structured only; it cannot choose a legal band,</li></ul>
+<h2 id="4-target-flow">4. Target flow</h2>
+<pre><code>User message
+  -&gt; exact location / validity bypass
+  -&gt; rule parser (parse only)
+  -&gt; optional Situation Assistant (one root call at most)
+  -&gt; RF15 issue decomposition
+  -&gt; applicability + slot disposition policy
+  -&gt; answer leaves: per-leaf retrieval -&gt; evidence -&gt; answer -&gt; verifier
+  -&gt; clarify leaves: BE15 pending clarification contract
+  -&gt; not-applicable leaves: omitted
+  -&gt; partial verified response + targeted question, if needed
+  -&gt; user follow-up -&gt; BE15 merge -&gt; re-run only pending leaf</code></pre>
+<h2 id="5-data-contracts">5. Data contracts</h2>
+<h3 id="5-1-planned-leaf">5.1 Planned leaf</h3>
+<p>Extend <code>PlannedIssue</code> with:</p>
+<pre><code>{
+  &quot;issue_id&quot;: &quot;issue_2&quot;,
+  &quot;action&quot;: &quot;điều khiển xe chạy quá tốc độ quy định&quot;,
+  &quot;profile_intent&quot;: &quot;speeding&quot;,
+  &quot;evidence_profile_id&quot;: null,
+  &quot;disposition&quot;: &quot;clarify&quot;,
+  &quot;missing_slots&quot;: [&quot;speed_excess_kmh&quot;],
+  &quot;clarification_key&quot;: &quot;rf15.speeding.speed_excess_kmh&quot;
+}</code></pre>
+<h3 id="5-2-pending-clarification">5.2 Pending clarification</h3>
+<p>Use the existing BE15 durable clarification repository; extend its encrypted payload/metadata with RF15-safe fields:</p>
+<pre><code>{
+  &quot;plan_version&quot;: &quot;rf15-mi-v2&quot;,
+  &quot;case_id&quot;: &quot;vehicle_car&quot;,
+  &quot;issue_id&quot;: &quot;issue_2&quot;,
+  &quot;profile_intent&quot;: &quot;speeding&quot;,
+  &quot;missing_slots&quot;: [&quot;speed_excess_kmh&quot;],
+  &quot;original_query_sha256&quot;: &quot;...&quot;,
+  &quot;verified_leaf_ids&quot;: [&quot;vehicle_car:issue_1&quot;]
+}</code></pre>
+<p>Do not store a second RF15 pending-state system. BE15 remains owner-scoped, encrypted, TTL-bound, idempotent and one-clarification-at-a-time.</p>
+<h3 id="5-3-applicability-registry">5.3 Applicability registry</h3>
+<p>Extend <code>LegalEvidenceProfile</code> or add a closely related reviewed registry with:</p>
+<pre><code>action intent × vehicle type × role -&gt; applicable | not_applicable | unsupported_scope</code></pre>
+<p>Initial required rows:</p>
+<div class="table-wrap"><table>
+<tr><th>Intent</th><th>Car</th><th>Motorcycle</th></tr>
+<tr><td><code>traffic_light_violation</code></td><td>applicable</td><td>applicable</td></tr>
+<tr><td><code>helmet_violation</code></td><td>not_applicable</td><td>applicable</td></tr>
+<tr><td><code>over_passenger_limit</code></td><td>unsupported_scope until reviewed</td><td>applicable</td></tr>
+<tr><td><code>speeding</code></td><td>applicable when speed band is known</td><td>applicable when speed band is known</td></tr>
+</table></div>
+<p>Absence of a profile is not automatically <code>not_applicable</code>; it is <code>unsupported_scope</code> unless an explicit reviewed row says otherwise.</p>
+<h2 id="6-implementation-milestones">6. Implementation milestones</h2>
+<h3 id="m1-leaf-disposition-and-applicability">M1 — Leaf disposition and applicability</h3>
+<p>Files: <code>rf15_schema.py</code>, <code>legal_evidence_profiles.py</code>, <code>rf15_multi_planner.py</code>, <code>rf15_audit.py</code>.</p>
+<p>1. Add disposition, missing-slot and clarification-key fields to planned leaves. 2. Resolve applicability before creating executable case leaves. 3. Omit <code>not_applicable</code> leaves from the case/rendering/audit execution set. 4. Mark a reviewed action with missing material slots as <code>clarify</code>. 5. Preserve <code>unsupported_scope</code> separately from a retrieval/verifier failure.</p>
+<p>Acceptance examples:</p>
+<p>car case has red-light only; motorcycle case has helmet and red-light.</p>
+<p>red-light is <code>answer</code>; speeding is <code>clarify(speed_excess_kmh)</code>.</p>
+<ul><li><code>không đội mũ và vượt đèn đỏ</code>, vehicle absent:</li><li><code>ô tô vượt đèn đỏ và chạy quá tốc độ</code>, speed band absent:</li></ul>
+<h3 id="m2-partial-answer-plus-be15-continuity">M2 — Partial answer plus BE15 continuity</h3>
+<p>Files: <code>runtime/__init__.py</code>, <code>intake/clarification.py</code>, clarification repository/state models, <code>api/app.py</code>.</p>
+<p>1. Return partial verified RF15-MI output with <code>pending_clarification</code>, not a generic unavailable sentence, when at least one answer leaf is verified and another leaf is <code>clarify</code>. 2. Select one highest-impact slot group per turn. For speeding, accept either <code>speed_excess_kmh</code> or actual speed plus speed limit if deterministic parsing can derive the excess. 3. Persist case/issue identity and verified leaves with BE15. 4. On the next user message, merge only accepted source-grounded slot values and re-run the pending leaf. Reuse the verified sibling output/citations only as display state, never as evidence for the pending leaf. 5. Expiry, cancellation, a new unrelated question and max rounds keep existing BE15 behavior.</p>
+<h3 id="m3-lab-and-api-rendering">M3 — Lab and API rendering</h3>
+<p>Files: <code>tools/rag_lab.py</code>, API response contracts, frontend only if the production UI consumes these fields.</p>
+<p>1. Render sections in this order: verified answer, <code>Cần bạn bổ sung</code>, reviewed common scenarios (if any), then source/provenance trace. 2. Do not render <code>not_applicable</code> leaves. 3. Render <code>unsupported_scope</code> as a controlled scope notice, distinct from a missing fact. 4. Show safe trace only: <code>disposition</code>, <code>missing_slots</code>, <code>case_id</code>, <code>issue_id</code>, profile ID, action-evidence verdict and failure subclass. Never expose raw prompt, raw answer candidate, source span or original query. 5. Add a runtime version/commit health field so a restarted Lab cannot silently serve an old process after a new commit is checked out.</p>
+<h3 id="m4-scenario-coverage-harness">M4 — Scenario Coverage Harness</h3>
+<p>Files: new <code>traffic_eval/rf15_coverage/</code> package, RF15 gates and gold fixtures.</p>
+<p>Generate a deterministic case matrix over:</p>
+<pre><code>action × vehicle × role × required-slot state × multi-action combination</code></pre>
+<p>Required invariant tests:</p>
+<p>from rendered cases;</p>
+<ul><li><code>clarify</code> leaves make zero retrieval/provider calls;</li><li><code>not_applicable</code> leaves make zero retrieval/provider calls and are absent</li><li>every verified leaf has the required profile citation;</li><li>a leaf cannot cite a target belonging to a different profile intent;</li><li>focused leaf queries contain no sibling action phrase;</li><li>pending follow-up re-runs exactly one leaf;</li><li>exact citation/validity bypass regressions remain unchanged;</li><li>branch count remains bounded by shared axes, never Cartesian issue expansion.</li></ul>
+<p>Turn every user-reported Lab defect into a permanent fixture before closing it.</p>
+<h3 id="m5-corpus-wording-and-profile-validation">M5 — Corpus wording and profile validation</h3>
+<p>1. For each target profile chunk, derive a reviewed synonym set from the corpus text and store it with the profile/test fixture. 2. Validate profile target chunk existence, vehicle/action intent, validity metadata and synonym coverage in CI. 3. Keep answer wording flexible when the heading and profile prove the action; reject known sibling-action signals and foreign-profile citations instead of requiring a brittle exact phrase.</p>
+<h3 id="m6-optional-offline-llm-coverage">M6 — Optional offline LLM coverage</h3>
+<p>Offline LLM is never in the production request path.</p>
+<p>1. A Scenario Generator proposes Vietnamese paraphrases and adversarial multi-action cases. 2. A Trace Critic receives only redacted fixture input/plan/trace and proposes likely missing actions, wrong applicability or citation leakage. 3. Proposed cases are reviewed/normalized into deterministic fixtures. 4. CI gates, not the LLM, decide pass/fail. No user text, production key, citation decision or legal conclusion is delegated to this process.</p>
+<h2 id="7-llm-operating-policy">7. LLM operating policy</h2>
+<h3 id="online">Online</h3>
+<p>action set incomplete. It may return allow-listed slots/actions with spans.</p>
+<p>deterministic answer applies.</p>
+<p>slot contract and cannot select the slot or legal outcome.</p>
+<p>answer generator.</p>
+<ul><li>Situation Assistant: at most one root call, only when rules leave a slot or</li><li>Answer Generator: one call per executable evidence-backed leaf unless a</li><li>Clarification wording: optional; it receives only the deterministic missing</li><li><code>clarify</code>, <code>not_applicable</code> and <code>unsupported_scope</code> leaves do not call the</li></ul>
+<h3 id="offline">Offline</h3>
+<p>release or make a legal determination.</p>
+<ul><li>Used only to propose coverage cases and critique redacted traces.</li><li>It is not production traffic, does not answer users and cannot approve a</li></ul>
+<h2 id="8-gates-and-metrics">8. Gates and metrics</h2>
+<p>Required release gates:</p>
+<pre><code>not_applicable_retrieval_calls = 0
+clarify_retrieval_calls = 0
+clarify_provider_calls = 0
+cross_action_answer_leakage = 0
+cross_action_citation_contamination = 0
+reviewed_profile_citation_coverage = 100%
+pending_leaf_only_rerun = 100%
+raw_trace_leakage = 0</code></pre>
+<p>Also run existing RF15 missing-policy, RF15-MI shared-axis, RF11/RF13 limited scope, API observability and full regression suites. A new coverage gate must report case count, disposition failures, profile failures, bypass regressions and branch-explosion failures.</p>
+<h2 id="9-rollout-sequence">9. Rollout sequence</h2>
+<p>1. M1/M4 in unit and deterministic fixture mode. 2. M2 behind RF15 clarification-continuity feature flag; shadow trace first. 3. M3 in Lab only; verify displayed disposition/trace and deployed commit ID. 4. M5 gate required before enabling a new profile family. 5. M6 offline coverage job produces review queue only. 6. Canary only after all gates pass; RF11 remains legal-location-only and no global RF11/all-traffic promotion is implied.</p>
+<h2 id="10-non-goals">10. Non-goals</h2>
+<ul><li>Do not let LLM infer a missing speed band, vehicle type or legal exception.</li><li>Do not replace BE15 with an RF15-owned persistence store.</li><li>Do not answer unreviewed vehicle/action combinations from nearby profiles.</li><li>Do not use offline LLM output as legal evidence or a release verdict.</li><li>Do not expose raw prompts, user spans or provider drafts in Lab/API traces.</li></ul>
+<h2 id="11-pre-implementation-critique-resolutions-binding">11. Pre-implementation critique resolutions (binding)</h2>
+<p>This section resolves the risks identified in the final design review. Where it conflicts with an earlier, less-specific sentence in this document, this section takes precedence.</p>
+<h3 id="11-1-applicability-is-a-reviewed-positive-policy-not-profile-absence">11.1 Applicability is a reviewed positive policy, not profile absence</h3>
+<p><code>not_applicable</code> requires an explicit reviewed rule. Its key is at least:</p>
+<pre><code>intent × vehicle_type/subtype × regulated_role × material context</code></pre>
+<p>For example, a rule that a <em>driver</em> of a car is outside a helmet-offence profile must not be reused for a passenger, a protective-equipment variant or another road context. An unrecognised vehicle subtype, role or context is <code>unsupported_scope</code>, never silently <code>not_applicable</code>.</p>
+<p>The registry must record its legal-review version, reason code and the policy owner. It must also distinguish <code>not_applicable</code> from a rule that may apply but needs a material fact or a new profile.</p>
+<h3 id="11-2-resolve-slot-requirements-before-choosing-clarify">11.2 Resolve slot requirements before choosing <code>clarify</code></h3>
+<p>M1 adds a deterministic <code>LeafRequirementResolver</code>:</p>
+<pre><code>reviewed intent/profile + case axes -&gt; executable profile | required slots |
+unsupported scope</code></pre>
+<p>It selects the first missing question from the reviewed legal band, rather than treating every action as having one universal slot. For speeding, the resolver may accept an explicit excess-speed value, or actual speed plus the applicable limit only when it can derive the excess deterministically. It must also support reviewed requirements such as date/effective-law status, road context, vehicle subtype and role. If supplied values still select no reviewed band/profile, disposition is <code>unsupported_scope</code>, not <code>answer</code>.</p>
+<h3 id="11-3-be15-continuation-is-a-versioned-case-scoped-transaction">11.3 BE15 continuation is a versioned, case-scoped transaction</h3>
+<p>The BE15 schema extension needs a backwards-compatible migration. In addition to the fields in section 5.2, persist only encrypted, minimum-safe metadata:</p>
+<pre><code>pending_version, case_id, issue_id, clarification_key, plan/corpus version,
+request-id or idempotency key, original-context fingerprint, and expiry</code></pre>
+<p>Use optimistic concurrency (or an equivalent compare-and-set) so duplicated or concurrent follow-ups cannot execute the same pending leaf twice. Define supersede/cancel behavior for a new question, expiry and maximum rounds before implementation. A new-question detector runs before merging a follow-up; otherwise the new text is interpreted only within the pending case.</p>
+<p><code>verified_leaf_ids</code> are display/cache references, never evidence state. The pending leaf must obtain and verify its own evidence after merge. Persisted display data must be independently safe to render, versioned, and incapable of contributing citations to the newly executed leaf.</p>
+<p>The RAG Lab remains deliberately memory-only. It must either provide an explicit, labelled ephemeral continuation simulator or exclude persistence continuity from its acceptance claims; API tests own durable BE15 continuity.</p>
+<h3 id="11-4-citation-isolation-permits-only-reviewed-shared-context">11.4 Citation isolation permits only reviewed shared context</h3>
+<p>The default is one leaf&#x27;s profile-target citations only. A common statutory definition or context citation is permitted only through an explicit <code>shared_context_allowlist</code> that names the source, intent family and permitted rendering use. It can never prove a different leaf&#x27;s sanction or substitute for that leaf&#x27;s target citation. This avoids both accidental foreign-profile citations and an overly rigid rule that rejects legitimate compound evidence.</p>
+<h3 id="11-5-coverage-is-a-reviewed-manifest-not-an-unbounded-cartesian-product">11.5 Coverage is a reviewed manifest, not an unbounded Cartesian product</h3>
+<p>The harness uses a checked-in reviewed case manifest. It combines:</p>
+<ul><li>mandatory legal boundaries and known regressions;</li><li>pairwise coverage for independent axes;</li><li>explicit multi-action and shared-axis cases;</li><li>a bounded, deterministic sample for the remaining combinations.</li></ul>
+<p>Each generated case has an expected disposition and, when executable, an expected profile/citation family. The job has a hard case/time budget and quarantines generator errors. User-reported defects remain mandatory fixtures; no generated scenario becomes a gate without review.</p>
+<h3 id="11-6-online-offline-llm-guardrails-and-data-governance">11.6 Online/offline LLM guardrails and data governance</h3>
+<p>Production clarification wording is deterministic by default. If an optional LLM phrasing feature is later enabled, it receives only the selected slot label, allowed response format and locale; it cannot change the disposition or ask for another fact.</p>
+<p>Offline generation/critique uses synthetic, anonymised or irreversibly redacted fixtures only; it has its own quota and audit log. Its output is a test proposal, not a legal finding. A human/legal reviewer must approve its normalised fixture and expected outcome before it can affect CI.</p>
+<h3 id="11-7-metrics-and-deployed-version-evidence-must-be-measurable">11.7 Metrics and deployed-version evidence must be measurable</h3>
+<p>The zero-valued invariants in section 8 are hard safety gates. Percentage metrics use an explicit denominator: <code>reviewed executable leaves</code>, not all generated cases. The release report additionally records:</p>
+<pre><code>fixture count; disposition distribution; unsupported-scope rate;
+clarification completion/abandonment; p50/p95 latency; provider-call rate;
+branch count; corpus fingerprint; RF15 plan version; git commit; dirty flag;
+and runtime-start timestamp.</code></pre>
+<p>The last four fields are internal/Lab observability only. A commit identifier without dirty-state, corpus fingerprint and runtime-start evidence is not sufficient proof that the running Lab matches the reviewed source.</p>
+<h2 id="12-implementation-record-2026-07-12">12. Implementation record — 2026-07-12</h2>
+<p>Completed in the main worktree:</p>
+<p>deterministic material-slot resolver;</p>
+<p>contract; runtime executes only the resumed leaf;</p>
+<p>registry gates;</p>
+<ul><li>M1: explicit reviewed applicability registry, leaf dispositions and</li><li>M2: encrypted BE15 RF15-pending payload and case/issue-scoped resume</li><li>M4/M5: reviewed bounded coverage manifest plus disposition and profile</li><li>M3: RAG Lab worktree synchronized for disposition-aware leaf provenance.</li></ul>
+<p>Verification at completion:</p>
+<pre><code>main full regression: 1266 passed in 206.12s
+RF15 targeted/gates: 29 passed
+coverage gate: 5 reviewed cases; 9 answer, 1 clarify, 1 unsupported_scope
+profile registry gate: 15 profiles, 16 applicability rules, 0 issues
+Lab RF15 regression/glass-box: 10 passed</code></pre>
+<p>Both main and Lab code graphs were incrementally updated after the changes. The worktree contained unrelated pre-existing edits; they were preserved and are intentionally not included in an RF15 commit without a separate staging review.</p>
+</article></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-p17kavL8LaS4694P_dejuAY",
+  "object": "chat.completion",
+  "created": 1793351389,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_f9ed02322b554ab6\",\n  \"source_hash\": \"4cc32ebe898c7b8df35712e457af7d5b7b69b602d83754946c74938f5ba192be\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Doanh nghiệp bảo hiểm có trách nhiệm thông báo cho bên mua bảo hiểm, người được bảo hiểm, người bị thiệt hại biết số tiền bồi thường thiệt hại về sức khỏe, tính mạng và thanh toán số tiền bồi thường quy định tại điểm a khoản 6 Điều 12 Nghị định số 67/2023/NĐ-CP.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"normative\",\n      \"subject\": \"Doanh nghiệp bảo hiểm\",\n      \"vehicle\": \"xe cơ giới\",\n      \"action\": \"thông báo cho bên mua bảo hiểm, người được bảo hiểm, người bị thiệt hại biết số tiền bồi thường thiệt hại về sức khỏe, tính mạng và thanh toán số tiền bồi thường quy định tại điểm a khoản 6 Điều 12 Nghị định số 67/2023/NĐ-CP\",\n      \"conditions\": [],\n      \"thresholds\": [],\n      \"exceptions\": [],\n      \"topic\": \"nghĩa vụ của doanh nghiệp bảo hiểm về thông báo và thanh toán bồi thường thiệt hại sức khỏe, tính mạng\"\n    }\n  ],\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"extracted\",\n      \"reason\": null\n    }\n  ],\n  \"unresolved_scope\": [],\n  \"completeness_notes\": \"Trích xuất đầy đủ và chính xác nghĩa vụ thông báo và thanh toán tiền bồi thường thiệt hại về sức khỏe, tính mạng của doanh nghiệp bảo hiểm từ khoản 11 Điều 12 Nghị định số 67/2023/NĐ-CP.\"\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 11014,
+    "completion_tokens": 503,
+    "total_tokens": 11517,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6167
+    }
+  }
+}

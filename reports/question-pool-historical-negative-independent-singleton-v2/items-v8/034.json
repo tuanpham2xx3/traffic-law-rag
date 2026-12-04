@@ -1,0 +1,74 @@
+{
+  "id": "s500_0468::historical-rejudge::2",
+  "packet_sha256": "9b88d341209af2a663c79ed4c37f3a07acce2b49a0ce90743628e6e296faa087",
+  "fact_revision_sha256": "de6441b0084341616bb370e1197f0f3d2e16f775c5f31db44f9072cb989b2004",
+  "reviewer": "9router/ag/claude-sonnet-4-6",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v8\\raw\\api-459-e6a5e643f37480b5.request.json": "1287b3a3bc95f854d22aa525d7ac987ed072766e3701e509502fba0118c64863",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v8\\raw\\api-459-e6a5e643f37480b5.json": "d77e1fd59b5b94c32c0b4d6ba8821051b180ee036508c08ebc0a248242ba49d2",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v8\\raw\\api-459-e6a5e643f37480b5.wire.json": "b6efe9f6f57f7ed3ab34f0bffd0d9e19fc3b01838152614192e34bbacdc7127c"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 2854,
+    "completion_tokens": 219,
+    "total_tokens": 3073
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0468::historical-rejudge::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage is about vehicle inspection (kiểm định) pricing for motor vehicles and specialized machinery that fail safety/environmental checks. It contains no information about mobilization of civilian equipment, compensation for damaged assets, or responsibilities of traffic police commanders. Neither required fact is supported in any way by this passage.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The passage discusses vehicle re-inspection pricing, not the responsibility of traffic police commanders to return civilian vehicles/equipment after an emergency ends."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "The passage discusses vehicle re-inspection pricing, not which unit bears responsibility for compensating damaged mobilized assets."
+          }
+        ]
+      }
+    ]
+  },
+  "verdict": {
+    "id": "s500_0468::historical-rejudge::2",
+    "support": "none",
+    "supported_fact_indices": [],
+    "uncertain": false,
+    "needs_external_context": false,
+    "evidence_quotes": [],
+    "reason": "The candidate passage is about vehicle inspection (kiểm định) pricing for motor vehicles and specialized machinery that fail safety/environmental checks. It contains no information about mobilization of civilian equipment, compensation for damaged assets, or responsibilities of traffic police commanders. Neither required fact is supported in any way by this passage.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "The passage discusses vehicle re-inspection pricing, not the responsibility of traffic police commanders to return civilian vehicles/equipment after an emergency ends."
+      },
+      {
+        "fact_index": 1,
+        "support": "none",
+        "quotes": [],
+        "reason": "The passage discusses vehicle re-inspection pricing, not which unit bears responsibility for compensating damaged mobilized assets."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": true,
+    "label": "negative"
+  },
+  "actual_model": "claude-sonnet-4-6"
+}

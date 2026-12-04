@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "model": "ag/claude-sonnet-4-6",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2832,
+    "completion_tokens": 289,
+    "total_tokens": 3121
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "authoring-v3-04::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage discusses contracts for vehicle license plate auction services (hợp đồng dịch vụ đấu giá biển số xe) and has no content related to visiting, supporting victims of serious traffic accidents, injured victims, or families of deceased victims in difficult circumstances. Neither required fact is supported in any way by this passage.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage contains no mention of traffic accident victims, families of deceased victims, or serious accidents (tai nạn đặc biệt nghiêm trọng). It solely addresses vehicle license plate auction service contracts."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage contains no mention of seriously injured victims (nạn nhân bị thương nặng), families of deceased victims in difficult circumstances (hoàn cảnh khó khăn), or any support/assistance provisions. The content is entirely unrelated."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 6.11,
+  "timeout_seconds": 90
+}

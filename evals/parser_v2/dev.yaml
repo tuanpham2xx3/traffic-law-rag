@@ -1,0 +1,27 @@
+fixture_version: 1
+fixture_status: seed_only
+cases:
+  - id: seed-dev-speeding-001
+    status: seed_only
+    seed_only: true
+    query: "Xe ô tô chạy quá tốc độ 20 km/h thì sao?"
+    expected:
+      query_type: natural
+      route: direct
+      clarification_slots: []
+      missing_slots: []
+      legal_location: null
+      issues:
+        - intent: speeding
+          assertion: rule_question
+          actors: []
+          vehicles: [car]
+          quantities:
+            - kind: speed_excess
+              value: 20
+              unit: km/h
+              source_span: {start: 24, end: 31, text: "20 km/h"}
+          conditions: []
+          exceptions: []
+          time_context: []
+          source_span: {start: 0, end: 40, text: "Xe ô tô chạy quá tốc độ 20 km/h thì sao?"}

@@ -1,0 +1,647 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "novel-01-correct",
+      "prompt_sha256": "36d0624bbbe7e16adba291619c74e023c4a24b9d9e0b391fb432e6a849737961",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+                "source_quote": "a) Cấp mới chứng nhận đăng ký xe, cấp chứng nhận đăng ký xe trong trường hợp thay đổi chủ xe, đổi chứng nhận đăng ký xe: Không quá 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ;"
+              },
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_5::0064",
+                "source_quote": "5. Đối với các trường hợp phải nộp lệ phí đăng ký xe thì thời hạn giải quyết đăng ký xe được tính từ khi nhận đủ hồ sơ hợp lệ và chủ xe hoàn thành việc nộp lệ phí đăng ký xe."
+              }
+            ],
+            "reason": "Nội dung được hỗ trợ đầy đủ bởi điểm a khoản 1 (quy định thời hạn không quá 02 ngày làm việc) và khoản 5 Điều 7 (quy định mốc tính thời gian đối với trường hợp phải nộp lệ phí đăng ký xe)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2902.994,
+      "usage": {
+        "input_tokens": 1034,
+        "output_tokens": 256,
+        "thought_tokens": 0,
+        "total_tokens": 1815,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-01-false",
+      "prompt_sha256": "13a59feffc335e62575b4e5d00841a98531b7bdc4a407639658307dd95d64607",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_a::0053",
+                "source_quote": "a) Cấp mới chứng nhận đăng ký xe, cấp chứng nhận đăng ký xe trong trường hợp thay đổi chủ xe, đổi chứng nhận đăng ký xe: Không quá 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ;"
+              }
+            ],
+            "reason": "Nguồn quy định thời hạn là không quá 02 ngày làm việc, nhưng bản nháp lại nêu là 02 ngày theo lịch."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2167.725,
+      "usage": {
+        "input_tokens": 1031,
+        "output_tokens": 147,
+        "thought_tokens": 0,
+        "total_tokens": 1439,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-02-correct",
+      "prompt_sha256": "ff26bf4b145f473811ee5e666ae96f57f747a6d62fd6d712e2003691c8f71520",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-51-2025-BCA::dieu_1::khoan_2::diem_b::0006",
+                "source_quote": "b) Sửa đổi, bổ sung khoản 4 Điều 4 như sau:\n“4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”; "
+              }
+            ],
+            "id": "p1",
+            "reason": "Nội dung phản ánh đầy đủ và chính xác quy định tại điểm b khoản 2 Điều 1 (sửa đổi khoản 4 Điều 4) về phạm vi đăng ký xe của Công an cấp xã và trường hợp loại trừ xe có nguồn gốc tịch thu, xe quy định tại khoản 1 Điều 4.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2933.461,
+      "usage": {
+        "input_tokens": 916,
+        "output_tokens": 256,
+        "thought_tokens": 0,
+        "total_tokens": 1616,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-02-false",
+      "prompt_sha256": "57dd1b9cb2be4eafa14ff2a8d3d5e37bc99845090ecc514cf86bfabdf6076a62",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-51-2025-BCA::dieu_1::khoan_2::diem_b::0006",
+                "source_quote": "Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này)."
+              }
+            ],
+            "reason": "Nội dung dự thảo nêu 'kể cả xe có nguồn gốc tịch thu' trái ngược với quy định trong nguồn là 'trừ xe có nguồn gốc tịch thu'."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2639.688,
+      "usage": {
+        "input_tokens": 854,
+        "output_tokens": 160,
+        "thought_tokens": 0,
+        "total_tokens": 1377,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-03-correct",
+      "prompt_sha256": "e0e712657461afec345510ce8717e8a1b3ca4a0f5298dfa1aed033c0f8a1a8f8",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_5::khoan_1::diem_a::0029",
+                "source_quote": "1. Mặt bằng cơ sở đăng kiểm xe cơ giới là nơi dùng để bố trí các công trình phục vụ việc kiểm định xe cơ giới trên cùng khu đất, có diện tích tối thiểu được quy định như sau:\n\na) Đối với cơ sở đăng kiểm xe cơ giới chỉ có một dây chuyền kiểm định loại I: 1.250 m²;"
+              },
+              {
+                "chunk_id": "ND-166-2024::dieu_5::khoan_2::0033",
+                "source_quote": "2. Trường hợp cơ sở đăng kiểm xe cơ giới được bố trí chung với bến xe, trạm dừng nghỉ thì không áp dụng quy định tại khoản 1 Điều này."
+              }
+            ],
+            "reason": "Nội dung hoàn toàn được hỗ trợ bởi Khoản 1 Điểm a và Khoản 2 Điều 5 Nghị định 166/2024/NĐ-CP."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3848.966,
+      "usage": {
+        "input_tokens": 1009,
+        "output_tokens": 309,
+        "thought_tokens": 0,
+        "total_tokens": 1865,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-03-false",
+      "prompt_sha256": "7ac6fcea04be61fa97169c5fae11761429cf544dadc03f4f0ef947619c3b9017",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_5::khoan_1::diem_a::0029",
+                "source_quote": "a) Đối với cơ sở đăng kiểm xe cơ giới chỉ có một dây chuyền kiểm định loại I: 1.250 m²;"
+              }
+            ],
+            "reason": "Sai đơn vị diện tích: nguồn quy định diện tích mặt bằng tối thiểu là 1.250 m², không phải 1.250 cm²."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2214.487,
+      "usage": {
+        "input_tokens": 1005,
+        "output_tokens": 130,
+        "thought_tokens": 0,
+        "total_tokens": 1470,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-04-correct",
+      "prompt_sha256": "fbcc946acff5daba276877de58efeb44058d4c3b879049120a5795727a7fc704",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+                "source_quote": "Đăng kiểm viên hạng I quy định tại điểm b khoản 1 Điều này phải đáp ứng các điều kiện sau:\n\na) Là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 05 năm;"
+              }
+            ],
+            "reason": "Nội dung khẳng định hoàn toàn phù hợp với nguồn trích dẫn quy định đăng kiểm viên hạng I tại điểm b khoản 1 phải là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 05 năm."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2160.77,
+      "usage": {
+        "input_tokens": 741,
+        "output_tokens": 199,
+        "thought_tokens": 0,
+        "total_tokens": 1279,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-04-false",
+      "prompt_sha256": "83537941ec68fd1d37830db1b3dc73160d85a9ce8fed9c97dee1d8636f7d31d8",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_6::khoan_3::diem_a::0042",
+                "source_quote": "a) Là đăng kiểm viên hạng II có thời gian hoạt động đăng kiểm đủ 05 năm;"
+              }
+            ],
+            "reason": "Nguồn quy định thời gian hoạt động đăng kiểm đủ 05 năm, trong khi văn bản nháp nêu là đủ 03 năm."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1619.736,
+      "usage": {
+        "input_tokens": 754,
+        "output_tokens": 115,
+        "thought_tokens": 0,
+        "total_tokens": 1024,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-05-correct",
+      "prompt_sha256": "04a6bcecb1c9d21eb02c9bfab1b8f6b2d7b907378e36a79cbad2e5928c588d26",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+                "source_quote": "Đối với cầu đường bộ ngoài đô thị, chiều rộng hành lang an toàn cầu đường bộ tính từ mép ngoài cùng phần đất để bảo vệ, bảo trì cầu trở ra mỗi bên như sau: 150 mét đối với cầu có chiều dài lớn hơn 300 mét;"
+              }
+            ],
+            "id": "p1",
+            "reason": "Nội dung hoàn toàn được hỗ trợ bởi quy định sửa đổi điểm a khoản 2 Điều 11 tại Nghị định 241/2026/NĐ-CP.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3421.727,
+      "usage": {
+        "input_tokens": 1084,
+        "output_tokens": 200,
+        "thought_tokens": 0,
+        "total_tokens": 1978,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-05-false",
+      "prompt_sha256": "20f90184b1e4639df0e6e3f2e9e75c18e97376e1ba812ed0f6fb1f71b06d202d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_6::khoan_1::0061",
+                "source_quote": "150 mét đối với cầu có chiều dài lớn hơn 300 mét; 100 mét đối với cầu có chiều dài từ 60 mét đến 300 mét;"
+              }
+            ],
+            "reason": "Nguồn quy định hành lang rộng 150 mét áp dụng cho cầu có chiều dài lớn hơn 300 mét (> 300 m), trong khi chiều dài 300 mét thuộc mức 100 mét (từ 60 mét đến 300 mét); bản thảo nêu 'từ 300 mét trở lên' (>= 300 m) là sai lệch điều kiện so sánh."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2718.027,
+      "usage": {
+        "input_tokens": 1086,
+        "output_tokens": 193,
+        "thought_tokens": 0,
+        "total_tokens": 1793,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-06-correct",
+      "prompt_sha256": "3a5c31b9bcc795a484c6d52f8eb210fd4a1ca3b5d2e317c917ed48a62700ec70",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+                "source_quote": "b) Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định,\nBộ Xây dựng tiến hành thẩm định hồ sơ,"
+              }
+            ],
+            "reason": "Nguồn quy định rõ trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định, Bộ Xây dựng tiến hành thẩm định hồ sơ."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+                "source_quote": "nếu đủ điều kiện thì ban hành Quyết định theo quy định tại Mẫu số 02 Phụ lục I kèm theo Nghị định này để giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ;"
+              }
+            ],
+            "reason": "Nguồn quy định nếu đủ điều kiện thì ban hành Quyết định để giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2672.3,
+      "usage": {
+        "input_tokens": 904,
+        "output_tokens": 258,
+        "thought_tokens": 0,
+        "total_tokens": 1490,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-06-false",
+      "prompt_sha256": "0f2d775e369fcc2941501737918b885b662610243649627e6a259c0d0a61ddd1",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+                "source_quote": "Trong thời hạn 10 ngày làm việc kể từ khi nhận đủ hồ sơ theo quy định,\nBộ Xây dựng tiến hành thẩm định hồ sơ"
+              }
+            ],
+            "reason": "Nguồn quy định cơ quan tiến hành thẩm định hồ sơ là Bộ Xây dựng, không phải Bộ Tài chính."
+          },
+          {
+            "id": "p2",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-241-2026::dieu_2::khoan_2::diem_b::0023",
+                "source_quote": "Bộ Xây dựng tiến hành thẩm định hồ sơ, nếu đủ điều kiện thì ban hành Quyết định theo quy định tại Mẫu số 02 Phụ lục I kèm theo Nghị định này để giao Ủy ban nhân dân cấp tỉnh quản lý quốc lộ"
+              }
+            ],
+            "reason": "Chủ thể ban hành quyết định theo nguồn là Bộ Xây dựng, không phải Bộ Tài chính như ngữ cảnh của bản thảo."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2885.314,
+      "usage": {
+        "input_tokens": 902,
+        "output_tokens": 254,
+        "thought_tokens": 0,
+        "total_tokens": 1568,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-07-correct",
+      "prompt_sha256": "2e86398472f529866fd871d82f72c33924743f6b506d2772efe7b519045b98a4",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+                "source_quote": "trước ngày kiểm tra ít nhất 02 ngày làm việc sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra thông báo cho người đã đăng ký kiểm tra trước đó về thời gian, địa điểm tổ chức kiểm tra"
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với quy định tại khoản 4 sửa đổi Điều 7: trước ngày kiểm tra ít nhất 02 ngày làm việc sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra thông báo thời gian, địa điểm cho người đã đăng ký."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2214.245,
+      "usage": {
+        "input_tokens": 855,
+        "output_tokens": 217,
+        "thought_tokens": 0,
+        "total_tokens": 1338,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-07-false",
+      "prompt_sha256": "5e531a1dea072f927abdf3a86e5d237bf43f03abde08d3f67fa724ab6b416556",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-105-2026-BCA::dieu_2::khoan_4::0014",
+                "source_quote": "trước ngày kiểm tra ít nhất 02 ngày làm việc sau khi nhận đủ hồ sơ hợp lệ, cơ quan có thẩm quyền kiểm tra thông báo cho người đã đăng ký kiểm tra trước đó về thời gian, địa điểm tổ chức kiểm tra"
+              }
+            ],
+            "reason": "Nguồn quy định thời hạn thông báo là 'ít nhất 02 ngày làm việc' trước ngày kiểm tra, trong khi đoạn viết nêu là 'nhiều nhất 02 ngày làm việc'."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1802.128,
+      "usage": {
+        "input_tokens": 861,
+        "output_tokens": 154,
+        "thought_tokens": 0,
+        "total_tokens": 1287,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-08-correct",
+      "prompt_sha256": "1bbcff300f9d6f579a61b506bd46e030987a8bef0b7e39f1948f885faf8fe219",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_9::diem_b::0061",
+                "source_quote": "Ủy ban nhân dân cấp tỉnh đặt tên, số hiệu đường tỉnh, đường huyện"
+              }
+            ],
+            "reason": "Khẳng định được hỗ trợ đầy đủ bởi nguồn trích dẫn tại điểm b khoản 9 Điều 8."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1787.318,
+      "usage": {
+        "input_tokens": 658,
+        "output_tokens": 103,
+        "thought_tokens": 0,
+        "total_tokens": 890,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-08-false",
+      "prompt_sha256": "89e22786139de4aed8f0d8cf6f8706b8575eb8238e2e4118a8eee70e4ea29ef3",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_9::diem_b::0061",
+                "source_quote": "Ủy ban nhân dân cấp tỉnh đặt tên, số hiệu đường tỉnh, đường huyện;"
+              }
+            ],
+            "reason": "Nguồn quy định Ủy ban nhân dân cấp tỉnh (chứ không phải cấp huyện) có thẩm quyền đặt tên, số hiệu đường tỉnh, đường huyện."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1899.168,
+      "usage": {
+        "input_tokens": 657,
+        "output_tokens": 113,
+        "thought_tokens": 0,
+        "total_tokens": 1006,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-09-correct",
+      "prompt_sha256": "1c0c6927c8c0ad36c5df2fe315a3b03b944998f90ca1e2b5eeffcfac1d69e367",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_2::0044",
+                "source_quote": "Đưa xe đến cơ quan đăng ký xe để kiểm tra khi làm thủ tục cấp mới chứng nhận đăng ký xe, biển số xe (trừ trường hợp đăng ký xe trực tuyến toàn trình), cấp chứng nhận đăng ký xe khi thay đổi chủ xe, đổi chứng nhận đăng ký xe khi cải tạo, thay đổi màu sơn."
+              }
+            ],
+            "reason": "Nội dung được xác thực đầy đủ theo khoản 2 Điều 6 Thông tư 79/2024/TT-BCA quy định trách nhiệm của chủ xe khi đổi chứng nhận đăng ký xe do thay đổi màu sơn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2339.603,
+      "usage": {
+        "input_tokens": 692,
+        "output_tokens": 177,
+        "thought_tokens": 0,
+        "total_tokens": 1144,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-09-false",
+      "prompt_sha256": "78a4032552ebb4dd4a66066ff5de0e2bdb44f4fd4b1ac81bca14d182d33080d8",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_2::0044",
+                "source_quote": "2. Đưa xe đến cơ quan đăng ký xe để kiểm tra khi làm thủ tục cấp mới chứng nhận đăng ký xe, biển số xe (trừ trường hợp đăng ký xe trực tuyến toàn trình), cấp chứng nhận đăng ký xe khi thay đổi chủ xe, đổi chứng nhận đăng ký xe khi cải tạo, thay đổi màu sơn."
+              }
+            ],
+            "reason": "Nội dung chủ xe phải đưa xe đến cơ quan đăng ký xe để kiểm tra khi đổi chứng nhận đăng ký xe do thay đổi màu sơn được quy định rõ tại khoản 2 Điều 6."
+          },
+          {
+            "id": "p2",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Nguồn trích dẫn không có thông tin về việc chủ xe được hoàn trả lệ phí đăng ký xe đã nộp."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3439.49,
+      "usage": {
+        "input_tokens": 795,
+        "output_tokens": 276,
+        "thought_tokens": 0,
+        "total_tokens": 1228,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-10-correct",
+      "prompt_sha256": "d474571c626c59aa2350bab293b031288e68d7a743a792f13b8403be358b6042",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_3::0054",
+                "source_quote": "Trường hợp đường thứ hai trở lên sử dụng ký hiệu và số tự nhiên đã đặt cho đường khác thì liền kề sau số tự nhiên phải thêm vào các chữ cái B, C, D để đặt cho đường thứ hai và các đường tiếp theo."
+              }
+            ],
+            "reason": "Khẳng định trong bản thảo hoàn toàn phù hợp với nội dung khoản 3 Điều 8 của nguồn trích dẫn."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_5::0056",
+                "source_quote": "Ủy ban nhân dân cấp tỉnh quyết định các số tự nhiên để đặt số hiệu đường huyện trên địa bàn."
+              }
+            ],
+            "reason": "Khẳng định trong bản thảo hoàn toàn trùng khớp với nội dung khoản 5 Điều 8 của nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2626.618,
+      "usage": {
+        "input_tokens": 957,
+        "output_tokens": 314,
+        "thought_tokens": 0,
+        "total_tokens": 1661,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "novel-10-false",
+      "prompt_sha256": "b510fc9047e01788084f474d0213ca78f319479708601ad3545d208ee0d831b6",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_3::0054",
+                "source_quote": "Trường hợp đường thứ hai trở lên sử dụng ký hiệu và số tự nhiên đã đặt cho đường khác thì liền kề sau số tự nhiên phải thêm vào các chữ cái B, C, D để đặt cho đường thứ hai và các đường tiếp theo."
+              }
+            ],
+            "reason": "Nguồn quy định phải thêm vào các chữ cái B, C, D chứ không phải A, B, C."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_5::0056",
+                "source_quote": "Ủy ban nhân dân cấp tỉnh quyết định các số tự nhiên để đặt số hiệu đường huyện trên địa bàn."
+              }
+            ],
+            "reason": "Khẳng định hoàn toàn khớp với quy định tại khoản 5 Điều 8."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2794.748,
+      "usage": {
+        "input_tokens": 975,
+        "output_tokens": 306,
+        "thought_tokens": 0,
+        "total_tokens": 1695,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

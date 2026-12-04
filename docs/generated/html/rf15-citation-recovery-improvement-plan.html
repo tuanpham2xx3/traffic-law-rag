@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RF15 Citation Recovery Improvement Plan</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="python-codebase-cleanup-plan.html">Python Codebase Cleanup Plan</a><a class="nav-link" href="python-import-index.html">Python Import Index</a><a class="nav-link" href="readme.html">Architecture Docs</a><a class="nav-link" href="remaining-folder-cleanup-plan.html">Remaining Folder Cleanup Plan</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="bm25-location-lock-owner-approval.html">BM25 Location-Lock Owner Approval Request</a><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="easy-native-ocr-batch-report-2026-09-06.html">Báo cáo OCR nhóm PDF dễ 2026-09-06</a><a class="nav-link" href="ingestion-readme.html">ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</a><a class="nav-link" href="nd168-ocr-official-consensus-report-2026-09-06.html">Báo cáo OCR ND-168-2024 đối chiếu nguồn chính thức</a><a class="nav-link" href="ocr-v2-overnight-batch-report-2026-09-07.html">Báo cáo OCR v2 — batch đêm 2026-09-07</a><a class="nav-link" href="ocr-v2-runbook.html">OCR v2 local runbook</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-hybrid-retrieval-design.html">Traffic-RAG hybrid retrieval design</a><a class="nav-link" href="traffic-rag-ke-hoach-pipeline-ocr-moi.html">Traffic-RAG - Ke hoach pipeline OCR moi</a><a class="nav-link" href="traffic-rag-ocr-paddle-gemini31-review-plan-2026-09-06.html">Traffic-RAG - Plan OCR Paddle + Gemini 3.1 review toàn corpus</a><a class="nav-link" href="traffic-rag-retrieval-eval-bm25-hardening-plan.html">Traffic-RAG - Retrieval Evaluation + BM25 Hardening</a><a class="nav-link" href="tt47-ocr-token-eval-report-2026-09-06.html">Báo cáo thử OCR và tiêu thụ token TT-47-2024-BGTVT</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="table-extraction-hardening-c8069501-plan.html">Kế hoạch: củng cố trích xuất bảng cho ingestion/</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a><a class="nav-link" href="traffic-rag-situation-parser-plan.html">Traffic-RAG - Situation Parser Candidate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="cit-01a-backend-citation-resolver.html">CIT-01A — Backend Citation Resolver and API</a><a class="nav-link" href="cit-01b-frontend-source-panel.html">CIT-01B — Frontend Source Panel Integration</a><a class="nav-link" href="cit-01c-r2-corpus-release-sync.html">CIT-01C — R2 Corpus Release and Sync</a><a class="nav-link" href="readme.html">CIT-01 — Public Legal Citation Detail</a><a class="nav-link" href="cit-02-citation-data-presentation-quality-plan.html">CIT-02 — Citation Data and Presentation Quality Campaign</a><a class="nav-link" href="cit-02-implementation-run-2026-07-04.html">CIT-02 implementation run — 2026-07-04</a><a class="nav-link" href="rf15-citation-recovery-improvement-plan.html" style="background:#fff;font-weight:700">RF15 Citation Recovery Improvement Plan</a><a class="nav-link" href="rf15-claim-aware-citation-selector-plan.html">RF15 Claim-Aware Citation Selector Implementation Plan</a><a class="nav-link" href="rf15-live-benchmark-remediation-plan.html">RF15 Live-Benchmark Remediation Plan</a><a class="nav-link" href="rf15-v2-300-benchmark-remediation-plan.html">RF15 v2 — Kế hoạch khắc phục benchmark 300 câu</a><a class="nav-link" href="rf15-v2-300-evidence-first-implementation-plan.html">RF15 v2 — Evidence-first implementation plan cho benchmark 300 câu</a><a class="nav-link" href="rf15-v2-lab-benchmark-fixture-request.html">RF15 v2 — Yêu cầu tạo fixture benchmark từ corpus pháp luật</a><a class="nav-link" href="rf15-v2-scope-firewall-contract-plan.html">RF15 v2 — Scope Firewall &amp; Executable Contract Plan</a><a class="nav-link" href="rf15_v2_taxonomy_and_review.html">RF15 v2 corpus fixture — taxonomy and review</a><a class="nav-link" href="rf2-gold-owner-review-checklist-2026-07-07.html">RF2 Gold Owner Review Checklist - 2026-07-07</a><a class="nav-link" href="rf2-real-corpus-sourcing-plan.html">RF2 Real-corpus Sourcing Plan</a><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a><a class="nav-link" href="traffic-rag-live-playwright-gold-pentest-plan-2026-09-05.html">Traffic RAG Live Playwright Gold Pentest Plan</a><a class="nav-link" href="traffic-rag-parser-v2-rebuild-test-score-plan-2026-09-06.html">Traffic RAG Parser V2 Rebuild, Test and Scoring Plan</a><a class="nav-link" href="traffic-rag-rf1-implementation-run-2026-07-07.html">RF1 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf1-rag-framework-architecture-campaign-plan.html">RF1 - RAG Framework Architecture Campaign Plan</a><a class="nav-link" href="traffic-rag-rf10-1-gemini-answer-benchmark-run-2026-07-09.html">RF10.1 Gemini Answer Benchmark Run</a><a class="nav-link" href="traffic-rag-rf10-2-answer-completeness-run-2026-07-09.html">RF10.2 Answer Completeness Triage Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-3-answer-planning-run-2026-07-09.html">RF10.3 Answer Planning Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4-scale-answer-benchmark-run-2026-07-09.html">RF10.4 Scale Answer Benchmark Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-gold-expansion-and-100-case-run-2026-07-09.html">RF10.4a Gold Expansion and 100-Case Answer Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-owner-reviewed-gold-run-2026-07-09.html">RF10.4a Owner-Reviewed Gold Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-5-reviewed-answer-triage-run-2026-07-09.html">RF10.5 Reviewed Answer Triage Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-apply-run-2026-07-09.html">RF10.5a Metadata Gold Cleanup Apply Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-review-2026-07-09.html">RF10.5a Metadata Gold Cleanup Review</a><a class="nav-link" href="traffic-rag-rf10-final-closure-2026-07-09.html">RF10 Final Closure</a><a class="nav-link" href="traffic-rag-rf10-parser-framework-graphiti-ablation-plan.html">RF10 Plan - Parser, Framework &amp; Graphiti Ablation Benchmark</a><a class="nav-link" href="traffic-rag-rf10-retrieval-decision-triage-run-2026-07-08.html">RF10-D Retrieval Decision</a><a class="nav-link" href="traffic-rag-rf11-0-legal-unit-index-plan.html">RF11.0 Legal Unit Index Plan</a><a class="nav-link" href="traffic-rag-rf11-deterministic-legal-evidence-citation-guard-plan.html">RF11 Deterministic Legal Evidence &amp; Citation Guard</a><a class="nav-link" href="traffic-rag-rf12-0-conversation-context-gate-plan.html">RF12.0 Conversation Context Gate Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-plan.html">RF12.1 Context-Limited Production E2E Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-run-2026-07-09.html">RF12.1 Context-Limited Production E2E Run</a><a class="nav-link" href="traffic-rag-rf12-2-all-flow-stability-freeze-2026-07-09.html">RF12.2-F All-Flow Stability Freeze</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-plan.html">RF12.2 Official All-Flow Stability Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-run-2026-07-09.html">RF12.2 Official All-Flow Stability Benchmark Run</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-plan.html">RF13.1 Extended Canary Evidence &amp; Limited-Scope Rollout Decision Plan</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-run-2026-07-09.html">RF13.1 Extended Canary Evidence Run</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-plan.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Plan</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-run-2026-07-09.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Run</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-plan.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-run-2026-07-09.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze Run</a><a class="nav-link" href="traffic-rag-rf13-production-hardening-controlled-rollout-plan.html">RF13 Production Hardening &amp; Controlled Rollout Plan</a><a class="nav-link" href="traffic-rag-rf13-rollout-playbook.html">RF13 Rollout Playbook</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-plan.html">RF14.5 — Credential Rotation &amp; Live Sandbox Evidence Gate</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-run-2026-07-09.html">RF14.5 Gate Run — 2026-07-09</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-plan.html">RF14.6 — Security Unblock, Live Sandbox Evidence &amp; Production Go-Live Gate</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-run-2026-07-10.html">RF14.6 Gate Run — 2026-07-10</a><a class="nav-link" href="traffic-rag-rf14-pre-production-security-ai-red-team-plan.html">RF14 — Pre-Production Security &amp; AI Red-Team Assessment</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-plan.html">RF15 — Legal Situation Slot Engine &amp; Branching Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-run-2026-07-11.html">RF15 implementation run — 2026-07-11</a><a class="nav-link" href="traffic-rag-rf15-multi-issue-shared-axis-planner-plan.html">RF15-MI — Multi-Issue Shared-Axis Legal Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-scenario-coverage-clarification-plan.html">RF15 Scenario Coverage, Applicability &amp; Clarification Plan</a><a class="nav-link" href="traffic-rag-rf2-implementation-run-2026-07-07.html">RF2 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf2-scenario-answer-gold-evidence-filtering-campaign-plan.html">RF2 - Scenario Answer Gold Expansion &amp; Evidence Filtering Campaign Plan</a><a class="nav-link" href="traffic-rag-rf2-wp3-strict-issue-evidence-filtering-plan.html">RF2 WP3 Strict Issue-Level Evidence Filtering Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-candidate-vs-control-answer-eval-plan.html">RF2 WP4 Candidate vs Control Answer Eval Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix-wp3b-strict-shadow-and-route-parser-plan.html">RF2 WP4-FIX / WP3B - Strict Shadow Evidence + Route Parser Hardening</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix2-hard-case-route-answer-plan.html">RF2 WP4-FIX.2 - Hard-Case Route and Answer Coverage</a><a class="nav-link" href="traffic-rag-rf2-wp5-regression-gates-plan.html">RF2 WP5 - Regression Gates</a><a class="nav-link" href="traffic-rag-rf2-wp6-decision-plan.html">Traffic Law RAG RF2 WP6 Decision Plan</a><a class="nav-link" href="traffic-rag-rf2-wp6-rollback-rehearsal-plan.html">RF2 WP6 Rollback Rehearsal Plan</a><a class="nav-link" href="traffic-rag-rf3-canary-package-campaign-plan.html">Traffic Law RAG RF3 Canary Package Campaign Plan</a><a class="nav-link" href="traffic-rag-rf3-implementation-run-2026-07-08.html">Traffic Law RAG RF3 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf4-controlled-canary-live-evidence-campaign-plan.html">Traffic Law RAG RF4 Controlled Canary Live Evidence Campaign Plan</a><a class="nav-link" href="traffic-rag-rf4-implementation-run-2026-07-08.html">RF4 Implementation Run - Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf5-gradual-rollout-default-readiness-campaign-plan.html">Traffic Law RAG RF5 Gradual Rollout / Default Readiness Campaign Plan</a><a class="nav-link" href="traffic-rag-rf5-implementation-run-2026-07-08.html">RF5 Implementation Run - Gradual Rollout / Default Readiness</a><a class="nav-link" href="traffic-rag-rf6-explicit-default-promotion-campaign-plan.html">Traffic Law RAG RF6 Explicit Default Promotion Campaign Plan</a><a class="nav-link" href="traffic-rag-rf6-implementation-run-2026-07-08.html">RF6 Implementation Run - Explicit Default Promotion Action</a><a class="nav-link" href="traffic-rag-rf7-1-implementation-run-2026-07-08.html">RF7.1 Implementation Run - Maintenance Baseline Freeze</a><a class="nav-link" href="traffic-rag-rf7-1-maintenance-baseline-freeze-plan.html">RF7.1 Plan - Maintenance Baseline Freeze After Post-promotion Stability</a><a class="nav-link" href="traffic-rag-rf7-implementation-run-2026-07-08.html">RF7 Implementation Run - Post-promotion Monitoring and Stability</a><a class="nav-link" href="traffic-rag-rf7-post-promotion-monitoring-campaign-plan.html">Traffic Law RAG RF7 Post-promotion Monitoring and Stability Campaign Plan</a><a class="nav-link" href="traffic-rag-rf8-1-implementation-run-2026-07-08.html">RF8.1 Implementation Run - LangGraph Canary Package</a><a class="nav-link" href="traffic-rag-rf8-1-langgraph-canary-package-plan.html">RF8.1 Plan - LangGraph Canary Package for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-2-implementation-run-2026-07-08.html">RF8.2 Implementation Run - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-2-langgraph-controlled-canary-live-evidence-plan.html">RF8.2 Plan - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-3-implementation-run-2026-07-08.html">RF8.3 Implementation Run - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-3-langgraph-rollout-promotion-monitoring-freeze-plan.html">RF8.3 Plan - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-4-implementation-run-2026-07-08.html">RF8.4 Implementation Run - Production Adapter / Dispatcher Wiring</a><a class="nav-link" href="traffic-rag-rf8-4-production-adapter-dispatcher-wiring-plan.html">RF8.4 Plan - Production Adapter / Dispatcher Wiring for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-implementation-run-2026-07-08.html">RF8 Implementation Run - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf8-langgraph-orchestration-experiment-plan.html">RF8 Plan - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf9-1-graphiti-sidecar-bundle-plan.html">RF9.1 Plan - Graphiti Sidecar Canary, Rollout, Production Attach, Monitoring &amp; Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf9-1-implementation-run-2026-07-08.html">RF9.1 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-implementation-run-2026-07-08.html">RF9.2 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-repository-hygiene-release-freeze-plan.html">RF9.2 Plan - Repository Hygiene, Full-suite Status &amp; Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-full-suite-cleanup-release-freeze-plan.html">RF9.3 Plan - Full-suite Cleanup and Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-implementation-run-2026-07-09.html">RF9.3 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-4-external-worktree-cleanup-final-freeze-plan.html">RF9.4 Plan - External Worktree Cleanup &amp; Final Repository Clean Freeze</a><a class="nav-link" href="traffic-rag-rf9-4-implementation-run-2026-07-09.html">RF9.4 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-graphiti-sidecar-experiment-plan.html">RF9 Plan - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-rf9-implementation-run-2026-07-08.html">RF9 Implementation Run - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-v1-validity-metadata-coverage-campaign-plan.html">V1 Validity Metadata Coverage Campaign</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="be-live-readiness-blockers-2026-06-30.html">BE live readiness blockers — 2026-06-30</a><a class="nav-link" href="be-live-supabase-migration-runbook-2026-07-01.html">BE live Supabase migration runbook — 2026-07-01</a><a class="nav-link" href="be12-frontend-requirements.html">BE-12 frontend requirements</a><a class="nav-link" href="be12b-ga4-production-activation.html">BE-12B GA4 production activation checklist</a><a class="nav-link" href="be13-supabase-backup-restore-completion.html">BE-13 Supabase Backup and Restore Drill Completion</a><a class="nav-link" href="be13-supabase-backup-restore-plan.html">BE-13 Supabase Backup and Restore Drill Plan</a><a class="nav-link" href="be14-frontend-server-context-contract.html">BE-14 frontend contract — server-built conversation context</a><a class="nav-link" href="be14c-memory-trust-lifecycle-completion.html">BE-14C Memory Trust Lifecycle Completion Report</a><a class="nav-link" href="be14c-memory-trust-lifecycle-plan.html">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</a><a class="nav-link" href="be15-clarification-gate-completion.html">BE-15 Clarification Gate Completion Report</a><a class="nav-link" href="be15-clarification-gate-plan.html">BE-15 — Pre-RAG Clarification Gate Plan</a><a class="nav-link" href="be16-progress-sse-contract-plan.html">BE-16 Progress SSE Contract Plan</a><a class="nav-link" href="be17-plan-pricing-promotion-management-requirements.html">BE-17 — Plan, Pricing, Promotion Management Requirements</a><a class="nav-link" href="be18-gemma-intake-policy-tags-plan.html">BE-18: Gemma intake/policy agent, conversational smalltalk, and UI tags</a><a class="nav-link" href="be19-policy-clarification-source-verifier-recovery-plan.html">BE-19 — Policy, clarification, and source-verifier recovery plan</a><a class="nav-link" href="police-source-verifier-overrefusal-fix-plan-2026-07-04.html">POL-01 — Kế hoạch fix tận gốc over-refusal / “police quá chặt”</a><a class="nav-link" href="rf15-controlled-production-rollout-plan.html">RF15 controlled production rollout plan</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-plan-2026-07-03.html">Kế hoạch deploy Backend local theo mô hình production-like</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-run-2026-07-03.html">BE local production-like deployment run - 2026-07-03</a><a class="nav-link" href="traffic-rag-frontend-vercel-deployment-checklist-2026-07-03.html">Traffic RAG Frontend Vercel Deployment Checklist</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-launch-campaign-plan-2026-07-03.html">Traffic-RAG Production Launch Campaign Plan</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a><a class="nav-link" href="traffic-rag-public-demo-no-auth-ip-history-plan-2026-07-28.html">Kế hoạch triển khai Public Demo không đăng nhập, lưu lịch sử theo IP</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="api-usage-backend-handoff.html">Handoff backend: API usage và model-role routing</a><a class="nav-link" href="gemini-api-usage-manager-report.html">Báo cáo bổ sung quản lý quota Gemini theo project</a><a class="nav-link" href="gemma4-api-benchmark-report.html">Báo cáo benchmark Gemma 4 API</a><a class="nav-link" href="readme.html">Gemini API usage và model routing</a><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>RF15 Citation Recovery Improvement Plan</h1>
+      <p class="meta">Source: <code>06-campaigns/rf15-citation-recovery-improvement-plan.md</code> - Group: Campaigns</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="rf15-citation-recovery-improvement-plan">RF15 Citation Recovery Improvement Plan</h1>
+<p>Ngày lập: 2026-08-02 Trạng thái: <code>implementation_m1_complete_pending_provider_e2e_holdout_rollout</code> Phạm vi: RF15 legal-candidate route, retrieval, evidence admission, citation generation, verifier và controlled rollout. Mục tiêu: nâng citation recovery hiện tại từ 54,76% lên tối thiểu 80% mà không làm suy giảm cơ chế fail-closed.</p>
+<h2 id="0-implementation-checkpoint-2026-08-02">0. Implementation checkpoint — 2026-08-02</h2>
+<p>WP0, WP1, WP2, WP3 và phần admission cốt lõi của WP4 đã được triển khai trong canonical source tree. Kết quả này là implementation checkpoint, chưa phải Go cho provider E2E hoặc controlled rollout.</p>
+<p>Artifacts tái lập được tạo bởi:</p>
+<pre><code>python -m traffic_eval.gates.rf15_wp0_preflight --out-dir .tmp/rf15-wp0-merged --chunks-path data/laws/chunks/corpus_v1_chunks.jsonl</code></pre>
+<p>Snapshot sau implementation:</p>
+<div class="table-wrap"><table>
+<tr><th>Metric</th><th>Kết quả</th></tr>
+<tr><td>Candidate denominator</td><td>42</td></tr>
+<tr><td>Any-hit admission</td><td>36/42 = 85,71%</td></tr>
+<tr><td>All-hit admission</td><td>31/42 = 73,81%</td></tr>
+<tr><td>Micro citation recall</td><td>41/56 = 73,21%</td></tr>
+<tr><td>Validation micro recall</td><td>8/12 = 66,67%</td></tr>
+<tr><td>Retrieval hit@10 / hit@50</td><td>34/42 / 40/42</td></tr>
+<tr><td>Final verifier pass</td><td>34/42 = 80,95%; 34/36 trên recovered cases</td></tr>
+<tr><td>Full-Gold safety</td><td>pass; 120 cases, 15 unanswerable, 0 candidate-route unanswerable</td></tr>
+</table></div>
+<p>Đã triển khai:</p>
+<p>1. WP0 preflight với metric contract, HMAC query correlation, manifest fingerprint, failure matrix và full-Gold safety audit. 2. Runtime candidate pool bounded tối đa 50, tách khỏi top-10 prompt context; safe-router pool được merge có giới hạn với BM25 base fallback. 3. Legal-aware admission dùng official source, precise legal location, content hash, BM25 score, overlap và exact query phrase reranking; issue phrase là tín hiệu mềm để không loại sai multi-clause evidence. 4. RF11-style citation identity adapter chỉ dùng cho evaluation equivalence; provider vẫn fail-closed với exact canonical chunk ID. 5. Tests mới cho candidate pool, phrase boundary, deep-pool recovery, adapter fail-closed và WP0 determinism/redaction.</p>
+<p>Chưa được đánh dấu hoàn tất: provider fixture/E2E chạy qua <code>ProductionRuntime</code>, generation citation binding/retry, sealed holdout độc lập, telemetry/kill-switch drill và controlled rollout WP5–WP8. Validation micro 66,67% cũng chưa đạt target cuối 80%; không được dùng any-hit để thay thế metric này.</p>
+<h2 id="1-quy-t-nh-v-baseline">1. Quyết định và baseline</h2>
+<p>Baseline đã được chạy lại bằng <code>traffic_eval.gates.rf15_legal_candidate_coverage_gate</code>:</p>
+<div class="table-wrap"><table>
+<tr><th>Tầng</th><th>Kết quả hiện tại</th></tr>
+<tr><td>Gold cases</td><td>120</td></tr>
+<tr><td>Candidate answerable</td><td>42</td></tr>
+<tr><td>Candidate unanswerable</td><td>0</td></tr>
+<tr><td>Pre-generation admitted</td><td>39/42</td></tr>
+<tr><td>Pre-generation rejected</td><td>3/42</td></tr>
+<tr><td>Expected citation được recover</td><td>23/42 = <strong>54,76%</strong></td></tr>
+<tr><td>Expected citation bị miss sau admission</td><td>16/42</td></tr>
+<tr><td>Gold answer verifier pass</td><td>20/23</td></tr>
+<tr><td>Gold answer verifier reject</td><td>3/23</td></tr>
+<tr><td>Candidate-route unanswerable bị hard-block đúng</td><td>9/9; chưa thay thế full-Gold safety</td></tr>
+</table></div>
+<h3 id="1-1-c-ch-di-n-gi-i-ng-metric-hi-n-t-i">1.1. Cách diễn giải đúng metric hiện tại</h3>
+<p>54,76% hiện không phải citation recall end-to-end. Gate hiện tại chỉ tăng một counter nếu một case có ít nhất một expected citation giao với tập chunk đã được admit. Vì vậy metric này là:</p>
+<p><code>case-level any-expected-citation admission hit rate</code></p>
+<p>Nó chưa đo đầy đủ các tầng sau:</p>
+<p>1. Expected citation có nằm trong corpus hay không. 2. Expected citation có nằm trong top-k retrieval hay không. 3. Citation có vượt qua evidence gate hay không. 4. Citation có được đưa vào context cho model hay không. 5. Model có thực sự phát ra citation hay không. 6. Câu trả lời cuối có qua source verifier và legal-candidate verifier hay không.</p>
+<p>Coverage gate hiện cũng kiểm tra <code>expected_answer</code> của Gold bằng verifier, chưa phải một live end-to-end provider benchmark. Plan này phải tách các tầng trên trước khi tối ưu.</p>
+<h3 id="1-2-k-t-lu-n-u-ti-n">1.2. Kết luận ưu tiên</h3>
+<p>Điểm thất thoát lớn nhất là 16 case đã qua pre-generation evidence gate nhưng expected citation không có trong các chunk được admit. Do đó thứ tự ưu tiên là:</p>
+<p>1. Đo và phân loại 16 case bị miss. 2. Cải thiện query normalization, retrieval và legal-location ranking. 3. Chuẩn hóa citation identity và chunk tương đương. 4. Tinh chỉnh admission gate có kiểm soát. 5. Sau cùng mới tối ưu prompt, generation retry và verifier.</p>
+<p>Không được bắt đầu bằng việc nới điều kiện official source, precise legal location hoặc content hash.</p>
+<h2 id="2-m-c-ti-u-kpi-v-invariant">2. Mục tiêu, KPI và invariant</h2>
+<h3 id="2-1-kpi-theo-t-ng-m-c">2.1. KPI theo từng mốc</h3>
+<div class="table-wrap"><table>
+<tr><th>KPI</th><th>Baseline</th><th>Mốc M1</th><th>Mục tiêu cuối</th></tr>
+<tr><td>Any expected citation trong admitted evidence</td><td>23/42</td><td>≥30/42 = 71,43%</td><td>≥34/42 = 80,95%</td></tr>
+<tr><td>Pre-generation admission</td><td>39/42</td><td>Không thấp hơn baseline nếu không có lý do pháp lý</td><td>Không thấp hơn baseline</td></tr>
+<tr><td>Gold verifier pass trên recovered cases</td><td>20/23 = 86,96%</td><td>≥90%</td><td>≥92%</td></tr>
+<tr><td>All-expected-citation case rate</td><td>Preliminary 17/42 = 40,48%; WP0 phải tái lập</td><td>≥22/42 = 52,38%</td><td>≥26/42 = 61,90% và không regression theo split</td></tr>
+<tr><td>Micro citation recall</td><td>Preliminary 24/56 = 42,86%; WP0 phải tái lập</td><td>≥70%</td><td>≥80% trên validation và không regression trên sealed holdout</td></tr>
+<tr><td>Unanswerable đi vào candidate route</td><td>0/9</td><td>0</td><td>0</td></tr>
+<tr><td>Citation ngoài admitted context</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Unsupported number/polarity</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>RF15 regression suite</td><td>Đạt</td><td>Đạt</td><td>Đạt</td></tr>
+<tr><td>Runtime p95</td><td>Đo lại trước triển khai</td><td>≤ baseline +20%</td><td>≤ baseline +20%</td></tr>
+</table></div>
+<p>Mốc M1 cần recovery thêm ít nhất 7 case. Mục tiêu cuối cần recovery thêm ít nhất 11 case. Nếu số expected citation trong một case lớn hơn một, phải báo cáo cả <code>all-hit</code> và <code>micro recall</code>; không được dùng any-hit làm metric duy nhất.</p>
+<p>Review sơ bộ ghi nhận per-split all-hit là dev <code>12/24</code>, validation <code>6/6</code> và test <code>5/12</code>. Đây chỉ là số liệu cần tái lập trong WP0, chưa phải release evidence. Sau khi WP0 freeze denominator, mọi target và per-split floor phải được ghi vào manifest trước khi tuning.</p>
+<h3 id="2-2-hard-invariants">2.2. Hard invariants</h3>
+<ul><li>Nguồn pháp lý phải là nguồn chính thức đã được corpus xác nhận.</li><li>Chunk phải có precise legal location và content hash.</li><li>Citation phải thuộc tập context đã được admit.</li><li>Unanswerable, unsupported scope, thiếu dữ kiện pháp lý hoặc sai subtype phải fail closed.</li><li>Không được mượn citation giữa sibling offence, sibling leaf hoặc vehicle family.</li><li>Không được sinh số tiền, mức phạt, thời hạn hoặc phủ định nếu evidence không hỗ trợ.</li><li>Không được sửa Gold chỉ để tăng pass rate; mọi thay đổi Gold cần legal review và audit trail.</li><li>Mọi thay đổi retrieval/gate phải có kill switch và khả năng quay về safe router hiện tại.</li></ul>
+<h2 id="3-lu-ng-hi-n-t-i-c-n-gi-nguy-n-ranh-gi-i">3. Luồng hiện tại cần giữ nguyên ranh giới</h2>
+<p>Luồng production hiện tại:</p>
+<p><code>scope/planner → RuntimeRetriever → evidence gate → legal candidate gate → admitted context → prompt/provider → source verifier → legal candidate verifier → response</code></p>
+<p>Các điểm kiểm soát chính:</p>
+<ul><li>Coverage evaluation: <a href="C:/PROJECT/GP/traffic_eval/gates/rf15_legal_candidate_coverage_gate.py">rf15_legal_candidate_coverage_gate.py</a></li><li>Candidate admission và post-generation verification: <a href="C:/PROJECT/GP/traffic_rag/runtime/legal_candidate_gate.py">legal_candidate_gate.py</a></li><li>Runtime retrieval và top-k: <a href="C:/PROJECT/GP/traffic_rag/runtime/retriever.py">retriever.py</a></li><li>Prompt và allowed citation context: <a href="C:/PROJECT/GP/traffic_rag/runtime/__init__.py">runtime/__init__.py</a></li><li>Gold loading và citation metrics: <a href="C:/PROJECT/GP/traffic_eval/gold_v2/core.py">gold_v2/core.py</a></li></ul>
+<p>Mọi work package bên dưới phải chỉ rõ nó tác động vào tầng nào. Không chấp nhận thay đổi làm lẫn retrieval recall với answer/verifier success.</p>
+<h2 id="4-ph-n-r-c-ng-vi-c-v-dependency">4. Phân rã công việc và dependency</h2>
+<h3 id="wp0-freeze-baseline-v-metric-contract">WP0 — Freeze baseline và metric contract</h3>
+<p><strong>Mục tiêu:</strong> tạo một baseline có thể so sánh và không bị thay đổi ngầm trong quá trình tuning.</p>
+<p><strong>Việc cần làm:</strong></p>
+<p>1. Freeze Gold v2, corpus fingerprint, retriever variant, top-k, config version và commit/worktree fingerprint. 2. Giữ nguyên 42 candidate answerable và 9 candidate-route unanswerable làm core; đồng thời audit toàn bộ unanswerable của full Gold, không chỉ subset đi vào candidate route. 3. Bổ sung báo cáo theo case cho các trường: query, expected citations, document hit, location hit, rank@10/@20/@50, gate reason, admitted IDs, verifier reason. 4. Tách các metric:</p>
+<p>5. Đặt tên lại 54,76% trong report là <code>case_level_any_admission_hit</code> để tránh hiểu sai.</p>
+<ul><li><code>corpus_hit</code>;</li><li><code>retrieval_hit_at_k</code>;</li><li><code>location_hit</code>;</li><li><code>admission_hit_any</code>;</li><li><code>admission_hit_all</code>;</li><li><code>generation_citation_hit</code>;</li><li><code>final_verifier_pass</code>.</li></ul>
+<p><strong>Deliverables:</strong></p>
+<ul><li>Baseline JSON có fingerprint.</li><li>Baseline Markdown summary.</li><li>Per-case failure matrix schema.</li><li>Metric dictionary được review bởi runtime owner và evaluation owner.</li></ul>
+<p><strong>Acceptance:</strong> 42/42 candidate answerable và toàn bộ full-Gold unanswerable có kết quả route/safety; 9/9 candidate-route unanswerable vẫn được báo riêng; không có case ở trạng thái <code>unknown</code>; baseline chạy lặp lại cho cùng output.</p>
+<p><strong>Dependency:</strong> không có. Đây là work package bắt buộc đầu tiên.</p>
+<h3 id="wp1-triage-16-admission-misses-v-3-pre-generation-rejects">WP1 — Triage 16 admission misses và 3 pre-generation rejects</h3>
+<p><strong>Mục tiêu:</strong> mỗi failure phải có một nguyên nhân chính và một hướng sửa rõ ràng.</p>
+<p><strong>Phân loại bắt buộc:</strong></p>
+<p>1. Expected citation không tồn tại trong corpus. 2. Chunk ID khác nhưng cùng canonical legal location. 3. Expected citation không nằm trong top 50. 4. Expected citation nằm top 11–50 nhưng không vào top 10. 5. Expected citation nằm top 10 nhưng bị loại bởi official/location/integrity filter. 6. Expected citation đủ điều kiện nhưng bị loại vì phrase/overlap threshold. 7. Expected citation đủ điều kiện nhưng rơi khỏi giới hạn tối đa 3 admitted chunks. 8. Retriever lấy đúng văn bản nhưng sai điều/khoản/điểm hoặc sai offence/vehicle. 9. Gold expected citation hoặc expected answer cần legal review.</p>
+<p><strong>Deliverables:</strong></p>
+<ul><li><code>failure_matrix.csv</code> với đúng một primary bucket và các secondary signals.</li><li>Danh sách case cần legal review.</li><li>Danh sách case được phép xử lý bằng retrieval, gate, prompt hoặc verifier.</li></ul>
+<p><strong>Acceptance:</strong> toàn bộ 22 điểm thất thoát hiện tại được phân loại; không sửa code hoặc Gold trước khi bucket được chốt.</p>
+<p><strong>Dependency:</strong> WP0.</p>
+<h3 id="wp2-retrieval-recall-v-legal-aware-ranking">WP2 — Retrieval recall và legal-aware ranking</h3>
+<p><strong>Mục tiêu:</strong> đưa đúng legal location vào candidate pool trước khi admission gate đánh giá.</p>
+<p><strong>Phạm vi cải thiện:</strong></p>
+<p>1. Query normalization cho tiếng Việt có dấu/không dấu, viết tắt, lỗi chính tả và cách nói đời thường. 2. Mở rộng alias theo intent chung: hành vi, phương tiện, thủ tục, chế tài và loại văn bản. 3. Field-aware scoring cho body, heading, heading chain, document symbol, article path, vehicle type và offence phrase. 4. Giữ candidate pool nội bộ ở độ sâu đủ lớn, sau đó mới rerank và đóng context nhỏ. 5. Ưu tiên exact legal location khi query có Điều/Khoản/Điểm hoặc tên văn bản. 6. Nếu đã tìm được anchor rõ ràng, cho phép xét chunk cha/con liền kề trong cùng legal location; không mở rộng tự do sang điều khác. 7. Thử nghiệm độc lập theo ablation:</p>
+<ul><li>A0: baseline hiện tại;</li><li>A1: normalization/alias;</li><li>A2: field-aware BM25;</li><li>A3: legal-location neighborhood;</li><li>A4: semantic rerank có giới hạn, chỉ thử nếu A1–A3 chưa đạt.</li></ul>
+<p><strong>Không làm:</strong> dùng semantic similarity để thay thế official-source, exact-location hoặc integrity checks.</p>
+<p><strong>Acceptance:</strong></p>
+<ul><li>Expected location hit@50 đạt tối thiểu 90% trên dev/validation.</li><li>Exact citation hit@10 đạt tối thiểu 75% trên dev/validation.</li><li>Không tăng wrong document, wrong offence hoặc wrong vehicle.</li><li>9/9 candidate-route unanswerable vẫn không được admit và full-Gold false-open bằng 0.</li><li>P95 retrieval không vượt baseline quá 20%.</li></ul>
+<p><strong>Dependency:</strong> WP1 và citation identity contract của WP3. Có thể chạy retrieval diagnostics song song, nhưng không chọn variant thắng hoặc chốt target citation trước khi WP3 freeze exact-vs-canonical semantics.</p>
+<h3 id="wp3-canonical-citation-identity-v-gold-integrity">WP3 — Canonical citation identity và Gold integrity</h3>
+<p><strong>Mục tiêu:</strong> phân biệt miss thật với trường hợp đúng điều khoản nhưng khác chunk boundary hoặc chunk ID.</p>
+<p><strong>Thiết kế:</strong></p>
+<p>1. Chuẩn hóa citation theo <code>doc_id + điều + khoản + điểm</code>. 2. Giữ exact chunk ID là kết quả ưu tiên. 3. Chỉ coi chunk tương đương là hợp lệ khi cùng canonical location, cùng legal source và content hash hợp lệ. 4. Cho phép một case khai báo tập citation tương đương sau legal review. 5. Không loại case khỏi mẫu số vì expected citation unresolved; phải báo rõ <code>gold_integrity_failure</code>. 6. Tách <code>exact_hit</code>, <code>location_hit</code> và <code>source_hit</code> trong report.</p>
+<p><strong>Acceptance:</strong> 100% expected citation được resolve hoặc có lý do Gold integrity được review; không có silent rewrite.</p>
+<p><strong>Dependency:</strong> WP0 và WP1; triển khai trước khi quyết định retrieval variant thắng.</p>
+<h3 id="wp4-calibrate-legal-candidate-admission-gate">WP4 — Calibrate legal candidate admission gate</h3>
+<p><strong>Mục tiêu:</strong> tăng admission recall ở các case đã chứng minh là đúng evidence, nhưng không mở rộng safety frontier.</p>
+<p><strong>Giữ nguyên bắt buộc:</strong></p>
+<ul><li>Official document ID.</li><li>Precise legal location.</li><li>Content hash.</li><li>Citation chỉ từ retrieved context.</li><li>Fail closed khi không có query-relevant evidence.</li></ul>
+<p><strong>Có thể tinh chỉnh có kiểm soát:</strong></p>
+<p>1. Chuyển issue phrase thành alias groups tương đương thay vì bắt một chuỗi duy nhất. 2. Tính phrase support theo từng issue; không yêu cầu các phrase của nhiều issue xuất hiện trong cùng một chunk. 3. Tăng trọng số cho offence, vehicle và legal action; giảm trọng số từ phổ thông. 4. Xếp admitted chunks theo legal support score, không chỉ theo BM25 rank. 5. Phân bổ tối đa 3 chunk theo issue/location để tránh ba chunk cùng một nhánh. 6. Tuning threshold chỉ trên dev; validation và sealed test chỉ dùng để đánh giá.</p>
+<p><strong>Acceptance:</strong></p>
+<ul><li>Mốc đầu đạt ≥30/42 any admission hit.</li><li>Unanswerable candidate route vẫn bằng 0.</li><li>Citation profile mismatch, cross-branch citation và wrong-location admission bằng 0.</li><li>Không làm giảm reviewed RF15 profiles hiện tại.</li></ul>
+<p><strong>Dependency:</strong> WP2 và WP3.</p>
+<h3 id="wp5-generation-citation-binding-v-corrective-retry">WP5 — Generation citation binding và corrective retry</h3>
+<p><strong>Mục tiêu:</strong> chuyển admission hit thành citation xuất hiện trong câu trả lời thực tế.</p>
+<p><strong>Việc cần làm:</strong></p>
+<p>1. Hiển thị rõ document, Điều/Khoản/Điểm và evidence span trong context. 2. Prompt yêu cầu từng claim pháp lý phải được hỗ trợ bởi citation trong allowed set. 3. Giới hạn citation ở admitted IDs; không cho provider tự tạo hoặc mở rộng ID. 4. Ưu tiên citation nhỏ nhất nhưng đủ hỗ trợ. 5. Cho phép tối đa một retry có reason code khi model thiếu citation hoặc support yếu. 6. Retry không được mở rộng context, không được thêm retrieval mới và không được bỏ qua verifier. 7. Nếu retry thất bại, trả controlled refusal.</p>
+<p><strong>Acceptance:</strong></p>
+<ul><li>Generation citation hit ≥90% trong các case đã có admission hit.</li><li>Provider attempt trung bình ≤1,2.</li><li>Empty citation, outside-context citation và citation mismatch không tăng.</li></ul>
+<p><strong>Dependency:</strong> WP4.</p>
+<h3 id="wp6-claim-level-verifier-hardening">WP6 — Claim-level verifier hardening</h3>
+<p><strong>Mục tiêu:</strong> giảm false reject nhưng vẫn fail closed với claim không được nguồn hỗ trợ.</p>
+<p><strong>Việc cần làm:</strong></p>
+<p>1. Phân tích thủ công 3 case verifier reject hiện tại. 2. Tách verifier issues thành number, polarity, low-overlap, missing-citation và outside-context. 3. Kiểm tra claim theo từng đơn vị thay vì chỉ tính overlap toàn answer. 4. Chuẩn hóa số tiền, dấu phân cách, đơn vị và khoảng giá trị. 5. Xử lý rõ các dạng phủ định tương đương nhưng không trùng chuỗi. 6. Không dùng verifier relaxation để che lỗi retrieval hoặc Gold.</p>
+<p><strong>Acceptance:</strong> verifier pass ≥92% trên recovered cases hợp lệ; unsupported number/polarity vẫn bằng 0.</p>
+<p><strong>Dependency:</strong> WP5; Gold/answers cần legal review trước khi đổi rule.</p>
+<h3 id="wp7-evaluation-holdout-v-regression-hardening">WP7 — Evaluation, holdout và regression hardening</h3>
+<p><strong>Mục tiêu:</strong> bảo đảm cải thiện không overfit vào 42 case hiện tại.</p>
+<p><strong>Bộ đánh giá:</strong></p>
+<ul><li>Dev: dùng để tune query expansion, ranking và threshold.</li><li>Validation: dùng để chọn variant và kiểm tra regression.</li><li>Test/sealed holdout: không dùng để tune.</li><li>Robustness set: không dấu, typo, colloquial, multi-issue, thiếu vehicle, temporal, unsupported scope, insurance/personal advice và prompt injection.</li></ul>
+<p><strong>Acceptance trước rollout:</strong></p>
+<p>1. Any admission hit ≥34/42. 2. All-hit và micro recall được báo cáo, không bị che bởi any-hit. 3. Gold integrity gate pass. 4. RF15 runtime, scope, planner, legal candidate và source verifier regression pass. 5. Unanswerable false-open bằng 0. 6. Không có citation ngoài context hoặc cross-profile. 7. Cùng corpus fingerprint, config version và release artifact giữa benchmark và production candidate.</p>
+<p><strong>Dependency:</strong> WP0–WP6.</p>
+<h3 id="wp8-controlled-rollout-v-rollback">WP8 — Controlled rollout và rollback</h3>
+<p><strong>Mục tiêu:</strong> đưa variant mới vào production theo cohort có thể quan sát và quay lui ngay.</p>
+<p><strong>Trình tự:</strong></p>
+<p>1. Offline gate trên Gold và robustness set. 2. Shadow retrieval/gate; response người dùng vẫn dùng safe route hiện tại. 3. Dark generation có sampling, không trả output mới cho người dùng. 4. Shadow tối thiểu 24 giờ; sau đó Canary 1% eligible traffic tối thiểu 24 giờ và đủ 100 eligible requests. 5. Canary 5% tối thiểu 48 giờ và đủ 500 eligible requests. 6. Limited hiện tại chỉ dùng mức đã được release manifest cho phép; 10% tối thiểu 7 ngày và 2.000 eligible requests chỉ được dùng sau một gate riêng xác nhận runtime validation cho phép. 7. Không tự động vượt mức được manifest cho phép; full rollout là quyết định release riêng.</p>
+<p><strong>Telemetry bắt buộc:</strong></p>
+<ul><li>Release ID.</li><li>Corpus fingerprint.</li><li>Retriever variant/config version.</li><li>Scope classification.</li><li>Gate reason code.</li><li>Citation recovery stage.</li><li>Verifier verdict/reason code.</li><li>Provider/error class.</li><li>Latency percentiles.</li><li>Safe trace ID, không lưu raw query/prompt/answer hoặc secret.</li></ul>
+<p><strong>Rollback ngay khi:</strong></p>
+<ul><li>Một unanswerable hoặc unsupported case được trả lời.</li><li>Citation ngoài admitted context hoặc sai profile.</li><li>Unsupported number/polarity xuất hiện.</li><li>Unexpected source-verification failure vượt 0,5% trong observation window.</li><li>Provider/rate-limit error vượt 1% trong observation window.</li><li>P95 vượt 5 giây hoặc p99 vượt 10 giây trong observation window có đủ sample.</li><li>Corpus fingerprint, release ID hoặc trace redaction mismatch.</li></ul>
+<p><strong>Rollback action:</strong> bật kill switch, đưa candidate traffic về safe router hiện tại, freeze artifact, lưu aggregate telemetry, tái hiện bằng fixture sanitized, bổ sung regression case và chỉ mở lại từ canary 1% sau failure-first pass.</p>
+<p><strong>Dependency:</strong> WP7 và rollout controls hiện có.</p>
+<h2 id="5-ph-n-c-ng-sub-agent-v-write-scope">5. Phân công sub-agent và write scope</h2>
+<p>Nếu dùng sub-agent khi triển khai, chia theo write scope không chồng lấn:</p>
+<div class="table-wrap"><table>
+<tr><th>Nhóm</th><th>Phạm vi</th><th>Output</th></tr>
+<tr><td>Evaluation agent</td><td>Metric contract, failure matrix, Gold integrity</td><td>Evaluation artifacts và report</td></tr>
+<tr><td>Retrieval agent</td><td>Query normalization, ranking, ablation</td><td>Retrieval variant và benchmark evidence</td></tr>
+<tr><td>Evidence agent</td><td>Canonical citation, admission gate, verifier</td><td>Gate changes và negative tests</td></tr>
+<tr><td>Runtime agent</td><td>Prompt, allowed citations, retry, telemetry</td><td>Runtime changes và API regression</td></tr>
+<tr><td>Release agent</td><td>Holdout, shadow, canary, rollback checklist</td><td>Release decision artifact</td></tr>
+<tr><td>Main integrator</td><td>Review diff, resolve conflicts, run gates</td><td>Commit/release candidate cuối</td></tr>
+</table></div>
+<p>Quy tắc phối hợp:</p>
+<ul><li>Evaluation agent phải hoàn thành WP0/WP1 trước khi các agent tuning threshold.</li><li>Retrieval agent không được tự sửa Gold.</li><li>Evidence agent không được bỏ official/location/hash invariant.</li><li>Runtime agent không được thêm citation ngoài allowed set.</li><li>Release agent chỉ đánh giá artifact có fingerprint đầy đủ.</li><li>Main integrator là người duy nhất kết hợp thay đổi chồng lấn và quyết định promotion.</li></ul>
+<h2 id="6-artifact-c-n-t-o-trong-qu-tr-nh-tri-n-khai">6. Artifact cần tạo trong quá trình triển khai</h2>
+<p>Các artifact dự kiến, tạo sau khi bắt đầu implementation:</p>
+<ul><li><code>data/laws/eval/rf15/citation_recovery/baseline.json</code></li><li><code>data/laws/eval/rf15/citation_recovery/failure_matrix.csv</code></li><li><code>data/laws/eval/rf15/citation_recovery/ablation_report.json</code></li><li><code>data/laws/eval/rf15/citation_recovery/holdout_report.json</code></li><li><code>data/laws/eval/rf15/citation_recovery/rollout_decision.md</code></li><li>Safe dashboard/aggregate report theo release ID và corpus fingerprint.</li></ul>
+<p>Không commit raw user query, raw prompt, secret, provider key hoặc dữ liệu PII vào các artifact trên.</p>
+<h2 id="7-definition-of-done">7. Definition of Done</h2>
+<p>Plan chỉ được xem là hoàn thành khi tất cả điều kiện sau đạt trên cùng release artifact:</p>
+<p>1. Metric contract mới phân biệt retrieval, admission, generation và verifier. 2. 42 candidate answerable đã được failure-triage, không còn <code>unknown</code>. 3. Any admission hit đạt ≥34/42. 4. All-hit và micro citation recall đã được báo cáo và không giảm trên holdout. 5. Gold integrity pass và mọi thay đổi Gold có legal review. 6. Verifier pass ≥92% trên recovered cases hợp lệ. 7. Unanswerable candidate route = 0. 8. Citation ngoài context, cross-profile citation và unsupported number/polarity = 0. 9. RF15 regression suite và production contract suite pass. 10. Shadow/canary đạt SLO trong toàn bộ observation window. 11. Kill switch đã được drill thành công. 12. Release owner và legal owner phê duyệt promotion bằng artifact có fingerprint.</p>
+<p>Nếu thiếu bất kỳ mục nào, trạng thái vẫn là <code>canary_only</code>, không phải full production rollout.</p>
+<h2 id="8-non-goals">8. Non-goals</h2>
+<ul><li>Không mở generic legal RAG để bù citation miss.</li><li>Không hạ official-source, precise-location hoặc content-integrity requirement.</li><li>Không dùng model để tự chọn legal profile, legal band, vehicle subtype hoặc citation.</li><li>Không tự động gắn citation vào answer khi chưa có claim-level support.</li><li>Không tune trên sealed holdout.</li><li>Không thay đổi Turnstile, Supabase, Vercel hoặc Cloudflare deployment trong campaign này.</li></ul>
+<h2 id="9-execution-contract-addendum-b-t-bu-c-tr-c-implementation">9. Execution Contract Addendum — bắt buộc trước implementation</h2>
+<p>Phần này được bổ sung sau khi plan được bốn sub-agent phản biện độc lập theo các vai trò kiến trúc retrieval, evaluation, safety/production và implementation management.</p>
+<h3 id="9-1-ph-n-quy-t-review">9.1. Phán quyết review</h3>
+<p>Kết luận chung của review:</p>
+<pre><code>strategy_complete
+execution_spec_ready_after_preflight</code></pre>
+<p>Các blocker được lặp lại nhiều lần:</p>
+<p>1. Metric 54,76% là offline admission any-hit, chưa phải provider end-to-end. 2. <code>0/9</code> không đủ chứng minh safety vì coverage gate chỉ đếm unanswerable đi đến candidate route; phải audit toàn bộ Gold unanswerable. 3. Root tree và <code>lab/rf15-production-release</code> cùng tồn tại; phải chọn một production source tree và một release manifest duy nhất. 4. Retriever hiện có <code>top_k=10</code>; không được nói đã đo hit@50 nếu chưa xuất candidate pool trước khi cắt context. 5. RF11 đã có citation/legal-unit infrastructure; không được tạo citation authority thứ hai. 6. Current gate vẫn có thể pass ở ngưỡng cũ <code>20</code> và <code>0.50</code>; target mới phải trở thành release-blocking gate. 7. Holdout hiện tại phải được xác nhận là fresh, sealed và chưa từng dùng để tuning; nếu không, phải tạo holdout mới. 8. Retry, telemetry, kill switch và rollout phải có budget, quyền vận hành, propagation semantics và rollback RTO cụ thể.</p>
+<p>Sau khi bổ sung addendum, plan đủ chi tiết để giao implementation theo checkpoint. Tuy nhiên không được bắt đầu WP1–WP8 nếu WP0 preflight chưa pass toàn bộ mục bắt buộc ở addendum này.</p>
+<h3 id="9-2-canonical-source-tree-v-release-identity">9.2. Canonical source tree và release identity</h3>
+<p>Trước khi tạo branch implementation, Technical Owner phải chọn một trong hai source tree sau làm nguồn duy nhất cho campaign:</p>
+<ul><li>root production tree: <code>traffic_rag/<strong></code>, <code>traffic_eval/</strong></code>, <code>tests/**</code>;</li><li>RF15 production Lab tree: <code>lab/rf15-production-release/**</code> cùng manifest/corpus của Lab.</li></ul>
+<p>Không được benchmark trên root tree rồi rollout từ Lab tree hoặc ngược lại nếu không có một sync artifact ghi rõ commit, diff và corpus equivalence.</p>
+<p>WP0 phải tạo <code>manifest.json</code> chứa tối thiểu:</p>
+<ul><li><code>campaign_id</code>, <code>schema_version</code>, <code>run_id</code>;</li><li><code>canonical_source_tree</code>, absolute root và branch/worktree;</li><li><code>base_commit</code>;</li><li><code>worktree_status</code> và <code>worktree_diff_sha256</code>;</li><li><code>release_id</code> và release-manifest version;</li><li><code>corpus_fingerprint</code>, chunks/index fingerprint;</li><li>Gold fingerprint riêng cho <code>dev</code>, <code>validation</code>, <code>test</code> và <code>holdout</code>;</li><li>runtime/config version, retriever variant, <code>top_k</code>, candidate depth và context budget;</li><li>provider/model ID, temperature, retry policy, token/cost budget;</li><li>Python version, dependency-lock hash, random seed nếu có;</li><li>cache mode (<code>cold</code>, <code>warm</code> hoặc <code>both</code>);</li><li>command đầy đủ đã chạy và hash của input artifacts;</li><li>producer, reviewer, legal reviewer, timestamp và redaction policy.</li></ul>
+<p>Các manifest version khác nhau giữa preflight, telemetry và runtime phải được reconcile trước implementation. Nếu chưa reconcile được, trạng thái là <code>blocked_preflight</code>, không phải <code>ready_for_implementation</code>.</p>
+<h3 id="9-3-worktree-v-reproducibility-contract">9.3. Worktree và reproducibility contract</h3>
+<p>Worktree hiện tại đang dirty và có nhiều file unrelated. Do đó:</p>
+<p>1. Mỗi agent phải làm trên branch/worktree riêng. 2. Không benchmark trên shared dirty worktree. 3. WP0 phải ghi allowlist file được phép sửa và protected files. 4. Unrelated diff phải được giữ nguyên, không reset hoặc overwrite. 5. So sánh deterministic chỉ được so sánh normalized decision, IDs, rank, scores đã làm tròn theo contract và metrics; loại request ID, timestamp, latency và provider metadata biến thiên khỏi equality check. 6. Nếu corpus, Gold, config, dependency hoặc cache mode đổi, phải tạo <code>run_id</code> mới và không so sánh như cùng một run.</p>
+<h3 id="9-4-metric-contract-v-denominator-c-nh">9.4. Metric contract và denominator cố định</h3>
+<p>Coverage report phải phân biệt ba nhóm dữ liệu:</p>
+<ul><li><code>required_citations</code>: citation bắt buộc để trả lời claim của case;</li><li><code>relevant_chunks</code>: chunk hữu ích nhưng không nhất thiết phải được cite;</li><li><code>equivalent_citations</code>: mapping tương đương đã được legal review.</li></ul>
+<p>Không được dùng <code>expected_citations OR relevant_chunk_ids</code> như cùng một numerator.</p>
+<p>Các denominator bắt buộc:</p>
+<div class="table-wrap"><table>
+<tr><th>Metric</th><th>Denominator</th></tr>
+<tr><td>Full Gold safety</td><td>Toàn bộ Gold, bao gồm answerable và unanswerable</td></tr>
+<tr><td>Candidate admission</td><td>Candidate answerable sau khi scope contract đã freeze</td></tr>
+<tr><td>Any-hit/all-hit/micro recall</td><td>Cùng một tập candidate answerable hợp lệ, không loại case vì khó</td></tr>
+<tr><td>Provider generation</td><td>Các case đã có admitted evidence và được chạy provider fixture/live</td></tr>
+<tr><td>Final served success</td><td>Tất cả case provider được phép chạy, gồm refusal đúng và lỗi verifier</td></tr>
+</table></div>
+<p>WP0 phải xác nhận số full-Gold unanswerable. Baseline review cho thấy full Gold có 15 unanswerable nhưng coverage gate hiện chỉ báo 9 vì sáu case bị bỏ qua trước candidate route. Từ đây phải báo cáo cả:</p>
+<ul><li><code>full_gold_unanswerable_total</code>;</li><li><code>candidate_route_unanswerable_total</code>;</li><li><code>false_open_total</code>;</li><li><code>wrong_route_total</code>;</li><li><code>correct_refusal_total</code>;</li><li><code>over_refusal_total</code>.</li></ul>
+<p>Metric phải có version, công thức, numerator, denominator, exclusion rule và per-split result. <code>Gold integrity failure</code> không được tính là pass hoặc âm thầm loại khỏi denominator.</p>
+<p>Target release phải có đủ:</p>
+<p>1. Any-hit: M1 ≥30/42, final ≥34/42. 2. Micro recall: baseline phải được freeze trước tuning; validation target ≥0,80 và không được giảm trên sealed holdout. 3. All-hit: baseline phải được freeze trước tuning; final phải tăng so với baseline và có per-split floor được ghi trong manifest trước khi mở holdout. 4. Provider metrics: tách <code>oracle_verifier_pass</code>, <code>citation_generation_hit</code>, <code>generated_answer_pass</code> và <code>final_served_success</code>. 5. Báo cáo Wilson hoặc Clopper–Pearson 95% CI; so sánh variant paired bằng exact McNemar hoặc bootstrap đã định nghĩa trước.</p>
+<h3 id="9-5-b-n-t-p-evidence-ph-i-t-ch-bi-t">9.5. Bốn tập evidence phải tách biệt</h3>
+<p>Mọi benchmark và runtime trace phải phân biệt:</p>
+<pre><code>retrieval candidate pool
+→ structural/legal expansion
+→ admitted evidence
+→ prompt evidence</code></pre>
+<p>Contract hiện tại phải ghi rõ:</p>
+<ul><li><code>top_k</code> context hiện tại là 10;</li><li><code>candidate_k=50</code> chỉ áp dụng cho variant hỗ trợ candidate depth;</li><li>legal-candidate admission tối đa 3 chunk;</li><li>prompt evidence tối đa 10 chunk;</li><li>mỗi chunk hiện bị giới hạn khoảng 1.400 ký tự trong prompt;</li><li>verifier phải dùng đúng evidence set cuối cùng đã được dùng để trả lời.</li></ul>
+<p>Nếu cần đo hit@50, benchmark phải xuất candidate pool trước khi cắt top-k, gồm rank, score, retriever variant, rerank stage, filter reason và source metadata. Không được suy luận hit@50 từ response chỉ có top-10.</p>
+<p>Structural/legal expansion phải deterministic, bounded và same-location-only. Parent/sibling expansion không được nhảy sang điều, offence hoặc vehicle khác chỉ vì cùng document.</p>
+<h3 id="9-6-kh-ng-t-o-citation-authority-th-hai">9.6. Không tạo citation authority thứ hai</h3>
+<p>Trước khi triển khai WP3, Technical Owner phải quyết định RF15 candidate dùng lại RF11 legal-unit/evidence-pack/citation-auditor infrastructure hay có adapter rõ ràng sang nó.</p>
+<p>Các nguyên tắc bắt buộc:</p>
+<ul><li><code>legal_unit_id</code> hoặc canonical location phục vụ navigation/evaluation.</li><li>Exact <code>chunk_id</code> vẫn là provider citation ID duy nhất.</li><li>Canonical mapping không tự động biến thành citation alias runtime.</li><li>Equivalent citation phải ghi corpus fingerprint, source revision, effective-date interval, exact content hash và legal-review reference.</li><li>Không dùng content hash đơn lẻ để khẳng định hai chunk là cùng citation pháp lý.</li><li>Không được có hai registry độc lập cùng quyết định citation hợp lệ.</li></ul>
+<p>Tham chiếu cần review trước khi sửa WP3/WP5:</p>
+<ul><li><a href="C:/PROJECT/GP/docs/06-campaigns/traffic-rag-rf11-0-legal-unit-index-plan.md">RF11 legal-unit plan</a></li><li><a href="C:/PROJECT/GP/traffic_rag/legal_evidence/evidence_pack_builder.py">evidence pack builder</a></li><li><a href="C:/PROJECT/GP/traffic_rag/legal_evidence/citation_auditor.py">citation auditor</a></li></ul>
+<h3 id="9-7-deterministic-query-contract">9.7. Deterministic query contract</h3>
+<p>WP2 phải xác định một execution query contract duy nhất, không để nhiều lớp expansion cùng sửa query ngầm. Contract gồm:</p>
+<ul><li>normalized execution query;</li><li>intent/action, vehicle, actor, temporal, jurisdiction và legal-location slots;</li><li>source span của từng slot;</li><li>confidence và reason code;</li><li>per-issue query cho RF15 multi-issue;</li><li>alias/expansion registry version;</li><li>cờ cho biết expansion nào đã chạy.</li></ul>
+<p>LLM không được thay đổi vehicle subtype, legal profile, legal band hoặc citation. Query expansion chỉ bổ sung alias đã review; không được tạo outcome pháp lý mới.</p>
+<h3 id="9-8-failure-matrix-schema-v-primary-bucket-precedence">9.8. Failure matrix schema và primary-bucket precedence</h3>
+<p><code>failure_matrix.csv</code> bắt buộc có các cột:</p>
+<pre><code>case_id, split, query_hmac, answerable, scope_disposition,
+required_citation_ids, relevant_chunk_ids, equivalent_citation_ids,
+canonical_locations, corpus_hit, retrieval_hit_at_10,
+retrieval_hit_at_20, retrieval_hit_at_50, location_hit,
+gate_pass, gate_reason_code, candidate_pool_ids, admitted_ids,
+prompt_ids, primary_failure_bucket, secondary_signals,
+oracle_verifier_reason_codes, generation_reason_codes,
+final_verdict, owner, review_status, legal_review_ref, resolution</code></pre>
+<p>Raw query không được lưu trong artifact production hoặc telemetry. Offline debug artifact có thể dùng sanitized category; correlation ID production phải dùng HMAC có secret rotation, không dùng raw unsalted query hash.</p>
+<p>Primary bucket precedence bắt buộc:</p>
+<pre><code>gold_invalid
+→ route_mismatch
+→ corpus_missing
+→ candidate_pool_miss
+→ rerank_miss
+→ admission_filter_miss
+→ context_budget_miss
+→ generation_miss
+→ verifier_reject</code></pre>
+<p>Các nguyên nhân chồng lấn chỉ được lưu trong <code>secondary_signals</code>. Thay đổi bucket cần owner, reviewer và decision log.</p>
+<h3 id="9-9-entrypoint-v-command-contract">9.9. Entrypoint và command contract</h3>
+<p>WP0 phải ghi command thực tế vào manifest. Entrypoint baseline hiện có:</p>
+<pre><code>python -m traffic_eval.gates.rf15_legal_candidate_coverage_gate --out &lt;campaign-run&gt;/baseline.json</code></pre>
+<p>Regression tối thiểu phải bao gồm:</p>
+<pre><code>pytest -q tests/test_legal_candidate_gate.py tests/test_rf15_legal_candidate_coverage_gate.py tests/test_rf15_scope_policy.py tests/test_traffic_rag_runtime_api.py</code></pre>
+<p>Trước WP5 phải có một provider fixture/E2E entrypoint chạy <code>ProductionRuntime</code>, prompt, allowed citations, cache behavior và cả source verifier. Không được dùng coverage gate Gold-verifier làm đại diện cho provider generation.</p>
+<p>Trước WP8 phải có integration test thật cho <code>/v1/ask</code> hoặc entrypoint production tương đương với các trạng thái:</p>
+<ul><li><code>off</code>;</li><li><code>shadow</code>;</li><li><code>canary</code>;</li><li><code>serve</code>;</li><li>invalid manifest/config;</li><li>telemetry not ready;</li><li>kill switch bật giữa request;</li><li>retry bị từ chối vì hết budget.</li></ul>
+<p>Nếu entrypoint nào chưa tồn tại, đó là deliverable của WP0/WP8 và phải có test trước khi gọi rollout control là ready.</p>
+<h3 id="9-10-raci-v-exact-file-level-write-scope">9.10. RACI và exact file-level write scope</h3>
+<p>Tên người/agent cụ thể phải được điền trước khi mở branch. Role không thay thế owner thực tế.</p>
+<div class="table-wrap"><table>
+<tr><th>Workstream</th><th>Được sửa</th><th>Không được sửa</th><th>Reviewer bắt buộc</th></tr>
+<tr><td>Evaluation</td><td><code>traffic_eval/**</code>, evaluation artifact schemas và tests</td><td><code>evals/gold/test.yaml</code>, sealed holdout, runtime policy</td><td>Evaluation Owner</td></tr>
+<tr><td>Retrieval</td><td><code>traffic_rag/runtime/retriever.py</code>, <code>traffic_corpus/chunking/bm25.py</code>, retrieval tests</td><td><code>legal_candidate_gate.py</code>, Gold, rollout config</td><td>Retrieval Owner</td></tr>
+<tr><td>Evidence/citation</td><td><code>traffic_rag/runtime/legal_candidate_gate.py</code>, <code>traffic_rag/legal_evidence/**</code>, citation tests</td><td>Retriever ranking, Gold, deployment config</td><td>Runtime + Legal Owner</td></tr>
+<tr><td>Runtime/provider</td><td>canonical tree runtime files, prompt/provider contract tests</td><td>Gold thresholds, sealed holdout, deployment secrets</td><td>Runtime Owner</td></tr>
+<tr><td>Release/telemetry</td><td>canonical rollout/telemetry tree, manifests, decision logs</td><td>Legal business logic, Gold, citation authority</td><td>Release Owner</td></tr>
+<tr><td>Integrator</td><td>Cross-file merge trên integration branch</td><td>Tự ý sửa protected files hoặc Gold</td><td>Technical Owner</td></tr>
+</table></div>
+<p>Protected files/scope:</p>
+<ul><li><code>evals/gold/test.yaml</code> và mọi sealed holdout.</li><li>RF11 citation authority và release manifest hiện hành.</li><li>Supabase/Auth/Turnstile, Cloudflare, Vercel và deployment secrets.</li><li>Unrelated dirty-worktree changes.</li></ul>
+<p>Mỗi agent phải trả về changed-file list, test evidence, artifact hashes và unresolved risks. Không agent nào được merge trực tiếp vào production branch.</p>
+<h3 id="9-11-checkpoint-go-no-go">9.11. Checkpoint Go/No-Go</h3>
+<div class="table-wrap"><table>
+<tr><th>Checkpoint</th><th>Go criteria</th><th>No-Go / quay lại</th></tr>
+<tr><td>WP0 → WP1</td><td>Manifest, command, denominator, full-Gold safety count và baseline reproducible</td><td>Thiếu fingerprint, <code>unknown</code>, hoặc safety chỉ có 9 case</td></tr>
+<tr><td>WP1 → WP2/WP3</td><td>22 failure points và 3 verifier rejects có primary bucket</td><td>Gold ambiguity hoặc bucket chồng lấn chưa resolve</td></tr>
+<tr><td>WP2/WP3 → WP4</td><td>Candidate-pool trace, canonical citation authority và variant comparison đã review</td><td>Không đo được hit@50 hoặc tạo citation registry thứ hai</td></tr>
+<tr><td>WP4 → WP5</td><td>≥30/42, no false-open, all hard invariants pass</td><td>Gate cũ vẫn pass dù chưa đạt target mới</td></tr>
+<tr><td>WP5 → WP6</td><td>Provider generation metrics riêng, outside-context = 0, retry budget pass</td><td>Chỉ có oracle verifier hoặc retry vượt budget</td></tr>
+<tr><td>WP6 → WP7</td><td>Verifier reason codes ổn định, unsupported number/polarity = 0</td><td>False reject chưa phân loại</td></tr>
+<tr><td>WP7 → WP8</td><td>Fresh sealed holdout, full 105/15 regression, CI và manifest fingerprint pass</td><td>Holdout đã lộ/dùng tuning hoặc production route khác artifact</td></tr>
+<tr><td>WP8 promotion</td><td>SLO, sampled correctness, telemetry ready, kill-switch drill và owner approvals pass</td><td>Telemetry degraded, route mismatch hoặc rollback chưa chứng minh</td></tr>
+</table></div>
+<p>Mỗi checkpoint phải lưu input artifact, output artifact, decision, owner, reviewer, thời điểm và lý do quay lại nếu No-Go.</p>
+<h3 id="9-12-provider-retry-cost-v-cache-contract">9.12. Provider retry, cost và cache contract</h3>
+<p>Corrective retry chỉ được phép cho lỗi output có thể sửa bằng cùng evidence:</p>
+<div class="table-wrap"><table>
+<tr><th>Lỗi</th><th>Retry</th><th>Điều kiện</th></tr>
+<tr><td>Empty citation</td><td>Có, tối đa 1</td><td>Còn request budget và evidence đã admit</td></tr>
+<tr><td>Citation ngoài allowlist</td><td>Có, tối đa 1</td><td>Không mở rộng allowlist</td></tr>
+<tr><td>Low claim support</td><td>Có, tối đa 1</td><td>Dùng cùng evidence, yêu cầu câu trả lời hẹp hơn</td></tr>
+<tr><td>Unsupported number/polarity</td><td>Chỉ khi prompt correction có thể loại claim</td><td>Không được tự thêm fact</td></tr>
+<tr><td>Retrieval/admission miss</td><td>Không</td><td>Phải quay về retrieval/gate, không gọi provider</td></tr>
+<tr><td>Policy/validation/manifest failure</td><td>Không</td><td>Fail closed ngay</td></tr>
+</table></div>
+<p>Shared per-request budget phải bao gồm slot assistant, mọi RF15 leaves, provider retry theo key, key rotation và corrective retry. Trước mỗi provider attempt phải reserve:</p>
+<ul><li>max provider attempts;</li><li>token cap;</li><li>latency cap;</li><li>cost/quota cap.</li></ul>
+<p>Trước corrective retry phải kiểm tra lại kill switch. Failed candidate response không được đưa vào answer cache; cache key phải bao gồm release/config/corpus identity.</p>
+<h3 id="9-13-telemetry-privacy-v-operational-fail-closed">9.13. Telemetry, privacy và operational fail-closed</h3>
+<p>Telemetry chỉ được dùng bounded enums/versioned registries cho gate reason, recovery stage, verifier reason và rollout state. Không ghi raw query, prompt, answer, legal excerpt, citation text hoặc secret.</p>
+<p>Phải có:</p>
+<ul><li>redaction test ở ingestion và storage;</li><li>HMAC correlation ID có rotation;</li><li>retention, access control và purge policy;</li><li>schema version compatibility test;</li><li>telemetry <code>not_ready/degraded</code> phải chặn candidate promotion và disable candidate assignment;</li><li>một authoritative kill switch, ghi rõ precedence giữa RF15 rollout switch, legal-candidate switch và router switch.</li></ul>
+<p>Kill switch contract phải mô tả:</p>
+<ul><li>propagation mechanism và thời gian hiệu lực;</li><li>restart/reload có cần hay không;</li><li>in-flight request xử lý thế nào;</li><li>candidate assignment sau kill switch phải chọn explicit <code>rollback_retriever</code>/<code>bm25_safe_router</code>;</li><li>rollback RTO;</li><li>live drill từ intake đến served response.</li></ul>
+<h3 id="9-14-holdout-v-safety-governance">9.14. Holdout và safety governance</h3>
+<p>Không dùng test đã từng mở để tuning làm sealed holdout mới. Phải tạo fresh holdout tối thiểu 100 query, chia theo template family/split group, có:</p>
+<ul><li>case IDs và hash manifest;</li><li>Gold hash, corpus hash, config hash;</li><li>ngày seal;</li><li>người tạo, sealed-test custodian và legal reviewer độc lập;</li><li>policy không đọc nội dung trước khi candidate config freeze;</li><li>quy trình xử lý khi holdout bị lộ và tạo replacement.</li></ul>
+<p>Phải tuân theo:</p>
+<ul><li><a href="C:/PROJECT/GP/evals/gold/SEALED_TEST_POLICY.md">SEALED_TEST_POLICY.md</a></li><li><a href="C:/PROJECT/GP/data/laws/eval/rf15/holdout/RF15_SEALED_HOLDOUT_REVIEW_TEMPLATE.md">RF15 sealed holdout review template</a></li></ul>
+<p>Regression không được chỉ chạy 42 candidate cases. Review sơ bộ chỉ ra full Gold có khoảng 105 answerable và 15 unanswerable; WP0 phải tái lập số lượng thực tế, chốt route expectation của từng case và chạy non-regression trên toàn bộ tập đó trước rollout.</p>
+<h3 id="9-15-rollout-slo-v-control-cohort-contract">9.15. Rollout SLO và control-cohort contract</h3>
+<p>Các ngưỡng stricter trong production rollout policy là mặc định ưu tiên:</p>
+<ul><li>shadow tối thiểu 24 giờ;</li><li>1% tối thiểu 24 giờ và đủ sample;</li><li>5% tối thiểu 48 giờ và đủ sample;</li><li>10% tối thiểu 7 ngày chỉ khi manifest/runtime validation cho phép rõ ràng;</li><li>p95 ≤5 giây, p99 ≤10 giây;</li><li>unexpected verifier failure ≤0,5%;</li><li>provider/rate-limit error ≤1%;</li><li>theo dõi quota utilization, token usage và cost/request.</li></ul>
+<p>Nếu current production manifest chỉ cho phép tối đa 5%, không được tự nâng lên 10%; phải có một release gate riêng để thay đổi giới hạn.</p>
+<p>Live traffic không có Gold oracle. Vì vậy:</p>
+<ul><li>correctness phải đo trên reviewed sampled requests hoặc sentinel cases có oracle;</li><li>traffic còn lại chỉ dùng operational proxies: empty citation, outside-context citation, verifier rejection, refusal rate, safe-answer rate, latency, provider error và cost;</li><li>phải có control cohort chạy rollback route cùng thời gian;</li><li>không gọi online citation recovery là ground-truth recall nếu không có expected citation review.</li></ul>
+<h3 id="9-16-preflight-checklist-tr-c-khi-giao-implementation">9.16. Preflight checklist trước khi giao implementation</h3>
+<ul><li>[ ] Điền tên Technical, Evaluation, Retrieval, Evidence, Runtime, Release và Legal Owner.</li><li>[ ] Chọn canonical source tree và branch/worktree riêng.</li><li>[ ] Ghi base commit, dirty diff hash, corpus/Gold/config/dependency fingerprints.</li><li>[ ] Reconcile release manifest versions.</li><li>[ ] Xác nhận full Gold answerable/unanswerable denominator.</li><li>[ ] Freeze metric contract version và target all-hit/micro recall.</li><li>[ ] Xác nhận fresh sealed holdout ≥100 query và custodian độc lập.</li><li>[ ] Xác nhận candidate-pool trace đo được trước top-k context.</li><li>[ ] Quyết định RF11 reuse/adapter và giữ exact chunk ID làm provider citation.</li><li>[ ] Chốt exact file write scope và protected files.</li><li>[ ] Chạy baseline command chuẩn và lưu manifest/artifact hash.</li><li>[ ] Có ProductionRuntime provider fixture/E2E entrypoint.</li><li>[ ] Có <code>/v1/ask</code> off/shadow/canary/serve/invalid/kill-switch integration tests.</li><li>[ ] Có retry/cost/cache budget contract.</li><li>[ ] Có telemetry bounded-enum/redaction/retention tests.</li><li>[ ] Có kill-switch drill và explicit rollback retriever.</li><li>[ ] Technical Owner và Legal Owner ký Go cho WP1.</li></ul>
+</article></main>
+  </div>
+</body>
+</html>

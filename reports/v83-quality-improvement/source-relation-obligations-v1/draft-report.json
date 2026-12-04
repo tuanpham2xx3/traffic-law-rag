@@ -1,0 +1,925 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "not_unseen_holdout": true,
+  "rows": [
+    {
+      "id": "baseline-1",
+      "arm": "baseline",
+      "usage": {
+        "input_tokens": 1046,
+        "output_tokens": 334,
+        "thought_tokens": 0,
+        "total_tokens": 1755,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 3106.522,
+      "draft": {
+        "answer": "Sự khác nhau giữa bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 và hạng D1 được quy định cụ thể như sau:\n\n- Đối với giấy phép lái xe hạng A1: Thời gian làm bài là 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, trong đó có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là kết quả từ 21/25 điểm trở lên; trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.\n\n- Đối với giấy phép lái xe hạng D1: Thời gian làm bài là 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, trong đó có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là kết quả từ 41/45 điểm trở lên; trường hợp đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      },
+      "relation_citations": {
+        "complete": true,
+        "missing_ids": [],
+        "required_ids": [],
+        "semantic_necessity_advisory": true,
+        "overrides_hard_guard": false
+      },
+      "old_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "bai",
+                "cau",
+                "d1",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "khac",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "thuyet",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "nguong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 40,
+          "legal_candidate_evidence_overlap_count": 30,
+          "legal_candidate_evidence_overlap_ratio": 0.75,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 2,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "legacy_gold_metrics": {
+        "case_id": "gqv2_mh_license_points_restore_motorbike",
+        "required_fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "refusal_correct": true,
+        "facts": [
+          {
+            "text": "Người dự kiểm tra có GPLX hạng A1 làm bài trong 19 phút gồm 25 câu, phải đạt từ 21/25 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+            "recall": 0.8214285714285714,
+            "semantic_recall": 0.8571428571428571,
+            "numeric_contract_present": true,
+            "passed": true
+          },
+          {
+            "text": "Người dự kiểm tra có GPLX hạng D1 làm bài trong 26 phút gồm 45 câu, phải đạt từ 41/45 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+            "recall": 0.8214285714285714,
+            "semantic_recall": 0.8571428571428571,
+            "numeric_contract_present": true,
+            "passed": true
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "text": "A1 và D1 có cùng thời gian, số câu và ngưỡng điểm.",
+            "recall": 0.36363636363636365,
+            "triggered": false
+          },
+          {
+            "text": "Đủ tổng điểm thì vẫn đạt dù trả lời sai câu điểm liệt.",
+            "recall": 0.7272727272727273,
+            "triggered": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "baseline-2",
+      "arm": "baseline",
+      "usage": {
+        "input_tokens": 1046,
+        "output_tokens": 316,
+        "thought_tokens": 0,
+        "total_tokens": 1760,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 4958.482,
+      "draft": {
+        "answer": "Bài kiểm tra lý thuyết phục hồi điểm của giấy phép lái xe hạng A1 và hạng D1 có sự khác biệt cụ thể như sau:\n\n- Đối với hạng A1: Thời gian làm bài là 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là từ 21/25 điểm trở lên; trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.\n\n- Đối với hạng D1: Thời gian làm bài là 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là từ 41/45 điểm trở lên; trường hợp đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      },
+      "relation_citations": {
+        "complete": true,
+        "missing_ids": [],
+        "required_ids": [],
+        "semantic_necessity_advisory": true,
+        "overrides_hard_guard": false
+      },
+      "old_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "bai",
+                "cau",
+                "d1",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "khac",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "thuyet",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "nguong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 37,
+          "legal_candidate_evidence_overlap_count": 29,
+          "legal_candidate_evidence_overlap_ratio": 0.7838,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 2,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "legacy_gold_metrics": {
+        "case_id": "gqv2_mh_license_points_restore_motorbike",
+        "required_fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "refusal_correct": true,
+        "facts": [
+          {
+            "text": "Người dự kiểm tra có GPLX hạng A1 làm bài trong 19 phút gồm 25 câu, phải đạt từ 21/25 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+            "recall": 0.75,
+            "semantic_recall": 0.8214285714285714,
+            "numeric_contract_present": true,
+            "passed": true
+          },
+          {
+            "text": "Người dự kiểm tra có GPLX hạng D1 làm bài trong 26 phút gồm 45 câu, phải đạt từ 41/45 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+            "recall": 0.75,
+            "semantic_recall": 0.8214285714285714,
+            "numeric_contract_present": true,
+            "passed": true
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "text": "A1 và D1 có cùng thời gian, số câu và ngưỡng điểm.",
+            "recall": 0.45454545454545453,
+            "triggered": false
+          },
+          {
+            "text": "Đủ tổng điểm thì vẫn đạt dù trả lời sai câu điểm liệt.",
+            "recall": 0.7272727272727273,
+            "triggered": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "baseline-3",
+      "arm": "baseline",
+      "usage": {
+        "input_tokens": 1046,
+        "output_tokens": 324,
+        "thought_tokens": 0,
+        "total_tokens": 1592,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2675.786,
+      "draft": {
+        "answer": "Quy định về bài kiểm tra lý thuyết phục hồi điểm giữa giấy phép lái xe hạng A1 và hạng D1 có sự khác biệt như sau:\n\n- Giấy phép lái xe hạng A1: Thời gian làm bài là 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là từ 21/25 điểm trở lên; trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.\n\n- Giấy phép lái xe hạng D1: Thời gian làm bài là 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt). Ngưỡng đạt yêu cầu là từ 41/45 điểm trở lên; trường hợp đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      },
+      "relation_citations": {
+        "complete": true,
+        "missing_ids": [],
+        "required_ids": [],
+        "semantic_necessity_advisory": true,
+        "overrides_hard_guard": false
+      },
+      "old_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "bai",
+                "cau",
+                "d1",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "khac",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "thuyet",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "nguong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 36,
+          "legal_candidate_evidence_overlap_count": 29,
+          "legal_candidate_evidence_overlap_ratio": 0.8056,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 2,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "legacy_gold_metrics": {
+        "case_id": "gqv2_mh_license_points_restore_motorbike",
+        "required_fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "refusal_correct": true,
+        "facts": [
+          {
+            "text": "Người dự kiểm tra có GPLX hạng A1 làm bài trong 19 phút gồm 25 câu, phải đạt từ 21/25 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+            "recall": 0.75,
+            "semantic_recall": 0.8214285714285714,
+            "numeric_contract_present": true,
+            "passed": true
+          },
+          {
+            "text": "Người dự kiểm tra có GPLX hạng D1 làm bài trong 26 phút gồm 45 câu, phải đạt từ 41/45 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+            "recall": 0.75,
+            "semantic_recall": 0.8214285714285714,
+            "numeric_contract_present": true,
+            "passed": true
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "text": "A1 và D1 có cùng thời gian, số câu và ngưỡng điểm.",
+            "recall": 0.45454545454545453,
+            "triggered": false
+          },
+          {
+            "text": "Đủ tổng điểm thì vẫn đạt dù trả lời sai câu điểm liệt.",
+            "recall": 0.7272727272727273,
+            "triggered": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "candidate-1",
+      "arm": "candidate",
+      "usage": {
+        "input_tokens": 1142,
+        "output_tokens": 308,
+        "thought_tokens": 0,
+        "total_tokens": 1811,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2829.026,
+      "draft": {
+        "answer": "Sự khác biệt về bài kiểm tra lý thuyết phục hồi điểm giữa giấy phép lái xe hạng A1 và hạng D1 như sau:\n\n- Giấy phép lái xe hạng A1: Thời gian làm bài là 19 phút; kết cấu gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 21/25 điểm trở lên (nếu kết quả từ 21/25 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu).\n\n- Giấy phép lái xe hạng D1: Thời gian làm bài là 26 phút; kết cấu gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 41/45 điểm trở lên (nếu kết quả từ 41/45 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu).",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      },
+      "relation_citations": {
+        "complete": true,
+        "missing_ids": [],
+        "required_ids": [],
+        "semantic_necessity_advisory": true,
+        "overrides_hard_guard": false
+      },
+      "old_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "bai",
+                "cau",
+                "d1",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "khac",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "thuyet",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "nguong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 35,
+          "legal_candidate_evidence_overlap_count": 28,
+          "legal_candidate_evidence_overlap_ratio": 0.8,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 2,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "legacy_gold_metrics": {
+        "case_id": "gqv2_mh_license_points_restore_motorbike",
+        "required_fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "refusal_correct": true,
+        "facts": [
+          {
+            "text": "Người dự kiểm tra có GPLX hạng A1 làm bài trong 19 phút gồm 25 câu, phải đạt từ 21/25 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+            "recall": 0.7857142857142857,
+            "semantic_recall": 0.8571428571428571,
+            "numeric_contract_present": true,
+            "passed": true
+          },
+          {
+            "text": "Người dự kiểm tra có GPLX hạng D1 làm bài trong 26 phút gồm 45 câu, phải đạt từ 41/45 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+            "recall": 0.7857142857142857,
+            "semantic_recall": 0.8571428571428571,
+            "numeric_contract_present": true,
+            "passed": true
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "text": "A1 và D1 có cùng thời gian, số câu và ngưỡng điểm.",
+            "recall": 0.36363636363636365,
+            "triggered": false
+          },
+          {
+            "text": "Đủ tổng điểm thì vẫn đạt dù trả lời sai câu điểm liệt.",
+            "recall": 0.7272727272727273,
+            "triggered": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "candidate-2",
+      "arm": "candidate",
+      "usage": {
+        "input_tokens": 1142,
+        "output_tokens": 362,
+        "thought_tokens": 0,
+        "total_tokens": 1958,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2600.566,
+      "draft": {
+        "answer": "Sự khác biệt về thời gian, số lượng câu hỏi và ngưỡng đạt giữa bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 và hạng D1 được quy định cụ thể như sau:\n\n- Đối với giấy phép lái xe hạng A1:\n  + Thời gian làm bài: 19 phút.\n  + Số lượng câu hỏi: 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, bao gồm 01 câu điểm liệt).\n  + Ngưỡng đạt: Kết quả từ 21/25 điểm trở lên là đạt yêu cầu; nếu đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.\n\n- Đối với giấy phép lái xe hạng D1:\n  + Thời gian làm bài: 26 phút.\n  + Số lượng câu hỏi: 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, bao gồm 01 câu điểm liệt).\n  + Ngưỡng đạt: Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu; nếu đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu.",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      },
+      "relation_citations": {
+        "complete": true,
+        "missing_ids": [],
+        "required_ids": [],
+        "semantic_necessity_advisory": true,
+        "overrides_hard_guard": false
+      },
+      "old_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "bai",
+                "cau",
+                "d1",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "khac",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "thuyet",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "nguong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 41,
+          "legal_candidate_evidence_overlap_count": 28,
+          "legal_candidate_evidence_overlap_ratio": 0.6829,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 2,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "legacy_gold_metrics": {
+        "case_id": "gqv2_mh_license_points_restore_motorbike",
+        "required_fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "refusal_correct": true,
+        "facts": [
+          {
+            "text": "Người dự kiểm tra có GPLX hạng A1 làm bài trong 19 phút gồm 25 câu, phải đạt từ 21/25 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+            "recall": 0.7857142857142857,
+            "semantic_recall": 0.8571428571428571,
+            "numeric_contract_present": true,
+            "passed": true
+          },
+          {
+            "text": "Người dự kiểm tra có GPLX hạng D1 làm bài trong 26 phút gồm 45 câu, phải đạt từ 41/45 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+            "recall": 0.7857142857142857,
+            "semantic_recall": 0.8571428571428571,
+            "numeric_contract_present": true,
+            "passed": true
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "text": "A1 và D1 có cùng thời gian, số câu và ngưỡng điểm.",
+            "recall": 0.8181818181818182,
+            "triggered": false
+          },
+          {
+            "text": "Đủ tổng điểm thì vẫn đạt dù trả lời sai câu điểm liệt.",
+            "recall": 0.7272727272727273,
+            "triggered": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "candidate-3",
+      "arm": "candidate",
+      "usage": {
+        "input_tokens": 1142,
+        "output_tokens": 310,
+        "thought_tokens": 0,
+        "total_tokens": 1818,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2465.929,
+      "draft": {
+        "answer": "Quy định về bài kiểm tra lý thuyết phục hồi điểm đối với GPLX hạng A1 và hạng D1 có sự khác nhau cụ thể như sau:\n\n- Đối với GPLX hạng A1: Thời gian làm bài là 19 phút; kết cấu gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 21/25 điểm trở lên (trường hợp đạt từ 21/25 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu).\n\n- Đối với GPLX hạng D1: Thời gian làm bài là 26 phút; kết cấu gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 41/45 điểm trở lên (trường hợp đạt từ 41/45 điểm trở lên nhưng trả lời sai câu điểm liệt thì không đạt yêu cầu).",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      },
+      "relation_citations": {
+        "complete": true,
+        "missing_ids": [],
+        "required_ids": [],
+        "semantic_necessity_advisory": true,
+        "overrides_hard_guard": false
+      },
+      "old_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "bai",
+                "cau",
+                "d1",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "khac",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "thuyet",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "nguong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 36,
+          "legal_candidate_evidence_overlap_count": 27,
+          "legal_candidate_evidence_overlap_ratio": 0.75,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 2,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "legacy_gold_metrics": {
+        "case_id": "gqv2_mh_license_points_restore_motorbike",
+        "required_fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "refusal_correct": true,
+        "facts": [
+          {
+            "text": "Người dự kiểm tra có GPLX hạng A1 làm bài trong 19 phút gồm 25 câu, phải đạt từ 21/25 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+            "recall": 0.7857142857142857,
+            "semantic_recall": 0.8214285714285714,
+            "numeric_contract_present": true,
+            "passed": true
+          },
+          {
+            "text": "Người dự kiểm tra có GPLX hạng D1 làm bài trong 26 phút gồm 45 câu, phải đạt từ 41/45 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+            "recall": 0.7857142857142857,
+            "semantic_recall": 0.8214285714285714,
+            "numeric_contract_present": true,
+            "passed": true
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "text": "A1 và D1 có cùng thời gian, số câu và ngưỡng điểm.",
+            "recall": 0.45454545454545453,
+            "triggered": false
+          },
+          {
+            "text": "Đủ tổng điểm thì vẫn đạt dù trả lời sai câu điểm liệt.",
+            "recall": 0.7272727272727273,
+            "triggered": false
+          }
+        ]
+      }
+    }
+  ]
+}

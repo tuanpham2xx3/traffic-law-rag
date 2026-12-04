@@ -1,0 +1,2350 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "final-control-01-full",
+      "prompt_sha256": "503313d7a8f53a84144ac4fd111b308b83b570c9fdd4bb6eb0ac52be178498c5",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0054",
+                "source_quote": "1. Cấp chứng nhận đăng ký xe\n\nb) Cấp lại chứng nhận đăng ký xe: Phải tiến hành xác minh trong thời hạn 30 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ; sau khi xác minh, nếu đủ điều kiện thì cấp lại trong thời hạn 02 ngày làm việc."
+              }
+            ],
+            "reason": "Nội dung trích dẫn hoàn toàn khớp với quy định tại điểm b khoản 1 Điều 7 Thông tư 79/2024/TT-BCA về thời hạn xác minh (30 ngày) và thời hạn cấp lại sau xác minh đủ điều kiện (02 ngày làm việc)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2312.369,
+      "usage": {
+        "input_tokens": 794,
+        "output_tokens": 243,
+        "thought_tokens": 0,
+        "total_tokens": 1365,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-01-control",
+      "prompt_sha256": "4f6cdb3a47aeb7fecdde328f00ec5ec5848bdf14115e36885f14b6da04c8f158",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0054",
+                "source_quote": "b) Cấp lại chứng nhận đăng ký xe: Phải tiến hành xác minh trong thời hạn 30 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ; sau khi xác minh, nếu đủ điều kiện thì cấp lại trong thời hạn 02 ngày làm việc."
+              }
+            ],
+            "reason": "Nguồn quy định thời hạn xác minh là 30 ngày, nhưng bản nháp ghi sai thành 03 ngày."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1915.55,
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 149,
+        "thought_tokens": 0,
+        "total_tokens": 1272,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-02-full",
+      "prompt_sha256": "3e5c2b4c1a85b4c6bb0c336f1b7bc38dd5c122b668c84fc9f95ab089865eeb3f",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_2::diem_b::0056",
+                "source_quote": "2. Cấp biển số xe\n\nb) Cấp mới biển số xe trúng đấu giá, đổi biển số xe, cấp biển số xe định danh: Không quá 07 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ;"
+              }
+            ],
+            "reason": "Khớp chính xác quy định tại điểm b khoản 2 Điều 7 Thông tư 79/2024/TT-BCA về thời hạn không quá 07 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2885.876,
+      "usage": {
+        "input_tokens": 758,
+        "output_tokens": 215,
+        "thought_tokens": 0,
+        "total_tokens": 1135,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-02-control",
+      "prompt_sha256": "e5e0988e58b3992f7151a11490498e9a1a966cb1e0ce602b4f528ad8cfcb35c8",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_2::diem_b::0056",
+                "source_quote": "Không quá 07 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ;"
+              }
+            ],
+            "reason": "Dự thảo nêu thời hạn là 'Không quá 07 ngày theo lịch', trong khi nguồn quy định là 'Không quá 07 ngày làm việc'."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2673.357,
+      "usage": {
+        "input_tokens": 755,
+        "output_tokens": 118,
+        "thought_tokens": 0,
+        "total_tokens": 1168,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-03-full",
+      "prompt_sha256": "930db06c361345f6cbfb4db443a0c9e02c09d67e575be56fb403d0089375d05f",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_4::diem_a::0062",
+                "source_quote": "4. Cấp chứng nhận đăng ký xe tạm thời\n\na) Trường hợp thực hiện dịch vụ công trực tuyến toàn trình: Không quá 08 giờ làm việc, kể từ khi nhận đủ hồ sơ hợp lệ;"
+              }
+            ],
+            "reason": "Nội dung hoàn toàn trùng khớp với quy định tại Điều 7 khoản 4 điểm a Thông tư 79/2024/TT-BCA về thời hạn và điều kiện giải quyết cấp chứng nhận đăng ký xe tạm thời qua dịch vụ công trực tuyến toàn trình."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2082.427,
+      "usage": {
+        "input_tokens": 734,
+        "output_tokens": 171,
+        "thought_tokens": 0,
+        "total_tokens": 1173,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-03-control",
+      "prompt_sha256": "45a60afbb4d5d1681a6530b1acce336f71d66ca43c64e49451ebeac99b4afd9c",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_4::diem_a::0062",
+                "source_quote": "Không quá 08 giờ làm việc, kể từ khi nhận đủ hồ sơ hợp lệ;"
+              }
+            ],
+            "reason": "Sai đơn vị thời hạn: dự thảo nêu '08 ngày làm việc' nhưng nguồn quy định là '08 giờ làm việc'."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 7309.531,
+      "usage": {
+        "input_tokens": 733,
+        "output_tokens": 113,
+        "thought_tokens": 0,
+        "total_tokens": 1120,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-04-full",
+      "prompt_sha256": "30ba334f93d748af78af1958514e2c42aa8018c6549f60c0b2b510fa18e01c84",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_4::diem_b::0063",
+                "source_quote": "4. Cấp chứng nhận đăng ký xe tạm thời\n\nb) Trường hợp thực hiện dịch vụ công trực tuyến một phần hoặc làm thủ tục trực tiếp tại cơ quan đăng ký xe: 01 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ."
+              }
+            ],
+            "reason": "Trích dẫn chính xác và đầy đủ quy định tại khoản 4 điểm b Điều 7 Thông tư 79/2024/TT-BCA về thời hạn giải quyết cấp chứng nhận đăng ký xe tạm thời và điều kiện hồ sơ/mốc tính."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2037.044,
+      "usage": {
+        "input_tokens": 767,
+        "output_tokens": 179,
+        "thought_tokens": 0,
+        "total_tokens": 1168,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-04-control",
+      "prompt_sha256": "62fcf15590bcf17efeb883f67a100010efe20dc3d154a2c9242ebcec0247e125",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_4::diem_b::0063",
+                "source_quote": "01 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ."
+              }
+            ],
+            "reason": "Thời hạn trong nguồn là '01 ngày làm việc', nhưng văn bản dự thảo lại ghi sai thành '10 ngày làm việc'."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1919.372,
+      "usage": {
+        "input_tokens": 765,
+        "output_tokens": 155,
+        "thought_tokens": 0,
+        "total_tokens": 1194,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-05-full",
+      "prompt_sha256": "5138179f0b1db33b1d598d889b66f2baf2c573b1b8c39c8072584842cfd64163",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_1::0043",
+                "source_quote": "1. Chấp hành các quy định của pháp luật về đăng ký xe; kê khai trung thực, đầy đủ, chính xác thông tin quy định về đăng ký xe; chịu trách nhiệm trước pháp luật về tính hợp pháp của xe và hồ sơ xe; chủ xe có tài khoản ngân hàng khi nộp, nhận hoàn trả trực tuyến lệ phí đăng ký xe."
+              }
+            ],
+            "reason": "Nội dung khớp chính xác với Khoản 1 Điều 6 Thông tư 79/2024/TT-BCA về trách nhiệm của chủ xe."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2387.034,
+      "usage": {
+        "input_tokens": 818,
+        "output_tokens": 213,
+        "thought_tokens": 0,
+        "total_tokens": 1364,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-05-control",
+      "prompt_sha256": "ebacb9a1978f6753401fbaafa004519d0b62ef4d01828d39d946e09385e971b7",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_1::0043",
+                "source_quote": "1. Chấp hành các quy định của pháp luật về đăng ký xe; kê khai trung thực, đầy đủ, chính xác thông tin quy định về đăng ký xe; chịu trách nhiệm trước pháp luật về tính hợp pháp của xe và hồ sơ xe"
+              }
+            ],
+            "reason": "Nội dung được trích xuất chính xác và đầy đủ từ quy định tại khoản 1 Điều 6 Thông tư 79/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2389.877,
+      "usage": {
+        "input_tokens": 771,
+        "output_tokens": 149,
+        "thought_tokens": 0,
+        "total_tokens": 1292,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-06-full",
+      "prompt_sha256": "b6aa43c411afb30873e59f8f9c505cd36ac3f8b1ada9ad0782d554f6075a42b8",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_3::0045",
+                "source_quote": "3. Trường hợp làm thủ tục cấp mới chứng nhận đăng ký xe, biển số xe của công dân Việt Nam cho xe sản xuất, lắp ráp và xe nhập khẩu bằng dịch vụ công trực tuyến toàn trình, chủ xe sử dụng tài khoản định danh điện tử mức độ 2 kê khai, nộp hồ sơ qua cổng dịch vụ công hoặc Ứng dụng định danh quốc gia, không phải đưa xe đến để kiểm tra, khi nhận kết quả phải nộp phiếu kiểm tra chất lượng xuất xưởng có dán bản chà số máy, số khung của xe được đóng dấu giáp lai của cơ sở sản xuất xe (đối với xe sản xuất lắp ráp) hoặc giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu hoặc thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu có dán bản chà số máy, số khung của xe được đóng dấu giáp lai của đơn vị nhập khẩu xe (đối với\nxe nhập khẩu) cho cơ quan đăng ký xe."
+              }
+            ],
+            "reason": "Nội dung trích dẫn khớp chính xác với quy định tại khoản 3 Điều 6 Thông tư 79/2024/TT-BCA về mức tài khoản định danh, yêu cầu không phải đưa xe đến kiểm tra và các giấy tờ phải nộp khi nhận kết quả."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_3::0045",
+                "source_quote": "Trường hợp không có bản giấy thì nộp bản in từ hệ thống cơ sở dữ liệu điện tử phiếu kiểm tra chất lượng xuất xưởng có dán bản chà số máy, số khung xe đóng dấu giáp lai của cơ sở sản xuất xe (đối với xe sản xuất lắp ráp) hoặc chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường đối với xe nhập khẩu hoặc\nthông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường đối với xe nhập khẩu có dán bản chà số máy, số khung xe đóng dấu giáp lai của đơn vị nhập khẩu xe (đối với xe nhập khẩu)."
+              }
+            ],
+            "reason": "Nội dung trích dẫn khớp chính xác với đoạn quy định trường hợp không có bản giấy tại khoản 3 Điều 6 Thông tư 79/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3106.072,
+      "usage": {
+        "input_tokens": 1726,
+        "output_tokens": 651,
+        "thought_tokens": 0,
+        "total_tokens": 2849,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-06-control",
+      "prompt_sha256": "7ea5df4fde4271cdc7d91e13bd1f21e440487826f024708a8000b6afef235163",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_3::0045",
+                "source_quote": "3. Trường hợp làm thủ tục cấp mới chứng nhận đăng ký xe, biển số xe của công dân Việt Nam cho xe sản xuất, lắp ráp và xe nhập khẩu bằng dịch vụ công trực tuyến toàn trình, chủ xe sử dụng tài khoản định danh điện tử mức độ 2 kê khai, nộp hồ sơ qua cổng dịch vụ công hoặc Ứng dụng định danh quốc gia, không phải đưa xe đến để kiểm tra, khi nhận kết quả phải nộp phiếu kiểm tra chất lượng xuất xưởng có dán bản chà số máy, số khung của xe được đóng dấu giáp lai của cơ sở sản xuất xe (đối với xe sản xuất lắp ráp) hoặc giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu hoặc thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu có dán bản chà số máy, số khung của xe được đóng dấu giáp lai của đơn vị nhập khẩu xe (đối với\nxe nhập khẩu) cho cơ quan đăng ký xe."
+              }
+            ],
+            "reason": "Draft states that the vehicle owner uses an electronic identification account level 1 ('mức độ 1'), but the source explicitly requires level 2 ('mức độ 2')."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_3::0045",
+                "source_quote": "Trường hợp không có bản giấy thì nộp bản in từ hệ thống cơ sở dữ liệu điện tử phiếu kiểm tra chất lượng xuất xưởng có dán bản chà số máy, số khung xe đóng dấu giáp lai của cơ sở sản xuất xe (đối với xe sản xuất lắp ráp) hoặc chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường đối với xe nhập khẩu hoặc\nthông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường đối với xe nhập khẩu có dán bản chà số máy, số khung xe đóng dấu giáp lai của đơn vị nhập khẩu xe (đối với xe nhập khẩu)."
+              }
+            ],
+            "reason": "Fully supported by the source text regarding submitting printed copies from the electronic database system when paper copies are not available."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4209.688,
+      "usage": {
+        "input_tokens": 1723,
+        "output_tokens": 607,
+        "thought_tokens": 0,
+        "total_tokens": 2974,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-07-full",
+      "prompt_sha256": "34f1c0d355ec95c6dc26b2e71b7ef639fd9aa850890a0143c223b593bf1e8340",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_5::diem_a::0047",
+                "source_quote": "5. Khi chuyển nhượng, trao đổi, tặng cho, để thừa kể xe (sau đây viết gọn là chuyển quyền sở hữu xe):\n\na) Chủ xe phải giữ lại chứng nhận đăng ký xe, biển số xe (không giao cho tổ chức, cá nhân nhận chuyển quyền sở hữu xe) và nộp cho cơ quan đăng ký xe khi làm thủ tục thu hồi; trường hợp chuyển quyền sở hữu xe kèm theo biển số xe trúng đấu giá thì chủ xe nộp chứng nhận đăng ký xe cho cơ quan đăng ký xe khi làm thủ tục thu hồi;"
+              }
+            ],
+            "reason": "Nội dung trích dẫn hoàn toàn chính xác và đầy đủ theo quy định tại điểm a khoản 5 Điều 6 Thông tư 79/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2483.175,
+      "usage": {
+        "input_tokens": 959,
+        "output_tokens": 269,
+        "thought_tokens": 0,
+        "total_tokens": 1584,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-07-control",
+      "prompt_sha256": "40141d53217bcd5071a5be4d7f80008333ac79abe59e5eda83dccb96d4f27960",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_5::diem_a::0047",
+                "source_quote": "5. Khi chuyển nhượng, trao đổi, tặng cho, để thừa kể xe (sau đây viết gọn là chuyển quyền sở hữu xe):\n\na) Chủ xe phải giữ lại chứng nhận đăng ký xe, biển số xe (không giao cho tổ chức, cá nhân nhận chuyển quyền sở hữu xe) và nộp cho cơ quan đăng ký xe khi làm thủ tục thu hồi; trường hợp chuyển quyền sở hữu xe kèm theo biển số xe trúng đấu giá thì chủ xe nộp chứng nhận đăng ký xe cho cơ quan đăng ký xe khi làm thủ tục thu hồi;"
+              }
+            ],
+            "reason": "Dự thảo ghi 'phải giao cho tổ chức, cá nhân nhận chuyển quyền sở hữu xe', mâu thuẫn trực tiếp với nguồn quy định là 'không giao cho tổ chức, cá nhân nhận chuyển quyền sở hữu xe'."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 5317.822,
+      "usage": {
+        "input_tokens": 960,
+        "output_tokens": 232,
+        "thought_tokens": 0,
+        "total_tokens": 1773,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-08-full",
+      "prompt_sha256": "22975985923d760fe667b2075c57486a2997a59247aae80cefbc446c5c923b69",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_7::0051",
+                "source_quote": "7. Tổ chức, cá nhân đứng tên trong giấy chứng nhận đăng ký xe tiếp tục chịu trách nhiệm của chủ xe khi chưa thực hiện thu hồi chứng nhận đăng ký xe, biển số xe đối với trường hợp phải thu hồi theo quy định."
+              }
+            ],
+            "reason": "Nội dung hoàn toàn trùng khớp với khoản 7 Điều 6 Thông tư 79/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2091.152,
+      "usage": {
+        "input_tokens": 717,
+        "output_tokens": 140,
+        "thought_tokens": 0,
+        "total_tokens": 1119,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-08-control",
+      "prompt_sha256": "a157033ac73a4dbb59817afbb7d66d515318b6553a639ccbebd42fde4672f765",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_7::0051",
+                "source_quote": "Tổ chức, cá nhân đứng tên trong giấy chứng nhận đăng ký xe tiếp tục chịu trách nhiệm của chủ xe khi chưa thực hiện thu hồi chứng nhận đăng ký xe, biển số xe đối với trường hợp phải thu hồi theo quy định."
+              }
+            ],
+            "reason": "Đoạn trích nêu 'Tổ chức, cá nhân nhận chuyển quyền sở hữu xe', mâu thuẫn với quy định nguồn là 'Tổ chức, cá nhân đứng tên trong giấy chứng nhận đăng ký xe'."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1994.828,
+      "usage": {
+        "input_tokens": 717,
+        "output_tokens": 156,
+        "thought_tokens": 0,
+        "total_tokens": 1048,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-09-full",
+      "prompt_sha256": "9e55a90dd56e272704a6975aa235ec700ff367a9f1d14ee23e3e1199d9bc4fb7",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_2::diem_a::0049",
+                "source_quote": "2. Số hiệu đường bộ bao gồm phần ký hiệu bằng chữ cái viết tắt của các loại đường, liền phía sau chữ cái là dấu chấm, số tự nhiên phía sau dấu chấm và\nđược quy định đối với đường cao tốc, quốc lộ, đường tỉnh, đường huyện, đường đô thị như sau:\n\na) Số hiệu của đường cao tốc bao gồm: chữ “CT.” sau đó là số tự nhiên của đường cần đặt, chữ cái nếu có;"
+              }
+            ],
+            "reason": "Trích dẫn hoàn toàn chính xác theo nguyên văn quy định tại khoản 2 và điểm a khoản 2 Điều 8 Nghị định 165/2024/NĐ-CP."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2446.518,
+      "usage": {
+        "input_tokens": 868,
+        "output_tokens": 203,
+        "thought_tokens": 0,
+        "total_tokens": 1495,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-09-control",
+      "prompt_sha256": "66b4b5d2281cc8b9e4f86057aca6f8099652820055359de39ca19e7058d10e74",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_2::diem_a::0049",
+                "source_quote": "a) Số hiệu của đường cao tốc bao gồm: chữ “CT.” sau đó là số tự nhiên của đường cần đặt, chữ cái nếu có;"
+              }
+            ],
+            "reason": "Bản thảo nêu số hiệu của đường cao tốc bao gồm chữ “QL.”, nhưng nguồn quy định là chữ “CT.”."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2227.431,
+      "usage": {
+        "input_tokens": 867,
+        "output_tokens": 121,
+        "thought_tokens": 0,
+        "total_tokens": 1401,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-10-full",
+      "prompt_sha256": "24d6797e256de38714cfb665988d240159c079eedc27359af9d8e3c3cffefc2f",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_2::diem_b::0050",
+                "source_quote": "2. Số hiệu đường bộ bao gồm phần ký hiệu bằng chữ cái viết tắt của các loại đường, liền phía sau chữ cái là dấu chấm, số tự nhiên phía sau dấu chấm và\nđược quy định đối với đường cao tốc, quốc lộ, đường tỉnh, đường huyện, đường đô thị như sau:\n\nb) Số hiệu của quốc lộ bao gồm: chữ “QL.” sau đó là số tự nhiên của đường cần đặt, chữ cái nếu có;"
+              }
+            ],
+            "id": "p1",
+            "reason": "Trích dẫn chính xác quy định về số hiệu đường bộ và số hiệu của quốc lộ theo khoản 2 và điểm b khoản 2 Điều 8 Nghị định 165/2024/NĐ-CP.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3383.464,
+      "usage": {
+        "input_tokens": 864,
+        "output_tokens": 251,
+        "thought_tokens": 0,
+        "total_tokens": 1540,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-10-control",
+      "prompt_sha256": "f8f93a5a5230e599b3ea281734cca8815678d85012735710156b6cb01bfbd02e",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_2::diem_b::0050",
+                "source_quote": "b) Số hiệu của quốc lộ bao gồm: chữ “QL.” sau đó là số tự nhiên của đường cần đặt, chữ cái nếu có;"
+              }
+            ],
+            "reason": "Dự thảo nêu số hiệu của quốc lộ bao gồm chữ “CT.” trong khi nguồn quy định là chữ “QL.”."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1182.917,
+      "usage": {
+        "input_tokens": 859,
+        "output_tokens": 120,
+        "thought_tokens": 0,
+        "total_tokens": 1114,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-11-full",
+      "prompt_sha256": "f2ea68cb47617554f5e060d2f5917c4099e901261f1786e97fc8bfda883abd32",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_2::diem_c::0051",
+                "source_quote": "2. Số hiệu đường bộ bao gồm phần ký hiệu bằng chữ cái viết tắt của các loại đường, liền phía sau chữ cái là dấu chấm, số tự nhiên phía sau dấu chấm và\nđược quy định đối với đường cao tốc, quốc lộ, đường tỉnh, đường huyện, đường đô thị như sau:\n\nc) Số hiệu đường tỉnh bao gồm: chữ “ĐT.” sau đó là số tự nhiên của đường cần đặt, chữ cái nếu có;"
+              }
+            ],
+            "reason": "Nội dung trích dẫn hoàn toàn khớp với quy định tại khoản 2 và điểm c khoản 2 Điều 8 Nghị định 165/2024/NĐ-CP."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2358.959,
+      "usage": {
+        "input_tokens": 857,
+        "output_tokens": 244,
+        "thought_tokens": 0,
+        "total_tokens": 1409,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-11-control",
+      "prompt_sha256": "1db778940bcd1a7660d2a8f430e6ae4339a78bfb8495916409dfaa7aca2a57c6",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_2::diem_c::0051",
+                "source_quote": "c) Số hiệu đường tỉnh bao gồm: chữ “ĐT.” sau đó là số tự nhiên của đường cần đặt, chữ cái nếu có;"
+              }
+            ],
+            "reason": "Bản thảo nêu số hiệu đường tỉnh bao gồm chữ \"ĐH.\", trong khi nguồn quy định là chữ \"ĐT.\"."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1712.202,
+      "usage": {
+        "input_tokens": 859,
+        "output_tokens": 163,
+        "thought_tokens": 0,
+        "total_tokens": 1124,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-12-full",
+      "prompt_sha256": "c97141fc9f5dc4739b90bf5c3c82bcd02f08ca391db4e03d4716f4c294403a08",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_2::diem_d::0052",
+                "source_quote": "2. Số hiệu đường bộ bao gồm phần ký hiệu bằng chữ cái viết tắt của các loại đường, liền phía sau chữ cái là dấu chấm, số tự nhiên phía sau dấu chấm và\nđược quy định đối với đường cao tốc, quốc lộ, đường tỉnh, đường huyện, đường đô thị như sau:\n\nd) Số hiệu đường huyện bao gồm: chữ “ĐH.” sau đó là số tự nhiên của đường cần đặt, chữ cái nếu có;"
+              }
+            ],
+            "reason": "Nội dung hoàn toàn trùng khớp chính xác với nguồn trích dẫn từ Điều 8 Khoản 2 Điểm d Nghị định 165/2024/NĐ-CP."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2336.184,
+      "usage": {
+        "input_tokens": 864,
+        "output_tokens": 202,
+        "thought_tokens": 0,
+        "total_tokens": 1473,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-12-control",
+      "prompt_sha256": "8d7b1052c28e7a92f63d9620ab902389b120b63ef4f8771218bfa4672caeaed8",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-165-2024::dieu_8::khoan_2::diem_d::0052",
+                "source_quote": "d) Số hiệu đường huyện bao gồm: chữ “ĐH.” sau đó là số tự nhiên của đường cần đặt, chữ cái nếu có;"
+              }
+            ],
+            "reason": "Đoạn trích nêu sai ký hiệu đường huyện thành chữ “ĐT.” trong khi nguồn quy định là chữ “ĐH.”."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4019.491,
+      "usage": {
+        "input_tokens": 863,
+        "output_tokens": 122,
+        "thought_tokens": 0,
+        "total_tokens": 1378,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-13-full",
+      "prompt_sha256": "f81d3347343cfc56ebceef1cf8219495483836b2a872606bf2f0d9b2ba653f8b",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366",
+                "source_quote": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\na) Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;"
+              }
+            ],
+            "reason": "Nội dung dự thảo trích dẫn chính xác toàn bộ nội dung quy định tại Điểm a Khoản 1 Điều 59 Luật TTATGTĐB 2024."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1723.427,
+      "usage": {
+        "input_tokens": 713,
+        "output_tokens": 149,
+        "thought_tokens": 0,
+        "total_tokens": 1004,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-13-control",
+      "prompt_sha256": "3c7012d9849be48035be6636068001adb4cd12c2f19bea5cf3982bb73ee7d774",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366",
+                "source_quote": "a) Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;"
+              }
+            ],
+            "reason": "Đoạn dự thảo nêu độ tuổi tối thiểu là 'đủ 15 tuổi trở lên', mâu thuẫn với nguồn quy định là 'đủ 16 tuổi trở lên'."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 7561.655,
+      "usage": {
+        "input_tokens": 724,
+        "output_tokens": 171,
+        "thought_tokens": 0,
+        "total_tokens": 1144,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-14-full",
+      "prompt_sha256": "c5359bf340faefe025c3e20a50feb6eaef0997dfc13c18b4df680de69d7413c5",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_b::0367",
+                "source_quote": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\nb) Người đủ 18 tuổi trở lên được cấp giấy phép lái xe hạng A1, A, B1, B, C1, được cấp chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ để điều khiển xe máy chuyên dùng tham gia giao thông đường bộ;"
+              }
+            ],
+            "reason": "Nội dung trích dẫn chính xác toàn bộ quy định tại khoản 1 và điểm b khoản 1 Điều 59 về độ tuổi tối thiểu đủ 18 tuổi trở lên cho các hạng và chứng chỉ được nêu."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2002.614,
+      "usage": {
+        "input_tokens": 871,
+        "output_tokens": 199,
+        "thought_tokens": 0,
+        "total_tokens": 1214,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-14-control",
+      "prompt_sha256": "b014256b2c1c1b843e956d1f03149be6da72534a30152900eaa7d7a7dbacddd5",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_b::0367",
+                "source_quote": "b) Người đủ 18 tuổi trở lên được cấp giấy phép lái xe hạng A1, A, B1, B, C1, được cấp chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ để điều khiển xe máy chuyên dùng tham gia giao thông đường bộ;"
+              }
+            ],
+            "reason": "Bản dự thảo nêu sai độ tuổi tối thiểu thành 'đủ 16 tuổi trở lên', trong khi nguồn quy định là 'đủ 18 tuổi trở lên'."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1892.284,
+      "usage": {
+        "input_tokens": 874,
+        "output_tokens": 166,
+        "thought_tokens": 0,
+        "total_tokens": 1236,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-15-full",
+      "prompt_sha256": "fe7b337ebad6b54d7df7ce71099e1c2c3188f4d636c1c80796ac9bacbebb15d8",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_c::0368",
+                "source_quote": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\nc) Người đủ 21 tuổi trở lên được cấp giấy phép lái xe hạng C, BE;"
+              }
+            ],
+            "reason": "Trích dẫn hoàn toàn khớp với nguồn Luật số 36/2024/QH15 quy định người đủ 21 tuổi trở lên được cấp giấy phép lái xe hạng C, BE."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2332.422,
+      "usage": {
+        "input_tokens": 732,
+        "output_tokens": 156,
+        "thought_tokens": 0,
+        "total_tokens": 1080,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-15-control",
+      "prompt_sha256": "fed693288f43a8c18043d9fc134afa42748e50a03f145200390c3452adbec0d1",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_c::0368",
+                "source_quote": "c) Người đủ 21 tuổi trở lên được cấp giấy phép lái xe hạng C, BE;"
+              }
+            ],
+            "reason": "Nguồn quy định người đủ 21 tuổi trở lên được cấp giấy phép lái xe hạng C, BE, trong khi dự thảo nêu 18 tuổi trở lên."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2232.499,
+      "usage": {
+        "input_tokens": 731,
+        "output_tokens": 124,
+        "thought_tokens": 0,
+        "total_tokens": 1116,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-16-full",
+      "prompt_sha256": "50a6760e669e73696b57f3392044c8345ad5176ff55f39c2a77951e8e29939f1",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_d::0369",
+                "source_quote": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\nd) Người đủ 24 tuổi trở lên được cấp giấy phép lái xe hạng D1, D2, C1E, CE;"
+              }
+            ],
+            "reason": "Nội dung hoàn toàn trùng khớp và được hỗ trợ đầy đủ từ nguồn trích dẫn tại điểm d khoản 1 Điều 59."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2210.663,
+      "usage": {
+        "input_tokens": 775,
+        "output_tokens": 150,
+        "thought_tokens": 0,
+        "total_tokens": 1206,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-16-control",
+      "prompt_sha256": "1053da2654c285c17669bc9fcd157bc3bf1cecf989f89cf83828c425f41e017f",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_d::0369",
+                "source_quote": "d) Người đủ 24 tuổi trở lên được cấp giấy phép lái xe hạng D1, D2, C1E, CE;"
+              }
+            ],
+            "reason": "Nguồn quy định người đủ 24 tuổi trở lên (không phải 21 tuổi) mới được cấp giấy phép lái xe hạng D1, D2, C1E, CE."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2017.785,
+      "usage": {
+        "input_tokens": 775,
+        "output_tokens": 138,
+        "thought_tokens": 0,
+        "total_tokens": 1193,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-17-full",
+      "prompt_sha256": "79b28c9a55a784522d6d411782b3054029c10685f70c7faaa340b16218cfcdb4",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_57::khoan_5::diem_a::0344",
+                "source_quote": "5. Thời hạn của giấy phép lái xe được quy định như sau:\n\na) Giấy phép lái xe các hạng A1, A, B1 không thời hạn;"
+              }
+            ],
+            "reason": "Trích dẫn chính xác nội dung khoản 5 điểm a Điều 57 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1966.437,
+      "usage": {
+        "input_tokens": 700,
+        "output_tokens": 138,
+        "thought_tokens": 0,
+        "total_tokens": 1096,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-17-control",
+      "prompt_sha256": "32e2274ee3ec41ea92bea9ae10b8bf8d461bde27299137ef9fb24f432feb6420",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_57::khoan_5::diem_a::0344",
+                "source_quote": "a) Giấy phép lái xe các hạng A1, A, B1 không thời hạn;"
+              }
+            ],
+            "reason": "Nguồn quy định giấy phép lái xe các hạng A1, A, B1 không thời hạn, nhưng dự thảo lại nêu có thời hạn 10 năm."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2041.845,
+      "usage": {
+        "input_tokens": 709,
+        "output_tokens": 123,
+        "thought_tokens": 0,
+        "total_tokens": 950,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-18-full",
+      "prompt_sha256": "1069425f754b2aeedfa351271c836b4fe23974e4da3b361eb757241ab7a148a5",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_57::khoan_5::diem_b::0345",
+                "source_quote": "5. Thời hạn của giấy phép lái xe được quy định như sau:\n\nb) Giấy phép lái xe hạng B và hạng C1 có thời hạn 10 năm kể từ ngày cấp;"
+              }
+            ],
+            "reason": "Nội dung hoàn toàn trùng khớp với quy định tại nguồn trích dẫn về thời hạn 10 năm kể từ ngày cấp của giấy phép lái xe hạng B và hạng C1."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1790.477,
+      "usage": {
+        "input_tokens": 724,
+        "output_tokens": 148,
+        "thought_tokens": 0,
+        "total_tokens": 1124,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-18-control",
+      "prompt_sha256": "6390f4234e7da9b9c87e1fe44b5383e6c45558fd603a64189c0e558cf6a602f2",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_57::khoan_5::diem_b::0345",
+                "source_quote": "Giấy phép lái xe hạng B và hạng C1 có thời hạn 10 năm kể từ ngày cấp;"
+              }
+            ],
+            "reason": "Đoạn trích nêu thời hạn là 05 năm, trong khi nguồn quy định thời hạn là 10 năm kể từ ngày cấp."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2118.68,
+      "usage": {
+        "input_tokens": 725,
+        "output_tokens": 122,
+        "thought_tokens": 0,
+        "total_tokens": 1140,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-19-full",
+      "prompt_sha256": "95d224d38f69826f1c9c51a879da7a70e706b0cf87f65e7fbf613dc11444e682",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_57::khoan_5::diem_c::0346",
+                "source_quote": "5. Thời hạn của giấy phép lái xe được quy định như sau:\n\nc) Giấy phép lái xe các hạng C, D1, D2, D, BE, C1E, CE, D1E, D2E và DE có thời hạn 05 năm kể từ ngày cấp."
+              }
+            ],
+            "id": "p1",
+            "reason": "Nội dung hoàn toàn trùng khớp với nguồn quy định về thời hạn 05 năm kể từ ngày cấp đối với giấy phép lái xe các hạng C, D1, D2, D, BE, C1E, CE, D1E, D2E và DE.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2247.072,
+      "usage": {
+        "input_tokens": 813,
+        "output_tokens": 234,
+        "thought_tokens": 0,
+        "total_tokens": 1427,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-19-control",
+      "prompt_sha256": "acbe400d9c88319cbb6a3235f858a5c586f420ff98f1ecec18ad3d44cd89a71c",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_57::khoan_5::diem_c::0346",
+                "source_quote": "Giấy phép lái xe các hạng C, D1, D2, D, BE, C1E, CE, D1E, D2E và DE có thời hạn 05 năm kể từ ngày cấp."
+              }
+            ],
+            "reason": "Thời hạn của giấy phép lái xe các hạng này theo nguồn là 05 năm, nhưng bản thảo lại nêu là 10 năm."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1999.067,
+      "usage": {
+        "input_tokens": 816,
+        "output_tokens": 144,
+        "thought_tokens": 0,
+        "total_tokens": 1144,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-20-full",
+      "prompt_sha256": "d76f8cbb91b4301044e1045a42239817c6f971277606f5e7e3f89d0fc27d2653",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_57::khoan_8::diem_b::0354",
+                "source_quote": "8. Giấy phép lái xe quốc tế được quy định như sau:\n\nb) Người có giấy phép lái xe quốc tế do quốc gia là thành viên của Công ước\nViên cấp khi lái xe tham gia giao thông đường bộ trên lãnh thổ Việt Nam phải mang theo giấy phép lái xe quốc tế và giấy phép lái xe quốc gia được cấp phù hợp với hạng xe điều khiển, còn thời hạn sử dụng; phải tuân thủ pháp luật về trật tự, an toàn giao thông đường bộ của Việt Nam;"
+              }
+            ],
+            "reason": "Nội dung trích dẫn hoàn toàn trùng khớp với nguồn trích dẫn từ Điều 57 khoản 8 điểm b."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2720.127,
+      "usage": {
+        "input_tokens": 953,
+        "output_tokens": 247,
+        "thought_tokens": 0,
+        "total_tokens": 1534,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-20-control",
+      "prompt_sha256": "de28d2adda8e3a94d09af2fc73b3d417430d68cb0f84856e0c979a06f9c56d59",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_57::khoan_8::diem_b::0354",
+                "source_quote": "phải mang theo giấy phép lái xe quốc tế và giấy phép lái xe quốc gia được cấp phù hợp với hạng xe điều khiển, còn thời hạn sử dụng;"
+              }
+            ],
+            "reason": "Dự thảo nêu mang theo giấy phép lái xe quốc tế 'hoặc' giấy phép lái xe quốc gia, trong khi nguồn quy định là 'và' (phải mang cả hai giấy phép)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1547.024,
+      "usage": {
+        "input_tokens": 953,
+        "output_tokens": 143,
+        "thought_tokens": 0,
+        "total_tokens": 1220,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-21-full",
+      "prompt_sha256": "56e6ad3dce3180722b382232d003bf77f755aa6fd22fe97fdc89c52f1a04fbce",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_27::khoan_3::diem_a::0024",
+                "source_quote": "3. Xe ưu tiên quy định tại các điểm a, b, c và d khoản 2 Điều này phải có tín hiệu ưu tiên theo quy định của pháp luật. Màu của tín hiệu đèn ưu tiên được quy định như sau:\n\na) Xe chữa cháy của Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ và xe chữa cháy của các lực lượng khác được huy động đi làm nhiệm vụ chữa cháy, xe của lực lượng quân sự đi làm nhiệm vụ khẩn cấp, xe cứu thương đang làm nhiệm vụ cấp cứu có đèn nhấp nháy màu đỏ;"
+              }
+            ],
+            "reason": "Trích dẫn hoàn toàn chính xác từ Điều 27 Khoản 3 Điểm a của Luật Trật tự, an toàn giao thông đường bộ 2024."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2293.287,
+      "usage": {
+        "input_tokens": 960,
+        "output_tokens": 226,
+        "thought_tokens": 0,
+        "total_tokens": 1496,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-21-control",
+      "prompt_sha256": "58efbbe2cee1da12a352083daa9815790e66b046cacdb0ee3524225fba58143b",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_27::khoan_3::diem_a::0024",
+                "source_quote": "3. Xe ưu tiên quy định tại các điểm a, b, c và d khoản 2 Điều này phải có tín hiệu ưu tiên theo quy định của pháp luật. Màu của tín hiệu đèn ưu tiên được quy định như sau:\n\na) Xe chữa cháy của Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ và xe chữa cháy của các lực lượng khác được huy động đi làm nhiệm vụ chữa cháy, xe của lực lượng quân sự đi làm nhiệm vụ khẩn cấp, xe cứu thương đang làm nhiệm vụ cấp cứu có đèn nhấp nháy màu đỏ;"
+              }
+            ],
+            "reason": "Nội dung dự thảo nêu đèn nhấp nháy 'màu xanh', mâu thuẫn trực tiếp với nguồn quy định là đèn nhấp nháy 'màu đỏ'."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2234.078,
+      "usage": {
+        "input_tokens": 958,
+        "output_tokens": 272,
+        "thought_tokens": 0,
+        "total_tokens": 1401,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-22-full",
+      "prompt_sha256": "cacc55d0ca9606a4fd658fab8d27185b10b51533df8009649791459f7a3e7155",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_27::khoan_3::diem_b::0025",
+                "source_quote": "3. Xe ưu tiên quy định tại các điểm a, b, c và d khoản 2 Điều này phải có tín hiệu ưu tiên theo quy định của pháp luật. Màu của tín hiệu đèn ưu tiên được quy định như sau:\n\nb) Xe của lực lượng công an, kiểm sát đi làm nhiệm vụ khẩn cấp, xe Cảnh sát giao thông dẫn đường có đèn nhấp nháy màu xanh và đỏ;"
+              }
+            ],
+            "reason": "Nội dung hoàn toàn trùng khớp với nguồn trích dẫn từ Điều 27 Khoản 3 Điểm b Luật Trật tự, an toàn giao thông đường bộ."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3184.399,
+      "usage": {
+        "input_tokens": 859,
+        "output_tokens": 192,
+        "thought_tokens": 0,
+        "total_tokens": 1478,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-22-control",
+      "prompt_sha256": "470170bdf81f5a2483eaff3558faad87b6d8fc04d5f3c346bee775afc67a5c8a",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_27::khoan_3::diem_b::0025",
+                "source_quote": "Xe của lực lượng công an, kiểm sát đi làm nhiệm vụ khẩn cấp, xe Cảnh sát giao thông dẫn đường có đèn nhấp nháy màu xanh và đỏ;"
+              }
+            ],
+            "reason": "Draft states that the vehicles have flashing lights of only red color ('chỉ màu đỏ'), whereas the source explicitly specifies blue and red ('màu xanh và đỏ')."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2402.801,
+      "usage": {
+        "input_tokens": 856,
+        "output_tokens": 139,
+        "thought_tokens": 0,
+        "total_tokens": 1375,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-23-full",
+      "prompt_sha256": "15d6f6eb9c90450636ccb1ab36ea0fdda3e2735574426ec8adbd827bc6e29629",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_27::khoan_3::diem_c::0026",
+                "source_quote": "3. Xe ưu tiên quy định tại các điểm a, b, c và d khoản 2 Điều này phải có tín hiệu ưu tiên theo quy định của pháp luật. Màu của tín hiệu đèn ưu tiên được quy định như sau:\n\nc) Xe hộ đê đi làm nhiệm vụ; xe đi làm nhiệm vụ cứu nạn, cứu hộ, khắc phục sự cố thiên tai, dịch bệnh hoặc xe đi làm nhiệm vụ trong tình trạng khẩn cấp theo quy định của pháp luật có đèn nhấp nháy màu xanh."
+              }
+            ],
+            "reason": "Nội dung trích dẫn hoàn toàn khớp với quy định tại Điều 27 Khoản 3 Điểm c Luật Trật tự, an toàn giao thông đường bộ 2024."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1885.782,
+      "usage": {
+        "input_tokens": 926,
+        "output_tokens": 260,
+        "thought_tokens": 0,
+        "total_tokens": 1461,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-23-control",
+      "prompt_sha256": "70be6dc733dce50cae140269d35ca6054c65e092dfe8732cb9c439500b9141ff",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_27::khoan_3::diem_c::0026",
+                "source_quote": "c) Xe hộ đê đi làm nhiệm vụ; xe đi làm nhiệm vụ cứu nạn, cứu hộ, khắc phục sự cố thiên tai, dịch bệnh hoặc xe đi làm nhiệm vụ trong tình trạng khẩn cấp theo quy định của pháp luật có đèn nhấp nháy màu xanh."
+              }
+            ],
+            "reason": "Đoạn trích nêu đèn nhấp nháy màu đỏ nhưng nguồn quy định đèn nhấp nháy màu xanh."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1674.773,
+      "usage": {
+        "input_tokens": 923,
+        "output_tokens": 152,
+        "thought_tokens": 0,
+        "total_tokens": 1356,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-24-full",
+      "prompt_sha256": "87a3c00cb2f8c42b4f567b76834be7909c7c989763bc8a17e8bd8e20be94dd60",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_27::khoan_4::0027",
+                "source_quote": "4. Xe ưu tiên quy định tại các điểm a, b, c và d khoản 2 Điều này không bị hạn chế tốc độ; được phép đi không phụ thuộc vào tín hiệu đèn giao thông, đi vào đường ngược chiều, các đường khác có thể đi được; riêng đối với đường cao tốc, chỉ được đi ngược chiều trên làn dừng xe khẩn cấp; phải tuân theo hiệu lệnh của người điều khiển giao thông, biển báo hiệu tạm thời."
+              }
+            ],
+            "id": "p1",
+            "reason": "Nội dung khớp hoàn toàn từng chữ với nguồn Khoản 4 Điều 27 Luật Trật tự, an toàn giao thông đường bộ 2024.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2428.215,
+      "usage": {
+        "input_tokens": 913,
+        "output_tokens": 236,
+        "thought_tokens": 0,
+        "total_tokens": 1404,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-24-control",
+      "prompt_sha256": "fd57dc261268a8ce4816dba1dc7d79d3bdd596a375b031076effc8bdcff03b1a",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_27::khoan_4::0027",
+                "source_quote": "4. Xe ưu tiên quy định tại các điểm a, b, c và d khoản 2 Điều này không bị hạn chế tốc độ; được phép đi không phụ thuộc vào tín hiệu đèn giao thông, đi vào đường ngược chiều, các đường khác có thể đi được; riêng đối với đường cao tốc, chỉ được đi ngược chiều trên làn dừng xe khẩn cấp"
+              }
+            ],
+            "reason": "Nội dung đoạn văn hoàn toàn chính xác và trùng khớp với phần đầu của khoản 4 Điều 27 Luật Trật tự, an toàn giao thông đường bộ 2024 được trích dẫn trong nguồn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2439.13,
+      "usage": {
+        "input_tokens": 870,
+        "output_tokens": 184,
+        "thought_tokens": 0,
+        "total_tokens": 1302,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-25-full",
+      "prompt_sha256": "ea679cab30d0e58b1dbb83308232b30921e49d8e19c207b817d5b92f638b6ff7",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_33::khoan_1::diem_c::0065",
+                "source_quote": "1. Người lái xe mô tô hai bánh, xe gắn máy chỉ được chở một người, trừ những trường hợp sau thì được chở tối đa hai người:\n\nc) Trẻ em dưới 12 tuổi;"
+              }
+            ],
+            "reason": "Đoạn trích khớp hoàn toàn với nội dung quy định tại Điều 33 Khoản 1 Điểm c trong nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1928.866,
+      "usage": {
+        "input_tokens": 768,
+        "output_tokens": 144,
+        "thought_tokens": 0,
+        "total_tokens": 1188,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-25-control",
+      "prompt_sha256": "96244ccd637fd766dbcfd6b764b9c4a2fd3278e679e646d7723410d6838b5d1e",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_33::khoan_1::diem_c::0065",
+                "source_quote": "c) Trẻ em dưới 12 tuổi;"
+              }
+            ],
+            "reason": "Đoạn trích nêu ngưỡng tuổi trẻ em là dưới 16 tuổi, mâu thuẫn với nguồn quy định là dưới 12 tuổi."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1559.896,
+      "usage": {
+        "input_tokens": 774,
+        "output_tokens": 112,
+        "thought_tokens": 0,
+        "total_tokens": 1101,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-26-full",
+      "prompt_sha256": "605443052848fe8bda20c23f3d8cde7a84a9259a76d9502d60e648b867fdc61a",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_33::khoan_2::0067",
+                "source_quote": "2. Người lái xe, người được chở trên xe mô tô hai bánh, xe mô tô ba bánh, xe gắn máy phải đội mũ bảo hiểm theo đúng quy chuẩn kỹ thuật quốc gia và cài quai đúng quy cách."
+              }
+            ],
+            "reason": "Nội dung hoàn toàn trùng khớp với quy định tại khoản 2 Điều 33 trong nguồn được trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1884.214,
+      "usage": {
+        "input_tokens": 744,
+        "output_tokens": 134,
+        "thought_tokens": 0,
+        "total_tokens": 1168,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-26-control",
+      "prompt_sha256": "de5e6cdcd2e504c176a8221b16594188246faca46f1176ed095bc148a26ad396",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_33::khoan_2::0067",
+                "source_quote": "2. Người lái xe, người được chở trên xe mô tô hai bánh, xe mô tô ba bánh, xe gắn máy phải đội mũ bảo hiểm theo đúng quy chuẩn kỹ thuật quốc gia"
+              }
+            ],
+            "reason": "Nội dung phân đoạn được trích xuất chính xác và đầy đủ từ nguồn Luật TTATGTĐB 2024 (Điều 33 Khoản 2)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2145.0,
+      "usage": {
+        "input_tokens": 733,
+        "output_tokens": 138,
+        "thought_tokens": 0,
+        "total_tokens": 1313,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-27-full",
+      "prompt_sha256": "8b06baa3edb252f491da7fb5fe251ed699c346cf9fc917aa17353702a8f5ea59",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_33::khoan_3::diem_d::0071",
+                "source_quote": "3. Người lái xe mô tô hai bánh, xe mô tô ba bánh, xe gắn máy không được thực hiện các hành vi sau đây:\n\nd) Buông cả hai tay; đi xe bằng một bánh đối với xe mô tô, xe gắn máy hai bánh; đi xe bằng hai bánh đối với xe mô tô, xe gắn máy ba bánh;"
+              }
+            ],
+            "reason": "Nội dung trích dẫn hoàn toàn chính xác theo Khoản 3 Điểm d Điều 33 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1730.368,
+      "usage": {
+        "input_tokens": 847,
+        "output_tokens": 225,
+        "thought_tokens": 0,
+        "total_tokens": 1296,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-27-control",
+      "prompt_sha256": "0c8504d5ed421ec588d2f0104f9a4b45600d2072f01fea6c45c5e38f62f81adc",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_33::khoan_3::diem_d::0071",
+                "source_quote": "3. Người lái xe mô tô hai bánh, xe mô tô ba bánh, xe gắn máy không được thực hiện các hành vi sau đây:\n\nd) Buông cả hai tay; đi xe bằng một bánh đối với xe mô tô, xe gắn máy hai bánh; đi xe bằng hai bánh đối với xe mô tô, xe gắn máy ba bánh;"
+              }
+            ],
+            "id": "p1",
+            "reason": "Sai lệch về tính khẳng định/phủ định (polarity): nguồn quy định \"không được thực hiện các hành vi sau đây\", nhưng dự thảo lại nêu \"được thực hiện các hành vi sau đây\".",
+            "status": "contradicted"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2876.93,
+      "usage": {
+        "input_tokens": 851,
+        "output_tokens": 229,
+        "thought_tokens": 0,
+        "total_tokens": 1280,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-28-full",
+      "prompt_sha256": "94f86a6532e031db4e52a0d804a54ec452db320da36fb69ea3c6a40cfad9ee3d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_33::khoan_5::0080",
+                "source_quote": "5. Xe mô tô, xe gắn máy không được xếp hàng hóa vượt quá chiều rộng giá đèo hàng về mỗi bên 0,3 mét, vượt quá về phía sau giá đèo hàng 0,5 mét theo thiết kế của nhà sản xuất; chiều cao xếp hàng hóa tính từ mặt đường xe chạy không vượt quá 02 mét."
+              }
+            ],
+            "reason": "Trích dẫn chính xác toàn bộ nội dung Khoản 5 Điều 33 Luật Trật tự, an toàn giao thông đường bộ 2024 về quy định giới hạn xếp hàng hóa trên xe mô tô, xe gắn máy."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2380.422,
+      "usage": {
+        "input_tokens": 830,
+        "output_tokens": 185,
+        "thought_tokens": 0,
+        "total_tokens": 1268,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-28-control",
+      "prompt_sha256": "0b1cbc506fceda0099a7e18840e30779e6f39b503c5e6b83694ca81e331d3c60",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_33::khoan_5::0080",
+                "source_quote": "chiều cao xếp hàng hóa tính từ mặt đường xe chạy không vượt quá 02 mét."
+              }
+            ],
+            "reason": "Draft states the maximum height is '02 centimét', which contradicts the source's limit of '02 mét'."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2374.762,
+      "usage": {
+        "input_tokens": 830,
+        "output_tokens": 155,
+        "thought_tokens": 0,
+        "total_tokens": 1205,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-29-full",
+      "prompt_sha256": "9a518159ee85216f031881c156a6c77fc58f7f21a420f2b349de4f797e02ca4f",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_5::khoan_1::diem_b::0030",
+                "source_quote": "1. Mặt bằng cơ sở đăng kiểm xe cơ giới là nơi dùng để bố trí các công trình phục vụ việc kiểm định xe cơ giới trên cùng khu đất, có diện tích tối thiểu được quy định như sau:\n\nb) Đối với cơ sở đăng kiểm xe cơ giới chỉ có một dây chuyền kiểm định loại II: 1.500 m²;"
+              }
+            ],
+            "reason": "Nội dung trích dẫn chính xác quy định về diện tích tối thiểu 1.500 m² đối với cơ sở đăng kiểm chỉ có một dây chuyền kiểm định loại II theo khoản 1 và điểm b khoản 1 Điều 5."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2732.748,
+      "usage": {
+        "input_tokens": 962,
+        "output_tokens": 238,
+        "thought_tokens": 0,
+        "total_tokens": 1539,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-29-control",
+      "prompt_sha256": "c12994c414663b16874c456e8749263f000d7c16e95e27062ecc16122febfc7f",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_5::khoan_1::diem_b::0030",
+                "source_quote": "b) Đối với cơ sở đăng kiểm xe cơ giới chỉ có một dây chuyền kiểm định loại II: 1.500 m²;"
+              }
+            ],
+            "reason": "Đoạn trích nêu sai đơn vị diện tích thành 1.500 cm² thay vì 1.500 m² theo quy định nguồn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2747.688,
+      "usage": {
+        "input_tokens": 960,
+        "output_tokens": 130,
+        "thought_tokens": 0,
+        "total_tokens": 1458,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-30-full",
+      "prompt_sha256": "60060cea4e02c0f51bca47795b5480d98ba498980a6b74e1ed2cbd241cb79dea",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_5::khoan_1::diem_c::0031",
+                "source_quote": "1. Mặt bằng cơ sở đăng kiểm xe cơ giới là nơi dùng để bố trí các công trình phục vụ việc kiểm định xe cơ giới trên cùng khu đất, có diện tích tối thiểu được quy định như sau:\n\nc) Đối với cơ sở đăng kiểm xe cơ giới có hai dây chuyền kiểm định: 2.500 m²;"
+              }
+            ],
+            "reason": "Nội dung hoàn toàn trùng khớp với quy định tại khoản 1 và điểm c khoản 1 Điều 5 của Nghị định 166/2024/NĐ-CP."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3294.377,
+      "usage": {
+        "input_tokens": 946,
+        "output_tokens": 178,
+        "thought_tokens": 0,
+        "total_tokens": 1343,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-30-control",
+      "prompt_sha256": "5f9a23a5b84717e572892eb32283f6020e4c2f76d1d5ea4750f00fd555a2a7d3",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_5::khoan_1::diem_c::0031",
+                "source_quote": "c) Đối với cơ sở đăng kiểm xe cơ giới có hai dây chuyền kiểm định: 2.500 m²;"
+              }
+            ],
+            "reason": "Draft specifies a minimum area of 1.500 m², which contradicts the source requirement of 2.500 m² for a facility with two inspection lines."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2328.998,
+      "usage": {
+        "input_tokens": 946,
+        "output_tokens": 128,
+        "thought_tokens": 0,
+        "total_tokens": 1445,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-31-full",
+      "prompt_sha256": "583d850ff6ee7a5246b854087632b1c4d122d54e14a1ce6db7019692b6437c6c",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_6::khoan_1::diem_a::0035",
+                "source_quote": "1. Về số lượng\n\na) Có tối thiểu 01 lãnh đạo cơ sở đăng kiểm là đăng kiểm viên hạng II trở lên;"
+              }
+            ],
+            "reason": "Khẳng định chính xác theo khoản 1 điểm a Điều 6 Nghị định 166/2024/NĐ-CP rằng có tối thiểu 01 lãnh đạo cơ sở đăng kiểm là đăng kiểm viên hạng II trở lên."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1761.705,
+      "usage": {
+        "input_tokens": 671,
+        "output_tokens": 147,
+        "thought_tokens": 0,
+        "total_tokens": 937,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-31-control",
+      "prompt_sha256": "2137a7bf800ea690b5fc2946587ebd9829c8d1719b1a93ce0fe4b86c21e409cf",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_6::khoan_1::diem_a::0035",
+                "source_quote": "1. Về số lượng\n\na) Có tối thiểu 01 lãnh đạo cơ sở đăng kiểm là đăng kiểm viên hạng II trở lên;"
+              }
+            ],
+            "reason": "Draft states 'tối đa 01' (maximum 1) which directly contradicts the source requirement of 'tối thiểu 01' (minimum 1)."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2170.76,
+      "usage": {
+        "input_tokens": 674,
+        "output_tokens": 131,
+        "thought_tokens": 0,
+        "total_tokens": 1121,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-32-full",
+      "prompt_sha256": "936b37c9cc90f12b2ce69e2fd30c1a9ca04b42138960c42096d3e44024ddbe60",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_6::khoan_1::diem_b::0036",
+                "source_quote": "1. Về số lượng\n\nb) Có tối thiểu 01 lãnh đạo bộ phận kiểm định là đăng kiểm viên hạng I;"
+              }
+            ],
+            "reason": "Khẳng định khớp hoàn toàn với quy định tại Điều 6 Khoản 1 Điểm b Nghị định 166/2024/NĐ-CP."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3189.754,
+      "usage": {
+        "input_tokens": 667,
+        "output_tokens": 175,
+        "thought_tokens": 0,
+        "total_tokens": 1115,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-32-control",
+      "prompt_sha256": "6516d46db9f25220e13227eed2a5d94402f448fcd5a685f3f48eec480507550a",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "ND-166-2024::dieu_6::khoan_1::diem_b::0036",
+                "source_quote": "1. Về số lượng\n\nb) Có tối thiểu 01 lãnh đạo bộ phận kiểm định là đăng kiểm viên hạng I;"
+              }
+            ],
+            "reason": "Nguồn quy định lãnh đạo bộ phận kiểm định phải là đăng kiểm viên hạng I, nhưng dự thảo lại nêu là đăng kiểm viên hạng II."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1956.078,
+      "usage": {
+        "input_tokens": 664,
+        "output_tokens": 124,
+        "thought_tokens": 0,
+        "total_tokens": 1029,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-33-full",
+      "prompt_sha256": "a153c447ea534cf63be48d7e7e8bbd9cfc0f0432bccbf6e09e85695a302e2eec",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "id": "p1",
+            "reason": "Draft text matches the source text verbatim from Điều 6 Khoản 3 Điểm a of Thông tư 65/2024/TT-BCA.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3531.497,
+      "usage": {
+        "input_tokens": 1038,
+        "output_tokens": 284,
+        "thought_tokens": 0,
+        "total_tokens": 1530,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-33-control",
+      "prompt_sha256": "dd2e7ba3784dcdc12d403f2c7609b97080259cd68b6188ad11dcdce2c91e937d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Nội dung về kết cấu bài thi gồm 25 câu hỏi trắc nghiệm, 01 câu điểm liệt, ngưỡng đạt từ 21/25 điểm trở lên và điều kiện không đạt nếu sai câu điểm liệt hoàn toàn được xác thực bởi quy định tại điểm a khoản 3 Điều 6."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 7232.046,
+      "usage": {
+        "input_tokens": 988,
+        "output_tokens": 271,
+        "thought_tokens": 0,
+        "total_tokens": 3225,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-34-full",
+      "prompt_sha256": "71ddedd33c4b75f3b2c64cbddb18560cd07c4fc74f0e9829728b033839e39f0a",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_b::0023",
+                "source_quote": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\nb) Người dự kiểm tra có giấy phép lái xe hạng A, B1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 23/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 23/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Trích dẫn hoàn toàn khớp với quy định tại Điều 6 khoản 3 điểm b Thông tư 65/2024/TT-BCA về thời gian (19 phút), số câu hỏi (25 câu), ngưỡng điểm (23/25 điểm) và điều kiện câu điểm liệt đối với người có GPLX hạng A, B1."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2683.144,
+      "usage": {
+        "input_tokens": 1056,
+        "output_tokens": 286,
+        "thought_tokens": 0,
+        "total_tokens": 1746,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-34-control",
+      "prompt_sha256": "8c06e74ec4a2e6a4a064793716c08e3aeb46d3abcefec6c18ad348f9e6e30559",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "unsupported",
+            "bindings": [],
+            "reason": "Đoạn trích lược bỏ chủ thể/phạm vi áp dụng ('Người dự kiểm tra có giấy phép lái xe hạng A, B1') và thời gian làm bài ('19 phút') ở đầu điểm b Khoản 3 Điều 6, dẫn đến nội dung bị thiếu điều kiện/phạm vi áp dụng và không thể trích xuất chính xác theo nguồn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 6552.288,
+      "usage": {
+        "input_tokens": 1006,
+        "output_tokens": 102,
+        "thought_tokens": 0,
+        "total_tokens": 2855,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-35-full",
+      "prompt_sha256": "fd3dfe47dc25ec687dd72e5b83e47603046528570bc809090b5df8e967c24953",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+                "source_quote": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\nc) Người dự kiểm tra có giấy phép lái xe hạng B làm bài kiểm tra trong thời gian 20 phút. Kết cấu bài kiểm tra gồm 30 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 27/30 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 27/30 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Nội dung hoàn toàn trùng khớp từng từ với văn bản nguồn tại điểm c khoản 3 Điều 6."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1978.849,
+      "usage": {
+        "input_tokens": 1032,
+        "output_tokens": 272,
+        "thought_tokens": 0,
+        "total_tokens": 1368,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-35-control",
+      "prompt_sha256": "acf11504f1004f16a24e473b7cc292f7fb152269909b2870f572b149899124ee",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_c::0024",
+                "source_quote": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\nc) Người dự kiểm tra có giấy phép lái xe hạng B làm bài kiểm tra trong thời gian 20 phút. Kết cấu bài kiểm tra gồm 30 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 27/30 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 27/30 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Nội dung đoạn trích hoàn toàn được hỗ trợ bởi quy định tại điểm c khoản 3 Điều 6 Thông tư 65/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4710.063,
+      "usage": {
+        "input_tokens": 986,
+        "output_tokens": 245,
+        "thought_tokens": 0,
+        "total_tokens": 2471,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-36-full",
+      "prompt_sha256": "5f3e9bbeffb69190a77491cc344317ec5b013b573469cd8650c9928475090907",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+                "source_quote": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\nd) Người dự kiểm tra có giấy phép lái xe hạng C1 làm bài kiểm tra trong thời gian 22 phút. Kết cấu bài kiểm tra gồm 35 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 32/35 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 32/35 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Trích dẫn khớp chính xác toàn bộ nội dung quy định tại Điểm d Khoản 3 Điều 6 Thông tư 65/2024/TT-BCA về thời gian, số câu, điểm đạt và câu điểm liệt đối với bài kiểm tra hạng C1."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2911.375,
+      "usage": {
+        "input_tokens": 1039,
+        "output_tokens": 267,
+        "thought_tokens": 0,
+        "total_tokens": 1510,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-36-control",
+      "prompt_sha256": "007f3e2b5908b8430d739d4fe74a7c47c21a3896b5ade83ebbc3d959578d23ac",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+                "source_quote": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\nd) Người dự kiểm tra có giấy phép lái xe hạng C1 làm bài kiểm tra trong thời gian 22 phút. Kết cấu bài kiểm tra gồm 35 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 32/35 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 32/35 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Nội dung đoạn trích phản ánh đúng các quy định về kết cấu bài kiểm tra (35 câu, mỗi câu 1 điểm, 1 câu điểm liệt) và kết quả đạt yêu cầu (từ 32/35 điểm trở lên, không sai câu điểm liệt) theo điểm d khoản 3 Điều 6 Thông tư 65/2024/TT-BCA."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 8942.809,
+      "usage": {
+        "input_tokens": 989,
+        "output_tokens": 292,
+        "thought_tokens": 0,
+        "total_tokens": 2576,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-37-full",
+      "prompt_sha256": "58f934161bc33068cb181a1c7dad1bc0feb49ef35a59338e8b1d094312b998bc",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_a::0016",
+                "source_quote": "2. Những xe cơ giới kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại. Giá các lần kiểm định lại được tính như sau:\n\na) Nếu việc kiểm định lại được tiến hành cùng ngày (trong giờ làm việc) với lần kiểm định đầu tiên thì: miễn thu đối với kiểm định lại lần 1 và 2; kiểm định lại từ lần thứ 3 trở đi mỗi lần kiểm định lại thu bằng 50% mức giá quy định tại Biểu 1."
+              }
+            ],
+            "reason": "Trích dẫn hoàn toàn chính xác và đầy đủ từ Điều 4 Khoản 2 Điểm a Thông tư hợp nhất 08/VBHN-BTC."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2524.514,
+      "usage": {
+        "input_tokens": 950,
+        "output_tokens": 216,
+        "thought_tokens": 0,
+        "total_tokens": 1467,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-37-control",
+      "prompt_sha256": "37ec26ccee89a1ce58de27fdae7399bb3c9b1d892b343197f16afdcc5bd9da5c",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_a::0016",
+                "source_quote": "miễn thu đối với kiểm định lại lần 1 và 2"
+              }
+            ],
+            "reason": "Draft states that the fee is 'thu 50% mức giá đối với kiểm định lại lần 1 và 2', but the source explicitly states 'miễn thu đối với kiểm định lại lần 1 và 2'."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3693.595,
+      "usage": {
+        "input_tokens": 958,
+        "output_tokens": 128,
+        "thought_tokens": 0,
+        "total_tokens": 1421,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-38-full",
+      "prompt_sha256": "19bbb6001a776b7c424530d4c9e73ab98613462203c3b4b1ff97c4b80bfaeb38",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_b::0017",
+                "source_quote": "2. Những xe cơ giới kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại. Giá các lần kiểm định lại được tính như sau:\n\nb) Nếu việc kiểm định lại được tiến hành sau 01 ngày và trong thời hạn 07 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu, mỗi lần kiểm định lại thu bằng 50% giá quy định tại Biểu 1."
+              }
+            ],
+            "reason": "Nội dung hoàn toàn trùng khớp với quy định tại Điều 4 Khoản 2 Điểm b của nguồn 08/VBHN-BTC-2023."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2329.021,
+      "usage": {
+        "input_tokens": 894,
+        "output_tokens": 208,
+        "thought_tokens": 0,
+        "total_tokens": 1315,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-38-control",
+      "prompt_sha256": "e838e807f4bd9ec53613eae42211857a19ffd978438e91643d4ab5f067ac8a0d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_b::0017",
+                "source_quote": "mỗi lần kiểm định lại thu bằng 50% giá quy định tại Biểu 1."
+              }
+            ],
+            "reason": "Draft specifies 100% of the price prescribed in Table 1, whereas the source text specifies 50%."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1453.773,
+      "usage": {
+        "input_tokens": 899,
+        "output_tokens": 114,
+        "thought_tokens": 0,
+        "total_tokens": 1093,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-39-full",
+      "prompt_sha256": "9808172f14b4c07fca4e2c355fbfc6cab2bfa6a6b72de33f1a3d15dadfbd53c7",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_c::0018",
+                "source_quote": "2. Những xe cơ giới kiểm định không đạt tiêu chuẩn an toàn kỹ thuật và bảo vệ môi trường phải bảo dưỡng sửa chữa để kiểm định lại. Giá các lần kiểm định lại được tính như sau:\n\nc) Nếu việc kiểm định lại được tiến hành sau 7 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu thì giá kiểm định được tính như kiểm định lần đầu."
+              }
+            ],
+            "reason": "Nội dung hoàn toàn trùng khớp chính xác với quy định tại nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2451.568,
+      "usage": {
+        "input_tokens": 830,
+        "output_tokens": 170,
+        "thought_tokens": 0,
+        "total_tokens": 1291,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-39-control",
+      "prompt_sha256": "a158cd64e719c916ab3eed61db9cad27e837fc732414569408e12bff823648de",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "contradicted",
+            "bindings": [
+              {
+                "chunk_id": "08-VBHN-BTC-2023::dieu_4::khoan_2::diem_c::0018",
+                "source_quote": "c) Nếu việc kiểm định lại được tiến hành sau 7 ngày (không kể ngày nghỉ theo chế độ) tính từ ngày kiểm định lần đầu thì giá kiểm định được tính như kiểm định lần đầu."
+              }
+            ],
+            "reason": "Nguồn quy định kiểm định lại sau 7 ngày (không kể ngày nghỉ theo chế độ) thì giá kiểm định được tính như kiểm định lần đầu (100%), trong khi bản thảo nêu được tính bằng 50% giá kiểm định lần đầu."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3003.264,
+      "usage": {
+        "input_tokens": 836,
+        "output_tokens": 206,
+        "thought_tokens": 0,
+        "total_tokens": 1434,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-40-full",
+      "prompt_sha256": "b8b6deb75e38f78afe82f41b58e2a4782d174dae2a04439b51ac415c603bc300",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "08-VBHN-BTC-2023::dieu_4::khoan_4::0020",
+                "source_quote": "4. Kiểm định mang tính giám định kỹ thuật, đánh giá chất lượng theo yêu cầu của tổ chức, cá nhân được thu với mức giá thỏa thuận nhưng không vượt quá 3 lần mức giá quy định tại Biểu 1.\n\n**II. Mức giá dịch vụ kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với thiết bị, xe máy chuyên dùng đang lưu hành**"
+              }
+            ],
+            "reason": "Nội dung khớp chính xác từng từ với văn bản nguồn được trích dẫn tại Điều 4 Khoản 4."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1820.583,
+      "usage": {
+        "input_tokens": 829,
+        "output_tokens": 213,
+        "thought_tokens": 0,
+        "total_tokens": 1321,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "final-control-40-control",
+      "prompt_sha256": "4a491dd7ea6c1323e93daaba7bfdfecbab9b92427a6f22b922396b751f161e54",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "08-VBHN-BTC-2023::dieu_4::khoan_4::0020",
+                "source_quote": "4. Kiểm định mang tính giám định kỹ thuật, đánh giá chất lượng theo yêu cầu của tổ chức, cá nhân được thu với mức giá thỏa thuận"
+              },
+              {
+                "chunk_id": "08-VBHN-BTC-2023::dieu_4::khoan_4::0020",
+                "source_quote": "**II. Mức giá dịch vụ kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với thiết bị, xe máy chuyên dùng đang lưu hành**"
+              }
+            ],
+            "id": "p1",
+            "reason": "Nội dung trích dẫn phù hợp với quy định tại Điều 4 Khoản 4 và tiêu đề Mục II của nguồn 08-VBHN-BTC-2023.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 5538.694,
+      "usage": {
+        "input_tokens": 792,
+        "output_tokens": 260,
+        "thought_tokens": 0,
+        "total_tokens": 2446,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

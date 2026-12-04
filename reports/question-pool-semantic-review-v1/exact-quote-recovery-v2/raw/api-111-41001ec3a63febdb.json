@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0372",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ sở đăng kiểm",
+            "quote": "cắt góc giấy chứng nhận kiểm định đối với trường hợp phương tiện có kết quả kiểm định không đạt do: khiếm khuyết, hư hỏng quan trọng (MaD); khiếm khuyết, hư hỏng nguy hiểm (DD)."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query is fully and accurately answered by the positive visible passage, establishing both the subject and the precise conditions (MaD and DD defects) for cutting the corner of the inspection certificate.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0399",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "phôi giấy chứng nhận kiểm định và tem kiểm định",
+            "quote": "Các phôi giấy chứng nhận kiểm định và tem kiểm định theo mẫu tại Thông tư số 16/2021/TT-BGTVT ngày 12 tháng 8 năm 2021 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm định an toàn kỹ thuật và bảo vệ môi trường phương tiện giao thông cơ giới đường bộ, Thông tư số 16/2014/TT-BGTVT ngày 13 tháng 5 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về điều kiện đối với xe chở hàng bốn bánh có gắn động cơ và người điều khiển tham gia giao thông đường bộ, Thông tư số 86/2014/TT-BGTVT ngày 31 tháng 12 năm 2014 của Bộ trưởng Bộ Giao thông vận tải quy định về điều kiện đối với xe chở người bốn bánh có gắn động cơ và người điều khiển tham gia giao thông trong phạm vi hạn chế, Thông tư số 89/2015/TT-BGTVT ngày 31 tháng 12 năm 2015 của Bộ trưởng Bộ Giao thông vận tải quy định về kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe máy chuyên dùng đã sản xuất thì được tiếp tục sử dụng đến hết ngày 30 tháng 6 năm 2025."
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query is fully answerable using the positive visible text, providing the exact expiration date for the continued use of the specified inspection blanks and stamps.",
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 3921,
+    "completion_tokens": 761,
+    "total_tokens": 4682
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.94
+}

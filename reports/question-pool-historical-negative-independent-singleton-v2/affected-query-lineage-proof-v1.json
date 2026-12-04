@@ -1,0 +1,64 @@
+{
+  "reviewer": "Codex /root/negative_finish",
+  "scope": "Read-only semantic lineage check for two sample edge queries; four actual replacement passages read",
+  "queries": [
+    {
+      "query_id": "s500_0046",
+      "replacement_negatives": [
+        "s500_0046::historical-negative-deficit::1",
+        "s500_0046::historical-negative-deficit::2"
+      ],
+      "content_distinct_count": 2,
+      "fact_revision_sha256": "05962d5dd225e8ee51003dc00ec023fb54e53557617877ec6bf4b00513958d69",
+      "prior_same_query_pair_dispositions": [
+        {
+          "id": "s500_0046::historical-rejudge::0",
+          "label": "unlabeled"
+        },
+        {
+          "id": "s500_0046::historical-rejudge::1",
+          "label": "unlabeled"
+        },
+        {
+          "id": "s500_0046::historical-rejudge::2",
+          "label": "unlabeled"
+        },
+        {
+          "id": "s500_0046::historical-rejudge::3",
+          "label": "negative"
+        }
+      ],
+      "semantic_replacement_minimum_two": true,
+      "source_token_global_gate_not_recertified": true
+    },
+    {
+      "query_id": "s500_0077",
+      "replacement_negatives": [
+        "s500_0077::historical-negative-deficit::1",
+        "s500_0077::historical-negative-deficit::2"
+      ],
+      "content_distinct_count": 2,
+      "fact_revision_sha256": "83e6b2b16e0732a32ac853f66411e5a90ef3405804d5ad67fea7a4b7de4db01b",
+      "prior_same_query_pair_dispositions": [
+        {
+          "id": "s500_0077::historical-rejudge::0",
+          "label": "partial"
+        },
+        {
+          "id": "s500_0077::historical-rejudge::1",
+          "label": "negative"
+        }
+      ],
+      "semantic_replacement_minimum_two": true,
+      "source_token_global_gate_not_recertified": true
+    }
+  ],
+  "correction": "Initial message wrongly implied historical negativefalseaccept. Actual historical-v1/resume-v1 pair0046/0 already unlabeled;0077/0 alreadypartial. No new historicalnegativefalseaccept established. NewSonnet0077/0 contradictoryschema is keptinvalid pendingone boundedrejudge.",
+  "inputs": {
+    "reports\\question-pool-historical-negative-deficit-v1\\packets.json": "398eecda17ea96e3610d361c915bd2aa0d5dceaadd3fe9c8aa9196659dbb2bc5",
+    "reports\\question-pool-historical-negative-deficit-v3-root-review\\reviews.json": "b710b293a66d24ae8acefec88fce804c8ad886ca755a275f9c7db12d0eee295f",
+    "reports\\question-pool-historical-negative-deficit-v3-root-review\\manifest.json": "a3ead9bdcb5eb2ae7eb8494bbdb3e6f89551d554558ceab46e6276d7f0ebf1c4",
+    "reports\\question-pool-historical-negative-review-resume-v1\\results.json": "e4cc2fc138d58659973502aec00185b68c117deaac5f1c0ecf6ff739991e4cd5"
+  },
+  "train_admitted": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-7g_kao39HZq31e8P_eeN2As",
+  "object": "chat.completion",
+  "created": 1793331183,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0090::historical-rejudge::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses inspection fees for motor vehicles, which is completely unrelated to financial sources for road infrastructure.\"\n    },\n    {\n      \"id\": \"s500_0096::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses inspection fees for re-inspections of motor vehicles, unrelated to traffic safety principles or prevention of violations.\"\n    },\n    {\n      \"id\": \"s500_0096::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage lists items excluded from maximum/specific inspection service prices, completely unrelated to traffic safety principles.\"\n    },\n    {\n      \"id\": \"s500_0106::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses contents of investigation for road traffic accidents without signs of a crime (specifically listing other activities), but does not state who is recorded for testimonies.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4101,
+    "completion_tokens": 398,
+    "total_tokens": 4499
+  }
+}

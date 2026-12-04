@@ -23,6 +23,10 @@ def _family(action: str, query: str, *, has_actor: bool, profile_intent: str | N
     folded = action.casefold()
     action_folded = strip_vietnamese_accents(action)
     query_folded = strip_vietnamese_accents(query)
+    if "thue xe tu lai" in action_folded and "giay phep lai xe" in action_folded:
+        return "reference_direct", "direct"
+    if profile_intent == "expired_driver_license":
+        return "direct_penalty_common_vehicle", "branch_common_vehicle"
     if "danh sach xe uu tien" in action_folded:
         return "reference_direct", "direct"
     if profile_intent == "alcohol_violation" and (
@@ -77,7 +81,18 @@ def build_legal_answer_plan(
     if parsed.query_type == QUERY_EXACT_CITATION:
         return LegalAnswerPlan("bypass", reason_codes=("exact_or_validity_bypass",))
     if parsed.query_type == QUERY_VALIDITY:
-        return LegalAnswerPlan("refuse", reason_codes=("validity_metadata_required",))
+        return LegalAnswerPlan(
+            "direct",
+            issues=(PlannedIssue(
+                "validity_1",
+                query,
+                "validity_direct",
+                "direct",
+                query,
+                profile_intent="validity_transition",
+            ),),
+            reason_codes=("validity_evidence_required",),
+        )
     if len(parsed.issues) > MAX_ISSUES:
         return LegalAnswerPlan("clarify", reason_codes=("issue_cap_exceeded",))
     v2_by_id = {issue.issue_id: issue for issue in v2_result.issues} if v2_result is not None else {}
@@ -160,7 +175,7 @@ def build_legal_answer_plan(
                 upper_word = "den" if root_situation.speed_excess_upper_inclusive else "duoi"
                 focused_query = (
                     f"{focused_query} vuot toc do {lower_word} "
-                    f"{root_situation.speed_excess_lower_kmh:g} {upper_word} "
+                    f"{root_situation.speed_excess_lower_kmh:g} km/h {upper_word} "
                     f"{root_situation.speed_excess_upper_kmh:g} km/h"
                 )
             policy = resolve_leaf_policy(

@@ -1,0 +1,697 @@
+{
+  "schema": "codex-source-coverage-review-v1",
+  "review_revision": "semantic-remaining-v40-codex",
+  "input_packet": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v10\\packets.jsonl",
+  "input_packet_sha256": "cb0ffacd415d6708d0f991190362b9e956d76f618bcacd69540de12d33f50405",
+  "packet_hashes": {
+    "61": "22e58901ae4140124a6c07c52d50ab0ab4812694238ec33b39df191b2aad1050",
+    "62": "0844da3e2a6b4ba513a3ec4c34aea897576736104b39dbdbb5ac6c57abd6e49d"
+  },
+  "bindings_path": "reports\\question-pool-coverage-receipt-ledger-v1\\units.silver.jsonl",
+  "bindings_sha256": "0d007ff2d3660ed9846b431ec35dc4e887aa479ad860496579bc431fdf3d3b16",
+  "scope_bindings_path": "reports\\question-pool-coverage-receipt-ledger-v1\\source-bindings.jsonl",
+  "scope_bindings_sha256": "3c756865656b9057d53ad9fe7be27cfd7f77d90213e04e10abb35f828de7b019",
+  "source_documents": {
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md": "c24052dfac136da745280ee085ad7b88d815033d2510bba2348d4ae88fdb3b48"
+  },
+  "source_location": "ND-218-2026-PART1 Articles 23, 26, and 31 (batches 61-62); prior V39 unit/body corrections for ND-184-2025 Article 28 and ND-218-2026 Article 16",
+  "supersedes_artifact": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v40-codex\\adjudication-corrections-v39.json",
+  "supersedes_sha256": "9bae34d9a7b424978cfe38d3d640e6fb520bf6d9ba70cb5dbaff7d0bb34c8716",
+  "reviewer": "Codex /root (manual source-grounded review)",
+  "batches": [
+    61,
+    62
+  ],
+  "unit_count": 17,
+  "body_count": 12,
+  "unit_verdicts": {
+    "supported": 15,
+    "unsupported": 2
+  },
+  "body_verdicts": {
+    "complete_local": 10,
+    "gap": 2,
+    "excluded_locator": 0,
+    "excluded_dependency": 0
+  },
+  "units": [
+    {
+      "unit_id": "ae2cbbd1130e221cc7452d59f7644aafbdc42796",
+      "body_id": "ND-218-2026::dieu_23::coverage_batch_1|sourcebody:0f961807fd9d3ed7d511acb2",
+      "body_sha256": "88b082a0772f58f5365fa1a33fdecc206d1f68d3f7724c6b4787197720dff0a4",
+      "fact": "Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành tại Việt Nam cho phương tiện của Trung Quốc bằng văn bản và trả lại Giấy phép vận tải đường bộ quốc tế giữa Việt Nam và Trung Quốc cho tổ chức, đơn vị kinh doanh vận tải.",
+      "fact_sha256": "e798ea6a582056045f3e1dd8868b1600ce0ed75e74caaf6fe51de96016730d5e",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_23::khoan_1::0165",
+        "quotes": [
+          "1. Sửa đổi điểm b khoản 4 như sau:\n\"b) Trong thời hạn 01 ngày làm việc, kể từ khi nhận đủ hồ sơ hợp lệ theo\nquy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành tại Việt\nNam cho phương tiện cho phương tiện của Trung Quốc. Cơ quan có thẩm quyền\nthực hiện việc gia hạn bằng văn bản và trả lại Giấy phép vận tải đường bộ quốc\ntế giữa Việt Nam và Trung Quốc cho tổ chức, đơn vị kinh doanh vận tải. Trường\nhợp không gia hạn, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do;\"."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 25,
+        "quote": "1. Sửa đổi điểm b khoản 4 như sau:\n\"b) Trong thời hạn 01 ngày làm việc, kể từ khi nhận đủ hồ sơ hợp lệ theo\nquy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành tại Việt\nNam cho phương tiện cho phương tiện của Trung Quốc. Cơ quan có thẩm quyền\nthực hiện việc gia hạn bằng văn bản và trả lại Giấy phép vận tải đường bộ quốc\ntế giữa Việt Nam và Trung Quốc cho tổ chức, đơn vị kinh doanh vận tải. Trường\nhợp không gia hạn, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do;\".",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 23. Sửa đổi, bổ sung một số điểm, khoản của Điều 49"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "17b4a50e857e530d2c2bfa37bce72d4ebe784358",
+      "body_id": "ND-218-2026::dieu_23::coverage_batch_1|sourcebody:0f961807fd9d3ed7d511acb2",
+      "body_sha256": "88b082a0772f58f5365fa1a33fdecc206d1f68d3f7724c6b4787197720dff0a4",
+      "fact": "Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định, trường hợp không gia hạn thời gian lưu hành tại Việt Nam cho phương tiện của Trung Quốc, cơ quan có thẩm quyền phải trả lời bằng văn bản nêu rõ lý do.",
+      "fact_sha256": "351f2f2a1bc21272526defe868d625a3e2e6d289ec639f41ca3c008b84ecc22e",
+      "verdict": "unsupported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_23::khoan_1::0165",
+        "quotes": [
+          "1. Sửa đổi điểm b khoản 4 như sau:\n\"b) Trong thời hạn 01 ngày làm việc, kể từ khi nhận đủ hồ sơ hợp lệ theo\nquy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành tại Việt\nNam cho phương tiện cho phương tiện của Trung Quốc. Cơ quan có thẩm quyền\nthực hiện việc gia hạn bằng văn bản và trả lại Giấy phép vận tải đường bộ quốc\ntế giữa Việt Nam và Trung Quốc cho tổ chức, đơn vị kinh doanh vận tải. Trường\nhợp không gia hạn, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do;\"."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 25,
+        "quote": "1. Sửa đổi điểm b khoản 4 như sau:\n\"b) Trong thời hạn 01 ngày làm việc, kể từ khi nhận đủ hồ sơ hợp lệ theo\nquy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành tại Việt\nNam cho phương tiện cho phương tiện của Trung Quốc. Cơ quan có thẩm quyền\nthực hiện việc gia hạn bằng văn bản và trả lại Giấy phép vận tải đường bộ quốc\ntế giữa Việt Nam và Trung Quốc cho tổ chức, đơn vị kinh doanh vận tải. Trường\nhợp không gia hạn, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do;\".",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 23. Sửa đổi, bổ sung một số điểm, khoản của Điều 49"
+      ],
+      "dependency_evidence": [],
+      "reason": "The source gives a one-working-day deadline for extending the permit, but the separate refusal sentence only requires a written, reasoned reply and states no deadline. Unsupported as phrased.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "58611b8a567521bd22ea5d0a457320016223f6f5",
+      "body_id": "ND-218-2026::dieu_23::coverage_batch_1|sourcebody:e33ce052ebc87190371b1967",
+      "body_sha256": "5939238739d0134f2bb0e548e0a2023c41431bea454b039590e5eba3ca3626d9",
+      "fact": "Cơ quan có thẩm quyền [ngữ cảnh nguồn] thực hiện trả kết quả thủ tục gia hạn thời gian lưu hành cho đơn vị kinh doanh vận tải bằng hình thức bản điện tử hợp lệ trên VNeID hoặc Hệ thống công nghệ thông tin tập trung của Bộ Xây dựng.",
+      "fact_sha256": "977bff4b5b88816c5a9c4dcec64edb5b37ecbd8881ab3027e605601392ebfc70",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_23::khoan_2::0166",
+        "quotes": [
+          "2. Bổ sung điểm c vào khoản 4 như sau:\n\"c) Trả kết quả cho đơn vị kinh doanh vận tải bằng các hình thức: Bản\nđiện tử hợp lệ trên VNeID hoặc Hệ thống công nghệ thông tin tập trung của Bộ\nXây dựng. Bản giấy văn bản gia hạn (nếu có) và Giấy phép vận tải đường bộ\nquốc tế giữa Việt Nam và Trung Quốc tại Trung tâm phục vụ hành chính công\nhoặc được gửi qua dịch vụ bưu chính.\"."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 25,
+        "quote": "2. Bổ sung điểm c vào khoản 4 như sau:\n\"c) Trả kết quả cho đơn vị kinh doanh vận tải bằng các hình thức: Bản\nđiện tử hợp lệ trên VNeID hoặc Hệ thống công nghệ thông tin tập trung của Bộ\nXây dựng. Bản giấy văn bản gia hạn (nếu có) và Giấy phép vận tải đường bộ\nquốc tế giữa Việt Nam và Trung Quốc tại Trung tâm phục vụ hành chính công\nhoặc được gửi qua dịch vụ bưu chính.\".",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 23. Sửa đổi, bổ sung một số điểm, khoản của Điều 49"
+      ],
+      "dependency_evidence": [
+        {
+          "chunk_id": "ND-218-2026-PART1::dieu_23::khoan_1::0165",
+          "context_quote": null,
+          "quote": "1. Sửa đổi điểm b khoản 4 như sau:\n\"b) Trong thời hạn 01 ngày làm việc, kể từ khi nhận đủ hồ sơ hợp lệ theo\nquy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành tại Việt\nNam cho phương tiện cho phương tiện của Trung Quốc. Cơ quan có thẩm quyền\nthực hiện việc gia hạn bằng văn bản và trả lại Giấy phép vận tải đường bộ quốc\ntế giữa Việt Nam và Trung Quốc cho tổ chức, đơn vị kinh doanh vận tải. Trường\nhợp không gia hạn, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do;\".",
+          "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md"
+        }
+      ],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "de17eadfdd8acdfa7e30010a1c3b83802b65f0e8",
+      "body_id": "ND-218-2026::dieu_23::coverage_batch_1|sourcebody:e33ce052ebc87190371b1967",
+      "body_sha256": "5939238739d0134f2bb0e548e0a2023c41431bea454b039590e5eba3ca3626d9",
+      "fact": "Cơ quan có thẩm quyền [ngữ cảnh nguồn] thực hiện trả kết quả thủ tục gia hạn thời gian lưu hành cho đơn vị kinh doanh vận tải bằng hình thức bản giấy văn bản gia hạn (nếu có) và Giấy phép vận tải đường bộ quốc tế giữa Việt Nam và Trung Quốc tại Trung tâm phục vụ hành chính công hoặc gửi qua dịch vụ bưu chính.",
+      "fact_sha256": "19a98400c6912e3c5bffa0c75c18a06e8da9c4e957ff02108cdb5a06c1472eeb",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_23::khoan_2::0166",
+        "quotes": [
+          "2. Bổ sung điểm c vào khoản 4 như sau:\n\"c) Trả kết quả cho đơn vị kinh doanh vận tải bằng các hình thức: Bản\nđiện tử hợp lệ trên VNeID hoặc Hệ thống công nghệ thông tin tập trung của Bộ\nXây dựng. Bản giấy văn bản gia hạn (nếu có) và Giấy phép vận tải đường bộ\nquốc tế giữa Việt Nam và Trung Quốc tại Trung tâm phục vụ hành chính công\nhoặc được gửi qua dịch vụ bưu chính.\"."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 25,
+        "quote": "2. Bổ sung điểm c vào khoản 4 như sau:\n\"c) Trả kết quả cho đơn vị kinh doanh vận tải bằng các hình thức: Bản\nđiện tử hợp lệ trên VNeID hoặc Hệ thống công nghệ thông tin tập trung của Bộ\nXây dựng. Bản giấy văn bản gia hạn (nếu có) và Giấy phép vận tải đường bộ\nquốc tế giữa Việt Nam và Trung Quốc tại Trung tâm phục vụ hành chính công\nhoặc được gửi qua dịch vụ bưu chính.\".",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 23. Sửa đổi, bổ sung một số điểm, khoản của Điều 49"
+      ],
+      "dependency_evidence": [
+        {
+          "chunk_id": "ND-218-2026-PART1::dieu_23::khoan_1::0165",
+          "context_quote": null,
+          "quote": "1. Sửa đổi điểm b khoản 4 như sau:\n\"b) Trong thời hạn 01 ngày làm việc, kể từ khi nhận đủ hồ sơ hợp lệ theo\nquy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành tại Việt\nNam cho phương tiện cho phương tiện của Trung Quốc. Cơ quan có thẩm quyền\nthực hiện việc gia hạn bằng văn bản và trả lại Giấy phép vận tải đường bộ quốc\ntế giữa Việt Nam và Trung Quốc cho tổ chức, đơn vị kinh doanh vận tải. Trường\nhợp không gia hạn, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do;\".",
+          "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md"
+        }
+      ],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "0c0537eb511e826575811c4c236b21e303279fff",
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:95051792f1feb31ce4b31edc",
+      "body_sha256": "f654d0e0e5fab1ebafc1947914e3c0683192bf9f5b2d8cd0163d76ba267e29a2",
+      "fact": "Thành phần hồ sơ đề nghị cấp, cấp lại giấy phép đối với phương tiện thương mại gồm bản chính hoặc biểu mẫu điện tử văn bản đề nghị cấp, cấp lại giấy phép theo Mẫu số 04 Phụ lục XI kèm theo Nghị định này.",
+      "fact_sha256": "281dfab928e782d3df8a995a6f4b155447bd8543c7da648ad246bd1f5c70267b",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_26::khoan_1::diem_a::0185",
+        "quotes": [
+          "1. Sửa đổi, bổ sung khoản 2 như sau:\n\"2. Thành phần hồ sơ đề nghị cấp, cấp lại giấy phép đối với phương tiện thương mại gồm:",
+          "a) Bản chính hoặc biểu mẫu điện tử văn bản đề nghị cấp, cấp lại giấy phép theo Mẫu số 04 Phụ lục XI kèm theo Nghị định này;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 28,
+        "quote": "1. Sửa đổi, bổ sung khoản 2 như sau:\n\"2. Thành phần hồ sơ đề nghị cấp, cấp lại giấy phép đối với phương tiện thương mại gồm:\n\na) Bản chính hoặc biểu mẫu điện tử văn bản đề nghị cấp, cấp lại giấy phép theo Mẫu số 04 Phụ lục XI kèm theo Nghị định này;",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 26. Sửa đổi, bổ sung một số điểm, khoản của Điều 53"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "9fd2353f081e3d901700cc22d6d3b862024a4628",
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:0eff565d810d132d5cb40d31",
+      "body_sha256": "f4b4d4dd61e9a83444ee4ef21bbac99e71d288c520909d00d25f5fdf4a5f015b",
+      "fact": "Trường hợp phương tiện không thuộc quyền sở hữu của đơn vị kinh doanh vận tải, trong hồ sơ đề nghị cấp, cấp lại giấy phép đối với phương tiện thương mại phải xuất trình bản sao hoặc bản sao điện tử của hợp đồng thuê phương tiện với tổ chức, cá nhân hoặc hợp đồng dịch vụ giữa thành viên và hợp tác xã hoặc hợp đồng hợp tác kinh doanh hoặc hợp đồng cho thuê tài chính (đối với trường hợp cho thuê tài chính).",
+      "fact_sha256": "3e35a0632c6728c101cbfe28cab5f304f0bacd4e002dbd72a352cca2760be22d",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_26::khoan_1::diem_b::0186",
+        "quotes": [
+          "1. Sửa đổi, bổ sung khoản 2 như sau:\n\"2. Thành phần hồ sơ đề nghị cấp, cấp lại giấy phép đối với phương tiện thương mại gồm:",
+          "b) Trường hợp phương tiện không thuộc quyền sở hữu của đơn vị kinh doanh vận tải thì xuất trình bản sao hoặc bản sao điện tử của: hợp đồng thuê phương tiện với tổ chức, cá nhân hoặc hợp đồng dịch vụ giữa thành viên và hợp tác xã hoặc hợp đồng hợp tác kinh doanh hoặc hợp đồng cho thuê tài chính (đối với trường hợp cho thuê tài chính).\"."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 28,
+        "quote": "1. Sửa đổi, bổ sung khoản 2 như sau:\n\"2. Thành phần hồ sơ đề nghị cấp, cấp lại giấy phép đối với phương tiện thương mại gồm:\n\nb) Trường hợp phương tiện không thuộc quyền sở hữu của đơn vị kinh doanh vận tải thì xuất trình bản sao hoặc bản sao điện tử của: hợp đồng thuê phương tiện với tổ chức, cá nhân hoặc hợp đồng dịch vụ giữa thành viên và hợp tác xã hoặc hợp đồng hợp tác kinh doanh hoặc hợp đồng cho thuê tài chính (đối với trường hợp cho thuê tài chính).\".",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 26. Sửa đổi, bổ sung một số điểm, khoản của Điều 53"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "bdbf4699338240224602967b7a624444edfe6b78",
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:9fbf451dcc9c9f7c13ddb9a2",
+      "body_sha256": "63934147bb9c246fd993999602bf5ac6ccaf9dc84121cb2cb812437285cd6452",
+      "fact": "Trường hợp phương tiện không thuộc quyền sở hữu của tổ chức, cá nhân, trong hồ sơ đề nghị cấp giấy phép phải xuất trình bản sao hoặc bản sao điện tử hợp đồng thuê phương tiện.",
+      "fact_sha256": "d4cb03eb6e9225258e0641ba8b6f94552e938520a637a0813d0957aac2e65e00",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_26::khoan_2::0187",
+        "quotes": [
+          "2. Sửa đổi, bổ sung điểm b khoản 3 như sau:\n\"b) Trường hợp phương tiện không thuộc quyền sở hữu của tổ chức, cá nhân phải xuất trình bản sao hoặc bản sao điện tử hợp đồng thuê phương tiện;\"."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 28,
+        "quote": "2. Sửa đổi, bổ sung điểm b khoản 3 như sau:\n\"b) Trường hợp phương tiện không thuộc quyền sở hữu của tổ chức, cá nhân phải xuất trình bản sao hoặc bản sao điện tử hợp đồng thuê phương tiện;\".",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 26. Sửa đổi, bổ sung một số điểm, khoản của Điều 53"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "a34606f8710330fe40ef68a27a0ff0c8c43c8598",
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:6ede07dba67cad67a0602bfc",
+      "body_sha256": "c8f2a18ff8a26bf6d83a0f3774d917e9d9a2cc51e0c7617391fc9f0a5a91108f",
+      "fact": "Đối với trường hợp xe công vụ và xe của các cơ quan ngoại giao, tổ chức quốc tế đi công tác, hồ sơ đề nghị cấp giấy phép phải có bản sao hoặc bản sao điện tử Quyết định cử đi công tác của cơ quan có thẩm quyền.",
+      "fact_sha256": "9a27fb1d3a43667fba6ceaf225fcb2bfbf6699b7edf12644db161dc5a80414af",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_26::khoan_3::0188",
+        "quotes": [
+          "3. Sửa đổi, bổ sung điểm c khoản 3 như sau:\n\"c) Bản sao hoặc bản sao điện tử Quyết định cử đi công tác của cơ quan có thẩm quyền (đối với trường hợp xe công vụ và xe của các cơ quan ngoại giao, tổ chức quốc tế đi công tác);\"."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 28,
+        "quote": "3. Sửa đổi, bổ sung điểm c khoản 3 như sau:\n\"c) Bản sao hoặc bản sao điện tử Quyết định cử đi công tác của cơ quan có thẩm quyền (đối với trường hợp xe công vụ và xe của các cơ quan ngoại giao, tổ chức quốc tế đi công tác);\".",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 26. Sửa đổi, bổ sung một số điểm, khoản của Điều 53"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "21071ef49ffa5f51c50267af204efbeadd16f0f1",
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:62f774a28644395109ee9be4",
+      "body_sha256": "af9d4a0adbe4887e8e4abf88f3f4103e9d9422830fea9d0660f7551830959ef4",
+      "fact": "Đối với tổ chức, đơn vị phục vụ các công trình, dự án hoặc hoạt động kinh doanh trên lãnh thổ Lào, hồ sơ đề nghị cấp giấy phép phải có bản sao hoặc bản sao điện tử của hợp đồng hoặc tài liệu chứng minh tổ chức, đơn vị đang thực hiện công trình, dự án hoặc hoạt động kinh doanh trên lãnh thổ Lào, kèm bản dịch hợp đồng hoặc tài liệu ra tiếng Việt được chứng thực hoặc chứng nhận bởi cơ quan công chứng đối với trường hợp hợp đồng, tài liệu bằng tiếng nước ngoài.",
+      "fact_sha256": "dd722a434ac4d2eee74caff70e3ba25a83d696705c52cba890393c6170027784",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_26::khoan_4::0189",
+        "quotes": [
+          "4. Sửa đổi, bổ sung điểm d khoản 3 như sau:\n\"d) Bản sao hoặc bản sao điện tử của: hợp đồng hoặc tài liệu chứng minh tổ chức, đơn vị đang thực hiện công trình, dự án hoặc hoạt động kinh doanh trên lãnh thổ Lào (đối với tổ chức, đơn vị phục vụ các công trình, dự án hoặc\nhoạt động kinh doanh trên lãnh thổ Lào) kèm bản dịch hợp đồng hoặc tài liệu ra tiếng Việt được chứng thực hoặc chứng nhận bởi cơ quan công chứng đối với trường hợp hợp đồng, tài liệu bằng tiếng nước ngoài.\"."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 28,
+        "quote": "4. Sửa đổi, bổ sung điểm d khoản 3 như sau:\n\"d) Bản sao hoặc bản sao điện tử của: hợp đồng hoặc tài liệu chứng minh tổ chức, đơn vị đang thực hiện công trình, dự án hoặc hoạt động kinh doanh trên lãnh thổ Lào (đối với tổ chức, đơn vị phục vụ các công trình, dự án hoặc\nhoạt động kinh doanh trên lãnh thổ Lào) kèm bản dịch hợp đồng hoặc tài liệu ra tiếng Việt được chứng thực hoặc chứng nhận bởi cơ quan công chứng đối với trường hợp hợp đồng, tài liệu bằng tiếng nước ngoài.\".",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 26. Sửa đổi, bổ sung một số điểm, khoản của Điều 53"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "bb9433e36055b673ed91336586425dbff77aefe8",
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:f1e0f019a8507213bdb5ef12",
+      "body_sha256": "1d500b4928f3d8158ed4a11457a5ed5b19906ffca1759083b9f089ca37ab106a",
+      "fact": "Tổ chức, cá nhân, đơn vị kinh doanh vận tải nộp 01 bộ hồ sơ đề nghị cấp, cấp lại Giấy phép liên vận giữa Việt Nam và Lào đến cơ quan có thẩm quyền cấp giấy phép theo một trong các hình thức: trực tiếp, trực tuyến tại Cổng dịch vụ công quốc gia, dịch vụ bưu chính.",
+      "fact_sha256": "d9cabcfdd787c31b9429378e0b2f7284f15c5ed88125ae390f152e0ca4797244",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_26::khoan_5::diem_a::0190",
+        "quotes": [
+          "5. Sửa đổi, bổ sung khoản 5 như sau:\n\"5. Trình tự, thủ tục",
+          "a) Tổ chức, cá nhân, đơn vị kinh doanh vận tải nộp 01 bộ hồ sơ đề nghị cấp, cấp lại Giấy phép liên vận giữa Việt Nam và Lào đến cơ quan có thẩm quyền cấp giấy phép theo một trong các hình thức sau: trực tiếp, trực tuyến tại\nCổng dịch vụ công quốc gia, dịch vụ bưu chính;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 28,
+        "quote": "5. Sửa đổi, bổ sung khoản 5 như sau:\n\"5. Trình tự, thủ tục\n\na) Tổ chức, cá nhân, đơn vị kinh doanh vận tải nộp 01 bộ hồ sơ đề nghị cấp, cấp lại Giấy phép liên vận giữa Việt Nam và Lào đến cơ quan có thẩm quyền cấp giấy phép theo một trong các hình thức sau: trực tiếp, trực tuyến tại\nCổng dịch vụ công quốc gia, dịch vụ bưu chính;",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 26. Sửa đổi, bổ sung một số điểm, khoản của Điều 53"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "07eae1826f3b907188d7821922c31cf7b9078985",
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:2d0b222e1d4544c44ec15d9d",
+      "body_sha256": "a84825519675b03f2a6b3968a2aba5f3c50b1f0fd7ca8a0d7ec451426cff2f85",
+      "fact": "Cơ quan có thẩm quyền cấp giấy phép tiếp nhận hồ sơ, kiểm tra; trường hợp tiếp nhận hồ sơ trực tiếp tại cơ quan có thẩm quyền cấp giấy phép hoặc qua dịch vụ bưu chính, cán bộ tiếp nhận hồ sơ cập nhật thông tin của hồ sơ đúng theo quy định vào hệ thống dịch vụ công trực tuyến.",
+      "fact_sha256": "09e902afc2d8d8f5fc915c14fae25d3ac75d120272a234c443872cc86066459b",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_26::khoan_5::diem_b::0191",
+        "quotes": [
+          "5. Sửa đổi, bổ sung khoản 5 như sau:\n\"5. Trình tự, thủ tục",
+          "b) Cơ quan có thẩm quyền cấp giấy phép tiếp nhận hồ sơ, kiểm tra. Trường hợp tiếp nhận hồ sơ trực tiếp tại cơ quan có thẩm quyền cấp giấy phép hoặc\ndịch vụ bưu chính, cán bộ tiếp nhận hồ sơ cập nhật thông tin của hồ sơ đúng theo quy định vào hệ thống dịch vụ công trực tuyến. Trường hợp hồ sơ cần sửa đổi, bổ sung, cơ quan có thẩm quyền cấp giấy phép thông báo trực tiếp hoặc",
+          "bằng văn bản hoặc thông báo qua Cổng dịch vụ công quốc gia những nội dung chưa đầy đủ hoặc cần sửa đổi đến tổ chức, đơn vị kinh doanh vận tải trong thời hạn 01 ngày làm việc kể từ ngày nhận hồ sơ;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 28,
+        "quote": "5. Sửa đổi, bổ sung khoản 5 như sau:\n\"5. Trình tự, thủ tục\n\nb) Cơ quan có thẩm quyền cấp giấy phép tiếp nhận hồ sơ, kiểm tra. Trường hợp tiếp nhận hồ sơ trực tiếp tại cơ quan có thẩm quyền cấp giấy phép hoặc\ndịch vụ bưu chính, cán bộ tiếp nhận hồ sơ cập nhật thông tin của hồ sơ đúng theo quy định vào hệ thống dịch vụ công trực tuyến. Trường hợp hồ sơ cần sửa đổi, bổ sung, cơ quan có thẩm quyền cấp giấy phép thông báo trực tiếp hoặc\n\nbằng văn bản hoặc thông báo qua Cổng dịch vụ công quốc gia những nội dung chưa đầy đủ hoặc cần sửa đổi đến tổ chức, đơn vị kinh doanh vận tải trong thời hạn 01 ngày làm việc kể từ ngày nhận hồ sơ;",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 26. Sửa đổi, bổ sung một số điểm, khoản của Điều 53"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "a20d5f556055939e9dfe21a8506ff04628ed813f",
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:2d0b222e1d4544c44ec15d9d",
+      "body_sha256": "a84825519675b03f2a6b3968a2aba5f3c50b1f0fd7ca8a0d7ec451426cff2f85",
+      "fact": "Trường hợp hồ sơ cần sửa đổi, bổ sung, cơ quan có thẩm quyền cấp giấy phép thông báo trực tiếp hoặc bằng văn bản hoặc thông báo qua Cổng dịch vụ công quốc gia những nội dung chưa đầy đủ hoặc cần sửa đổi đến tổ chức, đơn vị kinh doanh vận tải trong thời hạn 01 ngày làm việc kể từ ngày nhận hồ sơ.",
+      "fact_sha256": "dd323d4f8012df33f00f125e7918e4a825ea8b1bd2a7465bf1d1d6bd566263a7",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_26::khoan_5::diem_b::0191",
+        "quotes": [
+          "5. Sửa đổi, bổ sung khoản 5 như sau:\n\"5. Trình tự, thủ tục",
+          "b) Cơ quan có thẩm quyền cấp giấy phép tiếp nhận hồ sơ, kiểm tra. Trường hợp tiếp nhận hồ sơ trực tiếp tại cơ quan có thẩm quyền cấp giấy phép hoặc\ndịch vụ bưu chính, cán bộ tiếp nhận hồ sơ cập nhật thông tin của hồ sơ đúng theo quy định vào hệ thống dịch vụ công trực tuyến. Trường hợp hồ sơ cần sửa đổi, bổ sung, cơ quan có thẩm quyền cấp giấy phép thông báo trực tiếp hoặc",
+          "bằng văn bản hoặc thông báo qua Cổng dịch vụ công quốc gia những nội dung chưa đầy đủ hoặc cần sửa đổi đến tổ chức, đơn vị kinh doanh vận tải trong thời hạn 01 ngày làm việc kể từ ngày nhận hồ sơ;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 28,
+        "quote": "5. Sửa đổi, bổ sung khoản 5 như sau:\n\"5. Trình tự, thủ tục\n\nb) Cơ quan có thẩm quyền cấp giấy phép tiếp nhận hồ sơ, kiểm tra. Trường hợp tiếp nhận hồ sơ trực tiếp tại cơ quan có thẩm quyền cấp giấy phép hoặc\ndịch vụ bưu chính, cán bộ tiếp nhận hồ sơ cập nhật thông tin của hồ sơ đúng theo quy định vào hệ thống dịch vụ công trực tuyến. Trường hợp hồ sơ cần sửa đổi, bổ sung, cơ quan có thẩm quyền cấp giấy phép thông báo trực tiếp hoặc\n\nbằng văn bản hoặc thông báo qua Cổng dịch vụ công quốc gia những nội dung chưa đầy đủ hoặc cần sửa đổi đến tổ chức, đơn vị kinh doanh vận tải trong thời hạn 01 ngày làm việc kể từ ngày nhận hồ sơ;",
+        "review_method": "Codex visual check of rendered source PDF page",
+        "pages": [
+          28,
+          29
+        ]
+      },
+      "heading_context_evidence": [
+        "Điều 26. Sửa đổi, bổ sung một số điểm, khoản của Điều 53"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "e969ca643243e6452e2c42f39984389aac933599",
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:5e1b45bd85273fbc149893e1",
+      "body_sha256": "ed8eefdfe6ee596ecde6bcef225451fd005baebfb6cad1077f1ee19f5f353165",
+      "fact": "Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định và kiểm tra thông tin dữ liệu về Giấy chứng nhận đăng ký xe trên Cơ sở dữ liệu về đăng ký phương tiện, cơ quan có thẩm quyền cấp giấy phép thực hiện cấp Giấy phép liên vận giữa Việt Nam và Lào theo Mẫu số 06 Phụ lục XI kèm theo Nghị định này.",
+      "fact_sha256": "38f80c970ae1921976049ab905fca5ac14715af74c4d7fff7393a51eb10c9e33",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_26::khoan_5::diem_c::0192",
+        "quotes": [
+          "5. Sửa đổi, bổ sung khoản 5 như sau:\n\"5. Trình tự, thủ tục",
+          "c) Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định và kiểm tra thông tin dữ liệu về Giấy chứng nhận đăng ký xe trên Cơ sở dữ liệu về đăng ký phương tiện, cơ quan có thẩm quyền cấp giấy phép thực hiện cấp Giấy phép liên vận giữa Việt Nam và Lào theo Mẫu số 06 Phụ lục XI kèm theo Nghị định này. Trường hợp không cấp, cơ quan có thẩm quyền cấp giấy phép thông báo bằng văn bản hoặc qua Cổng dịch vụ công quốc gia và nêu\nrõ lý do;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 29,
+        "quote": "5. Sửa đổi, bổ sung khoản 5 như sau:\n\"5. Trình tự, thủ tục\n\nc) Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định và kiểm tra thông tin dữ liệu về Giấy chứng nhận đăng ký xe trên Cơ sở dữ liệu về đăng ký phương tiện, cơ quan có thẩm quyền cấp giấy phép thực hiện cấp Giấy phép liên vận giữa Việt Nam và Lào theo Mẫu số 06 Phụ lục XI kèm theo Nghị định này. Trường hợp không cấp, cơ quan có thẩm quyền cấp giấy phép thông báo bằng văn bản hoặc qua Cổng dịch vụ công quốc gia và nêu\nrõ lý do;",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 26. Sửa đổi, bổ sung một số điểm, khoản của Điều 53"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "a3e2c9f20f2214f4f4b948cd0a0920b44221184a",
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:5e1b45bd85273fbc149893e1",
+      "body_sha256": "ed8eefdfe6ee596ecde6bcef225451fd005baebfb6cad1077f1ee19f5f353165",
+      "fact": "Trường hợp không cấp Giấy phép liên vận giữa Việt Nam và Lào, cơ quan có thẩm quyền cấp giấy phép thông báo bằng văn bản hoặc qua Cổng dịch vụ công quốc gia và nêu rõ lý do.",
+      "fact_sha256": "fbecac4e0fb16dd9ce160779f258929b44c8ba1088c77b90432c903c89025f3c",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_26::khoan_5::diem_c::0192",
+        "quotes": [
+          "5. Sửa đổi, bổ sung khoản 5 như sau:\n\"5. Trình tự, thủ tục",
+          "c) Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định và kiểm tra thông tin dữ liệu về Giấy chứng nhận đăng ký xe trên Cơ sở dữ liệu về đăng ký phương tiện, cơ quan có thẩm quyền cấp giấy phép thực hiện cấp Giấy phép liên vận giữa Việt Nam và Lào theo Mẫu số 06 Phụ lục XI kèm theo Nghị định này. Trường hợp không cấp, cơ quan có thẩm quyền cấp giấy phép thông báo bằng văn bản hoặc qua Cổng dịch vụ công quốc gia và nêu\nrõ lý do;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 29,
+        "quote": "5. Sửa đổi, bổ sung khoản 5 như sau:\n\"5. Trình tự, thủ tục\n\nc) Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định và kiểm tra thông tin dữ liệu về Giấy chứng nhận đăng ký xe trên Cơ sở dữ liệu về đăng ký phương tiện, cơ quan có thẩm quyền cấp giấy phép thực hiện cấp Giấy phép liên vận giữa Việt Nam và Lào theo Mẫu số 06 Phụ lục XI kèm theo Nghị định này. Trường hợp không cấp, cơ quan có thẩm quyền cấp giấy phép thông báo bằng văn bản hoặc qua Cổng dịch vụ công quốc gia và nêu\nrõ lý do;",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 26. Sửa đổi, bổ sung một số điểm, khoản của Điều 53"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "545300aff480f098b7fa81e056cac47d8ac95afc",
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:67d102f9358e288554e698af",
+      "body_sha256": "4eececc77bb0b71c40356e451b90a97c3d8a4244aebca40e0c19959614b3219c",
+      "fact": "Kết quả Giấy phép liên vận giữa Việt Nam và Lào được trả cho tổ chức, cá nhân, đơn vị kinh doanh vận tải bằng các hình thức: Bản điện tử hợp lệ trên VNeID hoặc Cổng dịch vụ công quốc gia, bản giấy Giấy phép liên vận giữa Việt Nam và Lào tại Trung tâm phục vụ hành chính công hoặc được gửi qua dịch vụ bưu chính.",
+      "fact_sha256": "aaafe048480db1e565bd63563d5a4c5cd2af7b3a1e3efc5542c6132dd4c46281",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_26::khoan_5::diem_d::0193",
+        "quotes": [
+          "5. Sửa đổi, bổ sung khoản 5 như sau:\n\"5. Trình tự, thủ tục",
+          "d) Trả kết quả cho tổ chức, cá nhân, đơn vị kinh doanh vận tải bằng các hình thức: Bản điện tử hợp lệ trên VNeID hoặc Cổng dịch vụ công quốc gia, bản giấy Giấy phép liên vận giữa Việt Nam và Lào tại Trung tâm phục vụ hành chính công hoặc được gửi qua dịch vụ bưu chính.\"."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 29,
+        "quote": "5. Sửa đổi, bổ sung khoản 5 như sau:\n\"5. Trình tự, thủ tục\n\nd) Trả kết quả cho tổ chức, cá nhân, đơn vị kinh doanh vận tải bằng các hình thức: Bản điện tử hợp lệ trên VNeID hoặc Cổng dịch vụ công quốc gia, bản giấy Giấy phép liên vận giữa Việt Nam và Lào tại Trung tâm phục vụ hành chính công hoặc được gửi qua dịch vụ bưu chính.\".",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 26. Sửa đổi, bổ sung một số điểm, khoản của Điều 53"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "953341ea0f9b0a19df43c1ad5fddabd25a76da18",
+      "body_id": "ND-218-2026::dieu_31::coverage_batch_1|sourcebody:6313f59106aa523a86e84e34",
+      "body_sha256": "dd68ffc1aa3d00edcfa25e18d5d987e4aea2088f23cb8f8f3a1c3fd2bd015229",
+      "fact": "Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành cho phương tiện của Campuchia bằng văn bản hoặc gia hạn trong Giấy phép liên vận giữa Campuchia và Việt Nam và trả lại Giấy phép liên vận giữa Campuchia và Việt Nam cho tổ chức, cá nhân, đơn vị kinh doanh vận tải.",
+      "fact_sha256": "6e962e90421d920618e2252f716c0f566fa61bd66ce0985cec74476461297e34",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_31::khoan_1::0226",
+        "quotes": [
+          "1. Sửa đổi, bổ sung điểm b khoản 4 như sau:\n\"b) Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành cho phương tiện của Campuchia. Cơ quan có thẩm quyền thực hiện việc gia hạn bằng văn bản hoặc gia hạn trong Giấy phép liên vận giữa Campuchia và Việt\nNam và trả lại Giấy phép liên vận giữa Campuchia và Việt Nam cho tổ chức, cá nhân, đơn vị kinh doanh vận tải. Trường hợp không gia hạn, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do;\"."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 33,
+        "quote": "1. Sửa đổi, bổ sung điểm b khoản 4 như sau:\n\"b) Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành cho phương tiện của Campuchia. Cơ quan có thẩm quyền thực hiện việc gia hạn bằng văn bản hoặc gia hạn trong Giấy phép liên vận giữa Campuchia và Việt\nNam và trả lại Giấy phép liên vận giữa Campuchia và Việt Nam cho tổ chức, cá nhân, đơn vị kinh doanh vận tải. Trường hợp không gia hạn, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do;\".",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 31. Sửa đổi, bổ sung một số điểm, khoản của Điều 61"
+      ],
+      "dependency_evidence": [],
+      "reason": "The proposition matches the source clause. Referenced content was checked against exact source passages. This is source-relative only, not current-law or TRAIN approval.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "db8d42ebc6d536ca9ae479e0097d2c9dd621558a",
+      "body_id": "ND-218-2026::dieu_31::coverage_batch_1|sourcebody:6313f59106aa523a86e84e34",
+      "body_sha256": "dd68ffc1aa3d00edcfa25e18d5d987e4aea2088f23cb8f8f3a1c3fd2bd015229",
+      "fact": "Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định, trường hợp không gia hạn thời gian lưu hành cho phương tiện của Campuchia, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do cho tổ chức, cá nhân, đơn vị kinh doanh vận tải.",
+      "fact_sha256": "406967c8161ed57e38a7acc5f39c3370be2e9e3e6d16d6dc5d90d032673feb37",
+      "verdict": "unsupported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "ND-218-2026-PART1::dieu_31::khoan_1::0226",
+        "quotes": [
+          "1. Sửa đổi, bổ sung điểm b khoản 4 như sau:\n\"b) Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành cho phương tiện của Campuchia. Cơ quan có thẩm quyền thực hiện việc gia hạn bằng văn bản hoặc gia hạn trong Giấy phép liên vận giữa Campuchia và Việt\nNam và trả lại Giấy phép liên vận giữa Campuchia và Việt Nam cho tổ chức, cá nhân, đơn vị kinh doanh vận tải. Trường hợp không gia hạn, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do;\"."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\ND-218-2026-PART1.md",
+        "source_span": null
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\nd-218-2026\\218-ndcp.signed.pdf",
+        "pdf_sha256": "5dc73f63af285c3f7ec9c707922d31d7070c50d83153121e26ab10fb85d4d8d3",
+        "page": 33,
+        "quote": "1. Sửa đổi, bổ sung điểm b khoản 4 như sau:\n\"b) Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành cho phương tiện của Campuchia. Cơ quan có thẩm quyền thực hiện việc gia hạn bằng văn bản hoặc gia hạn trong Giấy phép liên vận giữa Campuchia và Việt\nNam và trả lại Giấy phép liên vận giữa Campuchia và Việt Nam cho tổ chức, cá nhân, đơn vị kinh doanh vận tải. Trường hợp không gia hạn, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do;\".",
+        "review_method": "Codex visual check of rendered source PDF page"
+      },
+      "heading_context_evidence": [
+        "Điều 31. Sửa đổi, bổ sung một số điểm, khoản của Điều 61"
+      ],
+      "dependency_evidence": [],
+      "reason": "The source gives a one-day deadline for carrying out the extension, but the separate refusal sentence only requires a written, reasoned reply and states no deadline. Unsupported as phrased.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    }
+  ],
+  "bodies": [
+    {
+      "body_id": "ND-218-2026::dieu_23::coverage_batch_1|sourcebody:0f961807fd9d3ed7d511acb2",
+      "body_sha256": "88b082a0772f58f5365fa1a33fdecc206d1f68d3f7724c6b4787197720dff0a4",
+      "verdict": "gap",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "At least one fact in this body is not supported as phrased; keep the body out of promotion until a fact-revision is authored and rejudged.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "ND-218-2026::dieu_23::coverage_batch_1|sourcebody:e33ce052ebc87190371b1967",
+      "body_sha256": "5939238739d0134f2bb0e548e0a2023c41431bea454b039590e5eba3ca3626d9",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:95051792f1feb31ce4b31edc",
+      "body_sha256": "f654d0e0e5fab1ebafc1947914e3c0683192bf9f5b2d8cd0163d76ba267e29a2",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:0eff565d810d132d5cb40d31",
+      "body_sha256": "f4b4d4dd61e9a83444ee4ef21bbac99e71d288c520909d00d25f5fdf4a5f015b",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:9fbf451dcc9c9f7c13ddb9a2",
+      "body_sha256": "63934147bb9c246fd993999602bf5ac6ccaf9dc84121cb2cb812437285cd6452",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:6ede07dba67cad67a0602bfc",
+      "body_sha256": "c8f2a18ff8a26bf6d83a0f3774d917e9d9a2cc51e0c7617391fc9f0a5a91108f",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:62f774a28644395109ee9be4",
+      "body_sha256": "af9d4a0adbe4887e8e4abf88f3f4103e9d9422830fea9d0660f7551830959ef4",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:f1e0f019a8507213bdb5ef12",
+      "body_sha256": "1d500b4928f3d8158ed4a11457a5ed5b19906ffca1759083b9f089ca37ab106a",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:2d0b222e1d4544c44ec15d9d",
+      "body_sha256": "a84825519675b03f2a6b3968a2aba5f3c50b1f0fd7ca8a0d7ec451426cff2f85",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:5e1b45bd85273fbc149893e1",
+      "body_sha256": "ed8eefdfe6ee596ecde6bcef225451fd005baebfb6cad1077f1ee19f5f353165",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "ND-218-2026::dieu_26::coverage_batch_1|sourcebody:67d102f9358e288554e698af",
+      "body_sha256": "4eececc77bb0b71c40356e451b90a97c3d8a4244aebca40e0c19959614b3219c",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The normative clause is represented by its atomic fact; any cross-reference used in that fact has separate exact source evidence.",
+      "train_admitted": false
+    },
+    {
+      "body_id": "ND-218-2026::dieu_31::coverage_batch_1|sourcebody:6313f59106aa523a86e84e34",
+      "body_sha256": "dd68ffc1aa3d00edcfa25e18d5d987e4aea2088f23cb8f8f3a1c3fd2bd015229",
+      "verdict": "gap",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "At least one fact in this body is not supported as phrased; keep the body out of promotion until a fact-revision is authored and rejudged.",
+      "train_admitted": false
+    }
+  ],
+  "limitations": [
+    "This derivative includes an immutable V39 correction overlay for two prior facts that overstate actor/deadline scope. The V39 source artifact is retained unchanged.",
+    "Reviewed ND-218 Articles 23, 26, and 31 (batches 61-62) against signed PDF printed pages 25, 28-29, and 33. Earlier V39 bounded-page limitations still apply; no whole-document approval or current-law conclusion is made.",
+    "The review is bounded to the pinned source text and chunk bindings; it does not verify legal force/current validity, whole-corpus coverage, split safety, or TRAIN readiness."
+  ]
+}

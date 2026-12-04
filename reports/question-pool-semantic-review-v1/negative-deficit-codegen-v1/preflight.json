@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-10-30T06:42:05.303259+00:00",
+  "model_requested": "ag/gemini-3.8-flash-high",
+  "prompt_sha256": "587428c8efad8913a410a641a2d7d242d0184ee694770857f028062c3567fd30",
+  "prompt_bytes": 43776,
+  "ledger": {
+    "requests": 289,
+    "reservation": 6288282,
+    "next_reservation": 51800,
+    "projected_requests": 290,
+    "projected_reservation": 6340082,
+    "request_limit": 500,
+    "reservation_limit": 15000000
+  },
+  "input_hashes": {
+    "tools/data/question_pool_proposition_pilot_v2.py": "38392f58d813350e853b5ee0ed1932cb0bd606a62f31963b32e133f7b5738c2d",
+    "tools/data/question_pool_negative_review.py": "907718e20afeccddea2caa4a33c13b2326f89f0f54eb680794bb0ab5975da2fa",
+    "tools/data/question_pool_historical_resume.py": "ddf5d6b05a4a392c68c2a3b71ac83d3230ded4fc432bc2038f994072a88633bb",
+    "tests/test_question_pool_negative_review.py": "332d93e73ee24b2b832b2dcd54803b66fc2b108caef9627730195c644aa3bfde"
+  },
+  "purpose": "code generation only; no candidate judgment"
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "a1_theory_duration",
+    "expected_relations": []
+  },
+  {
+    "id": "d1_theory_threshold",
+    "expected_relations": []
+  },
+  {
+    "id": "simulation_threshold",
+    "expected_relations": []
+  },
+  {
+    "id": "a1_full_recovery",
+    "expected_relations": [
+      {
+        "source_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_a::0028",
+        "target_ids": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d1_full_recovery",
+    "expected_relations": [
+      {
+        "source_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+        "target_ids": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+          "TT-65-2024-BCA::dieu_6::khoan_4::0060"
+        ]
+      }
+    ]
+  }
+]

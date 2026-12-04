@@ -23,7 +23,7 @@ from traffic_rag.runtime.legal_claims import (
 from traffic_rag.runtime.source_verification import normalize_text
 
 
-SELECTOR_VERSION = "rf15-claim-aware-selector-v2"
+SELECTOR_VERSION = "rf15-claim-aware-selector-v3-answer-facets"
 MAX_SELECTED_CHUNKS = 3
 MAX_CANDIDATE_POOL = 50
 MIN_DISTINCTIVE_OVERLAP = 2
@@ -360,6 +360,49 @@ def _validation_location_contrast_support(
     return "bat ky co so dang kiem" in normalize_text(body)
 
 
+def _answer_facet_bonus(question: str, body: str) -> float:
+    """Favor an explicit answer shape, not a nearby procedural keyword match.
+
+    These are linguistic facets, independent of Gold IDs, document IDs or
+    particular statutory values. Absence is not a refusal signal.
+    """
+    # Yes/no conditional questions need the rule about that predicate, not a
+    # neighbouring rule merely mentioning its condition. The predicate comes
+    # from the question itself; no legal outcome is inferred here.
+    conditional = re.search(r"\bco ((?:\w+ ){0,4}\w+) (?:khi|neu)\b", question)
+    if conditional and f"khong {conditional.group(1)}" in body:
+        return 700.0
+    format_question = any(x in question for x in (
+        "duoi dang", "dang nao", "hinh thuc nao", "ban giay hay", "ban dien tu",
+    ))
+    if format_question and any(x in body for x in (
+        "ban dien tu", "ban giay", "duoi dang", "duoc the hien bang",
+    )):
+        return 700.0
+    eligibility_question = any(x in question for x in (
+        "dieu kien", "yeu cau gi", "yeu cau nao", "phai dap ung", "can dap ung",
+    ))
+    if eligibility_question and any(x in body for x in (
+        "chi duoc", "phai co", "bao dam cac dieu kien",
+    )):
+        return 350.0
+    restriction_question = any(x in question for x in (
+        "vi sao", "co phai", "chi", "khong",
+    ))
+    if restriction_question and any(x in body for x in (
+        "chi thuc hien", "chi ap dung", "khong phai thuc hien",
+    )):
+        return 350.0
+    location_question = any(x in question for x in (
+        "o dau", "noi nao", "noi dang ky", "bat ky", "dia diem",
+    ))
+    if location_question and any(x in body for x in (
+        "bat ky", "tren pham vi ca nuoc", "tai noi", "dia diem",
+    )):
+        return 350.0
+    return 0.0
+
+
 def _assess_claim(
     claim: EvidenceClaim,
     chunk: dict[str, Any],
@@ -457,6 +500,11 @@ def _assess_claim(
         and location_match
         and polarity_match
     )
+    # Answer-shape relevance is a ranking signal only. It must never bypass
+    # source eligibility, numerical constraints, polarity or claim coverage.
+    facet_bonus = _answer_facet_bonus(claim.normalized_text, body) if covers else 0.0
+    if facet_bonus:
+        reason_codes.append("direct_answer_facet")
     score = (
         24.0 * overlap_count
         + 18.0 * overlap_ratio
@@ -467,7 +515,8 @@ def _assess_claim(
         + (1_000.0 if authority_support else 0.0)
         + (700.0 if definition_support else 0.0)
         + (180.0 if method_support else 0.0)
-        + (180.0 if location_contrast_support else 0.0)
+        + (700.0 if location_contrast_support else 0.0)
+        + facet_bonus
         + 10.0 * _rank_score(chunk_id, rank_by_id, score_by_id)
         + (4.0 if location_match else 0.0)
         + (4.0 if polarity_match else 0.0)
@@ -632,6 +681,7 @@ def select_claim_aware_evidence(
             used_ids: set[str] = set()
             supporting_ids: set[str] = set()
             strong_supporting_ids: set[str] = set()
+            direct_supporting_ids: set[str] = set()
             for claim in claims:
                 supporting = sorted(
                     (
@@ -645,10 +695,26 @@ def select_claim_aware_evidence(
                     continue
                 best = supporting[0]
                 covered.append(claim.claim_id)
-                claim_to_chunks[claim.claim_id] = (best.chunk_id,)
+                # Near-tied direct-answer siblings can encode complementary
+                # alternatives (e.g. initial vs periodic certificates). Keep
+                # both in the claim contract instead of showing one and then
+                # forbidding the generator from citing the other.
+                complementary = tuple(
+                    item.chunk_id for item in supporting
+                    if item.chunk_id != best.chunk_id
+                    and "direct_answer_facet" in item.reason_codes
+                    and "direct_answer_facet" in best.reason_codes
+                    and _legal_family(item.chunk_id) == _legal_family(best.chunk_id)
+                    and item.score >= best.score * 0.95
+                )
+                claim_to_chunks[claim.claim_id] = (best.chunk_id, *complementary)
                 support_scores.append(best.score)
-                used_ids.add(best.chunk_id)
+                used_ids.update(claim_to_chunks[claim.claim_id])
                 supporting_ids.update(item.chunk_id for item in supporting)
+                direct_supporting_ids.update(
+                    item.chunk_id for item in supporting
+                    if "direct_answer_facet" in item.reason_codes
+                )
                 strong_supporting_ids.update(
                     item.chunk_id
                     for item in supporting
@@ -683,6 +749,7 @@ def select_claim_aware_evidence(
                 -uncovered_count,
                 round(min_score, 8),
                 round(total_score, 8),
+                len(direct_supporting_ids),
                 sibling_family_count,
                 len(strong_supporting_ids),
                 -len(selected_ids) + len(used_ids),

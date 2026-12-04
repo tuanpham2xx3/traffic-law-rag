@@ -1,0 +1,67 @@
+{
+  "complete": true,
+  "provider_calls": 0,
+  "serving_mutations": 0,
+  "route": "bm25_safe_router",
+  "summary": {
+    "control": {
+      "cases": 87,
+      "exact_all_hit_at_10": 0.22988505747126436,
+      "exact_all_hit_at_20": 0.25287356321839083,
+      "exact_mrr_at_10": 0.20919540229885056,
+      "exact_mrr_at_20": 0.21051010442491175,
+      "exact_ndcg_at_10": 0.2140152159882134,
+      "exact_ndcg_at_20": 0.22041746998458056,
+      "exact_recall_at_10": 0.24904214559386975,
+      "exact_recall_at_20": 0.2739463601532567,
+      "stable_all_hit_at_10": 0.7586206896551724,
+      "stable_all_hit_at_20": 0.8160919540229885,
+      "stable_mrr_at_10": 0.6915708812260536,
+      "stable_mrr_at_20": 0.6942801066786868,
+      "stable_ndcg_at_10": 0.6908060255561743,
+      "stable_ndcg_at_20": 0.7058037100208713,
+      "stable_recall_at_10": 0.7988505747126436,
+      "stable_recall_at_20": 0.8524904214559388,
+      "latency_ms_p50": 147.62535691261292,
+      "latency_ms_p95": 232.7054738998413,
+      "reranker_latency_ms_p50": 0.0,
+      "reranker_latency_ms_p95": 0.0,
+      "reranker_applied": 0,
+      "reranker_fallbacks": 0
+    },
+    "onnx_candidate": {
+      "cases": 87,
+      "exact_all_hit_at_10": 0.2413793103448276,
+      "exact_all_hit_at_20": 0.27586206896551724,
+      "exact_mrr_at_10": 0.2635194307608101,
+      "exact_mrr_at_20": 0.2635194307608101,
+      "exact_ndcg_at_10": 0.2514408908956541,
+      "exact_ndcg_at_20": 0.25895154757831346,
+      "exact_recall_at_10": 0.27011494252873564,
+      "exact_recall_at_20": 0.2911877394636015,
+      "stable_all_hit_at_10": 0.9080459770114943,
+      "stable_all_hit_at_20": 0.9540229885057471,
+      "stable_mrr_at_10": 0.8942528735632184,
+      "stable_mrr_at_20": 0.8942528735632184,
+      "stable_ndcg_at_10": 0.8787860793000541,
+      "stable_ndcg_at_20": 0.88716628314794,
+      "stable_recall_at_10": 0.9425287356321839,
+      "stable_recall_at_20": 0.9655172413793104,
+      "latency_ms_p50": 1085.0766859948635,
+      "latency_ms_p95": 1517.3559226095676,
+      "reranker_latency_ms_p50": 956.3324935734272,
+      "reranker_latency_ms_p95": 1285.2766960859299,
+      "reranker_applied": 87,
+      "reranker_fallbacks": 0
+    }
+  },
+  "validation": {
+    "case_ids_verified": 90,
+    "answerable_each_arm": 87,
+    "source_record_occurrences_verified": 1800
+  },
+  "files": {
+    "result.json": "c0a3a5000bd1c5f0df706b1780e24460791085e9ecc44dc29d0de8e9d48eee0e",
+    "generation-source-packs.json": "630c74998ad3a253d313102cbfdcb13ac39450a0541c9c6ef556c3534f974d9d"
+  }
+}

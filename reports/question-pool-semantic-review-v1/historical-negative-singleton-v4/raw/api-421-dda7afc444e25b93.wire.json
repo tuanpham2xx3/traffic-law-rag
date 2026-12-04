@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-msg_vrtx_011CgYJqm3fWmhGwUV8dht1R",
+  "object": "chat.completion",
+  "created": 1793358139,
+  "model": "claude-sonnet-4-6",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\"verdicts\":[{\"id\":\"amendment-wave-009::historical-rejudge::0\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"The candidate passage is from ND-236-2026-PART1 and discusses transitional provisions for administrative procedures under Nghị định 151/2024/NĐ-CP. It contains no information about Thông tư 12/2025/TT-BCA, photo-taking locations, or fee payment obligations at the time of file submission. Neither required fact is supported by any content in the candidate passage.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage makes no mention of individuals taking photos at the place of file submission or any photo-taking requirement whatsoever.\"},{\"fact_index\":1,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage makes no mention of fee payment obligations or when fees must be completed upon file submission.\"}]}]}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2808,
+    "completion_tokens": 248,
+    "total_tokens": 3056
+  }
+}

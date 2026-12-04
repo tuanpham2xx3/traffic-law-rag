@@ -366,6 +366,51 @@ def test_worker_maps_provider_failure_and_timeout_to_terminal_states(tmp_path):
     assert timed_out["stage"] in {"failed", "expired"}
 
 
+def test_timed_out_runtime_call_does_not_stall_the_next_queue_item(tmp_path):
+    class FirstCallHangsRuntime(RecordingRuntime):
+        def answer(self, payload):
+            self.calls += 1
+            if self.calls == 1:
+                time.sleep(0.4)
+            return dict(self.result)
+
+    runtime = FirstCallHangsRuntime()
+    with _client(
+        _config(tmp_path / "timeout-recovery", request_timeout_seconds=0.05),
+        runtime,
+    ) as client:
+        csrf = _create_session(client)
+        first_id = _ask(client, csrf, key="timeout-first")
+        first = _wait_for_terminal(client, first_id)
+        second_id = _ask(client, csrf, key="timeout-second")
+        second = _wait_for_terminal(client, second_id)
+
+    assert first["status"] == "expired"
+    assert second["status"] == "completed"
+
+
+def test_unexpected_item_failure_does_not_kill_queue_worker(tmp_path):
+    class FirstCallMalformedRuntime(RecordingRuntime):
+        def answer(self, payload):
+            self.calls += 1
+            if self.calls == 1:
+                return []
+            return dict(self.result)
+
+    runtime = FirstCallMalformedRuntime()
+    with _client(_config(tmp_path / "worker-recovery"), runtime) as client:
+        csrf = _create_session(client)
+        first_id = _ask(client, csrf, key="malformed-first")
+        first = _wait_for_terminal(client, first_id)
+        second_id = _ask(client, csrf, key="malformed-second")
+        second = _wait_for_terminal(client, second_id)
+        health = client.get("/health/ready", headers={"host": API_HOST}).json()
+
+    assert first["status"] == "failed"
+    assert second["status"] == "completed"
+    assert health["workers"]["ready"] is True
+
+
 def test_session_revocation_cancels_worker_result(tmp_path):
     runtime = RecordingRuntime(delay_seconds=0.2)
     with _client(_config(tmp_path), runtime) as client:

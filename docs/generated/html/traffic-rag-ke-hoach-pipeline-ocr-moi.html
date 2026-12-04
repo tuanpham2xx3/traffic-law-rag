@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic-RAG - Ke hoach pipeline OCR moi</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="python-codebase-cleanup-plan.html">Python Codebase Cleanup Plan</a><a class="nav-link" href="python-import-index.html">Python Import Index</a><a class="nav-link" href="readme.html">Architecture Docs</a><a class="nav-link" href="remaining-folder-cleanup-plan.html">Remaining Folder Cleanup Plan</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="bm25-location-lock-owner-approval.html">BM25 Location-Lock Owner Approval Request</a><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="easy-native-ocr-batch-report-2026-09-06.html">Báo cáo OCR nhóm PDF dễ 2026-09-06</a><a class="nav-link" href="ingestion-readme.html">ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</a><a class="nav-link" href="nd168-ocr-official-consensus-report-2026-09-06.html">Báo cáo OCR ND-168-2024 đối chiếu nguồn chính thức</a><a class="nav-link" href="ocr-v2-overnight-batch-report-2026-09-07.html">Báo cáo OCR v2 — batch đêm 2026-09-07</a><a class="nav-link" href="ocr-v2-runbook.html">OCR v2 local runbook</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-hybrid-retrieval-design.html">Traffic-RAG hybrid retrieval design</a><a class="nav-link" href="traffic-rag-ke-hoach-pipeline-ocr-moi.html" style="background:#fff;font-weight:700">Traffic-RAG - Ke hoach pipeline OCR moi</a><a class="nav-link" href="traffic-rag-ocr-paddle-gemini31-review-plan-2026-09-06.html">Traffic-RAG - Plan OCR Paddle + Gemini 3.1 review toàn corpus</a><a class="nav-link" href="traffic-rag-retrieval-eval-bm25-hardening-plan.html">Traffic-RAG - Retrieval Evaluation + BM25 Hardening</a><a class="nav-link" href="tt47-ocr-token-eval-report-2026-09-06.html">Báo cáo thử OCR và tiêu thụ token TT-47-2024-BGTVT</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="table-extraction-hardening-c8069501-plan.html">Kế hoạch: củng cố trích xuất bảng cho ingestion/</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a><a class="nav-link" href="traffic-rag-situation-parser-plan.html">Traffic-RAG - Situation Parser Candidate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="cit-01a-backend-citation-resolver.html">CIT-01A — Backend Citation Resolver and API</a><a class="nav-link" href="cit-01b-frontend-source-panel.html">CIT-01B — Frontend Source Panel Integration</a><a class="nav-link" href="cit-01c-r2-corpus-release-sync.html">CIT-01C — R2 Corpus Release and Sync</a><a class="nav-link" href="readme.html">CIT-01 — Public Legal Citation Detail</a><a class="nav-link" href="cit-02-citation-data-presentation-quality-plan.html">CIT-02 — Citation Data and Presentation Quality Campaign</a><a class="nav-link" href="cit-02-implementation-run-2026-07-04.html">CIT-02 implementation run — 2026-07-04</a><a class="nav-link" href="rf15-citation-recovery-improvement-plan.html">RF15 Citation Recovery Improvement Plan</a><a class="nav-link" href="rf15-claim-aware-citation-selector-plan.html">RF15 Claim-Aware Citation Selector Implementation Plan</a><a class="nav-link" href="rf15-live-benchmark-remediation-plan.html">RF15 Live-Benchmark Remediation Plan</a><a class="nav-link" href="rf15-v2-300-benchmark-remediation-plan.html">RF15 v2 — Kế hoạch khắc phục benchmark 300 câu</a><a class="nav-link" href="rf15-v2-300-evidence-first-implementation-plan.html">RF15 v2 — Evidence-first implementation plan cho benchmark 300 câu</a><a class="nav-link" href="rf15-v2-lab-benchmark-fixture-request.html">RF15 v2 — Yêu cầu tạo fixture benchmark từ corpus pháp luật</a><a class="nav-link" href="rf15-v2-scope-firewall-contract-plan.html">RF15 v2 — Scope Firewall &amp; Executable Contract Plan</a><a class="nav-link" href="rf15_v2_taxonomy_and_review.html">RF15 v2 corpus fixture — taxonomy and review</a><a class="nav-link" href="rf2-gold-owner-review-checklist-2026-07-07.html">RF2 Gold Owner Review Checklist - 2026-07-07</a><a class="nav-link" href="rf2-real-corpus-sourcing-plan.html">RF2 Real-corpus Sourcing Plan</a><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a><a class="nav-link" href="traffic-rag-live-playwright-gold-pentest-plan-2026-09-05.html">Traffic RAG Live Playwright Gold Pentest Plan</a><a class="nav-link" href="traffic-rag-parser-v2-rebuild-test-score-plan-2026-09-06.html">Traffic RAG Parser V2 Rebuild, Test and Scoring Plan</a><a class="nav-link" href="traffic-rag-rf1-implementation-run-2026-07-07.html">RF1 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf1-rag-framework-architecture-campaign-plan.html">RF1 - RAG Framework Architecture Campaign Plan</a><a class="nav-link" href="traffic-rag-rf10-1-gemini-answer-benchmark-run-2026-07-09.html">RF10.1 Gemini Answer Benchmark Run</a><a class="nav-link" href="traffic-rag-rf10-2-answer-completeness-run-2026-07-09.html">RF10.2 Answer Completeness Triage Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-3-answer-planning-run-2026-07-09.html">RF10.3 Answer Planning Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4-scale-answer-benchmark-run-2026-07-09.html">RF10.4 Scale Answer Benchmark Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-gold-expansion-and-100-case-run-2026-07-09.html">RF10.4a Gold Expansion and 100-Case Answer Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-owner-reviewed-gold-run-2026-07-09.html">RF10.4a Owner-Reviewed Gold Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-5-reviewed-answer-triage-run-2026-07-09.html">RF10.5 Reviewed Answer Triage Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-apply-run-2026-07-09.html">RF10.5a Metadata Gold Cleanup Apply Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-review-2026-07-09.html">RF10.5a Metadata Gold Cleanup Review</a><a class="nav-link" href="traffic-rag-rf10-final-closure-2026-07-09.html">RF10 Final Closure</a><a class="nav-link" href="traffic-rag-rf10-parser-framework-graphiti-ablation-plan.html">RF10 Plan - Parser, Framework &amp; Graphiti Ablation Benchmark</a><a class="nav-link" href="traffic-rag-rf10-retrieval-decision-triage-run-2026-07-08.html">RF10-D Retrieval Decision</a><a class="nav-link" href="traffic-rag-rf11-0-legal-unit-index-plan.html">RF11.0 Legal Unit Index Plan</a><a class="nav-link" href="traffic-rag-rf11-deterministic-legal-evidence-citation-guard-plan.html">RF11 Deterministic Legal Evidence &amp; Citation Guard</a><a class="nav-link" href="traffic-rag-rf12-0-conversation-context-gate-plan.html">RF12.0 Conversation Context Gate Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-plan.html">RF12.1 Context-Limited Production E2E Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-run-2026-07-09.html">RF12.1 Context-Limited Production E2E Run</a><a class="nav-link" href="traffic-rag-rf12-2-all-flow-stability-freeze-2026-07-09.html">RF12.2-F All-Flow Stability Freeze</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-plan.html">RF12.2 Official All-Flow Stability Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-run-2026-07-09.html">RF12.2 Official All-Flow Stability Benchmark Run</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-plan.html">RF13.1 Extended Canary Evidence &amp; Limited-Scope Rollout Decision Plan</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-run-2026-07-09.html">RF13.1 Extended Canary Evidence Run</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-plan.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Plan</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-run-2026-07-09.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Run</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-plan.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-run-2026-07-09.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze Run</a><a class="nav-link" href="traffic-rag-rf13-production-hardening-controlled-rollout-plan.html">RF13 Production Hardening &amp; Controlled Rollout Plan</a><a class="nav-link" href="traffic-rag-rf13-rollout-playbook.html">RF13 Rollout Playbook</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-plan.html">RF14.5 — Credential Rotation &amp; Live Sandbox Evidence Gate</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-run-2026-07-09.html">RF14.5 Gate Run — 2026-07-09</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-plan.html">RF14.6 — Security Unblock, Live Sandbox Evidence &amp; Production Go-Live Gate</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-run-2026-07-10.html">RF14.6 Gate Run — 2026-07-10</a><a class="nav-link" href="traffic-rag-rf14-pre-production-security-ai-red-team-plan.html">RF14 — Pre-Production Security &amp; AI Red-Team Assessment</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-plan.html">RF15 — Legal Situation Slot Engine &amp; Branching Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-run-2026-07-11.html">RF15 implementation run — 2026-07-11</a><a class="nav-link" href="traffic-rag-rf15-multi-issue-shared-axis-planner-plan.html">RF15-MI — Multi-Issue Shared-Axis Legal Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-scenario-coverage-clarification-plan.html">RF15 Scenario Coverage, Applicability &amp; Clarification Plan</a><a class="nav-link" href="traffic-rag-rf2-implementation-run-2026-07-07.html">RF2 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf2-scenario-answer-gold-evidence-filtering-campaign-plan.html">RF2 - Scenario Answer Gold Expansion &amp; Evidence Filtering Campaign Plan</a><a class="nav-link" href="traffic-rag-rf2-wp3-strict-issue-evidence-filtering-plan.html">RF2 WP3 Strict Issue-Level Evidence Filtering Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-candidate-vs-control-answer-eval-plan.html">RF2 WP4 Candidate vs Control Answer Eval Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix-wp3b-strict-shadow-and-route-parser-plan.html">RF2 WP4-FIX / WP3B - Strict Shadow Evidence + Route Parser Hardening</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix2-hard-case-route-answer-plan.html">RF2 WP4-FIX.2 - Hard-Case Route and Answer Coverage</a><a class="nav-link" href="traffic-rag-rf2-wp5-regression-gates-plan.html">RF2 WP5 - Regression Gates</a><a class="nav-link" href="traffic-rag-rf2-wp6-decision-plan.html">Traffic Law RAG RF2 WP6 Decision Plan</a><a class="nav-link" href="traffic-rag-rf2-wp6-rollback-rehearsal-plan.html">RF2 WP6 Rollback Rehearsal Plan</a><a class="nav-link" href="traffic-rag-rf3-canary-package-campaign-plan.html">Traffic Law RAG RF3 Canary Package Campaign Plan</a><a class="nav-link" href="traffic-rag-rf3-implementation-run-2026-07-08.html">Traffic Law RAG RF3 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf4-controlled-canary-live-evidence-campaign-plan.html">Traffic Law RAG RF4 Controlled Canary Live Evidence Campaign Plan</a><a class="nav-link" href="traffic-rag-rf4-implementation-run-2026-07-08.html">RF4 Implementation Run - Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf5-gradual-rollout-default-readiness-campaign-plan.html">Traffic Law RAG RF5 Gradual Rollout / Default Readiness Campaign Plan</a><a class="nav-link" href="traffic-rag-rf5-implementation-run-2026-07-08.html">RF5 Implementation Run - Gradual Rollout / Default Readiness</a><a class="nav-link" href="traffic-rag-rf6-explicit-default-promotion-campaign-plan.html">Traffic Law RAG RF6 Explicit Default Promotion Campaign Plan</a><a class="nav-link" href="traffic-rag-rf6-implementation-run-2026-07-08.html">RF6 Implementation Run - Explicit Default Promotion Action</a><a class="nav-link" href="traffic-rag-rf7-1-implementation-run-2026-07-08.html">RF7.1 Implementation Run - Maintenance Baseline Freeze</a><a class="nav-link" href="traffic-rag-rf7-1-maintenance-baseline-freeze-plan.html">RF7.1 Plan - Maintenance Baseline Freeze After Post-promotion Stability</a><a class="nav-link" href="traffic-rag-rf7-implementation-run-2026-07-08.html">RF7 Implementation Run - Post-promotion Monitoring and Stability</a><a class="nav-link" href="traffic-rag-rf7-post-promotion-monitoring-campaign-plan.html">Traffic Law RAG RF7 Post-promotion Monitoring and Stability Campaign Plan</a><a class="nav-link" href="traffic-rag-rf8-1-implementation-run-2026-07-08.html">RF8.1 Implementation Run - LangGraph Canary Package</a><a class="nav-link" href="traffic-rag-rf8-1-langgraph-canary-package-plan.html">RF8.1 Plan - LangGraph Canary Package for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-2-implementation-run-2026-07-08.html">RF8.2 Implementation Run - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-2-langgraph-controlled-canary-live-evidence-plan.html">RF8.2 Plan - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-3-implementation-run-2026-07-08.html">RF8.3 Implementation Run - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-3-langgraph-rollout-promotion-monitoring-freeze-plan.html">RF8.3 Plan - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-4-implementation-run-2026-07-08.html">RF8.4 Implementation Run - Production Adapter / Dispatcher Wiring</a><a class="nav-link" href="traffic-rag-rf8-4-production-adapter-dispatcher-wiring-plan.html">RF8.4 Plan - Production Adapter / Dispatcher Wiring for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-implementation-run-2026-07-08.html">RF8 Implementation Run - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf8-langgraph-orchestration-experiment-plan.html">RF8 Plan - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf9-1-graphiti-sidecar-bundle-plan.html">RF9.1 Plan - Graphiti Sidecar Canary, Rollout, Production Attach, Monitoring &amp; Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf9-1-implementation-run-2026-07-08.html">RF9.1 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-implementation-run-2026-07-08.html">RF9.2 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-repository-hygiene-release-freeze-plan.html">RF9.2 Plan - Repository Hygiene, Full-suite Status &amp; Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-full-suite-cleanup-release-freeze-plan.html">RF9.3 Plan - Full-suite Cleanup and Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-implementation-run-2026-07-09.html">RF9.3 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-4-external-worktree-cleanup-final-freeze-plan.html">RF9.4 Plan - External Worktree Cleanup &amp; Final Repository Clean Freeze</a><a class="nav-link" href="traffic-rag-rf9-4-implementation-run-2026-07-09.html">RF9.4 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-graphiti-sidecar-experiment-plan.html">RF9 Plan - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-rf9-implementation-run-2026-07-08.html">RF9 Implementation Run - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-v1-validity-metadata-coverage-campaign-plan.html">V1 Validity Metadata Coverage Campaign</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="be-live-readiness-blockers-2026-06-30.html">BE live readiness blockers — 2026-06-30</a><a class="nav-link" href="be-live-supabase-migration-runbook-2026-07-01.html">BE live Supabase migration runbook — 2026-07-01</a><a class="nav-link" href="be12-frontend-requirements.html">BE-12 frontend requirements</a><a class="nav-link" href="be12b-ga4-production-activation.html">BE-12B GA4 production activation checklist</a><a class="nav-link" href="be13-supabase-backup-restore-completion.html">BE-13 Supabase Backup and Restore Drill Completion</a><a class="nav-link" href="be13-supabase-backup-restore-plan.html">BE-13 Supabase Backup and Restore Drill Plan</a><a class="nav-link" href="be14-frontend-server-context-contract.html">BE-14 frontend contract — server-built conversation context</a><a class="nav-link" href="be14c-memory-trust-lifecycle-completion.html">BE-14C Memory Trust Lifecycle Completion Report</a><a class="nav-link" href="be14c-memory-trust-lifecycle-plan.html">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</a><a class="nav-link" href="be15-clarification-gate-completion.html">BE-15 Clarification Gate Completion Report</a><a class="nav-link" href="be15-clarification-gate-plan.html">BE-15 — Pre-RAG Clarification Gate Plan</a><a class="nav-link" href="be16-progress-sse-contract-plan.html">BE-16 Progress SSE Contract Plan</a><a class="nav-link" href="be17-plan-pricing-promotion-management-requirements.html">BE-17 — Plan, Pricing, Promotion Management Requirements</a><a class="nav-link" href="be18-gemma-intake-policy-tags-plan.html">BE-18: Gemma intake/policy agent, conversational smalltalk, and UI tags</a><a class="nav-link" href="be19-policy-clarification-source-verifier-recovery-plan.html">BE-19 — Policy, clarification, and source-verifier recovery plan</a><a class="nav-link" href="police-source-verifier-overrefusal-fix-plan-2026-07-04.html">POL-01 — Kế hoạch fix tận gốc over-refusal / “police quá chặt”</a><a class="nav-link" href="rf15-controlled-production-rollout-plan.html">RF15 controlled production rollout plan</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-plan-2026-07-03.html">Kế hoạch deploy Backend local theo mô hình production-like</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-run-2026-07-03.html">BE local production-like deployment run - 2026-07-03</a><a class="nav-link" href="traffic-rag-frontend-vercel-deployment-checklist-2026-07-03.html">Traffic RAG Frontend Vercel Deployment Checklist</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-launch-campaign-plan-2026-07-03.html">Traffic-RAG Production Launch Campaign Plan</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a><a class="nav-link" href="traffic-rag-public-demo-no-auth-ip-history-plan-2026-07-28.html">Kế hoạch triển khai Public Demo không đăng nhập, lưu lịch sử theo IP</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="api-usage-backend-handoff.html">Handoff backend: API usage và model-role routing</a><a class="nav-link" href="gemini-api-usage-manager-report.html">Báo cáo bổ sung quản lý quota Gemini theo project</a><a class="nav-link" href="gemma4-api-benchmark-report.html">Báo cáo benchmark Gemma 4 API</a><a class="nav-link" href="readme.html">Gemini API usage và model routing</a><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Traffic-RAG - Ke hoach pipeline OCR moi</h1>
+      <p class="meta">Source: <code>03-corpus-data/traffic-rag-ke-hoach-pipeline-ocr-moi.md</code> - Group: Corpus and data</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="traffic-rag-ke-hoach-pipeline-ocr-moi">Traffic-RAG - Ke hoach pipeline OCR moi</h1>
+<p>Tai lieu nay la ke hoach nang cap pipeline OCR/ingestion cho corpus van ban phap luat giao thong. Muc tieu la them duong MinerU cho PDF scan, font loi va layout kho, nhung van giu contract hien tai cua repo:</p>
+<pre><code>PDF
+  -&gt; Markdown trong data/laws/preprocessed/_pilot
+  -&gt; chunks/lookup/BM25 trong data/laws/chunks
+  -&gt; runtime corpus release</code></pre>
+<p>Nguyen tac chinh: khong thay toan bo pipeline bang MinerU ngay. MinerU la backend manh trong router extraction; Markdown van la artifact trung gian on dinh de chunking/retrieval hien tai khong bi vo.</p>
+<hr>
+<h2 id="1-hien-trang-pipeline-cu">1. Hien trang pipeline cu</h2>
+<p>Pipeline hien tai:</p>
+<pre><code>PDF input
+  -&gt; pdfplumber extract text/table
+  -&gt; neu output toan bo rong:
+       PyMuPDF render page thanh anh
+       Pillow mo anh
+       Tesseract OCR
+  -&gt; clean_text
+  -&gt; format_headings
+  -&gt; Markdown + YAML front matter
+  -&gt; chunking Dieu/Khoan/Diem
+  -&gt; lookup + BM25</code></pre>
+<p>Thanh phan chinh:</p>
+<div class="table-wrap"><table>
+<tr><th>File</th><th>Vai tro</th></tr>
+<tr><td><code>traffic_corpus/ingestion/extract.py</code></td><td>pdfplumber extraction, table markdown, fallback OCR neu merged text rong</td></tr>
+<tr><td><code>traffic_corpus/ingestion/ocr.py</code></td><td>PyMuPDF + Pillow + pytesseract OCR</td></tr>
+<tr><td><code>traffic_corpus/ingestion/cli.py</code></td><td>CLI manifest/single PDF, clean va ghi Markdown</td></tr>
+<tr><td><code>traffic_corpus/chunking/splitter.py</code></td><td>Parse Chuong/Muc/Dieu/Khoan/Diem tu Markdown</td></tr>
+<tr><td><code>traffic_corpus/chunking/__main__.py</code></td><td>Build chunks, lookup, BM25, stats</td></tr>
+<tr><td><code>traffic_corpus/citation_quality.py</code></td><td>Apply reviewed OCR corrections vao chunks</td></tr>
+</table></div>
+<p>Diem manh:</p>
+<ul><li>Don gian, offline, deterministic.</li><li>Nhanh voi PDF co text layer tot.</li><li>Da co chunking theo Dieu/Khoan/Diem va <code>enriched_text</code>.</li><li>Da co correction co review trong <code>data/laws/metadata/ocr_corrections.yaml</code>.</li></ul>
+<p>Diem yeu:</p>
+<ul><li>Chi fallback OCR khi pdfplumber output rong. Neu text layer co chu nhung rac, font loi, mojibake hoac reading order sai thi van dung.</li><li>Tesseract output la text thuan, khong co page/block/bbox metadata tot.</li><li>Chua co quality gate de quyet dinh pdfplumber tot hay yeu.</li><li>Chua co OCR report tieng Viet tu dong. Correction hien tai la co review thu cong.</li><li>Citation theo page chua manh vi Markdown/chunks chua mang page_start/page_end day du.</li></ul>
+<hr>
+<h2 id="2-muc-tieu-pipeline-moi">2. Muc tieu pipeline moi</h2>
+<p>Pipeline moi de xuat:</p>
+<pre><code>PDF input
+  -&gt; pdfplumber backend
+  -&gt; quality gate:
+       neu text layer tot: dung pdfplumber
+       neu text layer yeu / scan / font loi / layout kho: dung MinerU
+       neu MinerU loi hoac timeout: fallback Tesseract
+  -&gt; normalize thanh ExtractedDocument/ExtractBlock noi bo
+  -&gt; render ve Markdown contract hien tai
+  -&gt; Vietnamese OCR checker tao report
+  -&gt; chunking Dieu/Khoan/Diem hien co
+  -&gt; lookup + BM25
+  -&gt; optional E5/vector rebuild
+  -&gt; runtime release neu deploy</code></pre>
+<p>Muc tieu bat buoc:</p>
+<ul><li>Giu <code>pdfplumber</code> cho PDF selectable text sach.</li><li>Them MinerU cho scan/layout/font loi, khong thay the tat ca.</li><li>Giu Tesseract lam fallback cuoi.</li><li>Moi backend phai chuan hoa ve schema noi bo co page/method/block_type.</li><li>Markdown van la output chinh cua ingestion trong giai doan dau.</li><li>OCR checker chi report/suggestion, khong auto sua text goc.</li><li>Moi thay doi co metric truoc/sau de tranh lam xau retrieval.</li></ul>
+<p>Ngoai pham vi dot dau:</p>
+<ul><li>Chua doi runtime sang Qdrant/pgvector production.</li><li>Chua thay toan bo chunk schema runtime.</li><li>Chua auto-correct van ban phap luat.</li><li>Chua rewrite chunker tu dau.</li><li>Chua thay production retriever mac dinh BM25 safe router.</li></ul>
+<hr>
+<h2 id="3-kien-truc-moi">3. Kien truc moi</h2>
+<h3 id="3-1-backend-extraction-interface">3.1 Backend extraction interface</h3>
+<p>Them module de nghi:</p>
+<pre><code>traffic_corpus/ingestion/schema.py
+traffic_corpus/ingestion/backends/pdfplumber_backend.py
+traffic_corpus/ingestion/backends/mineru_backend.py
+traffic_corpus/ingestion/backends/tesseract_backend.py
+traffic_corpus/ingestion/quality.py
+traffic_corpus/ingestion/render.py
+traffic_corpus/ingestion/vietnamese_ocr_checker.py</code></pre>
+<p>Schema noi bo:</p>
+<pre><code>from dataclasses import dataclass, field
+from typing import Any, Literal
+
+ExtractMethod = Literal[&quot;pdfplumber&quot;, &quot;mineru&quot;, &quot;tesseract&quot;]
+
+@dataclass
+class ExtractBlock:
+    text: str
+    page: int
+    method: ExtractMethod
+    block_type: str = &quot;text&quot;
+    bbox: list[float] | None = None
+    raw: dict[str, Any] = field(default_factory=dict)
+
+@dataclass
+class ExtractedDocument:
+    source_file: str
+    method: ExtractMethod
+    blocks: list[ExtractBlock]
+    markdown: str | None = None
+    raw_path: str | None = None
+    warnings: list[str] = field(default_factory=list)
+    quality: dict[str, Any] = field(default_factory=dict)</code></pre>
+<p>Dieu kien quan trong: schema nay ban dau chi nam trong ingestion. Chua dua thang vao <code>traffic_corpus.chunking.schema.Chunk</code>.</p>
+<h3 id="3-2-router-extraction">3.2 Router extraction</h3>
+<p>API de nghi:</p>
+<pre><code>def extract_document(pdf_path: str | Path, *, backend: str = &quot;auto&quot;) -&gt; ExtractedDocument:
+    if backend == &quot;pdfplumber&quot;:
+        return extract_with_pdfplumber(pdf_path)
+    if backend == &quot;mineru&quot;:
+        return extract_with_mineru_or_raise(pdf_path)
+    if backend == &quot;tesseract&quot;:
+        return extract_with_tesseract(pdf_path)
+
+    pdf_doc = extract_with_pdfplumber(pdf_path)
+    if is_text_layer_good(pdf_doc):
+        return pdf_doc
+
+    try:
+        return extract_with_mineru_or_raise(pdf_path)
+    except Exception:
+        return extract_with_tesseract(pdf_path)</code></pre>
+<p>CLI flag de nghi:</p>
+<pre><code>py -3 -m traffic_corpus.ingestion --manifest data/laws/corpus_v1_manifest.yaml --pilot --ocr-backend auto
+py -3 -m traffic_corpus.ingestion --only ND-168-2024 --pilot --ocr-backend mineru
+py -3 -m traffic_corpus.ingestion --only ND-168-2024 --pilot --ocr-backend tesseract</code></pre>
+<p>Gia tri <code>--ocr-backend</code>:</p>
+<ul><li><code>auto</code>: pdfplumber -&gt; quality gate -&gt; MinerU -&gt; Tesseract.</li><li><code>pdfplumber</code>: ep dung pdfplumber, khong fallback MinerU.</li><li><code>mineru</code>: ep dung MinerU, neu loi co the fallback Tesseract neu them <code>--allow-fallback</code>.</li><li><code>tesseract</code>: ep dung Tesseract hien tai.</li></ul>
+<h3 id="3-3-mineru-dependency">3.3 MinerU dependency</h3>
+<p>MinerU phai la optional dependency hoac subprocess/container, khong dua vao dependency core ngay.</p>
+<p>Lua chon uu tien:</p>
+<pre><code>[project.optional-dependencies]
+mineru = [
+    &quot;mineru...&quot;
+]</code></pre>
+<p>Neu MinerU kho cai tren Windows/CI, bo sung adapter subprocess:</p>
+<pre><code>python API / CLI wrapper
+  -&gt; goi mineru command voi timeout
+  -&gt; doc output Markdown/JSON
+  -&gt; convert sang ExtractedDocument</code></pre>
+<p>Bat buoc:</p>
+<ul><li>Lazy import MinerU.</li><li>Timeout theo PDF hoac page.</li><li>Ghi <code>mineru_error:&lt;type&gt;</code> vao warnings neu loi.</li><li>Fallback Tesseract trong mode <code>auto</code>.</li><li>Khong de MinerU lam hong full manifest run.</li></ul>
+<hr>
+<h2 id="4-quality-gate-pdfplumber-vs-mineru">4. Quality gate pdfplumber vs MinerU</h2>
+<p><code>is_text_layer_good()</code> khong chi kiem tra output rong. Can tinh metric theo document va page.</p>
+<h3 id="4-1-metric-can-tinh">4.1 Metric can tinh</h3>
+<div class="table-wrap"><table>
+<tr><th>Metric</th><th>Y nghia</th></tr>
+<tr><td><code>page_count</code></td><td>Tong so page</td></tr>
+<tr><td><code>empty_page_ratio</code></td><td>Ti le page khong co text/words</td></tr>
+<tr><td><code>chars_total</code></td><td>Tong ky tu extract duoc</td></tr>
+<tr><td><code>chars_per_page_median</code></td><td>Trung vi ky tu/page</td></tr>
+<tr><td><code>bad_char_count</code></td><td>So ky tu/marker loi</td></tr>
+<tr><td><code>bad_char_ratio</code></td><td>Ti le ky tu loi tren tong text</td></tr>
+<tr><td><code>mojibake_count</code></td><td>So pattern mojibake pho bien</td></tr>
+<tr><td><code>article_heading_count</code></td><td>So heading Dieu detect duoc</td></tr>
+<tr><td><code>clause_marker_count</code></td><td>So marker khoan detect duoc</td></tr>
+<tr><td><code>point_marker_count</code></td><td>So marker diem detect duoc</td></tr>
+<tr><td><code>table_count</code></td><td>So bang accept duoc</td></tr>
+<tr><td><code>line_order_warnings</code></td><td>Dau hieu reading order bat thuong</td></tr>
+</table></div>
+<p>Bad markers:</p>
+<pre><code>�
+(cid:)
+\x00
+□
+Ã
+Â
+â€”
+Äi / mojibake variants</code></pre>
+<h3 id="4-2-dieu-kien-route-sang-mineru">4.2 Dieu kien route sang MinerU</h3>
+<p>Route sang MinerU neu mot trong cac dieu kien sau dung:</p>
+<ul><li><code>empty_page_ratio &gt;= 0.30</code>.</li><li><code>chars_per_page_median &lt; 200</code> voi van ban nhieu page.</li><li><code>bad_char_ratio &gt;= 0.01</code>.</li><li>Co <code>(cid:)</code>, <code>�</code>, <code>\x00</code>, hoac nhieu ky tu o vuong.</li><li><code>article_heading_count == 0</code> voi van ban phap luat co nhieu page.</li><li>Text co mojibake nang o heading <code>Dieu/Khoan/Diem</code>.</li><li><code>pdfplumber</code> co text nhung chunker dry-run du kien se ra nhieu <code>no_articles_found</code> hoac <code>preamble_without_article</code>.</li></ul>
+<p>Route giu pdfplumber neu:</p>
+<ul><li>Text layer day du.</li><li>So heading Dieu hop ly so voi document.</li><li>Bad char ratio thap.</li><li>Table extraction khong co warning bat thuong.</li></ul>
+<h3 id="4-3-report-route-decision">4.3 Report route decision</h3>
+<p>Moi PDF can co record trong report:</p>
+<pre><code>{
+  &quot;source_pdf&quot;: &quot;LAW-TTATGTDB-2024_bundle/ND-168-2024.pdf&quot;,
+  &quot;doc_id&quot;: &quot;ND-168-2024&quot;,
+  &quot;selected_backend&quot;: &quot;mineru&quot;,
+  &quot;fallback_chain&quot;: [&quot;pdfplumber&quot;, &quot;mineru&quot;],
+  &quot;route_reason&quot;: [&quot;bad_char_ratio_high&quot;, &quot;article_heading_count_low&quot;],
+  &quot;quality&quot;: {
+    &quot;page_count&quot;: 72,
+    &quot;empty_page_ratio&quot;: 0.0,
+    &quot;bad_char_ratio&quot;: 0.023,
+    &quot;article_heading_count&quot;: 52
+  },
+  &quot;warnings&quot;: []
+}</code></pre>
+<hr>
+<h2 id="5-vietnamese-ocr-checker">5. Vietnamese OCR checker</h2>
+<p>Checker nay khong sua text goc. No chi tao report va suggestion.</p>
+<h3 id="5-1-dau-vao">5.1 Dau vao</h3>
+<ul><li><code>ExtractedDocument</code> sau extraction.</li><li>Markdown sau render.</li><li>Metadata manifest/doc_id.</li><li>Optional chunk rows sau chunking de gan <code>chunk_id</code>.</li></ul>
+<h3 id="5-2-cac-lop-kiem-tra">5.2 Cac lop kiem tra</h3>
+<p>1. Unicode:</p>
+<ul><li>Normalize NFC.</li><li>Flag control chars, replacement chars, null bytes.</li></ul>
+<p>2. Legal pattern:</p>
+<ul><li>Loi <code>Dieu</code>, <code>Khoan</code>, <code>Diem</code>.</li><li>Marker khoan <code>1.</code> bi OCR thanh <code>I.</code>, <code>l.</code>, <code>|.</code></li><li>Marker diem <code>a)</code> bi OCR thanh <code>a.</code>, <code>à)</code>, <code>ạ)</code>.</li><li>Marker <code>đ)</code> bi OCR thanh <code>d)</code>, <code>ð)</code>.</li></ul>
+<p>3. Common OCR legal errors:</p>
+<pre><code>COMMON_OCR_LEGAL_ERRORS = {
+    &quot;Đỉều&quot;: &quot;Điều&quot;,
+    &quot;Điêu&quot;: &quot;Điều&quot;,
+    &quot;Diều&quot;: &quot;Điều&quot;,
+    &quot;khỏan&quot;: &quot;khoản&quot;,
+    &quot;khoàn&quot;: &quot;khoản&quot;,
+    &quot;diem&quot;: &quot;điểm&quot;,
+    &quot;điếm&quot;: &quot;điểm&quot;,
+    &quot;phưong&quot;: &quot;phương&quot;,
+    &quot;thòng&quot;: &quot;thông&quot;,
+}</code></pre>
+<p>4. Dictionary:</p>
+<ul><li>Custom legal terms.</li><li>Optional Hunspell/pyvi sau khi da co phase diagnostic.</li></ul>
+<h3 id="5-3-output-report">5.3 Output report</h3>
+<p>File de nghi:</p>
+<pre><code>data/laws/preprocessed/_runs/ocr_quality_report.json
+data/laws/preprocessed/_runs/ocr_quality_report.md</code></pre>
+<p>Record:</p>
+<pre><code>{
+  &quot;source_file&quot;: &quot;ND-168-2024.pdf&quot;,
+  &quot;doc_id&quot;: &quot;ND-168-2024&quot;,
+  &quot;page&quot;: 12,
+  &quot;chunk_id&quot;: &quot;ND-168-2024::dieu_6::khoan_5::diem_b::0092&quot;,
+  &quot;type&quot;: &quot;possible_ocr_error&quot;,
+  &quot;original&quot;: &quot;Đỉều&quot;,
+  &quot;suggestion&quot;: &quot;Điều&quot;,
+  &quot;severity&quot;: &quot;warning&quot;,
+  &quot;accepted&quot;: false,
+  &quot;extract_method&quot;: &quot;mineru&quot;
+}</code></pre>
+<h3 id="5-4-luong-review-correction">5.4 Luong review correction</h3>
+<p>Khong ghi de Markdown/chunk tu suggestion. Luong dung:</p>
+<pre><code>ocr_quality_report.json
+  -&gt; reviewer chap nhan/sua
+  -&gt; them reviewed correction vao data/laws/metadata/ocr_corrections.yaml
+  -&gt; chay lai chunking de apply correction</code></pre>
+<hr>
+<h2 id="6-page-metadata-va-citation">6. Page metadata va citation</h2>
+<p>Muc tieu dot dau la luu page/method o ingestion report va front matter phu tro, chua bat buoc thay runtime chunk schema.</p>
+<h3 id="6-1-metadata-nen-co">6.1 Metadata nen co</h3>
+<p>Trong Markdown front matter, co the them:</p>
+<pre><code>extract_method: mineru
+extract_methods:
+  - pdfplumber
+  - mineru
+page_count: 72
+quality_report: _runs/ocr_quality_report.json</code></pre>
+<p>Trong tuong lai, khi chunker ho tro page:</p>
+<pre><code>{
+  &quot;page_start&quot;: 12,
+  &quot;page_end&quot;: 13,
+  &quot;extract_method&quot;: &quot;mineru&quot;
+}</code></pre>
+<h3 id="6-2-cach-gan-page-cho-chunk">6.2 Cach gan page cho chunk</h3>
+<p>Phase dau:</p>
+<ul><li>Render Markdown co page marker an toan, vi du HTML comment:</li></ul>
+<pre><code>&lt;!-- page: 12 method: mineru --&gt;</code></pre>
+<ul><li>Chunker doc marker nay de gan <code>page_start/page_end</code>.</li><li>Neu chua implement, marker van khong anh huong Markdown doc.</li></ul>
+<p>Can can than:</p>
+<ul><li>Khong de page marker chen giua table block.</li><li>Khong de page marker lam doi chunk text/hash neu chua muon.</li><li>Neu page marker vao <code>text</code>, phai strip trong chunker.</li></ul>
+<hr>
+<h2 id="7-artifact-moi">7. Artifact moi</h2>
+<p>Artifact ingestion:</p>
+<div class="table-wrap"><table>
+<tr><th>Path</th><th>Vai tro</th></tr>
+<tr><td><code>data/laws/preprocessed/_runs/_last_ingest_stats.json</code></td><td>Stats hien co, tiep tuc giu</td></tr>
+<tr><td><code>data/laws/preprocessed/_runs/ocr_route_report.json</code></td><td>Backend selected, quality gate, fallback chain</td></tr>
+<tr><td><code>data/laws/preprocessed/_runs/ocr_quality_report.json</code></td><td>OCR/Vietnamese issues structured</td></tr>
+<tr><td><code>data/laws/preprocessed/_runs/ocr_quality_report.md</code></td><td>Ban doc nhanh cho reviewer</td></tr>
+<tr><td><code>data/laws/preprocessed/_runs/mineru_raw/</code></td><td>Optional raw MinerU output, gitignored neu lon</td></tr>
+</table></div>
+<p>Artifact chunking/retrieval van giu:</p>
+<div class="table-wrap"><table>
+<tr><th>Path</th><th>Vai tro</th></tr>
+<tr><td><code>data/laws/chunks/corpus_v1_chunks.jsonl</code></td><td>Chunk JSONL</td></tr>
+<tr><td><code>data/laws/chunks/corpus_v1_lookup.json</code></td><td>Location lookup</td></tr>
+<tr><td><code>data/laws/chunks/corpus_v1_bm25.json</code></td><td>BM25 index</td></tr>
+<tr><td><code>data/laws/chunks/corpus_v1_stats.json</code></td><td>Chunk stats</td></tr>
+</table></div>
+<hr>
+<h2 id="8-ke-hoach-implement-theo-phase">8. Ke hoach implement theo phase</h2>
+<p>Trang thai hien tai:</p>
+<ul><li>[x] Them schema noi bo <code>ExtractedDocument</code> / <code>ExtractBlock</code>.</li><li>[x] Boc pdfplumber va Tesseract vao extraction schema.</li><li>[x] Them quality gate va router backend.</li><li>[x] Them MinerU subprocess adapter optional.</li><li>[x] Them OCR route report.</li><li>[x] Them Vietnamese OCR checker/report ban dau.</li><li>[x] Ghi doc-level extraction metadata vao Markdown front matter.</li><li>[x] Dua <code>extract_method</code> xuong chunk rows ma khong doi content hash.</li><li>[x] Chay MinerU that tren PDF kho sau khi co command/cai dat.</li><li>[x] Gan <code>page_start/page_end</code> vao chunk rows.</li><li>[x] Benchmark old/new smoke tren full corpus.</li></ul>
+<h3 id="phase-ocr-0-baseline-va-fixture">Phase OCR-0 - Baseline va fixture</h3>
+<ul><li>[ ] Chay lai pipeline cu tren manifest hien tai.</li><li>[ ] Luu <code>_last_ingest_stats.json</code> baseline.</li><li>[ ] Luu <code>corpus_v1_stats.json</code> baseline.</li><li>[ ] Chon danh sach PDF kho de so sanh: <code>ND-168-2024</code>, <code>TT-65-2024-BCA</code>, <code>TT-79-2024-BCA</code>, va it nhat mot PDF text layer tot.</li><li>[ ] Tao checklist expected article count theo doc.</li><li>[ ] Chay retrieval/location smoke baseline.</li></ul>
+<p>Commands:</p>
+<pre><code>py -3 -m traffic_corpus.ingestion --manifest data/laws/corpus_v1_manifest.yaml --pilot
+py -3 -m traffic_corpus.chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
+py -3 -m pytest -q</code></pre>
+<p>Exit criteria:</p>
+<ul><li>[ ] Baseline co so lieu de so sanh.</li><li>[ ] Biet ro doc nao dang OCR xau va xau o dau.</li></ul>
+<h3 id="phase-ocr-1-schema-va-pdfplumber-backend">Phase OCR-1 - Schema va pdfplumber backend</h3>
+<ul><li>[x] Them <code>traffic_corpus/ingestion/schema.py</code>.</li><li>[x] Tach pdfplumber extraction thanh backend tra <code>ExtractedDocument</code>.</li><li>[x] Them renderer tu <code>ExtractedDocument</code> ve Markdown.</li><li>[x] Giu <code>pdf_to_raw_markdown()</code> backward compatible.</li><li>[x] Them unit test backend pdfplumber.</li><li>[x] Dam bao Markdown output khong doi hoac doi co giai thich.</li></ul>
+<p>Exit criteria:</p>
+<ul><li>[ ] CLI cu van chay.</li><li>[ ] Chunk count khong regression lon.</li><li>[ ] Test ingestion/chunking pass.</li></ul>
+<h3 id="phase-ocr-2-quality-gate-va-route-report">Phase OCR-2 - Quality gate va route report</h3>
+<ul><li>[x] Them <code>traffic_corpus/ingestion/quality.py</code>.</li><li>[x] Tinh metric page/text/bad-char/article heading.</li><li>[x] Them <code>--ocr-backend auto|pdfplumber|mineru|tesseract</code>.</li><li>[x] Ghi <code>ocr_route_report.json</code>.</li><li>[x] Chua can MinerU that; co the stub route decision truoc.</li></ul>
+<p>Exit criteria:</p>
+<ul><li>[ ] Moi PDF co route decision.</li><li>[ ] PDF text tot duoc giu pdfplumber.</li><li>[ ] PDF scan/font loi duoc flag can MinerU.</li></ul>
+<h3 id="phase-ocr-3-mineru-adapter-optional">Phase OCR-3 - MinerU adapter optional</h3>
+<ul><li>[x] Them optional dependency hoac subprocess wrapper cho MinerU.</li><li>[x] Them timeout.</li><li>[x] Convert MinerU Markdown output sang <code>ExtractedDocument</code>.</li><li>[x] Luu raw MinerU output/log neu can audit.</li><li>[x] Fallback Tesseract khi MinerU loi trong mode <code>auto</code>.</li><li>[x] Them test adapter bang fixture nho hoac monkeypatch subprocess.</li><li>[x] Chay MinerU that voi command thuc te tren it nhat 1 PDF kho.</li></ul>
+<p>Ket qua smoke 2026-07-05: <code>mineru -p {pdf} -o {out_dir} -b pipeline</code> da chay duoc tren <code>ND-168-2024</code> voi model source <code>modelscope</code>. Route report ghi <code>selected_backend: mineru</code>, <code>article_heading_count: 121</code>; chunking tao 1058 chunks, 51 articles, 874 point chunks. Luu y: OCR text van con nhieu warning dau tieng Viet trong <code>ocr_quality_report</code>, nen chua promote MinerU output len corpus chinh khi chua benchmark/review.</p>
+<p>Ket qua batch 2026-07-05:</p>
+<ul><li><code>auto</code> MinerU-only candidate: 14 file ok, 4797 chunks, nhung retrieval Recall@10 chi 0.1875 do nhieu scan doc OCR mat dau.</li><li>Sua Tesseract tessdata root de dung <code>vie.traineddata</code> thay vi fallback <code>eng_only</code>.</li><li><code>auto</code> OCR duel candidate (pdfplumber -&gt; MinerU + Tesseract compare): 14 file ok, 4813 chunks, 170 OCR quality issues, Recall@10 = 0.625.</li><li>Cac case <code>ND-168</code>, <code>TT-65</code>, <code>ND-165</code> quay lai pass sau khi Tesseract dung tieng Viet; fail con lai chu yeu la <code>TT-79</code> do <code>chunk_id</code> ordinal drift, trong khi matched text/location tuong duong voi baseline. Chua promote candidate nay len corpus chinh cho den khi co stable chunk ID/eval theo location.</li></ul>
+<h3 id="phase-ocr-3-5-safe-post-ocr-vietnamese-fixer">Phase OCR-3.5 - Safe post-OCR Vietnamese fixer</h3>
+<p>Muc tieu: giam loi tieng Viet lap lai sau OCR ma khong tu dong sua cac so dieu/khoan/diem mo ho. Fixer chay sau <code>clean_text</code>, truoc <code>format_headings</code>, va ghi audit vao ingest stats/front matter.</p>
+<p>Tu dong sua neu pattern chac chan:</p>
+<ul><li><code>Điêu -&gt; Điều</code>, <code>Điêm/điêm/điệm -&gt; Điểm/điểm</code>.</li><li><code>phưong -&gt; phương</code>, <code>thòng -&gt; thông</code>.</li><li><code>bô/bỗ/bồ sung -&gt; bổ sung</code>, <code>sửa đỗi -&gt; sửa đổi</code>.</li><li><code>hô/hỗ/hề sơ -&gt; hồ sơ</code>.</li><li><code>biên/biền số -&gt; biển số</code>.</li><li><code>quôc -&gt; quốc</code>, <code>câp -&gt; cấp</code>, <code>thâm quyền -&gt; thẩm quyền</code>, <code>tô chức -&gt; tổ chức</code>.</li><li>Cac cum co context: <code>giây khai/tờ/phép/hẹn/chứng -&gt; giấy ...</code>.</li><li>Point marker chac chan: dau dong <code>A)</code> -&gt; <code>a)</code>, dau dong <code>a.</code>/<code>đ.</code> -&gt; <code>a)</code>/<code>đ)</code>.</li></ul>
+<p>Khong tu dong sua, chi de report/review:</p>
+<ul><li><code>Điều §</code>, <code>khoản §</code>, <code>Điều Š</code>, <code>khoản I</code>, <code>điểm 8</code>.</li><li>So tien, ngay thang, so dieu/khoan neu khong suy ra duoc tu context gan.</li><li>Bang/phu luc vo layout hoac dong mat chu.</li></ul>
+<p>Implementation checklist:</p>
+<ul><li>[x] Them <code>traffic_corpus/ingestion/safe_ocr_fixer.py</code>.</li><li>[x] Tich hop vao CLI sau clean, truoc heading.</li><li>[x] Ghi <code>ocr_safe_fix_count</code> vao front matter va <code>ocr_safe_fixes</code> vao <code>_last_ingest_stats.json</code>.</li><li>[x] Chay OCR quality checker tren final body sau khi fix, de report phan anh text cuoi.</li><li>[x] Chay lai batch candidate va so sanh <code>ocr_quality_report</code> truoc/sau.</li><li>[ ] Chi promote neu retrieval threshold dat va issue con lai khong co error nghiem trong.</li></ul>
+<p>Ket qua post-fix tren candidate <code>ocr_auto_duel_vie_candidate</code>:</p>
+<ul><li>Sinh artifact posthoc: <code>data/laws/preprocessed/_runs/ocr_auto_duel_vie_fixed_md</code>.</li><li>Tong safe fixes: 1320.</li><li>OCR quality issues giam tu 170 xuong 45.</li><li>Cac <code>possible_ocr_error</code> giam tu 119 xuong 0.</li><li>45 issue con lai la <code>suspect_point_marker</code> / <code>suspect_clause_marker</code>, chu yeu <code>I.</code>, <code>A.</code>, <code>B.</code>, <code>C.</code> trong phu luc/muc hoac marker mo ho. Nhom nay khong auto-fix.</li><li>Chunking sau fix: 4822 chunks / 14 files sau khi sua marker OCR ND-238-2026 va tach <code>ND-168-2024::dieu_32::khoan_1::diem_a/b</code>.</li><li>Retrieval Recall@10 van 0.625; fail con lai chu yeu do <code>chunk_id</code> ordinal drift/eval theo chunk id cu, khong phai do cac loi tieng Viet da fix.</li></ul>
+<p>Exit criteria:</p>
+<ul><li>[x] <code>--ocr-backend mineru --only &lt;DOC_ID&gt;</code> chay duoc cho it nhat 1 PDF.</li><li>[x] <code>--ocr-backend auto</code> khong fail full manifest khi MinerU loi.</li><li>[x] Report ghi ro selected backend va fallback.</li></ul>
+<h3 id="phase-ocr-4-vietnamese-ocr-checker">Phase OCR-4 - Vietnamese OCR checker</h3>
+<ul><li>[x] Them <code>vietnamese_ocr_checker.py</code>.</li><li>[x] Them common OCR legal errors.</li><li>[x] Them legal pattern checker.</li><li>[x] Them <code>resources/dicts/legal_terms.txt</code>.</li><li>[x] Ghi <code>ocr_quality_report.json</code> va <code>.md</code>.</li><li>[x] Khong auto sua Markdown.</li><li>[x] Them test report detection.</li></ul>
+<p>Exit criteria:</p>
+<ul><li>[ ] Report co issue theo doc/page.</li><li>[ ] False positive chap nhan duoc va co severity.</li><li>[ ] Reviewer co the dua issue vao <code>ocr_corrections.yaml</code>.</li></ul>
+<h3 id="phase-ocr-5-page-marker-va-chunk-metadata">Phase OCR-5 - Page marker va chunk metadata</h3>
+<ul><li>[x] Them doc-level <code>extract_method</code> / <code>page_count</code> vao Markdown front matter.</li><li>[x] Propagate <code>extract_method</code> vao chunk rows.</li><li>[x] Thu nghiem page marker HTML comment trong Markdown.</li><li>[x] Cap nhat chunk parser strip page marker.</li><li>[x] Gan <code>page_start/page_end</code> vao chunk row neu khong pha runtime.</li><li>[x] Cap nhat tests cho table/page marker.</li><li>[x] Cap nhat lookup/citation display voi <code>page_start/page_end</code>.</li></ul>
+<p>Exit criteria:</p>
+<ul><li>[x] Page marker khong lam vo chunking.</li><li>[x] It nhat chunk co page_start/page_end dung.</li><li>[x] Content hash policy duoc chot: khong tinh page marker vao text/hash.</li></ul>
+<h3 id="phase-ocr-6-benchmark-va-rollout">Phase OCR-6 - Benchmark va rollout</h3>
+<ul><li>[x] Chay old vs new OCR smoke tren full manifest vao <code>_runs/benchmark</code>.</li><li>[x] So sanh article counts, chunk counts, warnings.</li><li>[ ] Chay location gold set.</li><li>[ ] Chay retrieval gold set.</li><li>[ ] Rebuild E5 cache neu dung vector.</li><li>[ ] Build runtime corpus release moi.</li><li>[ ] Validate va switch current neu deploy.</li></ul>
+<p>Commands:</p>
+<pre><code>py -3 -m traffic_corpus.ingestion --manifest data/laws/corpus_v1_manifest.yaml --out-dir data/laws/preprocessed/_runs/benchmark/baseline_md --runs-dir data/laws/preprocessed/_runs/benchmark/baseline_reports --ocr-backend pdfplumber
+py -3 -m traffic_corpus.chunking --input data/laws/preprocessed/_runs/benchmark/baseline_md --out-dir data/laws/preprocessed/_runs/benchmark/baseline_chunks --skip-citation-quality --skip-validity-metadata
+
+py -3 -m traffic_corpus.ingestion --manifest data/laws/corpus_v1_manifest.yaml --out-dir data/laws/preprocessed/_runs/benchmark/candidate_md --runs-dir data/laws/preprocessed/_runs/benchmark/candidate_reports --ocr-backend auto --mineru-timeout-seconds 30 --tesseract-timeout-seconds 5 --tesseract-max-pages 3
+py -3 -m traffic_corpus.chunking --input data/laws/preprocessed/_runs/benchmark/candidate_md --out-dir data/laws/preprocessed/_runs/benchmark/candidate_chunks --skip-citation-quality --skip-validity-metadata
+
+py -3 -m traffic_corpus.ingestion.benchmark `
+  --baseline-chunks data/laws/preprocessed/_runs/benchmark/baseline_chunks/corpus_v1_chunks.jsonl `
+  --candidate-chunks data/laws/preprocessed/_runs/benchmark/candidate_chunks/corpus_v1_chunks.jsonl `
+  --baseline-stats data/laws/preprocessed/_runs/benchmark/baseline_chunks/corpus_v1_stats.json `
+  --candidate-stats data/laws/preprocessed/_runs/benchmark/candidate_chunks/corpus_v1_stats.json `
+  --baseline-route-report data/laws/preprocessed/_runs/benchmark/baseline_reports/ocr_route_report.json `
+  --candidate-route-report data/laws/preprocessed/_runs/benchmark/candidate_reports/ocr_route_report.json `
+  --baseline-quality-report data/laws/preprocessed/_runs/benchmark/baseline_reports/ocr_quality_report.json `
+  --candidate-quality-report data/laws/preprocessed/_runs/benchmark/candidate_reports/ocr_quality_report.json `
+  --out-json data/laws/preprocessed/_runs/benchmark/ocr_benchmark_report.json `
+  --out-md data/laws/preprocessed/_runs/benchmark/ocr_benchmark_report.md
+
+py -3 -m pytest -q
+py -3 -m traffic_corpus.chunking.eval --fail-under-location-accuracy 1.0 --fail-under-recall-at-10 0.80
+py -3 -m embedding.embed_index --device cpu --force-rebuild</code></pre>
+<p>Exit criteria:</p>
+<ul><li>[ ] Location-first khong regression.</li><li>[ ] Retrieval Recall@10 khong giam.</li><li>[ ] OCR report giam loi nghiem trong hoac it nhat khoanh duoc loi.</li><li>[ ] Runtime release validate pass.</li></ul>
+<p>Ket qua smoke gan nhat:</p>
+<ul><li>Baseline <code>pdfplumber</code>: 2259 chunks, page coverage 1.0.</li><li>Candidate <code>auto</code> voi Tesseract gioi han 3 page/PDF: 2433 chunks, page coverage 1.0.</li><li>Candidate them 174 chunk IDs, khong mat chunk ID baseline.</li><li>Candidate route: 6 file <code>pdfplumber</code>, 8 file <code>tesseract</code>.</li><li>MinerU smoke 2026-07-05 tren <code>ND-168-2024</code>: ingest thanh cong, route <code>mineru</code>, 121 article headings, chunking thanh 1058 chunks. Van con nhieu OCR warning ve dau tieng Viet, can benchmark/review truoc khi thay corpus chinh.</li><li>Batch <code>auto</code> OCR duel voi Tesseract <code>vie</code>: 4813 chunks, backend route 6 <code>pdfplumber</code>, 7 <code>tesseract</code>, 1 <code>mineru</code>; Recall@10 hien tai 0.625 va chua dat nguong promote.</li></ul>
+<h3 id="phase-ocr-7-migrate-validity-metadata-tu-corpus-cu">Phase OCR-7 - Migrate validity metadata tu corpus cu</h3>
+<p>Muc tieu: dua metadata thoi gian hieu luc phap ly tu corpus cu sang corpus OCR moi, nhung khong gan nham vao chunk moi khi <code>chunk_id</code> bi lech do OCR/chunking thay doi.</p>
+<p>Nguon metadata hien tai:</p>
+<div class="table-wrap"><table>
+<tr><th>File</th><th>Vai tro</th></tr>
+<tr><td><code>data/laws/metadata/validity_overrides.yaml</code></td><td>Metadata hieu luc da review cho corpus cu</td></tr>
+<tr><td><code>data/laws/chunks/corpus_v1_chunks.jsonl</code></td><td>Corpus cu da co chunk IDs dung trong validity overrides</td></tr>
+<tr><td><code>data/laws/preprocessed/_runs/ocr_auto_duel_vie_fixed_chunks/corpus_v1_chunks.jsonl</code></td><td>Corpus OCR moi da fix tieng Viet, chua apply validity</td></tr>
+</table></div>
+<p>So lieu kiem tra 2026-07-06:</p>
+<ul><li><code>validity_overrides.yaml</code> co 12 document overrides, 5 provision overrides, 26 chunk overrides.</li><li>Corpus cu co 4075 chunk IDs; corpus OCR fixed moi co 4822 chunk IDs.</li><li>Chunk IDs trung truc tiep: 2691. Phan con lai can map lai, khong duoc copy mu.</li><li>Corpus OCR fixed hien chua co field <code>validity</code>, <code>effective_date</code>, <code>status_hint</code> vi build bang <code>--skip-validity-metadata</code>.</li></ul>
+<p>Quy tac tai su dung:</p>
+<div class="table-wrap"><table>
+<tr><th>Loai metadata</th><th>Cach migrate</th><th>Rui ro</th></tr>
+<tr><td>Document-level</td><td>Reuse theo <code>doc_id</code> neu van co document trong corpus OCR moi</td><td>Thap</td></tr>
+<tr><td>Provision-level</td><td>Reuse theo prefix <code>doc_id::dieu_x::...</code> neu prefix match chunk moi</td><td>Thap-vua</td></tr>
+<tr><td>Chunk override</td><td>Phai map old chunk -&gt; new chunk bang exact ID hoac stable location/text similarity</td><td>Cao</td></tr>
+<tr><td><code>source_chunk_ids</code> / <code>related_chunk_ids</code></td><td>Phai rewrite sang chunk moi neu target chunk ID doi</td><td>Cao</td></tr>
+<tr><td>Official source refs</td><td>Reuse nguyen trang, khong phu thuoc chunk ID</td><td>Thap</td></tr>
+</table></div>
+<p>Thiet ke mapping:</p>
+<p>1. Tao index cho old chunks va OCR chunks theo cac key:</p>
+<p>2. Map theo thu tu uu tien:</p>
+<p>3. Rewrite metadata:</p>
+<p>4. Sinh report de review:</p>
+<ul><li><code>chunk_id</code> exact.</li><li><code>doc_id</code>.</li><li>provision prefix, vi du <code>ND-238-2026::dieu_7::khoan_1::diem_c</code>.</li><li><code>article_path</code> gom dieu/khoan/diem neu co.</li><li>normalized text fingerprint: lower-case, strip dau cau thua, bo page marker, lay hash ngan.</li><li>Exact <code>chunk_id</code> match: confidence <code>exact</code>.</li><li>Same <code>doc_id</code> + same provision prefix + text similarity cao: confidence <code>high</code>.</li><li>Same <code>doc_id</code> + same article_path + gan nhat ve text/page: confidence <code>medium</code>.</li><li>Nhieu ung vien hoac khong co ung vien: confidence <code>ambiguous</code>/<code>unmatched</code>, khong auto-apply.</li><li>Giu <code>documents</code> va <code>provisions</code> neu validate duoc tren corpus OCR moi.</li><li>Tao section <code>chunks</code> moi voi key OCR chunk ID moi cho cac override high-confidence.</li><li>Rewrite tat ca <code>source_chunk_ids</code>, <code>related_chunk_ids</code>, va nested <code>source_chunk_id</code> neu old ID da map duoc.</li><li>Neu source/reference khong map duoc thi giu trong report, khong dua vao candidate authoritative.</li><li>Tong so exact/high/medium/ambiguous/unmatched.</li><li>Danh sach old ID -&gt; new ID, confidence, score, snippet old/new.</li><li>Danh sach document/provision khong con match.</li><li>Danh sach relation/source ref khong rewrite duoc.</li></ul>
+<p>Artifact du kien:</p>
+<pre><code>data/laws/metadata/validity_overrides.ocr_migrated.yaml
+data/laws/preprocessed/_runs/validity_migration/validity_migration_report.json
+data/laws/preprocessed/_runs/validity_migration/validity_migration_report.md
+data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/</code></pre>
+<p>Command du kien:</p>
+<pre><code>py -3 -m traffic_corpus.validity_migration `
+  --old-chunks data/laws/chunks/corpus_v1_chunks.jsonl `
+  --new-chunks data/laws/preprocessed/_runs/ocr_auto_duel_vie_fixed_chunks/corpus_v1_chunks.jsonl `
+  --metadata data/laws/metadata/validity_overrides.yaml `
+  --out-metadata data/laws/metadata/validity_overrides.ocr_migrated.yaml `
+  --out-report-json data/laws/preprocessed/_runs/validity_migration/validity_migration_report.json `
+  --out-report-md data/laws/preprocessed/_runs/validity_migration/validity_migration_report.md
+
+py -3 -m traffic_corpus.chunking `
+  --input data/laws/preprocessed/_runs/ocr_auto_duel_vie_fixed_md `
+  --out-dir data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks `
+  --skip-citation-quality `
+  --validity-metadata data/laws/metadata/validity_overrides.ocr_migrated.yaml</code></pre>
+<p>Luu y: <code>--validity-metadata</code> la flag can them vao <code>traffic_corpus.chunking.__main__</code> trong phase nay; hien CLI chi load duong dan mac dinh <code>data/laws/metadata/validity_overrides.yaml</code>.</p>
+<p>Checklist implementation:</p>
+<ul><li>[x] Them migration tool <code>traffic_corpus/validity_migration.py</code>.</li><li>[x] Them flag <code>--validity-metadata</code> cho chunking CLI de apply candidate metadata ma khong ghi de file review chinh.</li><li>[x] Them text/location matching helper co score va confidence ro rang.</li><li>[x] Validate document IDs trong metadata cu ton tai trong corpus OCR moi.</li><li>[x] Validate provision prefixes co it nhat mot chunk OCR moi match.</li><li>[x] Rewrite chunk override IDs chi khi confidence <code>exact</code> hoac <code>high</code>.</li><li>[x] Rewrite <code>source_chunk_ids</code>, <code>related_chunk_ids</code>, nested <code>source_chunk_id</code>.</li><li>[x] Sinh report Markdown de review cac match ambiguous/unmatched.</li><li>[x] Chay apply validity vao OCR fixed chunks bang migrated metadata.</li><li>[x] Chay <code>py -3 -m pytest tests/test_validity_metadata.py tests/test_validity_migration.py -q</code>.</li><li>[ ] Chay retrieval/eval validity nho truoc khi promote runtime corpus.</li></ul>
+<p>Exit criteria:</p>
+<ul><li>[x] 12/12 document-level validity overrides duoc reuse hoac co ly do fail ro.</li><li>[x] 5/5 provision-level overrides match prefix trong corpus OCR moi.</li><li>[x] 100% chunk overrides duoc phan loai exact/high/medium/ambiguous/unmatched trong report.</li><li>[x] Khong auto-apply override nao co confidence ambiguous/unmatched.</li><li>[x] Tat ca <code>source_chunk_ids</code> trong migrated metadata tro den chunk OCR moi hoac duoc dua vao report can review.</li><li>[x] <code>validate_validity_metadata()</code> pass.</li><li>[x] <code>validate_validity_references()</code> pass voi migrated corpus.</li><li>[ ] Query co moc thoi gian hieu luc khong regression, dac biet cac van ban 2026 chua/toi ngay hieu luc.</li></ul>
+<p>Ket qua run 2026-07-06:</p>
+<ul><li>Sinh candidate <code>data/laws/metadata/validity_overrides.ocr_migrated.yaml</code>.</li><li>Sinh report local trong <code>data/laws/preprocessed/_runs/validity_migration/</code>.</li><li>Reuse duoc 12/12 document overrides va 5/5 provision overrides.</li><li>Migrated 26/26 chunk overrides.</li><li>3 mapping ND-238-2026 can manual map co review source chinh thuc:</li><li><code>ND-238-2026::dieu_21::0108</code> -&gt; <code>ND-238-2026::dieu_21::0107</code> cho evidence hieu luc 01/01/2028.</li><li><code>ND-238-2026::dieu_7::khoan_1::diem_d::0017</code> -&gt; <code>ND-238-2026::dieu_7::khoan_1::diem_dd::0017</code> cho noi dung diem n khoan 5 Dieu 20, hieu luc 01/01/2029.</li><li><code>ND-238-2026::dieu_9::khoan_1::0032</code> -&gt; <code>ND-238-2026::dieu_9::khoan_1::diem_l::0031</code> cho diem l khoan 7 Dieu 26, hieu luc 01/01/2029.</li><li><code>reference_issues: 0</code>, <code>validate_validity_references: pass</code>.</li><li>Build OCR validity chunks thanh cong vao <code>data/laws/preprocessed/_runs/ocr_auto_duel_vie_validity_chunks/</code>: 4822 chunks, 4822 unique IDs, 4822 verified chunks, 0 unverified chunks.</li><li>Truong hop dac biet <code>ND-168-2024::dieu_32::khoan_1::diem_b::0583</code> la <code>verified conditional</code>: <code>effective_date: null</code>, <code>effective_date_verified: true</code>, <code>status_hint: conditional_effective_date</code>, co <code>conditional_validity.special_case: true</code> va lich rieng theo QD-13-2026-QD-TTG/TT-30-2026-TT-BXD.</li><li>Test: <code>py -3 -m pytest tests/test_validity_metadata.py tests/test_validity_migration.py tests/test_ocr_pipeline_unit.py tests/test_ingestion_unit.py -q</code> -&gt; pass.</li></ul>
+<p>Luu y phap ly/RAG:</p>
+<ul><li>Fail closed: neu khong map duoc metadata hieu luc, chunk do khong duoc gan hieu luc suy doan.</li><li>Ngay hien tai khi lap ke hoach la 2026-07-06; <code>ND-238-2026</code> co <code>effective_date: 2026-08-15</code>, nen van phai duoc xem la <code>future_effective</code> cho toi 2026-08-15.</li><li><code>status_hint</code> trong metadata chi la hint; runtime nen tinh trang thai theo ngay truy van khi co <code>effective_date</code>, <code>expiry_date</code>, amendment/repeal relation.</li><li>Official source URL va note da review duoc giu nguyen, nhung chunk-level citation/source evidence phai tro ve chunk OCR moi.</li></ul>
+<hr>
+<h2 id="9-checklist-kiem-thu">9. Checklist kiem thu</h2>
+<h3 id="unit-tests">Unit tests</h3>
+<ul><li>[x] <code>test_pdfplumber_backend_returns_blocks</code>.</li><li>[x] <code>test_quality_gate_accepts_clean_text_layer</code>.</li><li>[x] <code>test_quality_gate_rejects_empty_or_bad_text_layer</code>.</li><li>[x] <code>test_router_fallbacks_to_tesseract_when_mineru_fails</code>.</li><li>[x] <code>test_renderer_keeps_tables_intact</code>.</li><li>[x] <code>test_vietnamese_checker_flags_common_legal_ocr_errors</code>.</li><li>[x] <code>test_vietnamese_checker_does_not_mutate_text</code>.</li><li>[x] <code>test_page_markers_are_stripped_from_chunk_text</code>.</li></ul>
+<h3 id="integration-tests">Integration tests</h3>
+<ul><li>[x] Full manifest dry-run.</li><li>[ ] Full manifest ingest with <code>--ocr-backend pdfplumber</code>.</li><li>[x] One hard PDF with <code>--ocr-backend mineru</code>.</li><li>[ ] One hard PDF with <code>--ocr-backend auto</code>.</li><li>[x] Chunking after new ingestion.</li><li>[ ] Lookup query by <code>Dieu/Khoan/Diem</code>.</li><li>[ ] BM25 smoke query.</li><li>[ ] Corpus release validate/warm.</li></ul>
+<h3 id="manual-qa">Manual QA</h3>
+<ul><li>[ ] Open Markdown cua PDF scan kho va kiem tra heading Dieu.</li><li>[ ] Kiem tra bang khong bi tach caption.</li><li>[ ] Kiem tra dau tieng Viet o cac cum phap ly pho bien.</li><li>[ ] Kiem tra report co original/suggestion ro rang.</li><li>[ ] Kiem tra docs co lenh rollback.</li></ul>
+<hr>
+<h2 id="10-metrics-chap-nhan">10. Metrics chap nhan</h2>
+<div class="table-wrap"><table>
+<tr><th>Metric</th><th>Target ban dau</th></tr>
+<tr><td>Full ingest khong crash</td><td>100% manifest</td></tr>
+<tr><td>Location gold pass</td><td>100%</td></tr>
+<tr><td>Retrieval Recall@10</td><td>Khong thap hon baseline</td></tr>
+<tr><td><code>no_articles_found</code></td><td>0 voi corpus chinh</td></tr>
+<tr><td><code>chunks_without_article</code></td><td>Khong tang so voi baseline neu khong co ly do</td></tr>
+<tr><td>OCR critical issues</td><td>Giam hoac co report ro</td></tr>
+<tr><td>MinerU fallback success</td><td>Tesseract fallback duoc khi MinerU loi</td></tr>
+<tr><td>Runtime release validate</td><td>Pass</td></tr>
+</table></div>
+<p>Khi metric conflict, uu tien:</p>
+<p>1. Khong mat noi dung. 2. Citation/location dung. 3. Text tieng Viet sach. 4. Toc do.</p>
+<hr>
+<h2 id="11-commands-van-hanh">11. Commands van hanh</h2>
+<h3 id="cai-dependency-core">Cai dependency core</h3>
+<pre><code>py -3 -m pip install -e &quot;.[dev]&quot;
+py -3 -m tools.ops.fetch_tesseract_vie_tessdata</code></pre>
+<h3 id="cai-mineru-optional">Cai MinerU optional</h3>
+<pre><code>py -3 -m pip install -e &quot;.[dev,mineru]&quot;</code></pre>
+<p>Neu cai tay tren Windows, cac dependency da can trong smoke 2026-07-05:</p>
+<pre><code>py -3 -m pip install mineru &quot;shapely&gt;=2.0&quot; &quot;ftfy&gt;=6.0&quot; &quot;pyclipper&gt;=1.3&quot;
+py -3 -m pip install &quot;transformers&gt;=4.57,&lt;5&quot; &quot;tokenizers&gt;=0.22,&lt;0.23&quot;
+py -3 -m pip uninstall -y torchao
+$env:MINERU_MODEL_SOURCE=&quot;modelscope&quot;
+mineru-models-download --source modelscope --model_type pipeline</code></pre>
+<p>Command template CPU/local cho adapter:</p>
+<pre><code>py -3 -m traffic_corpus.ingestion `
+  --manifest data/laws/corpus_v1_manifest.yaml `
+  --only ND-168-2024 `
+  --out-dir data/laws/preprocessed/_runs/mineru_smoke_md `
+  --runs-dir data/laws/preprocessed/_runs/mineru_smoke_reports `
+  --ocr-backend mineru `
+  --mineru-command &quot;mineru -p {pdf} -o {out_dir} -b pipeline&quot; `
+  --mineru-timeout-seconds 900</code></pre>
+<h3 id="chay-pipeline-moi">Chay pipeline moi</h3>
+<pre><code>py -3 -m traffic_corpus.ingestion --manifest data/laws/corpus_v1_manifest.yaml --pilot --ocr-backend auto
+py -3 -m traffic_corpus.chunking --input data/laws/preprocessed/_pilot --out-dir data/laws/chunks
+py -3 -m pytest -q
+py -3 -m traffic_corpus.chunking.eval --fail-under-location-accuracy 1.0 --fail-under-recall-at-10 0.80</code></pre>
+<h3 id="rebuild-embedding-neu-dung-e5">Rebuild embedding neu dung E5</h3>
+<pre><code>py -3 -m embedding.embed_index --device cpu --force-rebuild</code></pre>
+<h3 id="build-runtime-release">Build runtime release</h3>
+<pre><code>py -3 -m tools.ops.corpus_release build `
+  --source-dir data/laws/chunks `
+  --releases-dir data/laws/runtime/corpus/releases `
+  --corpus-version corpus-v1-ocr-auto-YYYYMMDD `
+  --source-manifest data/laws/corpus_v1_manifest.yaml
+
+py -3 -m tools.ops.corpus_release validate data/laws/runtime/corpus/releases/corpus-v1-ocr-auto-YYYYMMDD</code></pre>
+<h3 id="switch-current">Switch current</h3>
+<pre><code>py -3 -m tools.ops.corpus_release switch `
+  --corpus-root data/laws/runtime/corpus `
+  --corpus-version corpus-v1-ocr-auto-YYYYMMDD</code></pre>
+<h3 id="rollback">Rollback</h3>
+<pre><code>py -3 -m tools.ops.corpus_release rollback --corpus-root data/laws/runtime/corpus</code></pre>
+<hr>
+<h2 id="12-rui-ro-va-cach-giam">12. Rui ro va cach giam</h2>
+<div class="table-wrap"><table>
+<tr><th>Rui ro</th><th>Tac dong</th><th>Giam thieu</th></tr>
+<tr><td>MinerU cai kho/chay cham</td><td>Block full ingest</td><td>Optional dependency, timeout, fallback Tesseract</td></tr>
+<tr><td>MinerU Markdown khac format cu</td><td>Chunk count/ID doi manh</td><td>Render ve Markdown contract cu truoc, benchmark old/new</td></tr>
+<tr><td>Quality gate route sai</td><td>Dung backend kem hon</td><td>Report route decision, cho phep override <code>--ocr-backend</code></td></tr>
+<tr><td>Auto-correction lam sai van ban luat</td><td>Mat audit/legal trust</td><td>Chi report suggestion, correction phai reviewed</td></tr>
+<tr><td>Page marker lam vo chunk text/hash</td><td>Regression retrieval</td><td>HTML comment + strip trong chunker + test</td></tr>
+<tr><td>Thay schema runtime qua som</td><td>Vo API/eval/release</td><td>Giu ExtractedDocument trong ingestion phase dau</td></tr>
+<tr><td>Bang bi tach do page/block marker</td><td>Mat ngu canh RAG</td><td>Khong chen marker giua caption/table/facts</td></tr>
+<tr><td>OCR moi doi chunk_id</td><td>Gold set/correction cu lech</td><td>Report migration, apply correction sau chunk, so sanh content_hash</td></tr>
+</table></div>
+<hr>
+<h2 id="13-definition-of-done">13. Definition of Done</h2>
+<p>Pipeline OCR moi duoc xem la san sang rollout khi:</p>
+<ul><li>[ ] <code>--ocr-backend auto</code> chay duoc full manifest.</li><li>[ ] Report route va quality duoc sinh trong <code>_runs</code>.</li><li>[ ] MinerU loi khong lam fail full run neu co fallback.</li><li>[ ] Vietnamese OCR checker co report, khong mutate text.</li><li>[ ] Chunking sau OCR moi pass tests.</li><li>[ ] Location lookup pass gold set.</li><li>[ ] Retrieval Recall@10 khong regression.</li><li>[ ] Runtime release build/validate/warm pass.</li><li>[ ] Docs cap nhat lenh run, rollback, va ranh gioi pham vi.</li></ul>
+</article></main>
+  </div>
+</body>
+</html>

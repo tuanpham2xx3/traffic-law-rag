@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4174,
+    "completion_tokens": 382,
+    "total_tokens": 4556
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0277::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses inspection service fees and mentions certificate fees, but does not state the types of inspection certificates."
+      },
+      {
+        "id": "s500_0277::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses responsibilities of vehicle drivers involved in traffic accidents, which is completely unrelated to types of inspection certificates."
+      },
+      {
+        "id": "s500_0282::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses cargo length limits on vehicles relative to inspection certificates, not the submission of revoked inspection facility certificates."
+      },
+      {
+        "id": "s500_0282::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses general principles of road traffic safety and environmental protection, entirely unrelated to returning revoked inspection facility certificates."
+      }
+    ]
+  },
+  "seconds": 2.58
+}

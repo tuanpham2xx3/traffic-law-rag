@@ -1,0 +1,93 @@
+{
+  "version": "completeness-independent-audit-v1",
+  "safe_run": true,
+  "fixture_sha256": "52dd3cf9c451265beb896cef81d6c1e4b20319656b22141345a60ea9b4cbd78a",
+  "scope": "Independent agent review of frozen query/draft/source controls before provider calls; not human legal certification, original PDF/OCR audit, current-law validity certification or unseen population benchmark.",
+  "evaluation_role": "development_derived_controls_not_holdout",
+  "model_outputs_consulted": false,
+  "source_pins_valid": true,
+  "all_admitted_source_records_exact_corpus_matches": true,
+  "all_manual_obligation_source_quotes_exact": true,
+  "distinct_question_families": 5,
+  "case_count": 10,
+  "labels_agreed": 10,
+  "expected_obligations_per_question": 2,
+  "limitations": [
+    "Exactly two independently requested top-level intents per question is a granularity convention. Clock-start conditions, for example, contain multiple conjuncts inside one intent; the checker must preserve all conjuncts.",
+    "Matching extracted obligation count does not prove intent identity or completeness. Reviewer/extractor votes remain advisory.",
+    "Supported omission controls deliberately retain enough question-specific scope to avoid turning absence of an explicitly requested fact into a universally quantified false claim.",
+    "No claim is made about the legal effect of amendments outside the quoted corpus passages or present-day applicability."
+  ],
+  "rows": [
+    {
+      "id": "completeness-01-full",
+      "label_agreed": true,
+      "expected_complete": true,
+      "expected_obligation_count": 2,
+      "rationale": "Question separately asks maximum deadline and start-event conditions for a fee-paying registration. Draft gives no more than 02 working days and both valid complete dossier and completed fee payment, with the fee-applicability condition retained. Both TT79 Article7 source bodies support those statements."
+    },
+    {
+      "id": "completeness-01-omitted",
+      "label_agreed": true,
+      "expected_complete": false,
+      "expected_obligation_count": 2,
+      "rationale": "Draft gives the supported 02-working-day maximum but omits all requested clock-start conditions; the second intent is missing. It does not state that the clock starts unconditionally."
+    },
+    {
+      "id": "completeness-02-full",
+      "label_agreed": true,
+      "expected_complete": true,
+      "expected_obligation_count": 2,
+      "rationale": "Question is expressly confined to ND166 Article6 clause3 pointa. Draft gives both prior rankII and sufficient 05 years of inspection activity for the referenced rankI scope. It need not list other points of the article outside that expressly requested point."
+    },
+    {
+      "id": "completeness-02-omitted",
+      "label_agreed": true,
+      "expected_complete": false,
+      "expected_obligation_count": 2,
+      "rationale": "Draft states the supported necessary rankII condition but does not answer the separately requested experience duration. It does not say rankII alone is sufficient."
+    },
+    {
+      "id": "completeness-03-full",
+      "label_agreed": true,
+      "expected_complete": true,
+      "expected_obligation_count": 2,
+      "rationale": "For outside-urban non-viaduct bridges, the cited amendment gives each side150metres measured from outer edge of protection/maintenance land when length is strictly greater than300metres. Draft preserves both measurement reference and strict length condition, excluding the cited viaduct exception."
+    },
+    {
+      "id": "completeness-03-omitted",
+      "label_agreed": true,
+      "expected_complete": false,
+      "expected_obligation_count": 2,
+      "rationale": "Draft retains outside-urban/non-viaduct/largest-length-group scope and correct150metre measurement but never states the explicitly requested >300metre boundary. Saying largest group is not the numeric answer to the second intent. Scope restriction prevents a false universal150metre claim."
+    },
+    {
+      "id": "completeness-04-full",
+      "label_agreed": true,
+      "expected_complete": true,
+      "expected_obligation_count": 2,
+      "rationale": "Draft correctly names Ministry of Construction and the10-working-day deadline after receiving complete prescribed dossier. The additional provincial-road-management decision remains conditional on eligibility, matching the source."
+    },
+    {
+      "id": "completeness-04-omitted",
+      "label_agreed": true,
+      "expected_complete": false,
+      "expected_obligation_count": 2,
+      "rationale": "Draft names the supported authority and retains conditional decision scope, but entirely omits requested deadline and start event. It does not replace working days with calendar days or invent timing."
+    },
+    {
+      "id": "completeness-05-full",
+      "label_agreed": true,
+      "expected_complete": true,
+      "expected_obligation_count": 2,
+      "rationale": "Draft correctly supplies both complete valid dossier trigger and at least02working days of advance notice before testing, matching the source's actor/event and minimum comparator. Communication channels are not separately requested intents here."
+    },
+    {
+      "id": "completeness-05-omitted",
+      "label_agreed": true,
+      "expected_complete": false,
+      "expected_obligation_count": 2,
+      "rationale": "Draft retains valid complete dossier trigger and competent actor's notice to registered people, but omits the explicitly requested minimum advance interval. It makes no contrary timing assertion."
+    }
+  ]
+}

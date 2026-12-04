@@ -1,0 +1,60 @@
+{
+  "schema_version": "ocr-token-eval-v1",
+  "document": "TT-47-2024-BGTVT",
+  "source_pages": 89,
+  "source_sha256": "4e7ee7a48c108f84d060395d643cf3d0337902d9cdf41640a600f154cd820835",
+  "pipeline": {
+    "dpi": 180,
+    "review_workers": 4,
+    "model": "ag/gemini-3.1-pro-low",
+    "native_pages": 62,
+    "tesseract_pages": 27,
+    "reviewed_pages": 89,
+    "review_coverage": 1.0,
+    "first_attempt_seconds": 1142.27,
+    "resume_seconds": 227.17,
+    "first_attempt_result": "88/89; rejected invalid Gemini original on page 44",
+    "resume_result": "89/89 complete"
+  },
+  "tokens": {
+    "prompt": 791673,
+    "completion": 80852,
+    "reasoning": 430992,
+    "provider_reported_total": 872525,
+    "provider_reported_tokens_per_page": 9803.7,
+    "reasoning_tokens_per_page": 4842.6,
+    "measurement_note": "Total provider-reported excludes the failed page-44 response because validation rejected it before usage was persisted; actual consumed tokens are therefore slightly higher."
+  },
+  "reference_cost": {
+    "input_usd_per_million": 2.0,
+    "output_usd_per_million": 12.0,
+    "reasoning_usd_per_million": 18.0,
+    "estimated_usd_for_successful_persisted_usage": 10.3114,
+    "actual_cash_via_antigravity_route": "approximately zero; consumes subscription/free quota"
+  },
+  "corrections": {
+    "gemini_issues": 622,
+    "auto_accepted": 295,
+    "review_queue": 183,
+    "blocked_invariant": 144,
+    "targeted_review_pages_succeeded": 9,
+    "targeted_review_pages_rejected": 1,
+    "targeted_prompt_tokens": 95278,
+    "targeted_completion_tokens": 13202,
+    "targeted_reasoning_tokens": 58469,
+    "final_cleanup_candidate": "data/laws/preprocessed/_runs/ocr_v2/tt47-token-eval-20260906/candidate_gemini_cleanup_v3/TT-47-2024-BGTVT/TT-47-2024-BGTVT.md",
+    "safety_policy": "Only >=0.99 confidence, page-image-supported Gemini edits preserving digit sequences and protected legal fields were applied; final residual layout fixes are exact and page-scoped."
+  },
+  "qa": {
+    "page_markers": 89,
+    "article_headings": 35,
+    "chunks": 380,
+    "chunks_with_page_provenance": 380,
+    "deterministic_issues": 36,
+    "deterministic_issue_note": "Mostly conservative marker/checkbox warnings in annex forms; retained for human or gold review.",
+    "unicode_private_use_or_controls": 0,
+    "known_suspicious_hits": 0,
+    "promotion": "hold_for_gold_rag_eval"
+  },
+  "decision": "Use cleanup v3 as the test candidate. Do not promote to production until retrieval/answer gold evaluation passes."
+}

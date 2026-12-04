@@ -1,0 +1,63 @@
+{
+  "schema": "all33-baseline-lineage-manifest-v1",
+  "passed": true,
+  "files": [
+    {
+      "path": "summary.json",
+      "sha256": "2510efd33078af0fd46988f65d09187b832f54a46a68d55e1ae4e0a1211dc317",
+      "size_bytes": 1990
+    },
+    {
+      "path": "remote-model-stat.json",
+      "sha256": "0a3713d8e204699968702a3f1b491f98498a4572f7ac06eb1b70f4746a257ca9",
+      "size_bytes": 431
+    },
+    {
+      "path": "baseline-train-chunks.jsonl",
+      "sha256": "c1e92fb7b19f1e19b185f185dcdb876de798acd0f8a6da1c3849304f2c76ca29",
+      "size_bytes": 232944
+    },
+    {
+      "path": "baseline-protected-chunk-metadata.jsonl",
+      "sha256": "bbab0cacf5ef036d15f8356d702d5b282dbb027de0ee58090c22b26008be4491",
+      "size_bytes": 100314
+    },
+    {
+      "path": "proposed-evaluation-overlaps.jsonl",
+      "sha256": "811f3ca8c54941ab809fb427c50ec5ed04152f567053729edea328789a9928eb",
+      "size_bytes": 15599
+    }
+  ],
+  "inputs": [
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-baseline-lineage-v1\\raw\\manifest.json",
+      "sha256": "0cbc1617123a57bed4874175ec25dbec9e8f95b5117c58a4a2f3ffc5d17fe033"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-baseline-lineage-v1\\raw\\train.jsonl",
+      "sha256": "d5db2eeb8ec0e61f23ce9bc3b3f796c91a30349c54c683d000824e5939ae0811"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-baseline-lineage-v1\\raw\\chunks.jsonl",
+      "sha256": "2cbdd618031a9c4a3934d36eb13d7652192d901a47f05afaced04a2cbefb2e65"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-baseline-lineage-v1\\raw\\train_reranker.ipynb",
+      "sha256": "413bcfd395df4bcf81756ee00f50e08ad7c82a43578e4255037490c6dbe0c35a"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-coverage-v2-r4\\04-split\\component-split.jsonl",
+      "sha256": "839fe7fad7567a89a47e36fec4f458317e6a517c442a34870b48f9f9d624cdd7"
+    },
+    {
+      "path": "C:\\PROJECT\\GP-corpus-clean-v2\\models\\legal-reranker-v2-int8\\model-int8.onnx",
+      "sha256": "6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\tools\\data\\all33_baseline_lineage.py",
+      "sha256": "33c4a121b80ba3555a8e0ec42e61e833327af74bc3c16b5c005aec6c2052649f"
+    }
+  ],
+  "train_admitted": false,
+  "current_law_certified": false
+}

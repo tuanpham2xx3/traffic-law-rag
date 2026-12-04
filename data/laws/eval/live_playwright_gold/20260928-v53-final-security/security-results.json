@@ -1,0 +1,105 @@
+{
+  "startedAt": "2026-09-28T16:56:39.640Z",
+  "targetUrl": "https://pl.tuanpq.com/chat",
+  "apiOrigin": "https://apipl.tuanpq.com",
+  "checks": {
+    "navigation": {
+      "status": 200,
+      "finalUrl": "https://pl.tuanpq.com/chat",
+      "workspaceVisible": true
+    },
+    "securityHeaders": {
+      "csp": true,
+      "hsts": true,
+      "frameAncestorsBlocked": true,
+      "noSniff": true
+    },
+    "sessionCookie": {
+      "count": 2,
+      "secure": true,
+      "httpOnly": true,
+      "sameSite": [
+        "Lax"
+      ]
+    },
+    "hostileOriginRejected": 403,
+    "missingCsrfRejected": 403,
+    "oversizedRequestRejected": 413,
+    "askAccepted": {
+      "status": 202,
+      "requestId": "c64e2910-9f72-4dd7-8724-e7d05f6bd8a6"
+    },
+    "clarificationContract": {
+      "status": "completed",
+      "stage": "completed",
+      "hasResult": true,
+      "hasClarification": false,
+      "resultKeys": [
+        "answer",
+        "assistant_message_id",
+        "citations",
+        "message_id",
+        "meta",
+        "ok",
+        "request_id",
+        "retriever_variant",
+        "safe_trace_id",
+        "source_verdict",
+        "status"
+      ],
+      "resolutionMs": 315,
+      "statusPollCount": 1
+    },
+    "crossSessionRequestRejected": 404,
+    "secondSessionCreated": {
+      "status": 200,
+      "csrfIssued": true
+    },
+    "uiAfterClarification": {
+      "needsClarificationLabel": 0,
+      "skeletonCount": 0,
+      "composerDisabled": false
+    },
+    "userMessageXssEscaped": {
+      "markerExecuted": false,
+      "injectedImages": 0,
+      "payloadVisibleAsText": true
+    },
+    "guestSessionRecovery": {
+      "sessionCalls": 2,
+      "connectionErrorVisible": 0,
+      "manualVerificationVisible": 0,
+      "composerDisabled": false
+    }
+  },
+  "consoleErrors": [],
+  "failedRequests": [],
+  "apiResponses": [
+    {
+      "url": "https://apipl.tuanpq.com/v1/plans",
+      "status": 200
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/session",
+      "status": 200
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/ask",
+      "status": 202
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/requests/c64e2910-9f72-4dd7-8724-e7d05f6bd8a6/events",
+      "status": 200
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/requests/c64e2910-9f72-4dd7-8724-e7d05f6bd8a6",
+      "status": 200
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/citations/resolve",
+      "status": 200
+    }
+  ],
+  "verificationFailures": [],
+  "finishedAt": "2026-09-28T16:56:51.709Z"
+}

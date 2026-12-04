@@ -69,10 +69,15 @@ def test_unreviewed_subtype_is_blocked_before_branching() -> None:
     assert plan.action == "unsupported_scope"
 
 
-def test_validity_wording_blocks_penalty_branching() -> None:
+def test_validity_wording_enters_evidence_route_instead_of_hard_refusal() -> None:
     from traffic_rag.query_understanding.rf15_planner import plan_situation
 
-    assert plan_situation("tu nam nao quy dinh vuot den do nay ap dung").action == "refuse_insufficient_source"
+    assert plan_situation("tu nam nao quy dinh vuot den do nay ap dung").action != "refuse_insufficient_source"
+
+
+def test_validity_question_is_admitted_to_legal_answer_plan() -> None:
+    plan = build_legal_answer_plan("Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023 từ ngày nào?")
+    assert plan.decision != "refuse"
 
 
 def test_motorcycle_alias_never_matches_car_substring() -> None:
@@ -121,3 +126,25 @@ def test_gold_reference_and_comparison_queries_do_not_request_vehicle_clarificat
     assert plans[2].issues[0].mode == "procedure_direct"
     assert plans[3].issues[0].family == "reference_direct"
     assert plans[3].issues[0].mode == "direct"
+
+
+def test_rental_license_condition_is_one_direct_reference_not_vehicle_branches() -> None:
+    query = "Đơn vị cho thuê xe tự lái được giao xe cho người thuê khi giấy phép lái xe của họ đáp ứng điều kiện gì?"
+    plan = build_legal_answer_plan(query)
+    assert plan.decision == "direct"
+    assert len(plan.issues) == 1
+    assert plan.issues[0].family == "reference_direct"
+    assert plan.issues[0].mode == "direct"
+
+    from traffic_rag.query_understanding.rf15_planner import plan_situation
+    situation_plan = plan_situation(query)
+    assert situation_plan.action == "proceed_with_caveat"
+    assert situation_plan.reason_codes == ("rental_license_reference",)
+
+
+def test_expired_license_is_not_collapsed_into_no_license() -> None:
+    query = "Lái ô tô với GPLX đã hết hạn dưới 01 năm bị phạt bao nhiêu theo Nghị định 168/2024/NĐ-CP?"
+    plan = build_legal_answer_plan(query)
+    assert plan.decision == "branch_cases"
+    assert plan.issues[0].profile_intent == "expired_driver_license"
+    assert plan.cases[0].issues[0].evidence_profile_id == "expired_license_car_under_one_year"

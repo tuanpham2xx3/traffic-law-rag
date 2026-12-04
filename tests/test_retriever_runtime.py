@@ -31,6 +31,25 @@ def test_config_accepts_routed_intent_feature_flag():
     assert config.variant == RETRIEVER_ROUTED_INTENT_RERANK
 
 
+def test_config_accepts_neural_reranker_feature_flags(tmp_path):
+    model = tmp_path / "model-int8.onnx"
+    config = config_from_env(
+        {
+            "TRAFFIC_RAG_RERANKER_ENABLED": "true",
+            "TRAFFIC_RAG_RERANKER_MODEL_PATH": str(model),
+            "TRAFFIC_RAG_RERANKER_CANDIDATE_K": "50",
+            "TRAFFIC_RAG_RERANKER_BATCH_SIZE": "4",
+            "TRAFFIC_RAG_RERANKER_THREADS": "2",
+        }
+    )
+
+    assert config.reranker_enabled is True
+    assert config.reranker_model_path == model
+    assert config.reranker_candidate_k == 50
+    assert config.reranker_batch_size == 4
+    assert config.reranker_threads == 2
+
+
 def test_config_accepts_validity_candidate_feature_flag():
     config = config_from_env(
         {
@@ -87,6 +106,36 @@ def test_runtime_retriever_exports_bounded_candidate_pool_without_raw_query(tmp_
     assert metadata["returned_count"] == len(result["candidate_pool_ids"])
     assert set(result["retrieved_chunk_ids"]).issubset(set(result["candidate_pool_ids"]))
     assert query not in json.dumps(result, ensure_ascii=False)
+
+
+def test_runtime_retriever_can_rerank_candidate_pool_with_injected_model(tmp_path):
+    chunks_path = tmp_path / "chunks.jsonl"
+    chunks = [
+        {"chunk_id": "first", "doc_id": "doc", "text": "dang ky xe"},
+        {"chunk_id": "second", "doc_id": "doc", "text": "dang ky xe truc tuyen"},
+    ]
+    chunks_path.write_text("\n".join(json.dumps(row) for row in chunks) + "\n", encoding="utf-8")
+
+    class ReverseReranker:
+        def rerank(self, query, rows, chunks_by_id, *, top_k):
+            return list(reversed(rows))[:top_k]
+
+    retriever = RuntimeRetriever(
+        RuntimeRetrieverConfig(
+            chunks_path=chunks_path,
+            top_k=1,
+            candidate_k=2,
+            reranker_enabled=True,
+            reranker_candidate_k=2,
+        ),
+        reranker=ReverseReranker(),
+    )
+
+    result = retriever.retrieve("dang ky xe")
+
+    assert result["retrieved_chunk_ids"] == ["second"]
+    assert result["reranker"]["applied"] is True
+    assert result["candidate_pool_ids"] == ["first", "second"]
 
 
 def test_validity_candidate_uses_text_only_normalized_rerank_and_query_date(tmp_path):

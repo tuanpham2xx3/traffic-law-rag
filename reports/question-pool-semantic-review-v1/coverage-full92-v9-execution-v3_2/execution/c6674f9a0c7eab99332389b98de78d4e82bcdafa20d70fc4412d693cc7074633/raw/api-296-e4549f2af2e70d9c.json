@@ -1,0 +1,139 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5250,
+    "completion_tokens": 1751,
+    "total_tokens": 7001,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1577
+    }
+  },
+  "response": {
+    "id": "job_bf931f76ccee76d5",
+    "source_hash": "97416587174ec9a51a1224ed832eda8a6029b166f356bab91205f639953fd49a",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Nguồn tài chính để đầu tư, xây dựng, quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ được thực hiện theo quy định của pháp luật về ngân sách nhà nước, pháp luật về đầu tư, pháp luật về đầu tư công, pháp luật về đầu tư theo phương thức đối tác công tư, pháp luật về quản lý, sử dụng tài sản công và quy định khác của pháp luật có liên quan.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "nguồn tài chính để đầu tư, xây dựng, quản lý, vận hành, khai thác và bảo trì kết cấu hạ tầng đường bộ",
+        "vehicle": null,
+        "action": "được thực hiện theo quy định của pháp luật về ngân sách nhà nước, pháp luật về đầu tư, pháp luật về đầu tư công, pháp luật về đầu tư theo phương thức đối tác công tư, pháp luật về quản lý, sử dụng tài sản công và quy định khác của pháp luật có liên quan",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Nguồn tài chính cho kết cấu hạ tầng đường bộ"
+      },
+      {
+        "id": "p2",
+        "fact": "Nguồn thu từ kết cấu hạ tầng đường bộ nộp ngân sách nhà nước bao gồm phí sử dụng đường bộ thu qua đầu phương tiện đối với xe ô tô.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "nguồn thu từ kết cấu hạ tầng đường bộ nộp ngân sách nhà nước",
+        "vehicle": "xe ô tô",
+        "action": "bao gồm phí sử dụng đường bộ thu qua đầu phương tiện đối với xe ô tô",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Phí sử dụng đường bộ thu qua đầu phương tiện"
+      },
+      {
+        "id": "p3",
+        "fact": "Nguồn thu từ kết cấu hạ tầng đường bộ nộp ngân sách nhà nước bao gồm phí sử dụng đường cao tốc thu đối với phương tiện lưu thông trên tuyến đường cao tốc do Nhà nước đầu tư, sở hữu, quản lý và khai thác.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "nguồn thu từ kết cấu hạ tầng đường bộ nộp ngân sách nhà nước",
+        "vehicle": "phương tiện lưu thông trên tuyến đường cao tốc do Nhà nước đầu tư, sở hữu, quản lý và khai thác",
+        "action": "bao gồm phí sử dụng đường cao tốc thu đối với phương tiện lưu thông trên tuyến đường cao tốc do Nhà nước đầu tư, sở hữu, quản lý và khai thác",
+        "conditions": [
+          "tuyến đường cao tốc do Nhà nước đầu tư, sở hữu, quản lý và khai thác"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Phí sử dụng đường cao tốc do Nhà nước đầu tư, sở hữu, quản lý và khai thác"
+      },
+      {
+        "id": "p4",
+        "fact": "Nguồn thu từ kết cấu hạ tầng đường bộ nộp ngân sách nhà nước bao gồm nguồn thu của Nhà nước liên quan đến khai thác, sử dụng kết cấu hạ tầng đường bộ, nguồn thu từ khai thác, sử dụng công trình hạ tầng kỹ thuật sử dụng chung với đường bộ và các nguồn thu hợp pháp khác theo quy định của pháp luật.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "nguồn thu từ kết cấu hạ tầng đường bộ nộp ngân sách nhà nước",
+        "vehicle": null,
+        "action": "bao gồm nguồn thu của Nhà nước liên quan đến khai thác, sử dụng kết cấu hạ tầng đường bộ, nguồn thu từ khai thác, sử dụng công trình hạ tầng kỹ thuật sử dụng chung với đường bộ và các nguồn thu hợp pháp khác theo quy định của pháp luật",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Nguồn thu liên quan đến khai thác, sử dụng kết cấu hạ tầng đường bộ và hạ tầng kỹ thuật dùng chung"
+      },
+      {
+        "id": "p5",
+        "fact": "Nguồn thu từ dịch vụ sử dụng đường bộ của các dự án đầu tư, xây dựng đường bộ để kinh doanh và hợp đồng nhượng quyền kinh doanh - quản lý, khai thác đường bộ cao tốc là tài sản công được thực hiện theo quy định của pháp luật về giá và quy định khác của pháp luật có liên quan.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "nguồn thu từ dịch vụ sử dụng đường bộ của các dự án đầu tư, xây dựng đường bộ để kinh doanh và hợp đồng nhượng quyền kinh doanh - quản lý, khai thác đường bộ cao tốc là tài sản công",
+        "vehicle": null,
+        "action": "được thực hiện theo quy định của pháp luật về giá và quy định khác của pháp luật có liên quan",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Nguồn thu từ dịch vụ sử dụng đường bộ kinh doanh và nhượng quyền kinh doanh đường bộ cao tốc"
+      }
+    ],
+    "unresolved_scope": null,
+    "completeness_notes": "Đã trích xuất đầy đủ 5 đơn vị định chế độc lập tương ứng với các khoản và điểm của Điều 42 Luật Đường bộ 2024.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Khoản 1 quy định nguyên tắc và căn cứ pháp lý thực hiện nguồn tài chính cho kết cấu hạ tầng đường bộ."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Điểm a khoản 2 quy định nguồn thu từ phí sử dụng đường bộ qua đầu phương tiện đối với xe ô tô."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Điểm b khoản 2 quy định nguồn thu từ phí sử dụng đường cao tốc do Nhà nước đầu tư, quản lý, khai thác."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Điểm c khoản 2 quy định các nguồn thu của Nhà nước từ khai thác, sử dụng kết cấu hạ tầng và hạ tầng kỹ thuật dùng chung."
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Khoản 3 quy định việc thực hiện nguồn thu từ dịch vụ sử dụng đường bộ kinh doanh và nhượng quyền theo pháp luật về giá."
+      }
+    ]
+  },
+  "seconds": 27.19,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

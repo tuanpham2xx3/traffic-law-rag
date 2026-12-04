@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-msg_vrtx_011CgYJrQ58sjDCAL27Jpzb1",
+  "object": "chat.completion",
+  "created": 1793358148,
+  "model": "claude-sonnet-4-6",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\"verdicts\":[{\"id\":\"amendment-wave-024::historical-rejudge::0\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"The candidate passage is from ND-67-2023 and discusses insurance premium adjustments for motor vehicles based on claims history, with a maximum adjustment of 15% per Appendix I. It contains no information about registration tax (lệ phí trước bạ), asset values for registration tax calculation, or registration tax amounts as referenced in Nghị định 151/2024/NĐ-CP Article 11(4). Neither required fact is supported by this passage.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage makes no mention of 'giá trị tài sản tính lệ phí trước bạ' (asset value for registration tax calculation). It only discusses insurance premium adjustments.\"},{\"fact_index\":1,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage makes no mention of 'số tiền lệ phí trước bạ' (registration tax amount). It only discusses insurance premium rates and adjustments up to 15%.\"}]}]}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2784,
+    "completion_tokens": 301,
+    "total_tokens": 3085
+  }
+}

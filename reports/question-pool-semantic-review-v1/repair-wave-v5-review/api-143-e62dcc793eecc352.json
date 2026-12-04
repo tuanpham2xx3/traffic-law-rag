@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3884,
+    "completion_tokens": 504,
+    "total_tokens": 4388
+  },
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0323",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường",
+            "quote": "người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query is fully answered by the positive_visible text and facts. The subject 'người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường' is explicitly established and proven in the text, and the conditions, actions, and consequences match the query requirements.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0358",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "hợp tác quốc tế về trật tự, an toàn giao thông đường bộ",
+            "quote": "hợp tác quốc tế về trật tự, an toàn giao thông đường bộ"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asking for the basis of international cooperation on road traffic order and safety is fully and accurately answered by the comprehensive facts and positive_visible text.",
+        "negatives": []
+      }
+    ]
+  },
+  "seconds": 3.12
+}

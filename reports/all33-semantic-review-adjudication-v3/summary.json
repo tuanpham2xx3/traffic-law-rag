@@ -1,0 +1,25 @@
+{
+  "schema": "all33-semantic-review-adjudication-v3",
+  "status": "SELF_REVIEW_OVERLAY_NOT_INTEGRATED",
+  "reviewed_rows": 50,
+  "unique_units": 50,
+  "dispositions": {
+    "eligible": 11,
+    "exclude": 6,
+    "needs_context": 15,
+    "needs_relation_context": 14,
+    "needs_table_review": 4
+  },
+  "source_binding_errors": 0,
+  "independent_review": false,
+  "integrated_into_answer_unit_ledger": false,
+  "semantic_denominator_certified": false,
+  "semantic_duplicate_closure_reviewed": false,
+  "authoring_authorized": 0,
+  "train_admitted": 0,
+  "limits": [
+    "Codex self-review is not independent certification.",
+    "This batch covers only 50 candidate units, not the 7,827 structural candidates.",
+    "Source status, relation closure, runtime alignment, split freeze, and train-label review remain separate gates."
+  ]
+}

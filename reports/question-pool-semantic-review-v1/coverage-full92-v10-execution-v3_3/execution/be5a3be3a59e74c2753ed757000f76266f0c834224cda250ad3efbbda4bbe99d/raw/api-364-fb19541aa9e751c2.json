@@ -1,0 +1,131 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7784,
+    "completion_tokens": 1541,
+    "total_tokens": 9325,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3888
+    }
+  },
+  "response": {
+    "id": "job_b881c57a02b6d0ea",
+    "source_hash": "dfd1a4849d6e7471facdca4ad042cb749a647fcc86ed1d844f44a1cdb66a3a91",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Nghị định số 184/2025/NĐ-CP có hiệu lực thi hành từ ngày 01 tháng 7 năm 2025.",
+        "source_unit_id": "b1",
+        "road_domain": false,
+        "classification": "validity",
+        "subject": "Nghị định số 184/2025/NĐ-CP",
+        "vehicle": null,
+        "action": "có hiệu lực thi hành",
+        "conditions": [],
+        "thresholds": [
+          "từ ngày 01 tháng 7 năm 2025"
+        ],
+        "exceptions": [],
+        "topic": "hiệu lực thi hành"
+      },
+      {
+        "id": "p2",
+        "fact": "Điều 2 của Nghị định số 184/2025/NĐ-CP hết hiệu lực kể từ ngày 01 tháng 3 năm 2027, trừ trường hợp Bộ Công an báo cáo Chính phủ đề xuất và được Quốc hội quyết định kéo dài thời gian áp dụng Điều này.",
+        "source_unit_id": "b1",
+        "road_domain": false,
+        "classification": "validity",
+        "subject": "Điều 2 của Nghị định số 184/2025/NĐ-CP",
+        "vehicle": null,
+        "action": "hết hiệu lực",
+        "conditions": [],
+        "thresholds": [
+          "kể từ ngày 01 tháng 3 năm 2027"
+        ],
+        "exceptions": [
+          "Bộ Công an báo cáo Chính phủ đề xuất và được Quốc hội quyết định kéo dài thời gian áp dụng Điều 2 của Nghị định số 184/2025/NĐ-CP"
+        ],
+        "topic": "thời hạn hiệu lực của Điều 2"
+      },
+      {
+        "id": "p3",
+        "fact": "Trường hợp Luật có quy định về thẩm quyền quy định tại Điều 2 của Nghị định số 184/2025/NĐ-CP được thông qua kể từ ngày 01 tháng 7 năm 2025 và có hiệu lực trước ngày 01 tháng 3 năm 2027 thì quy định tương ứng trong Nghị định số 184/2025/NĐ-CP hết hiệu lực tại thời điểm Luật đó có hiệu lực.",
+        "source_unit_id": "b1",
+        "road_domain": false,
+        "classification": "validity",
+        "subject": "Quy định tương ứng tại Điều 2 của Nghị định số 184/2025/NĐ-CP",
+        "vehicle": null,
+        "action": "hết hiệu lực",
+        "conditions": [
+          "Luật có quy định về thẩm quyền quy định tại Điều 2 của Nghị định số 184/2025/NĐ-CP được thông qua kể từ ngày 01 tháng 7 năm 2025",
+          "Luật đó có hiệu lực trước ngày 01 tháng 3 năm 2027"
+        ],
+        "thresholds": [
+          "tại thời điểm Luật đó có hiệu lực"
+        ],
+        "exceptions": [],
+        "topic": "thời điểm hết hiệu lực của Điều 2 khi có Luật mới"
+      },
+      {
+        "id": "p4",
+        "fact": "Trong thời gian các quy định của Nghị định số 184/2025/NĐ-CP có hiệu lực, nếu quy định về thẩm quyền trong Nghị định này khác với các văn bản quy phạm pháp luật có liên quan thì thực hiện theo quy định tại Nghị định số 184/2025/NĐ-CP.",
+        "source_unit_id": "b1",
+        "road_domain": false,
+        "classification": "validity",
+        "subject": "Quy định về thẩm quyền trong Nghị định số 184/2025/NĐ-CP",
+        "vehicle": null,
+        "action": "được ưu tiên áp dụng thực hiện so với văn bản quy phạm pháp luật có liên quan",
+        "conditions": [
+          "Trong thời gian các quy định của Nghị định số 184/2025/NĐ-CP có hiệu lực",
+          "Quy định về thẩm quyền trong Nghị định số 184/2025/NĐ-CP khác với các văn bản quy phạm pháp luật có liên quan"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "nguyên tắc áp dụng quy định thẩm quyền khi có xung đột pháp luật"
+      },
+      {
+        "id": "p5",
+        "fact": "Các bộ, cơ quan trung ương, Ủy ban nhân dân cấp tỉnh, Hội đồng nhân dân cấp tỉnh có trách nhiệm tổ chức triển khai Nghị định số 184/2025/NĐ-CP.",
+        "source_unit_id": "b1",
+        "road_domain": false,
+        "classification": "administrative",
+        "subject": "Các bộ, cơ quan trung ương, Ủy ban nhân dân cấp tỉnh, Hội đồng nhân dân cấp tỉnh",
+        "vehicle": null,
+        "action": "tổ chức triển khai Nghị định số 184/2025/NĐ-CP",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "trách nhiệm tổ chức triển khai thi hành"
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Trích xuất đầy đủ 4 khoản của Điều 28 Nghị định số 184/2025/NĐ-CP thành các đơn vị mệnh đề độc lập.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Điều khoản hiệu lực thi hành, thời hạn áp dụng quy định phân định thẩm quyền và trách nhiệm triển khai thi hành."
+      }
+    ]
+  },
+  "seconds": 40.36,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

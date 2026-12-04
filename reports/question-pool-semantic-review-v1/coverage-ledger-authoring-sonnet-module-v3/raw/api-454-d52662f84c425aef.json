@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "model": "ag/claude-sonnet-4-6",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3611,
+    "completion_tokens": 660,
+    "total_tokens": 4271
+  },
+  "response": {
+    "edits": [
+      {
+        "old": "    recovered_response = recovered_data.get(\"recovered_response\")",
+        "new": "    if attempt.get(\"packet_id\") != recovered_data.get(\"packet_id\"):\n        errors.append(\"api293_attempt_recovered_packet_id_mismatch\")\n    if recovered_data.get(\"packet_id\") != packet.get(\"id\"):\n        errors.append(\"api293_recovered_packet_id_packet_id_mismatch\")\n    attempt_psha = attempt.get(\"packet_sha256\")\n    recovered_psha = recovered_data.get(\"packet_sha256\")\n    if attempt_psha is None:\n        errors.append(\"api293_attempt_packet_sha256_missing\")\n    if recovered_psha is None:\n        errors.append(\"api293_recovered_packet_sha256_missing\")\n    if attempt_psha is not None and recovered_psha is not None and attempt_psha != recovered_psha:\n        errors.append(\"api293_packet_sha256_mismatch_attempt_vs_recovered\")\n    _computed_psha = v32.digest(packet) if hasattr(v32, \"digest\") else None\n    if _computed_psha is not None and recovered_psha is not None and _computed_psha != recovered_psha:\n        errors.append(\"api293_packet_sha256_mismatch_computed_vs_recovered\")\n    if _computed_psha is not None and attempt_psha is not None and _computed_psha != attempt_psha:\n        errors.append(\"api293_packet_sha256_mismatch_computed_vs_attempt\")\n    for _cross_key in (\"raw\", \"request\", \"wire\", \"prompt_sha256\", \"raw_sha256\", \"request_sha256\", \"wire_sha256\"):\n        if _cross_key not in attempt:\n            errors.append(f\"api293_attempt_missing_key:{_cross_key}\")\n        if _cross_key not in recovered_data:\n            errors.append(f\"api293_recovered_missing_key:{_cross_key}\")\n        if _cross_key in attempt and _cross_key in recovered_data and attempt.get(_cross_key) != recovered_data.get(_cross_key):\n            errors.append(f\"api293_key_mismatch_attempt_vs_recovered:{_cross_key}\")\n    recovered_response = recovered_data.get(\"recovered_response\")"
+      }
+    ]
+  },
+  "seconds": 8.58,
+  "timeout_seconds": 90
+}

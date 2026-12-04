@@ -1,0 +1,8 @@
+{
+  "model": "ag/gemini-3.8-flash-high",
+  "prompt": "{\"task\": \"ReturnJSON {code:string}. ONEfunction validate_current_binding(p,j,r,c,s) <=30lines NOimports NOtests NOIO. ppositive id/query/factslistdict/fact_revision_sha256/positive_visible. jjob id/query_id/query/required_factslistSTR/fact_revision_sha256/candidate_passage_visible/review_packet_sha256. rreview id/fact_revision_sha256/packet_sha256/verdictdict. cactualcapture query_complete/positive_visible/pair_tokens. sverifiedsource proof_verified/proof_sha256/canonical_family/source_group/split/protected. RaiseValueErrorstablecodes unless idsqueriesfactrevexact(nonempty), factstrings fromp.facts exactj.required_facts, rpacketexactj.review_packet_sha256(nonempty);sourceproofstricttrue+nonempty64hexhash+family/groupstrings+splittrain+protectedstrictFalse; cquery_completeTrue/fullnegativepassage/pairtokensintnotbool1..384; positivefactquotesnonemptyvisible inp.positive_visible. verdict supportnone|partial|full|uncertain, supported_fact_indicesliststrictintnotbooluniquevalidrange, booluncertain/needs_external_context strict, reasonnonemptystring; noneemptyindices, partial/fullnonemptyindices. Return {label,verified_negative} verifiednegativeONLYnoneemptyfalsefalse, partiallabelifpartial,positiveiffull elseunlabeled. Explicit preverifiedsource/capture only,notreceiptfidelity. No otherfunction.\"}",
+  "prompt_sha256": "bd563d83461e7f6616b8bd65af38e875ddfb7a3d4bb343c3604fc75d1b388415",
+  "probe": false,
+  "reservation": 9338,
+  "state": "reserved_before_send"
+}

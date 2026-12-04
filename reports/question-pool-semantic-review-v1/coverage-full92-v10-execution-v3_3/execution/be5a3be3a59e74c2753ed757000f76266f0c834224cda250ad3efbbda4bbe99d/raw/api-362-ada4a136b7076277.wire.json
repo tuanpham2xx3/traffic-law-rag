@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-AFnkapWIAuXLrfcP18Hz8QQ",
+  "object": "chat.completion",
+  "created": 1793349928,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_c95e4de688762246\",\n  \"source_hash\": \"7dfb487d6d95b5fa84ebfc1bab682231b0e64fafc88455afe34d62af1f538d26\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Bộ Công an có trách nhiệm hướng dẫn và tổ chức thực hiện việc quản lý, sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước trong Công an nhân dân.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"administrative\",\n      \"subject\": \"Bộ Công an\",\n      \"vehicle\": null,\n      \"action\": \"hướng dẫn và tổ chức thực hiện việc quản lý, sử dụng kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe\",\n      \"conditions\": [\n        \"sau khi nộp vào ngân sách nhà nước\",\n        \"trong Công an nhân dân\"\n      ],\n      \"thresholds\": [],\n      \"exceptions\": [],\n      \"topic\": \"Trách nhiệm quản lý, sử dụng kinh phí xử phạt giao thông và đấu giá biển số xe của Bộ Công an\"\n    },\n    {\n      \"id\": \"p2\",\n      \"fact\": \"Bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ, Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương trong phạm vi chức năng, nhiệm vụ, quyền hạn của mình có trách nhiệm thực hiện quy định tại Nghị định này.\",\n      \"source_unit_id\": \"b2\",\n      \"road_domain\": true,\n      \"classification\": \"administrative\",\n      \"subject\": \"Bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ, Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương\",\n      \"vehicle\": null,\n      \"action\": \"thực hiện quy định tại Nghị định này trong phạm vi chức năng, nhiệm vụ, quyền hạn của mình\",\n      \"conditions\": [\n        \"trong phạm vi chức năng, nhiệm vụ, quyền hạn của mình\"\n      ],\n      \"thresholds\": [],\n      \"exceptions\": [],\n      \"topic\": \"Trách nhiệm thực hiện Nghị định của các bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ và Ủy ban nhân dân cấp tỉnh\"\n    },\n    {\n      \"id\": \"p3\",\n      \"fact\": \"Bộ trưởng, Thủ trưởng cơ quan ngang bộ, Thủ trưởng cơ quan thuộc Chính phủ, Chủ tịch Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương chịu trách nhiệm thi hành Nghị định này.\",\n      \"source_unit_id\": \"b3\",\n      \"road_domain\": true,\n      \"classification\": \"administrative\",\n      \"subject\": \"Bộ trưởng, Thủ trưởng cơ quan ngang bộ, Thủ trưởng cơ quan thuộc Chính phủ, Chủ tịch Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương\",\n      \"vehicle\": null,\n      \"action\": \"chịu trách nhiệm thi hành Nghị định này\",\n      \"conditions\": [],\n      \"thresholds\": [],\n      \"exceptions\": [],\n      \"topic\": \"Trách nhiệm thi hành Nghị định của người đứng đầu các bộ, ngành, địa phương\"\n    }\n  ],\n  \"unresolved_scope\": null,\n  \"completeness_notes\": \"Trích xuất đầy đủ 3 đơn vị vị từ từ 3 đoạn mục tiêu b1, b2, b3 thuộc Điều 9 về tổ chức thực hiện.\",\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định trách nhiệm của Bộ Công an trong hướng dẫn và tổ chức thực hiện quản lý, sử dụng kinh phí thu từ xử phạt VPHC TTATGT đường bộ và đấu giá biển số xe.\"\n    },\n    {\n      \"source_unit_id\": \"b2\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định trách nhiệm thực hiện Nghị định của các bộ, cơ quan ngang bộ, cơ quan thuộc Chính phủ và UBND cấp tỉnh.\"\n    },\n    {\n      \"source_unit_id\": \"b3\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định trách nhiệm thi hành Nghị định của Bộ trưởng, Thủ trưởng cơ quan ngang bộ, Thủ trưởng cơ quan thuộc Chính phủ và Chủ tịch UBND cấp tỉnh.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7527,
+    "completion_tokens": 1067,
+    "total_tokens": 8594,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4336
+    }
+  }
+}

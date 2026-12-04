@@ -1,0 +1,124 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 18549,
+    "completion_tokens": 2115,
+    "total_tokens": 20664,
+    "completion_tokens_details": {
+      "reasoning_tokens": 13543
+    }
+  },
+  "response": {
+    "id": "job_40fa03d03b7746ec",
+    "source_hash": "4d0d1eb0785678b3b43191e16f8f217b1ef20c378c52a3f06a61f84759d89052",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Trên tuyến, đoạn tuyến đường bộ đã được khảo sát, thiết kế, gia cường công trình đường bộ (nếu có), cơ quan có thẩm quyền cấp giấy phép lưu hành xe quy định tại Điều 24 Thông tư này được sử dụng báo cáo kết quả khảo sát, báo cáo kết quả hoàn thành gia cường công trình đường bộ trong thời gian 06 (sáu) tháng tính từ ngày lập báo cáo để phục vụ việc cấp giấy phép lưu hành xe cho các xe quá tải trọng, xe quá khổ giới hạn, xe vận chuyển hàng siêu trường, siêu trọng có các thông số (gồm: kích thước bao ngoài, khối lượng toàn bộ của xe, tải trọng trục xe, cụm trục xe) tương đương hoặc nhỏ hơn phương tiện đã được cấp giấy phép lưu hành xe trước đó khi lưu hành trên tuyến, đoạn tuyến đường bộ này, trừ các trường hợp quy định tại khoản 6 Điều 23 Thông tư này.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "cơ quan có thẩm quyền cấp giấy phép lưu hành xe quy định tại Điều 24 của Thông tư này",
+        "vehicle": "xe quá tải trọng, xe quá khổ giới hạn, xe vận chuyển hàng siêu trường, siêu trọng",
+        "action": "sử dụng báo cáo kết quả khảo sát, báo cáo kết quả hoàn thành gia cường công trình đường bộ trong thời gian 06 (sáu) tháng tính từ ngày lập báo cáo để phục vụ việc cấp giấy phép lưu hành xe",
+        "conditions": [
+          "Trên tuyến, đoạn tuyến đường bộ đã được khảo sát, thiết kế, gia cường công trình đường bộ (nếu có)",
+          "Lưu hành trên tuyến, đoạn tuyến đường bộ đã được khảo sát, thiết kế, gia cường",
+          "Phương tiện có các thông số (kích thước bao ngoài, khối lượng toàn bộ của xe, tải trọng trục xe, cụm trục xe) tương đương hoặc nhỏ hơn phương tiện đã được cấp giấy phép lưu hành xe trước đó"
+        ],
+        "thresholds": [
+          "thời gian 06 (sáu) tháng tính từ ngày lập báo cáo",
+          "thông số (kích thước bao ngoài, khối lượng toàn bộ của xe, tải trọng trục xe, cụm trục xe) tương đương hoặc nhỏ hơn phương tiện đã được cấp giấy phép lưu hành xe trước đó"
+        ],
+        "exceptions": [
+          "các trường hợp quy định tại khoản 6 Điều 23 Thông tư này"
+        ],
+        "topic": "Thời hạn sử dụng báo cáo khảo sát, gia cường công trình đường bộ để cấp giấy phép lưu hành xe"
+      },
+      {
+        "id": "p2",
+        "fact": "Trên tuyến, đoạn tuyến đường bộ đã được khảo sát, thiết kế, gia cường công trình đường bộ (nếu có), cơ quan có thẩm quyền cấp giấy phép lưu hành xe quy định tại Điều 24 Thông tư này được sử dụng báo cáo kết quả khảo sát, báo cáo kết quả hoàn thành gia cường công trình đường bộ trong thời gian 09 (chín) tháng kể từ ngày lập báo cáo để phục vụ việc cấp giấy phép lưu hành xe cho xe quá khổ giới hạn, xe vận chuyển hàng siêu trường khi tuyến, đoạn tuyến đường bộ đã được khảo sát là đường cao tốc, đường cấp I, đường cấp II, đường cấp III đồng bằng (và đáp ứng điều kiện về phương tiện theo quy định).",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "cơ quan có thẩm quyền cấp giấy phép lưu hành xe quy định tại Điều 24 của Thông tư này",
+        "vehicle": "xe quá khổ giới hạn, xe vận chuyển hàng siêu trường",
+        "action": "sử dụng báo cáo kết quả khảo sát, báo cáo kết quả hoàn thành gia cường công trình đường bộ trong thời gian 09 (chín) tháng kể từ ngày lập báo cáo để phục vụ việc cấp giấy phép lưu hành xe",
+        "conditions": [
+          "Trên tuyến, đoạn tuyến đường bộ đã được khảo sát, thiết kế, gia cường công trình đường bộ (nếu có)",
+          "Tuyến, đoạn tuyến đường bộ đã được khảo sát là đường cao tốc, đường cấp I, đường cấp II, đường cấp III đồng bằng",
+          "Đáp ứng điều kiện về phương tiện quy định tại điểm b khoản 6 Điều 23 Thông tư này"
+        ],
+        "thresholds": [
+          "thời gian 09 (chín) tháng kể từ ngày lập báo cáo",
+          "đường cao tốc, đường cấp I, đường cấp II, đường cấp III đồng bằng"
+        ],
+        "exceptions": [],
+        "topic": "Thời hạn sử dụng báo cáo khảo sát, gia cường công trình đối với tuyến đường cao tốc và đường cấp I, II, III đồng bằng"
+      },
+      {
+        "id": "p3",
+        "fact": "Trên tuyến, đoạn tuyến đường bộ đã được khảo sát, thiết kế, gia cường công trình đường bộ (nếu có), cơ quan có thẩm quyền cấp giấy phép lưu hành xe quy định tại Điều 24 Thông tư này được sử dụng báo cáo kết quả khảo sát, báo cáo kết quả hoàn thành gia cường công trình đường bộ trong thời gian 09 (chín) tháng kể từ ngày lập báo cáo để phục vụ việc cấp giấy phép lưu hành xe cho xe quá khổ giới hạn, xe vận chuyển hàng siêu trường khi phương tiện đề nghị cấp giấy phép lưu hành xe có thông số kỹ thuật (kích thước bao ngoài, khối lượng toàn bộ, tải trọng trục, cụm trục) không lớn hơn phương tiện đã được cấp giấy phép lưu hành trước đó và có kích thước bao ngoài về chiều rộng ≤ 3,3 m (và đáp ứng điều kiện về tuyến đường theo quy định).",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "cơ quan có thẩm quyền cấp giấy phép lưu hành xe quy định tại Điều 24 của Thông tư này",
+        "vehicle": "xe quá khổ giới hạn, xe vận chuyển hàng siêu trường",
+        "action": "sử dụng báo cáo kết quả khảo sát, báo cáo kết quả hoàn thành gia cường công trình đường bộ trong thời gian 09 (chín) tháng kể từ ngày lập báo cáo để phục vụ việc cấp giấy phép lưu hành xe",
+        "conditions": [
+          "Trên tuyến, đoạn tuyến đường bộ đã được khảo sát, thiết kế, gia cường công trình đường bộ (nếu có)",
+          "Phương tiện đề nghị cấp giấy phép lưu hành xe có thông số kỹ thuật (kích thước bao ngoài, khối lượng toàn bộ, tải trọng trục, cụm trục) không lớn hơn phương tiện đã được cấp giấy phép lưu hành trước đó",
+          "Kích thước bao ngoài về chiều rộng ≤ 3,3 m",
+          "Đáp ứng điều kiện về tuyến đường quy định tại điểm a khoản 6 Điều 23 Thông tư này"
+        ],
+        "thresholds": [
+          "thời gian 09 (chín) tháng kể từ ngày lập báo cáo",
+          "thông số kỹ thuật (kích thước bao ngoài, khối lượng toàn bộ, tải trọng trục, cụm trục) không lớn hơn phương tiện đã được cấp giấy phép lưu hành trước đó",
+          "chiều rộng bao ngoài ≤ 3,3 m"
+        ],
+        "exceptions": [],
+        "topic": "Điều kiện kỹ thuật và kích thước phương tiện để áp dụng thời hạn sử dụng báo cáo 09 tháng"
+      }
+    ],
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định về việc sử dụng báo cáo kết quả khảo sát, hoàn thành gia cường công trình đường bộ trong thời hạn 06 tháng để cấp giấy phép lưu hành xe."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định về thời hạn 09 tháng sử dụng báo cáo khảo sát, gia cường đường bộ gắn với điều kiện về cấp đường được khảo sát."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định về thời hạn 09 tháng sử dụng báo cáo khảo sát, gia cường đường bộ gắn với điều kiện kỹ thuật và giới hạn chiều rộng của phương tiện."
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Đã trích xuất đầy đủ 3 đơn vị quy phạm độc lập từ các đoạn b1, b2, b3 tương ứng với khoản 5 và hai điều kiện của khoản 6 Điều 23 (sửa đổi tại Điều 6 Thông tư)."
+  },
+  "seconds": 116.86,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

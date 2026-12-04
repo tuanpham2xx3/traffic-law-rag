@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-7A_kavmoDIn71e8P1dWZyAk",
+  "object": "chat.completion",
+  "created": 1793331180,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0089::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn bản đề cập đến giá tối đa, giá cụ thể dịch vụ kiểm định xe cơ giới, không liên quan đến cơ sở hợp tác quốc tế về trật tự, an toàn giao thông đường bộ.\"\n    },\n    {\n      \"id\": \"s500_0089::historical-rejudge::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn bản quy định về chi phí phát sinh khi kiểm định xe ngoài cơ sở đăng kiểm, hoàn toàn không chứa nội dung về cơ sở hợp tác quốc tế.\"\n    },\n    {\n      \"id\": \"s500_0090::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn quy định về hệ thống quản lý giao thông thông minh, không đề cập đến nguồn tài chính phục vụ cho kết cấu hạ tầng đường bộ.\"\n    },\n    {\n      \"id\": \"s500_0090::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn quy định về diện tích khu vực kiểm định khí thải xe mô tô, xe gắn máy, không liên quan đến nguồn tài chính cho kết cấu hạ tầng đường bộ.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4369,
+    "completion_tokens": 454,
+    "total_tokens": 4823
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "gqv2_ret_tt79_online_new_vehicle_registration:baseline",
+      "prompt_sha256": "a9770c2fe6680fb7149b90b06523e52a7f8f06e325566e5d7d6dfdd0442933a5",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_3::0045",
+                "quote": "Trường hợp làm thủ tục cấp mới chứng nhận đăng ký xe, biển số xe của công dân Việt Nam cho xe sản xuất, lắp ráp và xe nhập khẩu bằng dịch vụ công trực tuyến toàn trình, chủ xe sử dụng tài khoản định danh điện tử mức độ 2 kê khai, nộp hồ sơ qua cổng dịch vụ công hoặc Ứng dụng định danh quốc gia, không phải đưa xe đến để kiểm tra"
+              },
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_14::khoan_1::diem_d::0103",
+                "quote": "Trường hợp chủ xe không nộp hoặc\nthông tin bản chà số máy, số khung cung cấp không đúng với thông tin đã kê khai thì chủ xe phải mang xe đến cơ quan đăng ký xe để kiểm tra và nhận kết quả đăng ký xe;"
+              }
+            ],
+            "reason": "Nguồn quy định rõ công dân Việt Nam làm thủ tục cấp mới đăng ký, biển số cho xe sản xuất, lắp ráp hoặc nhập khẩu trực tuyến toàn trình thì không phải đưa xe đến kiểm tra; ngoại trừ trường hợp không nộp giấy tờ theo quy định hoặc thông tin bản chà số máy, số khung không đúng với thông tin kê khai thì phải mang xe đến kiểm tra."
+          },
+          {
+            "aspect_id": "a2",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_3::0045",
+                "quote": "chủ xe sử dụng tài khoản định danh điện tử mức độ 2 kê khai, nộp hồ sơ qua cổng dịch vụ công hoặc Ứng dụng định danh quốc gia, không phải đưa xe đến để kiểm tra, khi nhận kết quả phải nộp phiếu kiểm tra chất lượng xuất xưởng có dán bản chà số máy, số khung của xe được đóng dấu giáp lai của cơ sở sản xuất xe (đối với xe sản xuất lắp ráp) hoặc giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu hoặc thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu có dán bản chà số máy, số khung của xe được đóng dấu giáp lai của đơn vị nhập khẩu xe (đối với\nxe nhập khẩu) cho cơ quan đăng ký xe."
+              }
+            ],
+            "reason": "Nguồn quy định cụ thể các điều kiện bao gồm sử dụng tài khoản định danh điện tử mức độ 2 để kê khai, nộp hồ sơ qua cổng dịch vụ công hoặc Ứng dụng định danh quốc gia, và nộp phiếu kiểm tra chất lượng xuất xưởng/giấy chứng nhận chất lượng hoặc thông báo miễn kiểm tra có dán bản chà số máy, số khung đóng dấu giáp lai theo quy định."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 6218.751,
+      "usage": {
+        "input_tokens": 7493,
+        "output_tokens": 734,
+        "thought_tokens": 0,
+        "total_tokens": 9705,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_tt79_online_new_vehicle_registration:per_aspect",
+      "prompt_sha256": "192e494fdda8e5adfb2d24d2b00bcab1ec70ef17b10dfc8d6ebcb0d202b8dd08",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_3::0045",
+                "quote": "3. Trường hợp làm thủ tục cấp mới chứng nhận đăng ký xe, biển số xe của công dân Việt Nam cho xe sản xuất, lắp ráp và xe nhập khẩu bằng dịch vụ công trực tuyến toàn trình, chủ xe sử dụng tài khoản định danh điện tử mức độ 2 kê khai, nộp hồ sơ qua cổng dịch vụ công hoặc Ứng dụng định danh quốc gia, không phải đưa xe đến để kiểm tra"
+              },
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_14::khoan_1::diem_d::0103",
+                "quote": "Trường hợp chủ xe không nộp hoặc\nthông tin bản chà số máy, số khung cung cấp không đúng với thông tin đã kê khai thì chủ xe phải mang xe đến cơ quan đăng ký xe để kiểm tra và nhận kết quả đăng ký xe;"
+              }
+            ],
+            "reason": "Nguồn quy định rõ công dân Việt Nam làm thủ tục cấp mới trực tuyến toàn trình cho xe sản xuất lắp ráp hoặc nhập khẩu không phải đưa xe đến kiểm tra, trừ trường hợp không nộp hoặc thông tin bản chà số máy, số khung không đúng."
+          },
+          {
+            "aspect_id": "a2",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_3::0045",
+                "quote": "chủ xe sử dụng tài khoản định danh điện tử mức độ 2 kê khai, nộp hồ sơ qua cổng dịch vụ công hoặc Ứng dụng định danh quốc gia, không phải đưa xe đến để kiểm tra, khi nhận kết quả phải nộp phiếu kiểm tra chất lượng xuất xưởng có dán bản chà số máy, số khung của xe được đóng dấu giáp lai của cơ sở sản xuất xe (đối với xe sản xuất lắp ráp) hoặc giấy chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu hoặc thông báo miễn kiểm tra chất lượng an toàn kỹ thuật và bảo vệ môi trường xe nhập khẩu có dán bản chà số máy, số khung của xe được đóng dấu giáp lai của đơn vị nhập khẩu xe (đối với\nxe nhập khẩu) cho cơ quan đăng ký xe."
+              },
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_14::khoan_1::diem_a::0100",
+                "quote": "a) Chủ xe thực hiện quy định tại khoản 3 Điều 6 Thông tư này, đăng ký sử dụng dịch vụ bưu chính công ích để nhận chứng nhận đăng ký xe, biển số xe\n\nlội và nộp hồ sơ theo quy định cho cơ quan đăng ký xe."
+              }
+            ],
+            "reason": "Nguồn nêu rõ các điều kiện gồm việc sử dụng tài khoản định danh điện tử mức độ 2 để kê khai qua cổng dịch vụ công/VNeID, đăng ký dịch vụ bưu chính công ích và nộp phiếu kiểm tra chất lượng/giấy chứng nhận an toàn kỹ thuật có dán bản chà số khung, số máy đóng dấu giáp lai theo quy định."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 6520.33,
+      "usage": {
+        "input_tokens": 7581,
+        "output_tokens": 815,
+        "thought_tokens": 0,
+        "total_tokens": 9801,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_vehicle_registration_expired_exchange:baseline",
+      "prompt_sha256": "c39e395a4fc0d6806e532f76413767ec83a19a5dc0eed66a41bc37d3b5c278b8",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0054",
+                "quote": "b) Cấp lại chứng nhận đăng ký xe: Phải tiến hành xác minh trong thời hạn 30 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ; sau khi xác minh, nếu đủ điều kiện thì cấp lại trong thời hạn 02 ngày làm việc."
+              },
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_21::khoan_2::diem_b::0157",
+                "quote": "b) Sau khi kiểm tra hồ sơ xe đảm bảo hợp lệ, cơ quan đăng ký xe thực hiện cấp lại chứng nhận đăng ký xe, biển số xe theo quy định; chủ xe nhận kết quả đăng ký xe tại cơ quan đăng ký xe hoặc từ dịch vụ bưu chính công ích."
+              }
+            ],
+            "reason": "Nguồn quy định rõ ràng về quy trình và thời hạn xác minh (30 ngày), cấp lại (02 ngày làm việc sau khi xác minh đủ điều kiện) đối với chứng nhận đăng ký xe."
+          },
+          {
+            "aspect_id": "a2",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_2::diem_c::0057",
+                "quote": "c) Cấp lại biển số xe: Phải tiến hành xác minh trong thời hạn 30 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ; sau khi xác minh, nếu đủ điều kiện thì cấp lại trong thời hạn 02 ngày làm việc."
+              },
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_21::khoan_2::diem_b::0157",
+                "quote": "b) Sau khi kiểm tra hồ sơ xe đảm bảo hợp lệ, cơ quan đăng ký xe thực hiện cấp lại chứng nhận đăng ký xe, biển số xe theo quy định; chủ xe nhận kết quả đăng ký xe tại cơ quan đăng ký xe hoặc từ dịch vụ bưu chính công ích."
+              }
+            ],
+            "reason": "Nguồn quy định rõ ràng về quy trình và thời hạn xác minh (30 ngày), cấp lại (02 ngày làm việc sau khi xác minh đủ điều kiện) đối với biển số xe."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 5234.657,
+      "usage": {
+        "input_tokens": 8032,
+        "output_tokens": 627,
+        "thought_tokens": 0,
+        "total_tokens": 9796,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_vehicle_registration_expired_exchange:per_aspect",
+      "prompt_sha256": "23aea28f84c1d4c74113922ff7eaaf741ead6278bfbfeb13105d3e971dc7b811",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_1::diem_b::0054",
+                "quote": "b) Cấp lại chứng nhận đăng ký xe: Phải tiến hành xác minh trong thời hạn 30 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ; sau khi xác minh, nếu đủ điều kiện thì cấp lại trong thời hạn 02 ngày làm việc."
+              }
+            ],
+            "reason": "Nguồn quy định rõ thời hạn xác minh cấp lại chứng nhận đăng ký xe là trong thời hạn 30 ngày kể từ ngày nhận đủ hồ sơ hợp lệ, sau khi xác minh nếu đủ điều kiện thì cấp lại trong thời hạn 02 ngày làm việc."
+          },
+          {
+            "aspect_id": "a2",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_7::khoan_2::diem_c::0057",
+                "quote": "c) Cấp lại biển số xe: Phải tiến hành xác minh trong thời hạn 30 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ; sau khi xác minh, nếu đủ điều kiện thì cấp lại trong thời hạn 02 ngày làm việc."
+              }
+            ],
+            "reason": "Nguồn quy định rõ thời hạn xác minh cấp lại biển số xe là trong thời hạn 30 ngày kể từ ngày nhận đủ hồ sơ hợp lệ, sau khi xác minh nếu đủ điều kiện thì cấp lại trong thời hạn 02 ngày làm việc."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4058.985,
+      "usage": {
+        "input_tokens": 7655,
+        "output_tokens": 423,
+        "thought_tokens": 0,
+        "total_tokens": 8827,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_014_driver_documents_and_eligibility:baseline",
+      "prompt_sha256": "aa65b4e7f60fec6db25cb613d96e2372803c90d8292a3f8e4258c5a213998b2f",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "quote": "Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này."
+              }
+            ],
+            "reason": "Điều kiện chung về tuổi, sức khỏe và giấy phép lái xe đối với người lái xe được quy định rõ tại khoản 1 Điều 56 Luật Trật tự, an toàn giao thông đường bộ 2024."
+          },
+          {
+            "aspect_id": "a2",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "quote": "Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\na) Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;"
+              }
+            ],
+            "reason": "Quy định mang theo chứng nhận đăng ký xe (hoặc bản sao chứng thực kèm xác nhận ngân hàng khi xe thế chấp) được nêu tại điểm a khoản 1 Điều 56."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 5417.095,
+      "usage": {
+        "input_tokens": 9278,
+        "output_tokens": 444,
+        "thought_tokens": 0,
+        "total_tokens": 10869,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_014_driver_documents_and_eligibility:per_aspect",
+      "prompt_sha256": "1e6f2a282f2e5b9d3cfe0511252c69943da4b27757cd1c3559bcbbe4a48d99fa",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "quote": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này."
+              }
+            ],
+            "reason": "Điều khoản quy định rõ điều kiện chung đối với người lái xe khi tham gia giao thông đường bộ gồm: đủ tuổi, sức khỏe và có giấy phép lái xe còn điểm, còn hiệu lực, phù hợp với loại xe điều khiển."
+          },
+          {
+            "aspect_id": "a2",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "quote": "a) Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;"
+              }
+            ],
+            "reason": "Điều khoản nêu rõ quy định mang theo Chứng nhận đăng ký xe hoặc bản sao có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng/ngân hàng nếu xe đang thế chấp."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3772.1,
+      "usage": {
+        "input_tokens": 9155,
+        "output_tokens": 426,
+        "thought_tokens": 0,
+        "total_tokens": 10334,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_041_old_a1_optional_exchange:baseline",
+      "prompt_sha256": "5449e81be692cbe264f06f15c471838c17cea815097189fcdc402b2029777139",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_4::0046",
+                "quote": "Trong thời hạn 30 ngày, kể từ ngày được cơ quan có thẩm quyền cấp giấy chứng nhận về an toàn kỹ thuật và bảo vệ môi trường xe cơ giới cải tạo hoặc\nthay đổi thông tin về tên chủ xe, số định danh của chủ xe hoặc khi hết thời hạn chứng nhận đăng ký xe, chủ xe phải đến cơ quan đăng ký xe để làm thủ tục đổi hoặc thu hồi chứng nhận đăng ký xe, biển số xe (sau đây viết gọn là thủ tục thu hồi) theo quy định"
+              }
+            ],
+            "reason": "Nguồn quy định rõ mốc thời hạn 30 ngày tính từ ngày được cấp giấy chứng nhận an toàn kỹ thuật và bảo vệ môi trường xe cơ giới cải tạo hoặc thay đổi thông tin về tên, số định danh của chủ xe, và chủ xe phải đến cơ quan đăng ký xe làm thủ tục đổi hoặc thu hồi chứng nhận đăng ký xe, biển số xe."
+          },
+          {
+            "aspect_id": "a2",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0048",
+                "quote": "Trong thời hạn 30 ngày, kể từ ngày làm giấy tờ chuyển quyền sở hữu xe, chủ xe đứng tên trong chứng nhận đăng ký xe phải làm thủ tục thu hồi;"
+              }
+            ],
+            "reason": "Nguồn nêu rõ thời hạn 30 ngày được tính kể từ ngày làm giấy tờ chuyển quyền sở hữu xe và trách nhiệm của chủ xe đứng tên trong chứng nhận đăng ký xe là phải làm thủ tục thu hồi."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4835.554,
+      "usage": {
+        "input_tokens": 10519,
+        "output_tokens": 463,
+        "thought_tokens": 0,
+        "total_tokens": 11812,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_041_old_a1_optional_exchange:per_aspect",
+      "prompt_sha256": "9e6a1e1c41f5dc84689ad434118b539c41fcd6181d19e2366e5025126abab5be",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_4::0046",
+                "quote": "Trong thời hạn 30 ngày, kể từ ngày được cơ quan có thẩm quyền cấp giấy chứng nhận về an toàn kỹ thuật và bảo vệ môi trường xe cơ giới cải tạo hoặc\nthay đổi thông tin về tên chủ xe, số định danh của chủ xe hoặc khi hết thời hạn chứng nhận đăng ký xe, chủ xe phải đến cơ quan đăng ký xe để làm thủ tục đổi hoặc thu hồi chứng nhận đăng ký xe, biển số xe (sau đây viết gọn là thủ tục thu hồi) theo quy định"
+              }
+            ],
+            "reason": "Nguồn quy định rõ thời hạn 30 ngày tính từ ngày được cấp giấy chứng nhận về an toàn kỹ thuật và bảo vệ môi trường xe cơ giới cải tạo hoặc thay đổi thông tin về tên chủ xe, số định danh của chủ xe và quy định chủ xe phải đến cơ quan đăng ký xe để làm thủ tục đổi hoặc thu hồi chứng nhận đăng ký xe, biển số xe."
+          },
+          {
+            "aspect_id": "a2",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_6::khoan_5::diem_b::0048",
+                "quote": "Trong thời hạn 30 ngày, kể từ ngày làm giấy tờ chuyển quyền sở hữu xe, chủ xe đứng tên trong chứng nhận đăng ký xe phải làm thủ tục thu hồi"
+              }
+            ],
+            "reason": "Nguồn quy định rõ thời hạn 30 ngày tính từ ngày làm giấy tờ chuyển quyền sở hữu xe và chủ xe đứng tên trong chứng nhận đăng ký xe phải làm thủ tục thu hồi."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4310.469,
+      "usage": {
+        "input_tokens": 10647,
+        "output_tokens": 461,
+        "thought_tokens": 0,
+        "total_tokens": 11865,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

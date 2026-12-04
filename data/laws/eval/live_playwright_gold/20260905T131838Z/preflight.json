@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-09-05T13:18:38.896Z",
+  "targetUrl": "https://hoidapgiaothong.pqt69.site/chat",
+  "apiOrigin": "https://apihoidapgiaothong.pqt69.site",
+  "frontendStatus": 200,
+  "healthStatus": 200,
+  "ready": true,
+  "health": {
+    "ok": true,
+    "warmed": true,
+    "runtime": {
+      "ready": true,
+      "runtime": {
+        "version": "traffic-rag-production-runtime-v5",
+        "retriever_variant": "bm25_safe_router",
+        "retriever_config_version": "r2-runtime-adapter-v2",
+        "candidate_retriever_variant": "routed_intent_rerank",
+        "rollback_retriever_variant": "bm25_safe_router",
+        "router_variant": "rule_router",
+        "source_verifier_version": "phase7-source-verifier-v1",
+        "corpus_fingerprint": "42a32c3a857fa751b1fa4e9218779131179806afb95ff50853104c0da3283e18",
+        "retrieval_build_count": 1
+      },
+      "retrieval_build_count": 1
+    }
+  }
+}

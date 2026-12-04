@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4327,
+    "completion_tokens": 381,
+    "total_tokens": 4708
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "coverage_309dd7981b2d544d::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses rules for candidates vắng, trượt sát hạch, unrelated to training program authorities."
+      },
+      {
+        "id": "coverage_309dd7981b2d544d::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses intelligent traffic management systems, unrelated to driver training authorities."
+      },
+      {
+        "id": "authoring-v3-02::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses the mobilization of civil persons and vehicles by traffic police, unrelated to allowances for local officers."
+      },
+      {
+        "id": "authoring-v3-02::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses storage of driving test surveillance data, unrelated to local traffic safety allowances."
+      }
+    ]
+  },
+  "seconds": 2.98
+}

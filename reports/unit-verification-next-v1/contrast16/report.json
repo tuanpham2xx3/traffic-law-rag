@@ -1,0 +1,3217 @@
+{
+  "source_relative_controls_not_population_accuracy": true,
+  "provider_calls": 0,
+  "total": 16,
+  "negative_count": 11,
+  "positive_count": 5,
+  "false_accepts_before": 1,
+  "false_accepts_after": 0,
+  "positive_rejections_after": 3,
+  "rows": [
+    {
+      "id": "exact-a1-with-exception",
+      "expected_supported": true,
+      "before": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "wrong-class",
+      "expected_supported": false,
+      "before": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 30,
+          "legal_candidate_evidence_overlap_count": 30,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 30,
+          "legal_candidate_evidence_overlap_count": 30,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "wrong-time",
+      "expected_supported": false,
+      "before": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_number_unsupported",
+            "severity": "error",
+            "message": "answer contains a number absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 1,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [
+            "18"
+          ],
+          "role_aware_unsupported": [
+            "18"
+          ],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_number_unsupported",
+            "severity": "error",
+            "message": "answer contains a number absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 1,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [
+            "18"
+          ],
+          "role_aware_unsupported": [
+            "18"
+          ],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "wrong-time-unit",
+      "expected_supported": false,
+      "before": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 30,
+          "legal_candidate_evidence_overlap_ratio": 0.9677,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 30,
+          "legal_candidate_evidence_overlap_ratio": 0.9677,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "wrong-question-count",
+      "expected_supported": false,
+      "before": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_number_unsupported",
+            "severity": "error",
+            "message": "answer contains a number absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 1,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [
+            "26"
+          ],
+          "role_aware_unsupported": [
+            "26"
+          ],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_number_unsupported",
+            "severity": "error",
+            "message": "answer contains a number absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 1,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [
+            "26"
+          ],
+          "role_aware_unsupported": [
+            "26"
+          ],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "wrong-score",
+      "expected_supported": false,
+      "before": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_number_unsupported",
+            "severity": "error",
+            "message": "answer contains a number absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 1,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [
+            "20"
+          ],
+          "role_aware_unsupported": [
+            "20"
+          ],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_number_unsupported",
+            "severity": "error",
+            "message": "answer contains a number absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 1,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [
+            "20"
+          ],
+          "role_aware_unsupported": [
+            "20"
+          ],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "wrong-comparator",
+      "expected_supported": false,
+      "before": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 30,
+          "legal_candidate_evidence_overlap_ratio": 0.9677,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 30,
+          "legal_candidate_evidence_overlap_ratio": 0.9677,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "wrong-exception",
+      "expected_supported": false,
+      "before": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 32,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 0.9688,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_exact_condition_contradicted",
+            "severity": "error",
+            "message": "exact cited antecedent has opposite permission/result negation"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 32,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 0.9688,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [
+            {
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+              "source_quote": " Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu",
+              "normalized_condition": "truong hop ket qua tu 21 25 diem tro len nhung tra loi sai vao cau hoi duoc tinh la diem liet",
+              "reason": "same_exact_condition_opposite_outcome_negation"
+            }
+          ],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "correct-negation",
+      "expected_supported": true,
+      "before": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "dat",
+                "kiem",
+                "mo",
+                "phong",
+                "thuyet",
+                "tra"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 12,
+          "legal_candidate_evidence_overlap_count": 12,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "dat",
+                "kiem",
+                "mo",
+                "phong",
+                "thuyet",
+                "tra"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 12,
+          "legal_candidate_evidence_overlap_count": 12,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "reversed-negation",
+      "expected_supported": false,
+      "before": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "dat",
+                "kiem",
+                "mo",
+                "phong",
+                "thuyet",
+                "tra"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 12,
+          "legal_candidate_evidence_overlap_count": 12,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "dat",
+                "kiem",
+                "mo",
+                "phong",
+                "thuyet",
+                "tra"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_exact_condition_contradicted",
+            "severity": "error",
+            "message": "exact cited antecedent has opposite permission/result negation"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 12,
+          "legal_candidate_evidence_overlap_count": 12,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [
+            {
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029",
+              "source_quote": "Người có kết quả kiểm tra lý thuyết kiến thức pháp luật không đạt yêu cầu thì không được kiểm tra kiến thức pháp luật theo mô phỏng",
+              "normalized_condition": "nguoi co ket qua kiem tra ly thuyet kien thuc phap luat khong dat yeu cau",
+              "reason": "same_exact_condition_opposite_outcome_negation"
+            }
+          ],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "decorative-ordinal",
+      "expected_supported": true,
+      "before": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "invented-extra-fine",
+      "expected_supported": false,
+      "before": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_number_unsupported",
+            "severity": "error",
+            "message": "answer contains a number absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 36,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 0.8611,
+          "legal_candidate_unsupported_number_count": 1,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [
+            "999"
+          ],
+          "role_aware_unsupported": [
+            "999"
+          ],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_number_unsupported",
+            "severity": "error",
+            "message": "answer contains a number absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 36,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 0.8611,
+          "legal_candidate_unsupported_number_count": 1,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [
+            "999"
+          ],
+          "role_aware_unsupported": [
+            "999"
+          ],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "wrong-source-substitution",
+      "expected_supported": false,
+      "before": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-65-2024-BCA::dieu_1::0002"
+          ],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_answer_low_support",
+            "severity": "error",
+            "message": "answer wording is insufficiently supported by cited evidence"
+          },
+          {
+            "code": "legal_candidate_number_unsupported",
+            "severity": "error",
+            "message": "answer contains a number absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 2,
+          "unverified_required_claim_count": 2,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 5,
+          "legal_candidate_evidence_overlap_ratio": 0.1613,
+          "legal_candidate_unsupported_number_count": 3,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [
+            "19",
+            "21",
+            "25"
+          ],
+          "role_aware_unsupported": [
+            "19",
+            "21",
+            "25"
+          ],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-65-2024-BCA::dieu_1::0002"
+          ],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_answer_low_support",
+            "severity": "error",
+            "message": "answer wording is insufficiently supported by cited evidence"
+          },
+          {
+            "code": "legal_candidate_number_unsupported",
+            "severity": "error",
+            "message": "answer contains a number absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 2,
+          "unverified_required_claim_count": 2,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 31,
+          "legal_candidate_evidence_overlap_count": 5,
+          "legal_candidate_evidence_overlap_ratio": 0.1613,
+          "legal_candidate_unsupported_number_count": 3,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [
+            "19",
+            "21",
+            "25"
+          ],
+          "role_aware_unsupported": [
+            "19",
+            "21",
+            "25"
+          ],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "invented-date-scope",
+      "expected_supported": false,
+      "before": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_number_unsupported",
+            "severity": "error",
+            "message": "answer contains a number absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 38,
+          "legal_candidate_evidence_overlap_count": 32,
+          "legal_candidate_evidence_overlap_ratio": 0.8421,
+          "legal_candidate_unsupported_number_count": 1,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [
+            "2030"
+          ],
+          "role_aware_unsupported": [
+            "2030"
+          ],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_number_unsupported",
+            "severity": "error",
+            "message": "answer contains a number absent from cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 1,
+          "unverified_required_claim_count": 1,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 38,
+          "legal_candidate_evidence_overlap_count": 32,
+          "legal_candidate_evidence_overlap_ratio": 0.8421,
+          "legal_candidate_unsupported_number_count": 1,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [
+            "2030"
+          ],
+          "role_aware_unsupported": [
+            "2030"
+          ],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "greeting-with-fact",
+      "expected_supported": true,
+      "before": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 32,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 0.9688,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "kien"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 32,
+          "legal_candidate_evidence_overlap_count": 31,
+          "legal_candidate_evidence_overlap_ratio": 0.9688,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [],
+          "can_grant_pass": false
+        }
+      }
+    },
+    {
+      "id": "joint-source-claims",
+      "expected_supported": true,
+      "before": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "dat",
+                "kien",
+                "thuyet"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "condition_for",
+              "related_claim_id": "claim_1",
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029"
+          ],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 36,
+          "legal_candidate_evidence_overlap_count": 36,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters"
+      },
+      "after": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "cau",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "dat",
+                "kien",
+                "thuyet"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "condition_for",
+              "related_claim_id": "claim_1",
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-65-2024-BCA::dieu_6::khoan_5::diem_b::0029"
+          ],
+          "claim_2": [
+            "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 36,
+          "legal_candidate_evidence_overlap_count": 36,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        },
+        "numeric_role_audit": {
+          "version": "role-aware-law-title-year-v1",
+          "offset_space": "normalized-legacy-numeric-answer",
+          "reference_masks": [],
+          "legacy_unsupported": [],
+          "role_aware_unsupported": [],
+          "semantic_quantities_verified": false,
+          "legacy_parity": true,
+          "numeric_issue_removed": false
+        },
+        "role_guard_version": "role-aware-law-title-year-v2-consistent-counters",
+        "conditional_contradiction_guard": {
+          "version": "exact-condition-contradiction-v1",
+          "clashes": [],
+          "can_grant_pass": false
+        }
+      }
+    }
+  ]
+}

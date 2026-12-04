@@ -1,0 +1,75 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat1",
+      "prompt_sha256": "8a2312dfb959d4aa28938e4b1be89664f5b623f7c565935c5098f40ce54f1da9",
+      "ok": true,
+      "response": {
+        "answer": "Điều kiện về giấy phép lái xe ràng buộc giữa các bên được quy định như sau:\n\n* Đối với doanh nghiệp cho thuê phương tiện để tự lái: Đơn vị chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê; đồng thời phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.\n\n* Đối với người thuê xe khi tham gia giao thông đường bộ: Người lái xe phải có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp (trừ trường hợp người lái xe gắn máy) và phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4455.767,
+      "usage": {
+        "input_tokens": 696,
+        "output_tokens": 307,
+        "thought_tokens": 0,
+        "total_tokens": 1696,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat2",
+      "prompt_sha256": "8a2312dfb959d4aa28938e4b1be89664f5b623f7c565935c5098f40ce54f1da9",
+      "ok": true,
+      "response": {
+        "answer": "Điều kiện về giấy phép lái xe (GPLX) ràng buộc cả hai bên bao gồm:\n\n- Đối với doanh nghiệp kinh doanh cho thuê phương tiện tự lái: Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê; đồng thời phải ký kết hợp đồng cho thuê kèm theo bản phô tô giấy phép lái xe của người thuê.\n- Đối với người thuê (người lái xe tham gia giao thông): Phải có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, và phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển khi tham gia giao thông.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2740.487,
+      "usage": {
+        "input_tokens": 696,
+        "output_tokens": 291,
+        "thought_tokens": 0,
+        "total_tokens": 1338,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat3",
+      "prompt_sha256": "8a2312dfb959d4aa28938e4b1be89664f5b623f7c565935c5098f40ce54f1da9",
+      "ok": true,
+      "response": {
+        "answer": "Điều kiện về giấy phép lái xe ràng buộc giữa doanh nghiệp cho thuê ô tô tự lái và khách hàng bao gồm:\n\n- Đối với doanh nghiệp cho thuê phương tiện để tự lái: Doanh nghiệp chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê; đồng thời phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.\n- Đối với người thuê (người lái xe tham gia giao thông đường bộ): Phải có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp và phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển khi tham gia giao thông.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2728.313,
+      "usage": {
+        "input_tokens": 696,
+        "output_tokens": 306,
+        "thought_tokens": 0,
+        "total_tokens": 1349,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

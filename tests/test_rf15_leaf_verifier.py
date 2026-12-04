@@ -20,3 +20,13 @@ def test_wrong_lane_answer_with_turn_signal_phrase_remains_cross_action_rejected
     )
     assert verdict["passed"] is False
     assert verdict["reason_code"] == "rf15_leaf_cross_action_answer"
+
+
+def test_expired_license_answer_is_not_confused_with_no_license_sibling():
+    verdict = verify_leaf_action_evidence(
+        profile_intent="expired_driver_license",
+        profile_id="expired_license_car_under_one_year",
+        answer="GPLX ô tô đã hết hạn dưới một năm; mức phạt là 8 đến 10 triệu đồng.",
+        citations=("ND-168-2024::dieu_18::khoan_8::diem_a::0403",),
+    )
+    assert verdict["passed"] is True

@@ -1,5 +1,6 @@
 """Lexical overlap audit; explicitly not semantic independence certification."""
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -18,16 +19,19 @@ def questions(obj):
 def norm(text):return re.sub(r'\s+',' ',text.casefold()).strip()
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--draft-dir',type=Path,required=True);a=p.parse_args();root=a.draft_dir
+    p=argparse.ArgumentParser();p.add_argument('--draft-dir',type=Path,required=True);p.add_argument('--cases-file',type=Path);a=p.parse_args();root=a.draft_dir
     target=root/'question-lexical-novelty.json'
     if target.exists():raise ValueError('immutable_novelty_output')
     manifest=json.loads((root/'draft-manifest.json').read_text(encoding='utf-8'));past=set()
-    for file in manifest['exclusion_inputs']:
-        path=Path(file);raw=path.read_text(encoding='utf-8')
+    for file, expected_hash in manifest['exclusion_inputs'].items():
+        path=Path(file)
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=expected_hash:
+            raise ValueError('historical_input_hash_mismatch: '+file)
+        raw=path.read_text(encoding='utf-8')
         data=yaml.safe_load(raw) if path.suffix=='.yaml' else [json.loads(s) for s in raw.splitlines() if s.strip()]
         past.update(questions(data))
     past=sorted(past)
-    rows=json.loads((root/'provisional-gold100.json').read_text(encoding='utf-8'))
+    rows=json.loads((a.cases_file or root/'provisional-gold100.json').read_text(encoding='utf-8'))
     current=[r.get('question','') for r in rows]
     vector=TfidfVectorizer(analyzer='char_wb',ngram_range=(3,5)).fit_transform(past+current)
     scores=cosine_similarity(vector[len(past):],vector[:len(past)])

@@ -1,0 +1,37 @@
+{
+  "schema": "all33-r26-diversified-label-proposals-v2",
+  "passed": false,
+  "files": [
+    {
+      "path": "questions.jsonl",
+      "sha256": "639fa8b1bd244c6ed412d4021487933c3ae348deb7785cebb87123d3f881aab1",
+      "size_bytes": 127845
+    },
+    {
+      "path": "negative-proposals.jsonl",
+      "sha256": "0e7d6e3a4ba93f7d9a2873bec5783a87608d4453cdf3676809f568f9200fc3b0",
+      "size_bytes": 94152
+    },
+    {
+      "path": "summary.json",
+      "sha256": "3b2277bf76ff4d039d095489e95a2dbd226ad937bca71ea68b9a017a71b0bd5e",
+      "size_bytes": 178
+    }
+  ],
+  "inputs": [
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-r26-next50-label-proposal-v1\\manifest.json",
+      "sha256": "c97bf7c4a89fe0ae20730d41dfb7b4f65a9139de38fd6b79931af90351a53aad"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\train332-colab-v2\\tokenizer\\tokenizer.json",
+      "sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\tools\\data\\diversify_all33_r26_negatives.py",
+      "sha256": "9d159e44b01a964507bb4fa7b8edaeec53d1ebaaa0e273d49f7270e060f307dc"
+    }
+  ],
+  "train_admitted": false,
+  "current_law_certified": false
+}

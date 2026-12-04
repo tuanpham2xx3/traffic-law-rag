@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-msg_vrtx_011CgYJzvdssnWL3RAEbQgXg",
+  "object": "chat.completion",
+  "created": 1793358263,
+  "model": "claude-sonnet-4-6",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\"verdicts\":[{\"id\":\"s500_0011::historical-rejudge::1\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"The candidate passage only addresses requirements for signaling (red markers by day, lights by night) when cargo extends beyond the front or rear of the vehicle. It does not mention arranging cargo neatly, securing it firmly, preventing danger to people/vehicles, or restrictions on obstructing the driver's view or covering lights and license plates. Neither required fact is supported by the candidate text.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"The passage contains no mention of arranging cargo neatly (gọn gàng) or securing it firmly (chằng buộc chắc chắn) or preventing danger to people and vehicles.\"},{\"fact_index\":1,\"support\":\"none\",\"quotes\":[],\"reason\":\"The passage contains no mention of cargo obstructing the driver's view or covering lights and license plates.\"}]}]}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2826,
+    "completion_tokens": 255,
+    "total_tokens": 3081
+  }
+}

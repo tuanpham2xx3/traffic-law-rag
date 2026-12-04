@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-1A_kapHfKvG11e8P3uiBmAk",
+  "object": "chat.completion",
+  "created": 1793331157,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"coverage_2a6e2b2b9bbb1d82::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses inspection services for motor vehicles outside inspection centers, which is completely unrelated to the purpose of the intelligent traffic management system.\"\n    },\n    {\n      \"id\": \"coverage_2a6e2b2b9bbb1d82::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses pricing for re-inspecting motor vehicles, which is unrelated to the purpose of the intelligent traffic management system.\"\n    },\n    {\n      \"id\": \"coverage_47ddfd200ee160a0::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses regulations by the Minister of Transport regarding training forms, content, programs, etc., rather than specifying that the Government regulates other training forms.\"\n    },\n    {\n      \"id\": \"coverage_47ddfd200ee160a0::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage discusses maximum and specific prices for vehicle inspection services, which is completely unrelated to driver training forms.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4119,
+    "completion_tokens": 430,
+    "total_tokens": 4549
+  }
+}

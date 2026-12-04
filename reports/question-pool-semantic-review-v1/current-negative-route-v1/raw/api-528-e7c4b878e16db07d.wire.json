@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-qIXkav6SCb-22roP8OS6iQU",
+  "object": "chat.completion",
+  "created": 1793361332,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"authoring-wave-manual-04::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Văn bản chỉ quy định về hiệu lực thi hành của nghị định từ ngày 01 tháng 01 năm 2025, hoàn toàn không có thông tin về cơ quan chủ trì thực hiện Nghị định 156 hay việc giám sát an ninh, an toàn đấu giá biển số.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn bản chỉ đề cập đến thời điểm có hiệu lực thi hành, không đề cập đến Bộ Công an hay bất kỳ cơ quan nào chủ trì, giám sát an ninh đấu giá biển số.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"s500_0248::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn văn bản đề cập đến giá dịch vụ kiểm định lại đối với xe cơ giới, xe máy chuyên dùng, không có thông tin về quy định báo hiệu ban ngày hay ban đêm khi xe mô tô, xe gắn máy chở hàng xếp vượt phía trước và sau xe.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Văn bản không chứa thông tin về việc báo hiệu ban ngày màu đỏ hoặc ban đêm có đèn/báo hiệu khi chở hàng vượt phía trước và sau xe mô tô, xe gắn máy.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4269,
+    "completion_tokens": 476,
+    "total_tokens": 4745,
+    "completion_tokens_details": {
+      "reasoning_tokens": 935
+    }
+  }
+}

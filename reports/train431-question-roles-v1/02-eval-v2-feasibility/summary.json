@@ -1,0 +1,100 @@
+{
+  "authoring_authorized": false,
+  "candidate_test_units_after_exact_family_protection": 90,
+  "candidate_validation_units_after_exact_family_protection": 68,
+  "component_splits": {
+    "excluded": 83,
+    "exposed_regression": 33,
+    "quarantine": 558,
+    "test": 13,
+    "train": 247,
+    "validation": 13
+  },
+  "eligible_structural_units_by_split_and_topic": {
+    "excluded": {
+      "fees_finance": 0,
+      "infrastructure_safety": 0,
+      "inspection_technical": 0,
+      "licensing_training": 0,
+      "other_normative": 0,
+      "penalties_enforcement": 0,
+      "procedures_documents": 0,
+      "transport_business": 0,
+      "validity_amendment": 0
+    },
+    "exposed_regression": {
+      "fees_finance": 8,
+      "infrastructure_safety": 49,
+      "inspection_technical": 31,
+      "licensing_training": 9,
+      "other_normative": 153,
+      "penalties_enforcement": 15,
+      "procedures_documents": 3,
+      "transport_business": 4,
+      "validity_amendment": 6
+    },
+    "quarantine": {
+      "fees_finance": 0,
+      "infrastructure_safety": 0,
+      "inspection_technical": 0,
+      "licensing_training": 0,
+      "other_normative": 0,
+      "penalties_enforcement": 0,
+      "procedures_documents": 0,
+      "transport_business": 0,
+      "validity_amendment": 0
+    },
+    "test": {
+      "fees_finance": 0,
+      "infrastructure_safety": 0,
+      "inspection_technical": 17,
+      "licensing_training": 1,
+      "other_normative": 31,
+      "penalties_enforcement": 6,
+      "procedures_documents": 5,
+      "transport_business": 2,
+      "validity_amendment": 28
+    },
+    "train": {
+      "fees_finance": 13,
+      "infrastructure_safety": 185,
+      "inspection_technical": 206,
+      "licensing_training": 105,
+      "other_normative": 902,
+      "penalties_enforcement": 74,
+      "procedures_documents": 118,
+      "transport_business": 81,
+      "validity_amendment": 267
+    },
+    "validation": {
+      "fees_finance": 0,
+      "infrastructure_safety": 1,
+      "inspection_technical": 25,
+      "licensing_training": 0,
+      "other_normative": 25,
+      "penalties_enforcement": 2,
+      "procedures_documents": 5,
+      "transport_business": 1,
+      "validity_amendment": 9
+    }
+  },
+  "gate": "HOLD_SEMANTIC_CLOSURE_AND_TEST_COMPONENT_IDENTITY",
+  "known_prior_evaluation_families_protected": 413,
+  "locked_test_content_read": false,
+  "next_gates": [
+    "review semantic duplicates for selected source components",
+    "bind current locked-test replacement component IDs without exposing labels",
+    "review source-bound facts and answerability",
+    "freeze a new validation component split",
+    "build and review candidate pools",
+    "then run coverage-stratification verifier"
+  ],
+  "passed": false,
+  "schema": "train431-eval-v2-feasibility-summary-v1",
+  "semantic_closure_complete": false,
+  "train431_families_protected": 362,
+  "train431_pairs": 1349,
+  "train431_questions": 431,
+  "train_family_overlap_in_proposed_validation_test": 0,
+  "unopened_locked_test_component_identity_available": false
+}

@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-cIXkaqOQMd-h0-kP0d7kwQQ",
+  "object": "chat.completion",
+  "created": 1793361275,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"authoring-wave-09::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ quy định về mức chi bồi dưỡng làm thêm giờ cho cán bộ tham gia bảo đảm trật tự, an toàn giao thông, không liên quan đến việc hủy kết quả đấu giá biển số xe khi người trúng đấu giá qua đời.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có thông tin về việc hủy kết quả đấu giá khi người trúng đấu giá chết trong vòng 30 ngày.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"authoring-wave-11::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ nêu phương thức đấu giá là trả giá lên, hoàn toàn không có thông tin về thủ tục xin gia hạn thời hạn đăng ký xe do bất khả kháng hay cơ quan, hệ thống tiếp nhận giấy tờ.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến việc gửi đơn đề nghị gia hạn qua Hệ thống quản lý đấu giá biển số xe của Bộ Công an.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến việc gửi bản chính tài liệu chứng minh về Bộ Công an qua Cục Cảnh sát giao thông.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4218,
+    "completion_tokens": 500,
+    "total_tokens": 4718,
+    "completion_tokens_details": {
+      "reasoning_tokens": 875
+    }
+  }
+}

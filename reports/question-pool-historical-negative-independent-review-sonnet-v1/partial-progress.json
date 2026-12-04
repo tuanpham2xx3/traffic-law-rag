@@ -1,0 +1,115 @@
+{
+  "revision": "historical-negative-sonnet-audit-v1",
+  "sample_size": 42,
+  "resolved_count": 4,
+  "resolved_ids": {
+    "amendment-question-002::historical-rejudge::1": {
+      "source": "Sonnet",
+      "label": "negative",
+      "valid": true,
+      "request": "api-280-2c9c302ea725589e.json"
+    },
+    "amendment-question-003::historical-rejudge::1": {
+      "source": "Sonnet",
+      "label": "negative",
+      "valid": true,
+      "request": "api-280-2c9c302ea725589e.json"
+    },
+    "amendment-question-005::historical-rejudge::1": {
+      "source": "Sonnet",
+      "label": "negative",
+      "valid": true,
+      "request": "api-282-6b387808023d5dab.json"
+    },
+    "amendment-question-009::historical-rejudge::1": {
+      "source": "Codex /root",
+      "label": "negative",
+      "valid": true,
+      "receipt": "root-decisions.json"
+    }
+  },
+  "pending_count": 38,
+  "pending_ids": [
+    "amendment-question-011::historical-rejudge::0",
+    "amendment-question-012::historical-rejudge::0",
+    "amendment-wave-008::historical-rejudge::1",
+    "amendment-wave-009::historical-rejudge::0",
+    "amendment-wave-024::historical-rejudge::0",
+    "authoring-v3-03::historical-rejudge::0",
+    "authoring-v3-04::historical-rejudge::1",
+    "authoring-v3-08::historical-rejudge::0",
+    "authoring-v3-12::historical-rejudge::0",
+    "authoring-wave-07::historical-rejudge::1",
+    "authoring-wave-08::historical-rejudge::1",
+    "coverage_7693d9d003e094a7::historical-rejudge::0",
+    "coverage_e5011d79e583e973::historical-rejudge::0",
+    "s500_0005::historical-rejudge::0",
+    "s500_0011::historical-rejudge::0",
+    "s500_0011::historical-rejudge::1",
+    "s500_0046::historical-rejudge::0",
+    "s500_0046::historical-rejudge::1",
+    "s500_0046::historical-rejudge::2",
+    "s500_0046::historical-rejudge::3",
+    "s500_0054::historical-rejudge::3",
+    "s500_0077::historical-rejudge::0",
+    "s500_0077::historical-rejudge::1",
+    "s500_0081::historical-rejudge::1",
+    "s500_0090::historical-rejudge::0",
+    "s500_0110::historical-rejudge::0",
+    "s500_0205::historical-rejudge::1",
+    "s500_0253::historical-rejudge::0",
+    "s500_0303::historical-rejudge::0",
+    "s500_0318::historical-rejudge::1",
+    "s500_0405::historical-rejudge::0",
+    "s500_0405::historical-rejudge::1",
+    "s500_0437::historical-rejudge::0",
+    "s500_0468::historical-rejudge::0",
+    "s500_0468::historical-rejudge::2",
+    "s500_0492::historical-rejudge::0",
+    "s500_0492::historical-rejudge::1",
+    "wave-b-11::historical-rejudge::1"
+  ],
+  "model_usage": {
+    "api-279-099cd9f31dfa1a2d.json": {
+      "prompt_tokens": 5105,
+      "completion_tokens": 1086,
+      "total_tokens": 6191
+    },
+    "api-280-2c9c302ea725589e.json": {
+      "prompt_tokens": 3922,
+      "completion_tokens": 186,
+      "total_tokens": 4108
+    },
+    "api-281-0cdb1c4b0bc1d725.json": {
+      "prompt_tokens": 3711,
+      "completion_tokens": 261,
+      "total_tokens": 3972
+    },
+    "api-282-6b387808023d5dab.json": {
+      "prompt_tokens": 2774,
+      "completion_tokens": 91,
+      "total_tokens": 2865
+    }
+  },
+  "total_observed_model_tokens": 17136,
+  "format_or_review_failures": [
+    {
+      "request": "api-279-099cd9f31dfa1a2d",
+      "classification": "two contradictory JSON objects, all four response rows invalid"
+    },
+    {
+      "request": "api-281-0cdb1c4b0bc1d725",
+      "classification": "cross-record contamination; #005 cargo passage facts copied into #009 lease-contract verdict; both rows invalidated pending singleton handling"
+    }
+  ],
+  "gemini_false_negative_confirmed": false,
+  "sonnet_cross_record_defect_confirmed": true,
+  "next_action": "Wait for root to reopen shared API lock after coverage control pilot #285. Continue remaining packets with exactly one candidate per request and enforce exact quote validation for every non-none support.",
+  "train_admitted": false,
+  "independent_sample_complete": false,
+  "inputs": {
+    "reports\\question-pool-historical-negative-independent-review-sonnet-v1\\sampling-frame.json": "c5dd7929336f40f5bdcbcae5ff2eebb13bf5f9016ffcb6948a21393d2a0611c3",
+    "reports\\question-pool-historical-negative-independent-review-sonnet-v1\\packets.json": "ad7fa6e1469a1baf4bdc41611a4a3f4d38520c1bd6560f91ed8b42c71bda327c",
+    "reports\\question-pool-historical-negative-independent-review-sonnet-v1\\root-decisions.json": "7797b59a58021a23a067bc4a67df02838deb3f57908ab2948f0415b2dfe73e04"
+  }
+}

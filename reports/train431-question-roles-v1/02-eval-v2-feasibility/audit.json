@@ -1,0 +1,40 @@
+{
+  "authoring_authorized": false,
+  "baseline_training_lineage_fully_certified": false,
+  "components": 947,
+  "current_baseline_training_lineage_fully_certified": false,
+  "duplicate_family_assignments": [],
+  "exposed_old_evaluation_families": 90,
+  "gate": "HOLD_SEMANTIC_CLOSURE_AND_TEST_COMPONENT_IDENTITY",
+  "known_prior_eval_families_protected": 413,
+  "limitations": [
+    "This is only a structural proposal; it does not certify semantic uniqueness or legal facts.",
+    "The locked test was not read. Its source/component identities were not added to the protected registry.",
+    "The previous all33 proposal's 4 validation and 7 test exact-family overlaps with TRAIN431 are rerouted to TRAIN by this derivative.",
+    "No questions, candidate pools, labels, or evaluation metrics were created."
+  ],
+  "new_eval_split_frozen": false,
+  "passed": false,
+  "prior_training_family_eval_leaks": [],
+  "schema": "train431-eval-v2-structural-feasibility-v1",
+  "seed": 20261105,
+  "semantic_duplicate_closure_reviewed": false,
+  "split_candidate_units": {
+    "excluded": 0,
+    "quarantine": 5440,
+    "test": 244,
+    "train": 1951,
+    "validation": 192
+  },
+  "split_components": {
+    "excluded": 83,
+    "quarantine": 558,
+    "test": 28,
+    "train": 247,
+    "validation": 31
+  },
+  "split_frozen_for_authoring": false,
+  "structural_checks_passed": true,
+  "train431_family_overlap_after_reallocation": 0,
+  "unopened_locked_test": true
+}

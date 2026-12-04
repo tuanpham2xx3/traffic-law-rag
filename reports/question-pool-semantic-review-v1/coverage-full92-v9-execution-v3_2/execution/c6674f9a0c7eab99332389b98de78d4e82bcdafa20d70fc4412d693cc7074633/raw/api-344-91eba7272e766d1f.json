@@ -1,0 +1,138 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5629,
+    "completion_tokens": 1240,
+    "total_tokens": 6869,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2461
+    }
+  },
+  "response": {
+    "id": "job_eae1b2ed75305cd1",
+    "source_hash": "ea6fb55481e1b7bc85d601223f8e5fd993a1e2decd80478afe72d91af4fbe937",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định về mức tiền đặt trước, tài khoản tiếp nhận, thời hạn gửi và xử lý tiền đặt trước khi trúng đấu giá biển số xe."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định về bước giá đấu giá biển số xe ô tô và biển số xe mô tô, xe gắn máy."
+      }
+    ],
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Tiền đặt trước khi tham gia đấu giá bằng giá khởi điểm của một biển số xe đưa ra đấu giá.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "tiền đặt trước",
+        "vehicle": "biển số xe",
+        "action": "bằng giá khởi điểm của một biển số xe đưa ra đấu giá",
+        "conditions": [],
+        "thresholds": [
+          "bằng giá khởi điểm của một biển số xe đưa ra đấu giá"
+        ],
+        "exceptions": [],
+        "topic": "Tiền đặt trước đấu giá biển số xe"
+      },
+      {
+        "id": "p2",
+        "fact": "Tiền đặt trước được gửi vào một tài khoản thanh toán riêng của tổ chức hành nghề đấu giá tài sản mở tại ngân hàng kể từ ngày niêm yết việc đấu giá tài sản đến trước ngày mở cuộc đấu giá 02 ngày.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "tiền đặt trước",
+        "vehicle": "biển số xe",
+        "action": "gửi vào một tài khoản thanh toán riêng của tổ chức hành nghề đấu giá tài sản mở tại ngân hàng",
+        "conditions": [
+          "kể từ ngày niêm yết việc đấu giá tài sản đến trước ngày mở cuộc đấu giá 02 ngày"
+        ],
+        "thresholds": [
+          "trước ngày mở cuộc đấu giá 02 ngày"
+        ],
+        "exceptions": [],
+        "topic": "Gửi tiền đặt trước đấu giá biển số xe"
+      },
+      {
+        "id": "p3",
+        "fact": "Trường hợp trúng đấu giá, tiền đặt trước được chuyển vào tài khoản chuyên thu của Bộ Công an để nộp vào ngân sách nhà nước theo quy định.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "tiền đặt trước",
+        "vehicle": "biển số xe",
+        "action": "chuyển vào tài khoản chuyên thu của Bộ Công an để nộp vào ngân sách nhà nước theo quy định",
+        "conditions": [
+          "trường hợp trúng đấu giá"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Xử lý tiền đặt trước khi trúng đấu giá biển số xe"
+      },
+      {
+        "id": "p4",
+        "fact": "Bước giá đối với đấu giá biển số xe ô tô là 5 (năm) triệu đồng.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "bước giá",
+        "vehicle": "xe ô tô",
+        "action": "áp dụng mức 5 (năm) triệu đồng",
+        "conditions": [
+          "đối với đấu giá biển số xe ô tô"
+        ],
+        "thresholds": [
+          "5 (năm) triệu đồng"
+        ],
+        "exceptions": [],
+        "topic": "Bước giá đấu giá biển số xe ô tô"
+      },
+      {
+        "id": "p5",
+        "fact": "Bước giá đối với đấu giá biển số xe mô tô, xe gắn máy là 500 (năm trăm) nghìn đồng.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "bước giá",
+        "vehicle": "xe mô tô, xe gắn máy",
+        "action": "áp dụng mức 500 (năm trăm) nghìn đồng",
+        "conditions": [
+          "đối với đấu giá biển số xe mô tô, xe gắn máy"
+        ],
+        "thresholds": [
+          "500 (năm trăm) nghìn đồng"
+        ],
+        "exceptions": [],
+        "topic": "Bước giá đấu giá biển số xe mô tô, xe gắn máy"
+      }
+    ],
+    "unresolved_scope": null,
+    "completeness_notes": null
+  },
+  "seconds": 28.58,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

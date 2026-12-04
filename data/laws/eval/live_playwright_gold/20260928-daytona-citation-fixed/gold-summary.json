@@ -1,0 +1,20 @@
+{
+  "decision": "FAIL",
+  "caseCount": 15,
+  "terminalCount": 13,
+  "requiredFactRecall": 0.611111111111111,
+  "citationRecall": 0.5277777777777778,
+  "citationPrecision": 0.3638888888888889,
+  "refusalCorrect": 1,
+  "refusalTotal": 3,
+  "successfulAnswerOrRefusalRate": 0.7333333333333333,
+  "latencyP50Ms": 2661.0,
+  "latencyP95Ms": 11492.0,
+  "hardFailureCount": 6,
+  "softMisses": [
+    "aggregate_fact_recall",
+    "aggregate_citation_recall",
+    "aggregate_citation_precision",
+    "successful_answer_or_refusal_rate"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "model": "ag/claude-sonnet-4-6",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2834,
+    "completion_tokens": 493,
+    "total_tokens": 3327
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0005::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The required fact states that 'người quản lý, sử dụng đường cao tốc' has the responsibility to provide information to the traffic management center, traffic police, and media outlets. However, the candidate passage describes the opposite direction of information flow: it is the 'tổ chức được giao bảo trì đường cao tốc' (organization assigned to maintain the expressway) that provides information TO 'trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, Cảnh sát giao thông, người quản lý, sử dụng đường cao tốc' — meaning 'người quản lý, sử dụng đường cao tốc' is a recipient, not a provider. The candidate does not support the required fact that 'người quản lý, sử dụng đường cao tốc' must provide information to those three entities, and there is no mention of 'các phương tiện truyền thông' (media outlets) anywhere in the passage.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage shows 'tổ chức được giao bảo trì đường cao tốc' providing information to 'trung tâm quản lý, điều hành giao thông tuyến đường cao tốc, Cảnh sát giao thông, người quản lý, sử dụng đường cao tốc'. This contradicts the required fact: in the candidate, 'người quản lý, sử dụng đường cao tốc' is a recipient of information, not a provider. Additionally, 'các phương tiện truyền thông' is not mentioned at all in the candidate passage."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 8.11,
+  "timeout_seconds": 90
+}

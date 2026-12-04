@@ -1,0 +1,49 @@
+{
+  "schema": "all33-slot-source-review-manifest-v1",
+  "passed": true,
+  "files": [
+    {
+      "path": "source-review-packet.jsonl",
+      "sha256": "b5e4ea4e5c5bdb66cbcba4bf35cd29afe9b16ffb560baf259058ebf6dcebb02c",
+      "size_bytes": 325929
+    },
+    {
+      "path": "screening.jsonl",
+      "sha256": "11fd66b0c5e136dcccc75b2f93d127a8393ca08feb69a6d224b8b68fdbd4b84c",
+      "size_bytes": 606723
+    },
+    {
+      "path": "summary.json",
+      "sha256": "2839edcdee1c1ff946b3b558ec0597023e37c5eeb0a232080eb1032d6e454484",
+      "size_bytes": 1919
+    }
+  ],
+  "inputs": [
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-coverage-v2-r4\\02-answer-units\\answer-units.jsonl",
+      "sha256": "0e7178937f1b89f1fca20a621d5ba14baf110ba02f25895e50b191d57858a3d3"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-coverage-v2-r4\\05-allocation\\question-slots.jsonl",
+      "sha256": "632649d1d133603d149acff4ed7c1826465477446bcf94ba864c3e90fa58da70"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-coverage-v2-r4\\03-components\\unit-membership.jsonl",
+      "sha256": "48e8efbd0c277f5c00f53bace00e411ddc2d5d44e25a065219c05ad87f42153d"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-coverage-v2-r4\\04-split\\component-split.jsonl",
+      "sha256": "839fe7fad7567a89a47e36fec4f458317e6a517c442a34870b48f9f9d624cdd7"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\train332-freeze-v1\\train.jsonl",
+      "sha256": "8010278abc16cb2da7515e53b984f28898310e45f6ba764c23eb064fc9defe5b"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\tools\\data\\all33_slot_review.py",
+      "sha256": "85a502e6e39cbd8e4fe670752b575bac4489f694e9db4b3683453d390b797f46"
+    }
+  ],
+  "train_admitted": false,
+  "current_law_certified": false
+}

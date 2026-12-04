@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-olfkav2KBKWl0-kPiIjXwQ4",
+  "object": "chat.completion",
+  "created": 1793349557,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_1214ba3690071a0a\",\n  \"source_hash\": \"d4faa5e48bdf5841ba33f1af620e28d2fde9f0441be7fbb5ebddd5e4ce47a116\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Nghị định này quy định về lập dự toán, quản lý, sử dụng, quyết toán kinh phí; nội dung chi, mức chi cho hoạt động bảo đảm trật tự, an toàn giao thông đối với kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"normative\",\n      \"subject\": \"Nghị định này\",\n      \"vehicle\": null,\n      \"action\": \"quy định về lập dự toán, quản lý, sử dụng, quyết toán kinh phí; nội dung chi, mức chi cho hoạt động bảo đảm trật tự, an toàn giao thông\",\n      \"conditions\": [\n        \"đối với kinh phí thu từ xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ và đấu giá biển số xe sau khi nộp vào ngân sách nhà nước\"\n      ],\n      \"thresholds\": [],\n      \"exceptions\": [],\n      \"topic\": \"Phạm vi điều chỉnh\"\n    }\n  ],\n  \"unresolved_scope\": null,\n  \"completeness_notes\": \"Trích xuất đầy đủ phạm vi điều chỉnh tại Điều 1 từ nguồn b1.\",\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"extracted\",\n      \"reason\": \"Điều khoản quy định phạm vi điều chỉnh của Nghị định về lập dự toán, quản lý, sử dụng, quyết toán kinh phí và nội dung chi, mức chi bảo đảm trật tự an toàn giao thông đường bộ.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4850,
+    "completion_tokens": 502,
+    "total_tokens": 5352,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1843
+    }
+  }
+}

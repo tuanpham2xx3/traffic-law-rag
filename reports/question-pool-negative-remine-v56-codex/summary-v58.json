@@ -1,0 +1,24 @@
+{
+  "status": "PASS_DERIVED_NEGATIVE_LEDGER_PENDING_CONTROLLER_AND_SPLIT_GATES",
+  "question_rows": 138,
+  "historical_current_source_admitted_negative_units": 183,
+  "codex_reviewed_replacement_decisions": 96,
+  "proposed_source_admitted_negative_units_after_merge": 279,
+  "questions_below_two_negative_floor_after_proposed_merge": 0,
+  "proposed_negative_count_distribution": {
+    "2": 135,
+    "3": 3
+  },
+  "content_overlap_flags_over_0_75": [],
+  "controller_admission": false,
+  "train_admitted": false,
+  "controller_snapshot": {
+    "gate": "CONTINUE_LABEL_TOKEN_SPLIT",
+    "questions": 661,
+    "verified_final_dispositions": 483,
+    "pending_dispositions": 178,
+    "retained_current_train": 132,
+    "train_ready": false
+  },
+  "warning": "The derived ledger preserves historical labels as historical and adds current Codex negative reviews. It is not a controller admission receipt or TRAIN dataset; split quarantine and remaining label/token gates are still open."
+}

@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0116",
+        "answerable": false,
+        "complete": false,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": false,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The visible text does not establish that 'Sở Giao thông vận tải' is the actor performing this inspection, as the subject is omitted from the visible passage (only clause 3 is present without the introductory authority). Therefore, subject_scope_supported is false.",
+        "subject_scope_supported": false,
+        "subject_evidence": [],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      },
+      {
+        "id": "s500_0123",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query is fully answered by the positive_visible text, specifying the exact type of vehicle for green inspection certificates and stamps.",
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Phôi giấy chứng nhận kiểm định, tem kiểm định màu xanh lá cây",
+            "quote": "Phôi giấy chứng nhận kiểm định, tem kiểm định màu xanh lá cây dùng cho xe cơ giới sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường theo mẫu số 01 Phụ lục IV kèm theo Nghị định này"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "negatives": []
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 3532,
+    "completion_tokens": 453,
+    "total_tokens": 3985
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 1.88
+}

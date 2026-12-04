@@ -1,0 +1,167 @@
+{
+  "provider": "9router-antigravity",
+  "model": "ag/gemini-3.8-flash-high",
+  "results": [
+    {
+      "id": "temporal_author_02",
+      "prompt_sha256": "e857b6de742ea253fc7ab266687d90af0767200fed4a114cf8d88de800ecdc9a",
+      "ok": true,
+      "wire_sha256": "72fe646bb09ea6fc8b36f3bac9712fc3efd7c60545b2347b2669d830473732a0",
+      "raw_content": "{\n  \"cases\": [\n    {\n      \"id\": \"temporal_006\",\n      \"question\": \"Theo Thông tư 11/2024/TT-BGTVT, Thông tư này có hiệu lực thi hành từ ngày nào và tính đến ngày 16/06/2024 đã phát sinh hiệu lực thi hành chưa?\",\n      \"expected_answer\": \"Căn cứ Khoản 1 Điều 5 Thông tư 11/2024/TT-BGTVT, Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024. Do đó, tính đến ngày 16/06/2024, Thông tư đã phát sinh hiệu lực thi hành.\",\n      \"expected_status\": \"starts_by_date\",\n      \"required_facts\": [\n        {\n          \"text\": \"Thông tư 11/2024/TT-BGTVT có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.\",\n          \"source_quote\": \"1. Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_007\",\n      \"question\": \"Căn cứ Thông tư 238/2016/TT-BTC, Thông tư này có hiệu lực thi hành từ thời điểm nào và tính đến ngày 31/12/2016 đã có hiệu lực thi hành chưa?\",\n      \"expected_answer\": \"Theo Khoản 1 Điều 4 Thông tư 238/2016/TT-BTC, Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC, Thông tư số 132/2014/TT-BTC. Do đó, tính đến ngày 31/12/2016, Thông tư 238/2016/TT-BTC chưa có hiệu lực thi hành.\",\n      \"expected_status\": \"not_yet_started\",\n      \"required_facts\": [\n        {\n          \"text\": \"Thông tư 238/2016/TT-BTC có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 cùng Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính.\",\n          \"source_quote\": \"1. Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định an toàn kỹ thuật và chất lượng linh kiện, xe cơ giới và các loại thiết bị, xe máy chuyên dùng và Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định chất lượng an toàn kỹ thuật đối với xe đạp điện; phí kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe mô tô ba bánh và các loại xe tương tự đang lưu hành.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_008\",\n      \"question\": \"Theo Thông tư 238/2016/TT-BTC, Thông tư này bắt đầu có hiệu lực thi hành từ ngày nào và tính đến mốc ngày 01/01/2017 đã phát sinh hiệu lực thi hành chưa?\",\n      \"expected_answer\": \"Căn cứ Khoản 1 Điều 4 Thông tư 238/2016/TT-BTC, Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 (và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013, Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính). Vì vậy, tính đến ngày 01/01/2017, Thông tư đã phát sinh hiệu lực thi hành.\",\n      \"expected_status\": \"starts_by_date\",\n      \"required_facts\": [\n        {\n          \"text\": \"Thông tư 238/2016/TT-BTC có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 cùng Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính.\",\n          \"source_quote\": \"1. Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định an toàn kỹ thuật và chất lượng linh kiện, xe cơ giới và các loại thiết bị, xe máy chuyên dùng và Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định chất lượng an toàn kỹ thuật đối với xe đạp điện; phí kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe mô tô ba bánh và các loại xe tương tự đang lưu hành.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_009\",\n      \"question\": \"Theo quy định tại Thông tư 238/2016/TT-BTC, thời điểm có hiệu lực của văn bản là khi nào và tính đến ngày 02/01/2017 Thông tư đã có hiệu lực thi hành chưa?\",\n      \"expected_answer\": \"Căn cứ Khoản 1 Điều 4 Thông tư 238/2016/TT-BTC, Thông tư có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 cùng Thông tư số 132/2014/TT-BTC ngày 20/9/2014. Do đó, tính đến ngày 02/01/2017, Thông tư đã có hiệu lực thi hành.\",\n      \"expected_status\": \"starts_by_date\",\n      \"required_facts\": [\n        {\n          \"text\": \"Thông tư 238/2016/TT-BTC có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 cùng Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính.\",\n          \"source_quote\": \"1. Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định an toàn kỹ thuật và chất lượng linh kiện, xe cơ giới và các loại thiết bị, xe máy chuyên dùng và Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định chất lượng an toàn kỹ thuật đối với xe đạp điện; phí kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe mô tô ba bánh và các loại xe tương tự đang lưu hành.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_010\",\n      \"question\": \"Theo Thông tư 55/2022/TT-BTC, Thông tư này có hiệu lực thi hành kể từ ngày nào và tính đến ngày 07/10/2022 đã có hiệu lực thi hành chưa?\",\n      \"expected_answer\": \"Theo Khoản 1 Điều 3 Thông tư 55/2022/TT-BTC, Thông tư này có hiệu lực thi hành kể từ ngày 08 tháng 10 năm 2022. Vì vậy, tính đến ngày 07/10/2022, Thông tư chưa có hiệu lực thi hành.\",\n      \"expected_status\": \"not_yet_started\",\n      \"required_facts\": [\n        {\n          \"text\": \"Thông tư 55/2022/TT-BTC có hiệu lực thi hành kể từ ngày 08 tháng 10 năm 2022.\",\n          \"source_quote\": \"1. Thông tư này có hiệu lực thi hành kể từ ngày 08 tháng 10 năm 2022.\"\n        }\n      ]\n    }\n  ]\n}",
+      "usage": {
+        "prompt_tokens": 10208,
+        "completion_tokens": 2242,
+        "total_tokens": 12450,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3027
+        }
+      },
+      "response": {
+        "cases": [
+          {
+            "id": "temporal_006",
+            "question": "Theo Thông tư 11/2024/TT-BGTVT, Thông tư này có hiệu lực thi hành từ ngày nào và tính đến ngày 16/06/2024 đã phát sinh hiệu lực thi hành chưa?",
+            "expected_answer": "Căn cứ Khoản 1 Điều 5 Thông tư 11/2024/TT-BGTVT, Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024. Do đó, tính đến ngày 16/06/2024, Thông tư đã phát sinh hiệu lực thi hành.",
+            "expected_status": "starts_by_date",
+            "required_facts": [
+              {
+                "text": "Thông tư 11/2024/TT-BGTVT có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.",
+                "source_quote": "1. Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024."
+              }
+            ]
+          },
+          {
+            "id": "temporal_007",
+            "question": "Căn cứ Thông tư 238/2016/TT-BTC, Thông tư này có hiệu lực thi hành từ thời điểm nào và tính đến ngày 31/12/2016 đã có hiệu lực thi hành chưa?",
+            "expected_answer": "Theo Khoản 1 Điều 4 Thông tư 238/2016/TT-BTC, Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC, Thông tư số 132/2014/TT-BTC. Do đó, tính đến ngày 31/12/2016, Thông tư 238/2016/TT-BTC chưa có hiệu lực thi hành.",
+            "expected_status": "not_yet_started",
+            "required_facts": [
+              {
+                "text": "Thông tư 238/2016/TT-BTC có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 cùng Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính.",
+                "source_quote": "1. Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định an toàn kỹ thuật và chất lượng linh kiện, xe cơ giới và các loại thiết bị, xe máy chuyên dùng và Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định chất lượng an toàn kỹ thuật đối với xe đạp điện; phí kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe mô tô ba bánh và các loại xe tương tự đang lưu hành."
+              }
+            ]
+          },
+          {
+            "id": "temporal_008",
+            "question": "Theo Thông tư 238/2016/TT-BTC, Thông tư này bắt đầu có hiệu lực thi hành từ ngày nào và tính đến mốc ngày 01/01/2017 đã phát sinh hiệu lực thi hành chưa?",
+            "expected_answer": "Căn cứ Khoản 1 Điều 4 Thông tư 238/2016/TT-BTC, Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 (và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013, Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính). Vì vậy, tính đến ngày 01/01/2017, Thông tư đã phát sinh hiệu lực thi hành.",
+            "expected_status": "starts_by_date",
+            "required_facts": [
+              {
+                "text": "Thông tư 238/2016/TT-BTC có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 cùng Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính.",
+                "source_quote": "1. Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định an toàn kỹ thuật và chất lượng linh kiện, xe cơ giới và các loại thiết bị, xe máy chuyên dùng và Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định chất lượng an toàn kỹ thuật đối với xe đạp điện; phí kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe mô tô ba bánh và các loại xe tương tự đang lưu hành."
+              }
+            ]
+          },
+          {
+            "id": "temporal_009",
+            "question": "Theo quy định tại Thông tư 238/2016/TT-BTC, thời điểm có hiệu lực của văn bản là khi nào và tính đến ngày 02/01/2017 Thông tư đã có hiệu lực thi hành chưa?",
+            "expected_answer": "Căn cứ Khoản 1 Điều 4 Thông tư 238/2016/TT-BTC, Thông tư có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 cùng Thông tư số 132/2014/TT-BTC ngày 20/9/2014. Do đó, tính đến ngày 02/01/2017, Thông tư đã có hiệu lực thi hành.",
+            "expected_status": "starts_by_date",
+            "required_facts": [
+              {
+                "text": "Thông tư 238/2016/TT-BTC có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 cùng Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính.",
+                "source_quote": "1. Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định an toàn kỹ thuật và chất lượng linh kiện, xe cơ giới và các loại thiết bị, xe máy chuyên dùng và Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định chất lượng an toàn kỹ thuật đối với xe đạp điện; phí kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe mô tô ba bánh và các loại xe tương tự đang lưu hành."
+              }
+            ]
+          },
+          {
+            "id": "temporal_010",
+            "question": "Theo Thông tư 55/2022/TT-BTC, Thông tư này có hiệu lực thi hành kể từ ngày nào và tính đến ngày 07/10/2022 đã có hiệu lực thi hành chưa?",
+            "expected_answer": "Theo Khoản 1 Điều 3 Thông tư 55/2022/TT-BTC, Thông tư này có hiệu lực thi hành kể từ ngày 08 tháng 10 năm 2022. Vì vậy, tính đến ngày 07/10/2022, Thông tư chưa có hiệu lực thi hành.",
+            "expected_status": "not_yet_started",
+            "required_facts": [
+              {
+                "text": "Thông tư 55/2022/TT-BTC có hiệu lực thi hành kể từ ngày 08 tháng 10 năm 2022.",
+                "source_quote": "1. Thông tư này có hiệu lực thi hành kể từ ngày 08 tháng 10 năm 2022."
+              }
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 80343
+    },
+    {
+      "id": "temporal_author_05",
+      "prompt_sha256": "0de547a9272d741dc0fa3046a7c3be6b99537ce308d142b2cfa77119713138cd",
+      "ok": true,
+      "wire_sha256": "beaab667fca886c13f08a32e55b4b527e46e898ade28951db500c7b73d0b2726",
+      "raw_content": "{\n  \"cases\": [\n    {\n      \"id\": \"temporal_021\",\n      \"question\": \"Theo điểm a khoản 2 Điều 38 Thông tư số 79/2024/TT-BCA, văn bản nào bị bãi bỏ và có ngoại lệ nào được quy định kèm theo không?\",\n      \"expected_answer\": \"Theo điểm a khoản 2 Điều 38 Thông tư số 79/2024/TT-BCA, văn bản bị bãi bỏ là Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới, trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư 79/2024/TT-BCA.\",\n      \"expected_status\": \"source_relation_stated\",\n      \"required_facts\": [\n        {\n          \"text\": \"Điểm a khoản 2 Điều 38 Thông tư số 79/2024/TT-BCA bãi bỏ Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới, trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư này.\",\n          \"source_quote\": \"2. Bãi bỏ các văn bản sau:\\n\\na) Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng\\nBộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới, trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư này;\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_022\",\n      \"question\": \"Căn cứ điểm b khoản 2 Điều 1 Thông tư số 51/2025/TT-BCA, khoản 4 Điều 4 được sửa đổi, bổ sung với nội dung cụ thể như thế nào?\",\n      \"expected_answer\": \"Theo điểm b khoản 2 Điều 1 Thông tư số 51/2025/TT-BCA, khoản 4 Điều 4 được sửa đổi, bổ sung như sau: “4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”\",\n      \"expected_status\": \"source_relation_stated\",\n      \"required_facts\": [\n        {\n          \"text\": \"Điểm b khoản 2 Điều 1 Thông tư số 51/2025/TT-BCA sửa đổi, bổ sung khoản 4 Điều 4 như sau: “4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”;\",\n          \"source_quote\": \"2. Sửa đổi, bổ sung một số khoản của Điều 4 như sau:\\n\\nb) Sửa đổi, bổ sung khoản 4 Điều 4 như sau:\\n“4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”;\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_023\",\n      \"question\": \"Chỉ dựa vào khoản 1 Điều 28 Nghị định số 166/2024/NĐ-CP, có đủ căn cứ để kết luận quy định này vẫn đang áp dụng tại ngày 12/10/2026 hay không, và thời điểm bắt đầu có hiệu lực thi hành được nguồn nêu ra là khi nào?\",\n      \"expected_answer\": \"Theo khoản 1 Điều 28 Nghị định số 166/2024/NĐ-CP, Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026. Tuy nhiên, chỉ dựa vào một nguồn đơn lẻ này thì chưa đủ chứng minh quy định vẫn đang áp dụng tại thời điểm ngày 12/10/2026 vì chưa có đầy đủ thông tin về các văn bản sửa đổi, bổ sung hoặc bãi bỏ phát sinh sau đó.\",\n      \"expected_status\": \"unknown_applicability\",\n      \"required_facts\": [\n        {\n          \"text\": \"Khoản 1 Điều 28 Nghị định số 166/2024/NĐ-CP xác định Nghị định có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025 (trừ điểm đ khoản 1 Điều 16 có hiệu lực từ ngày 01 tháng 01 năm 2026), nhưng một nguồn đơn lẻ không đủ căn cứ để khẳng định hiệu lực áp dụng tại ngày 12/10/2026.\",\n          \"source_quote\": \"1. Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_024\",\n      \"question\": \"Căn cứ vào khoản 1 Điều 5 Thông tư số 11/2024/TT-BGTVT, tài liệu này có đủ để khẳng định quy định vẫn đang áp dụng tại thời điểm ngày 12/10/2026 hay không, và ngày bắt đầu có hiệu lực thi hành là ngày nào?\",\n      \"expected_answer\": \"Theo khoản 1 Điều 5 Thông tư số 11/2024/TT-BGTVT, Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024. Dù vậy, chỉ căn cứ vào nguồn đơn lẻ này thì chưa đủ bằng chứng để khẳng định thông tư vẫn đang áp dụng tại ngày 12/10/2026 do không có dữ liệu về chuỗi văn bản sửa đổi, bổ sung hoặc bãi bỏ tiếp theo.\",\n      \"expected_status\": \"unknown_applicability\",\n      \"required_facts\": [\n        {\n          \"text\": \"Khoản 1 Điều 5 Thông tư số 11/2024/TT-BGTVT quy định Thông tư có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024, nhưng không đủ cơ sở để khẳng định quy định còn áp dụng tại ngày 12/10/2026.\",\n          \"source_quote\": \"1. Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"temporal_025\",\n      \"question\": \"Khoản 1 Điều 4 Thông tư số 238/2016/TT-BTC có đủ để chứng minh thông tư này vẫn còn áp dụng tại ngày 12/10/2026 không, và nguồn nêu ngày bắt đầu có hiệu lực cùng các văn bản bị thay thế là gì?\",\n      \"expected_answer\": \"Khoản 1 Điều 4 Thông tư số 238/2016/TT-BTC quy định Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 và Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính. Tuy nhiên, chỉ dựa vào một nguồn đơn lẻ này thì chưa đủ bằng chứng chứng minh thông tư vẫn đang áp dụng tại thời điểm ngày 12/10/2026 khi chưa có thông tin về toàn bộ chuỗi sửa đổi, bổ sung hay bãi bỏ sau đó.\",\n      \"expected_status\": \"unknown_applicability\",\n      \"required_facts\": [\n        {\n          \"text\": \"Khoản 1 Điều 4 Thông tư số 238/2016/TT-BTC quy định Thông tư có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC cùng Thông tư số 132/2014/TT-BTC, nhưng riêng nguồn này chưa đủ chứng minh tình trạng áp dụng tại ngày 12/10/2026.\",\n          \"source_quote\": \"1. Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định an toàn kỹ thuật và chất lượng linh kiện, xe cơ giới và các loại thiết bị, xe máy chuyên dùng và Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định chất lượng an toàn kỹ thuật đối với xe đạp điện; phí kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe mô tô ba bánh và các loại xe tương tự đang lưu hành.\"\n        }\n      ]\n    }\n  ]\n}",
+      "usage": {
+        "prompt_tokens": 12622,
+        "completion_tokens": 2321,
+        "total_tokens": 14943,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4559
+        }
+      },
+      "response": {
+        "cases": [
+          {
+            "id": "temporal_021",
+            "question": "Theo điểm a khoản 2 Điều 38 Thông tư số 79/2024/TT-BCA, văn bản nào bị bãi bỏ và có ngoại lệ nào được quy định kèm theo không?",
+            "expected_answer": "Theo điểm a khoản 2 Điều 38 Thông tư số 79/2024/TT-BCA, văn bản bị bãi bỏ là Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới, trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư 79/2024/TT-BCA.",
+            "expected_status": "source_relation_stated",
+            "required_facts": [
+              {
+                "text": "Điểm a khoản 2 Điều 38 Thông tư số 79/2024/TT-BCA bãi bỏ Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng Bộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới, trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư này.",
+                "source_quote": "2. Bãi bỏ các văn bản sau:\n\na) Thông tư số 24/2023/TT-BCA ngày 01 tháng 7 năm 2023 của Bộ trưởng\nBộ Công an quy định về cấp, thu hồi đăng ký, biển số xe cơ giới, trừ trường hợp quy định tại khoản 7 Điều 39 Thông tư này;"
+              }
+            ]
+          },
+          {
+            "id": "temporal_022",
+            "question": "Căn cứ điểm b khoản 2 Điều 1 Thông tư số 51/2025/TT-BCA, khoản 4 Điều 4 được sửa đổi, bổ sung với nội dung cụ thể như thế nào?",
+            "expected_answer": "Theo điểm b khoản 2 Điều 1 Thông tư số 51/2025/TT-BCA, khoản 4 Điều 4 được sửa đổi, bổ sung như sau: “4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”",
+            "expected_status": "source_relation_stated",
+            "required_facts": [
+              {
+                "text": "Điểm b khoản 2 Điều 1 Thông tư số 51/2025/TT-BCA sửa đổi, bổ sung khoản 4 Điều 4 như sau: “4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”;",
+                "source_quote": "2. Sửa đổi, bổ sung một số khoản của Điều 4 như sau:\n\nb) Sửa đổi, bổ sung khoản 4 Điều 4 như sau:\n“4. Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).”;"
+              }
+            ]
+          },
+          {
+            "id": "temporal_023",
+            "question": "Chỉ dựa vào khoản 1 Điều 28 Nghị định số 166/2024/NĐ-CP, có đủ căn cứ để kết luận quy định này vẫn đang áp dụng tại ngày 12/10/2026 hay không, và thời điểm bắt đầu có hiệu lực thi hành được nguồn nêu ra là khi nào?",
+            "expected_answer": "Theo khoản 1 Điều 28 Nghị định số 166/2024/NĐ-CP, Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026. Tuy nhiên, chỉ dựa vào một nguồn đơn lẻ này thì chưa đủ chứng minh quy định vẫn đang áp dụng tại thời điểm ngày 12/10/2026 vì chưa có đầy đủ thông tin về các văn bản sửa đổi, bổ sung hoặc bãi bỏ phát sinh sau đó.",
+            "expected_status": "unknown_applicability",
+            "required_facts": [
+              {
+                "text": "Khoản 1 Điều 28 Nghị định số 166/2024/NĐ-CP xác định Nghị định có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025 (trừ điểm đ khoản 1 Điều 16 có hiệu lực từ ngày 01 tháng 01 năm 2026), nhưng một nguồn đơn lẻ không đủ căn cứ để khẳng định hiệu lực áp dụng tại ngày 12/10/2026.",
+                "source_quote": "1. Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ điểm đ khoản 1 Điều 16 của Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2026."
+              }
+            ]
+          },
+          {
+            "id": "temporal_024",
+            "question": "Căn cứ vào khoản 1 Điều 5 Thông tư số 11/2024/TT-BGTVT, tài liệu này có đủ để khẳng định quy định vẫn đang áp dụng tại thời điểm ngày 12/10/2026 hay không, và ngày bắt đầu có hiệu lực thi hành là ngày nào?",
+            "expected_answer": "Theo khoản 1 Điều 5 Thông tư số 11/2024/TT-BGTVT, Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024. Dù vậy, chỉ căn cứ vào nguồn đơn lẻ này thì chưa đủ bằng chứng để khẳng định thông tư vẫn đang áp dụng tại ngày 12/10/2026 do không có dữ liệu về chuỗi văn bản sửa đổi, bổ sung hoặc bãi bỏ tiếp theo.",
+            "expected_status": "unknown_applicability",
+            "required_facts": [
+              {
+                "text": "Khoản 1 Điều 5 Thông tư số 11/2024/TT-BGTVT quy định Thông tư có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024, nhưng không đủ cơ sở để khẳng định quy định còn áp dụng tại ngày 12/10/2026.",
+                "source_quote": "1. Thông tư này có hiệu lực thi hành từ ngày 15 tháng 6 năm 2024."
+              }
+            ]
+          },
+          {
+            "id": "temporal_025",
+            "question": "Khoản 1 Điều 4 Thông tư số 238/2016/TT-BTC có đủ để chứng minh thông tư này vẫn còn áp dụng tại ngày 12/10/2026 không, và nguồn nêu ngày bắt đầu có hiệu lực cùng các văn bản bị thay thế là gì?",
+            "expected_answer": "Khoản 1 Điều 4 Thông tư số 238/2016/TT-BTC quy định Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 và Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính. Tuy nhiên, chỉ dựa vào một nguồn đơn lẻ này thì chưa đủ bằng chứng chứng minh thông tư vẫn đang áp dụng tại thời điểm ngày 12/10/2026 khi chưa có thông tin về toàn bộ chuỗi sửa đổi, bổ sung hay bãi bỏ sau đó.",
+            "expected_status": "unknown_applicability",
+            "required_facts": [
+              {
+                "text": "Khoản 1 Điều 4 Thông tư số 238/2016/TT-BTC quy định Thông tư có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC cùng Thông tư số 132/2014/TT-BTC, nhưng riêng nguồn này chưa đủ chứng minh tình trạng áp dụng tại ngày 12/10/2026.",
+                "source_quote": "1. Thông tư này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017 và thay thế Thông tư số 114/2013/TT-BTC ngày 20/8/2013 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định an toàn kỹ thuật và chất lượng linh kiện, xe cơ giới và các loại thiết bị, xe máy chuyên dùng và Thông tư số 132/2014/TT-BTC ngày 20/9/2014 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí kiểm định chất lượng an toàn kỹ thuật đối với xe đạp điện; phí kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe mô tô ba bánh và các loại xe tương tự đang lưu hành."
+              }
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 48516
+    }
+  ],
+  "retries": 0
+}

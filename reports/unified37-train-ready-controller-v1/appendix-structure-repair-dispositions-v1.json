@@ -1,0 +1,25 @@
+{
+  "schema": "appendix-structure-repair-dispositions-v1",
+  "as_of": "2026-11-02",
+  "prior_revision": {
+    "path": "reports/unified37-train-ready-controller-v1/appendix-structure-repair-v1/manifest.json",
+    "sha256": "e77e255e0c4ab164e0dd669f16f97f5a4272e92af5b4caa894db14141456023b"
+  },
+  "dispositions": [
+    {
+      "repair_id": "tt17-input-grid",
+      "prior_output_sha256": "d5eb24f6b8c1bc8b19adccbd1c82d27b880ec2c4a85a2a1e5058c49abffc0b7d",
+      "status": "INVALIDATED_DO_NOT_USE_AS_FULL_SCOPE_DERIVATIVE",
+      "reason": "The builder searched for a repeated header from the beginning of the appendix; it selected the occurrence on source page 43, then replaced through the response-table boundary on page 66. This removed unrelated source pages 43-64 from the derivative. The pinned original is unchanged. The narrow input-grid representation is rebuilt as a separate revision anchored after the page-65 marker.",
+      "successor": "appendix-structure-repair-v2/tt17-input-grid.md"
+    },
+    {
+      "repair_ids": ["tt17-geometry", "tt19-figures", "tt19-size-header"],
+      "status": "RETAINED_AS_BOUNDED_PROPOSALS_ONLY",
+      "reason": "Their output hashes remain as recorded in the prior manifest. They are bounded proposals and do not certify full appendix fidelity or relation payload completeness."
+    }
+  ],
+  "provider_calls": 0,
+  "source_files_changed": false,
+  "train_admitted": 0
+}

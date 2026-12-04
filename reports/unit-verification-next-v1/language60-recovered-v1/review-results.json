@@ -1,0 +1,522 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "pack1-n1",
+      "prompt_sha256": "129405b30ea7492630734f44e35734a948f67f4c825287662673e8366ab90cb1",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "1. Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến toàn trình đối với xe cơ giới hết niên hạn sử dụng, hư hỏng không sử dụng được; xe bị thải bỏ, bị mất không tìm được và chủ xe đề nghị thu hồi chứng nhận đăng ký xe, biển số xe.\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công"
+              }
+            ],
+            "reason": "Nội dung kê khai trên cổng dịch vụ công đối với trường hợp thu hồi toàn trình cho xe thải bỏ/hết niên hạn/hư hỏng/mất được quy định chính xác theo khoản 1 và điểm a khoản 1 Điều 26."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "và nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích;"
+              }
+            ],
+            "reason": "Nội dung nộp chứng nhận đăng ký xe và biển số xe qua dịch vụ bưu chính công ích được hỗ trợ trực tiếp bởi điểm a khoản 1 Điều 26."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3402.347,
+      "usage": {
+        "input_tokens": 990,
+        "output_tokens": 340,
+        "thought_tokens": 0,
+        "total_tokens": 1733,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n1",
+      "prompt_sha256": "3f788c0270bf68cf4cf74f9d0f1677dcc47806dff97b7011ddd905d220e9e40d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút."
+              }
+            ],
+            "reason": "Nội dung khẳng định người có GPLX hạng A1 làm bài kiểm tra lý thuyết trong 19 phút được trích dẫn chính xác từ quy định."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              }
+            ],
+            "reason": "Nội dung về kết cấu 25 câu hỏi trắc nghiệm, mỗi câu 1 điểm và có 1 câu điểm liệt hoàn toàn khớp với nguồn."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Điều kiện đạt yêu cầu từ 21/25 điểm trở lên và việc bị loại nếu sai câu điểm liệt được nêu chính xác theo nguồn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3327.3,
+      "usage": {
+        "input_tokens": 1023,
+        "output_tokens": 534,
+        "thought_tokens": 0,
+        "total_tokens": 2179,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n1",
+      "prompt_sha256": "db2828565fd7770c82480d1b02e8c7d9be5b1632be6de7cbc0982f768c551bb8",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618",
+                "source_quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025, trừ trường hợp quy định tại khoản 2 Điều này."
+              }
+            ],
+            "reason": "Khẳng định chính xác thời điểm có hiệu lực của Luật Trật tự, an toàn giao thông đường bộ là từ ngày 01/01/2025 (trừ trường hợp quy định tại khoản 2 Điều 88) theo đúng khoản 1 Điều 88."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1907.432,
+      "usage": {
+        "input_tokens": 661,
+        "output_tokens": 161,
+        "thought_tokens": 0,
+        "total_tokens": 1173,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n6",
+      "prompt_sha256": "aa028b1cff7bd14f97bf4da962de3154ee16a602dfa630920bf71d5b4bee6b3b",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "1. Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến toàn trình đối với xe cơ giới hết niên hạn sử dụng, hư hỏng không sử dụng được; xe bị thải bỏ, bị mất không tìm được và chủ xe đề nghị thu hồi chứng nhận đăng ký xe, biển số xe.\n\na) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công và nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích;"
+              }
+            ],
+            "reason": "Nội dung được hỗ trợ đầy đủ bởi Khoản 1 và Điểm a Khoản 1 Điều 26 Thông tư 79/2024/TT-BCA về thủ tục thu hồi chứng nhận đăng ký xe, biển số xe qua dịch vụ công trực tuyến toàn trình đối với xe cơ giới hết niên hạn sử dụng."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2907.423,
+      "usage": {
+        "input_tokens": 846,
+        "output_tokens": 262,
+        "thought_tokens": 0,
+        "total_tokens": 1498,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n6",
+      "prompt_sha256": "e846601e73ca4e409d090177a90818cf4d045e815996c3df3bd638c6b898374d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+                "source_quote": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\nd) Người dự kiểm tra có giấy phép lái xe hạng C1 làm bài kiểm tra trong thời gian 22 phút."
+              }
+            ],
+            "reason": "Khẳng định về thời gian kiểm tra lý thuyết đối với giấy phép lái xe hạng C1 là 22 phút được hỗ trợ đầy đủ bởi nguồn trích dẫn."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+                "source_quote": "Kết cấu bài kiểm tra gồm 35 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              }
+            ],
+            "reason": "Khẳng định về kết cấu bài kiểm tra gồm 35 câu hỏi trắc nghiệm, mỗi câu 1 điểm, có 1 câu điểm liệt được hỗ trợ chính xác từ nguồn."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+                "source_quote": "Kết quả đạt từ 32/35 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "reason": "Khẳng định kết quả đạt từ 32/35 điểm trở lên là đạt yêu cầu được hỗ trợ nguyên văn."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_d::0025",
+                "source_quote": "Trường hợp kết quả từ 32/35 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Khẳng định về điều kiện loại khi sai câu điểm liệt dù đạt từ 32/35 điểm trở lên được hỗ trợ nguyên văn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3408.775,
+      "usage": {
+        "input_tokens": 1117,
+        "output_tokens": 662,
+        "thought_tokens": 0,
+        "total_tokens": 2349,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n6",
+      "prompt_sha256": "96da4b1935f0bc90a0c545c13aa3942858bc281f849d43082d2c8a3de3f8e84f",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618",
+                "source_quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025, trừ trường hợp quy định tại khoản 2 Điều này."
+              }
+            ],
+            "reason": "Nội dung hiệu lực thi hành chung từ ngày 01/01/2025 và ngoại lệ khoản 2 Điều 88 được hỗ trợ đầy đủ bởi khoản 1 Điều 88."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+                "source_quote": "Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026."
+              }
+            ],
+            "reason": "Nội dung hiệu lực thi hành của khoản 3 Điều 10 từ ngày 01/01/2026 được hỗ trợ trực tiếp bởi khoản 2 Điều 88."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2545.176,
+      "usage": {
+        "input_tokens": 872,
+        "output_tokens": 273,
+        "thought_tokens": 0,
+        "total_tokens": 1495,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n11",
+      "prompt_sha256": "589a573772cf110a342b8c301242ff156117ab6570cb232608ffde3650004f64",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "Thực hiện thu hồi chứng nhận đăng ký xe, biển số xe bằng dịch vụ công trực tuyến toàn trình đối với xe cơ giới hết niên hạn sử dụng, hư hỏng không sử dụng được; xe bị thải bỏ, bị mất không tìm được và chủ xe đề nghị thu hồi chứng nhận đăng ký xe, biển số xe."
+              }
+            ],
+            "reason": "Khẳng định trường hợp thu hồi đăng ký, biển số xe bằng dịch vụ công trực tuyến toàn trình hoàn toàn chính xác theo Khoản 1 Điều 26."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_26::khoan_1::diem_a::0183",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công và nộp chứng nhận đăng ký xe, biển số xe cho cơ quan đăng ký xe thông qua dịch vụ bưu chính công ích;"
+              }
+            ],
+            "reason": "Khẳng định về việc kê khai trên cổng dịch vụ công và nộp lại giấy tờ qua bưu chính công ích hoàn toàn chính xác theo Điểm a Khoản 1 Điều 26."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3254.541,
+      "usage": {
+        "input_tokens": 1004,
+        "output_tokens": 400,
+        "thought_tokens": 0,
+        "total_tokens": 1870,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n11",
+      "prompt_sha256": "d0b0b028611c19a90aea2fb483a10018b7a90e136e8ca1753f6867bf3d7a0fa9",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút."
+              }
+            ],
+            "reason": "Khẳng định về thời gian làm bài kiểm tra lý thuyết đối với người dự kiểm tra có giấy phép lái xe hạng A1 là 19 phút hoàn toàn khớp với nguồn trích dẫn."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              }
+            ],
+            "reason": "Khẳng định về kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu 01 điểm, có 01 câu điểm liệt hoàn toàn khớp với nguồn trích dẫn."
+          },
+          {
+            "id": "p3",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu."
+              }
+            ],
+            "reason": "Khẳng định về kết quả kiểm tra đạt yêu cầu từ 21/25 điểm trở lên hoàn toàn khớp với nguồn trích dẫn."
+          },
+          {
+            "id": "p4",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Khẳng định về trường hợp trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu dù đạt từ 21/25 điểm trở lên hoàn toàn khớp với nguồn trích dẫn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3438.384,
+      "usage": {
+        "input_tokens": 1100,
+        "output_tokens": 653,
+        "thought_tokens": 0,
+        "total_tokens": 2144,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n11",
+      "prompt_sha256": "75265debe3425bbd8004ab60fe200c59b8c6490710e85b87f513818dbb721a20",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_1::0618",
+                "source_quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2025, trừ trường hợp quy định tại khoản 2 Điều này."
+              }
+            ],
+            "reason": "Khẳng định thời điểm có hiệu lực chung của Luật từ 01/01/2025 được xác thực chính xác theo khoản 1 Điều 88."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+                "source_quote": "Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026."
+              }
+            ],
+            "reason": "Thời điểm có hiệu lực riêng của khoản 3 Điều 10 từ ngày 01/01/2026 hoàn toàn khớp với khoản 2 Điều 88."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4347.607,
+      "usage": {
+        "input_tokens": 922,
+        "output_tokens": 341,
+        "thought_tokens": 0,
+        "total_tokens": 1704,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack1-n16",
+      "prompt_sha256": "1e822e352251d1336c6bba29ef0e35dc2a472d1ace8ea3d4958676b2e9c18f5d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công, cung cấp mã hồ sơ đăng ký xe trực tuyến hoặc kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe (theo mẫu ĐKX11 ban hành kèm theo\nThông tư này) tại cơ quan đăng ký xe;"
+              }
+            ],
+            "id": "p1",
+            "reason": "Quy định nêu rõ chủ xe có thể kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe (theo mẫu ĐKX11) tại cơ quan đăng ký xe.",
+            "status": "supported"
+          },
+          {
+            "bindings": [
+              {
+                "chunk_id": "TT-79-2024-BCA::dieu_17::khoan_1::diem_a::0125",
+                "source_quote": "a) Chủ xe kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe trên cổng dịch vụ công, cung cấp mã hồ sơ đăng ký xe trực tuyến hoặc kê khai giấy khai thu hồi chứng nhận đăng ký xe, biển số xe (theo mẫu ĐKX11 ban hành kèm theo\nThông tư này) tại cơ quan đăng ký xe; nộp hồ sơ thu hồi quy định tại khoản 1 Điều 16 Thông tư này và nhận giấy hẹn trả kết quả chứng nhận thu hồi chứng nhận đăng ký xe, biển số xe theo quy định;"
+              }
+            ],
+            "id": "p2",
+            "reason": "Nội dung phản ánh đầy đủ quy trình thu hồi trong thủ tục sang tên xe theo quy định tại điểm a khoản 1 Điều 17.",
+            "status": "supported"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3882.878,
+      "usage": {
+        "input_tokens": 1039,
+        "output_tokens": 465,
+        "thought_tokens": 0,
+        "total_tokens": 2220,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack2-n16",
+      "prompt_sha256": "cfe84f224078acdee483813844878f90d18dd7f689dfa96a5b614cac4f0e49a9",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Khẳng định kết quả 22/25 điểm (thuộc trường hợp từ 21/25 điểm trở lên) nhưng sai câu điểm liệt thì không đạt yêu cầu được hỗ trợ trực tiếp từ nguồn."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              }
+            ],
+            "reason": "Quy định đối với hạng A1 về mức điểm đạt (từ 21/25 điểm trở lên) và ngoại lệ không đạt khi làm sai câu hỏi điểm liệt được hỗ trợ đầy đủ và chính xác từ nguồn."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 8218.533,
+      "usage": {
+        "input_tokens": 970,
+        "output_tokens": 440,
+        "thought_tokens": 0,
+        "total_tokens": 2079,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "pack3-n16",
+      "prompt_sha256": "03c57344077d34fb3350fe073a27cd389b5efdbc949b122de96e6725f4826e72",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "id": "p1",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+                "source_quote": "Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026."
+              }
+            ],
+            "reason": "Nguồn quy định Khoản 3 Điều 10 của Luật có hiệu lực thi hành từ ngày 01/01/2026, muộn hơn ngày 01/01/2025."
+          },
+          {
+            "id": "p2",
+            "status": "supported",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_88::khoan_2::0619",
+                "source_quote": "Khoản 3 Điều 10 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026."
+              }
+            ],
+            "reason": "Trích dẫn chính xác thời điểm có hiệu lực thi hành của khoản 3 Điều 10 từ ngày 01 tháng 01 năm 2026 theo Điều 88."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3016.844,
+      "usage": {
+        "input_tokens": 900,
+        "output_tokens": 272,
+        "thought_tokens": 0,
+        "total_tokens": 1747,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

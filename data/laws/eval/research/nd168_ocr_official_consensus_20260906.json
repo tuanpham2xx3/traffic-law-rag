@@ -1,0 +1,51 @@
+{
+  "schema_version": "nd168-ocr-official-consensus-v1",
+  "document": "ND-168-2024",
+  "source_pages": 111,
+  "source_sha256": "7bb11b939d162499ab404aa41a940cce05dbf071d9cbae7a8898b00d4b4a48bd",
+  "official_text_sha256": "814b4d5232e552c9113c669be9b90221ee25ec1f795b8c6af1152c127a1d5fc5",
+  "ocr": {
+    "selected_method": "tesseract",
+    "reviewed_pages": 111,
+    "review_coverage": 1.0,
+    "gemini_model": "gemini-3.1-pro-low-via-9router",
+    "gemini_issues": 1538,
+    "pipeline_auto_accepted": 1295,
+    "pipeline_review_queue": 135,
+    "pipeline_blocked_invariant": 108,
+    "gemini_total_tokens": 1241784
+  },
+  "official_consensus": {
+    "proposals_considered": 273,
+    "proposals_accepted": 189,
+    "verified_overrides_applied": 52,
+    "unsafe_or_unconfirmed_proposals_rejected": 84
+  },
+  "qa": {
+    "page_markers": 111,
+    "markers_in_order": true,
+    "missing_markers": 0,
+    "deterministic_issues": 0,
+    "unicode_controls": 0,
+    "suspicious_pattern_hits": 0,
+    "article_headings": 55,
+    "missing_article_headings": 0,
+    "duplicate_article_headings": 0,
+    "chunks": 1098,
+    "chunks_with_page_provenance": 1098
+  },
+  "tests": {
+    "ocr_scoped": "40 passed",
+    "full_suite": "1460 passed, 2 failed",
+    "full_suite_failures": [
+      "tests/production/test_be12a_product_analytics.py::test_worker_records_usage_projection_and_message_feedback",
+      "tests/production/test_session_revocation.py::test_delete_is_idempotent_clears_cookie_and_cancels_queued_work"
+    ],
+    "failure_assessment": "Hai lỗi production worker/session tái hiện khi chạy riêng và không đi qua mã OCR thay đổi."
+  },
+  "decision": {
+    "ocr_candidate_ready_for_rag_test": true,
+    "production_default_changed": false,
+    "reason": "Cần chạy lại embedding và gold retrieval/RAG trước khi thay corpus production."
+  }
+}

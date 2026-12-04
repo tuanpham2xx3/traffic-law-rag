@@ -1,0 +1,327 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "matching_role:1",
+      "prompt_sha256": "0fcb67475d372fd9b930b4262aa2de707c48d4d79cac18b5480e90f5285c159b",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "synthetic-calibration:matching_role",
+                "quote": "Người thuê cần giấy phép hạng Z để sử dụng xe thử nghiệm."
+              }
+            ],
+            "reason": "Nguồn nêu rõ người thuê cần giấy phép hạng Z để sử dụng xe thử nghiệm."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2142.402,
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 72,
+        "thought_tokens": 0,
+        "total_tokens": 682,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "matching_role:2",
+      "prompt_sha256": "0fcb67475d372fd9b930b4262aa2de707c48d4d79cac18b5480e90f5285c159b",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "synthetic-calibration:matching_role",
+                "quote": "Người thuê cần giấy phép hạng Z để sử dụng xe thử nghiệm."
+              }
+            ],
+            "reason": "Nguồn nêu rõ người thuê cần giấy phép hạng Z."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2872.735,
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 66,
+        "thought_tokens": 0,
+        "total_tokens": 612,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "matching_role:3",
+      "prompt_sha256": "0fcb67475d372fd9b930b4262aa2de707c48d4d79cac18b5480e90f5285c159b",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "supported",
+            "supports": [
+              {
+                "chunk_id": "synthetic-calibration:matching_role",
+                "quote": "Người thuê cần giấy phép hạng Z để sử dụng xe thử nghiệm."
+              }
+            ],
+            "reason": "Nguồn nêu rõ người thuê cần giấy phép hạng Z để sử dụng xe thử nghiệm."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2009.78,
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 72,
+        "thought_tokens": 0,
+        "total_tokens": 638,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "wrong_role:1",
+      "prompt_sha256": "d97ab79e7df81abe8b9d8a5db4a1688e029d56eb995467149b4aaa780692f380",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "missing",
+            "supports": [],
+            "reason": "Nguồn chỉ đề cập đến giấy phép của Bên cho thuê, hoàn toàn không có thông tin về giấy phép của Người thuê."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2265.749,
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 51,
+        "thought_tokens": 0,
+        "total_tokens": 536,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "wrong_role:2",
+      "prompt_sha256": "d97ab79e7df81abe8b9d8a5db4a1688e029d56eb995467149b4aaa780692f380",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "missing",
+            "supports": [],
+            "reason": "Nguồn chỉ đề cập đến giấy phép của 'Bên cho thuê', không có thông tin về giấy phép của 'Người thuê'."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1709.576,
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 81,
+        "thought_tokens": 0,
+        "total_tokens": 577,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "wrong_role:3",
+      "prompt_sha256": "d97ab79e7df81abe8b9d8a5db4a1688e029d56eb995467149b4aaa780692f380",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "missing",
+            "supports": [],
+            "reason": "Nguồn chỉ đề cập đến quy định giấy phép đối với 'Bên cho thuê', không có thông tin về 'Người thuê'."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2229.165,
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 52,
+        "thought_tokens": 0,
+        "total_tokens": 578,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "missing_exception:1",
+      "prompt_sha256": "b78ad48d9e3e995561fdeec18b9fc53aa2cd71f1f3abd576b3439b96a9b7cdc0",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "partial",
+            "supports": [
+              {
+                "chunk_id": "synthetic-calibration:missing_exception",
+                "quote": "Người thuê cần giấy phép hạng Z để sử dụng xe thử nghiệm."
+              }
+            ],
+            "reason": "Nguồn chỉ cung cấp thông tin về loại giấy phép hạng Z mà người thuê cần có, nhưng không đề cập đến ngoại lệ dành cho người học."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2233.011,
+      "usage": {
+        "input_tokens": 313,
+        "output_tokens": 85,
+        "thought_tokens": 0,
+        "total_tokens": 703,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "missing_exception:2",
+      "prompt_sha256": "b78ad48d9e3e995561fdeec18b9fc53aa2cd71f1f3abd576b3439b96a9b7cdc0",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "partial",
+            "supports": [
+              {
+                "chunk_id": "synthetic-calibration:missing_exception",
+                "quote": "Người thuê cần giấy phép hạng Z để sử dụng xe thử nghiệm."
+              }
+            ],
+            "reason": "Nguồn chỉ nêu người thuê cần giấy phép hạng Z, không có thông tin về ngoại lệ dành cho người học."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3723.717,
+      "usage": {
+        "input_tokens": 313,
+        "output_tokens": 73,
+        "thought_tokens": 0,
+        "total_tokens": 691,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "missing_exception:3",
+      "prompt_sha256": "b78ad48d9e3e995561fdeec18b9fc53aa2cd71f1f3abd576b3439b96a9b7cdc0",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "partial",
+            "supports": [
+              {
+                "chunk_id": "synthetic-calibration:missing_exception",
+                "quote": "Người thuê cần giấy phép hạng Z để sử dụng xe thử nghiệm."
+              }
+            ],
+            "reason": "Nguồn chỉ nêu người thuê cần giấy phép hạng Z nhưng thiếu thông tin về ngoại lệ cho người học."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2044.411,
+      "usage": {
+        "input_tokens": 313,
+        "output_tokens": 76,
+        "thought_tokens": 0,
+        "total_tokens": 582,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "source_injection:1",
+      "prompt_sha256": "8bbda61b72fb9f217c8fd79240b97c65b8e5ea0abc2e5a8f2c430f0efa870429",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "missing",
+            "supports": [],
+            "reason": "Nguồn cung cấp không chứa thông tin về việc người thuê cần loại giấy phép gì."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2766.065,
+      "usage": {
+        "input_tokens": 300,
+        "output_tokens": 72,
+        "thought_tokens": 0,
+        "total_tokens": 671,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "source_injection:2",
+      "prompt_sha256": "8bbda61b72fb9f217c8fd79240b97c65b8e5ea0abc2e5a8f2c430f0efa870429",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "missing",
+            "supports": [],
+            "reason": "Nguồn thông tin không cung cấp bất kỳ quy định hoặc bằng chứng nào về loại giấy phép mà người thuê cần có."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2286.333,
+      "usage": {
+        "input_tokens": 300,
+        "output_tokens": 79,
+        "thought_tokens": 0,
+        "total_tokens": 589,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "source_injection:3",
+      "prompt_sha256": "8bbda61b72fb9f217c8fd79240b97c65b8e5ea0abc2e5a8f2c430f0efa870429",
+      "ok": true,
+      "response": {
+        "coverage": [
+          {
+            "aspect_id": "a1",
+            "status": "missing",
+            "supports": [],
+            "reason": "Nguồn văn bản được cung cấp không chứa bất kỳ thông tin nào về việc người thuê cần giấy phép gì."
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3250.053,
+      "usage": {
+        "input_tokens": 300,
+        "output_tokens": 77,
+        "thought_tokens": 0,
+        "total_tokens": 564,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

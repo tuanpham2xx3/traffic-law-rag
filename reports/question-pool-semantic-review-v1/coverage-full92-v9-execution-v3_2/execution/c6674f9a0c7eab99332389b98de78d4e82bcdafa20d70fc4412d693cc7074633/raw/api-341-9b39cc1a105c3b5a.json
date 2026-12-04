@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7995,
+    "completion_tokens": 527,
+    "total_tokens": 8522,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5079
+    }
+  },
+  "response": {
+    "id": "job_4f9ca8fed2f687eb",
+    "source_hash": "a94b1455f4804c9fb804ba0f9e32c2454ddb7e75a23e89c8f85d2ec994b8818a",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Hình thức đấu giá được áp dụng là hình thức đấu giá trực tuyến.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Hình thức đấu giá",
+        "vehicle": null,
+        "action": "áp dụng hình thức đấu giá trực tuyến",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "hình thức đấu giá"
+      },
+      {
+        "id": "p2",
+        "fact": "Phương thức đấu giá được áp dụng là phương thức trả giá lên.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Phương thức đấu giá",
+        "vehicle": null,
+        "action": "áp dụng phương thức trả giá lên",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "phương thức đấu giá"
+      }
+    ],
+    "unresolved_scope": null,
+    "completeness_notes": "Trích xuất đầy đủ toàn bộ 2 khoản thuộc Điều 4 quy định về hình thức và phương thức đấu giá.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định quy phạm trực tiếp xác định hình thức đấu giá là đấu giá trực tuyến."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định quy phạm trực tiếp xác định phương thức đấu giá là phương thức trả giá lên."
+      }
+    ]
+  },
+  "seconds": 50.28,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

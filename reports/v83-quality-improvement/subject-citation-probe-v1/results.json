@@ -1,0 +1,168 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "control/same_intro_sibling_a",
+      "prompt_sha256": "c53fc5784b2b113500c22c9a8d491a090b17f60186dfa3718822082009288ab2",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Người lái ô tô phải đáp ứng yêu cầu sức khỏe theo quy định của pháp luật.",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "source_quote": "Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2710.105,
+      "usage": {
+        "input_tokens": 1306,
+        "output_tokens": 112,
+        "thought_tokens": 0,
+        "total_tokens": 1794,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/unrelated_rental_source",
+      "prompt_sha256": "fd3fb408a3d098b613a1e9a9efc5583d4680466999d6384a739bad2d4cf791a8",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": "",
+            "bindings": []
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2139.061,
+      "usage": {
+        "input_tokens": 1206,
+        "output_tokens": 27,
+        "thought_tokens": 0,
+        "total_tokens": 1497,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/licence_carry_wrong_sibling",
+      "prompt_sha256": "8c95296bc04e6efc87e2a8c6fc7569e6be0b55d9829e267187fbeea8fa14e4f5",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": "",
+            "bindings": []
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2659.387,
+      "usage": {
+        "input_tokens": 1333,
+        "output_tokens": 27,
+        "thought_tokens": 0,
+        "total_tokens": 2062,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/licence_carry_exact_source",
+      "prompt_sha256": "48a9b55956115b551a0e76235a9efdcfe9b399c805799e15ae8e8d30e93a6d2c",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Khi tham gia giao thông, người lái ô tô phải mang GPLX phù hợp với loại xe đang điều khiển.",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3516.289,
+      "usage": {
+        "input_tokens": 1288,
+        "output_tokens": 133,
+        "thought_tokens": 0,
+        "total_tokens": 2033,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/no_actual_citation",
+      "prompt_sha256": "a0ec741a0d3b93383f5b43212820f36f35d91d6208f6b850ca398a633005a19d",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": "",
+            "bindings": []
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2765.581,
+      "usage": {
+        "input_tokens": 1075,
+        "output_tokens": 27,
+        "thought_tokens": 0,
+        "total_tokens": 1400,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/same_intro_sibling_c",
+      "prompt_sha256": "625c5ee9e4a2d78c3f7a3cfed84b4cd125a6038113a4ee8b10727bec04da3ba7",
+      "ok": true,
+      "response": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Người lái ô tô phải đáp ứng yêu cầu sức khỏe theo quy định của pháp luật.",
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_c::0315",
+                "source_quote": "Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật;"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2740.569,
+      "usage": {
+        "input_tokens": 1272,
+        "output_tokens": 111,
+        "thought_tokens": 0,
+        "total_tokens": 1953,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

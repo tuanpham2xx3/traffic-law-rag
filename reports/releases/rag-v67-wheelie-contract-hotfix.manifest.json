@@ -1,0 +1,53 @@
+{
+  "schema_version": "traffic-rag-runtime-hotfix-v1",
+  "release_id": "rag-v67-wheelie-contract",
+  "base_release": "rag-v66-terminal-history",
+  "created_at": "2026-10-03T14:30:00+07:00",
+  "production_release_path": "/home/daytona/traffic-rag/app/releases/rag-v67-wheelie-contract",
+  "changed_files": [
+    {
+      "path": "traffic_rag/runtime/reviewed_general_answers.py",
+      "sha256": "aa45a218b7b7e5f30aead34e83dfcd0c745fa01123c66466fded5404642c1a8f"
+    },
+    {
+      "path": "traffic_rag/runtime/__init__.py",
+      "sha256": "9b228b64ad15c06fa4313b1078009306021f3b759c720e8e1b842a8af717af17"
+    },
+    {
+      "path": "traffic_rag/query_understanding/legal_evidence_profiles.py",
+      "sha256": "ffb44936712874136586d06dc7f243083206cf281e7d73faf5c55e683b56b01b"
+    }
+  ],
+  "archive": {
+    "path": "reports/releases/rag-v67-wheelie-contract-hotfix.tar.gz",
+    "size": 32111,
+    "sha256": "508cef3a67e4322e21bb40775dfd05178b0f762a7a2def98f76f2a13b4f2c4d9"
+  },
+  "verification": {
+    "backend_tests": "1622/1622 passed",
+    "functional_live": "2/2 passed",
+    "gold_pinned_live": {
+      "cases": 15,
+      "terminal": 15,
+      "fact_recall": 1.0,
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "refusal_correct": "3/3",
+      "hard_failure_count": 0,
+      "latency_p50_ms": 5361,
+      "latency_p95_ms": 12756
+    },
+    "citation_resolution": "2/2 wheelie citations resolved to ND-168-2024 PDF page 21",
+    "health_ready": "HTTP 200, warmed=true, workers 2/2"
+  },
+  "rollback_rehearsal": {
+    "from": "rag-v67-wheelie-contract",
+    "to": "rag-v66-terminal-history",
+    "rollback_health_ready": true,
+    "restored_to": "rag-v67-wheelie-contract",
+    "restored_health_ready": true,
+    "start_script_sha256_before": "35d680d238cbc9ba38061ce061c95af4c687cc2ae19cc7ab54a1707fa6c41f24",
+    "start_script_sha256_after": "35d680d238cbc9ba38061ce061c95af4c687cc2ae19cc7ab54a1707fa6c41f24",
+    "note": "The public /health/ready endpoint is the canonical readiness probe; the loopback app does not expose the same unprefixed route."
+  }
+}

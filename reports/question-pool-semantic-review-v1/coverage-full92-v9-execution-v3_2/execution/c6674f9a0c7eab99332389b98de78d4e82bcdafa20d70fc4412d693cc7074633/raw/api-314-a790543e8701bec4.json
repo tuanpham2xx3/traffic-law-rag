@@ -1,0 +1,171 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 9762,
+    "completion_tokens": 2193,
+    "total_tokens": 11955,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2456
+    }
+  },
+  "response": {
+    "id": "job_1f1ef917dcfa0d80",
+    "source_hash": "babdf96bc91f3d6557a22449ab18273f72a154995165288f3a23f8af203ac5f7",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Thông tin về phương tiện tai nạn trong nhóm thông tin về tai nạn giao thông đường bộ thuộc Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ bao gồm: biển số xe; số loại; loại xe; nhãn hiệu; màu sơn; số máy; số khung; dung tích xi lanh hoặc công suất; số chỗ ngồi, chỗ đứng, chỗ nằm; nguồn gốc; số giấy chứng nhận đăng ký xe; hạn sử dụng; số, ngày, tháng, năm cấp, ngày, tháng, năm hết hạn giấy chứng nhận kiểm định.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ",
+        "vehicle": "phương tiện tai nạn",
+        "action": "bao gồm thông tin về phương tiện tai nạn",
+        "conditions": [
+          "thu thập và quản lý thông tin về tai nạn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thông tin về phương tiện tai nạn giao thông đường bộ"
+      },
+      {
+        "id": "p2",
+        "fact": "Thông tin về người trong nhóm thông tin về tai nạn giao thông đường bộ thuộc Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ bao gồm: họ, tên; ngày, tháng, năm sinh; số định danh cá nhân, hộ chiếu, giấy tờ có giá trị đi lại quốc tế (áp dụng đối với người nước ngoài), nơi cư trú, giới tính (nam, nữ), quốc tịch, dân tộc, nghề nghiệp, số điện thoại (nếu có); tình trạng thương tích; người điều khiển phương tiện, người liên quan; người bị nạn; người có quyền lợi, nghĩa vụ liên quan.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ",
+        "vehicle": null,
+        "action": "bao gồm thông tin về người liên quan đến tai nạn",
+        "conditions": [
+          "thu thập và quản lý thông tin về tai nạn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [
+          "hộ chiếu, giấy tờ có giá trị đi lại quốc tế áp dụng đối với người nước ngoài",
+          "số điện thoại thu thập nếu có"
+        ],
+        "topic": "Thông tin về người trong tai nạn giao thông đường bộ"
+      },
+      {
+        "id": "p3",
+        "fact": "Thông tin hồ sơ về vụ tai nạn trong nhóm thông tin về tai nạn giao thông đường bộ thuộc Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ bao gồm: biên bản khám nghiệm hiện trường; sơ đồ hiện trường; bản ảnh hiện trường; biên bản khám nghiệm phương tiện liên quan đến vụ tai nạn giao thông; biên bản lấy lời khai; tài liệu chứng minh hậu quả thiệt hại; tài liệu liên quan đến phương tiện và người điều khiển phương tiện; các tài liệu khác có liên quan.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ",
+        "vehicle": null,
+        "action": "bao gồm thông tin hồ sơ về vụ tai nạn giao thông",
+        "conditions": [
+          "thu thập và quản lý thông tin về tai nạn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thông tin hồ sơ vụ tai nạn giao thông đường bộ"
+      },
+      {
+        "id": "p4",
+        "fact": "Thông tin về tai nạn giao thông đường bộ trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ bao gồm thông tin về diễn biến, nguyên nhân, điều kiện xảy ra vụ tai nạn giao thông đường bộ.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ",
+        "vehicle": null,
+        "action": "bao gồm thông tin về diễn biến, nguyên nhân, điều kiện xảy ra vụ tai nạn giao thông đường bộ",
+        "conditions": [
+          "thu thập và quản lý thông tin về tai nạn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thông tin về diễn biến, nguyên nhân, điều kiện tai nạn giao thông đường bộ"
+      },
+      {
+        "id": "p5",
+        "fact": "Thông tin về tai nạn giao thông đường bộ trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ bao gồm thông tin về kiến nghị tổ chức giao thông tại nơi xảy ra vụ tai nạn giao thông đường bộ.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ",
+        "vehicle": null,
+        "action": "bao gồm thông tin về kiến nghị tổ chức giao thông tại nơi xảy ra vụ tai nạn giao thông đường bộ",
+        "conditions": [
+          "thu thập và quản lý thông tin về tai nạn giao thông đường bộ"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thông tin về kiến nghị tổ chức giao thông nơi xảy ra tai nạn"
+      },
+      {
+        "id": "p6",
+        "fact": "Thông tin về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ bao gồm: họ, tên; số định danh cá nhân; ngày, tháng, năm sinh; hành nghề lái xe ô tô hoặc không hành nghề lái xe ô tô; nơi làm việc (đối với người hành nghề lái xe ô tô); nơi khám sức khỏe; thời gian khám sức khỏe; kết quả khám lâm sàng, kết quả khám cận lâm sàng; kết luận về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng.",
+        "source_unit_id": "b6",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ",
+        "vehicle": "xe ô tô, xe máy chuyên dùng",
+        "action": "bao gồm thông tin về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [
+          "thông tin nơi làm việc chỉ áp dụng đối với người hành nghề lái xe ô tô"
+        ],
+        "topic": "Thông tin về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng"
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Đã trích xuất đầy đủ 6 đơn vị kiến thức pháp lý tương ứng với 6 target bodies (b1-b6) thuộc Điều 11 Nghị định 151/2024/NĐ-CP theo đúng quy tắc body-evidence-v3.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định chi tiết thành phần thông tin về phương tiện tai nạn trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định chi tiết thành phần thông tin về người liên quan đến tai nạn giao thông trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định chi tiết thành phần thông tin hồ sơ vụ tai nạn giao thông trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Quy định thành phần thông tin về diễn biến, nguyên nhân, điều kiện xảy ra tai nạn giao thông đường bộ."
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Quy định thành phần thông tin về kiến nghị tổ chức giao thông tại nơi xảy ra tai nạn giao thông đường bộ."
+      },
+      {
+        "source_unit_id": "b6",
+        "status": "extracted",
+        "reason": "Quy định chi tiết thành phần thông tin về sức khỏe của người lái xe, người điều khiển xe máy chuyên dùng trong Cơ sở dữ liệu."
+      }
+    ]
+  },
+  "seconds": 33.27,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

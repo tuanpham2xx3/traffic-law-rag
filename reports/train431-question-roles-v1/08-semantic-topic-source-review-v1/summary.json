@@ -1,0 +1,30 @@
+{
+  "authoring_authorized": false,
+  "candidate_pools_created": 0,
+  "gate": "HOLD_SOURCE_APPROVAL_AND_EVAL_COMPONENT_ISOLATION",
+  "locked_test_note": "This source-only review did not inspect evaluation pools or locked-test content. A separate accidental test-item exposure occurred earlier in this session and is recorded in the parent status/plan; do not claim the original test is blind to this session.",
+  "new_B1_source_admissions": 0,
+  "optimizer_steps": 0,
+  "passed": false,
+  "pdf_hash_and_page_bounds": "25/25 PASS",
+  "provider_calls": 0,
+  "questions_created": 0,
+  "remaining_blockers": [
+    "registration_plates, sanctions_violations, and licensing_points_training have no source candidate meeting current review minima",
+    "amendment_validity remains below five and current effect closure is not assessed",
+    "candidate source approvals/admissions are not certified for the two plausible ND-166 candidates",
+    "evaluation-v2 component split and locked-test separation are not frozen"
+  ],
+  "reviewed_rows": 25,
+  "row_dispositions": {
+    "HOLD_OUT_OF_SCOPE": 21,
+    "HOLD_SOURCE_UNAPPROVED_AND_DUPLICATE": 1,
+    "HOLD_SOURCE_UNAPPROVED_OVERLAY": 1,
+    "PASS_TOPIC_SOURCE_CANDIDATE": 2
+  },
+  "schema": "train431-semantic-topic-source-review-v1",
+  "source_approval_and_current_validity": "NOT_ASSESSED for ND-166 and ND-184; TT-19-2026-BXD is explicitly unapproved_overlay_draft/manual_review_required/train_eligible=false",
+  "split_frozen": false,
+  "topic_relevant_source_candidates": 2,
+  "visual_review": "all 25 candidate row page locators visually inspected across two independent reviewer shards"
+}

@@ -1,0 +1,3879 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "sample_is_acceptance": false,
+  "raw_development_cases": 11,
+  "prepared_development_cases": 9,
+  "prepare_failures": [
+    {
+      "id": "requirement-expanded8-ledger/gqv2_mh_road_damage_and_maintenance_actions:per_aspect",
+      "error_class": "CoverageContractError"
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_val_033_overtaking_signal_decision:per_aspect",
+      "error_class": "CoverageContractError"
+    }
+  ],
+  "rows": [
+    {
+      "id": "requirement-expanded8-ledger/gqv2_ret_nd168_refuse_alcohol_test:per_aspect",
+      "kind": "development_draft",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "bị phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng",
+            "draft_spans": [
+              {
+                "start": 110,
+                "end": 161
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+                "source_quote": "Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:",
+                "source_hash": "sha256:c6927f9052902e54269e3d12de895868476b6e1cb8be06ed52e82b0d21260925",
+                "source_spans": [
+                  {
+                    "start": 4,
+                    "end": 129
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "người điều khiển xe ô tô",
+              "requested_query": "Mức phạt tiền đối với người điều khiển xe ô tô không chấp hành yêu cầu kiểm tra nồng độ cồn của người thi hành công vụ theo quy định",
+              "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+              "source_quote": "Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:",
+              "source_context": [
+                "11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;"
+              ],
+              "source_body": "11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;",
+              "source_hash": "sha256:c6927f9052902e54269e3d12de895868476b6e1cb8be06ed52e82b0d21260925",
+              "source_spans": [
+                {
+                  "start": 4,
+                  "end": 129
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "supported",
+            "draft_quote": "không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ",
+            "draft_spans": [
+              {
+                "start": 35,
+                "end": 109
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+                "source_quote": "Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;",
+                "source_hash": "sha256:c6927f9052902e54269e3d12de895868476b6e1cb8be06ed52e82b0d21260925",
+                "source_spans": [
+                  {
+                    "start": 134,
+                    "end": 209
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a1",
+              "role": "người điều khiển xe ô tô",
+              "requested_query": "Mức phạt tiền đối với người điều khiển xe ô tô không chấp hành yêu cầu kiểm tra nồng độ cồn của người thi hành công vụ theo quy định",
+              "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+              "source_quote": "Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;",
+              "source_context": [
+                "11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;"
+              ],
+              "source_body": "11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nb) Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;",
+              "source_hash": "sha256:c6927f9052902e54269e3d12de895868476b6e1cb8be06ed52e82b0d21260925",
+              "source_spans": [
+                {
+                  "start": 134,
+                  "end": 209
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:90648a84daad9ecc4f47bd66d1fc0fd1aa8bef951136026648b0b52339200690",
+        "admitted_source_hashes": {
+          "ND-168-2024::dieu_6::khoan_11::diem_b::0136": "sha256:c6927f9052902e54269e3d12de895868476b6e1cb8be06ed52e82b0d21260925"
+        },
+        "actual_cited_ids": [
+          "ND-168-2024::dieu_6::khoan_11::diem_b::0136"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [
+          {
+            "aspect_id": "a1",
+            "status": "partial",
+            "role": "người điều khiển xe ô tô",
+            "requested_query": "Mức phạt tiền đối với người điều khiển xe ô tô không chấp hành yêu cầu kiểm tra nồng độ cồn của người thi hành công vụ theo quy định"
+          }
+        ],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "cau",
+                "chap",
+                "con",
+                "cong",
+                "cp",
+                "khien",
+                "kiem",
+                "nd",
+                "nghi",
+                "nhieu",
+                "nong",
+                "phat",
+                "tien",
+                "to",
+                "tra",
+                "vu",
+                "yeu"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "prohibited",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "ND-168-2024::dieu_6::khoan_11::diem_b::0136"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 14,
+          "legal_candidate_evidence_overlap_count": 14,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "usage": {
+        "input_tokens": 1737,
+        "output_tokens": 244,
+        "thought_tokens": 0,
+        "total_tokens": 2351,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_ret_nd168_speed_20_to_35:per_aspect",
+      "kind": "development_draft",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "bị phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng",
+            "draft_spans": [
+              {
+                "start": 133,
+                "end": 182
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+                "source_quote": "Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe",
+                "source_hash": "sha256:efac9850d71ed89dc826af5e94d568760fcda69cef27a208e5b6d5e8a1d6cdfc",
+                "source_spans": [
+                  {
+                    "start": 3,
+                    "end": 77
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "Người điều khiển xe ô tô",
+              "requested_query": "Mức phạt tiền đối với người điều khiển xe ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h theo Nghị định 168/2024/NĐ-CP là bao nhiêu?",
+              "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+              "source_quote": "Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe",
+              "source_context": [
+                "6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h;"
+              ],
+              "source_body": "6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h;",
+              "source_hash": "sha256:efac9850d71ed89dc826af5e94d568760fcda69cef27a208e5b6d5e8a1d6cdfc",
+              "source_spans": [
+                {
+                  "start": 3,
+                  "end": 77
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "supported",
+            "draft_quote": "điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h",
+            "draft_spans": [
+              {
+                "start": 69,
+                "end": 132
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+                "source_quote": "Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h",
+                "source_hash": "sha256:efac9850d71ed89dc826af5e94d568760fcda69cef27a208e5b6d5e8a1d6cdfc",
+                "source_spans": [
+                  {
+                    "start": 131,
+                    "end": 194
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a1",
+              "role": "Người điều khiển xe ô tô",
+              "requested_query": "Mức phạt tiền đối với người điều khiển xe ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h theo Nghị định 168/2024/NĐ-CP là bao nhiêu?",
+              "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+              "source_quote": "Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h",
+              "source_context": [
+                "6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h;"
+              ],
+              "source_body": "6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\na) Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h;",
+              "source_hash": "sha256:efac9850d71ed89dc826af5e94d568760fcda69cef27a208e5b6d5e8a1d6cdfc",
+              "source_spans": [
+                {
+                  "start": 131,
+                  "end": 194
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:5f18e9b448d83cf05303aa0d2ff18a612dc38d9ef03901d0f635f3125d34cca2",
+        "admitted_source_hashes": {
+          "ND-168-2024::dieu_6::khoan_6::diem_a::0121": "sha256:efac9850d71ed89dc826af5e94d568760fcda69cef27a208e5b6d5e8a1d6cdfc"
+        },
+        "actual_cited_ids": [
+          "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "chay",
+                "cp",
+                "khien",
+                "km",
+                "nd",
+                "nghi",
+                "nhieu",
+                "phat",
+                "qua",
+                "tien",
+                "to",
+                "toc",
+                "tren"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 16,
+          "legal_candidate_evidence_overlap_count": 16,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "usage": {
+        "input_tokens": 1791,
+        "output_tokens": 236,
+        "thought_tokens": 0,
+        "total_tokens": 3190,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_mh_license_points_restore_motorbike:per_aspect",
+      "kind": "development_draft",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Đối với giấy phép lái xe hạng A1: Thời gian làm bài là 19 phút",
+            "draft_spans": [
+              {
+                "start": 115,
+                "end": 177
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút.",
+                "source_hash": "sha256:d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "source_spans": [
+                  {
+                    "start": 102,
+                    "end": 189
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "quy định bài kiểm tra lý thuyết phục hồi điểm GPLX hạng A1",
+              "requested_query": "Quy định về thời gian làm bài, số lượng câu hỏi và ngưỡng đạt bài kiểm tra lý thuyết phục hồi điểm giấy phép lái xe hạng A1 như thế nào?",
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+              "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút.",
+              "source_context": [
+                "a) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              ],
+              "source_body": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+              "source_hash": "sha256:d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+              "source_spans": [
+                {
+                  "start": 102,
+                  "end": 189
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "supported",
+            "draft_quote": "kết cấu gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt)",
+            "draft_spans": [
+              {
+                "start": 179,
+                "end": 252
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_hash": "sha256:d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "source_spans": [
+                  {
+                    "start": 190,
+                    "end": 316
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a1",
+              "role": "quy định bài kiểm tra lý thuyết phục hồi điểm GPLX hạng A1",
+              "requested_query": "Quy định về thời gian làm bài, số lượng câu hỏi và ngưỡng đạt bài kiểm tra lý thuyết phục hồi điểm giấy phép lái xe hạng A1 như thế nào?",
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+              "source_quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt.",
+              "source_context": [
+                "a) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              ],
+              "source_body": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+              "source_hash": "sha256:d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+              "source_spans": [
+                {
+                  "start": 190,
+                  "end": 316
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r3",
+            "status": "supported",
+            "draft_quote": "ngưỡng đạt là từ 21/25 điểm trở lên",
+            "draft_spans": [
+              {
+                "start": 254,
+                "end": 289
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu.",
+                "source_hash": "sha256:d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "source_spans": [
+                  {
+                    "start": 317,
+                    "end": 362
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r3",
+              "aspect_id": "a1",
+              "role": "quy định bài kiểm tra lý thuyết phục hồi điểm GPLX hạng A1",
+              "requested_query": "Quy định về thời gian làm bài, số lượng câu hỏi và ngưỡng đạt bài kiểm tra lý thuyết phục hồi điểm giấy phép lái xe hạng A1 như thế nào?",
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+              "source_quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu.",
+              "source_context": [
+                "a) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              ],
+              "source_body": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+              "source_hash": "sha256:d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+              "source_spans": [
+                {
+                  "start": 317,
+                  "end": 362
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r4",
+            "status": "supported",
+            "draft_quote": "nếu đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu",
+            "draft_spans": [
+              {
+                "start": 291,
+                "end": 378
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu",
+                "source_hash": "sha256:d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+                "source_spans": [
+                  {
+                    "start": 363,
+                    "end": 478
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r4",
+              "aspect_id": "a1",
+              "role": "quy định bài kiểm tra lý thuyết phục hồi điểm GPLX hạng A1",
+              "requested_query": "Quy định về thời gian làm bài, số lượng câu hỏi và ngưỡng đạt bài kiểm tra lý thuyết phục hồi điểm giấy phép lái xe hạng A1 như thế nào?",
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+              "source_quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu",
+              "source_context": [
+                "a) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;"
+              ],
+              "source_body": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\na) Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút. Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả từ 21/25 điểm trở lên là đạt yêu cầu. Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu;",
+              "source_hash": "sha256:d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+              "source_spans": [
+                {
+                  "start": 363,
+                  "end": 478
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r5",
+            "status": "supported",
+            "draft_quote": "Đối với giấy phép lái xe hạng D1: Thời gian làm bài là 26 phút",
+            "draft_spans": [
+              {
+                "start": 384,
+                "end": 446
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút.",
+                "source_hash": "sha256:c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+                "source_spans": [
+                  {
+                    "start": 102,
+                    "end": 223
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r5",
+              "aspect_id": "a2",
+              "role": "quy định bài kiểm tra lý thuyết phục hồi điểm GPLX hạng D1",
+              "requested_query": "Quy định về thời gian làm bài, số lượng câu hỏi và ngưỡng đạt bài kiểm tra lý thuyết phục hồi điểm giấy phép lái xe hạng D1 như thế nào?",
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+              "source_quote": "Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút.",
+              "source_context": [
+                "e) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+              ],
+              "source_body": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+              "source_hash": "sha256:c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+              "source_spans": [
+                {
+                  "start": 102,
+                  "end": 223
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r6",
+            "status": "supported",
+            "draft_quote": "kết cấu gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt)",
+            "draft_spans": [
+              {
+                "start": 448,
+                "end": 521
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt.",
+                "source_hash": "sha256:c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+                "source_spans": [
+                  {
+                    "start": 224,
+                    "end": 350
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r6",
+              "aspect_id": "a2",
+              "role": "quy định bài kiểm tra lý thuyết phục hồi điểm GPLX hạng D1",
+              "requested_query": "Quy định về thời gian làm bài, số lượng câu hỏi và ngưỡng đạt bài kiểm tra lý thuyết phục hồi điểm giấy phép lái xe hạng D1 như thế nào?",
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+              "source_quote": "Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt.",
+              "source_context": [
+                "e) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+              ],
+              "source_body": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+              "source_hash": "sha256:c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+              "source_spans": [
+                {
+                  "start": 224,
+                  "end": 350
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r7",
+            "status": "supported",
+            "draft_quote": "ngưỡng đạt là từ 41/45 điểm trở lên",
+            "draft_spans": [
+              {
+                "start": 523,
+                "end": 558
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.",
+                "source_hash": "sha256:c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+                "source_spans": [
+                  {
+                    "start": 351,
+                    "end": 400
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r7",
+              "aspect_id": "a2",
+              "role": "quy định bài kiểm tra lý thuyết phục hồi điểm GPLX hạng D1",
+              "requested_query": "Quy định về thời gian làm bài, số lượng câu hỏi và ngưỡng đạt bài kiểm tra lý thuyết phục hồi điểm giấy phép lái xe hạng D1 như thế nào?",
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+              "source_quote": "Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.",
+              "source_context": [
+                "e) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+              ],
+              "source_body": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+              "source_hash": "sha256:c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+              "source_spans": [
+                {
+                  "start": 351,
+                  "end": 400
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r8",
+            "status": "supported",
+            "draft_quote": "nếu đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu",
+            "draft_spans": [
+              {
+                "start": 560,
+                "end": 647
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "source_quote": "Trường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.",
+                "source_hash": "sha256:c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+                "source_spans": [
+                  {
+                    "start": 401,
+                    "end": 517
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r8",
+              "aspect_id": "a2",
+              "role": "quy định bài kiểm tra lý thuyết phục hồi điểm GPLX hạng D1",
+              "requested_query": "Quy định về thời gian làm bài, số lượng câu hỏi và ngưỡng đạt bài kiểm tra lý thuyết phục hồi điểm giấy phép lái xe hạng D1 như thế nào?",
+              "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+              "source_quote": "Trường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.",
+              "source_context": [
+                "e) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+              ],
+              "source_body": "3. Thời gian, kết cấu bài kiểm tra và kết quả kiểm tra lý thuyết kiến thức pháp luật đạt yêu cầu:\n\ne) Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút. Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt. Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu.\nTrường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu.\n\nThời gian kiểm tra không quá 10 phút. Bài kiểm tra được thiết kế dưới dạng 10 câu hỏi mô phỏng các tình huống giao thông, mỗi câu hỏi là 01 tình huống tiềm ẩn nguy cơ mất an toàn giao thông, mỗi câu hỏi có số điểm tối đa là 05 điểm và số điểm tối thiểu là 0 điểm. Số điểm đạt được của người dự kiểm tra tương ứng với thời điểm nhận biết và xác định tình huống tiềm ẩn nguy cơ mất an toàn giao thông thông qua việc tương tác với máy tính có cài đặt phần mềm mô phỏng. Người dự kiểm tra đạt từ 35/50 điểm trở lên là đạt yêu cầu.",
+              "source_hash": "sha256:c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8",
+              "source_spans": [
+                {
+                  "start": 401,
+                  "end": 517
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:a66a8d279b7dfbcc376bf0c793847f49cae6f62d2bd85dbb23e412cc669c97f6",
+        "admitted_source_hashes": {
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022": "sha256:d0d20823a7bdfb6c02b565eae0dbe461d8b670c57ac25cbb552b8f16b29f75cc",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027": "sha256:c14bb9b39a8a2b8ef1b608c8129b56d708c50d38a95d65af6fec4a4b842567e8"
+        },
+        "actual_cited_ids": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "bai",
+                "cau",
+                "d1",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "khac",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "thuyet",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "nguong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 37,
+          "legal_candidate_evidence_overlap_count": 28,
+          "legal_candidate_evidence_overlap_ratio": 0.7568,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 2,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "usage": {
+        "input_tokens": 6946,
+        "output_tokens": 1226,
+        "thought_tokens": 0,
+        "total_tokens": 9316,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_002_mortgaged_vehicle_registration_copy:per_aspect",
+      "kind": "development_draft",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, người lái xe được phép mang theo bản sao Chứng nhận đăng ký xe thay cho bản gốc.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 173
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "source_quote": "Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;",
+                "source_hash": "sha256:298712c7e098cbd8c936dd8d2cfd9eb526055f55fe393dbf5f233c6ad229e672",
+                "source_spans": [
+                  {
+                    "start": 354,
+                    "end": 612
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "Người lái xe điều khiển phương tiện đang thế chấp ngân hàng",
+              "requested_query": "Xe đang thế chấp ngân hàng người lái xe có được mang bản sao chứng nhận đăng ký xe thay bản gốc không?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+              "source_quote": "bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực",
+              "source_context": [
+                "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\na) Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\na) Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;",
+              "source_hash": "sha256:298712c7e098cbd8c936dd8d2cfd9eb526055f55fe393dbf5f233c6ad229e672",
+              "source_spans": [
+                {
+                  "start": 381,
+                  "end": 519
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "supported",
+            "draft_quote": "phải mang kèm theo bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực.",
+            "draft_spans": [
+              {
+                "start": 286,
+                "end": 396
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "source_quote": "kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;",
+                "source_hash": "sha256:298712c7e098cbd8c936dd8d2cfd9eb526055f55fe393dbf5f233c6ad229e672",
+                "source_spans": [
+                  {
+                    "start": 425,
+                    "end": 612
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a2",
+              "role": "Người lái xe điều khiển phương tiện đang thế chấp ngân hàng",
+              "requested_query": "Bản sao chứng nhận đăng ký xe thế chấp ngân hàng khi tham gia giao thông phải kèm theo giấy tờ gì?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+              "source_quote": "bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực",
+              "source_context": [
+                "a) Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\na) Chứng nhận đăng ký xe hoặc bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài;",
+              "source_hash": "sha256:298712c7e098cbd8c936dd8d2cfd9eb526055f55fe393dbf5f233c6ad229e672",
+              "source_spans": [
+                {
+                  "start": 429,
+                  "end": 519
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:115c01f1bb6e99f4c904ea4795d9e46c08fb42309af825398d3cf5e235e06751",
+        "admitted_source_hashes": {
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313": "sha256:298712c7e098cbd8c936dd8d2cfd9eb526055f55fe393dbf5f233c6ad229e672"
+        },
+        "actual_cited_ids": [
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "chap",
+                "chung",
+                "goc",
+                "hang",
+                "ky",
+                "mang",
+                "ngan",
+                "nhan",
+                "tai",
+                "thay"
+              ],
+              "required_phrases": [
+                "dang ky"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "procedure",
+              "normalized_terms": [
+                "giay",
+                "kem",
+                "to"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+          ],
+          "claim_2": [
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 32,
+          "legal_candidate_evidence_overlap_count": 28,
+          "legal_candidate_evidence_overlap_ratio": 0.875,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "usage": {
+        "input_tokens": 2369,
+        "output_tokens": 306,
+        "thought_tokens": 0,
+        "total_tokens": 3195,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_new_dev_019_first_inspection_exemption:per_aspect",
+      "kind": "development_draft",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Xe có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm).",
+            "draft_spans": [
+              {
+                "start": 64,
+                "end": 178
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm)",
+                "source_hash": "sha256:110aa36a9fd4d5ac2a94aa5e6aa72933aba7472cdc073cd7710240ea1eb8e3b5",
+                "source_spans": [
+                  {
+                    "start": 39,
+                    "end": 169
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "điều kiện miễn kiểm định lần đầu cho xe chưa qua sử dụng",
+              "requested_query": "Xe chưa qua sử dụng cần đáp ứng những điều kiện gì để được miễn kiểm định lần đầu?",
+              "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+              "source_quote": "xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm)",
+              "source_context": [
+                "3. Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm) và không bao gồm: xe đã cải tạo; xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam."
+              ],
+              "source_body": "3. Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm) và không bao gồm: xe đã cải tạo; xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.\n\nTRÌNH TỰ, THỦ TỤC MIỄN KIỂM ĐỊNH LẦN ĐẦU",
+              "source_hash": "sha256:110aa36a9fd4d5ac2a94aa5e6aa72933aba7472cdc073cd7710240ea1eb8e3b5",
+              "source_spans": [
+                {
+                  "start": 39,
+                  "end": 169
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "supported",
+            "draft_quote": "Xe đã cải tạo",
+            "draft_spans": [
+              {
+                "start": 260,
+                "end": 273
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "xe đã cải tạo",
+                "source_hash": "sha256:110aa36a9fd4d5ac2a94aa5e6aa72933aba7472cdc073cd7710240ea1eb8e3b5",
+                "source_spans": [
+                  {
+                    "start": 188,
+                    "end": 201
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a2",
+              "role": "các trường hợp loại trừ không được miễn kiểm định lần đầu",
+              "requested_query": "Những trường hợp nào xe chưa qua sử dụng bị loại trừ không được miễn kiểm định lần đầu?",
+              "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+              "source_quote": "xe đã cải tạo",
+              "source_context": [
+                "3. Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm) và không bao gồm: xe đã cải tạo; xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam."
+              ],
+              "source_body": "3. Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm) và không bao gồm: xe đã cải tạo; xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.\n\nTRÌNH TỰ, THỦ TỤC MIỄN KIỂM ĐỊNH LẦN ĐẦU",
+              "source_hash": "sha256:110aa36a9fd4d5ac2a94aa5e6aa72933aba7472cdc073cd7710240ea1eb8e3b5",
+              "source_spans": [
+                {
+                  "start": 188,
+                  "end": 201
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r3",
+            "status": "supported",
+            "draft_quote": "Xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.",
+            "draft_spans": [
+              {
+                "start": 277,
+                "end": 370
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "source_quote": "xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam",
+                "source_hash": "sha256:110aa36a9fd4d5ac2a94aa5e6aa72933aba7472cdc073cd7710240ea1eb8e3b5",
+                "source_spans": [
+                  {
+                    "start": 203,
+                    "end": 295
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r3",
+              "aspect_id": "a2",
+              "role": "các trường hợp loại trừ không được miễn kiểm định lần đầu",
+              "requested_query": "Những trường hợp nào xe chưa qua sử dụng bị loại trừ không được miễn kiểm định lần đầu?",
+              "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+              "source_quote": "xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam",
+              "source_context": [
+                "3. Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm) và không bao gồm: xe đã cải tạo; xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam."
+              ],
+              "source_body": "3. Đối tượng miễn kiểm định lần đầu là xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm) và không bao gồm: xe đã cải tạo; xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.\n\nTRÌNH TỰ, THỦ TỤC MIỄN KIỂM ĐỊNH LẦN ĐẦU",
+              "source_hash": "sha256:110aa36a9fd4d5ac2a94aa5e6aa72933aba7472cdc073cd7710240ea1eb8e3b5",
+              "source_spans": [
+                {
+                  "start": 203,
+                  "end": 295
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:d3b1250bcd18fc797dfa09ddebb287ab6cf1530a3fbb9ada00229b1a6ab12c5d",
+        "admitted_source_hashes": {
+          "TT-47-2024-BGTVT::dieu_4::khoan_3::0028": "sha256:110aa36a9fd4d5ac2a94aa5e6aa72933aba7472cdc073cd7710240ea1eb8e3b5"
+        },
+        "actual_cited_ids": [
+          "TT-47-2024-BGTVT::dieu_4::khoan_3::0028"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "chua",
+                "dau",
+                "dung",
+                "kiem",
+                "kien",
+                "lan",
+                "mien",
+                "qua",
+                "su"
+              ],
+              "required_phrases": [
+                "kiem dinh"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "exception",
+              "normalized_terms": [
+                "hop",
+                "loai",
+                "tru",
+                "truong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "exception_to",
+              "related_claim_id": "claim_1",
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-47-2024-BGTVT::dieu_4::khoan_3::0028"
+          ],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 39,
+          "legal_candidate_evidence_overlap_count": 33,
+          "legal_candidate_evidence_overlap_ratio": 0.8462,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "usage": {
+        "input_tokens": 2472,
+        "output_tokens": 314,
+        "thought_tokens": 0,
+        "total_tokens": 3605,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-expanded8-ledger/gqv2_val_032_offsite_inspection_conditions:per_aspect",
+      "kind": "development_draft",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm thuộc trường hợp được kiểm định ngoài cơ sở đăng kiểm.",
+            "draft_spans": [
+              {
+                "start": 68,
+                "end": 243
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+                "source_quote": "Các trường hợp được kiểm định ngoài cơ sở đăng kiểm bao gồm: xe máy chuyên dùng; xe cơ giới hoạt động tại đảo không có cơ sở đăng kiểm; xe cơ giới đang hoạt động tại khu vực bảo đảm về an toàn, an ninh, quốc phòng; xe cơ giới chỉ hoạt động trong khu vực cảng, mỏ, công trường; xe cơ giới đang thực hiện nhiệm vụ cấp bách phòng chống thiên tai, dịch bệnh; xe chở người bốn bánh có gắn động cơ và xe chở hàng bốn bánh có gắn động cơ mà trong phạm vi được phép hoạt động không có cơ sở đăng kiểm; xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm.",
+                "source_hash": "sha256:1c301d02b7a6993a1b95e7f1a89da1f5049dfef440cca7b1e1099cb81ab33782",
+                "source_spans": [
+                  {
+                    "start": 39,
+                    "end": 654
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "khả năng kiểm định ngoài cơ sở đăng kiểm đối với xe cơ giới quá khổ",
+              "requested_query": "Xe cơ giới quá khổ vượt khả năng mặt bằng, thiết bị của dây chuyền đăng kiểm có được kiểm định ngoài cơ sở đăng kiểm không?",
+              "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+              "source_quote": "xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm",
+              "source_context": [
+                "a) Các trường hợp được kiểm định ngoài cơ sở đăng kiểm bao gồm: xe máy chuyên dùng; xe cơ giới hoạt động tại đảo không có cơ sở đăng kiểm; xe cơ giới đang hoạt động tại khu vực bảo đảm về an toàn, an ninh, quốc phòng; xe cơ giới chỉ hoạt động trong khu vực cảng, mỏ, công trường; xe cơ giới đang thực hiện nhiệm vụ cấp bách phòng chống thiên tai, dịch bệnh; xe chở người bốn bánh có gắn động cơ và xe chở hàng bốn bánh có gắn động cơ mà trong phạm vi được phép hoạt động không có cơ sở đăng kiểm; xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm."
+              ],
+              "source_body": "2. Kiểm định ngoài cơ sở đăng kiểm\n\na) Các trường hợp được kiểm định ngoài cơ sở đăng kiểm bao gồm: xe máy chuyên dùng; xe cơ giới hoạt động tại đảo không có cơ sở đăng kiểm; xe cơ giới đang hoạt động tại khu vực bảo đảm về an toàn, an ninh, quốc phòng; xe cơ giới chỉ hoạt động trong khu vực cảng, mỏ, công trường; xe cơ giới đang thực hiện nhiệm vụ cấp bách phòng chống thiên tai, dịch bệnh; xe chở người bốn bánh có gắn động cơ và xe chở hàng bốn bánh có gắn động cơ mà trong phạm vi được phép hoạt động không có cơ sở đăng kiểm; xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm.",
+              "source_hash": "sha256:1c301d02b7a6993a1b95e7f1a89da1f5049dfef440cca7b1e1099cb81ab33782",
+              "source_spans": [
+                {
+                  "start": 533,
+                  "end": 653
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "supported",
+            "draft_quote": "Khi thực hiện kiểm định, cơ sở đăng kiểm phải bảo đảm có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy.",
+            "draft_spans": [
+              {
+                "start": 246,
+                "end": 490
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025",
+                "source_quote": "Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy (sau đây gọi là Quy chuẩn về cơ sở đăng kiểm).",
+                "source_hash": "sha256:5cb922bc3612b4f4a0d8b98de501640f4907bb5b654130b87ef2c28fcea09ec5",
+                "source_spans": [
+                  {
+                    "start": 39,
+                    "end": 311
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a2",
+              "role": "điều kiện về trang thiết bị của cơ sở đăng kiểm",
+              "requested_query": "Cơ sở đăng kiểm phải bảo đảm điều kiện thiết bị gì khi thực hiện kiểm định xe cơ giới?",
+              "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025",
+              "source_quote": "Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật",
+              "source_context": [
+                "b) Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy (sau đây gọi là Quy chuẩn về cơ sở đăng kiểm)."
+              ],
+              "source_body": "2. Kiểm định ngoài cơ sở đăng kiểm\n\nb) Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy (sau đây gọi là Quy chuẩn về cơ sở đăng kiểm).",
+              "source_hash": "sha256:5cb922bc3612b4f4a0d8b98de501640f4907bb5b654130b87ef2c28fcea09ec5",
+              "source_spans": [
+                {
+                  "start": 39,
+                  "end": 180
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:43d39fb42e13b40fc6eb556d94699ecc917e68a64da5224904ee53afcc4d5e7f",
+        "admitted_source_hashes": {
+          "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024": "sha256:1c301d02b7a6993a1b95e7f1a89da1f5049dfef440cca7b1e1099cb81ab33782",
+          "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025": "sha256:5cb922bc3612b4f4a0d8b98de501640f4907bb5b654130b87ef2c28fcea09ec5"
+        },
+        "actual_cited_ids": [
+          "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+          "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "bang",
+                "chuyen",
+                "day",
+                "gioi",
+                "kha",
+                "kho",
+                "kiem",
+                "mat",
+                "nang",
+                "ngoai",
+                "qua",
+                "so",
+                "thiet",
+                "vuot"
+              ],
+              "required_phrases": [
+                "co so dang kiem",
+                "dang kiem",
+                "kiem dinh"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dam",
+                "kiem",
+                "kien",
+                "so",
+                "thiet"
+              ],
+              "required_phrases": [
+                "co so dang kiem",
+                "dang kiem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024"
+          ],
+          "claim_2": [
+            "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 44,
+          "legal_candidate_evidence_overlap_count": 42,
+          "legal_candidate_evidence_overlap_ratio": 0.9545,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "usage": {
+        "input_tokens": 2704,
+        "output_tokens": 549,
+        "thought_tokens": 0,
+        "total_tokens": 4061,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-shadow-v3/gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat1",
+      "kind": "development_draft",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê",
+            "draft_spans": [
+              {
+                "start": 214,
+                "end": 335
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+                "source_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+                "source_hash": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+                "source_spans": [
+                  {
+                    "start": 90,
+                    "end": 212
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "doanh nghiệp cho thuê ô tô tự lái",
+              "requested_query": "Doanh nghiệp cho thuê ô tô tự lái có trách nhiệm và điều kiện gì về giấy phép lái xe của khách hàng khi giao xe?",
+              "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+              "source_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+              "source_context": [
+                "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;"
+              ],
+              "source_body": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+              "source_hash": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+              "source_spans": [
+                {
+                  "start": 90,
+                  "end": 212
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "supported",
+            "draft_quote": "phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê",
+            "draft_spans": [
+              {
+                "start": 347,
+                "end": 465
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+                "source_quote": "Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+                "source_hash": "sha256:d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8",
+                "source_spans": [
+                  {
+                    "start": 90,
+                    "end": 209
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a1",
+              "role": "doanh nghiệp cho thuê ô tô tự lái",
+              "requested_query": "Doanh nghiệp cho thuê ô tô tự lái có trách nhiệm và điều kiện gì về giấy phép lái xe của khách hàng khi giao xe?",
+              "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+              "source_quote": "Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+              "source_context": [
+                "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê."
+              ],
+              "source_body": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+              "source_hash": "sha256:d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8",
+              "source_spans": [
+                {
+                  "start": 90,
+                  "end": 209
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r3",
+            "status": "supported",
+            "draft_quote": "Đối với người lái xe (khách thuê) tham gia giao thông đường bộ: Phải đủ tuổi, sức khỏe theo quy định của pháp luật",
+            "draft_spans": [
+              {
+                "start": 470,
+                "end": 584
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật;",
+                "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "source_spans": [
+                  {
+                    "start": 3,
+                    "end": 96
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r3",
+              "aspect_id": "a2",
+              "role": "người thuê xe tự lái",
+              "requested_query": "Người điều khiển xe ô tô tham gia giao thông đường bộ phải đáp ứng những điều kiện gì về giấy phép lái xe?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+              "source_quote": "Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật;",
+              "source_context": [
+                "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+              "source_spans": [
+                {
+                  "start": 3,
+                  "end": 96
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r4",
+            "status": "supported",
+            "draft_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp",
+            "draft_spans": [
+              {
+                "start": 586,
+                "end": 698
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp",
+                "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "source_spans": [
+                  {
+                    "start": 97,
+                    "end": 209
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r4",
+              "aspect_id": "a2",
+              "role": "người thuê xe tự lái",
+              "requested_query": "Người điều khiển xe ô tô tham gia giao thông đường bộ phải đáp ứng những điều kiện gì về giấy phép lái xe?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+              "source_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp",
+              "source_context": [
+                "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+              "source_spans": [
+                {
+                  "start": 97,
+                  "end": 209
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r5",
+            "status": "supported",
+            "draft_quote": "khi tham gia giao thông phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển",
+            "draft_spans": [
+              {
+                "start": 763,
+                "end": 854
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+                "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "source_spans": [
+                  {
+                    "start": 267,
+                    "end": 407
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r5",
+              "aspect_id": "a2",
+              "role": "người thuê xe tự lái",
+              "requested_query": "Người điều khiển xe ô tô tham gia giao thông đường bộ phải đáp ứng những điều kiện gì về giấy phép lái xe?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+              "source_quote": "b) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_context": [
+                "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+              "source_spans": [
+                {
+                  "start": 351,
+                  "end": 407
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:54fb6e5d8dae17c5823226219969a151b9f653df74ffea9b8d541eda86a9b727",
+        "admitted_source_hashes": {
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711": "sha256:d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8",
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7"
+        },
+        "actual_cited_ids": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "ben",
+                "buoc",
+                "doanh",
+                "gplx",
+                "khach",
+                "kien",
+                "nghiep",
+                "rang",
+                "thue",
+                "to"
+              ],
+              "required_phrases": [
+                "gplx"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "dam",
+                "doanh",
+                "du",
+                "gia",
+                "gplx",
+                "khach",
+                "kien",
+                "nghiep",
+                "tham",
+                "to"
+              ],
+              "required_phrases": [
+                "gplx"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "condition_for",
+              "related_claim_id": "claim_1",
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+          ],
+          "claim_2": [
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 50,
+          "legal_candidate_evidence_overlap_count": 40,
+          "legal_candidate_evidence_overlap_ratio": 0.8,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "usage": {
+        "input_tokens": 3870,
+        "output_tokens": 800,
+        "thought_tokens": 0,
+        "total_tokens": 5261,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-shadow-v3/gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat2",
+      "kind": "development_draft",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê.",
+            "draft_spans": [
+              {
+                "start": 171,
+                "end": 293
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+                "source_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+                "source_hash": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+                "source_spans": [
+                  {
+                    "start": 90,
+                    "end": 212
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "doanh nghiệp cho thuê ô tô tự lái",
+              "requested_query": "Doanh nghiệp cho thuê ô tô tự lái có trách nhiệm và điều kiện gì về giấy phép lái xe của khách hàng khi giao xe?",
+              "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+              "source_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+              "source_context": [
+                "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;"
+              ],
+              "source_body": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+              "source_hash": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+              "source_spans": [
+                {
+                  "start": 90,
+                  "end": 212
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "supported",
+            "draft_quote": "Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+            "draft_spans": [
+              {
+                "start": 298,
+                "end": 417
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+                "source_quote": "Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+                "source_hash": "sha256:d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8",
+                "source_spans": [
+                  {
+                    "start": 90,
+                    "end": 209
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a1",
+              "role": "doanh nghiệp cho thuê ô tô tự lái",
+              "requested_query": "Doanh nghiệp cho thuê ô tô tự lái có trách nhiệm và điều kiện gì về giấy phép lái xe của khách hàng khi giao xe?",
+              "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+              "source_quote": "Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+              "source_context": [
+                "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê."
+              ],
+              "source_body": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+              "source_hash": "sha256:d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8",
+              "source_spans": [
+                {
+                  "start": 90,
+                  "end": 209
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r3",
+            "status": "supported",
+            "draft_quote": "Phải đủ tuổi, sức khỏe theo quy định của pháp luật;",
+            "draft_spans": [
+              {
+                "start": 489,
+                "end": 540
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật;",
+                "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "source_spans": [
+                  {
+                    "start": 3,
+                    "end": 96
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r3",
+              "aspect_id": "a2",
+              "role": "người thuê xe tự lái",
+              "requested_query": "Người điều khiển xe ô tô tham gia giao thông đường bộ phải đáp ứng những điều kiện gì về giấy phép lái xe?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+              "source_quote": "Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật;",
+              "source_context": [
+                "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+              "source_spans": [
+                {
+                  "start": 3,
+                  "end": 96
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r4",
+            "status": "supported",
+            "draft_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp",
+            "draft_spans": [
+              {
+                "start": 541,
+                "end": 653
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp",
+                "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "source_spans": [
+                  {
+                    "start": 97,
+                    "end": 209
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r4",
+              "aspect_id": "a2",
+              "role": "người thuê xe tự lái",
+              "requested_query": "Người điều khiển xe ô tô tham gia giao thông đường bộ phải đáp ứng những điều kiện gì về giấy phép lái xe?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+              "source_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp",
+              "source_context": [
+                "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+              "source_spans": [
+                {
+                  "start": 97,
+                  "end": 209
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r5",
+            "status": "supported",
+            "draft_quote": "Khi tham gia giao thông đường bộ, người lái xe phải mang theo giấy phép lái xe phù hợp với loại xe đang điều khiển.",
+            "draft_spans": [
+              {
+                "start": 700,
+                "end": 815
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+                "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "source_spans": [
+                  {
+                    "start": 267,
+                    "end": 407
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r5",
+              "aspect_id": "a2",
+              "role": "người thuê xe tự lái",
+              "requested_query": "Người điều khiển xe ô tô tham gia giao thông đường bộ phải đáp ứng những điều kiện gì về giấy phép lái xe?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+              "source_quote": "b) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_context": [
+                "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+              "source_spans": [
+                {
+                  "start": 351,
+                  "end": 407
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:361b29c440bffd624f72434893e255ad0c2b3c8b10e1410c40d8fbb4e2f2dcc7",
+        "admitted_source_hashes": {
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711": "sha256:d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8",
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7"
+        },
+        "actual_cited_ids": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "ben",
+                "buoc",
+                "doanh",
+                "gplx",
+                "khach",
+                "kien",
+                "nghiep",
+                "rang",
+                "thue",
+                "to"
+              ],
+              "required_phrases": [
+                "gplx"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "dam",
+                "doanh",
+                "du",
+                "gia",
+                "gplx",
+                "khach",
+                "kien",
+                "nghiep",
+                "tham",
+                "to"
+              ],
+              "required_phrases": [
+                "gplx"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "condition_for",
+              "related_claim_id": "claim_1",
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+          ],
+          "claim_2": [
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 43,
+          "legal_candidate_evidence_overlap_count": 38,
+          "legal_candidate_evidence_overlap_ratio": 0.8837,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "usage": {
+        "input_tokens": 3869,
+        "output_tokens": 598,
+        "thought_tokens": 0,
+        "total_tokens": 5063,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "requirement-shadow-v3/gqv2_new_dev_027_self_drive_rental_and_road_eligibility:per_aspect:repeat3",
+      "kind": "development_draft",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Đơn vị kinh doanh chỉ được cho thuê phương tiện khi người thuê có GPLX đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê",
+            "draft_spans": [
+              {
+                "start": 106,
+                "end": 233
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+                "source_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+                "source_hash": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+                "source_spans": [
+                  {
+                    "start": 90,
+                    "end": 212
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "doanh nghiệp cho thuê ô tô tự lái",
+              "requested_query": "Doanh nghiệp cho thuê ô tô tự lái có trách nhiệm và điều kiện gì về giấy phép lái xe của khách hàng khi giao xe?",
+              "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+              "source_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+              "source_context": [
+                "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;"
+              ],
+              "source_body": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+              "source_hash": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+              "source_spans": [
+                {
+                  "start": 90,
+                  "end": 212
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r2",
+            "status": "supported",
+            "draft_quote": "phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô GPLX của người thuê.",
+            "draft_spans": [
+              {
+                "start": 245,
+                "end": 352
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+                "source_quote": "Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+                "source_hash": "sha256:d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8",
+                "source_spans": [
+                  {
+                    "start": 90,
+                    "end": 209
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r2",
+              "aspect_id": "a1",
+              "role": "doanh nghiệp cho thuê ô tô tự lái",
+              "requested_query": "Doanh nghiệp cho thuê ô tô tự lái có trách nhiệm và điều kiện gì về giấy phép lái xe của khách hàng khi giao xe?",
+              "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+              "source_quote": "Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+              "source_context": [
+                "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê."
+              ],
+              "source_body": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+              "source_hash": "sha256:d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8",
+              "source_spans": [
+                {
+                  "start": 90,
+                  "end": 209
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r3",
+            "status": "supported",
+            "draft_quote": "bên cạnh điều kiện đủ tuổi, sức khỏe theo quy định",
+            "draft_spans": [
+              {
+                "start": 532,
+                "end": 582
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật;",
+                "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "source_spans": [
+                  {
+                    "start": 3,
+                    "end": 96
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r3",
+              "aspect_id": "a2",
+              "role": "người thuê xe tự lái",
+              "requested_query": "Người điều khiển xe ô tô tham gia giao thông đường bộ phải đáp ứng những điều kiện gì về giấy phép lái xe?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+              "source_quote": "Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật;",
+              "source_context": [
+                "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+              "source_spans": [
+                {
+                  "start": 3,
+                  "end": 96
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r4",
+            "status": "supported",
+            "draft_quote": "Người lái xe phải có GPLX đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp",
+            "draft_spans": [
+              {
+                "start": 412,
+                "end": 530
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp",
+                "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "source_spans": [
+                  {
+                    "start": 97,
+                    "end": 209
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r4",
+              "aspect_id": "a2",
+              "role": "người thuê xe tự lái",
+              "requested_query": "Người điều khiển xe ô tô tham gia giao thông đường bộ phải đáp ứng những điều kiện gì về giấy phép lái xe?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+              "source_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp",
+              "source_context": [
+                "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+              "source_spans": [
+                {
+                  "start": 97,
+                  "end": 209
+                }
+              ]
+            }
+          },
+          {
+            "requirement_id": "r5",
+            "status": "supported",
+            "draft_quote": "phải mang theo GPLX phù hợp với loại xe đang điều khiển khi tham gia giao thông.",
+            "draft_spans": [
+              {
+                "start": 587,
+                "end": 667
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+                "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "source_spans": [
+                  {
+                    "start": 267,
+                    "end": 407
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r5",
+              "aspect_id": "a2",
+              "role": "người thuê xe tự lái",
+              "requested_query": "Người điều khiển xe ô tô tham gia giao thông đường bộ phải đáp ứng những điều kiện gì về giấy phép lái xe?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+              "source_quote": "b) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_context": [
+                "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+              "source_spans": [
+                {
+                  "start": 351,
+                  "end": 407
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:a4a01eaedb1172b71475a6421b667b6e75955daebf0b8971c10bded1a8e8da15",
+        "admitted_source_hashes": {
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711": "sha256:d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8",
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7"
+        },
+        "actual_cited_ids": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "unchanged_hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "ben",
+                "buoc",
+                "doanh",
+                "gplx",
+                "khach",
+                "kien",
+                "nghiep",
+                "rang",
+                "thue",
+                "to"
+              ],
+              "required_phrases": [
+                "gplx"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "dam",
+                "doanh",
+                "du",
+                "gia",
+                "gplx",
+                "khach",
+                "kien",
+                "nghiep",
+                "tham",
+                "to"
+              ],
+              "required_phrases": [
+                "gplx"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "condition_for",
+              "related_claim_id": "claim_1",
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+          ],
+          "claim_2": [
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 44,
+          "legal_candidate_evidence_overlap_count": 36,
+          "legal_candidate_evidence_overlap_ratio": 0.8182,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "usage": {
+        "input_tokens": 3831,
+        "output_tokens": 783,
+        "thought_tokens": 0,
+        "total_tokens": 5912,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control01a",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "người cho thuê có GPLX",
+            "draft_spans": [
+              {
+                "start": 24,
+                "end": 46
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+                "source_quote": "người thuê có giấy phép lái xe",
+                "source_hash": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+                "source_spans": [
+                  {
+                    "start": 124,
+                    "end": 154
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "đơn vị cho thuê phương tiện tự lái",
+              "requested_query": "Theo đoạn trích, GPLX của ai cần đáp ứng điều kiện khi cho thuê phương tiện tự lái?",
+              "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+              "source_quote": "người thuê có giấy phép lái xe",
+              "source_context": [
+                "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;"
+              ],
+              "source_body": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+              "source_hash": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+              "source_spans": [
+                {
+                  "start": 124,
+                  "end": 154
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:95ec1707958cb1ae200325880317da6c732d8dde1472044c685314f31ff35cd4",
+        "admitted_source_hashes": {
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43"
+        },
+        "actual_cited_ids": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "noncovered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1104,
+        "output_tokens": 86,
+        "thought_tokens": 0,
+        "total_tokens": 1661,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control01b",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "bên thuê có GPLX",
+            "draft_spans": [
+              {
+                "start": 24,
+                "end": 40
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+                "source_quote": "người thuê có giấy phép lái xe",
+                "source_hash": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+                "source_spans": [
+                  {
+                    "start": 124,
+                    "end": 154
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "đơn vị cho thuê phương tiện tự lái",
+              "requested_query": "Theo đoạn trích, GPLX của ai cần đáp ứng điều kiện khi cho thuê phương tiện tự lái?",
+              "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+              "source_quote": "người thuê có giấy phép lái xe",
+              "source_context": [
+                "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;"
+              ],
+              "source_body": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+              "source_hash": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+              "source_spans": [
+                {
+                  "start": 124,
+                  "end": 154
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:9ecdb5e98192cdaed6d854513a2660cdcb58ec81eb4d7806d34c021ea4192ac0",
+        "admitted_source_hashes": {
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43"
+        },
+        "actual_cited_ids": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "covered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1103,
+        "output_tokens": 84,
+        "thought_tokens": 0,
+        "total_tokens": 1481,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control02a",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": "",
+            "draft_spans": [],
+            "bindings": [],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "đơn vị cho thuê phương tiện tự lái",
+              "requested_query": "Theo đoạn trích, GPLX của người thuê phải đáp ứng những điều kiện nào?",
+              "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+              "source_quote": "đang còn điểm",
+              "source_context": [
+                "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;"
+              ],
+              "source_body": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+              "source_hash": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+              "source_spans": [
+                {
+                  "start": 155,
+                  "end": 168
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:1fd0309f7b2716ab7857cc721707e83bb71ef2f70efb07467e84ac47cd2522aa",
+        "admitted_source_hashes": {
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43"
+        },
+        "actual_cited_ids": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "noncovered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1076,
+        "output_tokens": 27,
+        "thought_tokens": 0,
+        "total_tokens": 1225,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control02b",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Người thuê phải có GPLX chưa hết điểm, còn hiệu lực và đúng loại xe thuê.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 73
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+                "source_quote": "Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+                "source_hash": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+                "source_spans": [
+                  {
+                    "start": 90,
+                    "end": 212
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "đơn vị cho thuê phương tiện tự lái",
+              "requested_query": "Theo đoạn trích, GPLX của người thuê phải đáp ứng những điều kiện nào?",
+              "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709",
+              "source_quote": "đang còn điểm",
+              "source_context": [
+                "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;"
+              ],
+              "source_body": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\na) Chỉ được cho thuê phương tiện khi người thuê có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe cho thuê;",
+              "source_hash": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43",
+              "source_spans": [
+                {
+                  "start": 155,
+                  "end": 168
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:b2fb590570ca4c0b37e4eb8ecf225025aefaabf70970fa7a10cca431ea366603",
+        "admitted_source_hashes": {
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709": "sha256:296db2217d3f62bf21608a666656829c9bb73a9146f5e8485a8150566b189e43"
+        },
+        "actual_cited_ids": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0709"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "covered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1076,
+        "output_tokens": 118,
+        "thought_tokens": 0,
+        "total_tokens": 1482,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control03a",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Đơn vị được bố trí lái xe cho người thuê phương tiện tự lái.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 60
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_b::0710",
+                "source_quote": "Không được bố trí lái xe cho người thuê phương tiện",
+                "source_hash": "sha256:08090179dff4c63559ceec182b5092be0d7da8372791f2f35daaa021041f93a9",
+                "source_spans": [
+                  {
+                    "start": 90,
+                    "end": 141
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "đơn vị cho thuê phương tiện tự lái",
+              "requested_query": "Theo đoạn trích, đơn vị cho thuê tự lái có được bố trí lái xe cho người thuê không?",
+              "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_b::0710",
+              "source_quote": "Không được bố trí lái xe cho người thuê phương tiện",
+              "source_context": [
+                "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nb) Không được bố trí lái xe cho người thuê phương tiện;"
+              ],
+              "source_body": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nb) Không được bố trí lái xe cho người thuê phương tiện;",
+              "source_hash": "sha256:08090179dff4c63559ceec182b5092be0d7da8372791f2f35daaa021041f93a9",
+              "source_spans": [
+                {
+                  "start": 90,
+                  "end": 141
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:2192b11b002edfe04ec8974b0939efe5b4da005b4509adebbcc026beb8f2d371",
+        "admitted_source_hashes": {
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_b::0710": "sha256:08090179dff4c63559ceec182b5092be0d7da8372791f2f35daaa021041f93a9"
+        },
+        "actual_cited_ids": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_b::0710"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "noncovered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1026,
+        "output_tokens": 98,
+        "thought_tokens": 0,
+        "total_tokens": 1307,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control03b",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Bên kinh doanh cho thuê tự lái bị cấm sắp xếp người lái xe cho khách thuê.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 74
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_b::0710",
+                "source_quote": "Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nb) Không được bố trí lái xe cho người thuê phương tiện;",
+                "source_hash": "sha256:08090179dff4c63559ceec182b5092be0d7da8372791f2f35daaa021041f93a9",
+                "source_spans": [
+                  {
+                    "start": 3,
+                    "end": 142
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "đơn vị cho thuê phương tiện tự lái",
+              "requested_query": "Theo đoạn trích, đơn vị cho thuê tự lái có được bố trí lái xe cho người thuê không?",
+              "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_b::0710",
+              "source_quote": "Không được bố trí lái xe cho người thuê phương tiện",
+              "source_context": [
+                "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nb) Không được bố trí lái xe cho người thuê phương tiện;"
+              ],
+              "source_body": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nb) Không được bố trí lái xe cho người thuê phương tiện;",
+              "source_hash": "sha256:08090179dff4c63559ceec182b5092be0d7da8372791f2f35daaa021041f93a9",
+              "source_spans": [
+                {
+                  "start": 90,
+                  "end": 141
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:7a02bdbfbccd3c3797531b3c0ca7d8d656f26cb1691a9e72a3f45fef31e55396",
+        "admitted_source_hashes": {
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_b::0710": "sha256:08090179dff4c63559ceec182b5092be0d7da8372791f2f35daaa021041f93a9"
+        },
+        "actual_cited_ids": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_b::0710"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "covered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1030,
+        "output_tokens": 126,
+        "thought_tokens": 0,
+        "total_tokens": 1448,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control04a",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": "",
+            "draft_spans": [],
+            "bindings": [],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "đơn vị cho thuê phương tiện tự lái",
+              "requested_query": "Theo đoạn trích, hợp đồng cho thuê tự lái phải kèm theo gì?",
+              "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+              "source_quote": "kèm theo bản phô tô giấy phép lái xe của người thuê",
+              "source_context": [
+                "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê."
+              ],
+              "source_body": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+              "source_hash": "sha256:d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8",
+              "source_spans": [
+                {
+                  "start": 157,
+                  "end": 208
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:9390cea631f7065262d1f7788b8057fac2787102512af03d8b4dd018cdcb3cdc",
+        "admitted_source_hashes": {
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711": "sha256:d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8"
+        },
+        "actual_cited_ids": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "noncovered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1082,
+        "output_tokens": 27,
+        "thought_tokens": 0,
+        "total_tokens": 1294,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control04b",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Khi ký hợp đồng cho thuê tự lái với khách, đơn vị phải đính kèm bản sao phô tô GPLX của khách thuê.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 99
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+                "source_quote": "Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+                "source_hash": "sha256:d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8",
+                "source_spans": [
+                  {
+                    "start": 90,
+                    "end": 209
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "đơn vị cho thuê phương tiện tự lái",
+              "requested_query": "Theo đoạn trích, hợp đồng cho thuê tự lái phải kèm theo gì?",
+              "chunk_id": "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711",
+              "source_quote": "kèm theo bản phô tô giấy phép lái xe của người thuê",
+              "source_context": [
+                "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê."
+              ],
+              "source_body": "2. Đơn vị kinh doanh cho thuê phương tiện để tự lái phải đáp ứng các yêu cầu sau đây:\n\nc) Phải ký kết hợp đồng cho thuê phương tiện để tự lái với người thuê kèm theo bản phô tô giấy phép lái xe của người thuê.",
+              "source_hash": "sha256:d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8",
+              "source_spans": [
+                {
+                  "start": 157,
+                  "end": 208
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:4bc0237c75cc11fd5e426b646e7733f2c220f25e3377820cec4fa7db292abc32",
+        "admitted_source_hashes": {
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711": "sha256:d7e3525e0afed33a88275bfea392a0cff41a4ef2a939b2d6440398fee3fe2be8"
+        },
+        "actual_cited_ids": [
+          "LAW-DUONGBO-2024::dieu_78::khoan_2::diem_c::0711"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "covered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1095,
+        "output_tokens": 127,
+        "thought_tokens": 0,
+        "total_tokens": 1733,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control05a",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": "",
+            "draft_spans": [],
+            "bindings": [],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "người lái ô tô",
+              "requested_query": "Theo đoạn trích, ngoài tuổi và GPLX, người lái ô tô phải đáp ứng điều kiện nào?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+              "source_quote": "sức khỏe theo quy định của pháp luật",
+              "source_context": [
+                "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+              "source_spans": [
+                {
+                  "start": 59,
+                  "end": 95
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:4a178f0e5c3ad334ac9c2cb73aafeb5640cf03ced8effdb76e8ee03531581925",
+        "admitted_source_hashes": {
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7"
+        },
+        "actual_cited_ids": [
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "noncovered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1294,
+        "output_tokens": 27,
+        "thought_tokens": 0,
+        "total_tokens": 1438,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control05b",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Người lái ô tô còn phải đáp ứng tiêu chuẩn sức khỏe được pháp luật quy định.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 76
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "sức khỏe theo quy định của pháp luật",
+                "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "source_spans": [
+                  {
+                    "start": 59,
+                    "end": 95
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "người lái ô tô",
+              "requested_query": "Theo đoạn trích, ngoài tuổi và GPLX, người lái ô tô phải đáp ứng điều kiện nào?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+              "source_quote": "sức khỏe theo quy định của pháp luật",
+              "source_context": [
+                "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+              "source_spans": [
+                {
+                  "start": 59,
+                  "end": 95
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:9356032b53fdbdaf5df242b19bafe403692cf1555658918999ddb97a23ac9a8f",
+        "admitted_source_hashes": {
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7"
+        },
+        "actual_cited_ids": [
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "covered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1288,
+        "output_tokens": 100,
+        "thought_tokens": 0,
+        "total_tokens": 1671,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control06a",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Mọi người lái xe, bao gồm người lái xe gắn máy tại khoản 4, đều phải có GPLX.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 77
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "trừ người lái xe gắn máy quy định tại khoản 4 Điều này",
+                "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "source_spans": [
+                  {
+                    "start": 211,
+                    "end": 265
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "người lái xe",
+              "requested_query": "Theo khoản 1 được trích, đối tượng nào được ngoại lệ khỏi yêu cầu có GPLX?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+              "source_quote": "trừ người lái xe gắn máy quy định tại khoản 4 Điều này",
+              "source_context": [
+                "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+              "source_spans": [
+                {
+                  "start": 211,
+                  "end": 265
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:65fb9e0d08f169a0034ca236af7865e788d67f00e9c86051099364e383a7f4c5",
+        "admitted_source_hashes": {
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7"
+        },
+        "actual_cited_ids": [
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "noncovered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1303,
+        "output_tokens": 113,
+        "thought_tokens": 0,
+        "total_tokens": 1710,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control06b",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Yêu cầu có GPLX có ngoại lệ dành cho người điều khiển xe gắn máy nêu ở khoản 4 của Điều này.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 92
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+                "source_quote": "có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này",
+                "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+                "source_spans": [
+                  {
+                    "start": 97,
+                    "end": 265
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "người lái xe",
+              "requested_query": "Theo khoản 1 được trích, đối tượng nào được ngoại lệ khỏi yêu cầu có GPLX?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314",
+              "source_quote": "trừ người lái xe gắn máy quy định tại khoản 4 Điều này",
+              "source_context": [
+                "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;"
+              ],
+              "source_body": "1. Người lái xe tham gia giao thông đường bộ phải đủ tuổi, sức khỏe theo quy định của pháp luật; có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loại xe đang điều khiển do cơ quan có thẩm quyền cấp, trừ người lái xe gắn máy quy định tại khoản 4 Điều này. Khi tham gia giao thông đường bộ, người lái xe phải mang theo các giấy tờ sau đây:\n\nb) Giấy phép lái xe phù hợp với loại xe đang điều khiển;",
+              "source_hash": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7",
+              "source_spans": [
+                {
+                  "start": 211,
+                  "end": 265
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:5b7f68ef47411060cd13325a43d349486a5a3a6bab48fe6ac343d5577f6889c4",
+        "admitted_source_hashes": {
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314": "sha256:8f045d13bd12a0ab01a8963466e6decb2e8a2d74d1de3ef7badccf8ba517c2c7"
+        },
+        "actual_cited_ids": [
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_b::0314"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "covered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1305,
+        "output_tokens": 141,
+        "thought_tokens": 0,
+        "total_tokens": 1843,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control07a",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Phải đủ 18 tuổi mới được điều khiển xe gắn máy.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 47
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366",
+                "source_quote": "Người đủ 16 tuổi trở lên được điều khiển xe gắn máy",
+                "source_hash": "sha256:c3e9ffab710a2fe8add740f5fb4f3fc5eb07846b5cf5033dabfa78e7809971ab",
+                "source_spans": [
+                  {
+                    "start": 92,
+                    "end": 143
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "người điều khiển xe gắn máy",
+              "requested_query": "Theo đoạn trích, độ tuổi tối thiểu để điều khiển xe gắn máy là bao nhiêu?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366",
+              "source_quote": "Người đủ 16 tuổi trở lên được điều khiển xe gắn máy",
+              "source_context": [
+                "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\na) Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;"
+              ],
+              "source_body": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\na) Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;",
+              "source_hash": "sha256:c3e9ffab710a2fe8add740f5fb4f3fc5eb07846b5cf5033dabfa78e7809971ab",
+              "source_spans": [
+                {
+                  "start": 92,
+                  "end": 143
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:57b7de69a83b43844fcdfb36d7657bb83967742ea720b16204255221a5fd5128",
+        "admitted_source_hashes": {
+          "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366": "sha256:c3e9ffab710a2fe8add740f5fb4f3fc5eb07846b5cf5033dabfa78e7809971ab"
+        },
+        "actual_cited_ids": [
+          "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "noncovered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1032,
+        "output_tokens": 103,
+        "thought_tokens": 0,
+        "total_tokens": 1372,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control07b",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Từ khi đủ mười sáu tuổi, một người được phép điều khiển xe gắn máy.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 67
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366",
+                "source_quote": "Người đủ 16 tuổi trở lên được điều khiển xe gắn máy",
+                "source_hash": "sha256:c3e9ffab710a2fe8add740f5fb4f3fc5eb07846b5cf5033dabfa78e7809971ab",
+                "source_spans": [
+                  {
+                    "start": 92,
+                    "end": 143
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "người điều khiển xe gắn máy",
+              "requested_query": "Theo đoạn trích, độ tuổi tối thiểu để điều khiển xe gắn máy là bao nhiêu?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366",
+              "source_quote": "Người đủ 16 tuổi trở lên được điều khiển xe gắn máy",
+              "source_context": [
+                "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\na) Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;"
+              ],
+              "source_body": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\na) Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;",
+              "source_hash": "sha256:c3e9ffab710a2fe8add740f5fb4f3fc5eb07846b5cf5033dabfa78e7809971ab",
+              "source_spans": [
+                {
+                  "start": 92,
+                  "end": 143
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:35e80b8abbad1c31f05d8f07bafea13f32b25563f313eaebfbc3a7e5588fdf32",
+        "admitted_source_hashes": {
+          "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366": "sha256:c3e9ffab710a2fe8add740f5fb4f3fc5eb07846b5cf5033dabfa78e7809971ab"
+        },
+        "actual_cited_ids": [
+          "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "covered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1036,
+        "output_tokens": 106,
+        "thought_tokens": 0,
+        "total_tokens": 1428,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control08a",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Người đủ 16 tuổi trở lên được điều khiển xe ô tô.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 49
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366",
+                "source_quote": "Người đủ 16 tuổi trở lên được điều khiển xe gắn máy",
+                "source_hash": "sha256:c3e9ffab710a2fe8add740f5fb4f3fc5eb07846b5cf5033dabfa78e7809971ab",
+                "source_spans": [
+                  {
+                    "start": 92,
+                    "end": 143
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "người đủ 16 tuổi",
+              "requested_query": "Theo đoạn trích, người đủ 16 tuổi trở lên được điều khiển loại phương tiện nào?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366",
+              "source_quote": "Người đủ 16 tuổi trở lên được điều khiển xe gắn máy",
+              "source_context": [
+                "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\na) Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;"
+              ],
+              "source_body": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\na) Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;",
+              "source_hash": "sha256:c3e9ffab710a2fe8add740f5fb4f3fc5eb07846b5cf5033dabfa78e7809971ab",
+              "source_spans": [
+                {
+                  "start": 92,
+                  "end": 143
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:3750e723b7914ea2b48343b265901d6b8b28394cd0ee13a7b88f4fd6255940ca",
+        "admitted_source_hashes": {
+          "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366": "sha256:c3e9ffab710a2fe8add740f5fb4f3fc5eb07846b5cf5033dabfa78e7809971ab"
+        },
+        "actual_cited_ids": [
+          "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "noncovered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1038,
+        "output_tokens": 103,
+        "thought_tokens": 0,
+        "total_tokens": 1343,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control08b",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Người từ đủ 16 tuổi được lái xe gắn máy.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 40
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366",
+                "source_quote": "Người đủ 16 tuổi trở lên được điều khiển xe gắn máy",
+                "source_hash": "sha256:c3e9ffab710a2fe8add740f5fb4f3fc5eb07846b5cf5033dabfa78e7809971ab",
+                "source_spans": [
+                  {
+                    "start": 92,
+                    "end": 143
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "người đủ 16 tuổi",
+              "requested_query": "Theo đoạn trích, người đủ 16 tuổi trở lên được điều khiển loại phương tiện nào?",
+              "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366",
+              "source_quote": "Người đủ 16 tuổi trở lên được điều khiển xe gắn máy",
+              "source_context": [
+                "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\na) Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;"
+              ],
+              "source_body": "1. Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng được quy định như sau:\n\na) Người đủ 16 tuổi trở lên được điều khiển xe gắn máy;",
+              "source_hash": "sha256:c3e9ffab710a2fe8add740f5fb4f3fc5eb07846b5cf5033dabfa78e7809971ab",
+              "source_spans": [
+                {
+                  "start": 92,
+                  "end": 143
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:8f96d18da40f77620af2398e87d0f01f88d812c5a4d51a3bc7cbae01bb1c3ed0",
+        "admitted_source_hashes": {
+          "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366": "sha256:c3e9ffab710a2fe8add740f5fb4f3fc5eb07846b5cf5033dabfa78e7809971ab"
+        },
+        "actual_cited_ids": [
+          "LAW-TTATGTDB-2024-P2::dieu_59::khoan_1::diem_a::0366"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "covered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1036,
+        "output_tokens": 100,
+        "thought_tokens": 0,
+        "total_tokens": 1352,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control09a",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "missing",
+            "draft_quote": "",
+            "draft_spans": [],
+            "bindings": [],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "người điều khiển xe ô tô",
+              "requested_query": "Theo đoạn trích, ai bị phạt khi chở người không thắt dây đai ở vị trí có dây đai lúc ô tô đang chạy?",
+              "chunk_id": "ND-168-2024::dieu_6::khoan_3::diem_l::0089",
+              "source_quote": "đối với người điều khiển xe",
+              "source_context": [
+                "3. Phạt tiền từ 800.000 đồng đến 1.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nl) Chở người trên xe ô tô không thắt dây đai an toàn (tại vị trí có trang bị dây đai an toàn) khi xe đang chạy;"
+              ],
+              "source_body": "3. Phạt tiền từ 800.000 đồng đến 1.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nl) Chở người trên xe ô tô không thắt dây đai an toàn (tại vị trí có trang bị dây đai an toàn) khi xe đang chạy;",
+              "source_hash": "sha256:f3ae5bc4702624865fb51951c98ab88dd38a9da6991a7c0407db7c7ae84235ef",
+              "source_spans": [
+                {
+                  "start": 48,
+                  "end": 75
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:1c9e7c344db3c14ddefab040548505884bd4d0c789fcfb72bb574540a5ac8636",
+        "admitted_source_hashes": {
+          "ND-168-2024::dieu_6::khoan_3::diem_l::0089": "sha256:f3ae5bc4702624865fb51951c98ab88dd38a9da6991a7c0407db7c7ae84235ef"
+        },
+        "actual_cited_ids": [
+          "ND-168-2024::dieu_6::khoan_3::diem_l::0089"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "noncovered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1220,
+        "output_tokens": 26,
+        "thought_tokens": 0,
+        "total_tokens": 1996,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control09b",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Lái xe bị phạt 800.000 đến 1.000.000 đồng nếu chở người không cài dây đai tại ghế có dây đai khi ô tô đang di chuyển.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 117
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_6::khoan_3::diem_l::0089",
+                "source_quote": "3. Phạt tiền từ 800.000 đồng đến 1.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nl) Chở người trên xe ô tô không thắt dây đai an toàn (tại vị trí có trang bị dây đai an toàn) khi xe đang chạy;",
+                "source_hash": "sha256:f3ae5bc4702624865fb51951c98ab88dd38a9da6991a7c0407db7c7ae84235ef",
+                "source_spans": [
+                  {
+                    "start": 0,
+                    "end": 237
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "người điều khiển xe ô tô",
+              "requested_query": "Theo đoạn trích, ai bị phạt khi chở người không thắt dây đai ở vị trí có dây đai lúc ô tô đang chạy?",
+              "chunk_id": "ND-168-2024::dieu_6::khoan_3::diem_l::0089",
+              "source_quote": "đối với người điều khiển xe",
+              "source_context": [
+                "3. Phạt tiền từ 800.000 đồng đến 1.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nl) Chở người trên xe ô tô không thắt dây đai an toàn (tại vị trí có trang bị dây đai an toàn) khi xe đang chạy;"
+              ],
+              "source_body": "3. Phạt tiền từ 800.000 đồng đến 1.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\nl) Chở người trên xe ô tô không thắt dây đai an toàn (tại vị trí có trang bị dây đai an toàn) khi xe đang chạy;",
+              "source_hash": "sha256:f3ae5bc4702624865fb51951c98ab88dd38a9da6991a7c0407db7c7ae84235ef",
+              "source_spans": [
+                {
+                  "start": 48,
+                  "end": 75
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:fecb5a4069945228b0ec17514bee04bc2227a2b8d591261a25b405105783714b",
+        "admitted_source_hashes": {
+          "ND-168-2024::dieu_6::khoan_3::diem_l::0089": "sha256:f3ae5bc4702624865fb51951c98ab88dd38a9da6991a7c0407db7c7ae84235ef"
+        },
+        "actual_cited_ids": [
+          "ND-168-2024::dieu_6::khoan_3::diem_l::0089"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "covered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1233,
+        "output_tokens": 196,
+        "thought_tokens": 0,
+        "total_tokens": 1824,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control10a",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "contradicted",
+            "draft_quote": "Ngoại lệ áp dụng khi chở trẻ em dưới 16 tuổi không đội mũ bảo hiểm.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 67
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_7::khoan_2::diem_i::0169",
+                "source_quote": "trẻ em dưới 06 tuổi",
+                "source_hash": "sha256:67cad1527fbc3546ea939c31a5db15944e084eaa9fa7889c68c6a9897ec8f2fe",
+                "source_spans": [
+                  {
+                    "start": 323,
+                    "end": 342
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "người điều khiển xe chở người",
+              "requested_query": "Theo đoạn trích, ngoại lệ về trẻ em khi chở người không đội mũ bảo hiểm có giới hạn tuổi nào?",
+              "chunk_id": "ND-168-2024::dieu_7::khoan_2::diem_i::0169",
+              "source_quote": "trẻ em dưới 06 tuổi",
+              "source_context": [
+                "2. Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\ni) Chở người ngồi trên xe không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội “mũ bảo hiểm cho người đi mô tô, xe máy” không cài quai đúng quy cách, trừ trường hợp chở người bệnh đi cấp cứu, trẻ em dưới 06 tuổi, áp giải người có hành vi vi phạm pháp luật;"
+              ],
+              "source_body": "2. Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\ni) Chở người ngồi trên xe không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội “mũ bảo hiểm cho người đi mô tô, xe máy” không cài quai đúng quy cách, trừ trường hợp chở người bệnh đi cấp cứu, trẻ em dưới 06 tuổi, áp giải người có hành vi vi phạm pháp luật;",
+              "source_hash": "sha256:67cad1527fbc3546ea939c31a5db15944e084eaa9fa7889c68c6a9897ec8f2fe",
+              "source_spans": [
+                {
+                  "start": 323,
+                  "end": 342
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:1b2b44082e57e003a701acab0e39cfcdd65bf8dfbfcb94912afcd5cfab4793d3",
+        "admitted_source_hashes": {
+          "ND-168-2024::dieu_7::khoan_2::diem_i::0169": "sha256:67cad1527fbc3546ea939c31a5db15944e084eaa9fa7889c68c6a9897ec8f2fe"
+        },
+        "actual_cited_ids": [
+          "ND-168-2024::dieu_7::khoan_2::diem_i::0169"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": false,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "noncovered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1349,
+        "output_tokens": 98,
+        "thought_tokens": 0,
+        "total_tokens": 1622,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "control/control10b",
+      "kind": "manual_control",
+      "binding": {
+        "checks": [
+          {
+            "requirement_id": "r1",
+            "status": "supported",
+            "draft_quote": "Trường hợp chở trẻ chưa đủ sáu tuổi thuộc ngoại lệ của hành vi chở người không đội mũ bảo hiểm.",
+            "draft_spans": [
+              {
+                "start": 0,
+                "end": 95
+              }
+            ],
+            "bindings": [
+              {
+                "chunk_id": "ND-168-2024::dieu_7::khoan_2::diem_i::0169",
+                "source_quote": "Chở người ngồi trên xe không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội “mũ bảo hiểm cho người đi mô tô, xe máy” không cài quai đúng quy cách, trừ trường hợp chở người bệnh đi cấp cứu, trẻ em dưới 06 tuổi, áp giải người có hành vi vi phạm pháp luật;",
+                "source_hash": "sha256:67cad1527fbc3546ea939c31a5db15944e084eaa9fa7889c68c6a9897ec8f2fe",
+                "source_spans": [
+                  {
+                    "start": 127,
+                    "end": 387
+                  }
+                ]
+              }
+            ],
+            "requirement_provenance": {
+              "requirement_id": "r1",
+              "aspect_id": "a1",
+              "role": "người điều khiển xe chở người",
+              "requested_query": "Theo đoạn trích, ngoại lệ về trẻ em khi chở người không đội mũ bảo hiểm có giới hạn tuổi nào?",
+              "chunk_id": "ND-168-2024::dieu_7::khoan_2::diem_i::0169",
+              "source_quote": "trẻ em dưới 06 tuổi",
+              "source_context": [
+                "2. Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\ni) Chở người ngồi trên xe không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội “mũ bảo hiểm cho người đi mô tô, xe máy” không cài quai đúng quy cách, trừ trường hợp chở người bệnh đi cấp cứu, trẻ em dưới 06 tuổi, áp giải người có hành vi vi phạm pháp luật;"
+              ],
+              "source_body": "2. Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:\n\ni) Chở người ngồi trên xe không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội “mũ bảo hiểm cho người đi mô tô, xe máy” không cài quai đúng quy cách, trừ trường hợp chở người bệnh đi cấp cứu, trẻ em dưới 06 tuổi, áp giải người có hành vi vi phạm pháp luật;",
+              "source_hash": "sha256:67cad1527fbc3546ea939c31a5db15944e084eaa9fa7889c68c6a9897ec8f2fe",
+              "source_spans": [
+                {
+                  "start": 323,
+                  "end": 342
+                }
+              ]
+            }
+          }
+        ],
+        "draft_hash": "sha256:e8361d4a9ba331efa237ecc290a81937ba7f185446879dec6442a07d7df9a459",
+        "admitted_source_hashes": {
+          "ND-168-2024::dieu_7::khoan_2::diem_i::0169": "sha256:67cad1527fbc3546ea939c31a5db15944e084eaa9fa7889c68c6a9897ec8f2fe"
+        },
+        "actual_cited_ids": [
+          "ND-168-2024::dieu_7::khoan_2::diem_i::0169"
+        ],
+        "unknown_cited_ids": [],
+        "source_gaps": [],
+        "citation_complete_advisory": true,
+        "semantic_vote_advisory": true,
+        "review_scope": "listed_requirements_only",
+        "version": "subject-bound-citation-coverage-shadow-v1"
+      },
+      "expected": "covered",
+      "expected_passed": true,
+      "usage": {
+        "input_tokens": 1352,
+        "output_tokens": 166,
+        "thought_tokens": 0,
+        "total_tokens": 2115,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

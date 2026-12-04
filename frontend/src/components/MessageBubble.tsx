@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import * as Tooltip from '@radix-ui/react-tooltip'
 import { Copy, RotateCcw, ThumbsDown, ThumbsUp } from 'lucide-react'
 import type {
@@ -37,6 +37,15 @@ const FEEDBACK_CATEGORIES: Array<{ value: FeedbackCategory; label: string }> = [
   { value: 'irrelevant', label: 'Không đúng câu hỏi' },
 ]
 
+const OUTCOME_LABELS: Record<string, string> = {
+  source_abstention: 'Chưa xác minh đủ căn cứ',
+  corpus_gap: 'Chưa có đủ tài liệu',
+  jurisdiction_gap: 'Ngoài phạm vi hiện tại',
+  live_data_gap: 'Cần dữ liệu thực tế',
+  security_refusal: 'Không thể hỗ trợ yêu cầu này',
+  invalid_request: 'Cần gửi lại câu hỏi',
+}
+
 export function MessageBubble({
   message,
   onCitation,
@@ -60,6 +69,8 @@ export function MessageBubble({
 }) {
   const assistant = message.role === 'assistant'
   const finalAnswer = assistant && message.stage === 'completed'
+  const revealEnabled = assistant && message.animateResponse === true && message.stage === 'completed'
+  const { text: visibleContent, complete: revealComplete } = useAdaptiveReveal(message.content, revealEnabled)
   const clarification =
     assistant && message.stage === 'needs_clarification' && !message.clarificationHandled ? message.clarification : null
   const selectedCategories = message.feedbackCategories ?? []
@@ -73,12 +84,12 @@ export function MessageBubble({
   return (
     <article className="message" data-role={message.role}>
       <div className="message-body">
-        {assistant && message.stage && message.stage !== 'completed' ? <ProgressStrip stage={message.stage} /> : null}
-        {message.content ? <p>{message.content}</p> : assistant ? <SkeletonAnswer /> : null}
+        {assistant && message.stage && message.stage !== 'completed' ? <ProgressStrip stage={message.stage} outcomeType={message.outcome?.type} /> : null}
+        {message.content ? <p aria-live={revealEnabled ? undefined : 'polite'}>{visibleContent}</p> : assistant ? <SkeletonAnswer /> : null}
         {clarification ? (
           <ClarificationPrompt prompt={clarification} onSubmit={onClarification} disabled={clarificationDisabled} />
         ) : null}
-        {finalAnswer && message.citations && message.citations.length > 0 ? (
+        {finalAnswer && revealComplete && message.citations && message.citations.length > 0 ? (
           <div className="citation-row">
             {message.citations.map((citation, index) => {
               const display = citationDisplay(citation)
@@ -266,13 +277,13 @@ function ClarificationPrompt({
   )
 }
 
-function ProgressStrip({ stage }: { stage: RequestStage }) {
+function ProgressStrip({ stage, outcomeType }: { stage: RequestStage; outcomeType?: string }) {
   const order: RequestStage[] = ['accepted', 'queued', 'retrieving', 'verifying_sources', 'generating', 'verifying_answer']
   const index = Math.max(0, order.indexOf(stage))
 
   return (
     <div className="progress-strip" aria-live="polite">
-      <span>{STAGE_LABELS[stage]}</span>
+      <span>{outcomeType ? OUTCOME_LABELS[outcomeType] ?? STAGE_LABELS[stage] : STAGE_LABELS[stage]}</span>
       <div>
         {order.map((item, itemIndex) => (
           <i key={item} data-active={itemIndex <= index} />
@@ -280,6 +291,51 @@ function ProgressStrip({ stage }: { stage: RequestStage }) {
       </div>
     </div>
   )
+}
+
+function splitGraphemes(value: string): string[] {
+  if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
+    const segmenter = new Intl.Segmenter('vi', { granularity: 'grapheme' })
+    return Array.from(segmenter.segment(value), (item) => item.segment)
+  }
+  return Array.from(value)
+}
+
+function revealDuration(length: number): number {
+  if (length <= 0) return 0
+  const targetRate = length < 120 ? 30 : length <= 500 ? 48 : length <= 1200 ? 85 : 150
+  return Math.min(7000, Math.max(1200, (length / targetRate) * 1000))
+}
+
+function useAdaptiveReveal(content: string, enabled: boolean): { text: string; complete: boolean } {
+  const graphemes = useMemo(() => splitGraphemes(content), [content])
+  const [visibleCount, setVisibleCount] = useState(enabled ? 0 : graphemes.length)
+
+  useEffect(() => {
+    const reducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!enabled || reducedMotion) {
+      setVisibleCount(graphemes.length)
+      return
+    }
+    setVisibleCount(0)
+    if (graphemes.length === 0) return
+    const tickMs = 32
+    const duration = revealDuration(graphemes.length)
+    const perTick = Math.max(1, Math.ceil(graphemes.length / Math.max(1, duration / tickMs)))
+    const timer = window.setInterval(() => {
+      setVisibleCount((current) => {
+        const next = Math.min(graphemes.length, current + perTick)
+        if (next >= graphemes.length) window.clearInterval(timer)
+        return next
+      })
+    }, tickMs)
+    return () => window.clearInterval(timer)
+  }, [enabled, graphemes])
+
+  return {
+    text: graphemes.slice(0, visibleCount).join(''),
+    complete: visibleCount >= graphemes.length,
+  }
 }
 
 function SkeletonAnswer() {

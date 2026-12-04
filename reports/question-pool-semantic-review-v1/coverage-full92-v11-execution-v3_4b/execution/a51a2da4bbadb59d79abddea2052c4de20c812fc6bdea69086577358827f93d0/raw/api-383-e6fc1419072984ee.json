@@ -1,0 +1,107 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 8625,
+    "completion_tokens": 1468,
+    "total_tokens": 10093,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4219
+    }
+  },
+  "response": {
+    "id": "job_9b1807bfd504df1d",
+    "source_hash": "ab35970a3c43ed48685a90f7a5f53aedf0d52faeec65fe8f380abc06ccb0b661",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc quy định tại điểm c, điểm đ khoản 2 Điều 15 có khoảng cách tính từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc nhỏ hơn 3,2 mét, khối lượng toàn bộ của tổ hợp xe phải giảm 2 tấn trên 1 mét dài ngắn đi của khoảng cách này.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc",
+        "vehicle": "tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc",
+        "action": "phải giảm khối lượng toàn bộ của tổ hợp xe 2 tấn trên 1 mét dài ngắn đi của khoảng cách tính từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc",
+        "conditions": [
+          "Thuộc trường hợp tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc quy định tại điểm c, điểm đ khoản 2 Điều 15",
+          "Có khoảng cách tính từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc nhỏ hơn 3,2 mét"
+        ],
+        "thresholds": [
+          "khoảng cách tính từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc < 3,2 mét",
+          "giảm 2 tấn trên 1 mét dài ngắn đi"
+        ],
+        "exceptions": [],
+        "topic": "Giới hạn khối lượng toàn bộ của tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc"
+      },
+      {
+        "id": "p2",
+        "fact": "Đối với tổ hợp xe ô tô kéo rơ moóc một cụm trục quy định tại điểm a khoản 3 Điều 15 có khoảng cách tính từ tâm lỗ chốt kéo của thanh kéo đến điểm giữa cụm trục của rơ moóc nhỏ hơn 3,7 mét, khối lượng toàn bộ của tổ hợp xe phải giảm 2 tấn trên 1 mét dài ngắn đi của khoảng cách này.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "tổ hợp xe ô tô kéo rơ moóc một cụm trục",
+        "vehicle": "tổ hợp xe ô tô kéo rơ moóc một cụm trục",
+        "action": "phải giảm khối lượng toàn bộ của tổ hợp xe 2 tấn trên 1 mét dài ngắn đi của khoảng cách tính từ tâm lỗ chốt kéo của thanh kéo đến điểm giữa cụm trục của rơ moóc",
+        "conditions": [
+          "Thuộc trường hợp tổ hợp xe ô tô kéo rơ moóc một cụm trục quy định tại điểm a khoản 3 Điều 15",
+          "Có khoảng cách tính từ tâm lỗ chốt kéo của thanh kéo đến điểm giữa cụm trục của rơ moóc nhỏ hơn 3,7 mét"
+        ],
+        "thresholds": [
+          "khoảng cách tính từ tâm lỗ chốt kéo của thanh kéo đến điểm giữa cụm trục của rơ moóc < 3,7 mét",
+          "giảm 2 tấn trên 1 mét dài ngắn đi"
+        ],
+        "exceptions": [],
+        "topic": "Giới hạn khối lượng toàn bộ của tổ hợp xe ô tô kéo rơ moóc một cụm trục"
+      },
+      {
+        "id": "p3",
+        "fact": "Đối với tổ hợp xe ô tô kéo rơ moóc nhiều cụm trục quy định tại điểm b khoản 3 Điều 15 có khoảng cách tính từ tâm lỗ chốt kéo của thanh kéo đến tâm trục trước hoặc điểm giữa của cụm trục trước của rơ moóc nhỏ hơn 3,0 mét, khối lượng toàn bộ của tổ hợp xe phải giảm 2 tấn trên 1 mét dài ngắn đi của khoảng cách này.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "tổ hợp xe ô tô kéo rơ moóc nhiều cụm trục",
+        "vehicle": "tổ hợp xe ô tô kéo rơ moóc nhiều cụm trục",
+        "action": "phải giảm khối lượng toàn bộ của tổ hợp xe 2 tấn trên 1 mét dài ngắn đi của khoảng cách tính từ tâm lỗ chốt kéo của thanh kéo đến tâm trục trước hoặc điểm giữa của cụm trục trước của rơ moóc",
+        "conditions": [
+          "Thuộc trường hợp tổ hợp xe ô tô kéo rơ moóc nhiều cụm trục quy định tại điểm b khoản 3 Điều 15",
+          "Có khoảng cách tính từ tâm lỗ chốt kéo của thanh kéo đến tâm trục trước hoặc điểm giữa của cụm trục trước của rơ moóc nhỏ hơn 3,0 mét"
+        ],
+        "thresholds": [
+          "khoảng cách tính từ tâm lỗ chốt kéo của thanh kéo đến tâm trục trước hoặc điểm giữa của cụm trục trước của rơ moóc < 3,0 mét",
+          "giảm 2 tấn trên 1 mét dài ngắn đi"
+        ],
+        "exceptions": [],
+        "topic": "Giới hạn khối lượng toàn bộ của tổ hợp xe ô tô kéo rơ moóc nhiều cụm trục"
+      }
+    ],
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định mức giảm khối lượng toàn bộ của 3 trường hợp tổ hợp xe khi không đạt yêu cầu khoảng cách trục hoặc chốt kéo chuẩn."
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Đã trích xuất đầy đủ 3 trường hợp giảm giới hạn khối lượng toàn bộ của tổ hợp xe theo khoản 4 Điều 15."
+  },
+  "seconds": 44.88,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

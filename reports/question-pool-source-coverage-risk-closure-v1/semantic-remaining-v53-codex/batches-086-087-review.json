@@ -1,0 +1,614 @@
+{
+  "schema": "codex-source-coverage-review-v1",
+  "review_revision": "semantic-remaining-v53-codex",
+  "input_packet": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v10\\packets.jsonl",
+  "input_packet_sha256": "cb0ffacd415d6708d0f991190362b9e956d76f618bcacd69540de12d33f50405",
+  "packet_hashes": {
+    "86": "57f5f9f1864549ba9222103273f56ada029030e8ce314ef1b37789c5dfc4edb5",
+    "87": "8f5e06b8a48bf4cf98c832c8280d8ca2d5a9b6f3e5f3b313a3f13c7d4f6a43bd"
+  },
+  "official_source": {
+    "instrument": "Thông tư 40/2025/TT-BXD",
+    "issuer": "Bộ Xây dựng",
+    "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+    "pdf": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+    "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+    "corroborating_government_record": "https://vanban.chinhphu.vn/?docid=216144&orggroupid=4&pageid=27160"
+  },
+  "batches": [
+    86,
+    87
+  ],
+  "unit_count": 10,
+  "body_count": 10,
+  "unit_verdicts": {
+    "supported": 10
+  },
+  "body_verdicts": {
+    "complete_external_primary_source": 10
+  },
+  "units": [
+    {
+      "unit_id": "66677be50d02078334c2949b6eb596ccc4267518",
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:89209343fc8d6a4a1a6f1f43",
+      "body_sha256": "d3d715e8af3a2c6f9efd67d0a0896f73d252e2c622216dd2162a9031f505f995",
+      "fact": "Cơ sở đăng kiểm tự định giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng nhưng không được cao hơn giá tối đa theo quyết định của Bộ trưởng Bộ Xây dựng.",
+      "fact_sha256": "15c89494e4b43173a63a81d0773730f7d9fce99d87292f3b237de43fc6954c33",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "packet_batch": 86,
+        "packet_sha256": "57f5f9f1864549ba9222103273f56ada029030e8ce314ef1b37789c5dfc4edb5",
+        "quote_segments": [
+          "1. Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe",
+          "máy chuyên dùng do cơ sở đăng kiểm tự định giá không cao hơn giá tối đa của giá dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng theo quyết định của Bộ trưởng Bộ Xây dựng."
+        ],
+        "official_source_url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "official_pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "source_markdown_missing": true
+      },
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          1,
+          2
+        ],
+        "quotes": [
+          "1. Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe",
+          "máy chuyên dùng do cơ sở đăng kiểm tự định giá không cao hơn giá tối đa của giá dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng theo quyết định của Bộ trưởng Bộ Xây dựng."
+        ],
+        "review_method": "Visual inspection of official PDF page image; text extraction used only to verify exact quote presence"
+      },
+      "dependency_evidence": [],
+      "reason": "The required fact preserves the actor, condition, amount/limit and exception stated in the official text. This confirms source wording only; it does not establish current legal validity, corpus approval or training eligibility.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "e70189b604a4e4ac0d35ea2aac534d2f43f5b490",
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:269ec307d7f0629e894e0e68",
+      "body_sha256": "0ef23681e489292a75097ea634d45ae85f9fc2cbd6601c5ef1017e497eeaa88e",
+      "fact": "Giá tối đa và giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng chưa bao gồm: thuế giá trị gia tăng; lệ phí cấp giấy chứng nhận kiểm định; chi phí lưu trú, di chuyển, thông tin liên lạc, chi phí vận chuyển thiết bị kiểm tra, thuê bãi đỗ, chi phí tháo lắp thiết bị, tiền lương làm việc ngoài giờ, làm việc vào các ngày nghỉ theo quy định pháp luật của đăng kiểm viên, nhân viên nghiệp vụ để thực hiện kiểm định theo yêu cầu của khách hàng.",
+      "fact_sha256": "d3a73a236b3a99dce3c958f3addb459b62680daf51970635e77fcaede50cd2a9",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "packet_batch": 86,
+        "packet_sha256": "57f5f9f1864549ba9222103273f56ada029030e8ce314ef1b37789c5dfc4edb5",
+        "quote_segments": [
+          "2. Giá tối đa, giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng chưa bao gồm: thuế giá trị gia tăng; lệ phí cấp giấy chứng nhận kiểm định; chi phí lưu trú, di chuyển, thông tin liên lạc, chi phí vận chuyển thiết bị kiểm tra, thuê bãi đỗ, chi phí tháo lắp thiết bị, tiền lương làm việc ngoài giờ, làm việc vào các ngày nghỉ theo quy định pháp luật của đăng kiểm viên, nhân viên nghiệp vụ để thực hiện dịch vụ kiểm định theo yêu cầu của khách hàng."
+        ],
+        "official_source_url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "official_pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "source_markdown_missing": true
+      },
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2
+        ],
+        "quotes": [
+          "2. Giá tối đa, giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng chưa bao gồm: thuế giá trị gia tăng; lệ phí cấp giấy chứng nhận kiểm định; chi phí lưu trú, di chuyển, thông tin liên lạc, chi phí vận chuyển thiết bị kiểm tra, thuê bãi đỗ, chi phí tháo lắp thiết bị, tiền lương làm việc ngoài giờ, làm việc vào các ngày nghỉ theo quy định pháp luật của đăng kiểm viên, nhân viên nghiệp vụ để thực hiện dịch vụ kiểm định theo yêu cầu của khách hàng."
+        ],
+        "review_method": "Visual inspection of official PDF page image; text extraction used only to verify exact quote presence"
+      },
+      "dependency_evidence": [],
+      "reason": "The required fact preserves the actor, condition, amount/limit and exception stated in the official text. This confirms source wording only; it does not establish current legal validity, corpus approval or training eligibility.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "62c89f274ac155fe0343c288aa7f308986744f91",
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:d4a1bd4b59e7155b888da9f3",
+      "body_sha256": "3abb762bf4de589a527537281de83a1a7224f04dec2e49ffadc1cc23dc4f8fbb",
+      "fact": "Khách hàng yêu cầu cung cấp dịch vụ kiểm định cho xe cơ giới, xe máy chuyên dùng ngoài cơ sở đăng kiểm phải chi trả cho cơ sở đăng kiểm các chi phí phát sinh thêm (gồm chi phí lưu trú, di chuyển, thông tin liên lạc, chi phí vận chuyển thiết bị kiểm tra, thuê bãi đỗ, chi phí tháo lắp thiết bị) được xác định trên cơ sở chi phí phát sinh thực tế phù hợp với quy định hiện hành.",
+      "fact_sha256": "8c519079098aa82d57224c02104e2de1b19b9301e891c0719358dc07a5073b05",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "packet_batch": 86,
+        "packet_sha256": "57f5f9f1864549ba9222103273f56ada029030e8ce314ef1b37789c5dfc4edb5",
+        "quote_segments": [
+          "3. Trường hợp khách hàng yêu cầu được cung cấp dịch vụ kiểm định cho xe cơ giới, xe máy chuyên dùng ngoài cơ sở đăng kiểm, khách hàng phải chi trả cho cơ sở đăng kiểm các chi phí phát sinh thêm bao gồm: chi phí lưu trú, di chuyển, thông tin liên lạc, chi phí vận chuyển thiết bị kiểm tra, thuê bãi đỗ, chi phí tháo lắp thiết bị. Các chi phí này được xác định trên cơ sở chi phí phát sinh thực tế của cơ sở đăng kiểm, phù hợp với quy định hiện hành."
+        ],
+        "official_source_url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "official_pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "source_markdown_missing": true
+      },
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2
+        ],
+        "quotes": [
+          "3. Trường hợp khách hàng yêu cầu được cung cấp dịch vụ kiểm định cho xe cơ giới, xe máy chuyên dùng ngoài cơ sở đăng kiểm, khách hàng phải chi trả cho cơ sở đăng kiểm các chi phí phát sinh thêm bao gồm: chi phí lưu trú, di chuyển, thông tin liên lạc, chi phí vận chuyển thiết bị kiểm tra, thuê bãi đỗ, chi phí tháo lắp thiết bị. Các chi phí này được xác định trên cơ sở chi phí phát sinh thực tế của cơ sở đăng kiểm, phù hợp với quy định hiện hành."
+        ],
+        "review_method": "Visual inspection of official PDF page image; text extraction used only to verify exact quote presence"
+      },
+      "dependency_evidence": [],
+      "reason": "The required fact preserves the actor, condition, amount/limit and exception stated in the official text. This confirms source wording only; it does not establish current legal validity, corpus approval or training eligibility.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "cd12df01685afcf2a9e6c186fb031cfd303c1544",
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:8546d4f2d92c3593c2c5c945",
+      "body_sha256": "b7492489cbdd9d6db1fc7cf5fbddf1046c52e005a9bfe07e008bccf9f36f389a",
+      "fact": "Thuế giá trị gia tăng và lệ phí cấp giấy chứng nhận kiểm định được thu theo quy định pháp luật hiện hành.",
+      "fact_sha256": "5593afe383d545b6d8e80a23e85df23cda0e8a1228b9381548c4ef5dea2f3108",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "packet_batch": 86,
+        "packet_sha256": "57f5f9f1864549ba9222103273f56ada029030e8ce314ef1b37789c5dfc4edb5",
+        "quote_segments": [
+          "4. Thuế giá trị gia tăng, lệ phí cấp giấy chứng nhận kiểm định được thu theo quy định pháp luật hiện hành."
+        ],
+        "official_source_url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "official_pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "source_markdown_missing": true
+      },
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2
+        ],
+        "quotes": [
+          "4. Thuế giá trị gia tăng, lệ phí cấp giấy chứng nhận kiểm định được thu theo quy định pháp luật hiện hành."
+        ],
+        "review_method": "Visual inspection of official PDF page image; text extraction used only to verify exact quote presence"
+      },
+      "dependency_evidence": [],
+      "reason": "The required fact preserves the actor, condition, amount/limit and exception stated in the official text. This confirms source wording only; it does not establish current legal validity, corpus approval or training eligibility.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "cfaac2b1b281a35e8055d91664a7fd045cc79aa5",
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:3748b1caa07c3f2ffdddce93",
+      "body_sha256": "ed9aee61c0d90e3d491ee8a879882af1ed45f754e12aae43e657fc3af71c9356",
+      "fact": "Đối với loại xe ô tô chở người có cùng khoảng cách trục nhưng được sản xuất hoặc cải tạo thành nhiều kiểu loại khác nhau về số người cho phép chở thì áp dụng giá dịch vụ kiểm định của kiểu loại xe có số người cho phép chở lớn nhất đã được cơ quan có thẩm quyền cấp chứng nhận.",
+      "fact_sha256": "ccd40bfe599dfebfefb997d11dfdc656fc538dd92572b632063a1df8ebd08abe",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "packet_batch": 86,
+        "packet_sha256": "57f5f9f1864549ba9222103273f56ada029030e8ce314ef1b37789c5dfc4edb5",
+        "quote_segments": [
+          "5. Đối với loại xe ô tô chở người có cùng khoảng cách trục nhưng được sản xuất hoặc cải tạo thành nhiều kiểu loại khác nhau về số người cho phép chở thì áp dụng giá dịch vụ kiểm định của kiểu loại xe có số người cho phép chở lớn nhất đã được cơ quan có thẩm quyền cấp chứng nhận."
+        ],
+        "official_source_url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "official_pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "source_markdown_missing": true
+      },
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2
+        ],
+        "quotes": [
+          "5. Đối với loại xe ô tô chở người có cùng khoảng cách trục nhưng được sản xuất hoặc cải tạo thành nhiều kiểu loại khác nhau về số người cho phép chở thì áp dụng giá dịch vụ kiểm định của kiểu loại xe có số người cho phép chở lớn nhất đã được cơ quan có thẩm quyền cấp chứng nhận."
+        ],
+        "review_method": "Visual inspection of official PDF page image; text extraction used only to verify exact quote presence"
+      },
+      "dependency_evidence": [],
+      "reason": "The required fact preserves the actor, condition, amount/limit and exception stated in the official text. This confirms source wording only; it does not establish current legal validity, corpus approval or training eligibility.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "f85a3c2bafe927e199fd2c5757f15331b5fc52bd",
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:efad0f25851aecd13dbcc97f",
+      "body_sha256": "31156726624034e21006aab0c760c45d0c0d5133d5c43d11435812d2d358fb70",
+      "fact": "Giá tối đa và giá cụ thể dịch vụ kiểm định cho xe cơ giới, xe máy chuyên dùng không bao gồm giá dịch vụ kiểm định đối với các thiết bị xếp dỡ, thiết bị áp lực lắp đặt trên xe cơ giới, xe máy chuyên dùng.",
+      "fact_sha256": "42b0087bb21b0018b2e9a404745a056dfa427fc7ab1ba723fd9304d527450f67",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "packet_batch": 87,
+        "packet_sha256": "8f5e06b8a48bf4cf98c832c8280d8ca2d5a9b6f3e5f3b313a3f13c7d4f6a43bd",
+        "quote_segments": [
+          "6. Giá tối đa, giá cụ thể dịch vụ kiểm định cho xe cơ giới, xe máy chuyên dùng không bao gồm giá dịch vụ kiểm định đối với các thiết bị xếp dỡ, thiết bị áp lực lắp đặt trên xe cơ giới, xe máy chuyên dùng."
+        ],
+        "official_source_url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "official_pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "source_markdown_missing": true
+      },
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2
+        ],
+        "quotes": [
+          "6. Giá tối đa, giá cụ thể dịch vụ kiểm định cho xe cơ giới, xe máy chuyên dùng không bao gồm giá dịch vụ kiểm định đối với các thiết bị xếp dỡ, thiết bị áp lực lắp đặt trên xe cơ giới, xe máy chuyên dùng."
+        ],
+        "review_method": "Visual inspection of official PDF page image; text extraction used only to verify exact quote presence"
+      },
+      "dependency_evidence": [],
+      "reason": "The required fact preserves the actor, condition, amount/limit and exception stated in the official text. This confirms source wording only; it does not establish current legal validity, corpus approval or training eligibility.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "d53c53468c93d6c589963a30acfd523abaaf536a",
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:f3681450f310c95144c98f1f",
+      "body_sha256": "325f2e3aec0cbed51cbb40b07465e80203359f97ba1ff04ae5ee19b6ca95b58f",
+      "fact": "Khách hàng yêu cầu cung cấp dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng vào ngoài giờ làm việc của cơ sở đăng kiểm hoặc vào các ngày nghỉ, ngày lễ theo luật lao động phải thanh toán thêm khoản chênh lệch tiền lương phát sinh cho cơ sở đăng kiểm để chi trả chi phí nhân công tương ứng với thời gian làm việc thực tế có xác nhận của khách hàng.",
+      "fact_sha256": "236d8f58957f2693b17e69120eaa37d271e8150415b097ea938c8718f9fd6dd3",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "packet_batch": 87,
+        "packet_sha256": "8f5e06b8a48bf4cf98c832c8280d8ca2d5a9b6f3e5f3b313a3f13c7d4f6a43bd",
+        "quote_segments": [
+          "7. Trường hợp khách hàng yêu cầu cung cấp dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng vào ngoài giờ làm việc của cơ sở đăng kiểm, vào các ngày nghỉ, ngày lễ theo quy định pháp luật về lao động, khách hàng phải thanh toán thêm khoản chênh lệch tiền lương phát sinh cho cơ sở đăng kiểm để chi trả chi phí nhân công thực hiện kiểm định tương ứng với thời gian làm việc thực tế có xác nhận của khách hàng."
+        ],
+        "official_source_url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "official_pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "source_markdown_missing": true
+      },
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2
+        ],
+        "quotes": [
+          "7. Trường hợp khách hàng yêu cầu cung cấp dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng vào ngoài giờ làm việc của cơ sở đăng kiểm, vào các ngày nghỉ, ngày lễ theo quy định pháp luật về lao động, khách hàng phải thanh toán thêm khoản chênh lệch tiền lương phát sinh cho cơ sở đăng kiểm để chi trả chi phí nhân công thực hiện kiểm định tương ứng với thời gian làm việc thực tế có xác nhận của khách hàng."
+        ],
+        "review_method": "Visual inspection of official PDF page image; text extraction used only to verify exact quote presence"
+      },
+      "dependency_evidence": [],
+      "reason": "The required fact preserves the actor, condition, amount/limit and exception stated in the official text. This confirms source wording only; it does not establish current legal validity, corpus approval or training eligibility.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "c2f1371589201dae18191813c7ab0ed484c1fb1a",
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:792467024db20eb89ad4f398",
+      "body_sha256": "0870bae651b0a0ee7ecdd192ef7f05e2dc2acec878c031b1a0e988b08b2b5bfa",
+      "fact": "Xe cơ giới, xe máy chuyên dùng có kết quả kiểm định không đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường nếu được kiểm định lại ngay trong ngày thì giá dịch vụ mỗi lần kiểm định lại thu tối đa bằng 50% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm.",
+      "fact_sha256": "eefa9cb354b7729be5d2ba7bdb3dd0512966dcc562e11056327ae71be1990d4f",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "packet_batch": 87,
+        "packet_sha256": "8f5e06b8a48bf4cf98c832c8280d8ca2d5a9b6f3e5f3b313a3f13c7d4f6a43bd",
+        "quote_segments": [
+          "8. Xe cơ giới, xe máy chuyên dùng có kết quả kiểm định không đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường phải kiểm định lại. Giá dịch vụ các lần kiểm định lại được tính như sau:",
+          "a) Trường hợp xe cơ giới, xe máy chuyên dùng được kiểm định lại ngay trong ngày: giá dịch vụ mỗi lần kiểm định lại xe cơ giới, xe máy chuyên dùng thu tối đa bằng 50% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm."
+        ],
+        "official_source_url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "official_pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "source_markdown_missing": true
+      },
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2
+        ],
+        "quotes": [
+          "8. Xe cơ giới, xe máy chuyên dùng có kết quả kiểm định không đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường phải kiểm định lại. Giá dịch vụ các lần kiểm định lại được tính như sau:",
+          "a) Trường hợp xe cơ giới, xe máy chuyên dùng được kiểm định lại ngay trong ngày: giá dịch vụ mỗi lần kiểm định lại xe cơ giới, xe máy chuyên dùng thu tối đa bằng 50% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm."
+        ],
+        "review_method": "Visual inspection of official PDF page image; text extraction used only to verify exact quote presence"
+      },
+      "dependency_evidence": [],
+      "reason": "The required fact preserves the actor, condition, amount/limit and exception stated in the official text. This confirms source wording only; it does not establish current legal validity, corpus approval or training eligibility.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "3e9807481d30a7fa5c54c751c08ed2e49430d52d",
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:37ab76b5c60deb5ee24654d5",
+      "body_sha256": "8348e8c18503159cc8617d0c718e6c93ad0467d381e0dc17d05ca278a251305e",
+      "fact": "Xe cơ giới, xe máy chuyên dùng có kết quả kiểm định không đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường nếu kiểm định lại vào ngày khác hoặc bởi cơ sở đăng kiểm khác thì giá dịch vụ kiểm định thu bằng 100% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm.",
+      "fact_sha256": "2d27b8c451e51e93d7763648b3ac18eb29db9bbca10e56be21b3ebbd391aecbb",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "packet_batch": 87,
+        "packet_sha256": "8f5e06b8a48bf4cf98c832c8280d8ca2d5a9b6f3e5f3b313a3f13c7d4f6a43bd",
+        "quote_segments": [
+          "8. Xe cơ giới, xe máy chuyên dùng có kết quả kiểm định không đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường phải kiểm định lại. Giá dịch vụ các lần kiểm định lại được tính như sau:",
+          "b) Trường hợp xe cơ giới, xe máy chuyên dùng kiểm định lại vào ngày khác hoặc bởi cơ sở đăng kiểm khác thì giá dịch vụ kiểm định thu bằng 100% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm."
+        ],
+        "official_source_url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "official_pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "source_markdown_missing": true
+      },
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2,
+          3
+        ],
+        "quotes": [
+          "8. Xe cơ giới, xe máy chuyên dùng có kết quả kiểm định không đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường phải kiểm định lại. Giá dịch vụ các lần kiểm định lại được tính như sau:",
+          "b) Trường hợp xe cơ giới, xe máy chuyên dùng kiểm định lại vào ngày khác hoặc bởi cơ sở đăng kiểm khác thì giá dịch vụ kiểm định thu bằng 100% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm."
+        ],
+        "review_method": "Visual inspection of official PDF page image; text extraction used only to verify exact quote presence"
+      },
+      "dependency_evidence": [],
+      "reason": "The required fact preserves the actor, condition, amount/limit and exception stated in the official text. This confirms source wording only; it does not establish current legal validity, corpus approval or training eligibility.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "ec54fd42eb863f355bb19ebab6559ae49589b2eb",
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:9c5bbdf75219a94328f6857f",
+      "body_sha256": "54ca19018748ab1055c780a2296c61e6d28a89249df6daa4b4f9577f5033d2da",
+      "fact": "Trường hợp cung cấp dịch vụ kiểm định cho xe cơ giới, xe máy chuyên dùng ngoài cơ sở đăng kiểm, khi đăng kiểm viên đã đến địa điểm thực hiện kiểm định mà khách hàng hủy đề nghị thực hiện dịch vụ thì khách hàng phải trả các chi phí phát sinh thêm theo quy định tại khoản 3 Điều 3.",
+      "fact_sha256": "f7b83dda6c6667319039ae93548d46f0fe5f7b7f27cb7eefc517ebd6b2c3ade2",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "packet_batch": 87,
+        "packet_sha256": "8f5e06b8a48bf4cf98c832c8280d8ca2d5a9b6f3e5f3b313a3f13c7d4f6a43bd",
+        "quote_segments": [
+          "9. Trường hợp cung cấp dịch vụ kiểm định cho xe cơ giới, xe máy chuyên dùng ngoài cơ sở đăng kiểm, khi đăng kiểm viên đã đến địa điểm thực hiện kiểm định mà khách hàng huỷ đề nghị thực hiện dịch vụ, khách hàng phải trả các chi phí theo quy định tại khoản 3 Điều này."
+        ],
+        "official_source_url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "official_pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "source_markdown_missing": true
+      },
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          3
+        ],
+        "quotes": [
+          "9. Trường hợp cung cấp dịch vụ kiểm định cho xe cơ giới, xe máy chuyên dùng ngoài cơ sở đăng kiểm, khi đăng kiểm viên đã đến địa điểm thực hiện kiểm định mà khách hàng huỷ đề nghị thực hiện dịch vụ, khách hàng phải trả các chi phí theo quy định tại khoản 3 Điều này."
+        ],
+        "review_method": "Visual inspection of official PDF page image; text extraction used only to verify exact quote presence"
+      },
+      "dependency_evidence": [
+        {
+          "unit_id": "62c89f274ac155fe0343c288aa7f308986744f91",
+          "quote_segments": [
+            "3. Trường hợp khách hàng yêu cầu được cung cấp dịch vụ kiểm định cho xe cơ giới, xe máy chuyên dùng ngoài cơ sở đăng kiểm, khách hàng phải chi trả cho cơ sở đăng kiểm các chi phí phát sinh thêm bao gồm: chi phí lưu trú, di chuyển, thông tin liên lạc, chi phí vận chuyển thiết bị kiểm tra, thuê bãi đỗ, chi phí tháo lắp thiết bị. Các chi phí này được xác định trên cơ sở chi phí phát sinh thực tế của cơ sở đăng kiểm, phù hợp với quy định hiện hành."
+          ],
+          "role": "cross-reference dependency; clause 3 specifies the reimbursable additional costs"
+        }
+      ],
+      "reason": "The required fact preserves the actor, condition, amount/limit and exception stated in the official text. This confirms source wording only; it does not establish current legal validity, corpus approval or training eligibility.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    }
+  ],
+  "bodies": [
+    {
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:89209343fc8d6a4a1a6f1f43",
+      "body_sha256": "d3d715e8af3a2c6f9efd67d0a0896f73d252e2c622216dd2162a9031f505f995",
+      "verdict": "complete_external_primary_source",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          1,
+          2
+        ],
+        "quotes": [
+          "1. Giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe",
+          "máy chuyên dùng do cơ sở đăng kiểm tự định giá không cao hơn giá tối đa của giá dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng theo quyết định của Bộ trưởng Bộ Xây dựng."
+        ],
+        "page_labels": "printed page numbers 2-3; PDF has 3 pages"
+      },
+      "source_markdown_status": "not present in current checkout; review uses separately hash-pinned official PDF",
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:269ec307d7f0629e894e0e68",
+      "body_sha256": "0ef23681e489292a75097ea634d45ae85f9fc2cbd6601c5ef1017e497eeaa88e",
+      "verdict": "complete_external_primary_source",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2
+        ],
+        "quotes": [
+          "2. Giá tối đa, giá cụ thể dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng chưa bao gồm: thuế giá trị gia tăng; lệ phí cấp giấy chứng nhận kiểm định; chi phí lưu trú, di chuyển, thông tin liên lạc, chi phí vận chuyển thiết bị kiểm tra, thuê bãi đỗ, chi phí tháo lắp thiết bị, tiền lương làm việc ngoài giờ, làm việc vào các ngày nghỉ theo quy định pháp luật của đăng kiểm viên, nhân viên nghiệp vụ để thực hiện dịch vụ kiểm định theo yêu cầu của khách hàng."
+        ],
+        "page_labels": "printed page numbers 2-3; PDF has 3 pages"
+      },
+      "source_markdown_status": "not present in current checkout; review uses separately hash-pinned official PDF",
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:d4a1bd4b59e7155b888da9f3",
+      "body_sha256": "3abb762bf4de589a527537281de83a1a7224f04dec2e49ffadc1cc23dc4f8fbb",
+      "verdict": "complete_external_primary_source",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2
+        ],
+        "quotes": [
+          "3. Trường hợp khách hàng yêu cầu được cung cấp dịch vụ kiểm định cho xe cơ giới, xe máy chuyên dùng ngoài cơ sở đăng kiểm, khách hàng phải chi trả cho cơ sở đăng kiểm các chi phí phát sinh thêm bao gồm: chi phí lưu trú, di chuyển, thông tin liên lạc, chi phí vận chuyển thiết bị kiểm tra, thuê bãi đỗ, chi phí tháo lắp thiết bị. Các chi phí này được xác định trên cơ sở chi phí phát sinh thực tế của cơ sở đăng kiểm, phù hợp với quy định hiện hành."
+        ],
+        "page_labels": "printed page numbers 2-3; PDF has 3 pages"
+      },
+      "source_markdown_status": "not present in current checkout; review uses separately hash-pinned official PDF",
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:8546d4f2d92c3593c2c5c945",
+      "body_sha256": "b7492489cbdd9d6db1fc7cf5fbddf1046c52e005a9bfe07e008bccf9f36f389a",
+      "verdict": "complete_external_primary_source",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2
+        ],
+        "quotes": [
+          "4. Thuế giá trị gia tăng, lệ phí cấp giấy chứng nhận kiểm định được thu theo quy định pháp luật hiện hành."
+        ],
+        "page_labels": "printed page numbers 2-3; PDF has 3 pages"
+      },
+      "source_markdown_status": "not present in current checkout; review uses separately hash-pinned official PDF",
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:3748b1caa07c3f2ffdddce93",
+      "body_sha256": "ed9aee61c0d90e3d491ee8a879882af1ed45f754e12aae43e657fc3af71c9356",
+      "verdict": "complete_external_primary_source",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2
+        ],
+        "quotes": [
+          "5. Đối với loại xe ô tô chở người có cùng khoảng cách trục nhưng được sản xuất hoặc cải tạo thành nhiều kiểu loại khác nhau về số người cho phép chở thì áp dụng giá dịch vụ kiểm định của kiểu loại xe có số người cho phép chở lớn nhất đã được cơ quan có thẩm quyền cấp chứng nhận."
+        ],
+        "page_labels": "printed page numbers 2-3; PDF has 3 pages"
+      },
+      "source_markdown_status": "not present in current checkout; review uses separately hash-pinned official PDF",
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:efad0f25851aecd13dbcc97f",
+      "body_sha256": "31156726624034e21006aab0c760c45d0c0d5133d5c43d11435812d2d358fb70",
+      "verdict": "complete_external_primary_source",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2
+        ],
+        "quotes": [
+          "6. Giá tối đa, giá cụ thể dịch vụ kiểm định cho xe cơ giới, xe máy chuyên dùng không bao gồm giá dịch vụ kiểm định đối với các thiết bị xếp dỡ, thiết bị áp lực lắp đặt trên xe cơ giới, xe máy chuyên dùng."
+        ],
+        "page_labels": "printed page numbers 2-3; PDF has 3 pages"
+      },
+      "source_markdown_status": "not present in current checkout; review uses separately hash-pinned official PDF",
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:f3681450f310c95144c98f1f",
+      "body_sha256": "325f2e3aec0cbed51cbb40b07465e80203359f97ba1ff04ae5ee19b6ca95b58f",
+      "verdict": "complete_external_primary_source",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2
+        ],
+        "quotes": [
+          "7. Trường hợp khách hàng yêu cầu cung cấp dịch vụ kiểm định, miễn kiểm định lần đầu cho xe cơ giới, xe máy chuyên dùng vào ngoài giờ làm việc của cơ sở đăng kiểm, vào các ngày nghỉ, ngày lễ theo quy định pháp luật về lao động, khách hàng phải thanh toán thêm khoản chênh lệch tiền lương phát sinh cho cơ sở đăng kiểm để chi trả chi phí nhân công thực hiện kiểm định tương ứng với thời gian làm việc thực tế có xác nhận của khách hàng."
+        ],
+        "page_labels": "printed page numbers 2-3; PDF has 3 pages"
+      },
+      "source_markdown_status": "not present in current checkout; review uses separately hash-pinned official PDF",
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:792467024db20eb89ad4f398",
+      "body_sha256": "0870bae651b0a0ee7ecdd192ef7f05e2dc2acec878c031b1a0e988b08b2b5bfa",
+      "verdict": "complete_external_primary_source",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2
+        ],
+        "quotes": [
+          "8. Xe cơ giới, xe máy chuyên dùng có kết quả kiểm định không đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường phải kiểm định lại. Giá dịch vụ các lần kiểm định lại được tính như sau:",
+          "a) Trường hợp xe cơ giới, xe máy chuyên dùng được kiểm định lại ngay trong ngày: giá dịch vụ mỗi lần kiểm định lại xe cơ giới, xe máy chuyên dùng thu tối đa bằng 50% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm."
+        ],
+        "page_labels": "printed page numbers 2-3; PDF has 3 pages"
+      },
+      "source_markdown_status": "not present in current checkout; review uses separately hash-pinned official PDF",
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:37ab76b5c60deb5ee24654d5",
+      "body_sha256": "8348e8c18503159cc8617d0c718e6c93ad0467d381e0dc17d05ca278a251305e",
+      "verdict": "complete_external_primary_source",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          2,
+          3
+        ],
+        "quotes": [
+          "8. Xe cơ giới, xe máy chuyên dùng có kết quả kiểm định không đạt yêu cầu về an toàn kỹ thuật và bảo vệ môi trường phải kiểm định lại. Giá dịch vụ các lần kiểm định lại được tính như sau:",
+          "b) Trường hợp xe cơ giới, xe máy chuyên dùng kiểm định lại vào ngày khác hoặc bởi cơ sở đăng kiểm khác thì giá dịch vụ kiểm định thu bằng 100% giá cụ thể dịch vụ kiểm định của cơ sở đăng kiểm."
+        ],
+        "page_labels": "printed page numbers 2-3; PDF has 3 pages"
+      },
+      "source_markdown_status": "not present in current checkout; review uses separately hash-pinned official PDF",
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-40-2025-BXD::dieu_3::coverage_batch_1|sourcebody:9c5bbdf75219a94328f6857f",
+      "body_sha256": "54ca19018748ab1055c780a2296c61e6d28a89249df6daa4b4f9577f5033d2da",
+      "verdict": "complete_external_primary_source",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "official_pdf_evidence": {
+        "url": "https://www.moc.gov.vn/Images/FileVanBan/BXD_40-2025-TT-BXD_28112025.pdf",
+        "local_copy": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v53-codex\\source_refs\\TT-40-2025-TT-BXD-official.pdf",
+        "pdf_sha256": "3eebbc4f817e66f7c0e79fa1ed3979246d90d748fb8c0cb297067ca299785588",
+        "pages": [
+          3
+        ],
+        "quotes": [
+          "9. Trường hợp cung cấp dịch vụ kiểm định cho xe cơ giới, xe máy chuyên dùng ngoài cơ sở đăng kiểm, khi đăng kiểm viên đã đến địa điểm thực hiện kiểm định mà khách hàng huỷ đề nghị thực hiện dịch vụ, khách hàng phải trả các chi phí theo quy định tại khoản 3 Điều này."
+        ],
+        "page_labels": "printed page numbers 2-3; PDF has 3 pages"
+      },
+      "source_markdown_status": "not present in current checkout; review uses separately hash-pinned official PDF",
+      "train_admitted": false
+    }
+  ],
+  "reviewer": "Codex /root (manual source-grounded review)",
+  "train_admitted": false,
+  "dataset_promotion": false,
+  "limitations": [
+    "The source Markdown path recorded in the local ledger is absent. This review uses the Ministry of Construction's official PDF fetched on 2026-11-01 and stores its bytes/hash in this immutable revision.",
+    "The official PDF pages were visually inspected. The body for clause 8(b) has two separated quote segments because point a occurs between the opening condition and point b in the source layout.",
+    "The evidence verifies source text, not whether this instrument is currently effective or whether the local corpus has approved/promoted it.",
+    "No provider calls, TRAIN admission or dataset promotion occurred. The bounded 613-unit set is not proven to represent the whole corpus."
+  ]
+}

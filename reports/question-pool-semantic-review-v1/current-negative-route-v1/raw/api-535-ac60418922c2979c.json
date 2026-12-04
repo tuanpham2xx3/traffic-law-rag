@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4672,
+    "completion_tokens": 463,
+    "total_tokens": 5135,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1270
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0400::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về các chi phí chưa bao gồm trong giá dịch vụ kiểm định xe cơ giới, xe máy chuyên dùng, hoàn toàn không liên quan đến cơ sở giáo dục hay chương trình giảng dạy kiến thức pháp luật trật tự an toàn giao thông đường bộ.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn văn không đề cập đến việc lồng ghép kiến thức vào cơ sở giáo dục mầm non, phổ thông hay nghề nghiệp."
+          }
+        ]
+      },
+      {
+        "id": "s500_0437::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích chỉ nêu nội dung điều tra, giải quyết tai nạn giao thông chưa có dấu hiệu tội phạm bao gồm việc 'Truy tìm phương tiện, người điều khiển phương tiện...', hoàn toàn không đề cập đến việc tạm giữ phương tiện, đồ vật, tài liệu, giấy phép hay chứng chỉ hành nghề.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích thiếu thông tin về nội dung tạm giữ phương tiện, đồ vật, tài liệu, giấy phép hoặc chứng chỉ hành nghề của người điều khiển phương tiện."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 16.36,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

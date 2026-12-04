@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-Dlvkau7_DL_irfcPpcbLgA8",
+  "object": "chat.completion",
+  "created": 1793350439,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_7d37ebb1dd87a04b\",\n  \"source_hash\": \"f04aa86ea112134aa4927cfaabbae305b11026aea6704fbddcd9516530fad5df\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành cho phương tiện của Campuchia bằng văn bản hoặc gia hạn trong Giấy phép liên vận giữa Campuchia và Việt Nam và trả lại Giấy phép liên vận giữa Campuchia và Việt Nam cho tổ chức, cá nhân, đơn vị kinh doanh vận tải.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"amendment\",\n      \"subject\": \"cơ quan có thẩm quyền\",\n      \"vehicle\": \"phương tiện của Campuchia\",\n      \"action\": \"thực hiện gia hạn thời gian lưu hành và trả lại Giấy phép liên vận giữa Campuchia và Việt Nam\",\n      \"conditions\": [\n        \"kể từ khi nhận đủ hồ sơ hợp lệ theo quy định\"\n      ],\n      \"thresholds\": [\n        \"01 ngày làm việc\"\n      ],\n      \"exceptions\": [],\n      \"topic\": \"gia hạn thời gian lưu hành phương tiện Campuchia\"\n    },\n    {\n      \"id\": \"p2\",\n      \"fact\": \"Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định, trường hợp không gia hạn thời gian lưu hành cho phương tiện của Campuchia, cơ quan có thẩm quyền trả lời bằng văn bản nêu rõ lý do cho tổ chức, cá nhân, đơn vị kinh doanh vận tải.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"amendment\",\n      \"subject\": \"cơ quan có thẩm quyền\",\n      \"vehicle\": \"phương tiện của Campuchia\",\n      \"action\": \"trả lời bằng văn bản nêu rõ lý do không gia hạn thời gian lưu hành\",\n      \"conditions\": [\n        \"kể từ khi nhận đủ hồ sơ hợp lệ theo quy định\",\n        \"trường hợp không gia hạn\"\n      ],\n      \"thresholds\": [\n        \"01 ngày làm việc\"\n      ],\n      \"exceptions\": [],\n      \"topic\": \"từ chối gia hạn thời gian lưu hành phương tiện Campuchia\"\n    },\n    {\n      \"id\": \"p3\",\n      \"fact\": \"Kết quả gia hạn thời gian lưu hành cho phương tiện của Campuchia được trả cho tổ chức, cá nhân, đơn vị kinh doanh vận tải bằng các hình thức: Bản điện tử hợp lệ trên VNeID hoặc Cổng dịch vụ công quốc gia, bản giấy văn bản gia hạn (nếu có) và Giấy phép liên vận giữa Campuchia và Việt Nam tại Trung tâm phục vụ hành chính công hoặc được gửi qua dịch vụ bưu chính.\",\n      \"source_unit_id\": \"b2\",\n      \"road_domain\": true,\n      \"classification\": \"amendment\",\n      \"subject\": \"cơ quan có thẩm quyền\",\n      \"vehicle\": \"phương tiện của Campuchia\",\n      \"action\": \"trả kết quả\",\n      \"conditions\": [],\n      \"thresholds\": [],\n      \"exceptions\": [],\n      \"topic\": \"hình thức trả kết quả gia hạn lưu hành phương tiện Campuchia\"\n    }\n  ],\n  \"unresolved_scope\": [],\n  \"completeness_notes\": \"Đã trích xuất đầy đủ các quy định về thời hạn, cách thức giải quyết, từ chối và phương thức trả kết quả gia hạn thời gian lưu hành cho phương tiện Campuchia từ các đoạn sửa đổi, bổ sung b1 và b2.\",\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định sửa đổi điểm b khoản 4 về thời hạn, thẩm quyền thực hiện gia hạn hoặc từ chối gia hạn thời gian lưu hành cho phương tiện của Campuchia.\"\n    },\n    {\n      \"source_unit_id\": \"b2\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định bổ sung điểm c vào khoản 4 về các hình thức trả kết quả gia hạn thời gian lưu hành cho phương tiện của Campuchia.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5616,
+    "completion_tokens": 1064,
+    "total_tokens": 6680,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2241
+    }
+  }
+}

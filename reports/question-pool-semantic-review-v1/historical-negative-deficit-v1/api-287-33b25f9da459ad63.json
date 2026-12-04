@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4251,
+    "completion_tokens": 410,
+    "total_tokens": 4661
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0077::historical-negative-deficit::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage is about motor vehicle insurance claim history and premium adjustments, which is completely unrelated to the inspection fee for re-inspection of motor vehicles."
+      },
+      {
+        "id": "s500_0077::historical-negative-deficit::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage is about inter-modal transport licenses for commercial vehicles, which is completely unrelated to vehicle re-inspection service fees."
+      },
+      {
+        "id": "s500_0405::historical-negative-deficit::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses responsibilities of a driving training facility upon having its license revoked, which is unrelated to highway maintenance organizations providing traffic information."
+      },
+      {
+        "id": "s500_0405::historical-negative-deficit::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage details regulations for truck drivers transporting goods and building materials, unrelated to highway maintenance entities sharing traffic incident information."
+      }
+    ]
+  },
+  "seconds": 2.27
+}

@@ -1,0 +1,54 @@
+{
+  "count_gaps": {
+    "adversarial": {
+      "actual": 1,
+      "minimum": 100
+    },
+    "dev": {
+      "actual": 1,
+      "minimum": 300
+    },
+    "validation": {
+      "actual": 1,
+      "minimum": 150
+    }
+  },
+  "data_problems": [],
+  "decision": "BLOCKED_DATA",
+  "hard_gates": {
+    "cross_issue_contamination_zero": true,
+    "determinism_100": true,
+    "exact_citation_regression_zero": true,
+    "exception_scope_zero": true,
+    "false_open_zero": true,
+    "issue_source_spans": true,
+    "latency_p95": true,
+    "latency_p99": true,
+    "numeric_source_spans": false,
+    "parser_exception_zero": true,
+    "under_clarification_zero": true,
+    "validity_regression_zero": true,
+    "wrong_exact_citation_bypass_zero": true
+  },
+  "promotion_evidence_gaps": [
+    "missing_promotion_evidence"
+  ],
+  "promotion_gates": {},
+  "reviewed_gaps": [
+    "dev:seed-dev-speeding-001",
+    "validation:seed-validation-citation-001",
+    "adversarial:seed-adversarial-missing-vehicle-001",
+    "metamorphic:seed-meta-speeding-001",
+    "metamorphic:seed-meta-speeding-002"
+  ],
+  "score_gates": {
+    "intent_family_floor": true,
+    "intent_macro_f1": true,
+    "metamorphic_consistency": true,
+    "numeric_exact_accuracy": true,
+    "polarity_exception_accuracy": false,
+    "route_accuracy": true,
+    "slot_binding_f1": false,
+    "validation_total_score": true
+  }
+}

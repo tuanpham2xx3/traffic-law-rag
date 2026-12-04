@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4078,
+    "completion_tokens": 512,
+    "total_tokens": 4590
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "coverage_47ddfd200ee160a0::historical-rejudge::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản đề cập đến dịch vụ kiểm định xe cơ giới ngoài cơ sở đăng kiểm, không liên quan đến cơ quan quy định chi tiết các hình thức đào tạo lái xe."
+      },
+      {
+        "id": "coverage_70435219b46c8ff4::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản liệt kê các dịch vụ hỗ trợ vận tải đường bộ nhưng không đề cập đến việc bến xe, bãi đỗ xe, trạm dừng nghỉ có được kết hợp đầu tư xây dựng để thực hiện hoạt động dịch vụ thương mại hay không."
+      },
+      {
+        "id": "coverage_70435219b46c8ff4::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Văn bản chỉ mô tả quy định về bãi đỗ xe và các loại bãi đỗ xe, không chứa thông tin về việc kết hợp đầu tư, xây dựng để thực hiện dịch vụ thương mại."
+      },
+      {
+        "id": "coverage_7693d9d003e094a7::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn nói về trách nhiệm của người điều khiển phương tiện khi gây ra tai nạn giao thông, hoàn toàn không đề cập đến hợp tác quốc tế về trật tự, an toàn giao thông đường bộ."
+      }
+    ]
+  },
+  "seconds": 1.78
+}

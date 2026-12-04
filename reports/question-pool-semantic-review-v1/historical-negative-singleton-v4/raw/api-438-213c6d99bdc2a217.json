@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "model": "ag/claude-sonnet-4-6",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2855,
+    "completion_tokens": 240,
+    "total_tokens": 3095
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0046::historical-rejudge::3",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage discusses recording statements from vehicle operators, victims, witnesses, and other related persons (item d), but does not mention truy tìm (tracking/searching for) phương tiện or người điều khiển phương tiện gây tai nạn. The required fact specifically concerns the activity of tracing/finding vehicles and their operators who caused the accident, which is not present in this passage.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage only mentions ghi lời khai (recording statements) of vehicle operators and others involved, not truy tìm (tracing/searching for) phương tiện and người điều khiển phương tiện gây tai nạn as required by the fact."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 4.48,
+  "timeout_seconds": 90
+}

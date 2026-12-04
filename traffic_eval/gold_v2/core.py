@@ -220,9 +220,14 @@ def review_log_issues(cases: list[dict[str, Any]], review_log: dict[str, Any]) -
     return issues
 
 
+def _evaluation_normalized(value: str) -> str:
+    """Normalize integer zero padding only in evaluation, not serving input."""
+    return re.sub(r'\b0+(\d+)\b', lambda match: str(int(match.group(0))), normalize_text(value))
+
+
 def token_recall(expected: str, actual: str) -> float:
-    expected_tokens = set(normalize_text(expected).split())
-    actual_tokens = set(normalize_text(actual).split())
+    expected_tokens = set(_evaluation_normalized(expected).split())
+    actual_tokens = set(_evaluation_normalized(actual).split())
     if not expected_tokens:
         return 1.0
     return len(expected_tokens & actual_tokens) / len(expected_tokens)
@@ -237,9 +242,51 @@ def _numeric_fact_covered(expected: str, actual: str, *, lexical_recall: float) 
     lexical floor prevents an unrelated list containing the same numbers from
     passing.
     """
-    expected_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)?\b", normalize_text(expected)))
-    actual_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)?\b", normalize_text(actual)))
+    expected_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)?\b", _evaluation_normalized(expected)))
+    actual_numbers = set(re.findall(r"\b\d+(?:[.,]\d+)?\b", _evaluation_normalized(actual)))
     return len(expected_numbers) >= 2 and expected_numbers <= actual_numbers and lexical_recall >= 0.5
+
+
+_FACT_CONNECTOR_TOKENS = {
+    "co", "cua", "cho", "la", "ma", "phai", "thi", "thoi", "gian", "va",
+}
+
+
+def _fact_semantic_tokens(value: str) -> set[str]:
+    """Return deterministic content tokens for conservative fact matching.
+
+    This is deliberately not an embedding or LLM judge: benchmark results must
+    remain reproducible offline.  Only reviewed legal shorthand and a narrow
+    comparative phrase are canonicalized; connector words are then ignored.
+    """
+    normalized = _evaluation_normalized(value)
+    normalized = re.sub(r"\bgplx\b", "giay phep lai xe", normalized)
+    normalized = re.sub(r"\btoi thieu\b", "it nhat", normalized)
+    return {token for token in normalized.split() if token not in _FACT_CONNECTOR_TOKENS}
+
+
+def _semantic_fact_covered(expected: str, actual: str, *, lexical_recall: float) -> tuple[bool, float]:
+    """Accept conservative paraphrases while preserving legal numeric terms."""
+    if lexical_recall < 0.45:
+        return False, 0.0
+    expected_tokens = _fact_semantic_tokens(expected)
+    actual_tokens = _fact_semantic_tokens(actual)
+    if not expected_tokens:
+        return True, 1.0
+    semantic_recall = len(expected_tokens & actual_tokens) / len(expected_tokens)
+    if semantic_recall < 0.85:
+        return False, semantic_recall
+
+    expected_norm = normalize_text(expected)
+    actual_norm = normalize_text(actual)
+    numeric_units = re.findall(r"\b(\d+)\s+(phut|gio|ngay|thang|nam|diem|trieu)\b", expected_norm)
+    if any(re.search(rf"\b{re.escape(number)}\s+{re.escape(unit)}\b", actual_norm) is None for number, unit in numeric_units):
+        return False, semantic_recall
+
+    expected_negations = {token for token in ("khong", "chua") if token in expected_norm.split()}
+    if not expected_negations <= set(actual_norm.split()):
+        return False, semantic_recall
+    return True, semantic_recall
 
 
 def answer_units(answer: str) -> list[str]:
@@ -284,6 +331,22 @@ def _has_numeric_unit_mismatch(claim_norm: str, unit_norm: str) -> bool:
 
 
 def _has_polarity_mismatch(claim_norm: str, unit_norm: str) -> bool:
+    # A positive forbidden predicate must not match its explicit denial merely
+    # because almost all words overlap. Scope this to the predicate, not every
+    # occurrence of "khong" anywhere in a sentence.
+    for negation in re.finditer(r"\b(?:khong|chua)(?: duoc|phai|can)? ((?:\w+ ){1,4}\w+)", unit_norm):
+        predicate = ' '.join(negation.group(1).split()[:3])
+        if any(token in {'khong', 'chua'} for token in predicate.split()):
+            continue
+        if not re.search(rf"\b{re.escape(predicate)}\b", claim_norm):
+            continue
+        if re.search(rf"\b(?:khong|chua)(?: duoc|phai|can)? {re.escape(predicate)}\b", claim_norm):
+            continue
+        occurrences = list(re.finditer(rf"\b{re.escape(predicate)}\b", unit_norm))
+        if occurrences and all(re.search(
+            r"\b(?:khong|chua)(?: duoc|phai|can)? $", unit_norm[:occurrence.start()]
+        ) for occurrence in occurrences):
+            return True
     negated_phrases = ("khong can", "khong phai", "khong duoc")
     for phrase in negated_phrases:
         if phrase not in claim_norm:
@@ -299,6 +362,15 @@ def _has_polarity_mismatch(claim_norm: str, unit_norm: str) -> bool:
     if "phuc hoi" in claim_norm and "ngay" in claim_norm and "bao luu" in unit_norm:
         return True
     if "cung" in claim_norm and any(phrase in unit_norm for phrase in ("khac nhau", "khac biet", "trong khi")):
+        return True
+    if "re trai" in claim_norm and "re phai" in unit_norm and "re trai" not in unit_norm:
+        return True
+    if "re phai" in claim_norm and "re trai" in unit_norm and "re phai" not in unit_norm:
+        return True
+    if (
+        re.search(r"\bvan dat\b", claim_norm)
+        and re.search(r"\b(?:van )?khong dat\b", unit_norm)
+    ):
         return True
     if "da co hieu luc" in claim_norm and (
         re.search(r"\b(?:chua|khong)\b.{0,80}\b(?:co|da co) hieu luc\b", unit_norm)
@@ -328,6 +400,12 @@ def forbidden_claim_match(claim: str, answer: str, *, threshold: float = 0.9) ->
         best_recall = max(best_recall, recall)
         if recall < threshold:
             continue
+        # These composite predicates cannot be assembled from unrelated words
+        # ("tu" in a range, "dong" in engine, law "hieu luc"). Keep mode and
+        # predicate together; keyword overlap alone is not an assertion.
+        if any(predicate in claim_norm and predicate not in unit_norm
+               for predicate in ('tu dong mat hieu luc', 'het hieu luc ngay')):
+            continue
         if _has_scope_mismatch(claim_norm, unit_norm):
             continue
         if _has_numeric_unit_mismatch(claim_norm, unit_norm):
@@ -352,10 +430,20 @@ def evaluate_answer(
     for fact in facts:
         text = fact if isinstance(fact, str) else str(fact.get("text") or "")
         recall = token_recall(text, answer)
+        semantic_passed, semantic_recall = _semantic_fact_covered(text, answer, lexical_recall=recall)
+        expected_numbers = set(re.findall(r'\b\d+\b', _evaluation_normalized(text)))
+        actual_numbers = set(re.findall(r'\b\d+\b', _evaluation_normalized(answer)))
+        numeric_contract_present = expected_numbers <= actual_numbers
         fact_rows.append({
             "text": text,
             "recall": recall,
-            "passed": recall >= fact_threshold or _numeric_fact_covered(text, answer, lexical_recall=recall),
+            "semantic_recall": semantic_recall,
+            "numeric_contract_present": numeric_contract_present,
+            "passed": numeric_contract_present and (
+                recall >= fact_threshold
+                or _numeric_fact_covered(text, answer, lexical_recall=recall)
+                or semantic_passed
+            ),
         })
 
     forbidden_rows = []

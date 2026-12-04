@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-Vg_kav7-M8Wi694PlOKgoA4",
+  "object": "chat.completion",
+  "created": 1793331031,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0137::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn bản chỉ nói về thủ tục cấp giấy phép lưu hành xe, không đề cập đến phôi giấy chứng nhận kiểm định hay tem kiểm định.\"\n    },\n    {\n      \"id\": \"s500_0137::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn bản quy định về dịch vụ hỗ trợ vận tải đường bộ, không liên quan đến thời hạn sử dụng phôi giấy chứng nhận và tem kiểm định cũ.\"\n    },\n    {\n      \"id\": \"s500_0138::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn bản trình bày thủ tục cấp giấy phép lưu hành xe, không chứa quy định về việc báo cáo khi phát hiện tình huống ở khoản 1.\"\n    },\n    {\n      \"id\": \"s500_0138::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Đoạn văn bản quy định giới hạn trách nhiệm bảo hiểm đối với thiệt hại về tài sản, hoàn toàn không liên quan đến nghĩa vụ báo cáo cơ quan chức năng.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4410,
+    "completion_tokens": 437,
+    "total_tokens": 4847
+  }
+}

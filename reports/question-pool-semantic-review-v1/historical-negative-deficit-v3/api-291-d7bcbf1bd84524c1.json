@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5148,
+    "completion_tokens": 458,
+    "total_tokens": 5606,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1161
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0077::historical-negative-deficit::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về điều chỉnh phí bảo hiểm xe cơ giới, không đề cập đến giá dịch vụ kiểm định hay kiểm định lại xe cơ giới."
+      },
+      {
+        "id": "s500_0077::historical-negative-deficit::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về giấy phép liên vận cho phương tiện vận tải đường bộ quốc tế, không liên quan đến giá dịch vụ kiểm định lại xe cơ giới."
+      },
+      {
+        "id": "s500_0405::historical-negative-deficit::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về trách nhiệm của cơ sở đào tạo lái xe khi bị thu hồi giấy phép, hoàn toàn không liên quan đến việc cung cấp thông tin tình hình giao thông trên đường cao tốc."
+      },
+      {
+        "id": "s500_0405::historical-negative-deficit::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn trích quy định về quy tắc vận chuyển hàng hóa bằng xe ô tô, không liên quan đến trách nhiệm cung cấp thông tin của tổ chức bảo trì đường cao tốc."
+      }
+    ]
+  },
+  "seconds": 14.41,
+  "request_model": "ag/gemini-3.8-flash-high"
+}

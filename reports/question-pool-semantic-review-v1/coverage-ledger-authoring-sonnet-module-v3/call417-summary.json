@@ -1,0 +1,64 @@
+{
+  "request_id": "api-419-39b49c809ebb4df4",
+  "result": {
+    "ok": true,
+    "model": "ag/claude-sonnet-4-6",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 12651,
+      "completion_tokens": 1853,
+      "total_tokens": 14504
+    },
+    "response": {
+      "edits": [
+        {
+          "old": "    try:\n        output.relative_to(package)\n        raise ValueError(\"output_inside_package\")\n    except ValueError as e:\n        if \"output_inside_package\" in str(e):\n            raise",
+          "new": "    if output == package or output.parts[:len(package.parts)] == package.parts:\n        raise ValueError(\"output_inside_package\")"
+        },
+        {
+          "old": "    try:\n        verify_manifest = _import_manifest_verifier()\n        issues = verify_manifest(root, temp)\n        if issues:\n            raise ValueError(f\"manifest_verify_failed_temp:{issues}\")\n    except ImportError:\n        pass\n\n    temp.rename(output)\n\n    try:\n        verify_manifest = _import_manifest_verifier()\n        issues = verify_manifest(root, output)\n        if issues:\n            raise ValueError(f\"manifest_verify_failed_final:{issues}\")\n    except ImportError:\n        pass",
+          "new": "    verify_manifest = _import_manifest_verifier()\n    issues = verify_manifest(root, temp)\n    if issues:\n        raise ValueError(f\"manifest_verify_failed_temp:{issues}\")\n\n    temp.rename(output)\n\n    verify_manifest = _import_manifest_verifier()\n    issues = verify_manifest(root, output)\n    if issues:\n        raise ValueError(f\"manifest_verify_failed_final:{issues}\")"
+        },
+        {
+          "old": "    if temp.exists():\n        import shutil\n        shutil.rmtree(temp)\n    temp.mkdir(parents=True, exist_ok=True)",
+          "new": "    if temp.exists():\n        raise FileExistsError(f\"temp_dir_already_exists:{temp}\")\n    temp.mkdir(parents=True, exist_ok=False)"
+        },
+        {
+          "old": "    model_counts: dict[str, int] = {}",
+          "new": "    model_counts: dict[str, int] = {}\n    wire_model_counts: dict[str, int] = {}"
+        },
+        {
+          "old": "        # Packet receipt\n        receipt_row = {",
+          "new": "        # Count wire model per packet\n        wire_model_counts[actual_wire_model] = wire_model_counts.get(actual_wire_model, 0) + 1\n\n        # Packet receipt\n        receipt_row = {"
+        },
+        {
+          "old": "        if response is None:\n            continue\n\n        # Projected bodies: unit_id=bN\n        proj_bodies = proj.get(\"bodies\", [])\n        # Original packet bodies\n        orig_bodies = packet.get(\"bodies\", [])\n        # Build alias map: bN -> original body\n        alias_map: dict[str, dict] = {}\n        orig_uid_map: dict[str, dict] = {}\n        for i, (pb, ob) in enumerate(zip(proj_bodies, orig_bodies), 1):\n            alias = f\"b{i}\"\n            alias_map[alias] = ob\n            orig_uid = ob.get(\"unit_id\", alias)\n            orig_uid_map[alias] = orig_uid\n\n        total_bodies += len(alias_map)",
+          "new": "        # Projected bodies: unit_id=bN\n        proj_bodies = proj.get(\"bodies\", [])\n        # Original packet bodies\n        orig_bodies = packet.get(\"bodies\", [])\n        # Build alias map: bN -> original body\n        alias_map: dict[str, dict] = {}\n        orig_uid_map: dict[str, dict] = {}\n        for i, (pb, ob) in enumerate(zip(proj_bodies, orig_bodies), 1):\n            alias = f\"b{i}\"\n            alias_map[alias] = ob\n            orig_uid = ob.get(\"unit_id\", alias)\n            orig_uid_map[alias] = orig_uid\n\n        total_bodies += len(alias_map)\n\n        # Build source_bindings: one row per body regardless of extraction status\n        for alias, ob in alias_map.items():\n            orig_uid = orig_uid_map.get(alias, alias)\n            body_text = ob.get(\"text\", \"\")\n            body_sha = ob.get(\"sha256\") or ob.get(\"body_sha256\", \"\")\n            computed_sha = _sha_text(body_text)\n            if body_sha and computed_sha != body_sha:\n                all_errors.append(f\"body_sha256_mismatch:{pid}:{alias}\")\n            source_bindings.append({\n                \"stable_unit_id\": None,\n                \"packet_id\": pid,\n                \"source_unit_id\": orig_uid,\n                \"projected_source_unit_id\": alias,\n                \"body_sha256\": body_sha,\n                \"text\": body_text,\n                \"source_records\": ob.get(\"source_records\") or [],\n            })\n\n        if response is None:\n            continue"
+        },
+        {
+          "old": "            stable_uid = _sha_text(f\"{pid}|{pkt_sha}|{model_uid}|{fact_hash}\")[:40]",
+          "new": "            attempt_pkt_sha = orig_attempt.get(\"packet_sha256\") or \"\"\n            preflight_sha_val = _sha(package / \"preflight.json\")\n            stable_uid = _sha_text(f\"{pid}|{attempt_pkt_sha}|{preflight_sha_val}|{model_uid}|{fact_hash}\")[:40]"
+        },
+        {
+          "old": "            model_val = unit.get(\"model\") or unit.get(\"road_domain\") or \"\"\n            model_counts[model_val] = model_counts.get(model_val, 0) + 1\n",
+          "new": ""
+        },
+        {
+          "old": "            source_bindings.append({\n                \"stable_unit_id\": stable_uid,\n                \"packet_id\": pid,\n                \"source_unit_id\": orig_uid,\n                \"projected_source_unit_id\": alias,\n                \"body_sha256\": body_sha,\n                \"text\": body_text,\n                \"source_records\": ob.get(\"source_records\") or [],\n            })",
+          "new": "            # Update stable_unit_id in the corresponding source_binding row\n            for sb in source_bindings:\n                if sb[\"packet_id\"] == pid and sb[\"projected_source_unit_id\"] == alias and sb[\"stable_unit_id\"] is None:\n                    sb[\"stable_unit_id\"] = stable_uid\n                    break"
+        },
+        {
+          "old": "        \"model_counts\": model_counts,",
+          "new": "        \"model_counts\": wire_model_counts,"
+        }
+      ]
+    },
+    "seconds": 23.84,
+    "timeout_seconds": 90
+  },
+  "request_sha256": "faa6ade8f80a4ec9ecc1ab3c0b44588247c3fd6bb3d6f767f183aa2cfc5d95ae",
+  "raw_sha256": "96edd5eaf67b0e4d283446dd6c6fba83f65e723630e4a4a81be5a324f1239623",
+  "wire_sha256": "75fe83ef6d13cb75b5bba3e71775e6aff856b4fdb169d490d1b4e3029a41a1a5",
+  "request_count_after": 420,
+  "reservation_after": 8675487
+}

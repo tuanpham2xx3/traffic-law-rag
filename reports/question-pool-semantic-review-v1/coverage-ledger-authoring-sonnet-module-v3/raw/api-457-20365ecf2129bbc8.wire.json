@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-msg_vrtx_011CgYKVttWXTNSjpfq2mrYG",
+  "object": "chat.completion",
+  "created": 1793358662,
+  "model": "claude-sonnet-4-6",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"edits\": [\n    {\n      \"old\": \"        assert b[\\\"source_record\\\"] in (body.get(\\\"source_records\\\") or [])\",\n      \"new\": \"        assert b[\\\"source_records\\\"] == body[\\\"source_records\\\"]\"\n    },\n    {\n      \"old\": \"    for required_pin in (\\\"runtime_dir\\\", \\\"state.json\\\", \\\"bulk-summary.json\\\"):\\n        assert any(required_pin in k for k in (manifest.get(\\\"inputs\\\") or {})), f\\\"missing required pin: {required_pin}\\\"\\n    recovered_pin = ROOT / PKG / \\\"recovered-control-api293.json\\\"\\n    if recovered_pin.exists():\\n        assert str(recovered_pin.resolve()) in (manifest.get(\\\"inputs\\\") or {}), \\\"missing recovered-control-api293.json pin\\\"\",\n      \"new\": \"    runtime_dir = Path(result[\\\"runtime_dir\\\"]) if Path(result[\\\"runtime_dir\\\"]).is_absolute() else ROOT / result[\\\"runtime_dir\\\"]\\n    assert str((runtime_dir / \\\"state.json\\\").resolve()) in (manifest.get(\\\"inputs\\\") or {}), \\\"missing state.json pin\\\"\\n    assert str((runtime_dir / \\\"bulk-summary.json\\\").resolve()) in (manifest.get(\\\"inputs\\\") or {}), \\\"missing bulk-summary.json pin\\\"\\n    recovered_pin = ROOT / PKG / \\\"recovered-control-api293.json\\\"\\n    assert str(recovered_pin.resolve()) in (manifest.get(\\\"inputs\\\") or {}), \\\"missing recovered-control-api293.json pin\\\"\"\n    },\n    {\n      \"old\": \"    errors_model = mod.verify_attempt(ROOT, pkg_path, pkt, attempt_wrong_model, None, all_pkts).get(\\\"errors\\\", [])\",\n      \"new\": \"    errors_model = mod.verify_attempt(ROOT, pkg_path, pkt, attempt_wrong_model, ROOT / \\\"reports\\\" / \\\"question-pool-semantic-review-v1\\\", all_pkts).get(\\\"errors\\\", [])\"\n    },\n    {\n      \"old\": \"    errors_missing = mod.verify_attempt(ROOT, pkg_path, pkt, attempt_missing_wire, None, all_pkts).get(\\\"errors\\\", [])\",\n      \"new\": \"    errors_missing = mod.verify_attempt(ROOT, pkg_path, pkt, attempt_missing_wire, ROOT / \\\"reports\\\" / \\\"question-pool-semantic-review-v1\\\", all_pkts).get(\\\"errors\\\", [])\"\n    },\n    {\n      \"old\": \"    errors = mod.verify_attempt(ROOT, pkg_path, pkt, attempt_bad_req, None, all_pkts).get(\\\"errors\\\", [])\",\n      \"new\": \"    errors = mod.verify_attempt(ROOT, pkg_path, pkt, attempt_bad_req, ROOT / \\\"reports\\\" / \\\"question-pool-semantic-review-v1\\\", all_pkts).get(\\\"errors\\\", [])\"\n    },\n    {\n      \"old\": \"        if isinstance(val, dict) and \\\"sha256\\\" in val:\\n            actual = hashlib.sha256(p.read_bytes()).hexdigest()\\n            assert actual == val[\\\"sha256\\\"], f\\\"input hash mismatch: {p_str}\\\"\",\n      \"new\": \"        actual = hashlib.sha256(p.read_bytes()).hexdigest()\\n        assert actual == val[\\\"sha256\\\"], f\\\"input hash mismatch: {p_str}\\\"\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6511,
+    "completion_tokens": 891,
+    "total_tokens": 7402
+  }
+}

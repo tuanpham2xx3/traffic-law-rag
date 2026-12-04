@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4119,
+    "completion_tokens": 430,
+    "total_tokens": 4549
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "coverage_2a6e2b2b9bbb1d82::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses inspection services for motor vehicles outside inspection centers, which is completely unrelated to the purpose of the intelligent traffic management system."
+      },
+      {
+        "id": "coverage_2a6e2b2b9bbb1d82::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses pricing for re-inspecting motor vehicles, which is unrelated to the purpose of the intelligent traffic management system."
+      },
+      {
+        "id": "coverage_47ddfd200ee160a0::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses regulations by the Minister of Transport regarding training forms, content, programs, etc., rather than specifying that the Government regulates other training forms."
+      },
+      {
+        "id": "coverage_47ddfd200ee160a0::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate passage discusses maximum and specific prices for vehicle inspection services, which is completely unrelated to driver training forms."
+      }
+    ]
+  },
+  "seconds": 2.12
+}

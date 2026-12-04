@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-V2TkaqL_JtqA694PqLy7-QI",
+  "object": "chat.completion",
+  "created": 1793352917,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_7306d42cdb98285c\",\n  \"source_hash\": \"e05c3d8c9b56aa1db469552ea1bfe621017d2a132a9949c69e2c09302dec731a\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Tổ chức thu lệ phí nộp 100% số tiền lệ phí thu được vào ngân sách nhà nước (ngân sách trung ương) theo chương, tiểu mục của Mục lục ngân sách nhà nước hiện hành, bao gồm tiền lãi phát sinh (nếu có) trên số dư tài khoản liên quan trong quá trình thu lệ phí; nguồn chi phí trang trải cho việc thu lệ phí được ngân sách nhà nước bố trí trong dự toán của tổ chức thu lệ phí theo chế độ, định mức chi ngân sách nhà nước theo quy định của pháp luật; và tổ chức thu lệ phí khai, thu, nộp lệ phí theo quy định của pháp luật về quản lý thuế.\",\n      \"source_unit_id\": \"b2\",\n      \"road_domain\": false,\n      \"classification\": \"normative\",\n      \"subject\": \"Tổ chức thu lệ phí\",\n      \"vehicle\": null,\n      \"action\": \"nộp 100% số tiền lệ phí thu được vào ngân sách nhà nước (ngân sách trung ương) theo chương, tiểu mục của Mục lục ngân sách nhà nước hiện hành, bao gồm tiền lãi phát sinh (nếu có) trên số dư tài khoản liên quan trong quá trình thu lệ phí; thực hiện khai, thu, nộp lệ phí theo quy định của pháp luật về quản lý thuế\",\n      \"conditions\": [\n        \"theo chương, tiểu mục của Mục lục ngân sách nhà nước hiện hành\",\n        \"bao gồm tiền lãi phát sinh (nếu có) trên số dư tài khoản liên quan trong quá trình thu lệ phí\",\n        \"nguồn chi phí trang trải cho việc thu lệ phí được ngân sách nhà nước bố trí trong dự toán của tổ chức thu lệ phí theo chế độ, định mức chi ngân sách nhà nước theo quy định của pháp luật\",\n        \"theo quy định của pháp luật về quản lý thuế\"\n      ],\n      \"thresholds\": [\n        \"100% số tiền lệ phí thu được\"\n      ],\n      \"exceptions\": [],\n      \"topic\": \"kê khai, thu, nộp lệ phí\"\n    }\n  ],\n  \"unresolved_scope\": \"Ngữ cảnh nguồn không chứa tiêu đề đầy đủ của văn bản TT-155-2025-BTC để xác định loại lệ phí cụ thể được điều chỉnh.\",\n  \"completeness_notes\": \"Đã xử lý toàn bộ các target bodies b1 và b2: b1 là điều khoản viện dẫn thuần túy không có nội dung quy phạm độc lập (reference_dependency); b2 chứa quy định thực chất về nộp lệ phí vào ngân sách và nguồn kinh phí trang trải.\",\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"reference_dependency\",\n      \"reason\": \"Khoản 1 Điều 7 chỉ viện dẫn việc người nộp lệ phí nộp tiền theo quy định tại Nghị định số 362/2025/NĐ-CP mà không có nội dung quy phạm độc lập.\"\n    },\n    {\n      \"source_unit_id\": \"b2\",\n      \"status\": \"extracted\",\n      \"reason\": \"Khoản 2 Điều 7 quy định nghĩa vụ nộp 100% số tiền lệ phí (kèm tiền lãi phát sinh) vào ngân sách trung ương, cơ chế bố trí kinh phí trang trải và áp dụng pháp luật quản lý thuế.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 21079,
+    "completion_tokens": 875,
+    "total_tokens": 21954,
+    "completion_tokens_details": {
+      "reasoning_tokens": 17744
+    }
+  }
+}

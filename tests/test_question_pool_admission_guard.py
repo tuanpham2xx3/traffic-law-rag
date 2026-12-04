@@ -86,6 +86,16 @@ def test_negative_candidate_family_and_current_group_enforced(gate):
         gate.require(row, "negative", [{"chunk_id": "unverified", "canonical_family": "unknown"}])
 
 
+def test_negative_candidate_must_be_actually_admitted_not_merely_assigned_train(gate):
+    row = next(iter(gate.eligible.values()))
+    unadmitted = next(chunk for chunk in gate.chunks.values()
+                      if chunk.get("split") == "train" and chunk.get("train_admitted") is False)
+    candidate = {"chunk_id": unadmitted["chunk_id"],
+                 "canonical_family": unadmitted["canonical_family"]}
+    with pytest.raises(ValueError, match="source_candidate_unverified"):
+        gate.require(row, "negative", [candidate])
+
+
 @pytest.mark.parametrize("name", list(guard.PINS))
 def test_any_pinned_artifact_mutation_fails(tmp_path, name):
     folder = tmp_path / guard.FOLDER

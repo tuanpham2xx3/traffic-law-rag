@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5014,
+    "completion_tokens": 355,
+    "total_tokens": 5369,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1730
+    }
+  },
+  "response": {
+    "id": "job_06906ac0fc555eaf",
+    "source_hash": "a2124c1852592730aaf62471a4a5325fbd2919f6f8adad0a072ac7a418786b7f",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Thông tư này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026.",
+        "source_unit_id": "b1",
+        "road_domain": false,
+        "classification": "validity",
+        "subject": "Thông tư này",
+        "vehicle": null,
+        "action": "có hiệu lực thi hành",
+        "conditions": [],
+        "thresholds": [
+          "từ ngày 01 tháng 7 năm 2026"
+        ],
+        "exceptions": [],
+        "topic": "hiệu lực thi hành"
+      }
+    ],
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Điều khoản thi hành xác định thời điểm có hiệu lực của văn bản; phần nơi nhận và ký duyệt là thông tin hành chính không tạo thành quy phạm độc lập."
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": null
+  },
+  "seconds": 22.55,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

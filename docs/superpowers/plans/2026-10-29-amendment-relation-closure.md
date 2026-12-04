@@ -194,6 +194,16 @@ article. Preserve the source wording and block temporal application for that
 clause pending an authoritative clarification/correction. This is not labelled
 an OCR error. Final evidence and gate will be appended to this checkpoint.
 
+### Superseding source-fidelity decision — ND236 (2026-10-30)
+
+User accepted the literal source wording where the official PDF and saved TVPL
+snapshot agree. Keep `Điều 12` and the printed dates exactly; do not infer a
+replacement reference from subject similarity. The earlier suspicion remains
+historical evidence but must no longer be the sole source/OCR blocking reason.
+Current-law applicability remains a separate temporal/authority gate. Next
+revision must encode this as a hash-pinned source-fidelity resolution without
+mutating historical artifacts.
+
 ### Final integrated checkpoint
 
 ### Superseding checkpoint — integrated-v9 (2026-10-29)
@@ -447,3 +457,12 @@ appendix payload fidelity, temporal phrase splitting and reverse source
 discovery. P6current-law materialization is locked. Do not report this plan as
 fully PASS or these records as production-ready. Resume from the explicit
 blocked-review/timeline/marker-gap artifacts, not from the old27row baseline.
+
+## 2026-11-02 resume checkpoint — ND135 edition chain
+
+- Verified official ND38/2024 Article 60 and Appendix X against captured official PDF, SHA-256 `80a149fd8bfe178523f21ee91f7266e0a8784277c8997e60741fc5e69650d08e`, 71 pages (PDF pp. 69, 71). It amends ND135/2021, effective 2024-05-20.
+- Verified official ND184/2025 Article 21 names ND135 as amended by ND38 and changes Articles 9, 12, 15, and 18. Official Công báo PDF printed pp. 39–41 reviewed; corpus PDF hash `39b1de0315d85dd4ba33cc91c03a5c3480d0fcb204f52c0b77037b9785cb8048`. Local text extraction of this clause was not independently matched in this checkpoint.
+- Verified official ND61/2026 Article 23 against captured official PDF, SHA-256 `95c4c955fb70d8a9f27446b0be8bb059a8cbf91c4a715b447346c181db832668`, 34 pages (PDF p. 21 / printed p. 23): from 2026-04-01 it repeals ND135, Article 60 of ND38, and Article 21 of ND184.
+- Receipt/verifier: `reports/unified37-33-relation-closure-audit-v3/ND-135-closure/`; `py -3 reports/unified37-33-relation-closure-audit-v3/ND-135-closure/verify_evidence.py` → PASS.
+- Disposition: exact ND135 chain is scoped-verified, but 33-instrument bidirectional closure remains blocked. Do not present historical ND135/ND38/ND184 as current after 2026-04-01. No split/question/TRAIN admission; provider calls 0. Continue with remaining closure obligations and protected-family/split reconciliation.
+- Plan-gate correction: the older `STOP_NOT_MET_SOURCE_INTERNAL_REFERENCE_CONFLICT` was superseded by the user's 2026-10-30 decision to preserve the literal ND236 reference where official PDF and TVPL agree. Keep that as historical; it is no longer the active stop gate. The active blockers are the remaining source-closure/payload and protected-split obligations below.

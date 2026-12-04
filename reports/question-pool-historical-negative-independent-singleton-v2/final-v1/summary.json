@@ -1,0 +1,41 @@
+{
+  "sample_pending_completed": 38,
+  "actual_judgment_requests": 41,
+  "schema_invalid_initial": 3,
+  "schema_valid_latest": 38,
+  "provider_labels": {
+    "negative": 35,
+    "unlabeled": 1,
+    "partial": 2
+  },
+  "final_labels": {
+    "negative": 34,
+    "unlabeled": 2,
+    "partial": 2
+  },
+  "conservatively_excluded_disagreement_ids": [
+    "s500_0077::historical-rejudge::0"
+  ],
+  "unlabeled_ids": [
+    "s500_0046::historical-rejudge::0",
+    "s500_0077::historical-rejudge::0"
+  ],
+  "partial_ids": [
+    "s500_0405::historical-rejudge::0",
+    "s500_0468::historical-rejudge::0"
+  ],
+  "pending_provider_review_ids": [],
+  "actual_judgment_usage_including_failedschema": {
+    "prompt_tokens": 116616,
+    "completion_tokens": 12326,
+    "total_tokens": 128942
+  },
+  "actual_models": {
+    "claude-sonnet-4-6": 38
+  },
+  "source_token_split_gate_recertified": false,
+  "train_admitted": false,
+  "global_train_gate": false,
+  "gate": "PASS_SINGLETON_SAMPLE_REVIEW_WITH_EXPLICIT_NONNEGATIVE_DISPOSITIONS",
+  "no_new_historical_negative_falseaccept_established": true
+}

@@ -1,0 +1,39 @@
+{
+  "candidate_k": 50,
+  "corpus_rows": 5030,
+  "corpus_sha256": "b57c93aabcf57fca9c89fade67f76c99b4b68f3543d73bf2c2263320e79448c5",
+  "full_positive_queries_missing_from_top50": 1,
+  "full_positive_queries_with_any_authored_positive": 82,
+  "full_positive_query_recall": {
+    "10": {
+      "denominator": 82,
+      "hits": 76,
+      "rate": 0.926829268292683
+    },
+    "20": {
+      "denominator": 82,
+      "hits": 80,
+      "rate": 0.975609756097561
+    },
+    "50": {
+      "denominator": 82,
+      "hits": 81,
+      "rate": 0.9878048780487805
+    }
+  },
+  "labels_inferred_from_absence": false,
+  "max_latency_ms": 2028.4400999953505,
+  "mean_latency_ms": 141.5758957001706,
+  "mean_pool_size": 50.0,
+  "mean_same_family_candidates": 3.795698924731183,
+  "partial_only_questions_with_exact_partial_support_in_top50": 11,
+  "partial_only_questions_with_partial_hit_at_top50": 11,
+  "partial_queries_with_authored_partial": 11,
+  "provider_calls": 0,
+  "questions": 93,
+  "retriever": "bm25_safe_router",
+  "schema": "question-pool-train-v1-candidate-mining-summary-v1",
+  "serving_mutations": 0,
+  "top50_contains_any_exact_full_fact_set": 81,
+  "unlabeled_not_negative": true
+}

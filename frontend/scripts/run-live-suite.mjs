@@ -12,7 +12,7 @@ const runId = process.env.PENTEST_RUN_ID ?? new Date().toISOString().replace(/[-
 const outputDir = resolve(process.env.PENTEST_OUTPUT_DIR ?? resolve(repoRoot, 'data/laws/eval/live_playwright_gold', runId))
 const targetUrl = process.env.PENTEST_BASE_URL ?? 'https://hoidapgiaothong.pqt69.site/chat'
 const apiOrigin = process.env.PENTEST_API_ORIGIN ?? 'https://apihoidapgiaothong.pqt69.site'
-const python = process.env.PENTEST_PYTHON ?? 'python'
+const python = process.env.PENTEST_PYTHON ?? (process.platform === 'win32' ? 'py' : 'python3')
 const env = { ...process.env, LIVE_PENTEST: '1', PENTEST_RUN_ID: runId, PENTEST_OUTPUT_DIR: outputDir, PENTEST_BASE_URL: targetUrl, PENTEST_API_ORIGIN: apiOrigin }
 await mkdir(outputDir, { recursive: true })
 

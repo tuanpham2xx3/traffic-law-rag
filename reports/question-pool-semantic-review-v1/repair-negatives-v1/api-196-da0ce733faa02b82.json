@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4305,
+    "completion_tokens": 383,
+    "total_tokens": 4688
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0407::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses procedures for issuing vehicle circulation permits, which is unrelated to the report on vehicles past their useful life."
+      },
+      {
+        "id": "s500_0407::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses smart traffic management systems, which is unrelated to the report on vehicles past their useful life."
+      },
+      {
+        "id": "s500_0425::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses cargo loading rules for open-deck trucks, which is unrelated to the inspection authority over military vehicles."
+      },
+      {
+        "id": "s500_0425::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses providing and utilizing information for highway management, which is unrelated to the inspection authority over military vehicles."
+      }
+    ]
+  },
+  "seconds": 2.28
+}

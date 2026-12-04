@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import unicodedata
 from dataclasses import dataclass, replace
 from typing import Any
 
@@ -61,6 +62,45 @@ FIELDS = {
     "reason_code",
 }
 
+SPECIFIC_DOCUMENT_SIGNALS = (
+    "gplx",
+    "bang lai",
+    "giay phep lai xe",
+    "dang ky xe",
+    "ca vet",
+    "bao hiem",
+    "dang kiem",
+    "chung nhan kiem dinh",
+)
+
+
+def _fold(value: str) -> str:
+    decomposed = unicodedata.normalize("NFD", str(value or "").casefold())
+    return " ".join(
+        "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
+        .replace("đ", "d")
+        .split()
+    )
+
+
+def _missing_document_type_override(message: str) -> dict[str, Any] | None:
+    """Ask for the legal document slot when the user only says 'papers'."""
+    folded = _fold(message)
+    if "giay to" not in folded or any(signal in folded for signal in SPECIFIC_DOCUMENT_SIGNALS):
+        return None
+    return {
+        "policy": "allow",
+        "route": "clarification",
+        "intent": "vehicle_docs",
+        "tags": ["vehicle_docs"],
+        "needs_citation": True,
+        "clarifying_question": (
+            "Bạn đang thiếu giấy tờ nào: giấy phép lái xe, đăng ký xe, bảo hiểm bắt buộc hay giấy đăng kiểm?"
+        ),
+        "safe_reply": None,
+        "reason_code": "missing_document_type",
+    }
+
 
 def validate_intake_response(value: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(value, dict) or set(value) != FIELDS:
@@ -81,9 +121,32 @@ def validate_intake_response(value: dict[str, Any]) -> dict[str, Any]:
         raise GeminiRuntimeError("malformed_response")
     if value["policy"] == "refuse" and not value["safe_reply"]:
         raise GeminiRuntimeError("malformed_response")
+    if value["route"] == "clarification" and not value["clarifying_question"]:
+        raise GeminiRuntimeError("malformed_response")
     if value["route"] in {"smalltalk", "onboarding", "out_of_scope"} and not value["safe_reply"]:
         raise GeminiRuntimeError("malformed_response")
     return dict(value)
+
+
+def _admit_non_security_refusal(value: dict[str, Any]) -> dict[str, Any]:
+    """Keep the intake model from becoming a legal-answer authority.
+
+    Explicit security attempts are handled by the deterministic firewall before
+    this classifier runs. A model-side refusal for an ordinary turn is therefore
+    only a routing failure: let the evidence layer decide whether the corpus can
+    answer, and preserve citation requirements for that decision.
+    """
+    if value.get("policy") != "refuse":
+        return value
+    return {
+        **value,
+        "policy": "allow",
+        "route": "legal_answer",
+        "needs_citation": True,
+        "clarifying_question": None,
+        "safe_reply": None,
+        "reason_code": "intake_refusal_admitted_to_rag",
+    }
 
 
 def _prompt(*, message: str, client_tags: tuple[str, ...]) -> str:
@@ -94,7 +157,16 @@ def _prompt(*, message: str, client_tags: tuple[str, ...]) -> str:
         "Never answer a legal claim here. Any question about fines, points, sanctions, deadlines, "
         "documents, authorities, or legal procedure must route to legal_answer or clarification "
         "with needs_citation=true. Greetings may use smalltalk. Refuse only genuinely unsafe or "
-        "policy-violating requests; ordinary off-topic conversation is out_of_scope, not unsafe.\n"
+        "policy-violating requests; ordinary off-topic conversation is out_of_scope, not unsafe. "
+        "Use clarification only when the legal subject itself is unresolved, for example the user says "
+        "'xe tôi bị phạt', 'lỗi này', 'không có giấy tờ', 'xe quá hạn', or mentions an accident without "
+        "enough role/conduct to identify what rule they mean. A question asking when an impounded vehicle "
+        "can be collected also requires clarification when the reason, impound date, and authority are all "
+        "missing; do not invent an impound duration. Ask exactly one short question that names "
+        "the missing subject. Do NOT use clarification merely because a recognized violation lacks a "
+        "vehicle, measurement, or penalty band: speeding, alcohol, lane, passenger-count, stopping, "
+        "licence, registration, and traffic-signal questions must route to legal_answer so the lower "
+        "layer can present the main scenarios.\n"
         f"Allowed policies: {sorted(POLICIES)}\nAllowed routes: {sorted(ROUTES)}\n"
         f"Allowed intents: {sorted(INTENTS)}\nAllowed tags: {sorted(TAGS)}\n"
         f"Required fields: {json.dumps(schema, ensure_ascii=False)}\n"
@@ -124,10 +196,8 @@ class IntakeAgent:
         request_id: str | None = None,
     ) -> IntakeDecision | None:
         prompt = _prompt(message=message, client_tags=client_tags)
-        for used_fallback, model_id, runtime in (
-            (False, PRIMARY_MODEL, self.primary),
-            (True, FALLBACK_MODEL, self.fallback),
-        ):
+        document_override = _missing_document_type_override(message)
+        def run(runtime: GeminiRuntime, *, model_id: str, used_fallback: bool) -> IntakeDecision | None:
             result = runtime.generate(
                 prompt=prompt,
                 query=message,
@@ -141,7 +211,39 @@ class IntakeAgent:
             if result.get("ok"):
                 value = {name: result[name] for name in FIELDS}
                 return IntakeDecision(value, model_id, used_fallback, dict(result.get("meta") or {}))
-        return None
+            return None
+
+        primary = run(self.primary, model_id=PRIMARY_MODEL, used_fallback=False)
+        if primary is not None:
+            primary = IntakeDecision(
+                _admit_non_security_refusal(primary.value),
+                primary.model_id,
+                primary.used_fallback,
+                primary.meta,
+            )
+            if document_override is not None and primary.value["route"] != "clarification":
+                return IntakeDecision(document_override, primary.model_id, primary.used_fallback, primary.meta)
+            # The intake layer only receives turns that deterministic routing
+            # could not resolve. Before admitting an ambiguous turn to the
+            # citation-heavy RAG path, let the cheaper fallback challenge a
+            # primary ``legal_answer`` decision. Prefer one actionable question
+            # over a likely downstream source-abstention.
+            if primary.value["route"] == "legal_answer":
+                challenger = run(self.fallback, model_id=FALLBACK_MODEL, used_fallback=True)
+                if challenger is not None and challenger.value["route"] == "clarification":
+                    return challenger
+            return primary
+        fallback = run(self.fallback, model_id=FALLBACK_MODEL, used_fallback=True)
+        if fallback is not None:
+            fallback = IntakeDecision(
+                _admit_non_security_refusal(fallback.value),
+                fallback.model_id,
+                fallback.used_fallback,
+                fallback.meta,
+            )
+        if fallback is not None and document_override is not None and fallback.value["route"] != "clarification":
+            return IntakeDecision(document_override, fallback.model_id, fallback.used_fallback, fallback.meta)
+        return fallback
 
 
 def build_intake_agent() -> IntakeAgent:

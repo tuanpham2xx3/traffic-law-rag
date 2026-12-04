@@ -1,0 +1,868 @@
+{
+  "schema": "question-pool-admission-audit-v55-codex",
+  "as_of": "2026-11-01",
+  "reviewer": "Codex /root (deterministic source-admission audit; no provider calls)",
+  "provider_calls": 0,
+  "inputs": {
+    "label_ledger": {
+      "path": "reports\\question-pool-current-label-ledger-v2\\per-question-ledger.jsonl",
+      "sha256": "fe4d9fd5c43bd55ea675c3417416a3effbcb7427b6272d2042cce17f1a9fcbbc",
+      "rows": 138
+    },
+    "eligible_source_inventory": {
+      "path": "reports\\question-pool-source-coverage-risk-closure-v1\\dataset-source-eligible138.jsonl",
+      "sha256": "626b98fcabef072666142aa6ba3c9cbb3b81e7d42f964dff5f8c0876380a6163",
+      "rows": 138
+    },
+    "guard_module": {
+      "path": "tools/data/question_pool_admission_guard.py",
+      "sha256": "f271609065e4fe46ffee14b285513fa4cd488958266287c4893f12d8c840c2b8"
+    }
+  },
+  "findings": {
+    "ledger_questions": 138,
+    "historical_negative_units": 300,
+    "negative_units_backed_by_actually_admitted_train_chunk": 183,
+    "negative_units_rejected_by_current_train_admission_gate": 117,
+    "questions_by_admitted_negative_count": {
+      "0": 45,
+      "1": 3,
+      "2": 90
+    },
+    "questions_meeting_two_negative_floor_by_current_source_gate": 90,
+    "questions_below_two_negative_floor": 48,
+    "distinct_questions_affected": 48,
+    "distinct_rejected_chunk_ids": 35,
+    "explanation": "Historical labels counted a negative when its candidate had split=train, even if train_admitted=false. The stricter gate requires an exact candidate chunk with train_admitted=true. This audit measures source eligibility only; it does not rejudge semantic negative labels or admit any question to TRAIN."
+  },
+  "controller_snapshot": {
+    "gate": "CONTINUE_LABEL_TOKEN_SPLIT",
+    "questions": 661,
+    "verified_final_dispositions": 483,
+    "pending_dispositions": 178,
+    "retained_current_train": 132,
+    "train_ready": false
+  },
+  "rejected_candidates": [
+    {
+      "question_id": "coverage_2a6e2b2b9bbb1d82",
+      "negative_id": "coverage_2a6e2b2b9bbb1d82::historical-rejudge::0",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_3::0009",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_2a6e2b2b9bbb1d82",
+      "negative_id": "coverage_2a6e2b2b9bbb1d82::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_b::0015",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_47ddfd200ee160a0",
+      "negative_id": "coverage_47ddfd200ee160a0::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_60",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_8::0387",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_47ddfd200ee160a0",
+      "negative_id": "coverage_47ddfd200ee160a0::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_2::0008",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_47ddfd200ee160a0",
+      "negative_id": "coverage_47ddfd200ee160a0::historical-rejudge::2",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_3::0009",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_70435219b46c8ff4",
+      "negative_id": "coverage_70435219b46c8ff4::historical-rejudge::0",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_71",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_71::0661",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_70435219b46c8ff4",
+      "negative_id": "coverage_70435219b46c8ff4::historical-rejudge::1",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_39",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_1::diem_b::0415",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_7693d9d003e094a7",
+      "negative_id": "coverage_7693d9d003e094a7::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_80",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_c::0541",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_7693d9d003e094a7",
+      "negative_id": "coverage_7693d9d003e094a7::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_b::0015",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_7693d9d003e094a7",
+      "negative_id": "coverage_7693d9d003e094a7::historical-rejudge::2",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_2::0008",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_a7df8ff4365a1ccd",
+      "negative_id": "coverage_a7df8ff4365a1ccd::historical-rejudge::0",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_39",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_1::diem_dd::0418",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_a7df8ff4365a1ccd",
+      "negative_id": "coverage_a7df8ff4365a1ccd::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_b::0015",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_a7df8ff4365a1ccd",
+      "negative_id": "coverage_a7df8ff4365a1ccd::historical-rejudge::2",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_2::0008",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_e35e80dcd225462b",
+      "negative_id": "coverage_e35e80dcd225462b::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_a::0568",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_e35e80dcd225462b",
+      "negative_id": "coverage_e35e80dcd225462b::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_6",
+      "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_6::khoan_3::0043",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_e5011d79e583e973",
+      "negative_id": "coverage_e5011d79e583e973::historical-rejudge::0",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_71",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_71::0661",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_e5011d79e583e973",
+      "negative_id": "coverage_e5011d79e583e973::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_b::0015",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "coverage_e5011d79e583e973",
+      "negative_id": "coverage_e5011d79e583e973::historical-rejudge::2",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_2::0008",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0005",
+      "negative_id": "s500_0005::historical-rejudge::0",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_54",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_c::0533",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0005",
+      "negative_id": "s500_0005::historical-rejudge::1",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_54",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_b::0532",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0011",
+      "negative_id": "s500_0011::historical-rejudge::0",
+      "candidate_family": "ND-166-2024::dieu_7",
+      "chunk_id": "ND-166-2024::dieu_7::khoan_1::0047",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0011",
+      "negative_id": "s500_0011::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_47",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_e::0244",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0020",
+      "negative_id": "s500_0020::historical-rejudge::0",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_b::0015",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0020",
+      "negative_id": "s500_0020::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_8",
+      "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_1::0058",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0020",
+      "negative_id": "s500_0020::historical-rejudge::2",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_68",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_68::khoan_1::0463",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0046",
+      "negative_id": "s500_0046::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_c::0570",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0046",
+      "negative_id": "s500_0046::historical-rejudge::2",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_g::0574",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0046",
+      "negative_id": "s500_0046::historical-rejudge::3",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_d::0571",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0048",
+      "negative_id": "s500_0048::historical-rejudge::0",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_7::0013",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0048",
+      "negative_id": "s500_0048::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_6",
+      "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_6::khoan_3::0043",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0048",
+      "negative_id": "s500_0048::historical-rejudge::2",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_60",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_8::0387",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0054",
+      "negative_id": "s500_0054::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_80",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_c::0541",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0054",
+      "negative_id": "s500_0054::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_80",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_3::0547",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0054",
+      "negative_id": "s500_0054::historical-rejudge::2",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_e::0573",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0054",
+      "negative_id": "s500_0054::historical-rejudge::3",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_80",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_a::0539",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0068",
+      "negative_id": "s500_0068::historical-rejudge::0",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_2::0008",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0068",
+      "negative_id": "s500_0068::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_3::0009",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0077",
+      "negative_id": "s500_0077::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_8",
+      "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_3::0065",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0081",
+      "negative_id": "s500_0081::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_8",
+      "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_3::0065",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0081",
+      "negative_id": "s500_0081::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_47",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_e::0244",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0081",
+      "negative_id": "s500_0081::historical-rejudge::2",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_a::0568",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0089",
+      "negative_id": "s500_0089::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_8",
+      "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_3::0065",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0089",
+      "negative_id": "s500_0089::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_2::0008",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0089",
+      "negative_id": "s500_0089::historical-rejudge::2",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_3::0009",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0090",
+      "negative_id": "s500_0090::historical-rejudge::0",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_40",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_40::khoan_2::0430",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0090",
+      "negative_id": "s500_0090::historical-rejudge::1",
+      "candidate_family": "ND-166-2024::dieu_7",
+      "chunk_id": "ND-166-2024::dieu_7::khoan_1::0047",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0090",
+      "negative_id": "s500_0090::historical-rejudge::2",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_a::0014",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0096",
+      "negative_id": "s500_0096::historical-rejudge::0",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_b::0015",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0096",
+      "negative_id": "s500_0096::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_2::0008",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0106",
+      "negative_id": "s500_0106::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_h::0575",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0106",
+      "negative_id": "s500_0106::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_c::0570",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0106",
+      "negative_id": "s500_0106::historical-rejudge::2",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_e::0573",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0106",
+      "negative_id": "s500_0106::historical-rejudge::3",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_g::0574",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0110",
+      "negative_id": "s500_0110::historical-rejudge::0",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_3::0009",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0110",
+      "negative_id": "s500_0110::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_b::0015",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0120",
+      "negative_id": "s500_0120::historical-rejudge::0",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_54",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_a::0531",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0120",
+      "negative_id": "s500_0120::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_80",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_c::0541",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0120",
+      "negative_id": "s500_0120::historical-rejudge::2",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_80",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_3::0547",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0120",
+      "negative_id": "s500_0120::historical-rejudge::3",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_54",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_c::0533",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0140",
+      "negative_id": "s500_0140::historical-rejudge::0",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_a::0014",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0140",
+      "negative_id": "s500_0140::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_b::0015",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0140",
+      "negative_id": "s500_0140::historical-rejudge::2",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_8",
+      "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_3::0065",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0146",
+      "negative_id": "s500_0146::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_60",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_7::0386",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0146",
+      "negative_id": "s500_0146::historical-rejudge::1",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_40",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_40::khoan_2::0430",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0169",
+      "negative_id": "s500_0169::historical-rejudge::0",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_b::0015",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0169",
+      "negative_id": "s500_0169::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_2::0008",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0173",
+      "negative_id": "s500_0173::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_47",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_d::0242",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0173",
+      "negative_id": "s500_0173::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_47",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_e::0244",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0193",
+      "negative_id": "s500_0193::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_60",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_8::0387",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0193",
+      "negative_id": "s500_0193::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_a::0014",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0193",
+      "negative_id": "s500_0193::historical-rejudge::2",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_3::0009",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0205",
+      "negative_id": "s500_0205::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_68",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_68::khoan_3::0465",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0205",
+      "negative_id": "s500_0205::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_60",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_8::0387",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0205",
+      "negative_id": "s500_0205::historical-rejudge::2",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_68",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_68::khoan_1::0463",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0206",
+      "negative_id": "s500_0206::historical-rejudge::0",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_3::0009",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0206",
+      "negative_id": "s500_0206::historical-rejudge::1",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_71",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_71::0661",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0206",
+      "negative_id": "s500_0206::historical-rejudge::2",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_3",
+      "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_3::khoan_2::0020",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0206",
+      "negative_id": "s500_0206::historical-rejudge::3",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_39",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_39::khoan_1::diem_dd::0418",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0206",
+      "negative_id": "s500_0206::historical-rejudge::4",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_2::0008",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0211",
+      "negative_id": "s500_0211::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_e::0573",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0211",
+      "negative_id": "s500_0211::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_80",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_b::0540",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0211",
+      "negative_id": "s500_0211::historical-rejudge::2",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_d::0571",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0211",
+      "negative_id": "s500_0211::historical-rejudge::3",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_80",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_a::0539",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0243",
+      "negative_id": "s500_0243::historical-rejudge::0",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_a::0014",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0243",
+      "negative_id": "s500_0243::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_3::0009",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0248",
+      "negative_id": "s500_0248::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_80",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_a::0539",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0248",
+      "negative_id": "s500_0248::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_a::0014",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0253",
+      "negative_id": "s500_0253::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_8",
+      "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_8::khoan_1::0058",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0253",
+      "negative_id": "s500_0253::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_2::0008",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0278",
+      "negative_id": "s500_0278::historical-rejudge::0",
+      "candidate_family": "ND-166-2024::dieu_7",
+      "chunk_id": "ND-166-2024::dieu_7::khoan_1::0047",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0278",
+      "negative_id": "s500_0278::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_a::0014",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0289",
+      "negative_id": "s500_0289::historical-rejudge::0",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_71",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_71::0661",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0289",
+      "negative_id": "s500_0289::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_49",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_49::khoan_1::diem_dd::0256",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0303",
+      "negative_id": "s500_0303::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_47",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_d::0242",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0303",
+      "negative_id": "s500_0303::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_47",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_e::0244",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0318",
+      "negative_id": "s500_0318::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_b::0569",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0318",
+      "negative_id": "s500_0318::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_80",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_c::0541",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0343",
+      "negative_id": "s500_0343::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_3::0009",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0369",
+      "negative_id": "s500_0369::historical-rejudge::0",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_3::0009",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0369",
+      "negative_id": "s500_0369::historical-rejudge::1",
+      "candidate_family": "ND-166-2024::dieu_7",
+      "chunk_id": "ND-166-2024::dieu_7::khoan_1::0047",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0400",
+      "negative_id": "s500_0400::historical-rejudge::0",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_b::0015",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0400",
+      "negative_id": "s500_0400::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_2::0008",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0405",
+      "negative_id": "s500_0405::historical-rejudge::1",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_54",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_54::khoan_5::diem_b::0532",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0437",
+      "negative_id": "s500_0437::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_h::0575",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0437",
+      "negative_id": "s500_0437::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_e::0573",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0447",
+      "negative_id": "s500_0447::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_80",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_80::khoan_1::diem_c::0541",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0447",
+      "negative_id": "s500_0447::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_60",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_60::khoan_7::0386",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0460",
+      "negative_id": "s500_0460::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_47",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_47::khoan_1::diem_d::0242",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0460",
+      "negative_id": "s500_0460::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_3::0009",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0466",
+      "negative_id": "s500_0466::historical-rejudge::0",
+      "candidate_family": "ND-166-2024::dieu_7",
+      "chunk_id": "ND-166-2024::dieu_7::khoan_1::0047",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0466",
+      "negative_id": "s500_0466::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_a::0014",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0468",
+      "negative_id": "s500_0468::historical-rejudge::2",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_8::diem_b::0015",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0468",
+      "negative_id": "s500_0468::historical-rejudge::1",
+      "candidate_family": "TT-40-2025-BXD::dieu_3",
+      "chunk_id": "TT-40-2025-BXD::dieu_3::khoan_3::0009",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0469",
+      "negative_id": "s500_0469::historical-rejudge::0",
+      "candidate_family": "LAW-DUONGBO-2024::dieu_71",
+      "chunk_id": "LAW-DUONGBO-2024::dieu_71::0661",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0469",
+      "negative_id": "s500_0469::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_g::0574",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0492",
+      "negative_id": "s500_0492::historical-rejudge::0",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_h::0575",
+      "reason": "source_candidate_unverified"
+    },
+    {
+      "question_id": "s500_0492",
+      "negative_id": "s500_0492::historical-rejudge::1",
+      "candidate_family": "LAW-TTATGTDB-2024::dieu_83",
+      "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_83::khoan_2::diem_c::0570",
+      "reason": "source_candidate_unverified"
+    }
+  ],
+  "next_action": "Create a new immutable label/split revision. Re-mine replacement negatives only from chunks whose exact current admission decision has train_admitted=true, rejudge each replacement with Codex, then rerun pair384/token visibility and protected-family gates. Keep the 40 quarantined rows blocked until component/Gold closure is verified."
+}

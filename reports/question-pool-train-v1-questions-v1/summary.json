@@ -1,0 +1,53 @@
+{
+  "schema": "question-pool-train-v1-author-audit-v1",
+  "admitted_source_unit_count": 113,
+  "rejected_source_count": 0,
+  "unmapped_source_unit_count": 0,
+  "grouped_complete_enumerations": 11,
+  "grouped_source_unit_count": 31,
+  "raw_question_count": 93,
+  "deduplicated_question_count": 93,
+  "rejected_question_count": 0,
+  "rejection_issue_counts": {},
+  "question_source_unit_coverage": 113,
+  "provider_calls": 0,
+  "reviewer": "Codex /root",
+  "gate": "PASS_QUESTION_POOL",
+  "parts": [
+    {
+      "name": "part-01.jsonl",
+      "question_count": 25,
+      "first_id": "train_v1_0001",
+      "last_id": "train_v1_0025",
+      "sha256": "66811a16def53ed5f6955f0b211a8d324d9efbc6a3bc1636c22a1b48e74e8821"
+    },
+    {
+      "name": "part-02.jsonl",
+      "question_count": 25,
+      "first_id": "train_v1_0026",
+      "last_id": "train_v1_0050",
+      "sha256": "d0ef8ee3a78421cd58254becee21b387960134bb971670b97e607b11f3049c3c"
+    },
+    {
+      "name": "part-03.jsonl",
+      "question_count": 25,
+      "first_id": "train_v1_0051",
+      "last_id": "train_v1_0075",
+      "sha256": "0ff5770c1e88d04d1774f8da07860169a7a459181e530dca102cbd50636a9d17"
+    },
+    {
+      "name": "part-04.jsonl",
+      "question_count": 18,
+      "first_id": "train_v1_0076",
+      "last_id": "train_v1_0093",
+      "sha256": "9a5df5b401d5c0d7267393246814e3845b00a43007fed9fe07bb33a3dc0ae70b"
+    }
+  ],
+  "positive_count": 113,
+  "all_questions_have_exact_source_quote": true,
+  "questions_are_not_train_pairs": true,
+  "negative_mining_done": false,
+  "tokenizer_384_visibility_done": false,
+  "legal_validity_certified": false,
+  "next_action": "Mine and adjudicate positives/partials/negatives per query; keep all 5 source components in TRAIN only and obtain independent source groups for validation/test before training."
+}

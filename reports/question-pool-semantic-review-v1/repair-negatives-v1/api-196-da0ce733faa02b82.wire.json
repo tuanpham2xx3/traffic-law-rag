@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-Xg_kap_QOL21z7sPspbP0As",
+  "object": "chat.completion",
+  "created": 1793331039,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"s500_0407::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses procedures for issuing vehicle circulation permits, which is unrelated to the report on vehicles past their useful life.\"\n    },\n    {\n      \"id\": \"s500_0407::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses smart traffic management systems, which is unrelated to the report on vehicles past their useful life.\"\n    },\n    {\n      \"id\": \"s500_0425::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses cargo loading rules for open-deck trucks, which is unrelated to the inspection authority over military vehicles.\"\n    },\n    {\n      \"id\": \"s500_0425::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate discusses providing and utilizing information for highway management, which is unrelated to the inspection authority over military vehicles.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4305,
+    "completion_tokens": 383,
+    "total_tokens": 4688
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 6612,
+    "completion_tokens": 2127,
+    "total_tokens": 8739,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2823
+    }
+  },
+  "response": {
+    "id": "job_afe93b6beb8d082b",
+    "source_hash": "d9100477ce0d341021d5c06f5d1cae0118fb8f594332458f862b9e506d068618",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định quyền từ chối xếp hàng hóa lên phương tiện của người thuê vận tải hàng hóa bằng xe ô tô."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định quyền yêu cầu người kinh doanh vận tải giao hàng hóa đúng thỏa thuận của người thuê vận tải hàng hóa bằng xe ô tô."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định quyền yêu cầu người kinh doanh vận tải bồi thường thiệt hại của người thuê vận tải hàng hóa bằng xe ô tô."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Quy định nghĩa vụ về giấy tờ, đóng gói, ký hiệu và giao hàng hóa của người thuê vận tải hàng hóa bằng xe ô tô."
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Quy định nghĩa vụ không yêu cầu hoặc xếp hàng quá tải, quá khổ giới hạn của người thuê vận tải hàng hóa bằng xe ô tô."
+      },
+      {
+        "source_unit_id": "b6",
+        "status": "extracted",
+        "reason": "Quy định nghĩa vụ thanh toán cước và chi phí phát sinh của người thuê vận tải hàng hóa bằng xe ô tô."
+      },
+      {
+        "source_unit_id": "b7",
+        "status": "extracted",
+        "reason": "Quy định nghĩa vụ cử người áp tải hàng hóa của người thuê vận tải hàng hóa bằng xe ô tô."
+      }
+    ],
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền từ chối xếp hàng hóa lên phương tiện khi phương tiện đó không đúng thỏa thuận.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "người thuê vận tải hàng hóa bằng xe ô tô",
+        "vehicle": "xe ô tô",
+        "action": "từ chối xếp hàng hóa lên phương tiện",
+        "conditions": [
+          "phương tiện đó không đúng thỏa thuận"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Quyền của người thuê vận tải hàng hóa bằng xe ô tô"
+      },
+      {
+        "id": "p2",
+        "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền yêu cầu người kinh doanh vận tải hàng hóa bằng xe ô tô giao hàng hóa đúng thời gian, địa điểm và nội dung khác theo thỏa thuận.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "người thuê vận tải hàng hóa bằng xe ô tô",
+        "vehicle": "xe ô tô",
+        "action": "yêu cầu người kinh doanh vận tải hàng hóa bằng xe ô tô giao hàng hóa đúng thời gian, địa điểm và nội dung khác theo thỏa thuận",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Quyền của người thuê vận tải hàng hóa bằng xe ô tô"
+      },
+      {
+        "id": "p3",
+        "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có quyền yêu cầu người kinh doanh vận tải hàng hóa bằng xe ô tô bồi thường thiệt hại theo quy định của pháp luật.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "người thuê vận tải hàng hóa bằng xe ô tô",
+        "vehicle": "xe ô tô",
+        "action": "yêu cầu người kinh doanh vận tải hàng hóa bằng xe ô tô bồi thường thiệt hại theo quy định của pháp luật",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Quyền của người thuê vận tải hàng hóa bằng xe ô tô"
+      },
+      {
+        "id": "p4",
+        "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có nghĩa vụ có đầy đủ giấy tờ hợp pháp về hàng hóa và cung cấp cho người kinh doanh vận tải trước khi thực hiện vận chuyển; đóng gói hàng hóa đúng quy cách, ghi ký hiệu, mã hiệu hàng hóa đầy đủ, rõ ràng; giao hàng hóa cho người kinh doanh vận tải đúng thời gian, địa điểm và nội dung khác theo thỏa thuận.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "người thuê vận tải hàng hóa bằng xe ô tô",
+        "vehicle": "xe ô tô",
+        "action": "có đầy đủ giấy tờ hợp pháp về hàng hóa và cung cấp cho người kinh doanh vận tải; đóng gói hàng hóa đúng quy cách, ghi ký hiệu, mã hiệu hàng hóa đầy đủ, rõ ràng; giao hàng hóa cho người kinh doanh vận tải đúng thời gian, địa điểm và nội dung khác theo thỏa thuận",
+        "conditions": [
+          "cung cấp giấy tờ hợp pháp về hàng hóa cho người kinh doanh vận tải trước khi thực hiện vận chuyển"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Nghĩa vụ của người thuê vận tải hàng hóa bằng xe ô tô"
+      },
+      {
+        "id": "p5",
+        "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có nghĩa vụ không được yêu cầu hoặc xếp hàng hóa vượt quá khối lượng hàng hóa chuyên chở cho phép tham gia giao thông, vượt quá tải trọng, khổ giới hạn của đường bộ hoặc quá kích thước giới hạn cho phép xếp hàng của xe, trừ trường hợp có giấy phép lưu hành theo quy định của pháp luật.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "người thuê vận tải hàng hóa bằng xe ô tô",
+        "vehicle": "xe ô tô",
+        "action": "không được yêu cầu hoặc xếp hàng hóa vượt quá khối lượng hàng hóa chuyên chở cho phép tham gia giao thông, vượt quá tải trọng, khổ giới hạn của đường bộ hoặc quá kích thước giới hạn cho phép xếp hàng của xe",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [
+          "có giấy phép lưu hành theo quy định của pháp luật"
+        ],
+        "topic": "Nghĩa vụ của người thuê vận tải hàng hóa bằng xe ô tô"
+      },
+      {
+        "id": "p6",
+        "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có nghĩa vụ thanh toán đủ tiền cước và chi phí phát sinh cho người kinh doanh vận tải hàng hóa.",
+        "source_unit_id": "b6",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "người thuê vận tải hàng hóa bằng xe ô tô",
+        "vehicle": "xe ô tô",
+        "action": "thanh toán đủ tiền cước và chi phí phát sinh cho người kinh doanh vận tải hàng hóa",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Nghĩa vụ của người thuê vận tải hàng hóa bằng xe ô tô"
+      },
+      {
+        "id": "p7",
+        "fact": "Người thuê vận tải hàng hóa bằng xe ô tô có nghĩa vụ cử người áp tải hàng hóa trong quá trình vận tải đối với loại hàng hóa bắt buộc phải có người áp tải.",
+        "source_unit_id": "b7",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "người thuê vận tải hàng hóa bằng xe ô tô",
+        "vehicle": "xe ô tô",
+        "action": "cử người áp tải hàng hóa trong quá trình vận tải",
+        "conditions": [
+          "đối với loại hàng hóa bắt buộc phải có người áp tải"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Nghĩa vụ của người thuê vận tải hàng hóa bằng xe ô tô"
+      }
+    ],
+    "unresolved_scope": null,
+    "completeness_notes": "Trích xuất đầy đủ 7 đơn vị quy phạm pháp luật tương ứng với 7 target bodies (b1 đến b7) của Điều 64 về quyền và nghĩa vụ của người thuê vận tải hàng hóa bằng xe ô tô."
+  },
+  "seconds": 37.12,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

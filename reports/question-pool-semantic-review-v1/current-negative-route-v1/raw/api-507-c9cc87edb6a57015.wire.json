@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-oITkatzvNsyC0-kP0ta5qQU",
+  "object": "chat.completion",
+  "created": 1793361069,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-wave-023::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích quy định về thời hạn cấp lại chứng chỉ trong 02 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ, không chứa thông tin về thời hạn thông báo hồ sơ cần sửa đổi, bổ sung là trong 01 ngày làm việc theo điểm a khoản 4 Điều 56 Nghị định 158/2024/NĐ-CP.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn bản không đề cập đến thời hạn 01 ngày làm việc kể từ ngày nhận hồ sơ đối với việc thông báo sửa đổi, bổ sung hồ sơ.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"amendment-wave-023::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích quy định về trách nhiệm của cơ sở đào tạo lái xe khi bị thu hồi giấy phép (thời hạn 10 ngày), không liên quan đến thời hạn thông báo sửa đổi, bổ sung hồ sơ theo Nghị định 158/2024/NĐ-CP.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có thông tin về thời hạn 01 ngày làm việc kể từ ngày nhận hồ sơ để thông báo sửa đổi, bổ sung hồ sơ.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4376,
+    "completion_tokens": 491,
+    "total_tokens": 4867,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1001
+    }
+  }
+}

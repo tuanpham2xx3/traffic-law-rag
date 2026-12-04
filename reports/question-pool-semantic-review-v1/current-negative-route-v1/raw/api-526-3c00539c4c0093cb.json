@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4472,
+    "completion_tokens": 512,
+    "total_tokens": 4984,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1068
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "authoring-wave-12::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn văn chỉ quy định về mức chi bồi dưỡng làm thêm giờ cho cán bộ tham gia bảo đảm trật tự, an toàn giao thông, không liên quan đến thủ tục xử lý hồ sơ hoàn tiền hay thông báo của Bộ Công an.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn văn không có thông tin về việc Bộ Công an gửi thông báo khi hồ sơ không hợp lệ."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn văn không đề cập đến người nhận thông báo hoàn tiền."
+          }
+        ]
+      },
+      {
+        "id": "authoring-wave-manual-03::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn văn chỉ nêu về việc thăm hỏi, hỗ trợ nạn nhân tai nạn giao thông, hoàn toàn không chứa thông tin về nơi đăng tải hay thời hạn công khai kế hoạch đấu giá biển số.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn văn không đề cập đến nơi công khai kế hoạch đấu giá biển số xe."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn văn không đề cập đến thời hạn công khai kế hoạch đấu giá."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 13.78,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

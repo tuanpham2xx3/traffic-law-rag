@@ -1,0 +1,42 @@
+[
+  {
+    "packet_id": "ND-156-2024::dieu_9::coverage_batch_1",
+    "packet_sha256": "c6ecf9d03f2751c5a44e485e8362019a1fb9b110910be850492c91e135c45316",
+    "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-full92-v9-execution-v3_2\\execution\\c6674f9a0c7eab99332389b98de78d4e82bcdafa20d70fc4412d693cc7074633\\raw\\api-346-49e519704557c931.json",
+    "raw_sha256": "896ccacf9d2534e3f46c0a09eccc0ee13bc45ae53350795e45c1ef9fac7d8c9f",
+    "request": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-full92-v9-execution-v3_2\\execution\\c6674f9a0c7eab99332389b98de78d4e82bcdafa20d70fc4412d693cc7074633\\raw\\api-346-49e519704557c931.request.json",
+    "request_sha256": "ed86384476e6b2d364bb624ca6fb7086320b8616b0d928598ae56ef5694e14ca",
+    "wire": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-full92-v9-execution-v3_2\\execution\\c6674f9a0c7eab99332389b98de78d4e82bcdafa20d70fc4412d693cc7074633\\raw\\api-346-49e519704557c931.wire.json",
+    "wire_sha256": null,
+    "prompt_sha256": "7527b9a51e3e49504b422dd6664f269ffda4621883adbb1561434bc155f3e199",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "actual_wire_model": null,
+    "identity": {
+      "expected_model": "ag/gemini-3.8-flash-high",
+      "request_model": "ag/gemini-3.8-flash-high",
+      "reported_model": "ag/gemini-3.8-flash-high",
+      "actual_response_model": null,
+      "approved_response_models": [
+        "gemini-3.8-flash-n"
+      ],
+      "request_model_match": true,
+      "reported_model_match": true,
+      "response_alias_approved": false,
+      "raw_success": false,
+      "valid": false
+    },
+    "identity_status": "unverified",
+    "identity_valid": null,
+    "validation_errors": [
+      "provider_identity_unverified:TimeoutError"
+    ],
+    "provider_error": "TimeoutError",
+    "provider_detail": "timed out",
+    "disposition": "unlabeled",
+    "receipt_verification": {
+      "raw_sha256": "896ccacf9d2534e3f46c0a09eccc0ee13bc45ae53350795e45c1ef9fac7d8c9f",
+      "request_sha256": "ed86384476e6b2d364bb624ca6fb7086320b8616b0d928598ae56ef5694e14ca",
+      "wire_absent": true
+    }
+  }
+]

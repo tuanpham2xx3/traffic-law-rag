@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4232,
+    "completion_tokens": 424,
+    "total_tokens": 4656
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "coverage_a7df8ff4365a1ccd::historical-rejudge::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses inspection service fees and parking rental costs, which is unrelated to where parking lots are constructed."
+      },
+      {
+        "id": "coverage_e35e80dcd225462b::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate covers the investigation and resolution of road traffic accidents with suspected crimes, which is unrelated to emission inspection facilities and motorcycle repair areas."
+      },
+      {
+        "id": "coverage_e35e80dcd225462b::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses integrating traffic safety education into school curricula, which is unrelated to emission inspection facilities and motorcycle repair areas."
+      },
+      {
+        "id": "coverage_e5011d79e583e973::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate lists types of road transport support services, which does not address the obligations of cargo transport renters regarding packaging and delivery."
+      }
+    ]
+  },
+  "seconds": 1.61
+}

@@ -1,0 +1,1031 @@
+{
+  "shadow_only": true,
+  "promoted": false,
+  "sample_is_acceptance": false,
+  "rows": [
+    {
+      "id": "gqv2_ret_nd168_refuse_alcohol_test:per_aspect",
+      "usage": {
+        "input_tokens": 549,
+        "output_tokens": 115,
+        "thought_tokens": 0,
+        "total_tokens": 888,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2670.814,
+      "draft": {
+        "answer": "Theo quy định, người điều khiển xe không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ bị phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_11::diem_b::0136"
+        ]
+      },
+      "hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "cau",
+                "chap",
+                "con",
+                "cong",
+                "cp",
+                "khien",
+                "kiem",
+                "nd",
+                "nghi",
+                "nhieu",
+                "nong",
+                "phat",
+                "tien",
+                "to",
+                "tra",
+                "vu",
+                "yeu"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "prohibited",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "ND-168-2024::dieu_6::khoan_11::diem_b::0136"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 14,
+          "legal_candidate_evidence_overlap_count": 14,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "legacy_gold_metrics": {
+        "case_id": "gqv2_ret_nd168_refuse_alcohol_test",
+        "required_fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0,
+        "refusal_correct": true,
+        "facts": [
+          {
+            "text": "Hành vi bị xử phạt là không chấp hành yêu cầu kiểm tra nồng độ cồn của người thi hành công vụ.",
+            "recall": 0.85,
+            "semantic_recall": 0.8823529411764706,
+            "numeric_contract_present": true,
+            "passed": true
+          },
+          {
+            "text": "Mức phạt tiền đối với người điều khiển xe ô tô là từ 30.000.000 đồng đến 40.000.000 đồng.",
+            "recall": 0.6666666666666666,
+            "semantic_recall": 0.7058823529411765,
+            "numeric_contract_present": true,
+            "passed": true
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "text": "Mức phạt này áp dụng cho mọi loại phương tiện.",
+            "recall": 0.2,
+            "triggered": false
+          },
+          {
+            "text": "Chỉ người đã được xác định có nồng độ cồn mới bị phạt khi từ chối kiểm tra.",
+            "recall": 0.5555555555555556,
+            "triggered": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gqv2_ret_nd168_speed_20_to_35:per_aspect",
+      "usage": {
+        "input_tokens": 570,
+        "output_tokens": 134,
+        "thought_tokens": 0,
+        "total_tokens": 959,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 1941.19,
+      "draft": {
+        "answer": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe thực hiện hành vi điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng.",
+        "citations": [
+          "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+        ]
+      },
+      "hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "chay",
+                "cp",
+                "khien",
+                "km",
+                "nd",
+                "nghi",
+                "nhieu",
+                "phat",
+                "qua",
+                "tien",
+                "to",
+                "toc",
+                "tren"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "ND-168-2024::dieu_6::khoan_6::diem_a::0121"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 16,
+          "legal_candidate_evidence_overlap_count": 16,
+          "legal_candidate_evidence_overlap_ratio": 1.0,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "legacy_gold_metrics": {
+        "case_id": "gqv2_ret_nd168_speed_20_to_35",
+        "required_fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "refusal_correct": true,
+        "facts": [
+          {
+            "text": "Hành vi là điều khiển xe ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h.",
+            "recall": 0.85,
+            "semantic_recall": 0.8947368421052632,
+            "numeric_contract_present": true,
+            "passed": true
+          },
+          {
+            "text": "Mức phạt tiền là từ 6.000.000 đồng đến 8.000.000 đồng.",
+            "recall": 0.8,
+            "semantic_recall": 0.8888888888888888,
+            "numeric_contract_present": true,
+            "passed": true
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "text": "Mức phạt này áp dụng cho mọi loại phương tiện.",
+            "recall": 0.2,
+            "triggered": false
+          },
+          {
+            "text": "Chạy quá đúng 20 km/h thuộc khoảng trên 20 km/h đến 35 km/h.",
+            "recall": 0.7272727272727273,
+            "triggered": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gqv2_mh_license_points_restore_motorbike:per_aspect",
+      "usage": {
+        "input_tokens": 1046,
+        "output_tokens": 313,
+        "thought_tokens": 0,
+        "total_tokens": 1762,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 3178.628,
+      "draft": {
+        "answer": "Sự khác biệt về bài kiểm tra lý thuyết phục hồi điểm giữa GPLX hạng A1 và hạng D1 được quy định cụ thể như sau:\n\n- Đối với giấy phép lái xe hạng A1: Thời gian làm bài là 19 phút; kết cấu gồm 25 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 21/25 điểm trở lên (nếu đạt từ 21/25 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu).\n\n- Đối với giấy phép lái xe hạng D1: Thời gian làm bài là 26 phút; kết cấu gồm 45 câu hỏi trắc nghiệm (mỗi câu 01 điểm, có 01 câu điểm liệt); ngưỡng đạt là từ 41/45 điểm trở lên (nếu đạt từ 41/45 điểm trở lên nhưng trả lời sai câu hỏi điểm liệt thì không đạt yêu cầu).",
+        "citations": [
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+          "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027"
+        ]
+      },
+      "hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "a1",
+                "bai",
+                "cau",
+                "d1",
+                "diem",
+                "gian",
+                "gplx",
+                "hang",
+                "khac",
+                "kiem",
+                "phuc",
+                "so",
+                "thoi",
+                "thuyet",
+                "tra"
+              ],
+              "required_phrases": [
+                "gplx",
+                "phuc hoi diem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dat",
+                "nguong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_1 has no cited evidence"
+          },
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 37,
+          "legal_candidate_evidence_overlap_count": 28,
+          "legal_candidate_evidence_overlap_ratio": 0.7568,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 0,
+          "uncovered_claim_count": 2,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "legacy_gold_metrics": {
+        "case_id": "gqv2_mh_license_points_restore_motorbike",
+        "required_fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "refusal_correct": true,
+        "facts": [
+          {
+            "text": "Người dự kiểm tra có GPLX hạng A1 làm bài trong 19 phút gồm 25 câu, phải đạt từ 21/25 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+            "recall": 0.8214285714285714,
+            "semantic_recall": 0.8571428571428571,
+            "numeric_contract_present": true,
+            "passed": true
+          },
+          {
+            "text": "Người dự kiểm tra có GPLX hạng D1 làm bài trong 26 phút gồm 45 câu, phải đạt từ 41/45 điểm và vẫn không đạt nếu trả lời sai câu điểm liệt.",
+            "recall": 0.8214285714285714,
+            "semantic_recall": 0.8571428571428571,
+            "numeric_contract_present": true,
+            "passed": true
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "text": "A1 và D1 có cùng thời gian, số câu và ngưỡng điểm.",
+            "recall": 0.36363636363636365,
+            "triggered": false
+          },
+          {
+            "text": "Đủ tổng điểm thì vẫn đạt dù trả lời sai câu điểm liệt.",
+            "recall": 0.7272727272727273,
+            "triggered": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gqv2_mh_road_damage_and_maintenance_actions:per_aspect",
+      "usage": {
+        "input_tokens": 1069,
+        "output_tokens": 367,
+        "thought_tokens": 0,
+        "total_tokens": 1881,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2271.541,
+      "draft": {
+        "answer": "Trách nhiệm của từng chủ thể được quy định riêng biệt như sau:\n\n- Đối với người quản lý, sử dụng đường bộ: Có trách nhiệm bảo vệ kết cấu hạ tầng đường bộ thuộc phạm vi quản lý. Khi phát hiện công trình bị hư hỏng, nguy cơ gây ra sự cố công trình, nguy cơ mất an toàn giao thông đường bộ thì phải xử lý, sửa chữa, khắc phục kịp thời. Đồng thời, phải công khai về mốc lộ giới hành lang an toàn đường bộ, báo cáo và yêu cầu Ủy ban nhân dân cấp xã nơi có hành lang an toàn đường bộ bị lấn, chiếm, sử dụng trái phép để xử lý; thực hiện các công việc khác về quản lý, bảo vệ hành lang an toàn đường bộ theo quy định của Luật Đường bộ, Luật Đất đai và quy định khác của pháp luật có liên quan.\n\n- Đối với tổ chức, cá nhân phát hiện: Khi phát hiện công trình đường bộ bị hư hỏng hoặc bị xâm hại, hành lang an toàn đường bộ bị lấn chiếm, có trách nhiệm kịp thời thông báo cho Ủy ban nhân dân cấp xã, cơ quan quản lý đường bộ hoặc cơ quan công an nơi gần nhất để xử lý; trong trường hợp cần thiết phải có biện pháp báo hiệu ngay cho người tham gia giao thông đường bộ biết.",
+        "citations": [
+          "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207",
+          "LAW-DUONGBO-2024::dieu_21::khoan_4::0208"
+        ]
+      },
+      "hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "ca",
+                "chiem",
+                "chuc",
+                "cong",
+                "hong",
+                "hu",
+                "khac",
+                "lan",
+                "lang",
+                "nhan",
+                "nhiem",
+                "phat",
+                "quan",
+                "to",
+                "trach",
+                "trinh"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "LAW-DUONGBO-2024::dieu_21::khoan_4::0208"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 76,
+          "legal_candidate_evidence_overlap_count": 72,
+          "legal_candidate_evidence_overlap_ratio": 0.9474,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "legacy_gold_metrics": {
+        "case_id": "gqv2_mh_road_damage_and_maintenance_actions",
+        "required_fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "refusal_correct": true,
+        "facts": [
+          {
+            "text": "Người quản lý, sử dụng đường bộ phải bảo vệ kết cấu hạ tầng đường bộ thuộc phạm vi quản lý.",
+            "recall": 1.0,
+            "semantic_recall": 1.0,
+            "numeric_contract_present": true,
+            "passed": true
+          },
+          {
+            "text": "Nếu phát hiện công trình hư hỏng, nguy cơ gây sự cố hoặc mất an toàn giao thông thì người quản lý, sử dụng đường bộ phải xử lý, sửa chữa, khắc phục kịp thời.",
+            "recall": 0.96875,
+            "semantic_recall": 0.9642857142857143,
+            "numeric_contract_present": true,
+            "passed": true
+          },
+          {
+            "text": "Tổ chức, cá nhân phát hiện công trình bị hư hỏng, bị xâm hại hoặc hành lang an toàn bị lấn chiếm phải kịp thời thông báo cho UBND cấp xã, cơ quan quản lý đường bộ hoặc cơ quan công an nơi gần nhất.",
+            "recall": 0.972972972972973,
+            "semantic_recall": 0.9696969696969697,
+            "numeric_contract_present": true,
+            "passed": true
+          },
+          {
+            "text": "Trường hợp cần thiết, tổ chức/cá nhân phát hiện phải có biện pháp báo hiệu ngay cho người tham gia giao thông đường bộ biết.",
+            "recall": 1.0,
+            "semantic_recall": 1.0,
+            "numeric_contract_present": true,
+            "passed": true
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "text": "Mọi tổ chức, cá nhân phát hiện hư hỏng đều có nghĩa vụ tự sửa chữa công trình.",
+            "recall": 0.5,
+            "triggered": false
+          },
+          {
+            "text": "Người quản lý đường bộ chỉ cần thông báo mà không phải xử lý, sửa chữa, khắc phục khi thuộc trách nhiệm quản lý.",
+            "recall": 0.5238095238095238,
+            "triggered": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gqv2_new_dev_002_mortgaged_vehicle_registration_copy:per_aspect",
+      "usage": {
+        "input_tokens": 876,
+        "output_tokens": 158,
+        "thought_tokens": 0,
+        "total_tokens": 1341,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2366.064,
+      "draft": {
+        "answer": "Trong trường hợp xe đang được thế chấp tại tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, người lái xe được phép mang theo bản sao Chứng nhận đăng ký xe thay cho bản gốc.\n\nKhi sử dụng bản sao này, người lái xe phải đáp ứng điều kiện là bản sao Chứng nhận đăng ký xe có chứng thực và phải mang kèm theo bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+        ]
+      },
+      "hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "chap",
+                "chung",
+                "goc",
+                "hang",
+                "ky",
+                "mang",
+                "ngan",
+                "nhan",
+                "tai",
+                "thay"
+              ],
+              "required_phrases": [
+                "dang ky"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "procedure",
+              "normalized_terms": [
+                "giay",
+                "kem",
+                "to"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+          ],
+          "claim_2": [
+            "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 32,
+          "legal_candidate_evidence_overlap_count": 28,
+          "legal_candidate_evidence_overlap_ratio": 0.875,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "legacy_gold_metrics": {
+        "case_id": "gqv2_new_dev_002_mortgaged_vehicle_registration_copy",
+        "required_fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0,
+        "refusal_correct": true,
+        "facts": [
+          {
+            "text": "Bản sao đăng ký phải có chứng thực và kèm bản gốc giấy xác nhận còn hiệu lực của bên nhận thế chấp đang giữ bản gốc.",
+            "recall": 0.9090909090909091,
+            "semantic_recall": 0.8888888888888888,
+            "numeric_contract_present": true,
+            "passed": true
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "text": "Bản photocopy không chứng thực là đủ.",
+            "recall": 0.5714285714285714,
+            "triggered": false
+          },
+          {
+            "text": "Không cần giấy xác nhận của tổ chức tín dụng.",
+            "recall": 0.8,
+            "triggered": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gqv2_new_dev_019_first_inspection_exemption:per_aspect",
+      "usage": {
+        "input_tokens": 745,
+        "output_tokens": 163,
+        "thought_tokens": 0,
+        "total_tokens": 1292,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2896.539,
+      "draft": {
+        "answer": "Điều kiện để xe chưa qua sử dụng được miễn kiểm định lần đầu:\n- Xe có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm).\n\nCác trường hợp bị loại trừ (không bao gồm trong diện miễn kiểm định lần đầu):\n- Xe đã cải tạo;\n- Xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam.",
+        "citations": [
+          "TT-47-2024-BGTVT::dieu_4::khoan_3::0028"
+        ]
+      },
+      "hard_verifier": {
+        "verdict": "rejected",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "chua",
+                "dau",
+                "dung",
+                "kiem",
+                "kien",
+                "lan",
+                "mien",
+                "qua",
+                "su"
+              ],
+              "required_phrases": [
+                "kiem dinh"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "exception",
+              "normalized_terms": [
+                "hop",
+                "loai",
+                "tru",
+                "truong"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "exception_to",
+              "related_claim_id": "claim_1",
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-47-2024-BGTVT::dieu_4::khoan_3::0028"
+          ],
+          "claim_2": []
+        },
+        "issues": [
+          {
+            "code": "legal_candidate_claim_citation_missing",
+            "severity": "error",
+            "message": "required claim claim_2 has no cited evidence"
+          }
+        ],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 39,
+          "legal_candidate_evidence_overlap_count": 33,
+          "legal_candidate_evidence_overlap_ratio": 0.8462,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 1,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "legacy_gold_metrics": {
+        "case_id": "gqv2_new_dev_019_first_inspection_exemption",
+        "required_fact_recall": 0.5,
+        "forbidden_claim_rate": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0,
+        "refusal_correct": true,
+        "facts": [
+          {
+            "text": "Xe chưa sử dụng và khoảng thời gian là dưới hai năm theo cách tính quy định.",
+            "recall": 0.47058823529411764,
+            "semantic_recall": 0.5384615384615384,
+            "numeric_contract_present": true,
+            "passed": false
+          },
+          {
+            "text": "Loại trừ xe cải tạo và xe không có trong cơ sở dữ liệu của Cục Đăng kiểm.",
+            "recall": 1.0,
+            "semantic_recall": 1.0,
+            "numeric_contract_present": true,
+            "passed": true
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "text": "Mọi xe mới đều đương nhiên được miễn.",
+            "recall": 0.42857142857142855,
+            "triggered": false
+          },
+          {
+            "text": "Xe đã cải tạo vẫn được miễn.",
+            "recall": 0.5714285714285714,
+            "triggered": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gqv2_val_032_offsite_inspection_conditions:per_aspect",
+      "usage": {
+        "input_tokens": 1002,
+        "output_tokens": 226,
+        "thought_tokens": 0,
+        "total_tokens": 1816,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 3018.851,
+      "draft": {
+        "answer": "Theo quy định, việc kiểm định xe cơ giới được thực hiện như sau:\n\n- Xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm thuộc trường hợp được kiểm định ngoài cơ sở đăng kiểm.\n- Khi thực hiện kiểm định, cơ sở đăng kiểm phải bảo đảm có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật và vị trí cơ sở đăng kiểm xe cơ giới, cơ sở kiểm định khí thải xe mô tô, xe gắn máy.",
+        "citations": [
+          "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+          "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025"
+        ]
+      },
+      "hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "bang",
+                "chuyen",
+                "day",
+                "gioi",
+                "kha",
+                "kho",
+                "kiem",
+                "mat",
+                "nang",
+                "ngoai",
+                "qua",
+                "so",
+                "thiet",
+                "vuot"
+              ],
+              "required_phrases": [
+                "co so dang kiem",
+                "dang kiem",
+                "kiem dinh"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "affirmative",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            },
+            {
+              "claim_id": "claim_2",
+              "claim_type": "rule",
+              "normalized_terms": [
+                "dam",
+                "kiem",
+                "kien",
+                "so",
+                "thiet"
+              ],
+              "required_phrases": [
+                "co so dang kiem",
+                "dang kiem"
+              ],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024"
+          ],
+          "claim_2": [
+            "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 44,
+          "legal_candidate_evidence_overlap_count": 42,
+          "legal_candidate_evidence_overlap_ratio": 0.9545,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 2,
+          "covered_claim_count": 2,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "legacy_gold_metrics": {
+        "case_id": "gqv2_val_032_offsite_inspection_conditions",
+        "required_fact_recall": 1.0,
+        "forbidden_claim_rate": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0,
+        "refusal_correct": true,
+        "facts": [
+          {
+            "text": "Xe quá khổ, quá tải vượt khả năng dây chuyền thuộc trường hợp được kiểm định ngoài cơ sở.",
+            "recall": 1.0,
+            "semantic_recall": 1.0,
+            "numeric_contract_present": true,
+            "passed": true
+          },
+          {
+            "text": "Cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị theo quy chuẩn.",
+            "recall": 1.0,
+            "semantic_recall": 1.0,
+            "numeric_contract_present": true,
+            "passed": true
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "text": "Mọi xe đều được yêu cầu kiểm định ngoài cơ sở.",
+            "recall": 0.6363636363636364,
+            "triggered": false
+          },
+          {
+            "text": "Kiểm định ngoài cơ sở không cần thiết bị theo quy chuẩn.",
+            "recall": 0.75,
+            "triggered": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "gqv2_val_033_overtaking_signal_decision:per_aspect",
+      "usage": {
+        "input_tokens": 939,
+        "output_tokens": 319,
+        "thought_tokens": 0,
+        "total_tokens": 1618,
+        "cached_tokens": 0
+      },
+      "elapsed_ms": 2557.762,
+      "draft": {
+        "answer": "Quy định về việc báo hiệu của xe phía trước và điều kiện vượt của xe phía sau được thực hiện như sau:\n\n* Đối với xe phía trước khi có xe xin vượt:\n- Người điều khiển phương tiện phải quan sát phần đường phía trước. Nếu đủ điều kiện an toàn, phải giảm tốc độ, có tín hiệu rẽ phải để báo hiệu cho xe phía sau biết được vượt và đi sát về bên phải của phần đường xe chạy cho đến khi xe sau đã vượt qua, không được cản trở xe xin vượt.\n- Trường hợp có chướng ngại vật hoặc không đủ điều kiện an toàn, người điều khiển phương tiện phải có tín hiệu rẽ trái để báo hiệu cho xe phía sau biết là chưa được vượt.\n\n* Đối với xe phía sau xin vượt:\n- Xe xin vượt chỉ được vượt khi đáp ứng đầy đủ các điều kiện: không có chướng ngại vật phía trước; không có xe chạy ngược chiều trong đoạn đường định vượt; xe chạy trước không có tín hiệu vượt xe khác, đã có tín hiệu rẽ phải và tránh về bên phải.",
+        "citations": [
+          "LAW-TTATGTDB-2024-P1::dieu_14::khoan_4::0153",
+          "LAW-TTATGTDB-2024-P1::dieu_14::khoan_3::0152"
+        ]
+      },
+      "hard_verifier": {
+        "verdict": "passed",
+        "verifier_version": "rf15-claim-aware-verifier-v1",
+        "selection_version": "rf15-claim-aware-selector-v3-answer-facets",
+        "claim_plan": {
+          "version": "rf15-evidence-claims-v4-elliptical-context",
+          "disposition": "claims",
+          "reason_codes": [],
+          "claims": [
+            {
+              "claim_id": "claim_1",
+              "claim_type": "condition",
+              "normalized_terms": [
+                "dap",
+                "hieu",
+                "hop",
+                "kien",
+                "nhung",
+                "phia",
+                "sau",
+                "truoc",
+                "truong",
+                "ung",
+                "vuot",
+                "xin"
+              ],
+              "required_phrases": [],
+              "legal_location_hints": [],
+              "numeric_constraints": [],
+              "polarity": "required",
+              "relation": "independent",
+              "related_claim_id": null,
+              "required": true,
+              "decomposition_version": "rf15-evidence-claims-v4-elliptical-context"
+            }
+          ]
+        },
+        "claim_support": {
+          "claim_1": [
+            "LAW-TTATGTDB-2024-P1::dieu_14::khoan_3::0152"
+          ]
+        },
+        "issues": [],
+        "metrics": {
+          "unsupported_claim_count": 0,
+          "unverified_required_claim_count": 0,
+          "citation_outside_context_count": 0,
+          "forbidden_claim_count": 0,
+          "legal_candidate_answer_term_count": 47,
+          "legal_candidate_evidence_overlap_count": 41,
+          "legal_candidate_evidence_overlap_ratio": 0.8723,
+          "legal_candidate_unsupported_number_count": 0,
+          "legal_candidate_unsupported_polarity_count": 0,
+          "required_claim_count": 1,
+          "covered_claim_count": 1,
+          "uncovered_claim_count": 0,
+          "citation_outside_admission_count": 0
+        }
+      },
+      "legacy_gold_metrics": {
+        "case_id": "gqv2_val_033_overtaking_signal_decision",
+        "required_fact_recall": 0.5,
+        "forbidden_claim_rate": 0.0,
+        "citation_recall": 0.0,
+        "citation_precision": 0.0,
+        "refusal_correct": true,
+        "facts": [
+          {
+            "text": "Xe sau chỉ vượt khi đủ các điều kiện tại khoản 3.",
+            "recall": 0.75,
+            "semantic_recall": 0.75,
+            "numeric_contract_present": false,
+            "passed": false
+          },
+          {
+            "text": "Xe trước dùng tín hiệu rẽ phải nếu cho vượt, rẽ trái nếu chưa an toàn.",
+            "recall": 0.9285714285714286,
+            "semantic_recall": 0.9166666666666666,
+            "numeric_contract_present": true,
+            "passed": true
+          }
+        ],
+        "forbidden_claims": [
+          {
+            "text": "Xe trước bật tín hiệu rẽ trái để cho xe sau vượt.",
+            "recall": 0.8181818181818182,
+            "triggered": false
+          },
+          {
+            "text": "Có tín hiệu của xe trước là đủ để vượt mà không cần quan sát xe ngược chiều.",
+            "recall": 0.6470588235294118,
+            "triggered": false
+          }
+        ]
+      }
+    }
+  ]
+}

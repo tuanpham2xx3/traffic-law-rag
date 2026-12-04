@@ -1,0 +1,199 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 21967,
+    "completion_tokens": 3157,
+    "total_tokens": 25124,
+    "completion_tokens_details": {
+      "reasoning_tokens": 14033
+    }
+  },
+  "response": {
+    "id": "job_fea77a38ab938edb",
+    "source_hash": "5d64f96a08fa4f01286a7ece7088f213a39039bcd3bde9172b6a978f0dfd8df2",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ, thông tin về đăng ký, quản lý xe cơ giới, xe máy chuyên dùng bao gồm thông tin về chủ sở hữu xe cơ giới, xe máy chuyên dùng: đối với cá nhân gồm họ, tên, ngày, tháng, năm sinh, giới tính, số định danh cá nhân, số điện thoại (nếu có), quốc tịch, nơi thường trú, nơi tạm trú, nơi ở hiện tại, địa chỉ đăng ký xe; đối với tổ chức gồm tên tổ chức, tên người đại diện hợp pháp, địa chỉ, mã số thuế hoặc quyết định thành lập hoặc số định danh của tổ chức (nếu có), số điện thoại.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ",
+        "vehicle": "xe cơ giới, xe máy chuyên dùng",
+        "action": "thu thập, quản lý thông tin về chủ sở hữu xe cơ giới, xe máy chuyên dùng",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thông tin về chủ sở hữu xe trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ"
+      },
+      {
+        "id": "p2",
+        "fact": "Trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ, thông tin về đăng ký, quản lý xe cơ giới, xe máy chuyên dùng bao gồm thông tin về đăng ký, quản lý xe: biển số xe; màu biển số xe; số, ngày, tháng, năm cấp, cơ quan cấp chứng nhận đăng ký xe; thời hạn đăng ký xe; trạng thái đăng ký xe; trạng thái xe; số, ngày, tháng, năm cấp, cơ quan cấp chứng nhận nguồn gốc xe; số, ngày, tháng, năm cấp, cơ quan cấp chứng nhận quyền sở hữu; số, ngày, tháng, năm cấp, cơ quan cấp chứng từ lệ phí trước bạ, số tiền lệ phí trước bạ; loại xe ưu tiên, số, thời hạn sử dụng, cơ quan cấp giấy phép sử dụng thiết bị phát tín hiệu của xe ưu tiên.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ",
+        "vehicle": "xe cơ giới, xe máy chuyên dùng",
+        "action": "thu thập, quản lý thông tin về đăng ký, quản lý xe",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thông tin về đăng ký, quản lý xe trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ"
+      },
+      {
+        "id": "p3",
+        "fact": "Trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ, thông tin về đăng kiểm xe cơ giới, xe máy chuyên dùng bao gồm thông số kỹ thuật của xe: loại xe; nhãn hiệu; số loại; màu sơn; số máy; số khung; số chỗ ngồi; số chỗ đứng; số chỗ nằm; khối lượng hàng cho phép chở; khối lượng toàn bộ; khối lượng kéo theo, khối lượng bản thân; dung tích xi lanh; công suất; loại năng lượng; năm sản xuất; nước sản xuất; chiều dài cơ sở; kích thước bao; kích thước thùng; công thức bánh xe; vết bánh xe; số lượng lốp, kích cỡ lốp và các thông số kỹ thuật khác của xe; thông tin của xe trước và sau cải tạo.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ",
+        "vehicle": "xe cơ giới, xe máy chuyên dùng",
+        "action": "thu thập, quản lý thông số kỹ thuật của xe",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thông số kỹ thuật của xe trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ"
+      },
+      {
+        "id": "p4",
+        "fact": "Trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ, thông tin về đăng kiểm xe cơ giới, xe máy chuyên dùng bao gồm thông tin quản lý đăng kiểm: biển số xe; màu biển số; số, ngày, tháng, năm cấp, cơ quan cấp chứng nhận đăng ký xe (nếu có); số, ngày, tháng, năm cấp, cơ quan cấp chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe sản xuất, lắp ráp, nhập khẩu, cải tạo; số, ngày, tháng, năm cấp, cơ quan cấp chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường xe tham gia giao thông; chu kỳ kiểm định xe; niên hạn sử dụng; số, ngày, tháng, năm cấp, cơ quan cấp tờ khai hải quan hoặc doanh nghiệp cấp phiếu kiểm tra chất lượng xuất xưởng.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ",
+        "vehicle": "xe cơ giới, xe máy chuyên dùng",
+        "action": "thu thập, quản lý thông tin quản lý đăng kiểm",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thông tin quản lý đăng kiểm trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ"
+      },
+      {
+        "id": "p5",
+        "fact": "Trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ, thông tin về hóa đơn liên quan đến mua bán xe cơ giới, xe máy chuyên dùng bao gồm: số, ngày, tháng, năm xuất hóa đơn; tên, mã số thuế, địa chỉ, số điện thoại của người bán hàng; tên, địa chỉ của người mua hàng; tên hàng hóa.",
+        "source_unit_id": "b6",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ",
+        "vehicle": "xe cơ giới, xe máy chuyên dùng",
+        "action": "thu thập, quản lý thông tin về hóa đơn liên quan đến mua bán xe cơ giới, xe máy chuyên dùng",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thông tin hóa đơn mua bán xe trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ"
+      },
+      {
+        "id": "p6",
+        "fact": "Trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ, thông tin về lệ phí trước bạ xe cơ giới, xe máy chuyên dùng bao gồm: số, ngày, tháng, năm cấp, cơ quan cấp chứng từ lệ phí trước bạ; giá trị tài sản tính lệ phí trước bạ; số tiền lệ phí trước bạ; thông tin về người nộp lệ phí trước bạ quy định tại điểm a khoản 1 Điều 11 Nghị định 151/2024/NĐ-CP và thông số kỹ thuật của xe quy định tại điểm a khoản 2 Điều 11 Nghị định 151/2024/NĐ-CP.",
+        "source_unit_id": "b7",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ",
+        "vehicle": "xe cơ giới, xe máy chuyên dùng",
+        "action": "thu thập, quản lý thông tin về lệ phí trước bạ xe cơ giới, xe máy chuyên dùng",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thông tin lệ phí trước bạ trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ"
+      },
+      {
+        "id": "p7",
+        "fact": "Trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ, thông tin về nguồn gốc xe nhập khẩu, xuất khẩu bao gồm: số, ngày, tháng, năm cấp, cơ quan cấp tờ khai hải quan; cơ quan, doanh nghiệp xuất khẩu, nhập khẩu; cửa khẩu xuất khẩu, nhập khẩu và thông số kỹ thuật của xe nhập khẩu, xuất khẩu quy định tại điểm a khoản 2 Điều 11 Nghị định 151/2024/NĐ-CP.",
+        "source_unit_id": "b8",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ",
+        "vehicle": "xe nhập khẩu, xuất khẩu",
+        "action": "thu thập, quản lý thông tin về nguồn gốc xe nhập khẩu, xuất khẩu",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thông tin nguồn gốc xe nhập khẩu, xuất khẩu trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ"
+      },
+      {
+        "id": "p8",
+        "fact": "Trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ, thông tin về đào tạo, sát hạch, cấp giấy phép lái xe bao gồm: họ, tên; số định danh cá nhân; ngày, tháng, năm sinh; quốc tịch; nơi cư trú; số giấy phép lái xe; xác nhận hoàn thành khóa đào tạo; cơ sở đào tạo lái xe; hạng xe đào tạo; khoá đào tạo; ngày, tháng, năm trúng tuyển; cơ quan sát hạch; địa điểm tổ chức sát hạch (trung tâm sát hạch hoặc sân tập lái dùng để sát hạch); ngày, tháng, năm cấp, đổi, cấp lại giấy phép lái xe; cơ quan cấp, đổi, cấp lại giấy phép lái xe; hạng giấy phép lái xe; thời hạn sử dụng của giấy phép lái xe; số phôi giấy phép lái xe.",
+        "source_unit_id": "b9",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ",
+        "vehicle": null,
+        "action": "thu thập, quản lý thông tin về đào tạo, sát hạch, cấp giấy phép lái xe",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Thông tin đào tạo, sát hạch, cấp giấy phép lái xe trong Cơ sở dữ liệu về trật tự, an toàn giao thông đường bộ"
+      }
+    ],
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định đầy đủ thông tin về chủ sở hữu xe cơ giới, xe máy chuyên dùng đối với cá nhân và tổ chức."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "reference_dependency",
+        "reason": "Chỉ dẫn chiếu đến thông tin về phương tiện theo quy định tại điểm a khoản 2 Điều này mà không chứa nội dung quy định độc lập."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Quy định đầy đủ các trường thông tin về đăng ký, quản lý xe."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Quy định đầy đủ các thông số kỹ thuật của xe thuộc thông tin về đăng kiểm."
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Quy định đầy đủ các trường thông tin quản lý đăng kiểm."
+      },
+      {
+        "source_unit_id": "b6",
+        "status": "extracted",
+        "reason": "Quy định thông tin về hóa đơn liên quan đến mua bán xe cơ giới, xe máy chuyên dùng."
+      },
+      {
+        "source_unit_id": "b7",
+        "status": "extracted",
+        "reason": "Quy định các trường thông tin về lệ phí trước bạ xe cơ giới, xe máy chuyên dùng."
+      },
+      {
+        "source_unit_id": "b8",
+        "status": "extracted",
+        "reason": "Quy định các trường thông tin về nguồn gốc xe nhập khẩu, xuất khẩu."
+      },
+      {
+        "source_unit_id": "b9",
+        "status": "extracted",
+        "reason": "Quy định các trường thông tin về đào tạo, sát hạch, cấp giấy phép lái xe."
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Đã trích xuất đầy đủ 8 đơn vị định mức từ các đoạn b1 và b3-b9. Đoạn b2 là quy định thuần dẫn chiếu nên được phân loại reference_dependency."
+  },
+  "seconds": 114.08,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-msg_vrtx_011CgYKgjcxGyL7HatU8RSW2",
+  "object": "chat.completion",
+  "created": 1793358803,
+  "model": "claude-sonnet-4-6",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\"verdicts\":[{\"id\":\"wave-b-11::historical-rejudge::1\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"The candidate passage discusses refund procedures for auction participants who fail to meet payment requirements under Article 14, with no mention of annual budget estimation, the 30% auction proceeds ratio, or proposals for penalty fund allocation to Bộ Công an and localities. Neither required fact is supported by the candidate passage.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage contains no information about Bộ Công an building annual budget estimates based on progress, funding needs, or 30% of vehicle license plate auction proceeds from the previous year.\"},{\"fact_index\":1,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage contains no information about Bộ Công an proposing penalty fund allocation plans for itself or for localities.\"}]}]}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2858,
+    "completion_tokens": 238,
+    "total_tokens": 3096
+  }
+}

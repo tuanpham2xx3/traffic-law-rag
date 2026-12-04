@@ -1,0 +1,48 @@
+{
+  "authoring_authorized": false,
+  "candidate_pools_created": 0,
+  "citation_locator_note": "Row 2 quote is visually present on p.19 and metadata spans pp.19-20, but the source is unapproved and remains HOLD; no source metadata was mutated.",
+  "combined_unique_components": 44,
+  "combined_with_prior_85_row_review": {
+    "strict_candidates": 54,
+    "topic_counts": {
+      "amendment_validity": 2,
+      "fees_finance": 6,
+      "inspection_technical": 18,
+      "registration_plates": 1,
+      "road_infrastructure": 9,
+      "traffic_rules_safety": 14,
+      "transport_business": 4
+    }
+  },
+  "gate": "HOLD_EVAL_V2_SOURCE_COVERAGE_AND_SPLIT",
+  "locked_test_note": "During this session a broad text search accidentally printed one locked-test pool item. No file was changed, no training/metric used that item, and it is excluded from all source-review decisions. Treat the original locked test as exposed to this review session; do not claim it remained blind here.",
+  "next_action": "Expand sources for registration, sanctions, licensing points, and amendment validity; screen table units only after component isolation can be proven without opening locked-test content; then rebuild and independently freeze a disjoint eval-v2 split.",
+  "optimizer_steps": 0,
+  "passed": false,
+  "prior_row40_locator_advisory": "Prior packet row 40 remains HOLD and is not counted; reviewer follow-up notes operative text is on p.40, source unit spans pp.40-41, and a trailing '41' in the quote is a page-number artifact. Correct source boundary before any future reuse.",
+  "provider_calls": 0,
+  "questions_created": 0,
+  "remaining_topics_below_five_strict_sources": [
+    "registration_plates",
+    "sanctions_violations",
+    "licensing_points_training",
+    "amendment_validity"
+  ],
+  "reviewer_shard_count_conflict": "RESOLVED: reviewer confirmed the detailed row list has five PASS (rows 1, 2, 14, 15, 16); aggregate four-PASS count was a typo. Row 2 is separately excluded because source approval is not assessed.",
+  "row_dispositions": {
+    "HOLD": 41,
+    "HOLD_SOURCE_UNAPPROVED_OVERLAY": 1,
+    "PASS_SOURCE_CANDIDATE": 5
+  },
+  "schema": "train431-underfilled-source-review-v2",
+  "split_frozen": false,
+  "strict_new_source_candidates": 5,
+  "strict_new_source_topic_counts": {
+    "inspection_technical": 1,
+    "road_infrastructure": 1,
+    "traffic_rules_safety": 2,
+    "transport_business": 1
+  },
+  "supplemental_rows_reviewed": 47
+}

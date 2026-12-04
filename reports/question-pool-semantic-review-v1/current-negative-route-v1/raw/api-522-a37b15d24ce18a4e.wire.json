@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-WYXkaqX6Dcqr0-kP0eTUoAY",
+  "object": "chat.completion",
+  "created": 1793361251,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"authoring-wave-06::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích quy định về việc thăm hỏi, hỗ trợ nạn nhân tai nạn giao thông, hoàn toàn không chứa thông tin về việc gửi thông báo trúng đấu giá biển số xe, thời hạn gửi hay giá trị thay thế của thông báo.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến việc Bộ Công an gửi thông báo điện tử qua email/tin nhắn hay thời hạn 07 ngày làm việc.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không nhắc đến thông báo điện tử thay thế hợp đồng mua bán tài sản đấu giá hoặc hợp đồng bán tài sản nhà nước.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"authoring-wave-07::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích quy định về điều tra, giải quyết tai nạn giao thông và xử lý vi phạm hành chính, không đề cập đến thời hạn nộp tiền trúng đấu giá biển số xe hay lệ phí đăng ký xe.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không chứa thông tin về thời hạn 30 ngày hay việc nộp toàn bộ tiền trúng đấu giá sau khi trừ tiền đặt trước.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến tiền trúng đấu giá hay lệ phí đăng ký xe.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3962,
+    "completion_tokens": 561,
+    "total_tokens": 4523,
+    "completion_tokens_details": {
+      "reasoning_tokens": 643
+    }
+  }
+}

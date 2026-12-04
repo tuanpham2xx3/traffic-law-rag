@@ -1,0 +1,73 @@
+{
+  "gate": "STOP_WORKER_CODE_AUTHORING_NOT_ACCEPTED",
+  "production_code_written": false,
+  "train_admitted": false,
+  "provider_quota_exhausted_claim": false,
+  "receipts": [
+    {
+      "request": "reports\\question-pool-semantic-review-v1\\current-label-gate-authoring-v1\\raw-v2\\api-442-99d9f1012d0fa796.request.json",
+      "request_sha256": "c3a694034c71aaa88442b7c7ca79c1d2148f1224a549393ecc9a1b2f78181b58",
+      "raw": "reports\\question-pool-semantic-review-v1\\current-label-gate-authoring-v1\\raw-v2\\api-442-99d9f1012d0fa796.json",
+      "raw_sha256": "1e8b21451a5caef5f47ad9a4d74e64c4e10cd68a9a304dd70de0e615d830f0b5",
+      "wire": "reports\\question-pool-semantic-review-v1\\current-label-gate-authoring-v1\\raw-v2\\api-442-99d9f1012d0fa796.wire.json",
+      "wire_sha256": "f7acbf39d2c909840b061daa068e4b103964f38611ec2001fad7fd5624af73c3",
+      "ok": false,
+      "error": "ValueError",
+      "actual_model": "claude-sonnet-4-6",
+      "finish_reason": "max_tokens",
+      "usage": {
+        "prompt_tokens": 21979,
+        "completion_tokens": 7000,
+        "total_tokens": 28979
+      }
+    },
+    {
+      "request": "reports\\question-pool-semantic-review-v1\\current-label-gate-authoring-v1\\raw-v3\\api-452-53340475e9397963.request.json",
+      "request_sha256": "320b91fc6f28fa825b79b8390631d4bbbbafd16b4e471522737b07100537803e",
+      "raw": "reports\\question-pool-semantic-review-v1\\current-label-gate-authoring-v1\\raw-v3\\api-452-53340475e9397963.json",
+      "raw_sha256": "04ccb89411e1a3eee7b6a6c25e152ebfdff8f8128f12c5d0f2a8940844a67083",
+      "wire": "reports\\question-pool-semantic-review-v1\\current-label-gate-authoring-v1\\raw-v3\\api-452-53340475e9397963.wire.json",
+      "wire_sha256": "034a496ed4540e596ba4132b3f32935491c4db53dc37d8bdf8f0ec9871df1479",
+      "ok": false,
+      "error": "ValueError",
+      "actual_model": "claude-sonnet-4-6",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 3055,
+        "completion_tokens": 3314,
+        "total_tokens": 6369
+      }
+    },
+    {
+      "request": "reports\\question-pool-semantic-review-v1\\current-label-gate-authoring-v1\\raw-gemini-tiny-v1\\api-461-bebe055fe61123b0.request.json",
+      "request_sha256": "f5f6cb064ec9a49ef0e3050936039cb1252a0bc4541b00fd8fe902a5fc63b2d9",
+      "raw": "reports\\question-pool-semantic-review-v1\\current-label-gate-authoring-v1\\raw-gemini-tiny-v1\\api-461-bebe055fe61123b0.json",
+      "raw_sha256": "5b24353e4dd64cf941fdd6fcca1a0dcdcbec39f406b727c291e55557b206b1c9",
+      "wire": null,
+      "wire_sha256": null,
+      "ok": false,
+      "error": "TimeoutError"
+    },
+    {
+      "request": "reports\\question-pool-semantic-review-v1\\current-label-gate-authoring-v1\\raw-gemini-tiny-retry-v2\\api-465-22acd01a05103c48.request.json",
+      "request_sha256": "7dbcb5fcfe9d108a0a6308a6cded62f88f35ff2b693cc10b096f145b8f0b4476",
+      "raw": "reports\\question-pool-semantic-review-v1\\current-label-gate-authoring-v1\\raw-gemini-tiny-retry-v2\\api-465-22acd01a05103c48.json",
+      "raw_sha256": "378779d20bc11e27dd2fc60613df7d0c30b91cd70d43ebff5e0f9829bedf752f",
+      "wire": null,
+      "wire_sha256": null,
+      "ok": false,
+      "error": "TimeoutError"
+    }
+  ],
+  "dispositions": [
+    "api442 Sonnet max_tokens7000 truncated; rejected no recoverable completecode",
+    "api452 Sonnet completecode-only response derived forimplementationreview; rejectedhallucinatedimports/signatures and unsafeaggregate; neverintegrated",
+    "api461 Gemini noresponse90seconds; no localwire; cancelledretainingreservation",
+    "api465 onlysmallerGeminitry noresponse90seconds; stopthisauthoringroute underlatencyrule, notclaimallaccountsquotaempty"
+  ],
+  "independent_artifacts_preserved": [
+    "reports/question-pool-supported-split-proof-v1/",
+    "reports/question-pool-current-gate-integration-contract-v1/"
+  ],
+  "next_action": "Use sourceproof+currentcandidateintegrationcontract with existingread-onlyvalidators; root may choose alternative tinyworker route, no TRAIN/controllerpass inferred."
+}

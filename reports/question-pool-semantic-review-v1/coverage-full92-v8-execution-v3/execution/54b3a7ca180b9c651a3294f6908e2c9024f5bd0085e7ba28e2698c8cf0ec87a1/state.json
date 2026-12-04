@@ -1,0 +1,42 @@
+{
+  "attempts": [
+    {
+      "packet_id": "LAW-DUONGBO-2024::dieu_39::coverage_batch_1",
+      "packet_sha256": "8e1690283d44abe10e7e461af012fb88735002be5267a30e5a67a98020b9e53c",
+      "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-full92-v8-execution-v3\\execution\\54b3a7ca180b9c651a3294f6908e2c9024f5bd0085e7ba28e2698c8cf0ec87a1\\raw\\api-292-a4c309fd158df84d.json",
+      "raw_sha256": "cc63ae6513f79840e2c44a5afd9433b633d03d2459086426c41233d6dda0c5cb",
+      "request": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-full92-v8-execution-v3\\execution\\54b3a7ca180b9c651a3294f6908e2c9024f5bd0085e7ba28e2698c8cf0ec87a1\\raw\\api-292-a4c309fd158df84d.request.json",
+      "request_sha256": "3a235cf9f7dd81b650705e9efcf79f77077f02f6d475a2c50362bce2345fc5f9",
+      "wire": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-full92-v8-execution-v3\\execution\\54b3a7ca180b9c651a3294f6908e2c9024f5bd0085e7ba28e2698c8cf0ec87a1\\raw\\api-292-a4c309fd158df84d.wire.json",
+      "wire_sha256": null,
+      "prompt_sha256": "d9495641b6978726c39f73e84f863309f1c2593192747c21f03c4c693c652b90",
+      "request_model": "ag/gemini-3.8-flash-high",
+      "actual_wire_model": null,
+      "identity": {
+        "expected_model": "ag/gemini-3.8-flash-high",
+        "request_model": "ag/gemini-3.8-flash-high",
+        "reported_model": "ag/gemini-3.8-flash-high",
+        "actual_response_model": null,
+        "approved_response_models": [
+          "gemini-3.8-flash-n"
+        ],
+        "request_model_match": true,
+        "reported_model_match": true,
+        "response_alias_approved": false,
+        "raw_success": false,
+        "valid": false
+      },
+      "identity_valid": false,
+      "validation_errors": [
+        "provider_model_identity_mismatch"
+      ],
+      "disposition": "unlabeled"
+    }
+  ],
+  "stop_reason": "STOP_PROVIDER_MODEL_IDENTITY_MISMATCH",
+  "unlabeled_packet_ids": [
+    "LAW-DUONGBO-2024::dieu_39::coverage_batch_1",
+    "LAW-DUONGBO-2024::dieu_40::coverage_batch_1",
+    "TT-17-2026-BXD::dieu_8::coverage_batch_1"
+  ]
+}

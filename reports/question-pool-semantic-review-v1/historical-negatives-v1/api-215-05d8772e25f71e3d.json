@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4031,
+    "completion_tokens": 429,
+    "total_tokens": 4460
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0110::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses vehicle inspection fees in TT-40-2025-BXD, which is completely unrelated to the coordination of ministries regarding curriculum on traffic safety education."
+      },
+      {
+        "id": "s500_0120::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses the responsibilities of the road manager/user providing information to traffic police and others, which is the reverse or a different rule from what the query asks about information provided by traffic police."
+      },
+      {
+        "id": "s500_0120::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses the responsibility of drivers involved in traffic accidents to provide information to competent authorities, which is unrelated to information provided by traffic police on highways."
+      },
+      {
+        "id": "s500_0120::historical-rejudge::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Candidate discusses the use of vehicles to transport accident victims to emergency care, which is unrelated to traffic police providing highway information."
+      }
+    ]
+  },
+  "seconds": 1.58
+}

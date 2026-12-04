@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0138",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "reason": "The query asks who to notify upon discovering an unexpected traffic order and safety situation. The positive_visible text clearly answers this by stating they must promptly report to the nearest police authority or road management agency.",
+        "negatives": [],
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ quan, tổ chức, cá nhân",
+            "quote": "Cơ quan, tổ chức, cá nhân khi phát hiện tình huống quy định tại khoản 1\nĐiều này kịp thời báo cho cơ quan Công an nơi gần nhất hoặc cơ quan quản lý đường bộ;"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true
+      },
+      {
+        "id": "s500_0172",
+        "answerable": false,
+        "complete": false,
+        "facts_supported": [
+          false
+        ],
+        "scope_correct": false,
+        "conditions_correct": false,
+        "no_external_context": true,
+        "reason": "The visible passage enumerates duties in a clause (khoản 2) but does not establish that the named authority is 'Cục Đăng kiểm Việt Nam' (the name comes from external context/heading not present in positive_visible). Therefore, subject_scope_supported is false.",
+        "negatives": [],
+        "subject_scope_supported": false,
+        "subject_evidence": [],
+        "facts_concrete": [
+          false
+        ],
+        "complete_enumeration": false
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 3587,
+    "completion_tokens": 458,
+    "total_tokens": 4045
+  },
+  "model": "ag/gemini-3-flash",
+  "seconds": 2.38
+}

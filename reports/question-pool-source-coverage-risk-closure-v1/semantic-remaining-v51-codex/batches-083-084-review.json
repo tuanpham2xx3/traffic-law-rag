@@ -1,0 +1,937 @@
+{
+  "schema": "codex-source-coverage-review-v1",
+  "review_revision": "semantic-remaining-v51-codex",
+  "input_packet": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v10\\packets.jsonl",
+  "input_packet_sha256": "cb0ffacd415d6708d0f991190362b9e956d76f618bcacd69540de12d33f50405",
+  "packet_hashes": {
+    "83": "a0e49474d4263891d9fcc4fe9a89ac9228d267ffc9f988eb46913a3a245d7143",
+    "84": "03b6998f22b396feb214960f94c545b571c8e1146c4d32666906852db5ef78f4"
+  },
+  "bindings_path": "reports\\question-pool-coverage-receipt-ledger-v1\\units.silver.jsonl",
+  "bindings_sha256": "0d007ff2d3660ed9846b431ec35dc4e887aa479ad860496579bc431fdf3d3b16",
+  "scope_bindings_path": "reports\\question-pool-coverage-receipt-ledger-v1\\source-bindings.jsonl",
+  "scope_bindings_sha256": "3c756865656b9057d53ad9fe7be27cfd7f77d90213e04e10abb35f828de7b019",
+  "source_documents": {
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-17-2026-BXD-PART2.md": "da5e7a51801d134673ac3298d9f612df331e3564cfbdd02028f2b86afce303ce",
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-19-2026-BXD-PART1.md": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0"
+  },
+  "source_location": "TT-17-2026-BXD Article 8 (pinned PDF printed p.6); TT-19-2026-BXD Articles 2, 3 and 6 (pinned PDF printed pp.2-3).",
+  "reviewer": "Codex /root (manual source-grounded review)",
+  "batches": [
+    83,
+    84
+  ],
+  "unit_count": 16,
+  "body_count": 12,
+  "unit_verdicts": {
+    "supported": 16
+  },
+  "body_verdicts": {
+    "complete_local": 10,
+    "gap": 0,
+    "excluded_locator": 1,
+    "excluded_dependency": 1
+  },
+  "units": [
+    {
+      "unit_id": "1bceb9dcc1ce35e29be819bcaf09314878b95485",
+      "body_id": "TT-17-2026-BXD::dieu_8::coverage_batch_1|sourcebody:f92ed568ad422830c6412968",
+      "body_sha256": "508562a4b72ef6fa0c4c0ac8d2282758016b9ac07d686ceaab0dfe0018579e8e",
+      "fact": "Trong thời hạn 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ, người đứng đầu cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ hoặc Sở Xây dựng cấp lại chứng chỉ cho cá nhân.",
+      "fact_sha256": "a80e2f0bfe7897f3b59c0b9a821cc7bf7a7e501bde778dabaf58e2dfc162fa39",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-17-2026-BXD-PART2::dieu_8::khoan_2::0022",
+        "quotes": [
+          "2. Sửa đổi, bổ sung điểm c khoản 3 Điều 23 như sau:\n“c) Trong thời hạn 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ, người đứng đầu cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ hoặc Sở\nXây dựng cấp lại chứng chỉ; trường hợp không cấp lại chứng chỉ thì phải trả lời bằng văn bản và nêu rõ lý do;”."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-17-2026-BXD-PART2.md",
+        "source_file_sha256": "da5e7a51801d134673ac3298d9f612df331e3564cfbdd02028f2b86afce303ce",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-17-2026-bxd\\17-bxd.pdf",
+        "pdf_sha256": "0b9924f28f47ce03ff2f841be06a641137af155fb1ec0a374cc07aa42ee69db5",
+        "page": 6,
+        "pages": [
+          6
+        ],
+        "quote": "2. Sửa đổi, bổ sung điểm c khoản 3 Điều 23 như sau: “c) Trong thời hạn 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ, người đứng đầu cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ hoặc Sở Xây dựng cấp lại chứng chỉ; trường hợp không cấp lại chứng chỉ thì phải trả lời bằng văn bản và nêu rõ lý do;”.",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 6"
+      },
+      "heading_context_evidence": [
+        "Điều 8. Sửa đổi, bổ sung một số điểm của khoản 3 Điều 23"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "b7529e5cd07ce0d49a554d1ac803818a8287480f",
+      "body_id": "TT-17-2026-BXD::dieu_8::coverage_batch_1|sourcebody:f92ed568ad422830c6412968",
+      "body_sha256": "508562a4b72ef6fa0c4c0ac8d2282758016b9ac07d686ceaab0dfe0018579e8e",
+      "fact": "Trong thời hạn 02 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ, trường hợp không cấp lại chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ thì người đứng đầu cơ sở bồi dưỡng hoặc Sở Xây dựng phải trả lời bằng văn bản và nêu rõ lý do.",
+      "fact_sha256": "fc2dae0f9f506b1144d2ae7592a68b593f4ef6c43d41e0c8c5741d2f4efea8dd",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-17-2026-BXD-PART2::dieu_8::khoan_2::0022",
+        "quotes": [
+          "2. Sửa đổi, bổ sung điểm c khoản 3 Điều 23 như sau:\n“c) Trong thời hạn 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ, người đứng đầu cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ hoặc Sở\nXây dựng cấp lại chứng chỉ; trường hợp không cấp lại chứng chỉ thì phải trả lời bằng văn bản và nêu rõ lý do;”."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-17-2026-BXD-PART2.md",
+        "source_file_sha256": "da5e7a51801d134673ac3298d9f612df331e3564cfbdd02028f2b86afce303ce",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-17-2026-bxd\\17-bxd.pdf",
+        "pdf_sha256": "0b9924f28f47ce03ff2f841be06a641137af155fb1ec0a374cc07aa42ee69db5",
+        "page": 6,
+        "pages": [
+          6
+        ],
+        "quote": "2. Sửa đổi, bổ sung điểm c khoản 3 Điều 23 như sau: “c) Trong thời hạn 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ, người đứng đầu cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ hoặc Sở Xây dựng cấp lại chứng chỉ; trường hợp không cấp lại chứng chỉ thì phải trả lời bằng văn bản và nêu rõ lý do;”.",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 6"
+      },
+      "heading_context_evidence": [
+        "Điều 8. Sửa đổi, bổ sung một số điểm của khoản 3 Điều 23"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "2e187d0997d719a434b7de95189985e12380ce16",
+      "body_id": "TT-17-2026-BXD::dieu_8::coverage_batch_1|sourcebody:b6a410403edab2401d224361",
+      "body_sha256": "35e26c0f626fc1418f7f80668a9c75dc23dafafa5572e64b9634bd99bbf00975",
+      "fact": "Việc trả chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ bản giấy được thực hiện tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ.",
+      "fact_sha256": "c66795e501d7487693562611bdc6e6ab740473d69a0bb16717e24836c6c69949",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-17-2026-BXD-PART2::dieu_8::khoan_3::0023",
+        "quotes": [
+          "3. Sửa đổi, bổ sung điểm d khoản 3 Điều 23 như sau:\n“d) Việc trả chứng chỉ bản giấy được thực hiện tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ; trường hợp trả bản điện tử thì đăng tải trên Hệ thống thông tin chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ.\nTrường hợp do Sở Xây dựng cấp thì trả bản điện tử bằng một trong các hình thức: qua Cổng Dịch vụ công quốc gia hoặc Hệ thống thông tin giải quyết thủ tục hành chính cấp tỉnh hoặc cấp xã; trường hợp cá nhân có nhu cầu nhận bản giấy thì được cấp bổ sung.”."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-17-2026-BXD-PART2.md",
+        "source_file_sha256": "da5e7a51801d134673ac3298d9f612df331e3564cfbdd02028f2b86afce303ce",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-17-2026-bxd\\17-bxd.pdf",
+        "pdf_sha256": "0b9924f28f47ce03ff2f841be06a641137af155fb1ec0a374cc07aa42ee69db5",
+        "page": 6,
+        "pages": [
+          6
+        ],
+        "quote": "3. Sửa đổi, bổ sung điểm d khoản 3 Điều 23 như sau: “d) Việc trả chứng chỉ bản giấy được thực hiện tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ; trường hợp trả bản điện tử thì đăng tải trên Hệ thống thông tin chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ. Trường hợp do Sở Xây dựng cấp thì trả bản điện tử bằng một trong các hình thức: qua Cổng Dịch vụ công quốc gia hoặc Hệ thống thông tin giải quyết thủ tục hành chính cấp tỉnh hoặc cấp xã; trường hợp cá nhân có nhu cầu nhận bản giấy thì được cấp bổ sung.”.",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 6"
+      },
+      "heading_context_evidence": [
+        "Điều 8. Sửa đổi, bổ sung một số điểm của khoản 3 Điều 23"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "b42b4a3cc6ac8d854d1b46239db6b5353721424e",
+      "body_id": "TT-17-2026-BXD::dieu_8::coverage_batch_1|sourcebody:b6a410403edab2401d224361",
+      "body_sha256": "35e26c0f626fc1418f7f80668a9c75dc23dafafa5572e64b9634bd99bbf00975",
+      "fact": "Trường hợp cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ trả chứng chỉ bản điện tử thì đăng tải trên Hệ thống thông tin chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ tại cơ sở.",
+      "fact_sha256": "65aad17bbfe1c9eb28936a2c7333ce684ae7fd95c650eadc1af177cc3880fd4a",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-17-2026-BXD-PART2::dieu_8::khoan_3::0023",
+        "quotes": [
+          "3. Sửa đổi, bổ sung điểm d khoản 3 Điều 23 như sau:\n“d) Việc trả chứng chỉ bản giấy được thực hiện tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ; trường hợp trả bản điện tử thì đăng tải trên Hệ thống thông tin chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ.\nTrường hợp do Sở Xây dựng cấp thì trả bản điện tử bằng một trong các hình thức: qua Cổng Dịch vụ công quốc gia hoặc Hệ thống thông tin giải quyết thủ tục hành chính cấp tỉnh hoặc cấp xã; trường hợp cá nhân có nhu cầu nhận bản giấy thì được cấp bổ sung.”."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-17-2026-BXD-PART2.md",
+        "source_file_sha256": "da5e7a51801d134673ac3298d9f612df331e3564cfbdd02028f2b86afce303ce",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-17-2026-bxd\\17-bxd.pdf",
+        "pdf_sha256": "0b9924f28f47ce03ff2f841be06a641137af155fb1ec0a374cc07aa42ee69db5",
+        "page": 6,
+        "pages": [
+          6
+        ],
+        "quote": "3. Sửa đổi, bổ sung điểm d khoản 3 Điều 23 như sau: “d) Việc trả chứng chỉ bản giấy được thực hiện tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ; trường hợp trả bản điện tử thì đăng tải trên Hệ thống thông tin chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ. Trường hợp do Sở Xây dựng cấp thì trả bản điện tử bằng một trong các hình thức: qua Cổng Dịch vụ công quốc gia hoặc Hệ thống thông tin giải quyết thủ tục hành chính cấp tỉnh hoặc cấp xã; trường hợp cá nhân có nhu cầu nhận bản giấy thì được cấp bổ sung.”.",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 6"
+      },
+      "heading_context_evidence": [
+        "Điều 8. Sửa đổi, bổ sung một số điểm của khoản 3 Điều 23"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "b947974717abb086babc2a730cece1eb83db9d0d",
+      "body_id": "TT-17-2026-BXD::dieu_8::coverage_batch_1|sourcebody:b6a410403edab2401d224361",
+      "body_sha256": "35e26c0f626fc1418f7f80668a9c75dc23dafafa5572e64b9634bd99bbf00975",
+      "fact": "Trường hợp chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ do Sở Xây dựng cấp thì trả bản điện tử bằng một trong các hình thức: qua Cổng Dịch vụ công quốc gia hoặc Hệ thống thông tin giải quyết thủ tục hành chính cấp tỉnh hoặc cấp xã.",
+      "fact_sha256": "a2cbdb9cf5fcce1ffe4eeac51896c97772dad6310b5fb3c09f6fc4f5a75f7aa6",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-17-2026-BXD-PART2::dieu_8::khoan_3::0023",
+        "quotes": [
+          "3. Sửa đổi, bổ sung điểm d khoản 3 Điều 23 như sau:\n“d) Việc trả chứng chỉ bản giấy được thực hiện tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ; trường hợp trả bản điện tử thì đăng tải trên Hệ thống thông tin chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ.\nTrường hợp do Sở Xây dựng cấp thì trả bản điện tử bằng một trong các hình thức: qua Cổng Dịch vụ công quốc gia hoặc Hệ thống thông tin giải quyết thủ tục hành chính cấp tỉnh hoặc cấp xã; trường hợp cá nhân có nhu cầu nhận bản giấy thì được cấp bổ sung.”."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-17-2026-BXD-PART2.md",
+        "source_file_sha256": "da5e7a51801d134673ac3298d9f612df331e3564cfbdd02028f2b86afce303ce",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-17-2026-bxd\\17-bxd.pdf",
+        "pdf_sha256": "0b9924f28f47ce03ff2f841be06a641137af155fb1ec0a374cc07aa42ee69db5",
+        "page": 6,
+        "pages": [
+          6
+        ],
+        "quote": "3. Sửa đổi, bổ sung điểm d khoản 3 Điều 23 như sau: “d) Việc trả chứng chỉ bản giấy được thực hiện tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ; trường hợp trả bản điện tử thì đăng tải trên Hệ thống thông tin chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ. Trường hợp do Sở Xây dựng cấp thì trả bản điện tử bằng một trong các hình thức: qua Cổng Dịch vụ công quốc gia hoặc Hệ thống thông tin giải quyết thủ tục hành chính cấp tỉnh hoặc cấp xã; trường hợp cá nhân có nhu cầu nhận bản giấy thì được cấp bổ sung.”.",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 6"
+      },
+      "heading_context_evidence": [
+        "Điều 8. Sửa đổi, bổ sung một số điểm của khoản 3 Điều 23"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "51d2aeacef75877f2b4ab3fa93cfe9b46010a51d",
+      "body_id": "TT-17-2026-BXD::dieu_8::coverage_batch_1|sourcebody:b6a410403edab2401d224361",
+      "body_sha256": "35e26c0f626fc1418f7f80668a9c75dc23dafafa5572e64b9634bd99bbf00975",
+      "fact": "Trường hợp chứng chỉ do Sở Xây dựng cấp mà cá nhân có nhu cầu nhận bản giấy thì được Sở Xây dựng cấp bổ sung bản giấy.",
+      "fact_sha256": "1dab006ea5327d6045b614c2285b6165e01c2d97a8f04ee1c4035438b473ab10",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-17-2026-BXD-PART2::dieu_8::khoan_3::0023",
+        "quotes": [
+          "3. Sửa đổi, bổ sung điểm d khoản 3 Điều 23 như sau:\n“d) Việc trả chứng chỉ bản giấy được thực hiện tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ; trường hợp trả bản điện tử thì đăng tải trên Hệ thống thông tin chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ.\nTrường hợp do Sở Xây dựng cấp thì trả bản điện tử bằng một trong các hình thức: qua Cổng Dịch vụ công quốc gia hoặc Hệ thống thông tin giải quyết thủ tục hành chính cấp tỉnh hoặc cấp xã; trường hợp cá nhân có nhu cầu nhận bản giấy thì được cấp bổ sung.”."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-17-2026-BXD-PART2.md",
+        "source_file_sha256": "da5e7a51801d134673ac3298d9f612df331e3564cfbdd02028f2b86afce303ce",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-17-2026-bxd\\17-bxd.pdf",
+        "pdf_sha256": "0b9924f28f47ce03ff2f841be06a641137af155fb1ec0a374cc07aa42ee69db5",
+        "page": 6,
+        "pages": [
+          6
+        ],
+        "quote": "3. Sửa đổi, bổ sung điểm d khoản 3 Điều 23 như sau: “d) Việc trả chứng chỉ bản giấy được thực hiện tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ; trường hợp trả bản điện tử thì đăng tải trên Hệ thống thông tin chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ. Trường hợp do Sở Xây dựng cấp thì trả bản điện tử bằng một trong các hình thức: qua Cổng Dịch vụ công quốc gia hoặc Hệ thống thông tin giải quyết thủ tục hành chính cấp tỉnh hoặc cấp xã; trường hợp cá nhân có nhu cầu nhận bản giấy thì được cấp bổ sung.”.",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 6"
+      },
+      "heading_context_evidence": [
+        "Điều 8. Sửa đổi, bổ sung một số điểm của khoản 3 Điều 23"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "a605f70704e784ca8e724a09e92d39a771b3fdf9",
+      "body_id": "TT-19-2026-BXD::dieu_2::coverage_batch_1|sourcebody:dabfa850a8e3cca9ce657ad7",
+      "body_sha256": "8a43f78868255b6aa8b7d4747938363e8194454e107e1c7f2da4b21fb4f0670d",
+      "fact": "Bổ sung quy định: Đối với rơ moóc, sơ mi rơ moóc được kéo bởi xe ô tô (không chở công te nơ), tùy thuộc vào kiểu loại có mui hoặc không có mui và khối lượng hàng hóa chuyên chở theo thiết kế được ghi trong Giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của phương tiện, chiều cao xếp hàng hóa (tính từ mặt đường đến điểm cao nhất của hàng hóa) tương ứng theo quy định tại khoản 1, khoản 2 Điều 16.",
+      "fact_sha256": "2fc3bf1c4e06a2d5c42fdc53fb755ee1b4e6d837788169a43c7f59028f7a567e",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-19-2026-BXD-PART1::dieu_2::0003",
+        "quotes": [
+          "Điều 2. Bổ sung khoản 6 vào sau khoản 5 Điều 16",
+          "“6. Đối với rơ moóc, sơ mi rơ moóc được kéo bởi xe ô tô (không chở công te nơ), tùy thuộc vào kiểu loại có mui hoặc không có mui và khối lượng hàng hóa chuyên chở theo thiết kế được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của phương tiện: chiều cao xếp hàng hóa (tính từ mặt đường đến điểm cao nhất của hàng hóa) tương ứng theo quy định tại khoản 1, khoản 2 Điều này. Việc xếp hàng hóa phải bảo đảm phù hợp với đặc tính của hàng hóa, được chằng buộc, cố định chắc chắn, bảo đảm không xê dịch, rơi vãi trong quá trình vận chuyển và tuân thủ các quy định của pháp luật về bảo đảm trật tự, an toàn giao thông đường bộ.”."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-19-2026-BXD-PART1.md",
+        "source_file_sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 2,
+        "pages": [
+          2
+        ],
+        "quote": "Điều 2. Bổ sung khoản 6 vào sau khoản 5 Điều 16 “6. Đối với rơ moóc, sơ mi rơ moóc được kéo bởi xe ô tô (không chở công te nơ), tùy thuộc vào kiểu loại có mui hoặc không có mui và khối lượng hàng hóa chuyên chở theo thiết kế được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của phương tiện: chiều cao xếp hàng hóa (tính từ mặt đường đến điểm cao nhất của hàng hóa) tương ứng theo quy định tại khoản 1, khoản 2 Điều này. Việc xếp hàng hóa phải bảo đảm phù hợp với đặc tính của hàng hóa, được chằng buộc, cố định chắc chắn, bảo đảm không xê dịch, rơi vãi trong quá trình vận chuyển và tuân thủ các quy định của pháp luật về bảo đảm trật tự, an toàn giao thông đường bộ.”.",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 2"
+      },
+      "heading_context_evidence": [
+        "Điều 2. Bổ sung khoản 6 vào sau khoản 5 Điều 16"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "da8f305d4e88bf2ebca4e046bd6fe7e3aadaee59",
+      "body_id": "TT-19-2026-BXD::dieu_2::coverage_batch_1|sourcebody:dabfa850a8e3cca9ce657ad7",
+      "body_sha256": "8a43f78868255b6aa8b7d4747938363e8194454e107e1c7f2da4b21fb4f0670d",
+      "fact": "Bổ sung quy định: Việc xếp hàng hóa đối với rơ moóc, sơ mi rơ moóc được kéo bởi xe ô tô (không chở công te nơ) phải bảo đảm phù hợp với đặc tính của hàng hóa, được chằng buộc, cố định chắc chắn, bảo đảm không xê dịch, rơi vãi trong quá trình vận chuyển và tuân thủ các quy định của pháp luật về bảo đảm trật tự, an toàn giao thông đường bộ.",
+      "fact_sha256": "44ca14d8b4bce37cb4c135cbc5b7037dd5948eb5edd3f94e5035fa9fb2897322",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-19-2026-BXD-PART1::dieu_2::0003",
+        "quotes": [
+          "Điều 2. Bổ sung khoản 6 vào sau khoản 5 Điều 16",
+          "“6. Đối với rơ moóc, sơ mi rơ moóc được kéo bởi xe ô tô (không chở công te nơ), tùy thuộc vào kiểu loại có mui hoặc không có mui và khối lượng hàng hóa chuyên chở theo thiết kế được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của phương tiện: chiều cao xếp hàng hóa (tính từ mặt đường đến điểm cao nhất của hàng hóa) tương ứng theo quy định tại khoản 1, khoản 2 Điều này. Việc xếp hàng hóa phải bảo đảm phù hợp với đặc tính của hàng hóa, được chằng buộc, cố định chắc chắn, bảo đảm không xê dịch, rơi vãi trong quá trình vận chuyển và tuân thủ các quy định của pháp luật về bảo đảm trật tự, an toàn giao thông đường bộ.”."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-19-2026-BXD-PART1.md",
+        "source_file_sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 2,
+        "pages": [
+          2
+        ],
+        "quote": "Điều 2. Bổ sung khoản 6 vào sau khoản 5 Điều 16 “6. Đối với rơ moóc, sơ mi rơ moóc được kéo bởi xe ô tô (không chở công te nơ), tùy thuộc vào kiểu loại có mui hoặc không có mui và khối lượng hàng hóa chuyên chở theo thiết kế được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của phương tiện: chiều cao xếp hàng hóa (tính từ mặt đường đến điểm cao nhất của hàng hóa) tương ứng theo quy định tại khoản 1, khoản 2 Điều này. Việc xếp hàng hóa phải bảo đảm phù hợp với đặc tính của hàng hóa, được chằng buộc, cố định chắc chắn, bảo đảm không xê dịch, rơi vãi trong quá trình vận chuyển và tuân thủ các quy định của pháp luật về bảo đảm trật tự, an toàn giao thông đường bộ.”.",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 2"
+      },
+      "heading_context_evidence": [
+        "Điều 2. Bổ sung khoản 6 vào sau khoản 5 Điều 16"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "de774cf35f60bcd548d5dd36c5695011e5b4f740",
+      "body_id": "TT-19-2026-BXD::dieu_3::coverage_batch_1|sourcebody:3ba030c29f3c2ec36f34051d",
+      "body_sha256": "d9f6edbe0e1786a30b6880781cca5a5ceba299d44b0893d8f77323a9a2645107",
+      "fact": "Sửa đổi, bổ sung quy định chiều dài xếp hàng hóa cho phép trên phương tiện giao thông cơ giới đường bộ không được lớn hơn 1,1 lần chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe), không được lớn hơn 20,0 mét và không được vượt phía trước, phía sau thùng xe quá 10% chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe).",
+      "fact_sha256": "62f1b1d01450a0c96651d06787223c45ff9ef35b849aff5471ccdd7ef72bd10a",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-19-2026-BXD-PART1::dieu_3::0004",
+        "quotes": [
+          "Điều 3. Sửa đổi, bổ sung khoản 2 Điều 17",
+          "“2. Chiều dài xếp hàng hóa cho phép trên phương tiện giao thông cơ giới đường bộ không được lớn hơn 1,1 lần chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe), không được lớn hơn 20,0 mét và không được vượt phía trước, phía sau thùng xe quá 10% chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe). Trường hợp sử dụng thiết bị có hình dạng thùng, hoặc có hình dạng như công te nơ (không phải công te nơ) để chứa hàng, khi xếp thiết bị này lên rơ moóc, sơ mi rơ moóc không được vượt quá chiều dài toàn bộ (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường) của rơ moóc, sơ mi rơ moóc.”."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-19-2026-BXD-PART1.md",
+        "source_file_sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 2,
+        "pages": [
+          2
+        ],
+        "quote": "Điều 3. Sửa đổi, bổ sung khoản 2 Điều 17 “2. Chiều dài xếp hàng hóa cho phép trên phương tiện giao thông cơ giới đường bộ không được lớn hơn 1,1 lần chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe), không được lớn hơn 20,0 mét và không được vượt phía trước, phía sau thùng xe quá 10% chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe). Trường hợp sử dụng thiết bị có hình dạng thùng, hoặc có hình dạng như công te nơ (không phải công te nơ) để chứa hàng, khi xếp thiết bị này lên rơ moóc, sơ mi rơ moóc không được vượt quá chiều dài toàn bộ (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường) của rơ moóc, sơ mi rơ moóc.”.",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 2"
+      },
+      "heading_context_evidence": [
+        "Điều 3. Sửa đổi, bổ sung khoản 2 Điều 17"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "6aa5ecdbc4d9b34001c46870da856a14cae08844",
+      "body_id": "TT-19-2026-BXD::dieu_3::coverage_batch_1|sourcebody:3ba030c29f3c2ec36f34051d",
+      "body_sha256": "d9f6edbe0e1786a30b6880781cca5a5ceba299d44b0893d8f77323a9a2645107",
+      "fact": "Sửa đổi, bổ sung quy định trường hợp sử dụng thiết bị có hình dạng thùng, hoặc có hình dạng như công te nơ (không phải công te nơ) để chứa hàng, khi xếp thiết bị này lên rơ moóc, sơ mi rơ moóc không được vượt quá chiều dài toàn bộ (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường) của rơ moóc, sơ mi rơ moóc.",
+      "fact_sha256": "5e06fc55601a2c183a06e5dd6a9db36bbe03fed304629d76d6ca001776b28aeb",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-19-2026-BXD-PART1::dieu_3::0004",
+        "quotes": [
+          "Điều 3. Sửa đổi, bổ sung khoản 2 Điều 17",
+          "“2. Chiều dài xếp hàng hóa cho phép trên phương tiện giao thông cơ giới đường bộ không được lớn hơn 1,1 lần chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe), không được lớn hơn 20,0 mét và không được vượt phía trước, phía sau thùng xe quá 10% chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe). Trường hợp sử dụng thiết bị có hình dạng thùng, hoặc có hình dạng như công te nơ (không phải công te nơ) để chứa hàng, khi xếp thiết bị này lên rơ moóc, sơ mi rơ moóc không được vượt quá chiều dài toàn bộ (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường) của rơ moóc, sơ mi rơ moóc.”."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-19-2026-BXD-PART1.md",
+        "source_file_sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 2,
+        "pages": [
+          2
+        ],
+        "quote": "Điều 3. Sửa đổi, bổ sung khoản 2 Điều 17 “2. Chiều dài xếp hàng hóa cho phép trên phương tiện giao thông cơ giới đường bộ không được lớn hơn 1,1 lần chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe), không được lớn hơn 20,0 mét và không được vượt phía trước, phía sau thùng xe quá 10% chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe). Trường hợp sử dụng thiết bị có hình dạng thùng, hoặc có hình dạng như công te nơ (không phải công te nơ) để chứa hàng, khi xếp thiết bị này lên rơ moóc, sơ mi rơ moóc không được vượt quá chiều dài toàn bộ (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường) của rơ moóc, sơ mi rơ moóc.”.",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 2"
+      },
+      "heading_context_evidence": [
+        "Điều 3. Sửa đổi, bổ sung khoản 2 Điều 17"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "77e4f52bfb4b4ce686c42eca19db022458da30c1",
+      "body_id": "TT-19-2026-BXD::dieu_6::coverage_batch_1|sourcebody:29de113f01cdd53702ac04a2",
+      "body_sha256": "efeb941ee8e423016cab3beaf2d8c82e14fe68d7ed693e57594f9c4d56fef63d",
+      "fact": "Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm đơn đề nghị theo mẫu quy định tại Phụ lục I, Phụ lục II ban hành kèm theo Thông tư này.",
+      "fact_sha256": "e2f712d302fcfccfeb1f80553e8e52bd03146d3b15ed920cb7b4313e12b25b63",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-19-2026-BXD-PART1::dieu_6::khoan_1::diem_a::0008",
+        "quotes": [
+          "1. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm:",
+          "a) Đơn đề nghị theo mẫu quy định tại Phụ lục I, Phụ lục II ban hành kèm theo Thông tư này;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-19-2026-BXD-PART1.md",
+        "source_file_sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 2,
+        "pages": [
+          2
+        ],
+        "quote": "1. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm: a) Đơn đề nghị theo mẫu quy định tại Phụ lục I, Phụ lục II ban hành kèm theo Thông tư này;",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 2"
+      },
+      "heading_context_evidence": [
+        "Điều 6. Sửa đổi, bổ sung Điều 23 như sau:"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "05b61b7706300e84fad89381a7d7fe2d2df04eb8",
+      "body_id": "TT-19-2026-BXD::dieu_6::coverage_batch_1|sourcebody:d92e3ffad1268d16fd6e4f95",
+      "body_sha256": "a9dd146f63487b2bd31ec3499e03a4472d2b1ad97169af985dc6ddfefb8f998b",
+      "fact": "Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm văn bản đề nghị của cơ quan, tổ chức có thẩm quyền đối với trường hợp quy định tại điểm b, điểm c và điểm d khoản 1 Điều 22 Thông tư này mà cơ quan, tổ chức có thẩm quyền không trực tiếp ký đơn đề nghị theo mẫu.",
+      "fact_sha256": "53d817bc2ae3fcec492e3a6f1e6e797a306824a80537314e4da84b35c9dc9fbb",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-19-2026-BXD-PART1::dieu_6::khoan_1::diem_b::0009",
+        "quotes": [
+          "1. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm:",
+          "b) Văn bản đề nghị của cơ quan, tổ chức có thẩm quyền (đối với trường hợp quy định tại điểm b, điểm c và điểm d khoản 1 Điều 22 của Thông tư này mà cơ quan, tổ chức có thẩm quyền không trực tiếp ký đơn đề nghị quy định tại điểm a khoản này);"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-19-2026-BXD-PART1.md",
+        "source_file_sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "quote": "1. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm: b) Văn bản đề nghị của cơ quan, tổ chức có thẩm quyền (đối với trường hợp quy định tại điểm b, điểm c và điểm d khoản 1 Điều 22 của Thông tư này mà cơ quan, tổ chức có thẩm quyền không trực tiếp ký đơn đề nghị quy định tại điểm a khoản này);",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 3"
+      },
+      "heading_context_evidence": [
+        "Điều 6. Sửa đổi, bổ sung Điều 23 như sau:"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "b3a43947c8d4c98db30de0d21128b7f0304a96f0",
+      "body_id": "TT-19-2026-BXD::dieu_6::coverage_batch_1|sourcebody:58aceb5d793cdd888a42e22a",
+      "body_sha256": "dac669c6e121c8d4a4f4b81e994a4de5a3d756a7a8298275c0b2cb3e11a93cdd",
+      "fact": "Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm báo cáo kết quả khảo sát theo mẫu quy định tại Phụ lục XV ban hành kèm theo Thông tư này đối với trường hợp phải khảo sát đường bộ.",
+      "fact_sha256": "4e17f5e248a31ac1bbefb33970c88fde6f0f6b71d116eb958f4685b1398429a3",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-19-2026-BXD-PART1::dieu_6::khoan_1::diem_c::0010",
+        "quotes": [
+          "1. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm:",
+          "c) Báo cáo kết quả khảo sát (đối với trường hợp phải khảo sát đường bộ) theo mẫu quy định tại Phụ lục XV ban hành kèm theo Thông tư này;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-19-2026-BXD-PART1.md",
+        "source_file_sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "quote": "1. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm: c) Báo cáo kết quả khảo sát (đối với trường hợp phải khảo sát đường bộ) theo mẫu quy định tại Phụ lục XV ban hành kèm theo Thông tư này;",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 3"
+      },
+      "heading_context_evidence": [
+        "Điều 6. Sửa đổi, bổ sung Điều 23 như sau:"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "d4bf99ec86b8dbd73350b65551ab2658713915c8",
+      "body_id": "TT-19-2026-BXD::dieu_6::coverage_batch_1|sourcebody:90428b2be0c2ce4760f8ae0e",
+      "body_sha256": "bb3feecfbcc132daac10f90cd7072ab976eb54e100edc027ac9bc3aaceec9d6d",
+      "fact": "Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm báo cáo kết quả hoàn thành gia cường công trình đường bộ đối với trường hợp phải gia cường công trình đường bộ.",
+      "fact_sha256": "c1236479e11da4834f70cd0742cd6471cb8a831e6b2b38ab2537bba2bd3e0f01",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-19-2026-BXD-PART1::dieu_6::khoan_1::diem_d::0011",
+        "quotes": [
+          "1. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm:",
+          "d) Báo cáo kết quả hoàn thành gia cường công trình đường bộ (đối với trường hợp phải gia cường công trình đường bộ)."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-19-2026-BXD-PART1.md",
+        "source_file_sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "quote": "1. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm: d) Báo cáo kết quả hoàn thành gia cường công trình đường bộ (đối với trường hợp phải gia cường công trình đường bộ).",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 3"
+      },
+      "heading_context_evidence": [
+        "Điều 6. Sửa đổi, bổ sung Điều 23 như sau:"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "49bce445c987d0a6c8c76f75c380ebc5116f94e5",
+      "body_id": "TT-19-2026-BXD::dieu_6::coverage_batch_1|sourcebody:c1ce56d6f843ce5cb44a321c",
+      "body_sha256": "d004bad28391c1520d64f8a8301a7fb57219909a280d26383e74b12be34875c8",
+      "fact": "Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số nước ngoài bao gồm văn bản ủy quyền của tổ chức, cá nhân là chủ hàng, chủ phương tiện nước ngoài cho tổ chức, cá nhân tại Việt Nam thực hiện thủ tục đề nghị cấp giấy phép lưu hành xe đối với trường hợp chủ hàng, chủ phương tiện nước ngoài không trực tiếp thực hiện thủ tục.",
+      "fact_sha256": "e52d08cbbf6b54810bbf3baf9617d73db4386f2e24b826958ddebad6e632f9b9",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-19-2026-BXD-PART1::dieu_6::khoan_2::diem_b::0013",
+        "quotes": [
+          "2. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số nước ngoài, bao gồm:",
+          "b) Văn bản ủy quyền của tổ chức, cá nhân là chủ hàng, chủ phương tiện nước ngoài cho tổ chức, cá nhân tại Việt Nam thực hiện thủ tục đề nghị cấp giấy phép lưu hành xe (đối với trường hợp tổ chức, cá nhân là chủ hàng, chủ phương tiện nước ngoài không trực tiếp thực hiện thủ tục đề nghị cấp giấy phép lưu hành xe);"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-19-2026-BXD-PART1.md",
+        "source_file_sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "quote": "2. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số nước ngoài, bao gồm: b) Văn bản ủy quyền của tổ chức, cá nhân là chủ hàng, chủ phương tiện nước ngoài cho tổ chức, cá nhân tại Việt Nam thực hiện thủ tục đề nghị cấp giấy phép lưu hành xe (đối với trường hợp tổ chức, cá nhân là chủ hàng, chủ phương tiện nước ngoài không trực tiếp thực hiện thủ tục đề nghị cấp giấy phép lưu hành xe);",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 3"
+      },
+      "heading_context_evidence": [
+        "Điều 6. Sửa đổi, bổ sung Điều 23 như sau:"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "946ed21315895b38407af8db65d3d2fa31328444",
+      "body_id": "TT-19-2026-BXD::dieu_6::coverage_batch_1|sourcebody:af6ba2b159655b39a92dbdc3",
+      "body_sha256": "0adf45e69e2bb13c6753ab03f09a5dede1a5318ee78e63fc6184beffc68d78b7",
+      "fact": "Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số nước ngoài bao gồm bản sao hoặc bản sao điện tử giấy đăng ký xe, giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của phương tiện.",
+      "fact_sha256": "ca396cdf4797e5e41bf03e7c9da42dad80549948eaf12856973a11c776b2839e",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-19-2026-BXD-PART1::dieu_6::khoan_2::diem_c::0014",
+        "quotes": [
+          "2. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số nước ngoài, bao gồm:",
+          "c) Bản sao hoặc bản sao điện tử giấy đăng ký xe, giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của phương tiện;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-19-2026-BXD-PART1.md",
+        "source_file_sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "quote": "2. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số nước ngoài, bao gồm: c) Bản sao hoặc bản sao điện tử giấy đăng ký xe, giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của phương tiện;",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 3"
+      },
+      "heading_context_evidence": [
+        "Điều 6. Sửa đổi, bổ sung Điều 23 như sau:"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact matches the exact local provision and visually inspected pinned-PDF passage. Numeric limits, dates, conditions and source scope are retained as stated. This is a source-text review only; source pipeline status and legal validity remain separate gates.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    }
+  ],
+  "bodies": [
+    {
+      "body_id": "TT-17-2026-BXD::dieu_8::coverage_batch_1|sourcebody:f92ed568ad422830c6412968",
+      "body_sha256": "508562a4b72ef6fa0c4c0ac8d2282758016b9ac07d686ceaab0dfe0018579e8e",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and attached atomic fact(s) match the pinned source text and visually inspected PDF page(s). This is a local source-text match only; it does not establish legal validity or training eligibility.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-17-2026-bxd\\17-bxd.pdf",
+        "pdf_sha256": "0b9924f28f47ce03ff2f841be06a641137af155fb1ec0a374cc07aa42ee69db5",
+        "page": 6,
+        "pages": [
+          6
+        ],
+        "quote": "2. Sửa đổi, bổ sung điểm c khoản 3 Điều 23 như sau: “c) Trong thời hạn 02 ngày làm việc, kể từ ngày nhận đủ hồ sơ hợp lệ, người đứng đầu cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ hoặc Sở Xây dựng cấp lại chứng chỉ; trường hợp không cấp lại chứng chỉ thì phải trả lời bằng văn bản và nêu rõ lý do;”.",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 6"
+      },
+      "dependency_evidence": [],
+      "source_pipeline_metadata": {
+        "status": "unapproved_overlay_draft",
+        "image_confirmed": "false",
+        "train_eligible": "false"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-17-2026-BXD::dieu_8::coverage_batch_1|sourcebody:b6a410403edab2401d224361",
+      "body_sha256": "35e26c0f626fc1418f7f80668a9c75dc23dafafa5572e64b9634bd99bbf00975",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and attached atomic fact(s) match the pinned source text and visually inspected PDF page(s). This is a local source-text match only; it does not establish legal validity or training eligibility.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-17-2026-bxd\\17-bxd.pdf",
+        "pdf_sha256": "0b9924f28f47ce03ff2f841be06a641137af155fb1ec0a374cc07aa42ee69db5",
+        "page": 6,
+        "pages": [
+          6
+        ],
+        "quote": "3. Sửa đổi, bổ sung điểm d khoản 3 Điều 23 như sau: “d) Việc trả chứng chỉ bản giấy được thực hiện tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ; trường hợp trả bản điện tử thì đăng tải trên Hệ thống thông tin chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ tại cơ sở bồi dưỡng kiến thức pháp luật về giao thông đường bộ. Trường hợp do Sở Xây dựng cấp thì trả bản điện tử bằng một trong các hình thức: qua Cổng Dịch vụ công quốc gia hoặc Hệ thống thông tin giải quyết thủ tục hành chính cấp tỉnh hoặc cấp xã; trường hợp cá nhân có nhu cầu nhận bản giấy thì được cấp bổ sung.”.",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 6"
+      },
+      "dependency_evidence": [],
+      "source_pipeline_metadata": {
+        "status": "unapproved_overlay_draft",
+        "image_confirmed": "false",
+        "train_eligible": "false"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-19-2026-BXD::dieu_2::coverage_batch_1|sourcebody:dabfa850a8e3cca9ce657ad7",
+      "body_sha256": "8a43f78868255b6aa8b7d4747938363e8194454e107e1c7f2da4b21fb4f0670d",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and attached atomic fact(s) match the pinned source text and visually inspected PDF page(s). This is a local source-text match only; it does not establish legal validity or training eligibility.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 2,
+        "pages": [
+          2
+        ],
+        "quote": "Điều 2. Bổ sung khoản 6 vào sau khoản 5 Điều 16 “6. Đối với rơ moóc, sơ mi rơ moóc được kéo bởi xe ô tô (không chở công te nơ), tùy thuộc vào kiểu loại có mui hoặc không có mui và khối lượng hàng hóa chuyên chở theo thiết kế được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của phương tiện: chiều cao xếp hàng hóa (tính từ mặt đường đến điểm cao nhất của hàng hóa) tương ứng theo quy định tại khoản 1, khoản 2 Điều này. Việc xếp hàng hóa phải bảo đảm phù hợp với đặc tính của hàng hóa, được chằng buộc, cố định chắc chắn, bảo đảm không xê dịch, rơi vãi trong quá trình vận chuyển và tuân thủ các quy định của pháp luật về bảo đảm trật tự, an toàn giao thông đường bộ.”.",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 2"
+      },
+      "dependency_evidence": [],
+      "source_pipeline_metadata": {
+        "status": "unapproved_overlay_draft",
+        "image_confirmed": "false",
+        "train_eligible": "false"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-19-2026-BXD::dieu_3::coverage_batch_1|sourcebody:3ba030c29f3c2ec36f34051d",
+      "body_sha256": "d9f6edbe0e1786a30b6880781cca5a5ceba299d44b0893d8f77323a9a2645107",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and attached atomic fact(s) match the pinned source text and visually inspected PDF page(s). This is a local source-text match only; it does not establish legal validity or training eligibility.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 2,
+        "pages": [
+          2
+        ],
+        "quote": "Điều 3. Sửa đổi, bổ sung khoản 2 Điều 17 “2. Chiều dài xếp hàng hóa cho phép trên phương tiện giao thông cơ giới đường bộ không được lớn hơn 1,1 lần chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe), không được lớn hơn 20,0 mét và không được vượt phía trước, phía sau thùng xe quá 10% chiều dài toàn bộ của xe (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe). Trường hợp sử dụng thiết bị có hình dạng thùng, hoặc có hình dạng như công te nơ (không phải công te nơ) để chứa hàng, khi xếp thiết bị này lên rơ moóc, sơ mi rơ moóc không được vượt quá chiều dài toàn bộ (được ghi trong giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường) của rơ moóc, sơ mi rơ moóc.”.",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 2"
+      },
+      "dependency_evidence": [],
+      "source_pipeline_metadata": {
+        "status": "unapproved_overlay_draft",
+        "image_confirmed": "false",
+        "train_eligible": "false"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-19-2026-BXD::dieu_6::coverage_batch_1|sourcebody:6b8f747274a64ebfa1e2a9a9",
+      "body_sha256": "dedf64d6b1f9aea12d9799f0d576bc96730091c9d63f80060b7abf93a774ff95",
+      "verdict": "excluded_locator",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "This is only the heading that introduces the amended Article 23; it contains no independent normative proposition, so exclude it as a locator rather than count a coverage gap.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 2,
+        "pages": [
+          2
+        ],
+        "quote": "Điều 6. Sửa đổi, bổ sung Điều 23 như sau: “Điều 23. Hồ sơ, thủ tục cấp giấy phép lưu hành xe",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 2"
+      },
+      "dependency_evidence": [],
+      "source_pipeline_metadata": {
+        "status": "unapproved_overlay_draft",
+        "image_confirmed": "false",
+        "train_eligible": "false"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-19-2026-BXD::dieu_6::coverage_batch_1|sourcebody:29de113f01cdd53702ac04a2",
+      "body_sha256": "efeb941ee8e423016cab3beaf2d8c82e14fe68d7ed693e57594f9c4d56fef63d",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and attached atomic fact(s) match the pinned source text and visually inspected PDF page(s). This is a local source-text match only; it does not establish legal validity or training eligibility.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 2,
+        "pages": [
+          2
+        ],
+        "quote": "1. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm: a) Đơn đề nghị theo mẫu quy định tại Phụ lục I, Phụ lục II ban hành kèm theo Thông tư này;",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 2"
+      },
+      "dependency_evidence": [],
+      "source_pipeline_metadata": {
+        "status": "unapproved_overlay_draft",
+        "image_confirmed": "false",
+        "train_eligible": "false"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-19-2026-BXD::dieu_6::coverage_batch_1|sourcebody:d92e3ffad1268d16fd6e4f95",
+      "body_sha256": "a9dd146f63487b2bd31ec3499e03a4472d2b1ad97169af985dc6ddfefb8f998b",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and attached atomic fact(s) match the pinned source text and visually inspected PDF page(s). This is a local source-text match only; it does not establish legal validity or training eligibility.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "quote": "1. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm: b) Văn bản đề nghị của cơ quan, tổ chức có thẩm quyền (đối với trường hợp quy định tại điểm b, điểm c và điểm d khoản 1 Điều 22 của Thông tư này mà cơ quan, tổ chức có thẩm quyền không trực tiếp ký đơn đề nghị quy định tại điểm a khoản này);",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 3"
+      },
+      "dependency_evidence": [],
+      "source_pipeline_metadata": {
+        "status": "unapproved_overlay_draft",
+        "image_confirmed": "false",
+        "train_eligible": "false"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-19-2026-BXD::dieu_6::coverage_batch_1|sourcebody:58aceb5d793cdd888a42e22a",
+      "body_sha256": "dac669c6e121c8d4a4f4b81e994a4de5a3d756a7a8298275c0b2cb3e11a93cdd",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and attached atomic fact(s) match the pinned source text and visually inspected PDF page(s). This is a local source-text match only; it does not establish legal validity or training eligibility.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "quote": "1. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm: c) Báo cáo kết quả khảo sát (đối với trường hợp phải khảo sát đường bộ) theo mẫu quy định tại Phụ lục XV ban hành kèm theo Thông tư này;",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 3"
+      },
+      "dependency_evidence": [],
+      "source_pipeline_metadata": {
+        "status": "unapproved_overlay_draft",
+        "image_confirmed": "false",
+        "train_eligible": "false"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-19-2026-BXD::dieu_6::coverage_batch_1|sourcebody:90428b2be0c2ce4760f8ae0e",
+      "body_sha256": "bb3feecfbcc132daac10f90cd7072ab976eb54e100edc027ac9bc3aaceec9d6d",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and attached atomic fact(s) match the pinned source text and visually inspected PDF page(s). This is a local source-text match only; it does not establish legal validity or training eligibility.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "quote": "1. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số Việt Nam bao gồm: d) Báo cáo kết quả hoàn thành gia cường công trình đường bộ (đối với trường hợp phải gia cường công trình đường bộ).",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 3"
+      },
+      "dependency_evidence": [],
+      "source_pipeline_metadata": {
+        "status": "unapproved_overlay_draft",
+        "image_confirmed": "false",
+        "train_eligible": "false"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-19-2026-BXD::dieu_6::coverage_batch_1|sourcebody:1fc9c07af3fd5fa9af949072",
+      "body_sha256": "53223a1c6153f07484ba88a1f2b1b798d2a286a796ad8963fe1c5b5ab8abc4cd",
+      "verdict": "excluded_dependency",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "This clause incorporates the dossier items from points a, c and d of clause 1. Those target items are separately represented in this packet and are linked below; this locator itself is not a separate atomic fact.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "quote": "2. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số nước ngoài, bao gồm: a) Các thành phần hồ sơ quy định tại điểm a, điểm c và điểm d khoản 1 Điều này;",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 3"
+      },
+      "dependency_evidence": [
+        {
+          "chunk_id": "TT-19-2026-BXD-PART1::dieu_6::khoan_1::diem_a::0008",
+          "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-19-2026-BXD-PART1.md",
+          "source_file_sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+          "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+          "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+          "page": 2,
+          "ledger_content_hash": "sha256:f310bb5ab476ee356b623d38ef7a84596b35895dc407699e837970a69f355d00",
+          "role": "incorporated_dossier_item_not_an_additional_fact"
+        },
+        {
+          "chunk_id": "TT-19-2026-BXD-PART1::dieu_6::khoan_1::diem_c::0010",
+          "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-19-2026-BXD-PART1.md",
+          "source_file_sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+          "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+          "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+          "page": 3,
+          "ledger_content_hash": "sha256:9376e33b779e2a22b25ebfd45fe56c48c59ba89639e30a52a9c2800836272296",
+          "role": "incorporated_dossier_item_not_an_additional_fact"
+        },
+        {
+          "chunk_id": "TT-19-2026-BXD-PART1::dieu_6::khoan_1::diem_d::0011",
+          "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-19-2026-BXD-PART1.md",
+          "source_file_sha256": "7945220cba0b3f453b7b9d174d4cc997ad271c1dfa47b26573841a8107e3d2c0",
+          "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+          "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+          "page": 3,
+          "ledger_content_hash": "sha256:dd614db88781b9282fed9c12064637d8f983d9127353d1b017e27500e8769f19",
+          "role": "incorporated_dossier_item_not_an_additional_fact"
+        }
+      ],
+      "source_pipeline_metadata": {
+        "status": "unapproved_overlay_draft",
+        "image_confirmed": "false",
+        "train_eligible": "false"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-19-2026-BXD::dieu_6::coverage_batch_1|sourcebody:c1ce56d6f843ce5cb44a321c",
+      "body_sha256": "d004bad28391c1520d64f8a8301a7fb57219909a280d26383e74b12be34875c8",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and attached atomic fact(s) match the pinned source text and visually inspected PDF page(s). This is a local source-text match only; it does not establish legal validity or training eligibility.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "quote": "2. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số nước ngoài, bao gồm: b) Văn bản ủy quyền của tổ chức, cá nhân là chủ hàng, chủ phương tiện nước ngoài cho tổ chức, cá nhân tại Việt Nam thực hiện thủ tục đề nghị cấp giấy phép lưu hành xe (đối với trường hợp tổ chức, cá nhân là chủ hàng, chủ phương tiện nước ngoài không trực tiếp thực hiện thủ tục đề nghị cấp giấy phép lưu hành xe);",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 3"
+      },
+      "dependency_evidence": [],
+      "source_pipeline_metadata": {
+        "status": "unapproved_overlay_draft",
+        "image_confirmed": "false",
+        "train_eligible": "false"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-19-2026-BXD::dieu_6::coverage_batch_1|sourcebody:af6ba2b159655b39a92dbdc3",
+      "body_sha256": "0adf45e69e2bb13c6753ab03f09a5dede1a5318ee78e63fc6184beffc68d78b7",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and attached atomic fact(s) match the pinned source text and visually inspected PDF page(s). This is a local source-text match only; it does not establish legal validity or training eligibility.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-19-2026-bxd\\19-bxd.signed.pdf",
+        "pdf_sha256": "9a6b692bcc3d5218228a5ddb206d4db4eeed02feaacc30d88c2d309fadea09af",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "quote": "2. Hồ sơ đề nghị cấp giấy phép lưu hành xe đối với xe đăng ký và gắn biển số nước ngoài, bao gồm: c) Bản sao hoặc bản sao điện tử giấy đăng ký xe, giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của phương tiện;",
+        "review_method": "Codex visual inspection of Visually inspected pinned PDF printed page(s) 3"
+      },
+      "dependency_evidence": [],
+      "source_pipeline_metadata": {
+        "status": "unapproved_overlay_draft",
+        "image_confirmed": "false",
+        "train_eligible": "false"
+      },
+      "train_admitted": false
+    }
+  ],
+  "train_admitted": false,
+  "dataset_promotion": false,
+  "limitations": [
+    "Visually inspected the hash-pinned TT-17 page 6 and TT-19 printed pages 2-3; earlier V50 visually inspected TT-17 pages 2-3, 6 and 10.",
+    "Source frontmatter for TT-17-2026-BXD-PART2 and TT-19-2026-BXD-PART1 says unapproved_overlay_draft, image_confirmed=false, train_eligible=false. Visual inspection confirms only the listed page content, not pipeline approval or legal validity.",
+    "Prior V50 records this provenance correction: BXD overlays remain unapproved and are not TRAIN eligible. This review does not upgrade those source dispositions.",
+    "The TT-19 dossier clause 2(a) only points back to selected clause 1 items; those item chunks are linked without duplicating them as another fact.",
+    "The bounded 613-unit denominator remains unverified as the whole corpus. No provider call, TRAIN admission or dataset promotion occurred."
+  ]
+}

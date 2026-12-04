@@ -1,0 +1,81 @@
+[
+  {
+    "id": "LAW-DUONGBO-2024::dieu_39::coverage_batch_1",
+    "packet_sha256": "8e1690283d44abe10e7e461af012fb88735002be5267a30e5a67a98020b9e53c",
+    "projection_sha256": "5230b7d13a34b817a0f343365796296fb700cbe405da6b804bd75ee6afca9b32",
+    "model": "ag/gemini-3.8-flash-high",
+    "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-contract-controls-gemini38-v1\\raw\\api-283-8008eae0e817bb58.json",
+    "raw_sha256": "a90ceb1473b1124e3a49023be4e4a958c334b5a913dacfad8dc00d079e7acef3",
+    "request": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-contract-controls-gemini38-v1\\raw\\api-283-8008eae0e817bb58.request.json",
+    "request_sha256": "35907f605fe665fa69c78014ac92e3ea1d217cc98a5da0e929fe8f4997039fb8",
+    "prompt_sha256": "5f251f0a5b3414964429192617b2ce129185818c9bb1de218e1c919dcf578212",
+    "validation_errors": [
+      "body_disposition_set_mismatch"
+    ],
+    "unit_count": 17,
+    "exact_quote_count": 17,
+    "body_disposition_count": 14,
+    "usage": {
+      "prompt_tokens": 10995,
+      "completion_tokens": 5197,
+      "total_tokens": 16192,
+      "completion_tokens_details": {
+        "reasoning_tokens": 5897
+      }
+    },
+    "seconds": 74.62,
+    "finish_reason": "stop"
+  },
+  {
+    "id": "LAW-DUONGBO-2024::dieu_40::coverage_batch_1",
+    "packet_sha256": "659c10035172e853742bd8552471748918b00d1ba804ca0420a232176812987d",
+    "projection_sha256": "3b27418fd6ba277d598925447217a6d7b128a3e8c2dd8c8d4a1d8cab488a3c1b",
+    "model": "ag/gemini-3.8-flash-high",
+    "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-contract-controls-gemini38-v1\\raw\\api-284-e385e63cdddd45ba.json",
+    "raw_sha256": "34e07155a9ad82eb08128029d31b53d855be4d38157aa480c876b4509316016e",
+    "request": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-contract-controls-gemini38-v1\\raw\\api-284-e385e63cdddd45ba.request.json",
+    "request_sha256": "2c7a83b24ce1300f3641a95ae5728579d903d9de4752c2b89d0385e6a0b66822",
+    "prompt_sha256": "175aa43ea2859baf959c3151beaf9c7227852a3260322c13272a6c9fa48319f6",
+    "validation_errors": [],
+    "unit_count": 3,
+    "exact_quote_count": 3,
+    "body_disposition_count": 3,
+    "usage": {
+      "prompt_tokens": 5390,
+      "completion_tokens": 1195,
+      "total_tokens": 6585,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2202
+      }
+    },
+    "seconds": 29.69,
+    "finish_reason": "stop"
+  },
+  {
+    "id": "TT-17-2026-BXD::dieu_8::coverage_batch_1",
+    "packet_sha256": "76e518b22ac1c5f9afa5c906cad24993b93f1f2f15753da187a8bb586d15c84d",
+    "projection_sha256": "f1f321b94990acdca1a25d4361192c01e5a05f85b978ef771d667edf97bdfc63",
+    "model": "ag/gemini-3.8-flash-high",
+    "raw": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-contract-controls-gemini38-v1\\raw\\api-285-a164ec2efd43d29e.json",
+    "raw_sha256": "80f9ae0a62d99ec97e62aabe19e02a82449ff1862b7ef29264092305987cea4c",
+    "request": "C:\\PROJECT\\GP\\reports\\question-pool-semantic-review-v1\\coverage-contract-controls-gemini38-v1\\raw\\api-285-a164ec2efd43d29e.request.json",
+    "request_sha256": "50fb6d5da818b71aa11bbdcb8c2d14dc1b6a0808ec743fab13cc80333d057a3e",
+    "prompt_sha256": "f02b33f807da7628c6f76aa5531b79faed366987dcce3247cfedd1c81adfb6d0",
+    "validation_errors": [
+      "invalid_body_disposition"
+    ],
+    "unit_count": 8,
+    "exact_quote_count": 8,
+    "body_disposition_count": 3,
+    "usage": {
+      "prompt_tokens": 13574,
+      "completion_tokens": 2437,
+      "total_tokens": 16011,
+      "completion_tokens_details": {
+        "reasoning_tokens": 9944
+      }
+    },
+    "seconds": 76.88,
+    "finish_reason": "stop"
+  }
+]

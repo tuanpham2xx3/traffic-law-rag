@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7060,
+    "completion_tokens": 638,
+    "total_tokens": 7698,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3962
+    }
+  },
+  "response": {
+    "id": "job_cf5e545d53193e02",
+    "source_hash": "dc50dbe0a33aa4de49c1d3b44c41b627a9285abc7a5f78ef21027433bbd86b39",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Doanh nghiệp bảo hiểm chủ động xem xét, điều chỉnh tăng, giảm phí bảo hiểm căn cứ vào lịch sử bồi thường bảo hiểm của từng xe cơ giới hoặc lịch sử gây tai nạn của chủ xe cơ giới, với mức tăng, giảm phí bảo hiểm tối đa là 15% tính trên mức phí bảo hiểm quy định tại Phụ lục I ban hành kèm theo Nghị định này.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "doanh nghiệp bảo hiểm",
+        "vehicle": "xe cơ giới",
+        "action": "chủ động xem xét, điều chỉnh tăng, giảm phí bảo hiểm",
+        "conditions": [
+          "căn cứ vào lịch sử bồi thường bảo hiểm của từng xe cơ giới hoặc lịch sử gây tai nạn của chủ xe cơ giới"
+        ],
+        "thresholds": [
+          "mức tăng, giảm phí bảo hiểm tối đa là 15% tính trên mức phí bảo hiểm quy định tại Phụ lục I ban hành kèm theo Nghị định này"
+        ],
+        "exceptions": [],
+        "topic": "điều chỉnh tăng giảm phí bảo hiểm xe cơ giới"
+      }
+    ],
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "reference_dependency",
+        "reason": "Điều khoản thuần túy dẫn chiếu mức phí bảo hiểm của từng loại xe cơ giới đến Phụ lục I ban hành kèm theo Nghị định mà không chứa nội dung quy định cụ thể độc lập."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định quyền chủ động xem xét, điều chỉnh tăng giảm phí bảo hiểm của doanh nghiệp bảo hiểm kèm căn cứ và ngưỡng tối đa."
+      }
+    ],
+    "unresolved_scope": [
+      "Biểu mức phí bảo hiểm cụ thể của từng loại xe cơ giới tại Phụ lục I ban hành kèm theo Nghị định số 67/2023/NĐ-CP không nằm trong văn bản trích xuất."
+    ],
+    "completeness_notes": "Hoàn thành xử lý toàn bộ target body b1 và b2 theo đúng tiêu chuẩn trích xuất và phân loại phụ thuộc."
+  },
+  "seconds": 39.45,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

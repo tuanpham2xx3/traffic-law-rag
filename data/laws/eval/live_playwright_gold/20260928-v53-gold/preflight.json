@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-09-28T16:48:23.242Z",
+  "targetUrl": "https://pl.tuanpq.com/chat",
+  "apiOrigin": "https://apipl.tuanpq.com",
+  "frontendStatus": 200,
+  "healthStatus": 200,
+  "ready": true,
+  "health": {
+    "ok": true,
+    "warmed": true,
+    "runtime": {
+      "ready": true,
+      "runtime": {
+        "version": "traffic-rag-production-runtime-v12-broad-alcohol",
+        "retriever_variant": "langgraph_scenario_candidate",
+        "retriever_config_version": "r2-runtime-adapter-v4-structural-recovery",
+        "candidate_retriever_variant": "routed_intent_rerank",
+        "rollback_retriever_variant": "bm25_safe_router",
+        "router_variant": "rule_router",
+        "source_verifier_version": "phase7-source-verifier-v1",
+        "corpus_fingerprint": "953bcb672d3c1af3773db036337477926a2562f99cd61da03eb5f8d5c631e272",
+        "retrieval_build_count": 1
+      },
+      "retrieval_build_count": 1
+    },
+    "queue": {
+      "depth": 0,
+      "workers": 2,
+      "active_workers": 2,
+      "worker_failures": []
+    }
+  }
+}

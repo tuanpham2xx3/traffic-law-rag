@@ -1,0 +1,55 @@
+{
+  "schema": "question-pool-source-rebind-v1",
+  "stage": "SOURCE_REBIND",
+  "passed": true,
+  "total_rows": 661,
+  "disposition_counts": {
+    "rebound": 189,
+    "unmatched": 6,
+    "protected": 404,
+    "ambiguous": 17,
+    "source_equal": 45
+  },
+  "retained_current_train_not_recertified": 132,
+  "protected_family_count": 413,
+  "source_binding_unique": 638,
+  "ambiguous_or_unmatched": 23,
+  "semantic_review_performed": false,
+  "train_admitted": 0,
+  "production_modified": false,
+  "registry_sha256": "48af757fc3e2b1d9ac4e03b094d89f3ed50f5ebdbe8238f69697dbdfdc3db9f8",
+  "raw_registry_file_sha256": "58f30376655349d44ed31e41730ea18f4cf6608fd32b45f637cee08a6db0e0de",
+  "manifest_verification": [
+    {
+      "folder": "reports\\question-pool-reconciliation-v2",
+      "manifest_sha256": "825d17c18b2d3ab7080ce2ed370dc20794bd312189fca965b61bba9edeceec33",
+      "issues": []
+    },
+    {
+      "folder": "reports\\reranker-source-correction-20261027\\candidate-v5",
+      "manifest_sha256": "092b711b63ef5d6ef073c838feb1e0db978e0a234e3fe364bb8fae4b7928c15a",
+      "issues": []
+    },
+    {
+      "folder": "reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-chunk-revision-v2",
+      "manifest_sha256": "9b8db138761566ea2ff14135b4c10c79c248f8311f5bc6ac9487b735b5b40440",
+      "issues": []
+    },
+    {
+      "folder": "reports\\reranker-balanced-v1\\P1-split-v3",
+      "manifest_sha256": "d44c7c1e6a05c78840eb7637817546d8a0210548dae2d595fed38fbca3afdf05",
+      "issues": []
+    },
+    {
+      "folder": "reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-split-v2",
+      "manifest_sha256": "4b0a4d6498d90daa67aa9818b34f10511b41cb0250fb777a77e8d3624d298a32",
+      "issues": []
+    },
+    {
+      "folder": "reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\source-relative-wave24-train-admission-v2",
+      "manifest_sha256": "6bdcb9b88dca0c7871671349718362adc8fff775ce01c1b432c1f12a706140c6",
+      "issues": []
+    }
+  ],
+  "note": "Source dispositions account for every row; passed means source census completed, never semantic acceptance or TRAIN permission."
+}

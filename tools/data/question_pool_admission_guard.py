@@ -108,7 +108,11 @@ class SourceGate:
             chunk = self.chunks.get(source.get("chunk_id"))
             if chunk is None or not family or chunk.get("canonical_family") != family:
                 raise ValueError("source_candidate_unknown")
-            if type(chunk.get("train_admitted")) is not bool or chunk.get("split") != "train" or not (chunk.get("source_group_id") or chunk.get("component_id")):
+            # A TRAIN split label alone is not proof of admission. In the current
+            # source inventory many rows are assigned `split=train` while their
+            # exact `train_admitted` flag is false; accepting those as negative
+            # candidates would bypass the admission boundary.
+            if chunk.get("train_admitted") is not True or chunk.get("split") != "train" or not (chunk.get("source_group_id") or chunk.get("component_id")):
                 raise ValueError("source_candidate_unverified")
             claimed = source.get("source_group_id", source.get("source_group"))
             if claimed is not None and claimed != (chunk.get("source_group_id") or chunk.get("component_id")):

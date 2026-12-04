@@ -1,0 +1,88 @@
+{
+  "schema": "unified37-execution-checkpoint-receipt-v2",
+  "as_of": "2026-11-02",
+  "reviewer": "Codex /root",
+  "provider_calls": 0,
+  "inputs": {
+    "reports/unified37-train-ready-controller-v1/execution-checkpoint-receipt-v1.json": "001556ff376e867f7addb1be6c0804bff3291c4562f2eae1f318ef88f4b9f7c2",
+    "reports/unified37-train-ready-controller-v1/bca-content-review-v1/manifest.json": "eedfd975533e688bc176a82c625ff2ea7e3294af7d22a523138b5d95660a45f2",
+    "reports/unified37-train-ready-controller-v1/bca-correction-v1/manifest.json": "0370491a923473965a7ddb957dece9dba68bed47bca21a45f7688228f87cec59",
+    "reports/unified37-train-ready-controller-v1/bca-corrected-source-bindings-v1/manifest.json": "bf6170dfc3340e13fe9881469693f3b70fc85f52bef22e798a882a43bd6e0eb6",
+    "reports/unified37-train-ready-controller-v1/appendix-payload-index-v1/manifest.json": "5e1048d0f9a1982f49fb2db18ae3d3b5f6e7147986c66d18da28c6cd8425ad5a",
+    "reports/unified37-train-ready-controller-v1/table-fidelity-audit-v1/manifest.json": "9ed24767d41b7773268c7d699ebf8881f0960af977b5002223f53b54db7a07a2",
+    "reports/unified37-train-ready-controller-v1/nd-target-audit-v1/manifest.json": "acbdb838b7ad269661085107732bf79a234feab84b5462175349d1a9039ad400"
+  },
+  "checkpoints": {
+    "C0": "PASS",
+    "C1": "PASS",
+    "C2": "IN_PROGRESS",
+    "C3": "IN_PROGRESS",
+    "C4": "IN_PROGRESS",
+    "C5": "PENDING",
+    "C6": "PENDING",
+    "C7": "PENDING",
+    "C8": "PENDING",
+    "C9": "PENDING",
+    "C10": "PENDING",
+    "C11": "PENDING",
+    "C12": "PENDING"
+  },
+  "counts": {
+    "canonical_instruments": 33,
+    "relation_obligations_total": 15,
+    "resolved_scoped_obligations": 4,
+    "blocked_remaining_evidence": 11,
+    "new_splits": 0,
+    "new_questions": 0,
+    "train_admitted": 0
+  },
+  "C2_progress": {
+    "BCA_edges": 102,
+    "source_bindings_on_corrected_candidate": 102,
+    "unique_reviewed_source_scopes": 12,
+    "format_bound_edges": 6,
+    "content_or_structure_differences_reviewed": 24,
+    "correction_candidate_documents": 2,
+    "correction_candidate_scopes": 7,
+    "exact_source_edits": 9,
+    "source_files_mutated": false,
+    "target_edition_and_reverse_closure": false
+  },
+  "C3_progress": {
+    "operations": 15,
+    "bounded_field_inventory_pass": 2,
+    "diagram_quarantines": 2,
+    "ragged_table_quarantines": 2,
+    "payload_unverified": 9,
+    "native_pdf_candidate_grids": 89,
+    "markdown_table_runs": 35,
+    "table_fidelity_certified": 0,
+    "closure_complete": false
+  },
+  "C4_progress": {
+    "edges": 339,
+    "inherited_canonical_true_preserved": 171,
+    "canonical_false_remaining": 168,
+    "reason_counts": {
+      "web_or_original_scope_not_exactly_bound": 71,
+      "non_article_appendix_form_needs_separate_scope_review": 95,
+      "historical_target_snapshot_missing": 2
+    },
+    "new_scoped_original_payload_bindings": 2,
+    "canonical_promotions": 0,
+    "reverse_closure_complete": false
+  },
+  "limitations": [
+    "C2 source bindings/corrections do not prove target edition or bidirectional closure.",
+    "C3 89 candidate grids and 35 Markdown table runs are diagnostics, not exhaustive source table counts.",
+    "C3 figure and ragged-table gaps are quarantined; 9 operations lack content-fidelity audit.",
+    "C4 inherited canonical flags are preserved, not fully recertified.",
+    "No split/question/TRAIN admission has occurred."
+  ],
+  "next_locked_actions": [
+    "Complete C2 BCA reverse and target evidence; leave unresolved provisions quarantined.",
+    "Create source-bound repairs/representations for the 4 C3 structural quarantines; audit the remaining 9 payloads without requesting repeated user approval.",
+    "Resolve or quarantine C4 target and incoming-search queues with exact source/result witnesses.",
+    "Merge verified edge revisions and run C5 component closure; continue to C6 only on scoped-safe components."
+  ]
+}

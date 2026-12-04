@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-0Q3kaov8K6KM1e8P3a2UsQs",
+  "object": "chat.completion",
+  "created": 1793330642,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"reviews\": [\n    {\n      \"id\": \"s500_0199\",\n      \"answerable\": true,\n      \"complete\": true,\n      \"facts_supported\": [\n        true\n      ],\n      \"scope_correct\": true,\n      \"conditions_correct\": true,\n      \"no_external_context\": true,\n      \"reason\": \"The positive_visible text explicitly establishes the subject (cơ quan Cảnh sát giao thông) and its responsibility under point a, clause 1, Article 79 when directly detecting safety risks for road structures or traffic organization irrationalities. The fact and quote are fully supported.\",\n      \"negatives\": [],\n      \"subject_scope_supported\": true,\n      \"subject_evidence\": [\n        {\n          \"subject\": \"cơ quan Cảnh sát giao thông\",\n          \"quote\": \"cơ quan Cảnh sát giao thông có trách nhiệm sau đây\"\n        }\n      ],\n      \"facts_concrete\": [\n        true\n      ],\n      \"complete_enumeration\": true\n    },\n    {\n      \"id\": \"s500_0210\",\n      \"answerable\": true,\n      \"complete\": true,\n      \"facts_supported\": [\n        true\n      ],\n      \"scope_correct\": true,\n      \"conditions_correct\": true,\n      \"no_external_context\": true,\n      \"reason\": \"The positive_visible text establishes the subject (cơ sở đăng kiểm) and clearly specifies that upon revocation, it must submit the certificate to the Sở Giao thông vận tải. The fact and quote are fully supported.\",\n      \"negatives\": [],\n      \"subject_scope_supported\": true,\n      \"subject_evidence\": [\n        {\n          \"subject\": \"cơ sở đăng kiểm\",\n          \"quote\": \"Cơ sở đăng kiểm\"\n        }\n      ],\n      \"facts_concrete\": [\n        true\n      ],\n      \"complete_enumeration\": true\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3616,
+    "completion_tokens": 462,
+    "total_tokens": 4078
+  }
+}

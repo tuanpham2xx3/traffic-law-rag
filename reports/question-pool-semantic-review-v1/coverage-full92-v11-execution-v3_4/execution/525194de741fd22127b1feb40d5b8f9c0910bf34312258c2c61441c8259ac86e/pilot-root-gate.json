@@ -1,0 +1,38 @@
+{
+  "schema": "coverage-resume-root-gate-v1",
+  "reviewer": "Codex /root",
+  "decision": "PASS_FRESH_COVERAGE_CONTROLS",
+  "bulk_execution_permitted": true,
+  "preflight_sha256": "525194de741fd22127b1feb40d5b8f9c0910bf34312258c2c61441c8259ac86e",
+  "pilot_summary_sha256": "fda479190a51e9d5f1d3161ed0f64abad22dbb06f9546efbfd3323e085544714",
+  "resume_revision": "question-pool-coverage-execution-v3.4-extracted-reason-normalization",
+  "control_provenance": {
+    "stage": "reverified_from_v3.3 exact packet/request/raw/wire receipts",
+    "all_three_controls_reverified": true,
+    "actual_wire_alias": "gemini-3.8-flash-n"
+  },
+  "resume_audit": {
+    "carried_successful_packet_outputs": 76,
+    "schema_normalization_packet": "ND-236-2026::dieu_17::coverage_batch_1",
+    "schema_normalization_changes_only_extracted_reason_null_to_empty_string": true,
+    "raw_provider_receipt_mutated": false,
+    "failed_attempt_history_preserved": 1,
+    "pending_packet_count": 26,
+    "all_carried_receipts_hash_route_prompt_schema_verified": true
+  },
+  "budget": {
+    "prior_calls": 370,
+    "prior_reserved_tokens": 7695577,
+    "planned_calls": 26,
+    "planned_reserved_tokens": 478979,
+    "projected_calls": 396,
+    "projected_reserved_tokens": 8174556,
+    "limits": {
+      "requests": 500,
+      "reserved_tokens": 15000000
+    },
+    "feasible": true
+  },
+  "scope": "Authorizes only remaining source-relative Silver coverage packets; not semantic acceptance, denominator proof, TRAIN, current-law certification or production.",
+  "v3_3_immutable": true
+}

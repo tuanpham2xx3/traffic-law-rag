@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-R4TkaqvzN7nQ0-kPibSOmQY",
+  "object": "chat.completion",
+  "created": 1793360977,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"amendment-wave-017::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ quy định về việc điều chỉnh tăng, giảm phí bảo hiểm tối đa 15% căn cứ theo lịch sử bồi thường hoặc gây tai nạn, không đề cập đến mức giảm trừ bồi thường thiệt hại tài sản do không thông báo tai nạn.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có thông tin về việc giảm trừ tối đa 5% số tiền bồi thường thiệt hại đối với tài sản.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"amendment-wave-017::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ quy định về quyền chấm dứt hợp đồng bảo hiểm của chủ xe cũ khi chuyển quyền sở hữu xe cơ giới, hoàn toàn không chứa thông tin liên quan đến mức giảm trừ bồi thường thiệt hại tài sản khi không thông báo tai nạn.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không chứa thông tin về mức giảm trừ bồi thường thiệt hại đối với tài sản tối đa 5%.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4147,
+    "completion_tokens": 444,
+    "total_tokens": 4591,
+    "completion_tokens_details": {
+      "reasoning_tokens": 800
+    }
+  }
+}

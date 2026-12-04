@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "model": "ag/claude-sonnet-4-6",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2749,
+    "completion_tokens": 197,
+    "total_tokens": 2946
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "authoring-v3-03::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage discusses traffic accident investigation, administrative violation handling in traffic safety, and congestion prevention — entirely unrelated to auction money refund procedures, timelines, or required documents. Neither required fact is supported in any way.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The passage contains no information about auction organizations, refund timelines, or working days for returning payments."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "The passage contains no information about refund application documents, original petitions, or transaction proof images."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 6.28,
+  "timeout_seconds": 90
+}

@@ -1,0 +1,86 @@
+{
+  "id": "s500_0468::historical-rejudge::0",
+  "packet_sha256": "37a909c2306ef1b51a8b9abc1ea9e3ad79bee293d9c54c7c9762e20081469279",
+  "fact_revision_sha256": "de6441b0084341616bb370e1197f0f3d2e16f775c5f31db44f9072cb989b2004",
+  "reviewer": "9router/ag/claude-sonnet-4-6",
+  "receipt_hashes": {
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v7-rejudge\\raw\\api-467-04da4d240072f533.request.json": "db88eb0b5366c98d4938d025ad1db048c77d81a0aade2d6f53fb9cf1272d2cf8",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v7-rejudge\\raw\\api-467-04da4d240072f533.json": "9c16776b83f3d7776cb8253b404387e949e01d0cd823b5a3fdd7af6410da641c",
+    "reports\\question-pool-semantic-review-v1\\historical-negative-singleton-v7-rejudge\\raw\\api-467-04da4d240072f533.wire.json": "260262bf6e117041d8b28ed5d6f0924f0b3b77543f6821d778c97f2f17b2f96a"
+  },
+  "valid": true,
+  "train_admitted": false,
+  "usage": {
+    "prompt_tokens": 2943,
+    "completion_tokens": 448,
+    "total_tokens": 3391
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0468::historical-rejudge::0",
+        "support": "partial",
+        "supported_fact_indices": [
+          1
+        ],
+        "uncertain": false,
+        "needs_external_context": true,
+        "evidence_quotes": [
+          "người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường được huy động người, phương tiện, thiết bị dân sự"
+        ],
+        "reason": "The candidate passage establishes that the direct commander of traffic police at the scene has authority to mobilize civilian means and equipment (supporting partial context for fact index 1 regarding the unit responsible for compensation), but does not mention the obligation to return assets after the emergency ends (fact 0) nor explicitly state that the unit of the mobilizing person bears responsibility for compensation when assets are damaged (fact 1). Fact 1 is partially supported in that the passage identifies who mobilizes (the direct commander/unit), which is a prerequisite for determining who bears compensation responsibility, but the compensation obligation itself is not stated. Fact 0 is not supported at all.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage does not mention any obligation to return civilian means/equipment after the emergency ends. There is no text about 'hoàn trả' or 'chấm dứt trường hợp cấp bách'."
+          },
+          {
+            "fact_index": 1,
+            "support": "partial",
+            "quotes": [
+              "người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường được huy động người, phương tiện, thiết bị dân sự"
+            ],
+            "reason": "The passage identifies that the direct commander of traffic police at the scene is the one who mobilizes civilian assets, which partially supports identifying the responsible unit, but the passage does not state that this unit bears responsibility for compensation when mobilized assets are damaged."
+          }
+        ]
+      }
+    ]
+  },
+  "verdict": {
+    "id": "s500_0468::historical-rejudge::0",
+    "support": "partial",
+    "supported_fact_indices": [
+      1
+    ],
+    "uncertain": false,
+    "needs_external_context": true,
+    "evidence_quotes": [
+      "người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường được huy động người, phương tiện, thiết bị dân sự"
+    ],
+    "reason": "The candidate passage establishes that the direct commander of traffic police at the scene has authority to mobilize civilian means and equipment (supporting partial context for fact index 1 regarding the unit responsible for compensation), but does not mention the obligation to return assets after the emergency ends (fact 0) nor explicitly state that the unit of the mobilizing person bears responsibility for compensation when assets are damaged (fact 1). Fact 1 is partially supported in that the passage identifies who mobilizes (the direct commander/unit), which is a prerequisite for determining who bears compensation responsibility, but the compensation obligation itself is not stated. Fact 0 is not supported at all.",
+    "per_fact_support": [
+      {
+        "fact_index": 0,
+        "support": "none",
+        "quotes": [],
+        "reason": "The candidate passage does not mention any obligation to return civilian means/equipment after the emergency ends. There is no text about 'hoàn trả' or 'chấm dứt trường hợp cấp bách'."
+      },
+      {
+        "fact_index": 1,
+        "support": "partial",
+        "quotes": [
+          "người chỉ huy trực tiếp của Cảnh sát giao thông tại hiện trường được huy động người, phương tiện, thiết bị dân sự"
+        ],
+        "reason": "The passage identifies that the direct commander of traffic police at the scene is the one who mobilizes civilian assets, which partially supports identifying the responsible unit, but the passage does not state that this unit bears responsibility for compensation when mobilized assets are damaged."
+      }
+    ]
+  },
+  "decision": {
+    "schema_valid": true,
+    "verified_negative": false,
+    "label": "partial"
+  },
+  "actual_model": "claude-sonnet-4-6"
+}

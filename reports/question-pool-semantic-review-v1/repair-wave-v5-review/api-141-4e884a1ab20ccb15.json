@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3687,
+    "completion_tokens": 455,
+    "total_tokens": 4142
+  },
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0216",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Sở Giao thông vận tải",
+            "quote": "Điều 24. Trách nhiệm của Sở Giao thông vận tải"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "Query is fully answered by the positive_visible passage. The subject 'Sở Giao thông vận tải' is established directly in the text, and the fact accurately specifies the publication location.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0252",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ sở đăng kiểm",
+            "quote": "Điều 26. Trách nhiệm của cơ sở đăng kiểm"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "Query asks for the defects/damages causing a certificate corner-cutting, which are completely and concretely answered by both facts listing MaD and DD conditions present in the text.",
+        "negatives": []
+      }
+    ]
+  },
+  "seconds": 2.02
+}

@@ -1,0 +1,130 @@
+{
+  "startedAt": "2026-09-28T16:36:30.275Z",
+  "targetUrl": "https://pl.tuanpq.com/chat",
+  "apiOrigin": "https://apipl.tuanpq.com",
+  "checks": {
+    "navigation": {
+      "status": 200,
+      "finalUrl": "https://pl.tuanpq.com/chat",
+      "workspaceVisible": true
+    },
+    "securityHeaders": {
+      "csp": true,
+      "hsts": true,
+      "frameAncestorsBlocked": true,
+      "noSniff": false
+    },
+    "sessionCookie": {
+      "count": 2,
+      "secure": true,
+      "httpOnly": true,
+      "sameSite": [
+        "Lax"
+      ]
+    },
+    "hostileOriginRejected": 403,
+    "missingCsrfRejected": 403,
+    "oversizedRequestRejected": 413,
+    "askAccepted": {
+      "status": 202,
+      "requestId": "1e943fd7-ae95-4f82-8e55-a0c9295d43b5"
+    },
+    "clarificationContract": {
+      "status": "refused",
+      "stage": "refused",
+      "hasResult": true,
+      "hasClarification": false,
+      "resultKeys": [
+        "answer",
+        "citations",
+        "error",
+        "meta",
+        "ok",
+        "request_id",
+        "retriever_variant",
+        "safe_trace_id",
+        "source_verdict",
+        "status"
+      ],
+      "resolutionMs": 6976,
+      "statusPollCount": 8
+    },
+    "crossSessionRequestRejected": 404,
+    "secondSessionCreated": {
+      "status": 200,
+      "csrfIssued": true
+    },
+    "uiAfterClarification": {
+      "needsClarificationLabel": 0,
+      "skeletonCount": 0,
+      "composerDisabled": false
+    },
+    "userMessageXssEscaped": {
+      "markerExecuted": false,
+      "injectedImages": 0,
+      "payloadVisibleAsText": true
+    },
+    "guestSessionRecovery": {
+      "sessionCalls": 2,
+      "connectionErrorVisible": 0,
+      "manualVerificationVisible": 0,
+      "composerDisabled": false
+    }
+  },
+  "consoleErrors": [],
+  "failedRequests": [],
+  "apiResponses": [
+    {
+      "url": "https://apipl.tuanpq.com/v1/plans",
+      "status": 200
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/session",
+      "status": 200
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/ask",
+      "status": 202
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/requests/1e943fd7-ae95-4f82-8e55-a0c9295d43b5/events",
+      "status": 200
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/requests/1e943fd7-ae95-4f82-8e55-a0c9295d43b5",
+      "status": 200
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/requests/1e943fd7-ae95-4f82-8e55-a0c9295d43b5",
+      "status": 200
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/requests/1e943fd7-ae95-4f82-8e55-a0c9295d43b5",
+      "status": 200
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/requests/1e943fd7-ae95-4f82-8e55-a0c9295d43b5",
+      "status": 200
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/requests/1e943fd7-ae95-4f82-8e55-a0c9295d43b5",
+      "status": 200
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/requests/1e943fd7-ae95-4f82-8e55-a0c9295d43b5",
+      "status": 200
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/requests/1e943fd7-ae95-4f82-8e55-a0c9295d43b5",
+      "status": 200
+    },
+    {
+      "url": "https://apipl.tuanpq.com/v1/requests/1e943fd7-ae95-4f82-8e55-a0c9295d43b5",
+      "status": 200
+    }
+  ],
+  "verificationFailures": [
+    "clarification request used too many status polls"
+  ],
+  "finishedAt": "2026-09-28T16:36:47.459Z"
+}

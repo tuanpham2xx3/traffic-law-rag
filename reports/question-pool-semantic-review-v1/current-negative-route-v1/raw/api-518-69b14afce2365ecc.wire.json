@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-K4XkasrLK7602roPy4vm4QY",
+  "object": "chat.completion",
+  "created": 1793361205,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"authoring-wave-02::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ quy định về hiệu lực thi hành của Nghị định kể từ ngày 01 tháng 01 năm 2025, hoàn toàn không có thông tin về việc xử lý trường hợp chỉ có một người đăng ký đấu giá biển số xe.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích chỉ nói về hiệu lực thi hành, không đề cập đến việc người duy nhất đăng ký được xác định là người trúng đấu giá hay nhận thông báo, biên bản trúng đấu giá.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"authoring-wave-03::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ đề cập đến công tác điều tra, giải quyết tai nạn giao thông, xử lý vi phạm hành chính và phòng ngừa ùn tắc, không có nội dung nào liên quan đến đấu giá biển số xe hay việc truất quyền tham gia đấu giá khi khai sai thông tin/sử dụng giấy tờ giả.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có thông tin về việc cung cấp thông tin sai sự thật, giấy tờ giả hoặc việc bị truất quyền tham gia đấu giá biển số.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4004,
+    "completion_tokens": 475,
+    "total_tokens": 4479,
+    "completion_tokens_details": {
+      "reasoning_tokens": 758
+    }
+  }
+}

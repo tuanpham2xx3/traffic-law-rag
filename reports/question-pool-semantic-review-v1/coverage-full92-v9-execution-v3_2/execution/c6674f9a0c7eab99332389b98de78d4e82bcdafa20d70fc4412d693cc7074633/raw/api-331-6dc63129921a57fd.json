@@ -1,0 +1,278 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 10925,
+    "completion_tokens": 3562,
+    "total_tokens": 14487,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6633
+    }
+  },
+  "response": {
+    "id": "job_d31e411ff9638038",
+    "source_hash": "5dac39fa8405746e161e157815ce032b09e06a21fba4859085c659c3b9685b4c",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Kết quả đấu giá biển số xe bị hủy khi người trúng đấu giá, tổ chức hành nghề đấu giá tài sản có đề nghị và được sự chấp thuận bằng văn bản của Bộ Công an.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "kết quả đấu giá biển số xe",
+        "vehicle": null,
+        "action": "bị hủy",
+        "conditions": [
+          "Người trúng đấu giá, tổ chức hành nghề đấu giá tài sản có đề nghị",
+          "Được sự chấp thuận bằng văn bản của Bộ Công an"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "hủy kết quả đấu giá biển số xe theo đề nghị"
+      },
+      {
+        "id": "p2",
+        "fact": "Kết quả đấu giá biển số xe bị hủy khi hợp đồng dịch vụ đấu giá tài sản, Thông báo kết quả trúng đấu giá hoặc Quyết định xác nhận biển số xe trúng đấu giá bị Tòa án tuyên bố vô hiệu và được xác định không phải do vi phạm của người trúng đấu giá theo quy định của pháp luật về dân sự.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "kết quả đấu giá biển số xe",
+        "vehicle": null,
+        "action": "bị hủy",
+        "conditions": [
+          "Hợp đồng dịch vụ đấu giá tài sản, Thông báo kết quả trúng đấu giá hoặc Quyết định xác nhận biển số xe trúng đấu giá bị Tòa án tuyên bố vô hiệu",
+          "Được xác định không phải do vi phạm của người trúng đấu giá theo quy định của pháp luật về dân sự"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "hủy kết quả đấu giá do văn bản bị tòa án tuyên bố vô hiệu"
+      },
+      {
+        "id": "p3",
+        "fact": "Kết quả đấu giá biển số xe bị hủy khi người trúng đấu giá chết trong thời hạn 30 ngày kể từ ngày có Thông báo kết quả trúng đấu giá nhưng chưa được cấp Quyết định xác nhận biển số xe trúng đấu giá.",
+        "source_unit_id": "b3",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "kết quả đấu giá biển số xe",
+        "vehicle": null,
+        "action": "bị hủy",
+        "conditions": [
+          "Người trúng đấu giá chết trong thời hạn 30 ngày kể từ ngày có Thông báo kết quả trúng đấu giá",
+          "Chưa được cấp Quyết định xác nhận biển số xe trúng đấu giá"
+        ],
+        "thresholds": [
+          "trong thời hạn 30 ngày kể từ ngày có Thông báo kết quả trúng đấu giá"
+        ],
+        "exceptions": [],
+        "topic": "hủy kết quả đấu giá khi người trúng đấu giá chết trước khi được cấp quyết định xác nhận"
+      },
+      {
+        "id": "p4",
+        "fact": "Kết quả đấu giá biển số xe bị hủy khi người trúng đấu giá chết trong thời hạn 12 tháng kể từ ngày được cấp Quyết định xác nhận biển số xe trúng đấu giá hoặc trong thời gian được Bộ Công an phê duyệt gia hạn thời hạn đăng ký biển số xe trúng đấu giá nhưng chưa thực hiện thủ tục đăng ký xe.",
+        "source_unit_id": "b4",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "kết quả đấu giá biển số xe",
+        "vehicle": null,
+        "action": "bị hủy",
+        "conditions": [
+          "Người trúng đấu giá chết trong thời hạn 12 tháng kể từ ngày được cấp Quyết định xác nhận biển số xe trúng đấu giá hoặc trong thời gian được Bộ Công an phê duyệt gia hạn thời hạn đăng ký biển số xe trúng đấu giá",
+          "Chưa thực hiện thủ tục đăng ký xe"
+        ],
+        "thresholds": [
+          "trong thời hạn 12 tháng kể từ ngày được cấp Quyết định xác nhận biển số xe trúng đấu giá",
+          "trong thời gian được Bộ Công an phê duyệt gia hạn thời hạn đăng ký biển số xe trúng đấu giá"
+        ],
+        "exceptions": [],
+        "topic": "hủy kết quả đấu giá khi người trúng đấu giá chết trước khi đăng ký xe"
+      },
+      {
+        "id": "p5",
+        "fact": "Kết quả đấu giá biển số xe bị hủy khi người trúng đấu giá không nộp tiền hoặc không nộp đủ tiền trúng đấu giá trong thời hạn quy định tại Điều 19 Nghị định số 156/2024/NĐ-CP.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "kết quả đấu giá biển số xe",
+        "vehicle": null,
+        "action": "bị hủy",
+        "conditions": [
+          "Người trúng đấu giá không nộp tiền hoặc không nộp đủ tiền trúng đấu giá trong thời hạn quy định tại Điều 19 Nghị định số 156/2024/NĐ-CP"
+        ],
+        "thresholds": [
+          "thời hạn quy định tại Điều 19 Nghị định số 156/2024/NĐ-CP"
+        ],
+        "exceptions": [],
+        "topic": "hủy kết quả đấu giá do không nộp đủ tiền trúng đấu giá"
+      },
+      {
+        "id": "p6",
+        "fact": "Bộ Công an gửi thông báo bằng văn bản điện tử về việc không được tham gia đấu giá trong thời hạn 12 tháng kể từ ngày có Thông báo kết quả trúng đấu giá đối với người trúng đấu giá không nộp tiền hoặc không nộp đủ tiền trúng đấu giá theo quy định tại điểm a khoản 2 Điều 38 Luật Trật tự, an toàn giao thông đường bộ năm 2024.",
+        "source_unit_id": "b5",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ Công an",
+        "vehicle": null,
+        "action": "gửi thông báo bằng văn bản điện tử về việc không được tham gia đấu giá trong thời hạn 12 tháng kể từ ngày có Thông báo kết quả trúng đấu giá",
+        "conditions": [
+          "Người trúng đấu giá không nộp tiền hoặc không nộp đủ tiền trúng đấu giá trong thời hạn quy định tại Điều 19 Nghị định số 156/2024/NĐ-CP"
+        ],
+        "thresholds": [
+          "trong thời hạn 12 tháng kể từ ngày có Thông báo kết quả trúng đấu giá"
+        ],
+        "exceptions": [],
+        "topic": "thông báo cấm tham gia đấu giá biển số xe do không nộp tiền"
+      },
+      {
+        "id": "p7",
+        "fact": "Kết quả đấu giá biển số xe bị hủy đối với các trường hợp bị truất quyền tham gia đấu giá theo quy định tại khoản 3 Điều 15 Nghị định số 156/2024/NĐ-CP.",
+        "source_unit_id": "b6",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "kết quả đấu giá biển số xe",
+        "vehicle": null,
+        "action": "bị hủy",
+        "conditions": [
+          "Người trúng đấu giá không làm thủ tục đăng ký biển số xe trúng đấu giá theo quy định tại điểm b khoản 2 Điều 38 Luật Trật tự, an toàn giao thông đường bộ năm 2024"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "hủy kết quả đấu giá do không làm thủ tục đăng ký xe"
+      },
+      {
+        "id": "p8",
+        "fact": "Kết quả đấu giá biển số xe bị hủy trong các trường hợp bị truất quyền tham gia đấu giá theo quy định tại khoản 3 Điều 15 Nghị định số 156/2024/NĐ-CP.",
+        "source_unit_id": "b7",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "kết quả đấu giá biển số xe",
+        "vehicle": null,
+        "action": "bị hủy",
+        "conditions": [
+          "Người trúng đấu giá thuộc các trường hợp bị truất quyền tham gia đấu giá theo quy định tại khoản 3 Điều 15 Nghị định số 156/2024/NĐ-CP"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "hủy kết quả đấu giá do bị truất quyền tham gia đấu giá"
+      },
+      {
+        "id": "p9",
+        "fact": "Bộ Công an không ban hành Thông báo kết quả trúng đấu giá trong trường hợp người trúng đấu giá không xác nhận biên bản đấu giá.",
+        "source_unit_id": "b8",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "Bộ Công an",
+        "vehicle": null,
+        "action": "không ban hành Thông báo kết quả trúng đấu giá",
+        "conditions": [
+          "Người trúng đấu giá không xác nhận biên bản đấu giá"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "từ chối ban hành thông báo kết quả trúng đấu giá"
+      },
+      {
+        "id": "p10",
+        "fact": "Biển số xe trúng đấu giá được đưa ra đấu giá lại hoặc chuyển về Hệ thống đăng ký, quản lý xe khi kết quả đấu giá bị hủy.",
+        "source_unit_id": "b9",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "biển số xe trúng đấu giá",
+        "vehicle": null,
+        "action": "đưa ra đấu giá lại hoặc chuyển về Hệ thống đăng ký, quản lý xe",
+        "conditions": [
+          "Kết quả trúng đấu giá bị hủy"
+        ],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "xử lý biển số xe khi hủy kết quả đấu giá"
+      },
+      {
+        "id": "p11",
+        "fact": "Số tiền đặt trước và số tiền trúng đấu giá mà người trúng đấu giá đã nộp không được hoàn trả lại và được nộp vào ngân sách nhà nước khi kết quả trúng đấu giá bị hủy, trừ các trường hợp quy định tại điểm a, b, c, d khoản 1 Điều 21 Nghị định số 156/2024/NĐ-CP.",
+        "source_unit_id": "b9",
+        "road_domain": true,
+        "classification": "normative",
+        "subject": "số tiền đặt trước, số tiền trúng đấu giá mà người trúng đấu giá đã nộp",
+        "vehicle": null,
+        "action": "không được hoàn trả lại và nộp vào ngân sách nhà nước",
+        "conditions": [
+          "Kết quả trúng đấu giá bị hủy"
+        ],
+        "thresholds": [],
+        "exceptions": [
+          "Trường hợp quy định tại điểm a, b, c, d khoản 1 Điều 21 Nghị định số 156/2024/NĐ-CP"
+        ],
+        "topic": "xử lý tiền đặt trước và tiền trúng đấu giá khi hủy kết quả đấu giá"
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Đã trích xuất đầy đủ toàn bộ các trường hợp hủy kết quả đấu giá biển số xe, nghĩa vụ xử lý của Bộ Công an và hệ quả đối với biển số cũng như tiền đấu giá tại Điều 21 Nghị định số 156/2024/NĐ-CP.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Trích xuất căn cứ hủy kết quả đấu giá theo đề nghị và có sự chấp thuận bằng văn bản của Bộ Công an."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Trích xuất căn cứ hủy kết quả đấu giá do văn bản trúng đấu giá/hợp đồng bị Tòa án tuyên bố vô hiệu không do lỗi người trúng đấu giá."
+      },
+      {
+        "source_unit_id": "b3",
+        "status": "extracted",
+        "reason": "Trích xuất căn cứ hủy kết quả đấu giá khi người trúng đấu giá chết trong 30 ngày kể từ ngày có thông báo kết quả nhưng chưa được cấp quyết định xác nhận."
+      },
+      {
+        "source_unit_id": "b4",
+        "status": "extracted",
+        "reason": "Trích xuất căn cứ hủy kết quả đấu giá khi người trúng đấu giá chết trong 12 tháng hoặc thời gian gia hạn nhưng chưa làm thủ tục đăng ký xe."
+      },
+      {
+        "source_unit_id": "b5",
+        "status": "extracted",
+        "reason": "Trích xuất căn cứ hủy kết quả đấu giá do không nộp đủ tiền và trách nhiệm thông báo cấm đấu giá 12 tháng của Bộ Công an."
+      },
+      {
+        "source_unit_id": "b6",
+        "status": "extracted",
+        "reason": "Trích xuất căn cứ hủy kết quả đấu giá khi không làm thủ tục đăng ký xe trúng đấu giá."
+      },
+      {
+        "source_unit_id": "b7",
+        "status": "extracted",
+        "reason": "Trích xuất căn cứ hủy kết quả đấu giá khi thuộc trường hợp bị truất quyền tham gia đấu giá."
+      },
+      {
+        "source_unit_id": "b8",
+        "status": "extracted",
+        "reason": "Trích xuất quy định Bộ Công an không ban hành Thông báo kết quả trúng đấu giá khi người trúng đấu giá không xác nhận biên bản đấu giá."
+      },
+      {
+        "source_unit_id": "b9",
+        "status": "extracted",
+        "reason": "Trích xuất quy định về xử lý biển số xe trúng đấu giá và số tiền đặt trước, tiền trúng đấu giá khi bị hủy kết quả trúng đấu giá."
+      }
+    ]
+  },
+  "seconds": 68.24,
+  "timeout_seconds": 180,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

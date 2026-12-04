@@ -123,6 +123,20 @@ Không hỏi lại sau mỗi checkpoint. Không mở thử nghiệm thứ ba, th
 
 ## 9. Ledger thực thi (chỉ sửa file này để điều phối)
 
+### Amendment: demo query-disjoint Gold100 (user duyệt tiếp tục)
+
+- Giữ nguyên draft-v2/v3 và `STOP_NOT_MET_GOLD_PREPARATION` của unseen-provision stress track. Không thay dữ liệu đã đo, không hạ threshold, không biến kết quả chuẩn bị Gold thành chất lượng BE.
+- Track mới `demo-query-v1`: giữ nguyên 91 case đã được AI review theo nguồn (không phải duyệt chuyên gia); thay nguồn 8 case thủ tục bằng thủ tục thực sự trong corpus pinned; sửa quote case072 gồm cả điều kiện và hệ quả. Chỉ 9 case cần review mới bằng PDF gốc; carry91 phải có provenance và hash.
+- Chấp nhận article family đã xuất hiện trong historical training; ghi overlap rõ. Đây là query-disjoint trên cùng corpus, **không** unseen-provision/zero-shot holdout. MS MARCO cung cấp collection và các train/dev/test query riêng ([dataset specification](https://github.com/microsoft/msmarco/blob/master/Datasets.md)); BEIR phục vụ đánh giá nhiều dataset và generalization ([official repository](https://github.com/beir-cellar/beir)). Áp dụng hai track riêng là lựa chọn thiết kế của dự án, không phải bằng chứng bộ synthetic này tương đương benchmark nghiên cứu.
+- D1: verify 8 source exact/hash/pages và nhóm thủ tục → D2: 4 author jobs, mỗi job2case → D3: audit PDF vật lý + quote/facts + novelty với 1036 câu historical → D4: 9 fresh source/PDF reviews, ghép carry91 → D5: freeze chỉ nếu100/100 valid, đúng80answerable/10gap/10outside, không collision và không mechanical issue. `DEMO_QUERY_GOLD_PREP_PASS` không phải P4/production PASS.
+- Mỗi transport failure tối đa1 recovery, lưu first result. Tối đa1 sửa semantic cho9case mới; vẫn fail thì `STOP_NOT_MET_DEMO_QUERY_GOLD`. Không tái tạo91case để làm đẹp số, không sửa oracle từ câu trả lời BE. Nếu PASS, bước khóa tiếp theo là pin dataset vào matched-baseline protocol; chỉ dispatch benchmark sau khi xác minh contract và split label.
+- Không deploy, không đổi BE/FE/corpus/model hoặc tài khoản provider. Budget vẫn10000 gateway attempts, ledger reservation trước dispatch. Command/artifact/metric cập nhật dưới đây; commit scoped khi hết checkpoint.
+
+| Checkpoint mới | Trạng thái | Artifact / gate |
+| --- | --- | --- |
+| D1 | SOURCE_PROPOSED | `P4/query-disjoint-source-proposal.json`:8chunks/7families,8/8 historical family overlap; PDF visual review chưa xong |
+| D2–D5 | TODO | `P4/demo-query-v1`; carry91 + fresh9; không ghi đè v3 |
+
 | Bước | Trạng thái | Command/artifact | Metric/gate | Tiếp theo |
 | --- | --- | --- | --- | --- |
 | P0 | GOLD_REVIEW_PENDING | `py -m tools.eval.production_candidate_preflight`; `py -m tools.eval.final_resource_observation --output reports/production-candidate-20261010/P0/resources.json`; `py -m tools.eval.final_hotfix_verify --output reports/production-candidate-20261010/P0/rollback-lineage.json` | live/ready200;4CPU/8GiB/10GiB,2.62GB disk free; release retention/PDF-map;0provider calls; user approved10000 | Audit và freeze Gold100, hoàn tất protocol trước dispatch |

@@ -1,0 +1,47 @@
+{
+  "schema": "unified37-nd-target-audit-v1",
+  "as_of": "2026-11-02",
+  "reviewer": "Codex /root/closure_nd_audit",
+  "provider_calls": 0,
+  "edges": 339,
+  "latest_canonical_true_preserved": 171,
+  "latest_canonical_false_preserved": 168,
+  "missing_reason_counts": {
+    "web_scope_not_exactly_bound_to_original_pinned_ocr": 71,
+    "non_article_target_requires_separate_title_appendix_form_scope_review": 95,
+    "target_document_snapshot_missing": 2
+  },
+  "by_document": {
+    "ND-218-2026": {
+      "edges": 278,
+      "latest_canonical_true": 139,
+      "latest_canonical_false": 139,
+      "missing_reason_counts": {
+        "web_scope_not_exactly_bound_to_original_pinned_ocr": 52,
+        "non_article_target_requires_separate_title_appendix_form_scope_review": 85,
+        "target_document_snapshot_missing": 2
+      }
+    },
+    "ND-220-2026": {
+      "edges": 61,
+      "latest_canonical_true": 32,
+      "latest_canonical_false": 29,
+      "missing_reason_counts": {
+        "web_scope_not_exactly_bound_to_original_pinned_ocr": 19,
+        "non_article_target_requires_separate_title_appendix_form_scope_review": 10
+      }
+    }
+  },
+  "nd144_scoped_payload_bindings": 2,
+  "new_canonical_promotions": 0,
+  "new_split_issued": false,
+  "train_admitted": 0,
+  "gate": "BLOCKED_TARGET_EDITION_REVERSE_CLOSURE_AND_PROTECTED_SPLIT",
+  "search_ledger_disposition": "Historical identity/discovery queries; complete incoming queue/ranked-result evidence absent",
+  "limitations": [
+    "171 inherited canonical flags are preserved, not independently recertified by this derivative",
+    "Two new original-PDF extracts locate full target payload but do not certify as-amended edition chain or visual fidelity",
+    "ND144 AppendixIV Form15 remains unresolved; original source text has extraction spacing artifacts retained unchanged",
+    "C4 obligations8/9/10/11 remain blocked; no Gold/question data opened"
+  ]
+}

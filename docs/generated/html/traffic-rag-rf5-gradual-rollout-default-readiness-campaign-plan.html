@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic Law RAG RF5 Gradual Rollout / Default Readiness Campaign Plan</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #657080;
+  --line: #d9dee7;
+  --accent: #0f766e;
+  --accent-2: #8a5a00;
+  --code: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: #eef2f6;
+  padding: 24px 18px;
+}
+.brand { font-size: 18px; font-weight: 750; margin: 0 0 4px; }
+.subtle { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.nav-group { margin: 18px 0; }
+.nav-title { color: var(--accent-2); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px; }
+.nav-link { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); font-size: 14px; }
+.nav-link:hover { background: #ffffff; text-decoration: none; }
+.content { padding: 34px clamp(22px, 5vw, 70px); max-width: 1180px; width: 100%; }
+.hero, article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.hero { margin-bottom: 24px; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0; }
+h1 { font-size: 32px; margin: 0 0 12px; }
+h2 { font-size: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
+h3 { font-size: 18px; margin-top: 24px; }
+p { margin: 12px 0; }
+code { background: var(--code); border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 4px; font-size: .92em; }
+pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px; overflow: auto; }
+pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; min-width: 680px; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+ul { padding-left: 22px; }
+blockquote { margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: #eefaf7; }
+.topline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .sidebar { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="brand">Traffic-RAG Docs</p>
+      <p class="subtle">Static HTML index generated from Markdown files under <code>docs/</code>.</p>
+      <a class="nav-link" href="index.html">Overview</a><div class="nav-group"><p class="nav-title">Overview</p><a class="nav-link" href="traffic-rag-giai-doan-danh-sach.html">Traffic-RAG - Danh sách giai đoạn triển khai</a><a class="nav-link" href="traffic-rag-muc-tieu-va-pham-vi.html">Traffic-RAG — Mục tiêu và phạm vi dự án</a><a class="nav-link" href="traffic-rag-viec-can-lam-tu-bao-cao-tham-khao.html">Traffic-RAG — Việc cần làm (đúc kết từ báo cáo hệ thống tham khảo)</a></div><div class="nav-group"><p class="nav-title">Architecture</p><a class="nav-link" href="python-codebase-cleanup-plan.html">Python Codebase Cleanup Plan</a><a class="nav-link" href="python-import-index.html">Python Import Index</a><a class="nav-link" href="readme.html">Architecture Docs</a><a class="nav-link" href="remaining-folder-cleanup-plan.html">Remaining Folder Cleanup Plan</a></div><div class="nav-group"><p class="nav-title">Security</p><a class="nav-link" href="traffic-rag-security-risk-hardening-plan.html">Traffic-RAG Security Risk &amp; Hardening Plan</a></div><div class="nav-group"><p class="nav-title">Corpus and data</p><a class="nav-link" href="bm25-location-lock-owner-approval.html">BM25 Location-Lock Owner Approval Request</a><a class="nav-link" href="corpus_v1_docs.html">Corpus v1 — danh sách văn bản (PDF) và vai trò</a><a class="nav-link" href="data.html">data</a><a class="nav-link" href="data_ingestion_-2_e44fcad0-plan.html">Kế hoạch: §2 Data ingestion (PDF → Markdown/JSON)</a><a class="nav-link" href="easy-native-ocr-batch-report-2026-09-06.html">Báo cáo OCR nhóm PDF dễ 2026-09-06</a><a class="nav-link" href="ingestion-readme.html">ingestion/ — PDF → Markdown pipeline (Traffic-RAG §2)</a><a class="nav-link" href="nd168-ocr-official-consensus-report-2026-09-06.html">Báo cáo OCR ND-168-2024 đối chiếu nguồn chính thức</a><a class="nav-link" href="ocr-v2-overnight-batch-report-2026-09-07.html">Báo cáo OCR v2 — batch đêm 2026-09-07</a><a class="nav-link" href="ocr-v2-runbook.html">OCR v2 local runbook</a><a class="nav-link" href="rag_phân_loại_văn_bản_gt_7158f40a-plan.html">Tư vấn phân loại và sắp xếp nguồn cho Agent RAG (luật GTĐB VN)</a><a class="nav-link" href="traffic-rag-giai-doan-1-muc-tieu-corpus-v1.html">Traffic-RAG — Giai đoạn 1: Mục tiêu đã chốt &amp; corpus lõi v1</a><a class="nav-link" href="traffic-rag-giai-doan-2-5-ke-hoach-chat-luong-retrieval.html">Traffic-RAG - Giai đoạn 2.5: Đóng gói chất lượng retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-ke-hoach-chunking-indexing.html">Traffic-RAG — Giai đoạn 2: Chunking, location-first index và retrieval nền</a><a class="nav-link" href="traffic-rag-giai-doan-2-tong-ket-trien-khai.html">Traffic-RAG - Tong ket trien khai giai doan 2</a><a class="nav-link" href="traffic-rag-hybrid-retrieval-design.html">Traffic-RAG hybrid retrieval design</a><a class="nav-link" href="traffic-rag-ke-hoach-pipeline-ocr-moi.html">Traffic-RAG - Ke hoach pipeline OCR moi</a><a class="nav-link" href="traffic-rag-ocr-paddle-gemini31-review-plan-2026-09-06.html">Traffic-RAG - Plan OCR Paddle + Gemini 3.1 review toàn corpus</a><a class="nav-link" href="traffic-rag-retrieval-eval-bm25-hardening-plan.html">Traffic-RAG - Retrieval Evaluation + BM25 Hardening</a><a class="nav-link" href="tt47-ocr-token-eval-report-2026-09-06.html">Báo cáo thử OCR và tiêu thụ token TT-47-2024-BGTVT</a></div><div class="nav-group"><p class="nav-title">Research and evaluation</p><a class="nav-link" href="traffic-rag-bao-cao-ket-qua-kiem-tra-phase-1-3.html">Traffic-RAG - Báo cáo kết quả kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-gold-v2-bao-cao-trien-khai-benchmark.html">Traffic-RAG - Báo cáo Gold Question v2 approved và benchmark</a><a class="nav-link" href="traffic-rag-h1-fresh-locked-holdout-campaign-plan.html">Traffic-RAG — H1 Fresh Locked Holdout Campaign Plan</a><a class="nav-link" href="traffic-rag-h3-final-retrieval-gate-plan.html">H3 Final Retrieval Gate Plan — routed_intent_rerank</a><a class="nav-link" href="traffic-rag-ke-hoach-test-research.html">Traffic-RAG - Kế hoạch test và research</a><a class="nav-link" href="traffic-rag-ke-hoach-tiep-theo-sau-gold-v2.html">Traffic-RAG - Kế hoạch tiếp theo sau Gold v2 approved</a><a class="nav-link" href="traffic-rag-ke-hoach-xay-dung-gold-question-v2.html">Traffic-RAG - Kế hoạch xây dựng Gold Question v2</a><a class="nav-link" href="traffic-rag-research-giai-doan-3-embedding-vector-hybrid.html">Traffic-RAG - Kế hoạch triển khai research giai đoạn 3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-kiem-tra-phase-1-3.html">Traffic-RAG - Kế hoạch kiểm tra và chốt Phase 1-3</a><a class="nav-link" href="traffic-rag-research-ke-hoach-next-step-e5-base-phase-4.html">Traffic-RAG - Kế hoạch next step sau kiểm tra Phase 1-3</a><a class="nav-link" href="traffic-rag-research-tong-ket-danh-gia-dinh-huong-e5-base-phase-4.html">Traffic-RAG - Tổng kết, đánh giá và định hướng sau E5-base</a></div><div class="nav-group"><p class="nav-title">Phase plans</p><a class="nav-link" href="table-extraction-hardening-c8069501-plan.html">Kế hoạch: củng cố trích xuất bảng cho ingestion/</a><a class="nav-link" href="traffic-rag-giai-doan-4-bao-cao-tong-ket-danh-gia.html">Traffic-RAG - Báo cáo tổng kết và đánh giá Phase 4</a><a class="nav-link" href="traffic-rag-next-step-pre-phase7-prep-plan.html">Next Step Plan — Pre-Phase 7 Preparation</a><a class="nav-link" href="traffic-rag-phase-4-5-bounded-improvement-campaign.html">Traffic-RAG - Bounded Phase 4/5 Improvement Campaign</a><a class="nav-link" href="traffic-rag-phase-4-targeted-rerank-plan.html">Traffic-RAG - Phase 4: Targeted rerank plan after Phase 6.5</a><a class="nav-link" href="traffic-rag-phase-5-graph-validity-plan.html">Traffic-RAG - Phase 5: Graph, validity, multi-hop retrieval plan</a><a class="nav-link" href="traffic-rag-phase-6-5-failure-triage-plan.html">Traffic-RAG - Phase 6.5: Failure triage after deterministic answer evaluation</a><a class="nav-link" href="traffic-rag-phase-6-6-context-evaluator-cleanup-plan.html">Traffic-RAG - Phase 6.6: Context/prompt formatting and evaluator/Gold cleanup</a><a class="nav-link" href="traffic-rag-phase-6-7-partial-support-context-expansion-plan.html">Traffic-RAG - Phase 6.7: Partial-support context expansion for 11 remaining cases</a><a class="nav-link" href="traffic-rag-phase-6-answer-eval-plan.html">Traffic-RAG - Phase 6: Answer generation, citation, refusal evaluation</a><a class="nav-link" href="traffic-rag-phase-7-source-verification-cache-api-plan.html">Traffic-RAG - Phase 7: Source Verification, Cache, and Gemini API Plan</a><a class="nav-link" href="traffic-rag-phase-8-router-agent-tracing-canary-plan.html">Traffic-RAG - Phase 8: API Canary, Router/Agent, and Tracing Plan</a><a class="nav-link" href="traffic-rag-phase-9-limited-user-test-promotion-plan.html">Traffic-RAG - Phase 9: Limited User Test, Feedback Loop, and Promotion Gate Plan</a><a class="nav-link" href="traffic-rag-situation-parser-plan.html">Traffic-RAG - Situation Parser Candidate Plan</a></div><div class="nav-group"><p class="nav-title">Campaigns</p><a class="nav-link" href="cit-01a-backend-citation-resolver.html">CIT-01A — Backend Citation Resolver and API</a><a class="nav-link" href="cit-01b-frontend-source-panel.html">CIT-01B — Frontend Source Panel Integration</a><a class="nav-link" href="cit-01c-r2-corpus-release-sync.html">CIT-01C — R2 Corpus Release and Sync</a><a class="nav-link" href="readme.html">CIT-01 — Public Legal Citation Detail</a><a class="nav-link" href="cit-02-citation-data-presentation-quality-plan.html">CIT-02 — Citation Data and Presentation Quality Campaign</a><a class="nav-link" href="cit-02-implementation-run-2026-07-04.html">CIT-02 implementation run — 2026-07-04</a><a class="nav-link" href="rf15-citation-recovery-improvement-plan.html">RF15 Citation Recovery Improvement Plan</a><a class="nav-link" href="rf15-claim-aware-citation-selector-plan.html">RF15 Claim-Aware Citation Selector Implementation Plan</a><a class="nav-link" href="rf15-live-benchmark-remediation-plan.html">RF15 Live-Benchmark Remediation Plan</a><a class="nav-link" href="rf15-v2-300-benchmark-remediation-plan.html">RF15 v2 — Kế hoạch khắc phục benchmark 300 câu</a><a class="nav-link" href="rf15-v2-300-evidence-first-implementation-plan.html">RF15 v2 — Evidence-first implementation plan cho benchmark 300 câu</a><a class="nav-link" href="rf15-v2-lab-benchmark-fixture-request.html">RF15 v2 — Yêu cầu tạo fixture benchmark từ corpus pháp luật</a><a class="nav-link" href="rf15-v2-scope-firewall-contract-plan.html">RF15 v2 — Scope Firewall &amp; Executable Contract Plan</a><a class="nav-link" href="rf15_v2_taxonomy_and_review.html">RF15 v2 corpus fixture — taxonomy and review</a><a class="nav-link" href="rf2-gold-owner-review-checklist-2026-07-07.html">RF2 Gold Owner Review Checklist - 2026-07-07</a><a class="nav-link" href="rf2-real-corpus-sourcing-plan.html">RF2 Real-corpus Sourcing Plan</a><a class="nav-link" href="traffic-rag-c1-c2-campaign-final-report.html">Traffic-RAG - Báo cáo hoàn tất Campaign C1 và C2</a><a class="nav-link" href="traffic-rag-c1-research-control-recovery-plan.html">Traffic-RAG - Campaign C1 Research-Control Recovery</a><a class="nav-link" href="traffic-rag-c1-round0-terminal-report.html">Traffic-RAG - Audit wiring C1 cũ (Superseded)</a><a class="nav-link" href="traffic-rag-c2-conservative-rerank-plan.html">Traffic-RAG - Campaign C2 Conservative One-Chunk Rerank</a><a class="nav-link" href="traffic-rag-c3-retrieval-improvement-campaign-plan.html">C3 Retrieval Root-Cause + External Baselines Campaign</a><a class="nav-link" href="traffic-rag-campaign-completion-status.html">Traffic RAG campaign completion status</a><a class="nav-link" href="traffic-rag-campaign-roadmap-h1-h2-ag1-r1-p5.html">Traffic-RAG — Campaign Roadmap &amp; Gate Registry</a><a class="nav-link" href="traffic-rag-live-playwright-gold-pentest-plan-2026-09-05.html">Traffic RAG Live Playwright Gold Pentest Plan</a><a class="nav-link" href="traffic-rag-parser-v2-rebuild-test-score-plan-2026-09-06.html">Traffic RAG Parser V2 Rebuild, Test and Scoring Plan</a><a class="nav-link" href="traffic-rag-rf1-implementation-run-2026-07-07.html">RF1 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf1-rag-framework-architecture-campaign-plan.html">RF1 - RAG Framework Architecture Campaign Plan</a><a class="nav-link" href="traffic-rag-rf10-1-gemini-answer-benchmark-run-2026-07-09.html">RF10.1 Gemini Answer Benchmark Run</a><a class="nav-link" href="traffic-rag-rf10-2-answer-completeness-run-2026-07-09.html">RF10.2 Answer Completeness Triage Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-3-answer-planning-run-2026-07-09.html">RF10.3 Answer Planning Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4-scale-answer-benchmark-run-2026-07-09.html">RF10.4 Scale Answer Benchmark Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-gold-expansion-and-100-case-run-2026-07-09.html">RF10.4a Gold Expansion and 100-Case Answer Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-4a-owner-reviewed-gold-run-2026-07-09.html">RF10.4a Owner-Reviewed Gold Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf10-5-reviewed-answer-triage-run-2026-07-09.html">RF10.5 Reviewed Answer Triage Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-apply-run-2026-07-09.html">RF10.5a Metadata Gold Cleanup Apply Run</a><a class="nav-link" href="traffic-rag-rf10-5a-metadata-gold-cleanup-review-2026-07-09.html">RF10.5a Metadata Gold Cleanup Review</a><a class="nav-link" href="traffic-rag-rf10-final-closure-2026-07-09.html">RF10 Final Closure</a><a class="nav-link" href="traffic-rag-rf10-parser-framework-graphiti-ablation-plan.html">RF10 Plan - Parser, Framework &amp; Graphiti Ablation Benchmark</a><a class="nav-link" href="traffic-rag-rf10-retrieval-decision-triage-run-2026-07-08.html">RF10-D Retrieval Decision</a><a class="nav-link" href="traffic-rag-rf11-0-legal-unit-index-plan.html">RF11.0 Legal Unit Index Plan</a><a class="nav-link" href="traffic-rag-rf11-deterministic-legal-evidence-citation-guard-plan.html">RF11 Deterministic Legal Evidence &amp; Citation Guard</a><a class="nav-link" href="traffic-rag-rf12-0-conversation-context-gate-plan.html">RF12.0 Conversation Context Gate Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-plan.html">RF12.1 Context-Limited Production E2E Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-1-context-limited-production-e2e-run-2026-07-09.html">RF12.1 Context-Limited Production E2E Run</a><a class="nav-link" href="traffic-rag-rf12-2-all-flow-stability-freeze-2026-07-09.html">RF12.2-F All-Flow Stability Freeze</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-plan.html">RF12.2 Official All-Flow Stability Benchmark Plan</a><a class="nav-link" href="traffic-rag-rf12-2-official-all-flow-stability-benchmark-run-2026-07-09.html">RF12.2 Official All-Flow Stability Benchmark Run</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-plan.html">RF13.1 Extended Canary Evidence &amp; Limited-Scope Rollout Decision Plan</a><a class="nav-link" href="traffic-rag-rf13-1-extended-canary-evidence-rollout-decision-run-2026-07-09.html">RF13.1 Extended Canary Evidence Run</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-plan.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Plan</a><a class="nav-link" href="traffic-rag-rf13-2-limited-scope-rollout-execution-checkpoint-run-2026-07-09.html">RF13.2 Limited-Scope Rollout Execution Checkpoint Run</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-plan.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze</a><a class="nav-link" href="traffic-rag-rf13-3-limited-scope-rollout-execution-observation-freeze-run-2026-07-09.html">RF13.3 Limited-Scope Rollout Execution, Observation and Final Freeze Run</a><a class="nav-link" href="traffic-rag-rf13-production-hardening-controlled-rollout-plan.html">RF13 Production Hardening &amp; Controlled Rollout Plan</a><a class="nav-link" href="traffic-rag-rf13-rollout-playbook.html">RF13 Rollout Playbook</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-plan.html">RF14.5 — Credential Rotation &amp; Live Sandbox Evidence Gate</a><a class="nav-link" href="traffic-rag-rf14-5-credential-rotation-live-sandbox-gate-run-2026-07-09.html">RF14.5 Gate Run — 2026-07-09</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-plan.html">RF14.6 — Security Unblock, Live Sandbox Evidence &amp; Production Go-Live Gate</a><a class="nav-link" href="traffic-rag-rf14-6-security-unblock-live-sandbox-production-golive-run-2026-07-10.html">RF14.6 Gate Run — 2026-07-10</a><a class="nav-link" href="traffic-rag-rf14-pre-production-security-ai-red-team-plan.html">RF14 — Pre-Production Security &amp; AI Red-Team Assessment</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-plan.html">RF15 — Legal Situation Slot Engine &amp; Branching Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-legal-situation-slot-engine-branching-answer-planner-run-2026-07-11.html">RF15 implementation run — 2026-07-11</a><a class="nav-link" href="traffic-rag-rf15-multi-issue-shared-axis-planner-plan.html">RF15-MI — Multi-Issue Shared-Axis Legal Answer Planner</a><a class="nav-link" href="traffic-rag-rf15-scenario-coverage-clarification-plan.html">RF15 Scenario Coverage, Applicability &amp; Clarification Plan</a><a class="nav-link" href="traffic-rag-rf2-implementation-run-2026-07-07.html">RF2 Implementation Run - 2026-07-07</a><a class="nav-link" href="traffic-rag-rf2-scenario-answer-gold-evidence-filtering-campaign-plan.html">RF2 - Scenario Answer Gold Expansion &amp; Evidence Filtering Campaign Plan</a><a class="nav-link" href="traffic-rag-rf2-wp3-strict-issue-evidence-filtering-plan.html">RF2 WP3 Strict Issue-Level Evidence Filtering Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-candidate-vs-control-answer-eval-plan.html">RF2 WP4 Candidate vs Control Answer Eval Plan</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix-wp3b-strict-shadow-and-route-parser-plan.html">RF2 WP4-FIX / WP3B - Strict Shadow Evidence + Route Parser Hardening</a><a class="nav-link" href="traffic-rag-rf2-wp4-fix2-hard-case-route-answer-plan.html">RF2 WP4-FIX.2 - Hard-Case Route and Answer Coverage</a><a class="nav-link" href="traffic-rag-rf2-wp5-regression-gates-plan.html">RF2 WP5 - Regression Gates</a><a class="nav-link" href="traffic-rag-rf2-wp6-decision-plan.html">Traffic Law RAG RF2 WP6 Decision Plan</a><a class="nav-link" href="traffic-rag-rf2-wp6-rollback-rehearsal-plan.html">RF2 WP6 Rollback Rehearsal Plan</a><a class="nav-link" href="traffic-rag-rf3-canary-package-campaign-plan.html">Traffic Law RAG RF3 Canary Package Campaign Plan</a><a class="nav-link" href="traffic-rag-rf3-implementation-run-2026-07-08.html">Traffic Law RAG RF3 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf4-controlled-canary-live-evidence-campaign-plan.html">Traffic Law RAG RF4 Controlled Canary Live Evidence Campaign Plan</a><a class="nav-link" href="traffic-rag-rf4-implementation-run-2026-07-08.html">RF4 Implementation Run - Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf5-gradual-rollout-default-readiness-campaign-plan.html" style="background:#fff;font-weight:700">Traffic Law RAG RF5 Gradual Rollout / Default Readiness Campaign Plan</a><a class="nav-link" href="traffic-rag-rf5-implementation-run-2026-07-08.html">RF5 Implementation Run - Gradual Rollout / Default Readiness</a><a class="nav-link" href="traffic-rag-rf6-explicit-default-promotion-campaign-plan.html">Traffic Law RAG RF6 Explicit Default Promotion Campaign Plan</a><a class="nav-link" href="traffic-rag-rf6-implementation-run-2026-07-08.html">RF6 Implementation Run - Explicit Default Promotion Action</a><a class="nav-link" href="traffic-rag-rf7-1-implementation-run-2026-07-08.html">RF7.1 Implementation Run - Maintenance Baseline Freeze</a><a class="nav-link" href="traffic-rag-rf7-1-maintenance-baseline-freeze-plan.html">RF7.1 Plan - Maintenance Baseline Freeze After Post-promotion Stability</a><a class="nav-link" href="traffic-rag-rf7-implementation-run-2026-07-08.html">RF7 Implementation Run - Post-promotion Monitoring and Stability</a><a class="nav-link" href="traffic-rag-rf7-post-promotion-monitoring-campaign-plan.html">Traffic Law RAG RF7 Post-promotion Monitoring and Stability Campaign Plan</a><a class="nav-link" href="traffic-rag-rf8-1-implementation-run-2026-07-08.html">RF8.1 Implementation Run - LangGraph Canary Package</a><a class="nav-link" href="traffic-rag-rf8-1-langgraph-canary-package-plan.html">RF8.1 Plan - LangGraph Canary Package for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-2-implementation-run-2026-07-08.html">RF8.2 Implementation Run - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-2-langgraph-controlled-canary-live-evidence-plan.html">RF8.2 Plan - LangGraph Controlled Canary Live Evidence</a><a class="nav-link" href="traffic-rag-rf8-3-implementation-run-2026-07-08.html">RF8.3 Implementation Run - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-3-langgraph-rollout-promotion-monitoring-freeze-plan.html">RF8.3 Plan - LangGraph Rollout, Promotion, Monitoring &amp; Baseline Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf8-4-implementation-run-2026-07-08.html">RF8.4 Implementation Run - Production Adapter / Dispatcher Wiring</a><a class="nav-link" href="traffic-rag-rf8-4-production-adapter-dispatcher-wiring-plan.html">RF8.4 Plan - Production Adapter / Dispatcher Wiring for langgraph_scenario_candidate</a><a class="nav-link" href="traffic-rag-rf8-implementation-run-2026-07-08.html">RF8 Implementation Run - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf8-langgraph-orchestration-experiment-plan.html">RF8 Plan - LangGraph Orchestration Experiment</a><a class="nav-link" href="traffic-rag-rf9-1-graphiti-sidecar-bundle-plan.html">RF9.1 Plan - Graphiti Sidecar Canary, Rollout, Production Attach, Monitoring &amp; Freeze Bundle</a><a class="nav-link" href="traffic-rag-rf9-1-implementation-run-2026-07-08.html">RF9.1 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-implementation-run-2026-07-08.html">RF9.2 Implementation Run - 2026-07-08</a><a class="nav-link" href="traffic-rag-rf9-2-repository-hygiene-release-freeze-plan.html">RF9.2 Plan - Repository Hygiene, Full-suite Status &amp; Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-full-suite-cleanup-release-freeze-plan.html">RF9.3 Plan - Full-suite Cleanup and Release Freeze</a><a class="nav-link" href="traffic-rag-rf9-3-implementation-run-2026-07-09.html">RF9.3 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-4-external-worktree-cleanup-final-freeze-plan.html">RF9.4 Plan - External Worktree Cleanup &amp; Final Repository Clean Freeze</a><a class="nav-link" href="traffic-rag-rf9-4-implementation-run-2026-07-09.html">RF9.4 Implementation Run - 2026-07-09</a><a class="nav-link" href="traffic-rag-rf9-graphiti-sidecar-experiment-plan.html">RF9 Plan - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-rf9-implementation-run-2026-07-08.html">RF9 Implementation Run - Graphiti Sidecar Experiment</a><a class="nav-link" href="traffic-rag-v1-validity-metadata-coverage-campaign-plan.html">V1 Validity Metadata Coverage Campaign</a></div><div class="nav-group"><p class="nav-title">Production</p><a class="nav-link" href="be-live-readiness-blockers-2026-06-30.html">BE live readiness blockers — 2026-06-30</a><a class="nav-link" href="be-live-supabase-migration-runbook-2026-07-01.html">BE live Supabase migration runbook — 2026-07-01</a><a class="nav-link" href="be12-frontend-requirements.html">BE-12 frontend requirements</a><a class="nav-link" href="be12b-ga4-production-activation.html">BE-12B GA4 production activation checklist</a><a class="nav-link" href="be13-supabase-backup-restore-completion.html">BE-13 Supabase Backup and Restore Drill Completion</a><a class="nav-link" href="be13-supabase-backup-restore-plan.html">BE-13 Supabase Backup and Restore Drill Plan</a><a class="nav-link" href="be14-frontend-server-context-contract.html">BE-14 frontend contract — server-built conversation context</a><a class="nav-link" href="be14c-memory-trust-lifecycle-completion.html">BE-14C Memory Trust Lifecycle Completion Report</a><a class="nav-link" href="be14c-memory-trust-lifecycle-plan.html">BE-14C — Memory Trust Lifecycle, Rebuild, and Concurrency Plan</a><a class="nav-link" href="be15-clarification-gate-completion.html">BE-15 Clarification Gate Completion Report</a><a class="nav-link" href="be15-clarification-gate-plan.html">BE-15 — Pre-RAG Clarification Gate Plan</a><a class="nav-link" href="be16-progress-sse-contract-plan.html">BE-16 Progress SSE Contract Plan</a><a class="nav-link" href="be17-plan-pricing-promotion-management-requirements.html">BE-17 — Plan, Pricing, Promotion Management Requirements</a><a class="nav-link" href="be18-gemma-intake-policy-tags-plan.html">BE-18: Gemma intake/policy agent, conversational smalltalk, and UI tags</a><a class="nav-link" href="be19-policy-clarification-source-verifier-recovery-plan.html">BE-19 — Policy, clarification, and source-verifier recovery plan</a><a class="nav-link" href="police-source-verifier-overrefusal-fix-plan-2026-07-04.html">POL-01 — Kế hoạch fix tận gốc over-refusal / “police quá chặt”</a><a class="nav-link" href="rf15-controlled-production-rollout-plan.html">RF15 controlled production rollout plan</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-plan-2026-07-03.html">Kế hoạch deploy Backend local theo mô hình production-like</a><a class="nav-link" href="traffic-rag-be-local-production-like-deployment-run-2026-07-03.html">BE local production-like deployment run - 2026-07-03</a><a class="nav-link" href="traffic-rag-frontend-vercel-deployment-checklist-2026-07-03.html">Traffic RAG Frontend Vercel Deployment Checklist</a><a class="nav-link" href="traffic-rag-phase-10-local-automation-gate-completion.html">Phase 10 Local Automation/Gate Completion</a><a class="nav-link" href="traffic-rag-phase-10-production-execution-plan.html">Traffic-RAG Phase 10 Production Execution Plan</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-10-p10-12-report.html">Phase 10 Production Execution Slice — P10.10-P10.13/P10.17</a><a class="nav-link" href="traffic-rag-phase-10-production-slice-p10-13-report.html">Traffic-RAG Phase 10 production slice P10.13 report</a><a class="nav-link" href="traffic-rag-phase-10-runtime-promotion-production-hardening-plan.html">Traffic-RAG - Phase 10: Runtime Promotion and Production Hardening Plan</a><a class="nav-link" href="traffic-rag-production-deployment-architecture.html">Traffic-RAG Production Deployment Architecture</a><a class="nav-link" href="traffic-rag-production-launch-campaign-plan-2026-07-03.html">Traffic-RAG Production Launch Campaign Plan</a><a class="nav-link" href="traffic-rag-production-vps-profile.html">Traffic-RAG Production VPS Profile</a><a class="nav-link" href="traffic-rag-public-demo-no-auth-ip-history-plan-2026-07-28.html">Kế hoạch triển khai Public Demo không đăng nhập, lưu lịch sử theo IP</a></div><div class="nav-group"><p class="nav-title">Reference</p><a class="nav-link" href="bao_cao_he_thong_tham_khao.html">BÁO CÁO KỸ THUẬT HỆ THỐNG</a><a class="nav-link" href="tong_hop_khai_niem.html">Tổng hợp khái niệm từ docs/</a></div><div class="nav-group"><p class="nav-title">Other</p><a class="nav-link" href="api-usage-backend-handoff.html">Handoff backend: API usage và model-role routing</a><a class="nav-link" href="gemini-api-usage-manager-report.html">Báo cáo bổ sung quản lý quota Gemini theo project</a><a class="nav-link" href="gemma4-api-benchmark-report.html">Báo cáo benchmark Gemma 4 API</a><a class="nav-link" href="readme.html">Gemini API usage và model routing</a><a class="nav-link" href="docs_catalog.html">Traffic-RAG Docs Catalog</a></div>
+    </aside>
+    <main class="content"><article>
+  <div class="topline">
+    <div>
+      <h1>Traffic Law RAG RF5 Gradual Rollout / Default Readiness Campaign Plan</h1>
+      <p class="meta">Source: <code>06-campaigns/traffic-rag-rf5-gradual-rollout-default-readiness-campaign-plan.md</code> - Group: Campaigns</p>
+    </div>
+    <a href="index.html">Back to index</a>
+  </div>
+  <h1 id="traffic-law-rag-rf5-gradual-rollout-default-readiness-campaign-plan">Traffic Law RAG RF5 Gradual Rollout / Default Readiness Campaign Plan</h1>
+<p>Date: 2026-07-08</p>
+<h2 id="0-campaign-goal">0. Campaign Goal</h2>
+<p>RF5 extends the RF4 controlled-canary evidence for:</p>
+<pre><code>framework_scenario_candidate</code></pre>
+<p>RF4 finished with:</p>
+<pre><code>decision: controlled_canary_observed_pass
+observation_row_count: 26
+router_access_row_count: 26
+candidate_observation_count: 11
+control_observation_count: 12
+route_mismatch_count: 0
+redaction_scan_violation_count: 0
+safety_counter_total: 0
+rollback_event_count: 3</code></pre>
+<p>RF5 evaluates whether the candidate is ready for a gradual rollout and whether the evidence package is strong enough to declare default-promotion readiness.</p>
+<p>Valid RF5 decisions:</p>
+<pre><code>default_promotion_ready
+gradual_rollout_observed_pass
+keep_controlled_canary
+blocked</code></pre>
+<p>Hard rule:</p>
+<pre><code>RF5 must not change the production default.
+RF5 may only declare default_promotion_ready.
+Any actual default switch requires a separate explicit RF6 action/campaign.</code></pre>
+<p>Current protected routes:</p>
+<pre><code>production default: bm25_safe_router
+rollback route: bm25_safe_router
+exact/validity route: bm25_validity_location_locked_candidate
+scenario candidate: framework_scenario_candidate</code></pre>
+<h2 id="1-scope">1. Scope</h2>
+<p>RF5 is allowed to:</p>
+<ul><li>freeze RF4 outputs;</li><li>create RF5 owner approval artifacts;</li><li>create rollout policy/config artifacts;</li><li>add RF5 runtime/eval helpers if needed, default-off;</li><li>add RF5 preflight, observation, regression, and decision gates;</li><li>collect bounded staged rollout evidence;</li><li>validate exact/validity protection, redaction, router join, rollback, and regressions;</li><li>produce a default-readiness decision package.</li></ul>
+<p>RF5 is not allowed to:</p>
+<ul><li>promote <code>framework_scenario_candidate</code> to production default;</li><li>remove or weaken <code>bm25_safe_router</code>;</li><li>change rollback route;</li><li>route exact citation traffic through <code>framework_scenario_candidate</code>;</li><li>route validity/effectivity traffic through <code>framework_scenario_candidate</code> unless a later strict campaign explicitly approves that route;</li><li>reuse <code>TRAFFIC_RAG_LIVE_CANARY_*</code> for framework rollout;</li><li>reuse RF3 or RF4 approval as RF5 approval;</li><li>introduce LangGraph or Graphiti;</li><li>redo OCR/corpus/chunk/index work;</li><li>use offline/synthetic replay as rollout evidence.</li></ul>
+<h2 id="2-implementation-anchors">2. Implementation Anchors</h2>
+<p>Existing RF4/RF route code to preserve:</p>
+<pre><code>traffic_rag/runtime/framework_controlled_canary.py
+traffic_eval/gates/rf4_preflight_gate.py
+traffic_eval/gates/rf4_controlled_canary_observation_gate.py
+traffic_eval/gates/rf4_controlled_canary_decision_gate.py
+tests/test_rf4_controlled_canary.py</code></pre>
+<p>Existing production guard to preserve:</p>
+<pre><code>traffic_rag/config.py::ProductionConfig.validate</code></pre>
+<p>The existing BM25 live-canary config still intentionally restricts <code>live_canary_candidate_retriever</code> to:</p>
+<pre><code>bm25_validity_location_locked_candidate</code></pre>
+<p>RF5 must not loosen this guard to accept <code>framework_scenario_candidate</code>.</p>
+<h2 id="3-decision-definitions">3. Decision Definitions</h2>
+<h3 id="default-promotion-ready"><code>default_promotion_ready</code></h3>
+<p>Use only when all RF5 required checks pass:</p>
+<ul><li>RF4 freeze is valid and RF4 decision is <code>controlled_canary_observed_pass</code>;</li><li>RF5 owner approval is valid;</li><li>staged rollout policy is valid;</li><li>preflight passes;</li><li>required staged observations pass;</li><li>candidate/control observation thresholds pass;</li><li>route mismatch count is zero;</li><li>redaction violation count is zero;</li><li>exact/validity protection passes;</li><li>unsupported issue answer count is zero;</li><li>cross-issue citation count is zero;</li><li>hard reject violation count is zero;</li><li>validity regression count is zero;</li><li>exact citation mismatch count is zero;</li><li>latency budgets pass;</li><li>kill switch and rollback pass;</li><li>RF5 regression gate passes;</li><li>full suite is clean or officially waived;</li><li>production default remains <code>bm25_safe_router</code>;</li><li>rollback remains <code>bm25_safe_router</code>;</li><li>no production default promotion occurred during RF5.</li></ul>
+<p>Meaning:</p>
+<pre><code>The candidate is ready for a separate explicit default-promotion action/campaign.</code></pre>
+<p>It does not mean default has changed.</p>
+<h3 id="gradual-rollout-observed-pass"><code>gradual_rollout_observed_pass</code></h3>
+<p>Use when rollout evidence is clean, but default-readiness is incomplete.</p>
+<p>Examples:</p>
+<ul><li>Stage 1 passes but Stage 2 has not run;</li><li>rollout evidence is clean but full-suite waiver is missing;</li><li>counts are enough for rollout but not enough for default readiness;</li><li>default readiness owner approval is incomplete but no safety issue exists.</li></ul>
+<h3 id="keep-controlled-canary"><code>keep_controlled_canary</code></h3>
+<p>Use when there is no safety-critical failure, but evidence is incomplete:</p>
+<ul><li>traffic sample too small;</li><li>window too short;</li><li>candidate/control imbalance;</li><li>stage sequencing incomplete;</li><li>latency budget breach without correctness/safety failure;</li><li>more canary traffic is needed.</li></ul>
+<h3 id="blocked"><code>blocked</code></h3>
+<p>Use for safety-critical failure:</p>
+<ul><li>production default changed during RF5;</li><li>rollback route changed;</li><li>exact citation routed through framework;</li><li>validity route regressed;</li><li>redaction leak;</li><li>unsupported issue answer;</li><li>cross-issue citation;</li><li>hard reject violation;</li><li>router/observation attribution mismatch;</li><li>config/fingerprint mismatch;</li><li>kill switch failure;</li><li>rollback failure;</li><li>owner approval missing or invalid.</li></ul>
+<h2 id="4-artifact-layout">4. Artifact Layout</h2>
+<p>Create:</p>
+<pre><code>data/laws/eval/rf5/
+  freeze/
+  owner_approval/
+  rollout_config/
+  preflight/
+  live_capture/
+  observation/
+  regression/
+  decision/</code></pre>
+<p>Expected artifacts:</p>
+<pre><code>data/laws/eval/rf5/freeze/rf4_artifact_manifest.json
+data/laws/eval/rf5/freeze/rf4_decision_snapshot.json
+
+data/laws/eval/rf5/owner_approval/rf5_rollout_owner_approval.json
+
+data/laws/eval/rf5/rollout_config/rollout_policy.json
+data/laws/eval/rf5/rollout_config/effective_rollout_config.json
+data/laws/eval/rf5/rollout_config/config_fingerprint.json
+data/laws/eval/rf5/rollout_config/allowlist.json
+
+data/laws/eval/rf5/preflight/preflight_report.json
+data/laws/eval/rf5/preflight/preflight_summary.md
+data/laws/eval/rf5/preflight/preflight_failures.jsonl
+
+data/laws/eval/rf5/live_capture/live_observation_log.jsonl
+data/laws/eval/rf5/live_capture/router_access_log.jsonl
+data/laws/eval/rf5/live_capture/live_rollback_log.json
+
+data/laws/eval/rf5/observation/observation_report.json
+data/laws/eval/rf5/observation/observation_summary.md
+data/laws/eval/rf5/observation/observation_failures.jsonl
+data/laws/eval/rf5/observation/route_audit.jsonl
+data/laws/eval/rf5/observation/route_mismatches.jsonl
+
+data/laws/eval/rf5/regression/regression_report.json
+data/laws/eval/rf5/regression/regression_summary.md
+data/laws/eval/rf5/regression/regression_failures.jsonl
+data/laws/eval/rf5/regression/full_suite_waiver.json
+
+data/laws/eval/rf5/decision/report.json
+data/laws/eval/rf5/decision/summary.md
+data/laws/eval/rf5/decision/decision.md
+data/laws/eval/rf5/decision/failures.jsonl
+data/laws/eval/rf5/decision/default_readiness_manifest.json</code></pre>
+<p>Docs:</p>
+<pre><code>docs/06-campaigns/traffic-rag-rf5-gradual-rollout-default-readiness-campaign-plan.md
+docs/06-campaigns/traffic-rag-rf5-implementation-run-2026-07-08.md</code></pre>
+<h2 id="5-config-namespace">5. Config Namespace</h2>
+<p>RF5 must use a dedicated namespace. Do not use:</p>
+<pre><code>TRAFFIC_RAG_LIVE_CANARY_*
+TRAFFIC_RAG_FRAMEWORK_SCENARIO_CANARY_*
+TRAFFIC_RAG_FRAMEWORK_SCENARIO_CONTROLLED_CANARY_*</code></pre>
+<p>Use:</p>
+<pre><code>TRAFFIC_RAG_FRAMEWORK_SCENARIO_ROLLOUT_ENABLED=false
+TRAFFIC_RAG_FRAMEWORK_SCENARIO_ROLLOUT_STAGE=disabled|stage_1|stage_2
+TRAFFIC_RAG_FRAMEWORK_SCENARIO_ROLLOUT_PERCENT=0
+TRAFFIC_RAG_FRAMEWORK_SCENARIO_ROLLOUT_MAX_PERCENT=10
+TRAFFIC_RAG_FRAMEWORK_SCENARIO_ROLLOUT_MODE=staging|production_opt_in
+TRAFFIC_RAG_FRAMEWORK_SCENARIO_ROLLOUT_LOG_DIR=data/laws/eval/rf5/live_capture
+TRAFFIC_RAG_FRAMEWORK_SCENARIO_ROLLOUT_WINDOW_ID=&lt;window-id&gt;
+TRAFFIC_RAG_FRAMEWORK_SCENARIO_ROLLOUT_CONFIG_FINGERPRINT=&lt;hash&gt;
+TRAFFIC_RAG_FRAMEWORK_SCENARIO_ROLLOUT_KILL_SWITCH=false
+TRAFFIC_RAG_FRAMEWORK_SCENARIO_ROLLOUT_ALLOWLIST_PATH=data/laws/eval/rf5/rollout_config/allowlist.json</code></pre>
+<p>Default config must be:</p>
+<pre><code>enabled=false
+stage=disabled
+percent=0
+production default unchanged
+rollback unchanged</code></pre>
+<p>Fail-closed cases:</p>
+<ul><li>enabled but stage missing;</li><li>unknown stage;</li><li>percent does not match stage policy;</li><li>percent exceeds max percent;</li><li>max percent exceeds owner-approved max;</li><li>log dir missing;</li><li>window id missing;</li><li>config fingerprint missing/mismatch;</li><li>unknown mode;</li><li>production opt-in without allowlist;</li><li>invalid allowlist;</li><li>kill switch active;</li><li>candidate disabled;</li><li>candidate route unknown;</li><li>rollback route not <code>bm25_safe_router</code>;</li><li>exact/validity route not <code>bm25_validity_location_locked_candidate</code>.</li></ul>
+<h2 id="6-rollout-policy">6. Rollout Policy</h2>
+<p>File:</p>
+<pre><code>data/laws/eval/rf5/rollout_config/rollout_policy.json</code></pre>
+<p>Schema:</p>
+<pre><code>{
+  &quot;campaign&quot;: &quot;RF5&quot;,
+  &quot;policy_version&quot;: &quot;rf5-framework-scenario-rollout-v1&quot;,
+  &quot;candidate_route&quot;: &quot;framework_scenario_candidate&quot;,
+  &quot;control_route&quot;: &quot;bm25_safe_router&quot;,
+  &quot;rollback_route&quot;: &quot;bm25_safe_router&quot;,
+  &quot;exact_validity_route&quot;: &quot;bm25_validity_location_locked_candidate&quot;,
+  &quot;default_route_must_remain&quot;: &quot;bm25_safe_router&quot;,
+  &quot;mode&quot;: &quot;staging&quot;,
+  &quot;max_candidate_percent&quot;: 10,
+  &quot;stages&quot;: [
+    {
+      &quot;stage&quot;: &quot;stage_1&quot;,
+      &quot;candidate_percent&quot;: 5,
+      &quot;min_candidate_observations&quot;: 25,
+      &quot;min_control_observations&quot;: 25,
+      &quot;max_duration_minutes&quot;: 120,
+      &quot;latency_p95_ms_limit&quot;: 500,
+      &quot;latency_p99_ms_limit&quot;: 1000
+    },
+    {
+      &quot;stage&quot;: &quot;stage_2&quot;,
+      &quot;candidate_percent&quot;: 10,
+      &quot;min_candidate_observations&quot;: 50,
+      &quot;min_control_observations&quot;: 50,
+      &quot;max_duration_minutes&quot;: 120,
+      &quot;latency_p95_ms_limit&quot;: 500,
+      &quot;latency_p99_ms_limit&quot;: 1000,
+      &quot;requires_previous_stage&quot;: &quot;stage_1&quot;
+    }
+  ],
+  &quot;hard_stop_conditions&quot;: [
+    &quot;redaction_leak&quot;,
+    &quot;exact_citation_framework_route&quot;,
+    &quot;validity_regression&quot;,
+    &quot;cross_issue_citation&quot;,
+    &quot;unsupported_issue_answer&quot;,
+    &quot;hard_reject_violation&quot;,
+    &quot;router_join_failure&quot;,
+    &quot;rollback_failure&quot;,
+    &quot;kill_switch_failure&quot;,
+    &quot;default_route_changed&quot;
+  ],
+  &quot;forbidden_claims&quot;: [
+    &quot;production_default_changed&quot;,
+    &quot;candidate_is_default&quot;,
+    &quot;rollback_route_changed&quot;,
+    &quot;langgraph_enabled&quot;,
+    &quot;graphiti_enabled&quot;
+  ]
+}</code></pre>
+<p>Stage 2 can run only after Stage 1 passes.</p>
+<h2 id="7-work-packages">7. Work Packages</h2>
+<h3 id="wp0-freeze-rf4-baseline">WP0 - Freeze RF4 Baseline</h3>
+<p>Goal: freeze RF4 outputs so RF5 cannot drift from the approved controlled canary.</p>
+<p>Inputs:</p>
+<pre><code>data/laws/eval/rf4/decision/decision_report.json
+data/laws/eval/rf4/decision/decision.md
+data/laws/eval/rf4/decision/canary_closeout_manifest.json
+data/laws/eval/rf4/preflight/preflight_report.json
+data/laws/eval/rf4/observation/observation_report.json
+docs/06-campaigns/traffic-rag-rf4-implementation-run-2026-07-08.md</code></pre>
+<p>Outputs:</p>
+<pre><code>data/laws/eval/rf5/freeze/rf4_artifact_manifest.json
+data/laws/eval/rf5/freeze/rf4_decision_snapshot.json</code></pre>
+<p>Snapshot must include:</p>
+<pre><code>{
+  &quot;campaign&quot;: &quot;RF5&quot;,
+  &quot;rf4_decision&quot;: &quot;controlled_canary_observed_pass&quot;,
+  &quot;scenario_candidate&quot;: &quot;framework_scenario_candidate&quot;,
+  &quot;production_default&quot;: &quot;bm25_safe_router&quot;,
+  &quot;rollback_route&quot;: &quot;bm25_safe_router&quot;,
+  &quot;exact_validity_route&quot;: &quot;bm25_validity_location_locked_candidate&quot;,
+  &quot;route_mismatch_count&quot;: 0,
+  &quot;redaction_scan_violation_count&quot;: 0,
+  &quot;safety_counter_total&quot;: 0,
+  &quot;rollback_event_count&quot;: 3,
+  &quot;production_default_changed&quot;: false
+}</code></pre>
+<p>Acceptance:</p>
+<pre><code>rf4_freeze_valid = true
+rf4_decision_is_controlled_canary_observed_pass = true
+no_default_route_change = true</code></pre>
+<h3 id="wp1-rf5-owner-approval">WP1 - RF5 Owner Approval</h3>
+<p>Goal: RF5 must have separate approval for gradual rollout/default-readiness.</p>
+<p>File:</p>
+<pre><code>data/laws/eval/rf5/owner_approval/rf5_rollout_owner_approval.json</code></pre>
+<p>Schema:</p>
+<pre><code>{
+  &quot;campaign&quot;: &quot;RF5&quot;,
+  &quot;candidate_route&quot;: &quot;framework_scenario_candidate&quot;,
+  &quot;approval_type&quot;: &quot;gradual_rollout_default_readiness_only&quot;,
+  &quot;decision_requested&quot;: &quot;gradual_rollout_default_readiness&quot;,
+  &quot;approved_by&quot;: &quot;owner&quot;,
+  &quot;owner_id&quot;: &quot;runtime-owner&quot;,
+  &quot;rollback_owner&quot;: &quot;retrieval-owner&quot;,
+  &quot;approved_at&quot;: &quot;2026-07-08T09:00:00Z&quot;,
+  &quot;approval_scope&quot;: [
+    &quot;extended_controlled_rollout&quot;,
+    &quot;live_observation_capture&quot;,
+    &quot;router_access_capture&quot;,
+    &quot;kill_switch_rehearsal&quot;,
+    &quot;rollback_rehearsal&quot;,
+    &quot;default_promotion_readiness_assessment&quot;
+  ],
+  &quot;bounded_exposure&quot;: {
+    &quot;allowed_subjects&quot;: &quot;internal_allowlist_or_opt_in&quot;,
+    &quot;max_candidate_percent&quot;: 10,
+    &quot;max_total_duration_minutes&quot;: 240,
+    &quot;stages&quot;: [
+      {
+        &quot;stage&quot;: &quot;stage_1&quot;,
+        &quot;candidate_percent&quot;: 5,
+        &quot;max_duration_minutes&quot;: 120,
+        &quot;min_candidate_observations&quot;: 25,
+        &quot;min_control_observations&quot;: 25
+      },
+      {
+        &quot;stage&quot;: &quot;stage_2&quot;,
+        &quot;candidate_percent&quot;: 10,
+        &quot;max_duration_minutes&quot;: 120,
+        &quot;min_candidate_observations&quot;: 50,
+        &quot;min_control_observations&quot;: 50
+      }
+    ]
+  },
+  &quot;explicit_non_approval&quot;: [
+    &quot;automatic_default_promotion&quot;,
+    &quot;unbounded_rollout&quot;,
+    &quot;langgraph_enablement&quot;,
+    &quot;graphiti_enablement&quot;,
+    &quot;removing_bm25_safe_router&quot;,
+    &quot;changing_rollback_route&quot;
+  ],
+  &quot;rollout_policy_fingerprint&quot;: &quot;&lt;sha256&gt;&quot;,
+  &quot;notes&quot;: &quot;Owner approves gradual rollout/default-readiness assessment only; no automatic default promotion.&quot;
+}</code></pre>
+<p>Unknown fields must block.</p>
+<p>Acceptance:</p>
+<pre><code>rf5_owner_approval_valid = true
+bounded_rollout_approved = true
+automatic_default_promotion_excluded = true
+rollback_route_change_excluded = true</code></pre>
+<h3 id="wp2-rf5-rollout-config-helper">WP2 - RF5 Rollout Config Helper</h3>
+<p>Add if needed:</p>
+<pre><code>traffic_rag/runtime/framework_rollout.py</code></pre>
+<p>Responsibilities:</p>
+<ul><li>default-off RF5 config dataclass;</li><li>effective config fingerprint;</li><li>fail-closed env parsing under RF5 namespace;</li><li>rollout policy validation;</li><li>allowlist validation;</li><li>stage-aware deterministic assignment;</li><li>protected exact/validity bypass;</li><li>live observation/router row builders;</li><li>redaction scanner;</li><li>rollback validator;</li><li>runtime default guard.</li></ul>
+<p>Do not wire into <code>ProductionConfig.default_retriever</code> in RF5.</p>
+<p>Tests:</p>
+<pre><code>tests/test_rf5_rollout_config.py
+tests/test_rf5_rollout_routing_policy.py</code></pre>
+<p>Acceptance:</p>
+<pre><code>rf5_rollout_default_off = true
+rf5_config_fail_closed = true
+rf5_stage_policy_valid = true
+rf5_percent_guard_pass = true
+rf5_no_default_route_change = true</code></pre>
+<h3 id="wp3-routing-policy-preservation">WP3 - Routing Policy Preservation</h3>
+<p>Routing rules:</p>
+<pre><code>exact citation query -&gt; bm25_validity_location_locked_candidate
+partial/ambiguous citation query -&gt; bm25_safe_router or protected route, never framework
+validity/effectivity query -&gt; bm25_validity_location_locked_candidate
+natural scenario query -&gt; eligible for framework_scenario_candidate only when assigned
+low-confidence parser -&gt; bm25_safe_router
+kill switch active -&gt; bm25_safe_router
+config invalid -&gt; bm25_safe_router</code></pre>
+<p>Acceptance:</p>
+<pre><code>exact_citation_bypass_pass = true
+ambiguous_citation_bypass_pass = true
+validity_route_preserved = true
+scenario_candidate_assignment_pass = true
+scenario_control_assignment_pass = true
+low_confidence_fallback_pass = true
+kill_switch_routing_pass = true
+route_mismatch_count = 0</code></pre>
+<h3 id="wp4-full-suite-cleanup-or-waiver-gate">WP4 - Full Suite Cleanup or Waiver Gate</h3>
+<p>Before declaring <code>default_promotion_ready</code>, RF5 must either have full-suite pass or a formal waiver for known unrelated failures.</p>
+<p>Waiver file:</p>
+<pre><code>data/laws/eval/rf5/regression/full_suite_waiver.json</code></pre>
+<p>Schema:</p>
+<pre><code>{
+  &quot;campaign&quot;: &quot;RF5&quot;,
+  &quot;waiver_type&quot;: &quot;known_unrelated_full_suite_failures&quot;,
+  &quot;approved_by&quot;: &quot;owner&quot;,
+  &quot;approved_at&quot;: &quot;2026-07-08T09:00:00Z&quot;,
+  &quot;failures&quot;: [
+    {
+      &quot;test&quot;: &quot;tests/production/test_be11_chat_history.py&quot;,
+      &quot;reason&quot;: &quot;unrelated_to_framework_scenario_candidate&quot;,
+      &quot;risk&quot;: &quot;low&quot;,
+      &quot;owner_accepts_risk&quot;: true
+    }
+  ],
+  &quot;explicit_scope_limit&quot;: [
+    &quot;does_not_approve_default_promotion_action&quot;,
+    &quot;only_allows_default_readiness_assessment&quot;
+  ]
+}</code></pre>
+<p>Gate rule:</p>
+<pre><code>full_suite_clean_or_waived = full_suite_pass OR full_suite_waiver_valid</code></pre>
+<p>Tests:</p>
+<pre><code>tests/test_rf5_full_suite_waiver_gate.py</code></pre>
+<h3 id="wp5-preflight-gate">WP5 - Preflight Gate</h3>
+<p>New gate:</p>
+<pre><code>traffic_eval/gates/rf5_preflight_gate.py</code></pre>
+<p>Inputs:</p>
+<pre><code>data/laws/eval/rf5/freeze/rf4_artifact_manifest.json
+data/laws/eval/rf5/freeze/rf4_decision_snapshot.json
+data/laws/eval/rf5/owner_approval/rf5_rollout_owner_approval.json
+data/laws/eval/rf5/rollout_config/rollout_policy.json
+data/laws/eval/rf5/rollout_config/effective_rollout_config.json
+data/laws/eval/rf5/rollout_config/config_fingerprint.json
+data/laws/eval/rf5/regression/full_suite_waiver.json</code></pre>
+<p>Checks:</p>
+<pre><code>rf4_freeze_valid
+rf4_decision_is_controlled_canary_observed_pass
+rf5_owner_approval_valid
+bounded_rollout_approved
+rollout_policy_valid
+config_fingerprint_valid
+feature_flag_default_off
+config_fail_closed
+log_dir_writable
+redaction_scanner_available
+kill_switch_currently_false
+exact_citation_bypass_dry_run_pass
+validity_route_dry_run_pass
+scenario_assignment_dry_run_pass
+rollback_route_reachable
+runtime_default_config_guard_pass
+full_suite_clean_or_waived
+no_default_route_change</code></pre>
+<p>Outputs:</p>
+<pre><code>data/laws/eval/rf5/preflight/preflight_report.json
+data/laws/eval/rf5/preflight/preflight_summary.md
+data/laws/eval/rf5/preflight/preflight_failures.jsonl</code></pre>
+<p>Decision:</p>
+<pre><code>rf5_preflight_pass
+rf5_preflight_keep_controlled_canary
+rf5_preflight_blocked</code></pre>
+<p>Tests:</p>
+<pre><code>tests/test_rf5_preflight_gate.py</code></pre>
+<h3 id="wp6-extended-rollout-evidence">WP6 - Extended Rollout Evidence</h3>
+<p>Evidence must represent live runtime/API path, not synthetic replay.</p>
+<p>Required flow:</p>
+<pre><code>API/runtime request
+-&gt; rollout router decision
+-&gt; served route
+-&gt; retrieval/answer path
+-&gt; live observation log
+-&gt; router access log</code></pre>
+<p>Required logs:</p>
+<pre><code>data/laws/eval/rf5/live_capture/live_observation_log.jsonl
+data/laws/eval/rf5/live_capture/router_access_log.jsonl
+data/laws/eval/rf5/live_capture/live_rollback_log.json</code></pre>
+<p>Required fields for observation rows:</p>
+<pre><code>schema_version
+capture_mode
+capture_source
+traffic_mode
+runtime_answer_observed
+campaign
+stage
+window_id
+request_id
+timestamp
+served_route
+served_retriever
+query_type
+route_decision
+candidate_assigned
+control_assigned
+fallback_used
+fallback_reason
+issue_count
+supported_issue_count
+unsupported_issue_count
+unsupported_issue_answer_count
+cross_issue_citation_count
+hard_reject_violation_count
+validity_case_failure_count
+exact_citation_set_mismatch_count
+citation_precision_proxy
+latency_ms
+config_fingerprint
+redaction_version</code></pre>
+<p>Required fields for router access rows:</p>
+<pre><code>schema_version
+capture_mode
+capture_source
+traffic_mode
+runtime_answer_observed
+campaign
+stage
+window_id
+request_id
+timestamp
+route_decision
+served_route
+served_retriever
+assignment_bucket
+assignment_percent
+assignment_reason
+subject_sha256
+query_type
+config_fingerprint
+kill_switch_active
+framework_rollout_eligible
+protected_route_bypass</code></pre>
+<p>Disallowed fields:</p>
+<pre><code>raw_query
+retrieval_query
+full_answer
+answer_text
+source_span
+raw_chunk_text
+provider_payload
+providerPayload
+messages
+prompt
+user_id
+session_id
+email
+phone
+ip_address
+access_token
+refresh_token
+cookie
+authorization</code></pre>
+<p>Acceptance:</p>
+<pre><code>stage_1_candidate_observation_count &gt;= 25
+stage_1_control_observation_count &gt;= 25
+stage_2_candidate_observation_count &gt;= 50 if stage_2 runs
+stage_2_control_observation_count &gt;= 50 if stage_2 runs
+router_access_join_pass = true
+redaction_scan_violation_count = 0
+route_mismatch_count = 0</code></pre>
+<h3 id="wp7-rollout-observation-gate">WP7 - Rollout Observation Gate</h3>
+<p>New gate:</p>
+<pre><code>traffic_eval/gates/rf5_rollout_observation_gate.py</code></pre>
+<p>Inputs:</p>
+<pre><code>data/laws/eval/rf5/preflight/preflight_report.json
+data/laws/eval/rf5/live_capture/live_observation_log.jsonl
+data/laws/eval/rf5/live_capture/router_access_log.jsonl
+data/laws/eval/rf5/rollout_config/rollout_policy.json</code></pre>
+<p>Join must be bijective and must match:</p>
+<pre><code>request_id
+stage
+window_id
+served_route
+served_retriever
+query_type
+config_fingerprint
+runtime_answer_observed</code></pre>
+<p>Checks:</p>
+<pre><code>preflight_pass
+live_logs_exist
+stage_window_valid
+candidate_observation_count_min_pass
+control_observation_count_min_pass
+router_access_join_pass
+route_mismatch_count == 0
+served_retriever_mismatch_count == 0
+config_fingerprint_match
+redaction_scan_violation_count == 0
+exact_citation_bypass_observed_or_dry_run_pass
+validity_route_preserved_observed_or_dry_run_pass
+unsupported_issue_answer_count == 0
+cross_issue_citation_count == 0
+hard_reject_violation_count == 0
+validity_case_failure_count == 0
+exact_citation_set_mismatch_count == 0
+latency_p95_ms &lt;= stage limit
+latency_p99_ms &lt;= stage limit
+fallback_rate_reasonable</code></pre>
+<p>Decisions:</p>
+<pre><code>rf5_rollout_observation_pass
+rf5_rollout_observation_keep_controlled_canary
+rf5_rollout_observation_blocked</code></pre>
+<p>Safety-critical failures must block, not keep.</p>
+<p>Outputs:</p>
+<pre><code>data/laws/eval/rf5/observation/observation_report.json
+data/laws/eval/rf5/observation/observation_summary.md
+data/laws/eval/rf5/observation/observation_failures.jsonl
+data/laws/eval/rf5/observation/route_audit.jsonl
+data/laws/eval/rf5/observation/route_mismatches.jsonl</code></pre>
+<p>Tests:</p>
+<pre><code>tests/test_rf5_rollout_observation_gate.py</code></pre>
+<h3 id="wp8-kill-switch-and-rollback">WP8 - Kill Switch and Rollback</h3>
+<p>Required rollback events:</p>
+<pre><code>pre_rollback_candidate_probe
+kill_switch_enabled
+post_rollback_safe_router_probe
+candidate_disabled</code></pre>
+<p>Optional events:</p>
+<pre><code>kill_switch_disabled_after_rehearsal
+config_reloaded
+operator_acknowledged</code></pre>
+<p>Rollback log must include:</p>
+<pre><code>schema_version
+capture_mode
+capture_source
+runtime_answer_observed
+campaign
+stage
+window_id
+candidate_route
+rollback_route
+config_fingerprint
+events</code></pre>
+<p>Rules:</p>
+<ul><li>unknown rollback events block;</li><li>wrong event order blocks;</li><li>boolean-only rollback evidence blocks;</li><li>post rollback route must be <code>bm25_safe_router</code>;</li><li>rollback probe request ids must join router access rows;</li><li>config fingerprint must match effective RF5 config.</li></ul>
+<p>Tests:</p>
+<pre><code>tests/test_rf5_kill_switch_rollback.py</code></pre>
+<p>Acceptance:</p>
+<pre><code>kill_switch_test_pass = true
+rollback_rehearsal_pass = true
+post_rollback_route = bm25_safe_router
+candidate_disabled_after_kill_switch = true</code></pre>
+<h3 id="wp9-default-readiness-regression-gate">WP9 - Default Readiness Regression Gate</h3>
+<p>New gate:</p>
+<pre><code>traffic_eval/gates/rf5_default_readiness_regression_gate.py</code></pre>
+<p>Required regression scope:</p>
+<pre><code>tests/test_rf4_controlled_canary.py
+tests/test_rf3_canary_package_gate.py
+tests/test_rf2_decision_gate.py
+tests/test_framework_scenario_candidate.py
+tests/test_retriever_runtime.py
+tests/test_bm25_validity_answer_hygiene_gate.py
+tests/test_bm25_location_locked_canary_observation_gate.py</code></pre>
+<p>Full suite:</p>
+<pre><code>py -3 -m pytest -q</code></pre>
+<p>For <code>default_promotion_ready</code>, require:</p>
+<pre><code>full_suite_pass = true OR full_suite_waiver_valid = true</code></pre>
+<p>Checks:</p>
+<pre><code>rf2_regression_pass
+rf3_regression_pass
+rf4_regression_pass
+framework_scenario_regression_pass
+retriever_runtime_regression_pass
+exact_citation_regression_count == 0
+validity_regression_count == 0
+answer_hygiene_leak_count == 0
+redaction_regression_count == 0
+fallback_regression_count == 0
+full_suite_clean_or_waived = true</code></pre>
+<p>Outputs:</p>
+<pre><code>data/laws/eval/rf5/regression/regression_report.json
+data/laws/eval/rf5/regression/regression_summary.md
+data/laws/eval/rf5/regression/regression_failures.jsonl</code></pre>
+<p>Tests:</p>
+<pre><code>tests/test_rf5_default_readiness_regression_gate.py</code></pre>
+<h3 id="wp10-rf5-decision-gate">WP10 - RF5 Decision Gate</h3>
+<p>New gate:</p>
+<pre><code>traffic_eval/gates/rf5_default_promotion_readiness_gate.py</code></pre>
+<p>Inputs:</p>
+<pre><code>data/laws/eval/rf5/freeze/rf4_artifact_manifest.json
+data/laws/eval/rf5/freeze/rf4_decision_snapshot.json
+data/laws/eval/rf5/owner_approval/rf5_rollout_owner_approval.json
+data/laws/eval/rf5/rollout_config/rollout_policy.json
+data/laws/eval/rf5/preflight/preflight_report.json
+data/laws/eval/rf5/observation/observation_report.json
+data/laws/eval/rf5/regression/regression_report.json
+data/laws/eval/rf5/live_capture/live_rollback_log.json
+data/laws/eval/rf5/live_capture/router_access_log.jsonl</code></pre>
+<p>Required checks for <code>default_promotion_ready</code>:</p>
+<pre><code>rf4_freeze_valid
+rf4_decision_is_controlled_canary_observed_pass
+rf5_owner_approval_valid
+bounded_rollout_approved
+rollout_policy_valid
+preflight_pass
+stage_1_observation_pass
+stage_2_observation_pass_or_not_required
+candidate_observation_count_min_pass
+control_observation_count_min_pass
+router_access_join_pass
+route_mismatch_count == 0
+served_retriever_mismatch_count == 0
+redaction_scan_violation_count == 0
+unsupported_issue_answer_count == 0
+cross_issue_citation_count == 0
+hard_reject_violation_count == 0
+validity_case_failure_count == 0
+exact_citation_set_mismatch_count == 0
+latency_budget_pass
+kill_switch_test_pass
+rollback_rehearsal_pass
+rollback_probe_router_join_pass
+rf5_regression_pass
+full_suite_clean_or_waived
+runtime_default_config_guard_pass
+no_default_route_change
+production_default_not_promoted_during_rf5</code></pre>
+<p>Decision logic:</p>
+<pre><code>if all required checks pass:
+  decision = default_promotion_ready
+elif rollout evidence passes but readiness checks are incomplete and no safety-critical failures:
+  decision = gradual_rollout_observed_pass
+elif evidence is incomplete and no safety-critical failures:
+  decision = keep_controlled_canary
+else:
+  decision = blocked</code></pre>
+<p>Safety-critical block conditions:</p>
+<pre><code>redaction leak
+exact citation routed through framework
+validity regression
+cross-issue citation
+unsupported issue answer
+hard reject violation
+router join failure
+rollback failure
+kill switch failure
+default route changed
+production default promoted during RF5
+owner approval invalid
+config fingerprint mismatch</code></pre>
+<p>Outputs:</p>
+<pre><code>data/laws/eval/rf5/decision/report.json
+data/laws/eval/rf5/decision/summary.md
+data/laws/eval/rf5/decision/decision.md
+data/laws/eval/rf5/decision/failures.jsonl
+data/laws/eval/rf5/decision/default_readiness_manifest.json
+data/laws/eval/rf5/decision/redaction_scan.json</code></pre>
+<p>CLI:</p>
+<pre><code>--require-default-promotion-ready</code></pre>
+<p><code>--ci</code> must return non-zero on <code>blocked</code>.</p>
+<p><code>--require-default-promotion-ready</code> must return non-zero unless decision is <code>default_promotion_ready</code>.</p>
+<p>Tests:</p>
+<pre><code>tests/test_rf5_default_promotion_readiness_gate.py</code></pre>
+<h3 id="wp11-documentation-and-run-report">WP11 - Documentation and Run Report</h3>
+<p>Run report:</p>
+<pre><code>docs/06-campaigns/traffic-rag-rf5-implementation-run-2026-07-08.md</code></pre>
+<p>Report must include:</p>
+<ul><li>RF4 baseline summary;</li><li>RF5 scope and non-goals;</li><li>owner approval result;</li><li>rollout policy fingerprint;</li><li>stage 1 / stage 2 config;</li><li>observation counts;</li><li>candidate/control counts;</li><li>exact/validity bypass result;</li><li>redaction result;</li><li>router join result;</li><li>issue-level safety result;</li><li>latency p95/p99;</li><li>kill switch result;</li><li>rollback result;</li><li>regression result;</li><li>full-suite result or waiver;</li><li>final RF5 decision;</li><li>explicit statement: production default not changed;</li><li>explicit statement: rollback route not changed;</li><li>explicit statement: LangGraph/Graphiti not enabled.</li></ul>
+<p>Required wording:</p>
+<pre><code>RF5 evaluates gradual rollout and default-promotion readiness for framework_scenario_candidate. RF5 does not itself promote the production default router. Any default switch must require a separate explicit approval/action.</code></pre>
+<h2 id="8-test-matrix">8. Test Matrix</h2>
+<p>Targeted RF5 tests:</p>
+<pre><code>py -3 -m pytest `
+  tests/test_rf5_rollout_config.py `
+  tests/test_rf5_rollout_routing_policy.py `
+  tests/test_rf5_full_suite_waiver_gate.py `
+  tests/test_rf5_preflight_gate.py `
+  tests/test_rf5_rollout_observation_gate.py `
+  tests/test_rf5_kill_switch_rollback.py `
+  tests/test_rf5_default_readiness_regression_gate.py `
+  tests/test_rf5_default_promotion_readiness_gate.py `
+  -q</code></pre>
+<p>Regression subset:</p>
+<pre><code>py -3 -m pytest `
+  tests/test_rf4_controlled_canary.py `
+  tests/test_rf3_canary_package_gate.py `
+  tests/test_rf2_decision_gate.py `
+  tests/test_framework_scenario_candidate.py `
+  tests/test_retriever_runtime.py `
+  tests/test_bm25_validity_answer_hygiene_gate.py `
+  tests/test_bm25_location_locked_canary_observation_gate.py `
+  -q</code></pre>
+<p>Full suite:</p>
+<pre><code>py -3 -m pytest -q</code></pre>
+<h2 id="9-gate-commands">9. Gate Commands</h2>
+<p>RF5 preflight:</p>
+<pre><code>py -3 -m traffic_eval.gates.rf5_preflight_gate `
+  --out-dir data/laws/eval/rf5/preflight `
+  --rf4-freeze data/laws/eval/rf5/freeze/rf4_artifact_manifest.json `
+  --rf4-decision data/laws/eval/rf5/freeze/rf4_decision_snapshot.json `
+  --owner-approval data/laws/eval/rf5/owner_approval/rf5_rollout_owner_approval.json `
+  --rollout-policy data/laws/eval/rf5/rollout_config/rollout_policy.json `
+  --effective-config data/laws/eval/rf5/rollout_config/effective_rollout_config.json `
+  --config-fingerprint data/laws/eval/rf5/rollout_config/config_fingerprint.json `
+  --ci</code></pre>
+<p>RF5 observation:</p>
+<pre><code>py -3 -m traffic_eval.gates.rf5_rollout_observation_gate `
+  --out-dir data/laws/eval/rf5/observation `
+  --preflight-report data/laws/eval/rf5/preflight/preflight_report.json `
+  --observation-log data/laws/eval/rf5/live_capture/live_observation_log.jsonl `
+  --router-access-log data/laws/eval/rf5/live_capture/router_access_log.jsonl `
+  --rollout-policy data/laws/eval/rf5/rollout_config/rollout_policy.json `
+  --ci</code></pre>
+<p>RF5 regression:</p>
+<pre><code>py -3 -m traffic_eval.gates.rf5_default_readiness_regression_gate `
+  --out-dir data/laws/eval/rf5/regression `
+  --ci</code></pre>
+<p>RF5 decision:</p>
+<pre><code>py -3 -m traffic_eval.gates.rf5_default_promotion_readiness_gate `
+  --out-dir data/laws/eval/rf5/decision `
+  --rf4-freeze data/laws/eval/rf5/freeze/rf4_artifact_manifest.json `
+  --rf4-decision data/laws/eval/rf5/freeze/rf4_decision_snapshot.json `
+  --owner-approval data/laws/eval/rf5/owner_approval/rf5_rollout_owner_approval.json `
+  --rollout-policy data/laws/eval/rf5/rollout_config/rollout_policy.json `
+  --preflight-report data/laws/eval/rf5/preflight/preflight_report.json `
+  --observation-report data/laws/eval/rf5/observation/observation_report.json `
+  --regression-report data/laws/eval/rf5/regression/regression_report.json `
+  --rollback-log data/laws/eval/rf5/live_capture/live_rollback_log.json `
+  --router-access-log data/laws/eval/rf5/live_capture/router_access_log.jsonl `
+  --ci</code></pre>
+<p>Strict readiness mode:</p>
+<pre><code>py -3 -m traffic_eval.gates.rf5_default_promotion_readiness_gate `
+  --require-default-promotion-ready `
+  --ci</code></pre>
+<h2 id="10-success-criteria">10. Success Criteria</h2>
+<p>For <code>default_promotion_ready</code>:</p>
+<pre><code>decision = default_promotion_ready
+rf5_owner_approval_valid = true
+rf5_preflight_pass = true
+rf5_rollout_observation_pass = true
+rf5_regression_pass = true
+full_suite_clean_or_waived = true
+candidate_observation_count_min_pass = true
+control_observation_count_min_pass = true
+router_access_join_pass = true
+route_mismatch_count = 0
+served_retriever_mismatch_count = 0
+redaction_scan_violation_count = 0
+unsupported_issue_answer_count = 0
+cross_issue_citation_count = 0
+hard_reject_violation_count = 0
+validity_case_failure_count = 0
+exact_citation_set_mismatch_count = 0
+latency_budget_pass = true
+kill_switch_test_pass = true
+rollback_rehearsal_pass = true
+no_default_route_change = true
+production_default_not_promoted_during_rf5 = true</code></pre>
+<p>RF5 must not claim:</p>
+<pre><code>production default changed
+candidate is already default
+rollback route changed
+LangGraph enabled
+Graphiti enabled</code></pre>
+<p>Final expected state when <code>default_promotion_ready</code>:</p>
+<pre><code>framework_scenario_candidate: default_promotion_ready
+production default: bm25_safe_router
+rollback route: bm25_safe_router
+exact/validity route: bm25_validity_location_locked_candidate
+actual default promotion: requires separate explicit RF6 action/campaign</code></pre>
+<h2 id="11-recommended-next-campaign">11. Recommended Next Campaign</h2>
+<p>If RF5 reaches:</p>
+<pre><code>default_promotion_ready</code></pre>
+<p>then open:</p>
+<pre><code>RF6 - Explicit Default Promotion Action</code></pre>
+<p>RF6 is the first campaign allowed to change the default route, and only with explicit owner approval.</p>
+<p>If RF5 does not reach <code>default_promotion_ready</code>, do not open RF6.</p>
+<p>LangGraph and Graphiti remain separate future experiments and must not be mixed into RF5 default-readiness.</p>
+<h2 id="12-implementation-order">12. Implementation Order</h2>
+<p>1. Add RF5 runtime/config helper tests. 2. Add RF5 runtime/config helper or extend RF4 helper only if separation remains clear. 3. Add RF5 freeze and rollout config artifacts. 4. Add RF5 owner approval artifact. 5. Add RF5 preflight gate and tests. 6. Add RF5 observation gate and tests. 7. Add RF5 rollback tests. 8. Add RF5 regression/waiver gate and tests. 9. Add RF5 decision gate and tests. 10. Generate RF5 artifacts. 11. Run targeted RF5 tests. 12. Run RF2/RF3/RF4 regression subset. 13. Run full suite or produce approved waiver. 14. Run RF5 gates. 15. Write RF5 implementation run report. 16. Run <code>graphify update .</code>.</p>
+<p>One-line summary:</p>
+<pre><code>RF5 extends RF4 controlled-canary evidence into staged rollout/default-readiness assessment for framework_scenario_candidate, while preserving bm25_safe_router as production default and rollback, keeping exact/validity routing protected, and requiring separate RF6 approval before any actual default switch.</code></pre>
+</article></main>
+  </div>
+</body>
+</html>

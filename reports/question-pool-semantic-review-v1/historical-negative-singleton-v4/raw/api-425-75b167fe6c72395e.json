@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "model": "ag/claude-sonnet-4-6",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2673,
+    "completion_tokens": 300,
+    "total_tokens": 2973
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "authoring-v3-08::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage only states 'Phương thức đấu giá là phương thức trả giá lên' (the auction method is the ascending bid method), which has no relevance to the allocation of traffic fine revenues, the roles of provincial People's Committees or People's Councils, or state budget management regulations. None of the three required facts are supported.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage contains no mention of Ủy ban nhân dân cấp tỉnh or any budget/fine allocation scheme."
+          },
+          {
+            "fact_index": 1,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage contains no mention of Hội đồng nhân dân or any decision-making authority over budget allocation."
+          },
+          {
+            "fact_index": 2,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage contains no mention of Luật Ngân sách nhà nước or any related regulations on management, use, or settlement of funds."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 7.64,
+  "timeout_seconds": 90
+}

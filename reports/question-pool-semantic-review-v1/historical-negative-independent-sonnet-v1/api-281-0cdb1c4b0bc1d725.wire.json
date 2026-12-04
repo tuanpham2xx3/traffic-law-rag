@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-msg_vrtx_011CgXwkbDVe9Kg8erGbQ98m",
+  "object": "chat.completion",
+  "created": 1793341547,
+  "model": "claude-sonnet-4-6",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"verdicts\":[{\"id\":\"amendment-question-005::historical-rejudge::1\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"reason\":\"The passage concerns cargo height limits for open-bed trucks under a construction ministry circular, with no mention of transit permits, their duration, or trip limits under Nghị định 158/2024/NĐ-CP.\"},{\"id\":\"amendment-question-009::historical-rejudge::1\",\"support\":\"partial\",\"supported_fact_indices\":[0,1,2],\"uncertain\":false,\"needs_external_context\":false,\"reason\":\"The candidate passage from TT-12-2025-BXD-PART1 (mislabeled as ND-218-2026-PART1 in the input but content matches) explicitly states cargo exceeding the box height must be chằng buộc, kê, chèn chắc chắn, that maximum stacking height is 4.2 metres, and that height is measured from the highest point of the road surface upward, supporting all three required facts.\"}]}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3711,
+    "completion_tokens": 261,
+    "total_tokens": 3972
+  }
+}

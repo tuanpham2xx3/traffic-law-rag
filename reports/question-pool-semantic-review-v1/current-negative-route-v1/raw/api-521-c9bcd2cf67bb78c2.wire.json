@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-TYXkas6JLpyM0-kP2aOHkQY",
+  "object": "chat.completion",
+  "created": 1793361239,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"authoring-wave-05::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ quy định về công tác điều tra, giải quyết tai nạn giao thông và xử lý vi phạm hành chính, không đề cập đến thời hạn phê duyệt kết quả trúng đấu giá của Bộ Công an.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích hoàn toàn không chứa thông tin về thời hạn 07 ngày làm việc hay việc ban hành quyết định phê duyệt kết quả đấu giá của Bộ Công an.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"authoring-wave-06::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ quy định về mức chi bồi dưỡng làm thêm giờ cho lực lượng bảo đảm trật tự, an toàn giao thông, không liên quan đến hình thức, thời hạn gửi thông báo trúng đấu giá hay giá trị thay thế của thông báo đó.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến việc Bộ Công an gửi thông báo điện tử qua email, tin nhắn hay thời hạn 07 ngày làm việc.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không có thông tin về việc thông báo điện tử thay thế hợp đồng mua bán tài sản đấu giá hoặc hợp đồng bán tài sản nhà nước.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4122,
+    "completion_tokens": 514,
+    "total_tokens": 4636,
+    "completion_tokens_details": {
+      "reasoning_tokens": 706
+    }
+  }
+}

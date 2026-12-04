@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-i4XkarlLvrTaug_Li-bhBg",
+  "object": "chat.completion",
+  "created": 1793361303,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"authoring-wave-12::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn văn chỉ quy định về mức chi bồi dưỡng làm thêm giờ cho cán bộ tham gia bảo đảm trật tự, an toàn giao thông, không liên quan đến thủ tục xử lý hồ sơ hoàn tiền hay thông báo của Bộ Công an.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn không có thông tin về việc Bộ Công an gửi thông báo khi hồ sơ không hợp lệ.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn không đề cập đến người nhận thông báo hoàn tiền.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"authoring-wave-manual-03::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn văn chỉ nêu về việc thăm hỏi, hỗ trợ nạn nhân tai nạn giao thông, hoàn toàn không chứa thông tin về nơi đăng tải hay thời hạn công khai kế hoạch đấu giá biển số.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn không đề cập đến nơi công khai kế hoạch đấu giá biển số xe.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn không đề cập đến thời hạn công khai kế hoạch đấu giá.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4472,
+    "completion_tokens": 512,
+    "total_tokens": 4984,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1068
+    }
+  }
+}

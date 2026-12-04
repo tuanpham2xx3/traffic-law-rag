@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-HYXkav2eM_uv2roP3rjWyQc",
+  "object": "chat.completion",
+  "created": 1793361193,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"authoring-wave-01::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn văn chỉ đề cập đến công tác điều tra, xử lý vi phạm trật tự an toàn giao thông và ùn tắc, hoàn toàn không có thông tin về thời hạn niêm yết, công khai quy chế đấu giá và danh sách biển số.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn không chứa thông tin quy định thời hạn công khai, niêm yết quy chế đấu giá và danh sách biển số trước ngày tổ chức phiên đấu giá.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"authoring-wave-02::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn văn quy định về mức chi bồi dưỡng làm thêm giờ cho cán bộ tham gia bảo đảm trật tự an toàn giao thông, không liên quan đến việc xử lý trường hợp chỉ có một người đăng ký tham gia đấu giá biển số.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn văn hoàn toàn không đề cập đến việc xác định người trúng đấu giá khi chỉ có một người đăng ký tham gia đấu giá biển số xe.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4245,
+    "completion_tokens": 446,
+    "total_tokens": 4691,
+    "completion_tokens_details": {
+      "reasoning_tokens": 869
+    }
+  }
+}

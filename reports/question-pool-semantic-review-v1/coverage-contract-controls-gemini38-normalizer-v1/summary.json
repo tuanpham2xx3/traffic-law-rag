@@ -1,0 +1,34 @@
+{
+  "revision": "coverage-contract-controls-gemini38-normalizer-v1",
+  "raw_source_revision": "coverage-contract-controls-gemini38-v1",
+  "raw_immutable": true,
+  "controls": 3,
+  "unit_counts": {
+    "LAW-DUONGBO-2024::dieu_39::coverage_batch_1": 18,
+    "LAW-DUONGBO-2024::dieu_40::coverage_batch_1": 3,
+    "TT-17-2026-BXD::dieu_8::coverage_batch_1": 8
+  },
+  "total_units": 29,
+  "exact_quote_bindings": 29,
+  "body_disposition_total": 20,
+  "all_schema_checks_pass": true,
+  "root_authorized_transformations": 3,
+  "source_or_raw_mutated": false,
+  "semantic_final_gate": "pending root review of normalized 29-unit manifest",
+  "train_admitted": false,
+  "bulk_execution_permitted": false,
+  "provider_calls_for_this_normalization": 1,
+  "adapter_provider_usage": {
+    "model": "ag/gemini-3.8-flash-high",
+    "prompt_tokens": 4564,
+    "completion_tokens": 1001,
+    "total_tokens": 5565,
+    "seconds": 28.89
+  },
+  "latest_shared_budget": {
+    "requests": 289,
+    "reserved_tokens": 6288282,
+    "max_requests": 500,
+    "max_reserved_tokens": 15000000
+  }
+}

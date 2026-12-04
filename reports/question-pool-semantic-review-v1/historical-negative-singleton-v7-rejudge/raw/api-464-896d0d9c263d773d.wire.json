@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-msg_vrtx_011CgYKiA9cevud7c7UQBkjZ",
+  "object": "chat.completion",
+  "created": 1793358822,
+  "model": "claude-sonnet-4-6",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\"verdicts\":[{\"id\":\"s500_0077::historical-rejudge::0\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"The candidate passage only addresses the case where re-inspection occurs on the same day (tối đa 50% giá cụ thể). It does not contain any text about re-inspection on a different day or at a different inspection facility being charged at 100% of the price. The required fact (100% for different day or different facility) is not supported by the candidate passage.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage only covers same-day re-inspection at up to 50% of the price. There is no mention of re-inspection on a different day or at a different registration facility being charged at 100%, so the required fact is not supported.\"}]}]}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2913,
+    "completion_tokens": 226,
+    "total_tokens": 3139
+  }
+}

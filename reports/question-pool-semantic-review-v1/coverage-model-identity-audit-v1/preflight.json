@@ -1,0 +1,28 @@
+{
+  "created_at_local": "2026-10-30T13:51:26.082526+07:00",
+  "model_request_alias": "ag/gemini-3.8-flash-high",
+  "expected_actual_wire_aliases": [
+    "gemini-3.8-flash-n"
+  ],
+  "packet_source": "coverage-full92-v6/packets.json",
+  "packet_count": 102,
+  "pilot_packets": 3,
+  "post_pilot_packets_if_PASS": 99,
+  "control_reuse_count": 0,
+  "fresh_controls_required": 3,
+  "prior_requests": 290,
+  "prior_reserved_tokens": 6340082,
+  "planned_new_requests": 102,
+  "planned_new_reservation": 1767112,
+  "total_requests_after_plan": 392,
+  "total_reserved_after_plan": 8107194,
+  "limits": {
+    "requests": 500,
+    "reserved_tokens": 15000000
+  },
+  "within_limits": true,
+  "calls_order": "run first 3 fresh model-adapter controls using exact current project_prompt; only after all identity/schema/exact-quote/root gates PASS, continue remaining 99; 102 total new requests",
+  "api_calls_performed_by_this_audit": 0,
+  "stop_before_provider_call": true,
+  "requires_root_budget_review": true
+}

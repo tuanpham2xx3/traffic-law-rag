@@ -1,0 +1,373 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "gqv2_ret_nd168_refuse_alcohol_test",
+      "prompt_sha256": "ce961fcbcc0eee7abfb50d28f9a645eb9be9257b1f3cd6419174130361d339aa",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "aspect_id": "a1",
+            "requirements": [
+              {
+                "id": "r1",
+                "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+                "quote": "Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây:"
+              },
+              {
+                "id": "r2",
+                "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_b::0136",
+                "quote": "Không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ;"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2947.432,
+      "usage": {
+        "input_tokens": 686,
+        "output_tokens": 174,
+        "thought_tokens": 0,
+        "total_tokens": 1549,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_nd168_speed_20_to_35",
+      "prompt_sha256": "b31c5358a3140b48830e599f458378e1e2bebf770dfeb33862cc57319b92ed6d",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "aspect_id": "a1",
+            "requirements": [
+              {
+                "id": "r1",
+                "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+                "quote": "Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe"
+              },
+              {
+                "id": "r2",
+                "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_a::0121",
+                "quote": "Điều khiển xe chạy quá tốc độ quy định trên 20 km/h đến 35 km/h"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3111.621,
+      "usage": {
+        "input_tokens": 707,
+        "output_tokens": 162,
+        "thought_tokens": 0,
+        "total_tokens": 1258,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_license_points_restore_motorbike",
+      "prompt_sha256": "1e703a3eb59fc14cd5c582e5da3afb791e3311a76250590b8a7d7195ced2886a",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "aspect_id": "a1",
+            "requirements": [
+              {
+                "id": "r1",
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "quote": "Người dự kiểm tra có giấy phép lái xe hạng A1 làm bài kiểm tra trong thời gian 19 phút."
+              },
+              {
+                "id": "r2",
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "quote": "Kết cấu bài kiểm tra gồm 25 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              },
+              {
+                "id": "r3",
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "quote": "Kết quả từ 21/25 điểm trở lên là đạt yêu cầu."
+              },
+              {
+                "id": "r4",
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_a::0022",
+                "quote": "Trường hợp kết quả từ 21/25 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu"
+              }
+            ]
+          },
+          {
+            "aspect_id": "a2",
+            "requirements": [
+              {
+                "id": "r5",
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "quote": "Người dự kiểm tra có giấy phép lái xe hạng D1, D2, D, BE, C1E, CE,\nD1E, D2E, DE làm bài kiểm tra trong thời gian 26 phút."
+              },
+              {
+                "id": "r6",
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "quote": "Kết cấu bài kiểm tra gồm 45 câu hỏi trắc nghiệm, mỗi câu hỏi được tính 01 điểm, trong đó có 01 câu hỏi được tính là điểm liệt."
+              },
+              {
+                "id": "r7",
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "quote": "Kết quả đạt từ 41/45 điểm trở lên là đạt yêu cầu."
+              },
+              {
+                "id": "r8",
+                "chunk_id": "TT-65-2024-BCA::dieu_6::khoan_3::diem_e::0027",
+                "quote": "Trường hợp kết quả từ 41/45 điểm trở lên nhưng trả lời sai vào câu hỏi được tính là điểm liệt thì không đạt yêu cầu."
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3778.71,
+      "usage": {
+        "input_tokens": 1168,
+        "output_tokens": 639,
+        "thought_tokens": 0,
+        "total_tokens": 2937,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_road_damage_and_maintenance_actions",
+      "prompt_sha256": "add65e82a6d81d6921576c7511498dfd380614206048ba0f908dcfab8fc93748",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "aspect_id": "a1",
+            "requirements": [
+              {
+                "id": "r1",
+                "chunk_id": "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207",
+                "quote": "trường hợp phát hiện công trình bị hư hỏng, nguy cơ gây ra sự cố công trình, nguy cơ mất an toàn giao thông đường bộ thì phải xử lý, sửa chữa, khắc phục kịp thời"
+              },
+              {
+                "id": "r2",
+                "chunk_id": "LAW-DUONGBO-2024::dieu_21::khoan_3::diem_c::0207",
+                "quote": "báo cáo và yêu cầu Ủy ban nhân dân cấp xã nơi có hành lang an toàn đường bộ bị lấn, chiếm, sử dụng trái phép để xử lý"
+              }
+            ]
+          },
+          {
+            "aspect_id": "a2",
+            "requirements": [
+              {
+                "id": "r3",
+                "chunk_id": "LAW-DUONGBO-2024::dieu_21::khoan_4::0208",
+                "quote": "phải kịp thời thông báo cho Ủy ban nhân dân cấp xã, cơ quan quản lý đường bộ hoặc cơ quan công an nơi gần nhất để xử lý"
+              },
+              {
+                "id": "r4",
+                "chunk_id": "LAW-DUONGBO-2024::dieu_21::khoan_4::0208",
+                "quote": "trường hợp cần thiết có biện pháp báo hiệu ngay cho người tham gia giao thông đường bộ biết"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 5828.489,
+      "usage": {
+        "input_tokens": 1191,
+        "output_tokens": 327,
+        "thought_tokens": 0,
+        "total_tokens": 2470,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_002_mortgaged_vehicle_registration_copy",
+      "prompt_sha256": "4fc3bcbe710af222152e8b823af4d5e80e60e3aa9365ae095b96545de60fe69f",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "aspect_id": "a1",
+            "requirements": [
+              {
+                "id": "r1",
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "quote": "bản sao Chứng nhận đăng ký xe có chứng thực kèm bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực"
+              }
+            ]
+          },
+          {
+            "aspect_id": "a2",
+            "requirements": [
+              {
+                "id": "r2",
+                "chunk_id": "LAW-TTATGTDB-2024-P2::dieu_56::khoan_1::diem_a::0313",
+                "quote": "bản gốc giấy tờ xác nhận của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài còn hiệu lực"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4129.722,
+      "usage": {
+        "input_tokens": 998,
+        "output_tokens": 182,
+        "thought_tokens": 0,
+        "total_tokens": 1952,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_019_first_inspection_exemption",
+      "prompt_sha256": "e5c0b19f46eecd84dccfb6484476472dc5278f5b79a073ea1766365c7003fd26",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "aspect_id": "a1",
+            "requirements": [
+              {
+                "id": "r1",
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "quote": "xe chưa qua sử dụng có năm sản xuất đến năm nộp hồ sơ đề nghị cấp giấy chứng nhận kiểm định dưới 02 năm (năm sản xuất cộng 01 năm)"
+              }
+            ]
+          },
+          {
+            "aspect_id": "a2",
+            "requirements": [
+              {
+                "id": "r2",
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "quote": "xe đã cải tạo"
+              },
+              {
+                "id": "r3",
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_3::0028",
+                "quote": "xe không có trong cơ sở dữ liệu xe sản xuất, lắp ráp và nhập khẩu của Cục Đăng kiểm Việt Nam"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2901.444,
+      "usage": {
+        "input_tokens": 867,
+        "output_tokens": 314,
+        "thought_tokens": 0,
+        "total_tokens": 1592,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_032_offsite_inspection_conditions",
+      "prompt_sha256": "c45343abaf1fcc547d44be32e8c7b8dab7c0dfbd890002acc13ae2c180be906f",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "aspect_id": "a1",
+            "requirements": [
+              {
+                "id": "r1",
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_a::0024",
+                "quote": "xe cơ giới quá khổ, quá tải vượt quá khả năng đáp ứng về mặt bằng, thiết bị của dây chuyền kiểm định tại cơ sở đăng kiểm"
+              }
+            ]
+          },
+          {
+            "aspect_id": "a2",
+            "requirements": [
+              {
+                "id": "r2",
+                "chunk_id": "TT-47-2024-BGTVT::dieu_4::khoan_2::diem_b::0025",
+                "quote": "Khi kiểm định, cơ sở đăng kiểm phải có đủ dụng cụ, thiết bị kiểm tra theo quy định của Quy chuẩn kỹ thuật quốc gia về cơ sở vật chất kỹ thuật"
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4507.173,
+      "usage": {
+        "input_tokens": 1123,
+        "output_tokens": 189,
+        "thought_tokens": 0,
+        "total_tokens": 2302,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_033_overtaking_signal_decision",
+      "prompt_sha256": "e2e9112aa807c9afac2f26f6d2337e27a78a22cee378df5d37d424603dd90f5e",
+      "ok": true,
+      "response": {
+        "aspects": [
+          {
+            "aspect_id": "a1",
+            "requirements": [
+              {
+                "id": "r1",
+                "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_14::khoan_4::0153",
+                "quote": "nếu đủ điều kiện an toàn thì phải giảm tốc độ, có tín hiệu rẽ phải để báo hiệu cho người điều khiển phương\n\ntiện tham gia giao thông đường bộ phía sau biết được vượt"
+              },
+              {
+                "id": "r2",
+                "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_14::khoan_4::0153",
+                "quote": "Trường hợp có chướng ngại vật hoặc không đủ điều kiện an toàn thì người\nđiều khiển phương tiện tham gia giao thông đường bộ phía trước có tín hiệu rẽ trái"
+              },
+              {
+                "id": "r3",
+                "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_14::khoan_4::0153",
+                "quote": "để báo hiệu cho người điều khiển phương tiện tham gia giao thông đường bộ phía sau biết là chưa được vượt."
+              }
+            ]
+          },
+          {
+            "aspect_id": "a2",
+            "requirements": [
+              {
+                "id": "r4",
+                "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_14::khoan_3::0152",
+                "quote": "Xe xin vượt chỉ được vượt khi không có chướng ngại vật phía trước"
+              },
+              {
+                "id": "r5",
+                "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_14::khoan_3::0152",
+                "quote": "không có xe chạy ngược chiều trong đoạn đường định vượt"
+              },
+              {
+                "id": "r6",
+                "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_14::khoan_3::0152",
+                "quote": "xe chạy trước không có tín hiệu vượt xe khác"
+              },
+              {
+                "id": "r7",
+                "chunk_id": "LAW-TTATGTDB-2024-P1::dieu_14::khoan_3::0152",
+                "quote": "đã có tín hiệu rẽ phải và tránh về bên phải."
+              }
+            ]
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 5275.608,
+      "usage": {
+        "input_tokens": 1061,
+        "output_tokens": 485,
+        "thought_tokens": 0,
+        "total_tokens": 3157,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

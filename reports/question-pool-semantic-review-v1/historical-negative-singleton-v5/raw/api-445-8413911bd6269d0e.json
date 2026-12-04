@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "model": "ag/claude-sonnet-4-6",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2809,
+    "completion_tokens": 210,
+    "total_tokens": 3019
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0081::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "The candidate passage discusses rules for transporting passengers and goods using motorcycles and mopeds (signaling requirements for overhanging cargo). It contains no information about emission inspection facilities, minimum area requirements, or measurement equipment for exhaust testing. The required fact about 15 m2 minimum area per emission measurement device is entirely unsupported by this passage.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "The candidate passage makes no mention of emission inspection zones, minimum area requirements (15 m2), or measurement devices for exhaust testing of motorcycles and mopeds. The content is solely about cargo transport signaling rules."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 5.0,
+  "timeout_seconds": 90
+}

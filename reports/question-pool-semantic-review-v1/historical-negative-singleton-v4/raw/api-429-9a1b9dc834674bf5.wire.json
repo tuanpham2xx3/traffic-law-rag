@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-msg_vrtx_011CgYJw8NhPBzS9nDX4N6bE",
+  "object": "chat.completion",
+  "created": 1793358212,
+  "model": "claude-sonnet-4-6",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\"verdicts\":[{\"id\":\"coverage_7693d9d003e094a7::historical-rejudge::0\",\"support\":\"none\",\"supported_fact_indices\":[],\"uncertain\":false,\"needs_external_context\":false,\"evidence_quotes\":[],\"reason\":\"The candidate passage discusses responsibilities of persons involved in road traffic accidents (providing identity information to authorities). It contains no mention of Bộ Công an, international cooperation (hợp tác quốc tế), or road traffic order and safety (trật tự, an toàn giao thông đường bộ) in the context of the required fact.\",\"per_fact_support\":[{\"fact_index\":0,\"support\":\"none\",\"quotes\":[],\"reason\":\"The candidate passage does not mention Bộ Công an chủ trì, phối hợp với các Bộ ngành liên quan, or hợp tác quốc tế về trật tự an toàn giao thông đường bộ. The passage is entirely about accident-involved persons' obligations to provide information to competent authorities.\"}]}]}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2768,
+    "completion_tokens": 262,
+    "total_tokens": 3030
+  }
+}

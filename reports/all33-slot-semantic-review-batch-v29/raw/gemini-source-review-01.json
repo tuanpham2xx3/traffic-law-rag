@@ -1,0 +1,87 @@
+{
+  "ok": true,
+  "response": {
+    "reviews": [
+      {
+        "review_id": "SR29-001",
+        "status": "needs_context",
+        "atomic_claim": "Khi lưu hành xe quá khổ giới hạn, quá tải trọng, xe bánh xích hoặc xe chở hàng siêu trường, siêu trọng qua công trình phải gia cường, đoạn che khuất tầm nhìn hoặc đoạn đường hẹp khó tránh vượt thì phải thực hiện biện pháp bảo đảm an toàn giao thông đường bộ.",
+        "reason": "Quy định tại điểm b chỉ nêu 'Khi lưu hành xe...' mà không xác định cụ thể loại phương tiện áp dụng (xe quá khổ giới hạn, xe quá tải trọng, xe bánh xích, xe vận chuyển hàng siêu trường, siêu trọng theo tiêu đề Điều 31), inherited context chưa đủ để làm rõ phạm vi chủ thể.",
+        "exact_quote": "b) Khi lưu hành xe qua vị trí công trình đường bộ phải gia cường, đoạn đường bộ bị che khuất tầm nhìn, đoạn đường hai chiều mà mỗi chiều chỉ có một làn xe chạy hoặc đoạn đường một chiều có một làn xe chạy mà các phương tiện khác khó tránh, vượt xe;"
+      },
+      {
+        "review_id": "SR29-002",
+        "status": "needs_atomization",
+        "atomic_claim": "Xe ô tô vận tải người nội bộ phải được niêm yết cụm từ XE NỘI BỘ theo quy cách dán phản quang cố định hoặc hiển thị bằng thiết bị điện tử với kích thước tối thiểu theo quy định.",
+        "reason": "Đoạn trích chứa hai quy phạm kỹ thuật riêng biệt cho hai phương thức niêm yết khác nhau (niêm yết dán phản quang cố định kèm mẫu số và niêm yết bằng thiết bị điện tử luôn bật sáng), cần phân tách thành các fact nguyên tử.",
+        "exact_quote": "b) Xe ô tô phải được niêm yết (dán cố định) cụm từ “XE NỘI BỘ” làm bằng vật liệu phản quang trên kính phía trước và kính phía sau xe, kích thước tối thiểu của cụm từ “XE NỘI BỘ” là 10 x 35 cm theo Mẫu số 12 Phụ lục XIII kèm theo Nghị định này. Trường hợp niêm yết bằng thiết bị điện tử phải bảo đảm cụm từ “XE NỘI BỘ” luôn được bật sáng và có kích thước tối thiểu là 10 x 35 cm;"
+      },
+      {
+        "review_id": "SR29-003",
+        "status": "exclude",
+        "atomic_claim": "Tiêu đề Điều 2 của Nghị định số 184/2025/NĐ-CP về phân định thẩm quyền khi tổ chức chính quyền địa phương 02 cấp.",
+        "reason": "Đây là tiêu đề điều khoản (heading), không chứa mệnh đề quy phạm pháp luật hay hiệu ứng pháp lý độc lập.",
+        "exact_quote": "Điều 2. Phân định thẩm quyền tại Luật Phòng, chống ma túy và Luật Thi hành án hình sự khi tổ chức chính quyền địa phương 02 cấp"
+      },
+      {
+        "review_id": "SR29-004",
+        "status": "eligible",
+        "atomic_claim": "Đài Truyền hình Việt Nam và Đài Tiếng nói Việt Nam có trách nhiệm dành thời lượng phát sóng nhất định để thường xuyên tuyên truyền, phổ biến về bảo hiểm bắt buộc.",
+        "reason": "Quy phạm hoàn chỉnh, chủ thể và hành vi nghĩa vụ được xác định rõ ràng, là một mệnh đề nguyên tử độc lập không cần bổ sung ngữ cảnh.",
+        "exact_quote": "4. Đài Truyền hình Việt Nam, Đài Tiếng nói Việt Nam dành thời lượng phát sóng nhất định để thường xuyên tuyên truyền, phổ biến về bảo hiểm bắt buộc."
+      },
+      {
+        "review_id": "SR29-005",
+        "status": "exclude",
+        "atomic_claim": "Cơ sở đào tạo lái xe ô tô sử dụng biểu mẫu Kế hoạch đào tạo theo Mẫu số 03 quy định tại Phụ lục III ban hành kèm theo Thông tư 14/2025/TT-BXD.",
+        "reason": "Đoạn trích thuần túy liệt kê tên biểu mẫu/sổ sách hành chính (form), không chứa quy tắc xử sự hay hiệu ứng pháp lý độc lập có giá trị tra cứu quy phạm.",
+        "exact_quote": "b) Kế hoạch đào tạo theo Mẫu số 03 quy định tại Phụ lục III ban hành kèm theo Thông tư này;"
+      },
+      {
+        "review_id": "SR29-006",
+        "status": "needs_context",
+        "atomic_claim": "Người nước ngoài điều khiển xe cơ giới nước ngoài được tham gia giao thông trên các tuyến đường, đoạn đường và thời gian lưu hành trên lãnh thổ Việt Nam theo văn bản chấp thuận của cơ quan có thẩm quyền.",
+        "reason": "Khoản 2 khuyết chủ thể ngữ pháp ('Được tham gia giao thông...'), inherited context để trống nên không thể xác định được ai được hưởng quyền này nếu không có ngữ cảnh từ tên Điều 34.",
+        "exact_quote": "2. Được tham gia giao thông trên các tuyến đường, đoạn đường và thời gian lưu hành trên lãnh thổ Việt Nam tại văn bản chấp thuận của cơ quan có thẩm quyền."
+      },
+      {
+        "review_id": "SR29-007",
+        "status": "needs_atomization",
+        "atomic_claim": "Người lái xe ô tô vận tải hàng hóa nội bộ không được chở hàng cấm lưu hành, hàng lậu, động thực vật hoang dã và không được chở hàng hóa vượt quá khối lượng cho phép tham gia giao thông.",
+        "reason": "Điểm d gộp hai điều cấm độc lập về tính hợp pháp của hàng hóa (hàng cấm, hàng lậu, động thực vật hoang dã) và về an toàn tải trọng (vượt quá khối lượng cho phép), cần tách thành hai fact nguyên tử.",
+        "exact_quote": "d) Không được chở hàng cấm lưu hành, hàng lậu, động thực vật hoang dã; không được chở hàng hóa vượt quá khối lượng cho phép tham gia giao thông theo quy định của pháp luật;"
+      },
+      {
+        "review_id": "SR29-008",
+        "status": "quarantine_source_quality",
+        "atomic_claim": "Mức chi hỗ trợ xây dựng công trình, thiết bị đề phòng tổn thất, tai nạn giao thông từ Quỹ bảo hiểm xe cơ giới không vượt quá 15% tổng số tiền đóng vào Quỹ hàng năm và số dư các năm trước nếu có.",
+        "reason": "Văn bản nguồn bị lỗi nhận dạng ký tự OCR sai thuật ngữ pháp lý tài chính ('Mức chỉ' thay vì 'Mức chi'), không đủ điều kiện công nhận eligible do lỗi chất lượng nguồn.",
+        "exact_quote": "b) Hỗ trợ xây dựng công trình, thiết bị đề phòng, hạn chế tổn thất, tai nạn giao thông đường bộ: Mức chỉ không vượt quá 15% tổng số tiền đóng vào Quỹ bảo hiểm xe cơ giới hàng năm và số dư Quỹ bảo hiểm xe cơ giới các năm trước (nếu có)."
+      },
+      {
+        "review_id": "SR29-009",
+        "status": "eligible",
+        "atomic_claim": "Hệ thống thông tin quản lý, giám sát đào tạo lái xe tại cơ sở đào tạo lái xe phải có chức năng cung cấp cho Sở Xây dựng thông tin học viên được cấp giấy xác nhận hoàn thành khóa đào tạo lái xe với đầy đủ các trường thông tin tối thiểu theo quy định.",
+        "reason": "Mệnh đề hoàn chỉnh khi kết hợp với inherited context của khoản 1, xác định rõ chủ thể hệ thống và danh mục dữ liệu tối thiểu bắt buộc, không phụ thuộc ngoại cảnh khác.",
+        "exact_quote": "h) Có chức năng cung cấp cho Sở Xây dựng thông tin học viên được cấp giấy xác nhận hoàn thành khóa đào tạo lái xe, tối thiểu gồm: họ, tên; số định danh cá nhân; ngày, tháng, năm sinh; quốc tịch; nơi thường trú; số giấy phép lái xe (nếu có); số giấy xác nhận hoàn thành khóa đào tạo; cơ sở đào tạo lái xe; hạng xe đào tạo; khóa đào tạo;"
+      },
+      {
+        "review_id": "SR29-010",
+        "status": "needs_context",
+        "atomic_claim": "Doanh nghiệp kinh doanh dịch vụ lữ hành quốc tế của Việt Nam hoặc tổ chức, cá nhân đưa xe tay lái bên phải vào Việt Nam phải chấp hành quy định an ninh trật tự, quản lý lộ trình của người nước ngoài và phối hợp khai báo tạm trú.",
+        "reason": "Khoản 3 bắt đầu trực tiếp bằng các vị ngữ quy định nghĩa vụ mà không có chủ thể, inherited context rỗng nên cần bổ sung chủ thể từ tiêu đề Điều 35 để xác định đúng đối tượng có trách nhiệm.",
+        "exact_quote": "3. Chấp hành các quy định của pháp luật về bảo đảm an ninh, trật tự trong quá trình xe cơ giới nước ngoài tham gia giao thông tại Việt Nam. Quản lý người nước ngoài hoạt động theo đúng chương trình, di chuyển theo đúng tuyến, lộ trình đã đăng ký; phối hợp khai báo tạm trú theo quy định của pháp luật."
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 44974,
+    "completion_tokens": 1895,
+    "total_tokens": 46869,
+    "completion_tokens_details": {
+      "reasoning_tokens": 18771
+    }
+  },
+  "model": "ag/gemini-3.8-flash-high",
+  "seconds": 158.11
+}

@@ -1,0 +1,43 @@
+{
+  "protocol": "question-pool-semantic-subject-atomic-v2",
+  "reviewed_original_ids": 235,
+  "attempt_counts": [
+    {
+      "edition": "strict-v2-full-review-recovery-v1",
+      "entries": 235,
+      "schema_valid": 177
+    },
+    {
+      "edition": "exact-quote-recovery-v1",
+      "entries": 24,
+      "schema_valid": 22
+    },
+    {
+      "edition": "exact-quote-recovery-v2",
+      "entries": 36,
+      "schema_valid": 30
+    }
+  ],
+  "schema_valid": 229,
+  "positive_pass": 223,
+  "disposition_counts": {
+    "silver_positive_pending_independent_review": 223,
+    "quarantined_invalid_review_schema": 6,
+    "rejected_current_original_revision": 6
+  },
+  "regression_gate": {
+    "wave_locked": false,
+    "missing_regression_ids": [],
+    "false_accept_ids": [],
+    "stale_control_ids": [],
+    "known_bad_count": 10
+  },
+  "historical_failed_responses": 0,
+  "separate_repair_revisions": 10,
+  "independent_accepted_review_pending": true,
+  "wave_locked": true,
+  "semantic_stage_complete": false,
+  "train_admitted": false,
+  "api_calls": 0,
+  "selection_rule": "Latest schema-valid raw-bound attempt; invalid/failed attempts remain in history and cannot approve. If no valid attempt exists, retain last invalid review as quarantine."
+}

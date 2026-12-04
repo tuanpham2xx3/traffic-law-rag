@@ -1,0 +1,75 @@
+{
+  "schema": "all33-lineage-repaired-split-manifest-v2",
+  "passed": true,
+  "files": [
+    {
+      "path": "components.jsonl",
+      "sha256": "60093fbe1e9df29a81503c4706471dde194fac91d24b59543c40f58e4caec7ab",
+      "size_bytes": 345997
+    },
+    {
+      "path": "component-split.jsonl",
+      "sha256": "537e3a12afa15fc24e3112419e8f788aa1078b68c0de06fcb0d2a6e5d5dd2949",
+      "size_bytes": 546389
+    },
+    {
+      "path": "split-audit.json",
+      "sha256": "ff5275e64cfb862869b99be0c9fcfe7e44cb8df6873f673a7b1e7d8a317d4e71",
+      "size_bytes": 23944
+    },
+    {
+      "path": "manual-semantic-alias-receipts.jsonl",
+      "sha256": "ab8309ce8b308c69920f5c0cdbfafd7549344612f6ad1f950f7379a510f802fe",
+      "size_bytes": 3175
+    },
+    {
+      "path": "reviewed50-split-witnesses.jsonl",
+      "sha256": "0fb4a2719dd40fb005847e5cd5a6aaf9e00556f2f8706b085922b0f921c16b66",
+      "size_bytes": 12740
+    }
+  ],
+  "inputs": [
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-coverage-v2-r5\\02-answer-units\\answer-units.jsonl",
+      "sha256": "f4e9e0423e384f67238325f3a0879f5bffe102ee57509c1435da5ec5be194dc9"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-coverage-v2-r5\\03-components\\components.jsonl",
+      "sha256": "569027cebe691d62eafef8929ba2c4f4f1e12826afcddf467f909ae1d5f6d342"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-coverage-v2-r5\\04-split\\component-split.jsonl",
+      "sha256": "c956ed6fef3487f01d3b317f54d87cfafafda280b1b59f4d8ae7ee0d3ef2b1e1"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-baseline-lineage-v1\\audit-v2\\manifest.json",
+      "sha256": "18b134b406b9f2c9d17c216f7240fe9f81709120b0b85c1340a4eef2406e2b67"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-baseline-lineage-v1\\audit-v2\\baseline-train-chunks.jsonl",
+      "sha256": "5cc60a5d1508342486191820678c80f27258caf52ee904193a1d47a6cf07c8de"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-baseline-lineage-v1\\audit-v2\\baseline-protected-chunk-metadata.jsonl",
+      "sha256": "153d4a150ab397d925d7e7b0f96d4b19ce6b042e42b4afcb2b7f842dc542b298"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-source-scope-review-v1\\manifest.json",
+      "sha256": "1e8c4369bd0d7387a9f0a50357b134ff5f10fe0021736f875c63c9b5d9a66a94"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\reports\\all33-source-scope-review-v1\\source-scope-approved-units.jsonl",
+      "sha256": "f9e2842da76920dd66ae7b4ed9a6adf742fabbc5337b5ecb9fa7ee77e6c47857"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\tools\\data\\all33_split_lineage_repair_v2.py",
+      "sha256": "e360b0739f6a6794895d931c1f530a513e0b7d08a0ff1c1dfb9e9a560e8ef7e6"
+    },
+    {
+      "path": "C:\\PROJECT\\GP\\tools\\data\\all33_split_lineage_repair.py",
+      "sha256": "737f5b529d5caad9405b509e638802143da1dcdb336d09f3e873dcd0a26e205e"
+    }
+  ],
+  "train_admitted": false,
+  "current_law_certified": false
+}

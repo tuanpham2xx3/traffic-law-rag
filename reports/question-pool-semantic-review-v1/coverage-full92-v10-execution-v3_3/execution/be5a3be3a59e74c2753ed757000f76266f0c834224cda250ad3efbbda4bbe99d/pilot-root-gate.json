@@ -1,0 +1,43 @@
+{
+  "schema": "coverage-resume-root-gate-v1",
+  "reviewer": "Codex /root",
+  "decision": "PASS_FRESH_COVERAGE_CONTROLS",
+  "bulk_execution_permitted": true,
+  "preflight_sha256": "be5a3be3a59e74c2753ed757000f76266f0c834224cda250ad3efbbda4bbe99d",
+  "pilot_summary_sha256": "c0b11a3884a4bd6e649e6b662c39783b03a5ddfe126bea068e89a2ea5fb6033b",
+  "resume_revision": "question-pool-coverage-execution-v3.3-timeout-resume",
+  "control_provenance": {
+    "stage": "verified_carryover_from_v3.2",
+    "baseline_root_gate_sha256": "e567b3ef5861db325a4abe60092ff1620e5bab9b03ec6a460bd5408069d9414a",
+    "baseline_pilot_summary_sha256": "576e3e32c8ed38d26fe38da235a9af5f6456a3a9a86f9b7d61b226f8d6eb6117",
+    "all_three_controls_reverified_from_exact_packet_and_wire_receipts": true
+  },
+  "resume_audit": {
+    "carried_successful_packet_outputs": 53,
+    "failed_attempts_preserved_unlabeled": 1,
+    "pending_packet_count": 49,
+    "failed_packet_ids": [
+      "ND-156-2024::dieu_9::coverage_batch_1"
+    ],
+    "pending_includes_failed_packet_once": true,
+    "pending_never_sent_packets": 48,
+    "all_carried_receipts_hash_and_schema_verified": true,
+    "all_carried_actual_wire_aliases": "gemini-3.8-flash-n"
+  },
+  "budget": {
+    "prior_calls": 347,
+    "prior_reserved_tokens": 7306937,
+    "planned_calls": 49,
+    "planned_reserved_tokens": 867619,
+    "projected_calls": 396,
+    "projected_reserved_tokens": 8174556,
+    "limits": {
+      "requests": 500,
+      "reserved_tokens": 15000000
+    },
+    "feasible": true
+  },
+  "retry_policy": "Retry api346 exactly once with 300-second timeout; no automatic retry for any new packet. Stop at first unverified route/schema response.",
+  "scope": "Allows the 49-packet Silver coverage resume only. It does not recertify the 53 carried propositions semantically, approve TRAIN, establish a corpus-wide denominator, certify current legal effect, or approve production.",
+  "v3_2_immutable": true
+}

@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4297,
+    "completion_tokens": 506,
+    "total_tokens": 4803,
+    "completion_tokens_details": {
+      "reasoning_tokens": 765
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "amendment-question-010::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn văn bản chỉ đề cập đến thời điểm có hiệu lực từ ngày 01/7/2027 của quy định xây dựng Cơ sở dữ liệu về xe cơ giới nước ngoài và đơn vị kinh doanh vận tải tại khoản 2 Điều 2 của một nghị định khác, hoàn toàn không chứa thông tin về trường hợp ngoại lệ liên quan đến Bộ Công an báo cáo Chính phủ hay Quốc hội quyết định kéo dài thời gian áp dụng.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không đề cập đến việc Bộ Công an báo cáo Chính phủ hay Quốc hội quyết định kéo dài thời gian áp dụng Điều này."
+          }
+        ]
+      },
+      {
+        "id": "amendment-question-010::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích là Điều khoản thi hành của một Thông tư thuộc Bộ Xây dựng có hiệu lực từ ngày 01/7/2026, không liên quan đến Nghị định 184/2025/NĐ-CP và không chứa thông tin về ngoại lệ do Quốc hội quyết định kéo dài thời gian áp dụng theo đề xuất của Bộ Công an.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Văn bản không có thông tin về việc Bộ Công an báo cáo Chính phủ đề xuất kéo dài thời gian áp dụng điều khoản."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 14.23,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

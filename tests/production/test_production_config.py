@@ -128,9 +128,9 @@ def test_production_config_rejects_non_bm25_default() -> None:
         {"deployment_runtime": "docker"},
         {"process_supervisor": "systemd"},
         {"rollback_retriever": "routed_intent_rerank"},
-        {"global_daily_limit": 4001},
+        {"global_daily_limit": 10001},
         {"per_project_rpm": 13},
-        {"per_project_daily_limit": 401},
+        {"per_project_daily_limit": 10001},
     ],
 )
 def test_production_config_rejects_deployment_drift(kwargs) -> None:

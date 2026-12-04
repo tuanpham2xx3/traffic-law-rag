@@ -1,0 +1,15 @@
+{
+  "schema": "unified37-bca-target-provision-review-dispositions-v1",
+  "as_of": "2026-11-02",
+  "revisions": [
+    {
+      "path": "reports/unified37-train-ready-controller-v1/bca-target-provision-review-v2/manifest.json",
+      "sha256": "20695bf161bf16abbcf550ea516a309640112f62ac7881a918e2ac28a2ff946f",
+      "disposition": "INVALIDATED_DO_NOT_USE_AS_JSONL_REVIEW_RECEIPT",
+      "reason": "The file target-provision-review.jsonl was serialized as pretty multi-line JSON records and could not be parsed as JSON Lines. Counts printed by the builder are not a valid persisted per-row receipt.",
+      "successor": "bca-target-provision-review-v3"
+    }
+  ],
+  "provider_calls": 0,
+  "train_admitted": 0
+}

@@ -1,0 +1,706 @@
+{
+  "schema": "codex-source-coverage-review-v1",
+  "review_revision": "semantic-remaining-v47-codex",
+  "input_packet": "reports\\question-pool-source-coverage-risk-closure-v1\\semantic-remaining-v10\\packets.jsonl",
+  "input_packet_sha256": "cb0ffacd415d6708d0f991190362b9e956d76f618bcacd69540de12d33f50405",
+  "packet_hashes": {
+    "75": "0a99399ca89f9048ba4bf939292c1ba7413f135de529183137f869eafaa69f60",
+    "76": "9549c67fb56e27b1e9ab422bb0b4decf52db518cc2345376d91d9774ea8572c6"
+  },
+  "bindings_path": "reports\\question-pool-coverage-receipt-ledger-v1\\units.silver.jsonl",
+  "bindings_sha256": "0d007ff2d3660ed9846b431ec35dc4e887aa479ad860496579bc431fdf3d3b16",
+  "scope_bindings_path": "reports\\question-pool-coverage-receipt-ledger-v1\\source-bindings.jsonl",
+  "scope_bindings_sha256": "3c756865656b9057d53ad9fe7be27cfd7f77d90213e04e10abb35f828de7b019",
+  "source_documents": {
+    "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BXD-PART1.md": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb"
+  },
+  "source_location": "TT-12-2025-BXD Article 14 clause 3(b) and Article 15 clause 1 points a-đ (signed PDF p.8), plus Article 15 clause 2 points a-đ (signed PDF p.9).",
+  "reviewer": "Codex /root (manual source-grounded review)",
+  "batches": [
+    75,
+    76
+  ],
+  "unit_count": 12,
+  "body_count": 12,
+  "unit_verdicts": {
+    "supported": 12
+  },
+  "body_verdicts": {
+    "complete_local": 12,
+    "gap": 0,
+    "excluded_locator": 0,
+    "excluded_dependency": 0
+  },
+  "units": [
+    {
+      "unit_id": "a93e2418a973961568704ae0cde1975f1aad33e5",
+      "body_id": "TT-12-2025-BXD::dieu_14::coverage_batch_1|sourcebody:6d58235837d6a40b5e27242f",
+      "body_sha256": "5324b14c294aada78c262c6c6e7d3a9e6273a1174de70d5799dcf994d5da5427",
+      "fact": "Đối với cụm trục ba, trường hợp khoảng cách (d) của hai tâm trục liền kề d > 1,3 mét thì giới hạn tải trọng cụm trục xe không được vượt quá 24 tấn (≤ 24 tấn).",
+      "fact_sha256": "7aa9a9dbde209482c03ba321cf6f5217b037d8f076f2ba848d21c633022ae67d",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BXD-PART1::dieu_14::khoan_3::diem_b::0081",
+        "quotes": [
+          "3. Cụm trục ba, phụ thuộc vào khoảng cách (d) của hai tâm trục liền kề:",
+          "b) Trường hợp d > 1,3 mét, tải trọng cụm trục xe ≤ 24 tấn."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BXD-PART1.md",
+        "source_file_sha256": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "quote": "3. Cụm trục ba, phụ thuộc vào khoảng cách (d) của hai tâm trục liền kề: b) Trường hợp d > 1,3 mét, tải trọng cụm trục xe ≤ 24 tấn.",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 8"
+      },
+      "heading_context_evidence": [
+        "Chương V",
+        "Điều 14. Giới hạn tải trọng trục xe, cụm trục xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact is supported by the exact local provision and its signed-PDF passage. Dates, values, actors, conditions and exceptions are retained as stated in the source; cross-references are not expanded beyond the text in this body.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "fafb33eaf13e84909e66230349e1f5619b773277",
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:9e44f187a399910a3ea65ce1",
+      "body_sha256": "457e8afed65435936efb1cd4742eaab9abbe68f0c7e61535e121277252aa9548",
+      "fact": "Đối với xe ô tô có tổng số trục bằng hai, khối lượng toàn bộ của xe phải nhỏ hơn hoặc bằng 16 tấn.",
+      "fact_sha256": "53d289bd6f8966b5eb064eea7a8716de13ece79e4060dfb19aeecbba8379ba72",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BXD-PART1::dieu_15::khoan_1::diem_a::0083",
+        "quotes": [
+          "1. Đối với xe ô tô có tổng số trục:",
+          "a) Bằng hai, khối lượng toàn bộ của xe ≤ 16 tấn;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BXD-PART1.md",
+        "source_file_sha256": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "quote": "1. Đối với xe ô tô có tổng số trục: a) Bằng hai, khối lượng toàn bộ của xe ≤ 16 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 8"
+      },
+      "heading_context_evidence": [
+        "Chương V",
+        "Điều 15. Giới hạn khối lượng toàn bộ của xe, tổ hợp xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact is supported by the exact local provision and its signed-PDF passage. Dates, values, actors, conditions and exceptions are retained as stated in the source; cross-references are not expanded beyond the text in this body.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "73517672c5b56f4c399dd7622c0a9048f17fcbed",
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:9d997812dc3489e0b2538a16",
+      "body_sha256": "7c50c6a6d04e535cf6fa616071d35deeb0c4c671d1f58650a8bb819d589bdb1b",
+      "fact": "Đối với xe ô tô có tổng số trục bằng ba, khối lượng toàn bộ của xe phải nhỏ hơn hoặc bằng 24 tấn.",
+      "fact_sha256": "21788d35489acc785bdf146fa0012c58ea5206dccdf06dc62f6106a396b2d8fd",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BXD-PART1::dieu_15::khoan_1::diem_b::0084",
+        "quotes": [
+          "1. Đối với xe ô tô có tổng số trục:",
+          "b) Bằng ba, khối lượng toàn bộ của xe ≤ 24 tấn;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BXD-PART1.md",
+        "source_file_sha256": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "quote": "1. Đối với xe ô tô có tổng số trục: b) Bằng ba, khối lượng toàn bộ của xe ≤ 24 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 8"
+      },
+      "heading_context_evidence": [
+        "Chương V",
+        "Điều 15. Giới hạn khối lượng toàn bộ của xe, tổ hợp xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact is supported by the exact local provision and its signed-PDF passage. Dates, values, actors, conditions and exceptions are retained as stated in the source; cross-references are not expanded beyond the text in this body.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "f11e23e5f9c1dfa9b57e63f2e802a2e4ce0cdde0",
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:5d8ee12c957a524d6c9e0f44",
+      "body_sha256": "23c81f2def732e76c9f47baf3ef9042193534e651c34ea018a0c9f69f48b67ce",
+      "fact": "Đối với xe ô tô có tổng số trục bằng bốn, khối lượng toàn bộ của xe phải nhỏ hơn hoặc bằng 30 tấn.",
+      "fact_sha256": "b9e191fa4b4c6c8f8dc0faa6ed68183b9402c3fc610fa252094699242d9c784f",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BXD-PART1::dieu_15::khoan_1::diem_c::0085",
+        "quotes": [
+          "1. Đối với xe ô tô có tổng số trục:",
+          "c) Bằng bốn, khối lượng toàn bộ của xe ≤ 30 tấn;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BXD-PART1.md",
+        "source_file_sha256": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "quote": "1. Đối với xe ô tô có tổng số trục: c) Bằng bốn, khối lượng toàn bộ của xe ≤ 30 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 8"
+      },
+      "heading_context_evidence": [
+        "Chương V",
+        "Điều 15. Giới hạn khối lượng toàn bộ của xe, tổ hợp xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact is supported by the exact local provision and its signed-PDF passage. Dates, values, actors, conditions and exceptions are retained as stated in the source; cross-references are not expanded beyond the text in this body.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "fd0ae49741487473618d56cba1ebd0629e2882d1",
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:72312427dad1561d8f664651",
+      "body_sha256": "ba9947ee8cfcbbe71c10b41c936d3fc846bdf9c9545e8ad37bbcd037c9638ad2",
+      "fact": "Đối với xe ô tô có tổng số trục bằng năm hoặc lớn hơn và khoảng cách tính từ tâm trục đầu tiên đến tâm trục cuối cùng nhỏ hơn hoặc bằng 7 mét, khối lượng toàn bộ của xe phải nhỏ hơn hoặc bằng 32 tấn.",
+      "fact_sha256": "52d1fec9e103e8d0870eeaead0028a298a8054cc89fb8384356d2fb07f2bdbc9",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BXD-PART1::dieu_15::khoan_1::diem_d::0086",
+        "quotes": [
+          "1. Đối với xe ô tô có tổng số trục:",
+          "d) Bằng năm hoặc lớn hơn và khoảng cách tính từ tâm trục đầu tiên đến tâm\ntrục cuối cùng nhỏ hơn hoặc bằng 7 mét, khối lượng toàn bộ của xe ≤ 32 tấn;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BXD-PART1.md",
+        "source_file_sha256": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "quote": "1. Đối với xe ô tô có tổng số trục: d) Bằng năm hoặc lớn hơn và khoảng cách tính từ tâm trục đầu tiên đến tâm trục cuối cùng nhỏ hơn hoặc bằng 7 mét, khối lượng toàn bộ của xe ≤ 32 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 8"
+      },
+      "heading_context_evidence": [
+        "Chương V",
+        "Điều 15. Giới hạn khối lượng toàn bộ của xe, tổ hợp xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact is supported by the exact local provision and its signed-PDF passage. Dates, values, actors, conditions and exceptions are retained as stated in the source; cross-references are not expanded beyond the text in this body.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "36b7ddae476ae0f4cf7c148a3c2fa2176ba880f5",
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:f95197a1fee64a7ec8924d39",
+      "body_sha256": "4cc744c0be5adff45484653eb90200241bb375793aea8685f19907d33e3a11df",
+      "fact": "Đối với xe ô tô có tổng số trục bằng năm hoặc lớn hơn và khoảng cách tính từ tâm trục đầu tiên đến tâm trục cuối cùng lớn hơn 7 mét, khối lượng toàn bộ của xe phải nhỏ hơn hoặc bằng 34 tấn.",
+      "fact_sha256": "0e1348f4bfc54be5fde1c6222e29733f7681cd253c7085b67294b27c11dcb974",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BXD-PART1::dieu_15::khoan_1::diem_dd::0087",
+        "quotes": [
+          "1. Đối với xe ô tô có tổng số trục:",
+          "đ) Bằng năm hoặc lớn hơn và khoảng cách tính từ tâm trục đầu tiên đến tâm trục cuối cùng lớn hơn 7 mét, khối lượng toàn bộ của xe ≤ 34 tấn."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BXD-PART1.md",
+        "source_file_sha256": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "quote": "1. Đối với xe ô tô có tổng số trục: đ) Bằng năm hoặc lớn hơn và khoảng cách tính từ tâm trục đầu tiên đến tâm trục cuối cùng lớn hơn 7 mét, khối lượng toàn bộ của xe ≤ 34 tấn.",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 8"
+      },
+      "heading_context_evidence": [
+        "Chương V",
+        "Điều 15. Giới hạn khối lượng toàn bộ của xe, tổ hợp xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact is supported by the exact local provision and its signed-PDF passage. Dates, values, actors, conditions and exceptions are retained as stated in the source; cross-references are not expanded beyond the text in this body.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "25667339f8628b72c84c66fd94d5a6aa82ec7832",
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:cc42381d5976b1d2fe617f48",
+      "body_sha256": "e7dca0ff2ec1da01e0407f570a26ad76442e37d24c044ba385254942c1b5897f",
+      "fact": "Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục bằng ba, khối lượng toàn bộ của tổ hợp xe phải nhỏ hơn hoặc bằng 26 tấn.",
+      "fact_sha256": "8e2e96eb318cb3c06ac24036e87f16e6f1e735948469628221ed841de1a62bfe",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BXD-PART1::dieu_15::khoan_2::diem_a::0088",
+        "quotes": [
+          "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục:",
+          "a) Bằng ba, khối lượng toàn bộ của tổ hợp xe ≤ 26 tấn;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BXD-PART1.md",
+        "source_file_sha256": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "quote": "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục: a) Bằng ba, khối lượng toàn bộ của tổ hợp xe ≤ 26 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 9"
+      },
+      "heading_context_evidence": [
+        "Chương V",
+        "Điều 15. Giới hạn khối lượng toàn bộ của xe, tổ hợp xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact is supported by the exact local provision and its signed-PDF passage. Dates, values, actors, conditions and exceptions are retained as stated in the source; cross-references are not expanded beyond the text in this body.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "359692156ba7e5a82c788cfdbc71613c5757e9c6",
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:e1ecffb0be0dad133f2a9f7c",
+      "body_sha256": "620ae23c542a6b506758920b34951d4b72e7182390a206ce4aee77776ac23406",
+      "fact": "Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục bằng bốn, khối lượng toàn bộ của tổ hợp xe phải nhỏ hơn hoặc bằng 34 tấn.",
+      "fact_sha256": "67de0e02c6b4fd2a250f1352d88f1df3a481080793b507fd72e99ccc0e4aca63",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BXD-PART1::dieu_15::khoan_2::diem_b::0089",
+        "quotes": [
+          "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục:",
+          "b) Bằng bốn, khối lượng toàn bộ của tổ hợp xe ≤ 34 tấn;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BXD-PART1.md",
+        "source_file_sha256": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "quote": "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục: b) Bằng bốn, khối lượng toàn bộ của tổ hợp xe ≤ 34 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 9"
+      },
+      "heading_context_evidence": [
+        "Chương V",
+        "Điều 15. Giới hạn khối lượng toàn bộ của xe, tổ hợp xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact is supported by the exact local provision and its signed-PDF passage. Dates, values, actors, conditions and exceptions are retained as stated in the source; cross-references are not expanded beyond the text in this body.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "01090c6ff1946dbba5728106bd684507563226c2",
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:87647714df100802d7cc3369",
+      "body_sha256": "873ec4685d544058831726f6a1dfb079cad85d7db9920a191a125dbf7826ec55",
+      "fact": "Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục bằng năm và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc từ 3,2 mét đến 4,5 mét, khối lượng toàn bộ của tổ hợp xe phải nhỏ hơn hoặc bằng 38 tấn.",
+      "fact_sha256": "488ad8096f9084b8402c6676eb13c39cbb771575b76546d7c0db1cf93098c0bb",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BXD-PART1::dieu_15::khoan_2::diem_c::0090",
+        "quotes": [
+          "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục:",
+          "c) Bằng năm và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc từ 3,2 mét đến 4,5 mét, khối lượng toàn bộ của tổ hợp xe ≤ 38 tấn;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BXD-PART1.md",
+        "source_file_sha256": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "quote": "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục: c) Bằng năm và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc từ 3,2 mét đến 4,5 mét, khối lượng toàn bộ của tổ hợp xe ≤ 38 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 9"
+      },
+      "heading_context_evidence": [
+        "Chương V",
+        "Điều 15. Giới hạn khối lượng toàn bộ của xe, tổ hợp xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact is supported by the exact local provision and its signed-PDF passage. Dates, values, actors, conditions and exceptions are retained as stated in the source; cross-references are not expanded beyond the text in this body.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "47b87c7f58395923922c7ed6bd2be84c0e1ce160",
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:2c944580b281ea265b49ff40",
+      "body_sha256": "97f566e0f1290edd88a98ce6334316239d2aca8d48a0eee4bce07250f5ec30df",
+      "fact": "Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục bằng năm và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc lớn hơn 4,5 mét, khối lượng toàn bộ của tổ hợp xe phải nhỏ hơn hoặc bằng 42 tấn.",
+      "fact_sha256": "92bac4e5a95e54b589405fa1e651af19b50ac286be9f841e2058c0abcc62a755",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BXD-PART1::dieu_15::khoan_2::diem_d::0091",
+        "quotes": [
+          "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục:",
+          "d) Bằng năm và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc lớn hơn 4,5 mét, khối lượng toàn bộ của tổ hợp xe ≤ 42 tấn;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BXD-PART1.md",
+        "source_file_sha256": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "quote": "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục: d) Bằng năm và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc lớn hơn 4,5 mét, khối lượng toàn bộ của tổ hợp xe ≤ 42 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 9"
+      },
+      "heading_context_evidence": [
+        "Chương V",
+        "Điều 15. Giới hạn khối lượng toàn bộ của xe, tổ hợp xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact is supported by the exact local provision and its signed-PDF passage. Dates, values, actors, conditions and exceptions are retained as stated in the source; cross-references are not expanded beyond the text in this body.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "8edaa6d2f101e938518a3789fb59de601451244e",
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:771a5a4916a9a73ed06d8d25",
+      "body_sha256": "1cbac7b2c281a5ee4aaa0df505ba4b39f712c081b67b170721e1b5f38af73ff0",
+      "fact": "Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục bằng sáu hoặc lớn hơn và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc từ 3,2 mét đến 4,5 mét, khối lượng toàn bộ của tổ hợp xe phải nhỏ hơn hoặc bằng 40 tấn; trường hợp chở một công te nơ, khối lượng toàn bộ của tổ hợp xe phải nhỏ hơn hoặc bằng 42 tấn.",
+      "fact_sha256": "6ae32f188642c48a99b2d24e4b8ee4c5554c7791b4213fc37620e8d95e9f4692",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BXD-PART1::dieu_15::khoan_2::diem_dd::0092",
+        "quotes": [
+          "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục:",
+          "đ) Bằng sáu hoặc lớn hơn và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc từ 3,2 mét đến 4,5 mét, khối lượng toàn bộ của tổ hợp xe ≤ 40 tấn; trường hợp chở một công te nơ, khối lượng toàn bộ của tổ hợp xe ≤ 42 tấn;"
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BXD-PART1.md",
+        "source_file_sha256": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "quote": "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục: đ) Bằng sáu hoặc lớn hơn và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc từ 3,2 mét đến 4,5 mét, khối lượng toàn bộ của tổ hợp xe ≤ 40 tấn; trường hợp chở một công te nơ, khối lượng toàn bộ của tổ hợp xe ≤ 42 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 9"
+      },
+      "heading_context_evidence": [
+        "Chương V",
+        "Điều 15. Giới hạn khối lượng toàn bộ của xe, tổ hợp xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact is supported by the exact local provision and its signed-PDF passage. Dates, values, actors, conditions and exceptions are retained as stated in the source; cross-references are not expanded beyond the text in this body.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    },
+    {
+      "unit_id": "b15e46b9e0dcb98ffa88f401868f48ff736de7f3",
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:cfcf7551e36ac3d56c7cda4d",
+      "body_sha256": "6708234b6f57fc286168ea4a8b06e13f1836a03ef747cae4ff5d25083d011909",
+      "fact": "Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục bằng sáu hoặc lớn hơn và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc lớn hơn 4,5 mét đến 6,5 mét, khối lượng toàn bộ của tổ hợp xe phải nhỏ hơn hoặc bằng 44 tấn.",
+      "fact_sha256": "b09f4f8fbf55f12f3041d2e0bcd036e56ffe8e4be6908735befd7ac4af0356cb",
+      "verdict": "supported",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "direct_evidence": {
+        "chunk_id": "TT-12-2025-BXD-PART1::dieu_15::khoan_2::diem_e::0093",
+        "quotes": [
+          "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục:",
+          "e) Bằng sáu hoặc lớn hơn và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc lớn hơn 4,5 mét đến 6,5 mét, khối lượng toàn bộ của tổ hợp xe ≤ 44 tấn; ."
+        ],
+        "source_md": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\tvpl-crosscheck-v1\\amendment-harness-v1\\train-source-edition-v3\\documents\\TT-12-2025-BXD-PART1.md",
+        "source_file_sha256": "d9e3e12a030139037eaefd044efb53ef8f08e196de9ce606fbab5131781cdadb",
+        "ledger_content_hash_kind": "chunk_content_hash_not_file_hash"
+      },
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "quote": "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục: e) Bằng sáu hoặc lớn hơn và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc lớn hơn 4,5 mét đến 6,5 mét, khối lượng toàn bộ của tổ hợp xe ≤ 44 tấn; .",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 9"
+      },
+      "heading_context_evidence": [
+        "Chương V",
+        "Điều 15. Giới hạn khối lượng toàn bộ của xe, tổ hợp xe"
+      ],
+      "dependency_evidence": [],
+      "reason": "The fact is supported by the exact local provision and its signed-PDF passage. Dates, values, actors, conditions and exceptions are retained as stated in the source; cross-references are not expanded beyond the text in this body.",
+      "train_admitted": false,
+      "dataset_promotion": false
+    }
+  ],
+  "bodies": [
+    {
+      "body_id": "TT-12-2025-BXD::dieu_14::coverage_batch_1|sourcebody:6d58235837d6a40b5e27242f",
+      "body_sha256": "5324b14c294aada78c262c6c6e7d3a9e6273a1174de70d5799dcf994d5da5427",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact(s) match the pinned document text and visually inspected signed-PDF page(s). Completeness is local to this selected body and does not establish current legal validity or whole-article completeness.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "quote": "3. Cụm trục ba, phụ thuộc vào khoảng cách (d) của hai tâm trục liền kề: b) Trường hợp d > 1,3 mét, tải trọng cụm trục xe ≤ 24 tấn.",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 8"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:9e44f187a399910a3ea65ce1",
+      "body_sha256": "457e8afed65435936efb1cd4742eaab9abbe68f0c7e61535e121277252aa9548",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact(s) match the pinned document text and visually inspected signed-PDF page(s). Completeness is local to this selected body and does not establish current legal validity or whole-article completeness.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "quote": "1. Đối với xe ô tô có tổng số trục: a) Bằng hai, khối lượng toàn bộ của xe ≤ 16 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 8"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:9d997812dc3489e0b2538a16",
+      "body_sha256": "7c50c6a6d04e535cf6fa616071d35deeb0c4c671d1f58650a8bb819d589bdb1b",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact(s) match the pinned document text and visually inspected signed-PDF page(s). Completeness is local to this selected body and does not establish current legal validity or whole-article completeness.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "quote": "1. Đối với xe ô tô có tổng số trục: b) Bằng ba, khối lượng toàn bộ của xe ≤ 24 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 8"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:5d8ee12c957a524d6c9e0f44",
+      "body_sha256": "23c81f2def732e76c9f47baf3ef9042193534e651c34ea018a0c9f69f48b67ce",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact(s) match the pinned document text and visually inspected signed-PDF page(s). Completeness is local to this selected body and does not establish current legal validity or whole-article completeness.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "quote": "1. Đối với xe ô tô có tổng số trục: c) Bằng bốn, khối lượng toàn bộ của xe ≤ 30 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 8"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:72312427dad1561d8f664651",
+      "body_sha256": "ba9947ee8cfcbbe71c10b41c936d3fc846bdf9c9545e8ad37bbcd037c9638ad2",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact(s) match the pinned document text and visually inspected signed-PDF page(s). Completeness is local to this selected body and does not establish current legal validity or whole-article completeness.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "quote": "1. Đối với xe ô tô có tổng số trục: d) Bằng năm hoặc lớn hơn và khoảng cách tính từ tâm trục đầu tiên đến tâm trục cuối cùng nhỏ hơn hoặc bằng 7 mét, khối lượng toàn bộ của xe ≤ 32 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 8"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:f95197a1fee64a7ec8924d39",
+      "body_sha256": "4cc744c0be5adff45484653eb90200241bb375793aea8685f19907d33e3a11df",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact(s) match the pinned document text and visually inspected signed-PDF page(s). Completeness is local to this selected body and does not establish current legal validity or whole-article completeness.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "quote": "1. Đối với xe ô tô có tổng số trục: đ) Bằng năm hoặc lớn hơn và khoảng cách tính từ tâm trục đầu tiên đến tâm trục cuối cùng lớn hơn 7 mét, khối lượng toàn bộ của xe ≤ 34 tấn.",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 8"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:cc42381d5976b1d2fe617f48",
+      "body_sha256": "e7dca0ff2ec1da01e0407f570a26ad76442e37d24c044ba385254942c1b5897f",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact(s) match the pinned document text and visually inspected signed-PDF page(s). Completeness is local to this selected body and does not establish current legal validity or whole-article completeness.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "quote": "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục: a) Bằng ba, khối lượng toàn bộ của tổ hợp xe ≤ 26 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 9"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:e1ecffb0be0dad133f2a9f7c",
+      "body_sha256": "620ae23c542a6b506758920b34951d4b72e7182390a206ce4aee77776ac23406",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact(s) match the pinned document text and visually inspected signed-PDF page(s). Completeness is local to this selected body and does not establish current legal validity or whole-article completeness.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "quote": "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục: b) Bằng bốn, khối lượng toàn bộ của tổ hợp xe ≤ 34 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 9"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:87647714df100802d7cc3369",
+      "body_sha256": "873ec4685d544058831726f6a1dfb079cad85d7db9920a191a125dbf7826ec55",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact(s) match the pinned document text and visually inspected signed-PDF page(s). Completeness is local to this selected body and does not establish current legal validity or whole-article completeness.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "quote": "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục: c) Bằng năm và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc từ 3,2 mét đến 4,5 mét, khối lượng toàn bộ của tổ hợp xe ≤ 38 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 9"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:2c944580b281ea265b49ff40",
+      "body_sha256": "97f566e0f1290edd88a98ce6334316239d2aca8d48a0eee4bce07250f5ec30df",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact(s) match the pinned document text and visually inspected signed-PDF page(s). Completeness is local to this selected body and does not establish current legal validity or whole-article completeness.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "quote": "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục: d) Bằng năm và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc lớn hơn 4,5 mét, khối lượng toàn bộ của tổ hợp xe ≤ 42 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 9"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:771a5a4916a9a73ed06d8d25",
+      "body_sha256": "1cbac7b2c281a5ee4aaa0df505ba4b39f712c081b67b170721e1b5f38af73ff0",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact(s) match the pinned document text and visually inspected signed-PDF page(s). Completeness is local to this selected body and does not establish current legal validity or whole-article completeness.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "quote": "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục: đ) Bằng sáu hoặc lớn hơn và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc từ 3,2 mét đến 4,5 mét, khối lượng toàn bộ của tổ hợp xe ≤ 40 tấn; trường hợp chở một công te nơ, khối lượng toàn bộ của tổ hợp xe ≤ 42 tấn;",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 9"
+      },
+      "train_admitted": false
+    },
+    {
+      "body_id": "TT-12-2025-BXD::dieu_15::coverage_batch_1|sourcebody:cfcf7551e36ac3d56c7cda4d",
+      "body_sha256": "6708234b6f57fc286168ea4a8b06e13f1836a03ef747cae4ff5d25083d011909",
+      "verdict": "complete_local",
+      "reviewer": "Codex /root (manual source-grounded review)",
+      "reason": "The selected local body and its attached atomic fact(s) match the pinned document text and visually inspected signed-PDF page(s). Completeness is local to this selected body and does not establish current legal validity or whole-article completeness.",
+      "official_pdf_evidence": {
+        "source_pdf": "C:\\PROJECT\\GP\\reports\\reranker-balanced-v1\\source-expansion-v1\\S1-discovery-v4\\raw\\tt-12-2025-bxd\\12-bxd.signed.pdf",
+        "pdf_sha256": "ea40774c976769242dcd77f32dbac46dfcfd5c05e6f77c2565ac11f136947564",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "quote": "2. Đối với tổ hợp xe ô tô đầu kéo kéo sơ mi rơ moóc có tổng số trục: e) Bằng sáu hoặc lớn hơn và khoảng cách từ tâm chốt kéo đến tâm trục bánh đầu tiên của sơ mi rơ moóc lớn hơn 4,5 mét đến 6,5 mét, khối lượng toàn bộ của tổ hợp xe ≤ 44 tấn; .",
+        "review_method": "Codex visual inspection of the pinned signed PDF printed page(s) 9"
+      },
+      "train_admitted": false
+    }
+  ],
+  "train_admitted": false,
+  "dataset_promotion": false,
+  "limitations": [
+    "Visually inspected TT-12-2025-BXD printed pages 8-9 against the signed-PDF hash recorded for the instrument.",
+    "Article 14(3)(b) closes the previously identified missing triple-axle range in the selected Article 14 facts; the verdict is local to this one body and not a validity conclusion.",
+    "Article 15 is not complete: the source page also contains later limits and clauses outside batches 75-76, including other tractor-semitrailer and trailer combinations. Do not treat this review as full Article 15 coverage.",
+    "The bounded 613-unit denominator remains unverified as the whole corpus. No TRAIN admission or dataset promotion is authorized by this review."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4264,
+    "completion_tokens": 487,
+    "total_tokens": 4751
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0054::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn chỉ quy định về trách nhiệm cung cấp thông tin, không đề cập đến việc ở lại hiện trường hay trình báo khi rời đi."
+      },
+      {
+        "id": "s500_0054::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn quy định về việc sử dụng phương tiện để đưa nạn nhân đi cấp cứu và giữ nguyên hiện trường khi có người chết, không chứa nội dung yêu cầu ở lại hay trình báo."
+      },
+      {
+        "id": "s500_0054::historical-rejudge::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn nói về nội dung điều tra, giải quyết tai nạn giao thông của cơ quan chức năng, không liên quan đến nghĩa vụ của người điều khiển phương tiện."
+      },
+      {
+        "id": "s500_0054::historical-rejudge::3",
+        "support": "partial",
+        "supported_fact_indices": [
+          0
+        ],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn nêu trách nhiệm giữ nguyên hiện trường và báo tin cho cơ quan Công an/UBND nơi gần nhất (một phần của sự kiện pháp lý liên quan), nhưng không đầy đủ toàn bộ yêu cầu về việc ở lại hiện trường đến khi Công an đến hay nghĩa vụ trình báo khi rời đi do cấp cứu/đe dọa."
+      }
+    ]
+  },
+  "seconds": 2.2
+}

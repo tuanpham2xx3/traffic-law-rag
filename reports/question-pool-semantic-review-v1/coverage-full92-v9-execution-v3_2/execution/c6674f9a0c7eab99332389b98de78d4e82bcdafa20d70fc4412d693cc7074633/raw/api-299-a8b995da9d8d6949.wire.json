@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-OkjkatewI7zLrfcPr-mz0AU",
+  "object": "chat.completion",
+  "created": 1793345616,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_720bd763a9bcca6d\",\n  \"source_hash\": \"4a9254aed64eacbe7db94588a280d7f911de44fb3f44175aa382c997cee50a39\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Dịch vụ hỗ trợ vận tải đường bộ bao gồm kinh doanh dịch vụ bến xe, trạm dừng nghỉ, bãi đỗ xe, đại lý vận tải hàng hóa, đại lý bán vé, dịch vụ thu gom hàng, dịch vụ chuyển tải, dịch vụ kho bãi hàng hoá, dịch vụ xếp, dỡ hàng hoá trên phương tiện tham gia giao thông đường bộ, dịch vụ cho thuê phương tiện giao thông cơ giới đường bộ, dịch vụ cứu hộ giao thông đường bộ, dịch vụ phần mềm hỗ trợ kết nối vận tải bằng xe ô tô.\",\n      \"source_unit_id\": \"b1\",\n      \"road_domain\": true,\n      \"classification\": \"normative\",\n      \"subject\": \"dịch vụ hỗ trợ vận tải đường bộ\",\n      \"vehicle\": \"phương tiện tham gia giao thông đường bộ, phương tiện giao thông cơ giới đường bộ, xe ô tô\",\n      \"action\": \"bao gồm kinh doanh dịch vụ bến xe, trạm dừng nghỉ, bãi đỗ xe, đại lý vận tải hàng hóa, đại lý bán vé, dịch vụ thu gom hàng, dịch vụ chuyển tải, dịch vụ kho bãi hàng hoá, dịch vụ xếp, dỡ hàng hoá trên phương tiện tham gia giao thông đường bộ, dịch vụ cho thuê phương tiện giao thông cơ giới đường bộ, dịch vụ cứu hộ giao thông đường bộ, dịch vụ phần mềm hỗ trợ kết nối vận tải bằng xe ô tô\",\n      \"conditions\": [],\n      \"thresholds\": [],\n      \"exceptions\": [],\n      \"topic\": \"phạm vi các loại dịch vụ hỗ trợ vận tải đường bộ\"\n    }\n  ],\n  \"unresolved_scope\": [],\n  \"completeness_notes\": \"Trích xuất đầy đủ và toàn vẹn danh mục các loại hình dịch vụ hỗ trợ vận tải đường bộ theo Điều 71.\",\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"extracted\",\n      \"reason\": \"Điều khoản quy định phạm vi và danh mục các loại dịch vụ hỗ trợ vận tải đường bộ.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5105,
+    "completion_tokens": 579,
+    "total_tokens": 5684,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2013
+    }
+  }
+}

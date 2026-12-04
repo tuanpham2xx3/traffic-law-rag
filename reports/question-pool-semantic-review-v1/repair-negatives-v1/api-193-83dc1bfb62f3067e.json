@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4410,
+    "completion_tokens": 437,
+    "total_tokens": 4847
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "s500_0137::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản chỉ nói về thủ tục cấp giấy phép lưu hành xe, không đề cập đến phôi giấy chứng nhận kiểm định hay tem kiểm định."
+      },
+      {
+        "id": "s500_0137::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định về dịch vụ hỗ trợ vận tải đường bộ, không liên quan đến thời hạn sử dụng phôi giấy chứng nhận và tem kiểm định cũ."
+      },
+      {
+        "id": "s500_0138::repair-negative::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản trình bày thủ tục cấp giấy phép lưu hành xe, không chứa quy định về việc báo cáo khi phát hiện tình huống ở khoản 1."
+      },
+      {
+        "id": "s500_0138::repair-negative::2",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "reason": "Đoạn văn bản quy định giới hạn trách nhiệm bảo hiểm đối với thiệt hại về tài sản, hoàn toàn không liên quan đến nghĩa vụ báo cáo cơ quan chức năng."
+      }
+    ]
+  },
+  "seconds": 2.36
+}

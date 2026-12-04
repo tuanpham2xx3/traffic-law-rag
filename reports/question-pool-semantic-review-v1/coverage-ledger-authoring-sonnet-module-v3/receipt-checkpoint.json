@@ -1,0 +1,23 @@
+{
+  "gate": "PASS_RECEIPT_SCHEMA_QUOTE_INTEGRITY_ONLY",
+  "export_folder": "C:\\PROJECT\\GP\\reports\\question-pool-coverage-receipt-ledger-v1",
+  "manifest_sha256": "ce50ef5f272839a26368a371641b25b54c5adb4620a3ce73e28d15c2c30f58b4",
+  "summary_sha256": "5bbf4da2982f81715fc24b1cb627fcc740661a79362d9b6d821a85125a59a8f2",
+  "packets": 102,
+  "bindings": 555,
+  "body_dispositions": 555,
+  "silver_units": 613,
+  "canonical_families": 92,
+  "all_quote_binding_checks": true,
+  "manifest_issues": [],
+  "quote_binding_issues": [],
+  "focused_tests": "13 passed in6.52s",
+  "semantic_denominator_verified": false,
+  "train_admitted": false,
+  "next_action": "Return to LABEL_TOKEN_SPLIT independent-review and final current protocol gates; this is not semantic coverage or train readiness.",
+  "author": "9router claude-sonnet-4-6; reviewed/integrated Codex /root/receipt_finish",
+  "commands": [
+    "py -X utf8 -m pytest tests/test_question_pool_coverage_receipt_ledger.py -q --tb=short",
+    "py -X utf8 -m tools.data.question_pool_coverage_receipt_ledger --output reports/question-pool-coverage-receipt-ledger-v1"
+  ]
+}

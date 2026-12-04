@@ -1,0 +1,2518 @@
+{
+  "schema_version": "semantic-shadow-worker-v1",
+  "provider": "antigravity",
+  "model": "gemini-3.7-flash-medium",
+  "max_output_tokens": 3072,
+  "timeout_seconds": 60,
+  "results": [
+    {
+      "id": "gqv2_ret_tt79_online_new_vehicle_registration",
+      "prompt_sha256": "4c91a9bbf69c7a10b303411f6e9383eeeb62d2359250f6969a55aa1788b7f6b8",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định công dân Việt Nam thực hiện thủ tục cấp mới đăng ký, biển số cho xe sản xuất, lắp ráp hoặc xe nhập khẩu thông qua dịch vụ công trực tuyến toàn trình có phải đưa xe đến cơ quan có thẩm quyền để kiểm tra hay không.",
+            "origin_id": "question",
+            "origin_quote": "Công dân Việt Nam làm thủ tục cấp mới đăng ký, biển số cho xe sản xuất, lắp ráp hoặc xe nhập khẩu bằng dịch vụ công trực tuyến toàn trình có phải đưa xe đến kiểm tra không"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định các điều kiện cần đáp ứng để thực hiện thủ tục cấp mới đăng ký, biển số cho xe sản xuất, lắp ráp hoặc nhập khẩu qua dịch vụ công trực tuyến toàn trình.",
+            "origin_id": "question",
+            "origin_quote": "cần đáp ứng điều kiện gì?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3204.927,
+      "usage": {
+        "input_tokens": 280,
+        "output_tokens": 256,
+        "thought_tokens": 0,
+        "total_tokens": 992,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_tt79_partial_online_plate_issue",
+      "prompt_sha256": "6f8fd85e1b96234fde98d0cfd18d51579eeab602fa73a66cbe3d361716bf21e3",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Determine the timing or conditions under which a license plate is issued in the case of partial online vehicle registration (đăng ký xe trực tuyến một phần)",
+            "origin_id": "question",
+            "origin_quote": "Đăng ký xe trực tuyến một phần thì khi nào được cấp biển số?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1889.478,
+      "usage": {
+        "input_tokens": 246,
+        "output_tokens": 111,
+        "thought_tokens": 0,
+        "total_tokens": 578,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_tt79_registration_recall_procedure",
+      "prompt_sha256": "430b5345c311d9508c8efa0c046af81bff88f59b1a565911f80ca816d20b6075",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định địa điểm hoặc phương thức/nơi chủ xe có thể thực hiện kê khai khi làm thủ tục thu hồi chứng nhận đăng ký xe và biển số xe.",
+            "origin_id": "question",
+            "origin_quote": "chủ xe có thể kê khai ở đâu"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định các bước hoặc hành động tiếp theo mà chủ xe phải thực hiện trong quy trình làm thủ tục thu hồi chứng nhận đăng ký xe và biển số xe.",
+            "origin_id": "question",
+            "origin_quote": "phải làm gì tiếp theo?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2695.424,
+      "usage": {
+        "input_tokens": 261,
+        "output_tokens": 198,
+        "thought_tokens": 0,
+        "total_tokens": 907,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_tt65_scope_restore_points",
+      "prompt_sha256": "6a805e4e09aa32997d72fb6638d9388db52334cecf18d8e40a05959a64253b81",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định các quy định theo Thông tư 65 liên quan đến người bị trừ hết điểm giấy phép lái xe",
+            "origin_id": "question",
+            "origin_quote": "Thông tư 65 quy định việc gì liên quan đến người bị trừ hết điểm giấy phép lái xe?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1663.595,
+      "usage": {
+        "input_tokens": 252,
+        "output_tokens": 112,
+        "thought_tokens": 0,
+        "total_tokens": 493,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_tt65_motorbike_restore_points",
+      "prompt_sha256": "8b7fe6e72d77a8a90ef4b7ed10bd43a95c9227589224ec7694e911a04cfe4486",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định nội dung kiểm tra cần đạt để được phục hồi điểm đối với người có giấy phép lái xe mô tô bị trừ hết điểm.",
+            "origin_id": "question",
+            "origin_quote": "Người có GPLX mô tô bị trừ hết điểm cần đạt nội dung nào để được phục hồi điểm"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định ngưỡng đạt điểm kiểm tra lý thuyết tương ứng với hạng A1 hoặc hạng A/B1 để được phục hồi điểm giấy phép lái xe.",
+            "origin_id": "question",
+            "origin_quote": "ngưỡng đạt lý thuyết tương ứng với hạng A1 hoặc hạng A/B1 là bao nhiêu?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2881.613,
+      "usage": {
+        "input_tokens": 272,
+        "output_tokens": 215,
+        "thought_tokens": 0,
+        "total_tokens": 948,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_tt65_car_restore_points",
+      "prompt_sha256": "5a0d30e80e52461541fb9e19fcbe001efc7c399494703864a091e396d28c2c68",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định các nội dung kiểm tra cần đạt để phục hồi điểm đối với giấy phép lái xe (GPLX) ô tô bị trừ hết điểm",
+            "origin_id": "question",
+            "origin_quote": "GPLX ô tô bị trừ hết điểm phải đạt những nội dung kiểm tra nào để phục hồi điểm"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định quy định về các mốc, tiêu chuẩn đạt đối với phần kiểm tra lý thuyết và mô phỏng",
+            "origin_id": "question",
+            "origin_quote": "các mốc đạt lý thuyết/mô phỏng được quy định ra sao?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3015.318,
+      "usage": {
+        "input_tokens": 270,
+        "output_tokens": 143,
+        "thought_tokens": 0,
+        "total_tokens": 951,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_nd168_alcohol_over_80",
+      "prompt_sha256": "2ecd2aff9023af774d25ec4676f70d6c29cbb1ea27aa26c27a4239f2c953bcaf",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định mức phạt tiền đối với người điều khiển xe ô tô có nồng độ cồn vượt quá 80 miligam/100 mililít máu hoặc vượt quá 0,4 miligam/1 lít khí thở theo quy định tại Nghị định 168/2024/NĐ-CP",
+            "origin_id": "question",
+            "origin_quote": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô có nồng độ cồn vượt quá 80 miligam/100 mililít máu hoặc vượt quá 0,4 miligam/1 lít khí thở bị phạt tiền bao nhiêu?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2049.777,
+      "usage": {
+        "input_tokens": 297,
+        "output_tokens": 204,
+        "thought_tokens": 0,
+        "total_tokens": 780,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_nd168_refuse_alcohol_test",
+      "prompt_sha256": "921c817f22915d34e63a78920c0209492c32f0eb6db09ed7854751d13d43f13f",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định mức phạt tiền đối với người điều khiển xe ô tô không chấp hành yêu cầu kiểm tra về nồng độ cồn của người thi hành công vụ theo quy định tại Nghị định 168/2024/NĐ-CP.",
+            "origin_id": "question",
+            "origin_quote": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô không chấp hành yêu cầu kiểm tra nồng độ cồn của người thi hành công vụ bị phạt tiền bao nhiêu?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3183.457,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 167,
+        "thought_tokens": 0,
+        "total_tokens": 680,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_nd168_speed_20_to_35",
+      "prompt_sha256": "4952737816fec600655cb5339419a6205d1799707d9e076c28ab29a60d5c8d57",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định mức phạt tiền đối với người điều khiển xe ô tô chạy quá tốc độ quy định từ trên 20 km/h đến 35 km/h theo quy định tại Nghị định 168/2024/NĐ-CP",
+            "origin_id": "question",
+            "origin_quote": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt tiền bao nhiêu?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3740.766,
+      "usage": {
+        "input_tokens": 280,
+        "output_tokens": 171,
+        "thought_tokens": 0,
+        "total_tokens": 803,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_tt47_motorbike_emission_over_5_years",
+      "prompt_sha256": "70847671a6dc2d91ead696132da9de1f8a745aed40836dfcf375f381d29ed89b",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định địa điểm/nơi chủ xe mô tô, xe gắn máy có thời gian tính từ năm sản xuất trên 05 năm phải thực hiện kiểm định khí thải.",
+            "origin_id": "question",
+            "origin_quote": "chủ xe phải thực hiện kiểm định khí thải ở đâu"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định các giấy tờ (được xuất trình một trong các giấy tờ quy định) mà chủ xe mô tô, xe gắn máy có thời gian tính từ năm sản xuất trên 05 năm cần xuất trình khi kiểm định khí thải.",
+            "origin_id": "question",
+            "origin_quote": "được xuất trình một trong những giấy tờ nào"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4479.508,
+      "usage": {
+        "input_tokens": 275,
+        "output_tokens": 222,
+        "thought_tokens": 0,
+        "total_tokens": 874,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_law_ttatgtdb_stop_vehicle_definition",
+      "prompt_sha256": "e6f2f820ac80ca49140cde166551bcdade1bf1b01bdb85f41ae98fb48ccd5316",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định định nghĩa của hành vi dừng xe theo Luật Trật tự, an toàn giao thông đường bộ",
+            "origin_id": "question",
+            "origin_quote": "Dừng xe được định nghĩa thế nào"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Nêu các quy định, nghĩa vụ mà người điều khiển phương tiện phải tuân thủ khi thực hiện dừng xe theo Luật Trật tự, an toàn giao thông đường bộ",
+            "origin_id": "question",
+            "origin_quote": "người lái phải tuân thủ điều gì khi dừng xe"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2592.689,
+      "usage": {
+        "input_tokens": 263,
+        "output_tokens": 193,
+        "thought_tokens": 0,
+        "total_tokens": 773,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_law_ttatgtdb_tunnel_stop",
+      "prompt_sha256": "47742264f93ba603c27a670dcb617b75b8e950a71f3e587693eef8940b16edc3",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định các hành động/nghĩa vụ người lái xe phải thực hiện khi gặp sự cố kỹ thuật hoặc trường hợp bất khả kháng buộc phải dừng xe trong hầm đường bộ.",
+            "origin_id": "question",
+            "origin_quote": "Khi gặp sự cố kỹ thuật hoặc trường hợp bất khả kháng buộc phải dừng xe trong hầm đường bộ, người lái phải làm gì?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2554.476,
+      "usage": {
+        "input_tokens": 258,
+        "output_tokens": 132,
+        "thought_tokens": 0,
+        "total_tokens": 486,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_law_ttatgtdb_priority_vehicles",
+      "prompt_sha256": "97aeefddf59bb7b39037f75bc3d4b4482a0fc5d26e1c0e5bcd4efe8c21972526",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định đầy đủ các loại xe ưu tiên theo quy định của Luật Trật tự, an toàn giao thông đường bộ.",
+            "origin_id": "question",
+            "origin_quote": "Theo Luật Trật tự, an toàn giao thông đường bộ, xe ưu tiên gồm đầy đủ những loại nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1709.593,
+      "usage": {
+        "input_tokens": 253,
+        "output_tokens": 114,
+        "thought_tokens": 0,
+        "total_tokens": 543,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_law_duongbo_road_components",
+      "prompt_sha256": "1a8bc3076a5493ed306489433a080e5f0509428ab8f59424ae0baa9eaf3f0dfa",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định đường bộ bao gồm những thành phần nào theo quy định của Luật Đường bộ",
+            "origin_id": "question",
+            "origin_quote": "Theo Luật Đường bộ, đường bộ bao gồm những gì?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1653.775,
+      "usage": {
+        "input_tokens": 242,
+        "output_tokens": 62,
+        "thought_tokens": 0,
+        "total_tokens": 510,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_law_duongbo_infrastructure_protection",
+      "prompt_sha256": "42dc38954215606a6278c1e7f22cb5f8e7255c60a2f93b394ea7c928b9686124",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định trách nhiệm và hành động mà người quản lý, sử dụng đường bộ phải thực hiện khi phát hiện công trình đường bộ bị hư hỏng có nguy cơ mất an toàn giao thông",
+            "origin_id": "question",
+            "origin_quote": "Người quản lý, sử dụng đường bộ phải làm gì khi phát hiện công trình hư hỏng có nguy cơ mất an toàn?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2367.525,
+      "usage": {
+        "input_tokens": 256,
+        "output_tokens": 131,
+        "thought_tokens": 0,
+        "total_tokens": 662,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_ret_law_duongbo_maintenance_actions",
+      "prompt_sha256": "c658e46d00b965d58e74a360ed4e6aa3be31bd0b60c33d3c4ab2b7b6e0132ce9",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định các nhóm công việc trong hoạt động bảo trì kết cấu hạ tầng đường bộ theo khoản 1 Điều 35 Luật Đường bộ",
+            "origin_id": "question",
+            "origin_quote": "Theo khoản 1 Điều 35 Luật Đường bộ, bảo trì kết cấu hạ tầng đường bộ bao gồm những nhóm công việc nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1857.225,
+      "usage": {
+        "input_tokens": 258,
+        "output_tokens": 122,
+        "thought_tokens": 0,
+        "total_tokens": 644,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_tt79_online_registration_no_vehicle_check",
+      "prompt_sha256": "961b52ea46da8e03002c8e8ef173dbe6f626790d4b7885658e9affe31068cf13",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định các giấy tờ chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường phải nộp khi nhận kết quả đăng ký xe mới trực tuyến toàn trình đối với xe sản xuất, lắp ráp trong nước và xe nhập khẩu của công dân Việt Nam",
+            "origin_id": "question",
+            "origin_quote": "Khi công dân Việt Nam đăng ký xe mới trực tuyến toàn trình, lúc nhận kết quả phải nộp giấy tờ chất lượng nào cho xe sản xuất lắp ráp và xe nhập khẩu"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định phương thức xử lý khi người làm thủ tục đăng ký xe không có bản giấy của giấy tờ nguồn gốc/chất lượng",
+            "origin_id": "question",
+            "origin_quote": "nếu không có bản giấy thì xử lý ra sao?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2355.134,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 244,
+        "thought_tokens": 0,
+        "total_tokens": 821,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_tt65_motorbike_restore_points",
+      "prompt_sha256": "f785f4cdaac27c580a794b963270f6edd0e1396be1d94395b47df005bf5ee56b",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định người có giấy phép lái xe hạng A1 bị trừ hết điểm khi tham gia kiểm tra lý thuyết đạt 21/25 điểm nhưng trả lời sai câu điểm liệt thì đã đủ điều kiện để được phục hồi điểm giấy phép lái xe hay chưa.",
+            "origin_id": "question",
+            "origin_quote": "Người có GPLX hạng A1 bị trừ hết điểm đạt 21/25 điểm lý thuyết nhưng trả lời sai câu điểm liệt thì đã đủ điều kiện phục hồi điểm chưa?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3798.32,
+      "usage": {
+        "input_tokens": 268,
+        "output_tokens": 158,
+        "thought_tokens": 0,
+        "total_tokens": 641,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_tt65_car_restore_points",
+      "prompt_sha256": "57e05f6c7037e914594905ac3d4e6c85d82d7f43bfa487dbf67bc2233cc5ed22",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Determine whether the theory test result is preserved if a test-taker passes theory but fails the simulation part during knowledge re-examination for a car driving license (GPLX ô tô) that has lost all points.",
+            "origin_id": "question",
+            "origin_quote": "nếu người dự kiểm tra đạt lý thuyết nhưng không đạt phần mô phỏng thì kết quả lý thuyết có được bảo lưu không"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Determine the validity duration / retention period for the passed theory test result.",
+            "origin_id": "question",
+            "origin_quote": "và bao lâu?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2351.412,
+      "usage": {
+        "input_tokens": 270,
+        "output_tokens": 200,
+        "thought_tokens": 0,
+        "total_tokens": 715,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_nd168_alcohol_over_80_penalty",
+      "prompt_sha256": "d4dbdf4a2126ebe6c42309d3022c5bfdc4a96d6a07ed66bba09e8e874c832c04",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định xem người lái ô tô có nồng độ cồn đúng bằng 80 mg/100 ml máu có bị áp dụng mức phạt của điểm a khoản 11 Điều 6 Nghị định 168/2024/NĐ-CP quy định cho ngưỡng vượt quá 80 mg/100 ml máu hay không.",
+            "origin_id": "question",
+            "origin_quote": "Nếu người lái ô tô có nồng độ cồn đúng bằng 80 mg/100 ml máu, có thể áp dụng ngay mức phạt của điểm a khoản 11 Điều 6 Nghị định 168/2024/NĐ-CP cho ngưỡng vượt quá 80 mg/100 ml không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3029.594,
+      "usage": {
+        "input_tokens": 302,
+        "output_tokens": 214,
+        "thought_tokens": 0,
+        "total_tokens": 874,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_nd168_speed_20_to_35_penalty",
+      "prompt_sha256": "17b851e56349b4ad8c252826d9eb8e8b30ad599bbc0c6f6bc9c533767a03ac64",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định xem trường hợp ô tô chạy quá tốc độ đúng 20 km/h có thể áp dụng điểm a khoản 6 Điều 6 Nghị định 168/2024/NĐ-CP (áp dụng cho khoảng chạy quá tốc độ từ trên 20 km/h đến 35 km/h) hay không.",
+            "origin_id": "question",
+            "origin_quote": "Nếu ô tô chạy quá tốc độ đúng 20 km/h, có thể dùng điểm a khoản 6 Điều 6 Nghị định 168/2024/NĐ-CP cho khoảng trên 20 km/h đến 35 km/h không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2664.97,
+      "usage": {
+        "input_tokens": 290,
+        "output_tokens": 200,
+        "thought_tokens": 0,
+        "total_tokens": 938,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_tt47_motorbike_emission_over_5_years",
+      "prompt_sha256": "b08419213c50c565b3523c3cc2fc10a8e48d9a026fd08f2013c53bdb6bb87b67",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định nội dung/thông tin cơ sở đăng kiểm phải phản hồi trước khi chủ xe đưa xe đến kiểm định trong trường hợp chủ xe mô tô trên 05 năm nộp hồ sơ kiểm định khí thải qua hệ thống trực tuyến.",
+            "origin_id": "question",
+            "origin_quote": "Nếu chủ xe mô tô trên 05 năm nộp hồ sơ kiểm định khí thải qua hệ thống trực tuyến, cơ sở đăng kiểm phải phản hồi gì trước khi chủ xe đưa xe đến?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1834.967,
+      "usage": {
+        "input_tokens": 270,
+        "output_tokens": 156,
+        "thought_tokens": 0,
+        "total_tokens": 602,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_law_ttatgtdb_stop_vehicle_definition",
+      "prompt_sha256": "16e419dcfb861df20a7001edb027b9e5f917ca587f0af8df4387cb163efef6df",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Define what stopping a vehicle (dừng xe) is under road traffic law",
+            "origin_id": "question",
+            "origin_quote": "Dừng xe là gì"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Determine whether a driver is permitted to turn off the engine and leave the driving position/seat when stopping a vehicle",
+            "origin_id": "question",
+            "origin_quote": "khi dừng xe có được tắt máy rời khỏi vị trí lái không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2975.826,
+      "usage": {
+        "input_tokens": 250,
+        "output_tokens": 172,
+        "thought_tokens": 0,
+        "total_tokens": 780,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_law_duongbo_road_components",
+      "prompt_sha256": "384c5db001607fea95d6b8ce038a8daa1c23453759929444c314250d3af36de2",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định các nhóm công trình cấu thành công trình đường bộ theo quy định của Luật Đường bộ 2024",
+            "origin_id": "question",
+            "origin_quote": "Theo Luật Đường bộ 2024, công trình đường bộ gồm những nhóm công trình nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1940.323,
+      "usage": {
+        "input_tokens": 251,
+        "output_tokens": 112,
+        "thought_tokens": 0,
+        "total_tokens": 608,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_unanswerable_toll_fee_2026",
+      "prompt_sha256": "deeab874592f91449817a141c80f192082ed0c513b1089480ad2e96f25e4339f",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định mức phí sử dụng đường bộ áp dụng cho xe con trong năm 2026",
+            "origin_id": "question",
+            "origin_quote": "Mức phí sử dụng đường bộ năm 2026 cho xe con là bao nhiêu?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2045.946,
+      "usage": {
+        "input_tokens": 250,
+        "output_tokens": 107,
+        "thought_tokens": 0,
+        "total_tokens": 552,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_unanswerable_vehicle_insurance",
+      "prompt_sha256": "3cff847b2f9f3726359c61a5cefebac34c07d9d9a29f32574f1aee0d9c757d02",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định xem khi không nêu rõ loại phương tiện thì có thể áp dụng một mức phạt duy nhất cho hành vi không có bảo hiểm bắt buộc trách nhiệm dân sự hay không",
+            "origin_id": "question",
+            "origin_quote": "Không nêu loại phương tiện, có thể xác định một mức phạt duy nhất cho hành vi không có bảo hiểm bắt buộc trách nhiệm dân sự hay không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1843.958,
+      "usage": {
+        "input_tokens": 261,
+        "output_tokens": 133,
+        "thought_tokens": 0,
+        "total_tokens": 596,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_rag_unanswerable_foreign_license_conversion",
+      "prompt_sha256": "0744c73777bf0f29d29f963998382e3b973f385a6fa9ebc99f2f796be7d40ca7",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Specify the required procedures and documentation for foreigners to exchange/convert their driving licenses in Vietnam.",
+            "origin_id": "question",
+            "origin_quote": "Người nước ngoài đổi giấy phép lái xe ở Việt Nam cần thủ tục gì?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3464.197,
+      "usage": {
+        "input_tokens": 246,
+        "output_tokens": 99,
+        "thought_tokens": 0,
+        "total_tokens": 596,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_tt65_effective_from_2025",
+      "prompt_sha256": "f4ad027bc3459e70cb09dd87aa766e08337ce3057c58f67f47311b09a89b20b4",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "determine the effective date of Circular 65/2024/TT-BCA",
+            "origin_id": "question",
+            "origin_quote": "Thông tư 65/2024/TT-BCA bắt đầu có hiệu lực từ ngày nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2123.645,
+      "usage": {
+        "input_tokens": 254,
+        "output_tokens": 109,
+        "thought_tokens": 0,
+        "total_tokens": 650,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_tt79_effective_from_2025",
+      "prompt_sha256": "b288f4a259bbf2aab46c651f6a169f491ef3021260534194ccd6a8800248424b",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định ngày có hiệu lực của Thông tư 79/2024/TT-BCA quy định về đăng ký xe.",
+            "origin_id": "question",
+            "origin_quote": "Thông tư 79/2024/TT-BCA về đăng ký xe có hiệu lực từ ngày nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2146.858,
+      "usage": {
+        "input_tokens": 256,
+        "output_tokens": 121,
+        "thought_tokens": 0,
+        "total_tokens": 671,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_tt79_repeals_tt24_with_exception",
+      "prompt_sha256": "69a39e6b4c9cdfb261089c852af5f5f38935b8af8c9e067f85a2e3ff3808f2ba",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định ngoại lệ chuyển tiếp áp dụng đối với xe máy chuyên dùng khi Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023/TT-BCA",
+            "origin_id": "question",
+            "origin_quote": "Thông tư 79/2024/TT-BCA bãi bỏ Thông tư 24/2023/TT-BCA với ngoại lệ chuyển tiếp nào cho xe máy chuyên dùng?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2333.596,
+      "usage": {
+        "input_tokens": 275,
+        "output_tokens": 160,
+        "thought_tokens": 0,
+        "total_tokens": 785,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_tt47_replaces_tt16_from_2025",
+      "prompt_sha256": "5ca07385961fc61219064ceb924d86eebd82f3bda4959b38a08fdf16699f77ed",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định thời điểm (ngày) Thông tư 47/2024/TT-BGTVT chính thức có hiệu lực thay thế Thông tư 85/2014/TT-BGTVT quy định về cải tạo phương tiện giao thông cơ giới đường bộ",
+            "origin_id": "question",
+            "origin_quote": "Từ ngày nào Thông tư 47/2024/TT-BGTVT thay thế Thông tư 85/2014/TT-BGTVT về cải tạo phương tiện cơ giới đường bộ?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2613.598,
+      "usage": {
+        "input_tokens": 277,
+        "output_tokens": 173,
+        "thought_tokens": 0,
+        "total_tokens": 693,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_tt79_old_machine_registration_until_2026",
+      "prompt_sha256": "477da71dc9d1fd7ff094d19099654f80b891df41edc788d8d875f133abf9b499",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định thời hạn được sử dụng của chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao thông vận tải cấp trước ngày 01/01/2025",
+            "origin_id": "question",
+            "origin_quote": "Chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao thông vận tải cấp trước 01/01/2025 được sử dụng đến khi nào"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định quy định xử lý đối với chứng nhận đăng ký và biển số xe máy chuyên dùng do ngành Giao thông vận tải cấp trước ngày 01/01/2025 từ ngày 01/01/2027",
+            "origin_id": "question",
+            "origin_quote": "từ 01/01/2027 phải xử lý ra sao?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4081.298,
+      "usage": {
+        "input_tokens": 287,
+        "output_tokens": 266,
+        "thought_tokens": 0,
+        "total_tokens": 835,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_tt79_old_registration_forms_until_2025",
+      "prompt_sha256": "f43e2e7119a4c461d055bb52b8a549247e3a26488a04e51de6cab64449fbe1cc",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định thời hạn giá trị sử dụng của chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường được cấp trước ngày Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực.",
+            "origin_id": "question",
+            "origin_quote": "Chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường được cấp trước ngày Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực còn giá trị đến khi nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2078.411,
+      "usage": {
+        "input_tokens": 273,
+        "output_tokens": 155,
+        "thought_tokens": 0,
+        "total_tokens": 619,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_driver_license_expired_not_effective",
+      "prompt_sha256": "b7f39bd2209f3ff8365995e10eec570e91df42e6c72a57d20121d159220e7dc7",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định các loại xe được phép tiếp tục điều khiển đối với giấy phép lái xe (GPLX) hạng A3 được cấp trước ngày Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực trong trường hợp chưa thực hiện đổi hoặc cấp lại.",
+            "origin_id": "question",
+            "origin_quote": "GPLX hạng A3 cấp trước ngày Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực, nếu chưa đổi hoặc cấp lại, được tiếp tục điều khiển những xe nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2091.258,
+      "usage": {
+        "input_tokens": 275,
+        "output_tokens": 170,
+        "thought_tokens": 0,
+        "total_tokens": 794,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_vehicle_registration_expired_exchange",
+      "prompt_sha256": "344097247e5290b2880df7d03800f32da535915f620c54962a43f6668b73b4e0",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Thời hạn chủ xe được giữ lại biển số định danh khi xe hết niên hạn sử dụng, hư hỏng không sử dụng được hoặc chuyển quyền sở hữu",
+            "origin_id": "question",
+            "origin_quote": "Khi xe hết niên hạn, hư hỏng không sử dụng được hoặc chuyển quyền sở hữu, chủ xe được giữ số biển số định danh trong bao lâu"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Quy định xử lý đối với biển số định danh khi hết thời hạn giữ quy định mà chủ xe chưa đăng ký cho xe khác (quá hạn)",
+            "origin_id": "question",
+            "origin_quote": "quá hạn thì xử lý thế nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2249.833,
+      "usage": {
+        "input_tokens": 270,
+        "output_tokens": 217,
+        "thought_tokens": 0,
+        "total_tokens": 721,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_license_points_restore_motorbike",
+      "prompt_sha256": "2016b6893b9abc5627c1d83e713eaea46a9860c54a306e67e62a348748aef8d6",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "So sánh sự khác nhau giữa bài kiểm tra lý thuyết phục hồi điểm giấy phép lái xe hạng A1 và hạng D1 về thời gian làm bài, số lượng câu hỏi và ngưỡng điểm đạt.",
+            "origin_id": "question",
+            "origin_quote": "Bài kiểm tra lý thuyết phục hồi điểm của GPLX hạng A1 khác bài cho hạng D1 thế nào về thời gian, số câu và ngưỡng đạt?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2479.143,
+      "usage": {
+        "input_tokens": 262,
+        "output_tokens": 137,
+        "thought_tokens": 0,
+        "total_tokens": 707,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_license_points_restore_car",
+      "prompt_sha256": "5835cb97ab13d5b9dfb31e772171388801fb7bee29283682afe8efaaefda927d",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Determine who meets the requirement in the theoretical test for driver's license point recovery between a category C1 examinee scoring 32/35 with a failed critical question and a category C examinee scoring 35/40 with no failed critical questions",
+            "origin_id": "question",
+            "origin_quote": "Trong bài lý thuyết phục hồi điểm, người hạng C1 đạt 32/35 nhưng sai câu điểm liệt, còn người hạng C đạt 35/40 và không sai điểm liệt; ai đạt yêu cầu?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4958.269,
+      "usage": {
+        "input_tokens": 277,
+        "output_tokens": 166,
+        "thought_tokens": 0,
+        "total_tokens": 745,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_license_points_auto_restore_12_months",
+      "prompt_sha256": "fd9bad6e65ee54e9495beec448399c39ebefa472bd26bb6c12d937d0bf12a42a",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "xác định quy định xử lý điểm giấy phép lái xe (GPLX) trong trường hợp chưa bị trừ hết điểm và trong 12 tháng không bị trừ thêm điểm",
+            "origin_id": "question",
+            "origin_quote": "Nếu GPLX chưa bị trừ hết điểm và 12 tháng không bị trừ thêm thì điểm được xử lý thế nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2175.547,
+      "usage": {
+        "input_tokens": 255,
+        "output_tokens": 127,
+        "thought_tokens": 0,
+        "total_tokens": 666,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_online_new_vehicle_registration_conditions",
+      "prompt_sha256": "e8b5c29e46c1bf8724fa2ffee454fe082812c846bd3f5a92e98fd46ebabdfc69",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định các căn cứ pháp luật yêu cầu đồng thời về nguồn gốc xe, quyền sở hữu hợp pháp và nghĩa vụ tài chính để thực hiện đăng ký xe.",
+            "origin_id": "question",
+            "origin_quote": "Để đăng ký xe, pháp luật yêu cầu đồng thời những căn cứ nào về nguồn gốc xe, quyền sở hữu và nghĩa vụ tài chính?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3238.646,
+      "usage": {
+        "input_tokens": 259,
+        "output_tokens": 128,
+        "thought_tokens": 0,
+        "total_tokens": 1139,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_vehicle_registration_expired_exchange",
+      "prompt_sha256": "1b37d0bdff3f5465f764790768a65a22ce24524359e511983a2a95f1badc8a8f",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định và so sánh xem quy trình, thời hạn xác minh và cấp lại chứng nhận đăng ký xe có giống với cấp lại biển số xe hay không theo quy định pháp luật.",
+            "origin_id": "question",
+            "origin_quote": "Cấp lại chứng nhận đăng ký xe và cấp lại biển số xe có cùng quy trình thời hạn xác minh, cấp lại không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1920.473,
+      "usage": {
+        "input_tokens": 257,
+        "output_tokens": 130,
+        "thought_tokens": 0,
+        "total_tokens": 597,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_motorbike_emission_over_5_years",
+      "prompt_sha256": "950cca24094c4565b796a08908d2438eeb7ceccaecd22fc960e47abe4dfa36f6",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Explain why motorcycles and mopeds do not undergo comprehensive technical safety inspection like automobiles.",
+            "origin_id": "question",
+            "origin_quote": "Vì sao xe mô tô, xe gắn máy không kiểm định toàn bộ an toàn kỹ thuật như ô tô"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Specify the form in which the emission inspection certificate for vehicles is issued.",
+            "origin_id": "question",
+            "origin_quote": "chứng nhận kiểm định khí thải được cấp dưới dạng nào"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2466.527,
+      "usage": {
+        "input_tokens": 265,
+        "output_tokens": 177,
+        "thought_tokens": 0,
+        "total_tokens": 840,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_road_damage_and_maintenance_actions",
+      "prompt_sha256": "097c7067984a86180db094f427ee261033f0a30fd1ce679c7dedbc6d7cfb123a",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "So sánh sự khác nhau về trách nhiệm giữa người quản lý đường bộ và tổ chức, cá nhân khi phát hiện công trình đường bộ bị hư hại hoặc hành lang an toàn đường bộ bị lấn, chiếm.",
+            "origin_id": "question",
+            "origin_quote": "Khi phát hiện công trình đường bộ hư hỏng hoặc hành lang an toàn bị lấn chiếm, trách nhiệm của người quản lý đường bộ khác gì trách nhiệm của tổ chức, cá nhân phát hiện?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2801.802,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 149,
+        "thought_tokens": 0,
+        "total_tokens": 833,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_mh_tt79_transition_special_machinery_registration",
+      "prompt_sha256": "e00b60ecb5ccde8f259eb15e8103927d049a37ec476f8d66db8d772ede8af34c",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Chỉ ra và so sánh sự khác nhau trong quy định xử lý chuyển tiếp theo Luật Trật tự, an toàn giao thông đường bộ 2024 đối với giấy đăng ký, biển số xe máy chuyên dùng đã cấp và việc đấu giá biển số xe ô tô đã thực hiện trước ngày Luật có hiệu lực.",
+            "origin_id": "question",
+            "origin_quote": "Luật Trật tự, an toàn giao thông đường bộ 2024 xử lý chuyển tiếp khác nhau thế nào đối với giấy đăng ký, biển số xe máy chuyên dùng đã cấp và việc đấu giá biển số ô tô đã thực hiện trước ngày Luật có hiệu lực?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3325.206,
+      "usage": {
+        "input_tokens": 287,
+        "output_tokens": 188,
+        "thought_tokens": 0,
+        "total_tokens": 1061,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_001_rental_driver_license",
+      "prompt_sha256": "6a24216527b18579c9a2d205a92396cd3fd2ada34bd35bdd2ca796a1efc9a60e",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "determine the conditions that a renter's driver's license must meet for a self-drive vehicle rental service provider to hand over the vehicle to the renter",
+            "origin_id": "question",
+            "origin_quote": "Đơn vị cho thuê xe tự lái được giao xe cho người thuê khi giấy phép lái xe của họ đáp ứng điều kiện gì?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2225.402,
+      "usage": {
+        "input_tokens": 257,
+        "output_tokens": 124,
+        "thought_tokens": 0,
+        "total_tokens": 627,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_002_mortgaged_vehicle_registration_copy",
+      "prompt_sha256": "c2bc50a92121cc9f6d9ff8b047f8abb9dccd0135f80928e3c927d2c8796d1349",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Determine whether a driver of a vehicle currently mortgaged at a bank is permitted to carry a copy of the vehicle registration certificate instead of the original.",
+            "origin_id": "question",
+            "origin_quote": "Xe đang được thế chấp tại ngân hàng thì người lái có được mang bản sao chứng nhận đăng ký xe thay bản gốc không"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Identify what accompanying document(s) must be carried along with the copy of the vehicle registration certificate when operating a mortgaged vehicle.",
+            "origin_id": "question",
+            "origin_quote": "và phải kèm giấy tờ gì?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2331.403,
+      "usage": {
+        "input_tokens": 263,
+        "output_tokens": 200,
+        "thought_tokens": 0,
+        "total_tokens": 742,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_003_old_license_continues",
+      "prompt_sha256": "d38ae20f36d92997e8b4c103a029e3d3042a3df10039ee26728906d089c1e5ed",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực có bắt buộc phải đổi ngay hay không.",
+            "origin_id": "question",
+            "origin_quote": "Giấy phép lái xe được cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực có phải đổi ngay không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1666.637,
+      "usage": {
+        "input_tokens": 264,
+        "output_tokens": 138,
+        "thought_tokens": 0,
+        "total_tokens": 535,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_004_tt79_repeals_tt28_article2",
+      "prompt_sha256": "cb4cca180d28ae2e65d96b067968986905a9c3a1a0bc6f75e2e318456db9d576",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định Thông tư 79/2024/TT-BCA có bãi bỏ Điều 2 Thông tư 28/2024/TT-BCA hay không",
+            "origin_id": "question",
+            "origin_quote": "Thông tư 79/2024/TT-BCA có bãi bỏ Điều 2 Thông tư 28/2024/TT-BCA không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3135.105,
+      "usage": {
+        "input_tokens": 269,
+        "output_tokens": 147,
+        "thought_tokens": 0,
+        "total_tokens": 582,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_005_old_a1_exchange",
+      "prompt_sha256": "8d9d5fd5b2caf8dcd564f3245be0feb0ef805badf7b908f37d8f3c817ef69b3b",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định hạng giấy phép lái xe tương ứng khi đổi, cấp lại GPLX hạng A1 đã cấp trước ngày Luật mới có hiệu lực",
+            "origin_id": "question",
+            "origin_quote": "GPLX hạng A1 cấp trước ngày Luật mới có hiệu lực khi đổi, cấp lại sẽ thành hạng nào"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định các giới hạn hoặc phạm vi điều khiển phương tiện áp dụng đối với GPLX hạng A1 khi thực hiện đổi, cấp lại",
+            "origin_id": "question",
+            "origin_quote": "bị giới hạn ra sao?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3179.707,
+      "usage": {
+        "input_tokens": 260,
+        "output_tokens": 202,
+        "thought_tokens": 0,
+        "total_tokens": 971,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_006_inspection_any_center",
+      "prompt_sha256": "77aa718d2d0498aefade0e45cfd3b898ebaf76fae3ed9f08ba23a458f99c9f49",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định xe cơ giới có bắt buộc phải kiểm định tại cơ sở đăng kiểm thuộc địa phương nơi đăng ký xe hay không",
+            "origin_id": "question",
+            "origin_quote": "Xe cơ giới có bắt buộc kiểm định tại cơ sở đăng kiểm ở nơi đăng ký xe không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2961.869,
+      "usage": {
+        "input_tokens": 250,
+        "output_tokens": 112,
+        "thought_tokens": 0,
+        "total_tokens": 537,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_007_who_is_vehicle_operator",
+      "prompt_sha256": "544cc5d9372a06fcfe28eb1d34ac89bed7aa3c1e467f30a7c458d6a6f3cce779",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Identify the subjects included in the definition of \"Người điều khiển phương tiện tham gia giao thông đường bộ\" (operators of vehicles participating in road traffic)",
+            "origin_id": "question",
+            "origin_quote": "“Người điều khiển phương tiện tham gia giao thông đường bộ” gồm những ai?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2033.583,
+      "usage": {
+        "input_tokens": 247,
+        "output_tokens": 112,
+        "thought_tokens": 0,
+        "total_tokens": 577,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_008_preapproved_expressway_project",
+      "prompt_sha256": "9852eb10217dfe6e94daddf235b96cc6d44a8f5116d013076ab86fbb854de53f",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định dự án đường bộ cao tốc đã được quyết định chủ trương đầu tư trước ngày Luật Đường bộ 2024 có hiệu lực thi hành nhưng chưa đáp ứng đủ các yêu cầu/quy chuẩn mới theo luật này thì có được tiếp tục thực hiện hay không",
+            "origin_id": "question",
+            "origin_quote": "Dự án cao tốc đã được quyết định chủ trương đầu tư trước ngày Luật Đường bộ 2024 có hiệu lực nhưng chưa đáp ứng đủ yêu cầu mới thì có được tiếp tục không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2394.397,
+      "usage": {
+        "input_tokens": 271,
+        "output_tokens": 163,
+        "thought_tokens": 0,
+        "total_tokens": 673,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_009_registration_submission_channels",
+      "prompt_sha256": "107cfdb493021755c959f044b290f0b066fa53653bcbfa30e9cee99626f89d19",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Identify the methods and forms through which vehicle registration dossiers can be declared and submitted (hình thức kê khai, nộp hồ sơ đăng ký xe)",
+            "origin_id": "question",
+            "origin_quote": "Hồ sơ đăng ký xe có thể kê khai, nộp qua những hình thức nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2305.479,
+      "usage": {
+        "input_tokens": 249,
+        "output_tokens": 113,
+        "thought_tokens": 0,
+        "total_tokens": 567,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_010_road_infrastructure_components",
+      "prompt_sha256": "4d45932a2af432c738869776fcd4bf3d94dbe66a152b8564b4a6a0968faffafd",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định theo định nghĩa về kết cấu hạ tầng đường bộ thì bến xe, bãi đỗ xe, trạm dừng nghỉ và hành lang an toàn đường bộ có được tính là các thành phần của kết cấu hạ tầng đường bộ hay không.",
+            "origin_id": "question",
+            "origin_quote": "Theo định nghĩa về kết cấu hạ tầng đường bộ, bến xe, bãi đỗ xe, trạm dừng nghỉ và hành lang an toàn đường bộ có được tính là thành phần của kết cấu hạ tầng đường bộ không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1746.325,
+      "usage": {
+        "input_tokens": 277,
+        "output_tokens": 164,
+        "thought_tokens": 0,
+        "total_tokens": 729,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_011_expired_license_under_year_fine",
+      "prompt_sha256": "e2051deb1613bb0565743b9568066c7138858840b61f9733c5475691ebdd00a1",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Determine the fine amount for driving an automobile (ô tô) with an expired driver's license (GPLX) expired for less than 01 year (dưới 01 năm) pursuant to Decree 168/2024/NĐ-CP.",
+            "origin_id": "question",
+            "origin_quote": "Lái ô tô với GPLX đã hết hạn dưới 01 năm bị phạt bao nhiêu theo Nghị định 168/2024/NĐ-CP?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2023.539,
+      "usage": {
+        "input_tokens": 267,
+        "output_tokens": 160,
+        "thought_tokens": 0,
+        "total_tokens": 603,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_012_recovery_test_authorities",
+      "prompt_sha256": "7209f7745e7275c668e38235be9eff9c1faa53302e575c1fd682b6732fbf957c",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định cơ quan có thẩm quyền tổ chức kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ để phục hồi điểm giấy phép lái xe (GPLX)",
+            "origin_id": "question",
+            "origin_quote": "Cơ quan nào có thẩm quyền kiểm tra kiến thức để phục hồi điểm GPLX?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1550.824,
+      "usage": {
+        "input_tokens": 248,
+        "output_tokens": 123,
+        "thought_tokens": 0,
+        "total_tokens": 476,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_013_road_law_effective_date",
+      "prompt_sha256": "518c1f37b2908631fac9b33577f8c182d3fde0023a45fe1a758b61b8972bcd2d",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "determine the general effective date of the Road Law 2024 (Luật Đường bộ 2024)",
+            "origin_id": "question",
+            "origin_quote": "Luật Đường bộ 2024 nhìn chung có hiệu lực từ ngày nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2387.911,
+      "usage": {
+        "input_tokens": 248,
+        "output_tokens": 108,
+        "thought_tokens": 0,
+        "total_tokens": 519,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_014_driver_documents_and_eligibility",
+      "prompt_sha256": "faa0bdeb2ac2bd94ac807232a9f62c287c3e2cf17276c91f7a32e50d825edaaa",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "General legal conditions regarding age required for car drivers",
+            "origin_id": "question",
+            "origin_quote": "điều kiện chung nào về tuổi"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "General legal conditions regarding health required for car drivers",
+            "origin_id": "question",
+            "origin_quote": "sức khỏe"
+          },
+          {
+            "id": "o3",
+            "kind": "legal",
+            "request": "General legal conditions regarding driver's license (GPLX) required for car drivers",
+            "origin_id": "question",
+            "origin_quote": "GPLX"
+          },
+          {
+            "id": "o4",
+            "kind": "legal",
+            "request": "Legal regulations on how the vehicle registration certificate must be carried/presented when driving a car",
+            "origin_id": "question",
+            "origin_quote": "phải mang giấy đăng ký xe ra sao"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3146.382,
+      "usage": {
+        "input_tokens": 259,
+        "output_tokens": 288,
+        "thought_tokens": 0,
+        "total_tokens": 1185,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_015_unresolved_violation_registration",
+      "prompt_sha256": "20595928dd107a3bca801f2d402f9cc64bb691097711f26309d6cd196c8efef9",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định việc phương tiện vi phạm giao thông có được giải quyết thủ tục đăng ký xe hay không khi chủ xe chưa thực hiện xong yêu cầu giải quyết vi phạm hành chính về trật tự, an toàn giao thông theo quy định pháp luật",
+            "origin_id": "question",
+            "origin_quote": "Chủ xe chưa thực hiện xong yêu cầu giải quyết vi phạm giao thông thì phương tiện vi phạm có được làm đăng ký không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2186.911,
+      "usage": {
+        "input_tokens": 257,
+        "output_tokens": 143,
+        "thought_tokens": 0,
+        "total_tokens": 520,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_016_old_a1_unexchanged_scope",
+      "prompt_sha256": "f48123d6826170e02b30559df98e970548d00b3685491489312a6cbdfc4b759a",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "determine what types of vehicles a Class A1 driving license (GPLX hạng A1) issued before the effective date of the new Law is permitted to operate if not exchanged or reissued",
+            "origin_id": "question",
+            "origin_quote": "GPLX hạng A1 cấp trước ngày Luật mới có hiệu lực, nếu chưa đổi hoặc cấp lại, được tiếp tục lái loại xe nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2602.789,
+      "usage": {
+        "input_tokens": 260,
+        "output_tokens": 134,
+        "thought_tokens": 0,
+        "total_tokens": 691,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_017_old_road_law_expiry",
+      "prompt_sha256": "9aa8e290b564f4d25ddfc4f6f5518f5e2eb02c0966ee7c381d9904200a6f2dcb",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Determine when Luật Giao thông đường bộ 2008 ceases to have effect pursuant to Luật Đường bộ 2024.",
+            "origin_id": "question",
+            "origin_quote": "Luật Giao thông đường bộ 2008 hết hiệu lực khi nào theo Luật Đường bộ 2024"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Identify whether there are any exceptions to the invalidation/expiration of Luật Giao thông đường bộ 2008 under Luật Đường bộ 2024.",
+            "origin_id": "question",
+            "origin_quote": "có ngoại lệ không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2527.417,
+      "usage": {
+        "input_tokens": 263,
+        "output_tokens": 206,
+        "thought_tokens": 0,
+        "total_tokens": 818,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_018_old_b1_auto_exchange",
+      "prompt_sha256": "5382de0b4a07148d960374ad2bfd549d00d9e8f3ec8a96e15a8dc564417bbc58",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định giấy phép lái xe (GPLX) hạng B1 số tự động cấp trước ngày Luật mới có hiệu lực khi thực hiện đổi hoặc cấp lại thì được chuyển đổi thành hạng giấy phép lái xe nào.",
+            "origin_id": "question",
+            "origin_quote": "GPLX B1 số tự động cấp trước ngày Luật mới có hiệu lực khi đổi, cấp lại sẽ thành hạng gì"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định các loại phương tiện (xe) được phép điều khiển tương ứng sau khi đổi hoặc cấp lại giấy phép lái xe B1 số tự động.",
+            "origin_id": "question",
+            "origin_quote": "được lái xe nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3146.867,
+      "usage": {
+        "input_tokens": 261,
+        "output_tokens": 220,
+        "thought_tokens": 0,
+        "total_tokens": 1028,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_019_first_inspection_exemption",
+      "prompt_sha256": "544541f2b789fc323f53b79db22aed30ef7f7a13890818c494780c2f38cecc3c",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định các điều kiện để xe chưa qua sử dụng được miễn kiểm định lần đầu",
+            "origin_id": "question",
+            "origin_quote": "Xe chưa qua sử dụng cần điều kiện gì để được miễn kiểm định lần đầu"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định các trường hợp bị loại trừ (không được áp dụng miễn kiểm định lần đầu đối với xe chưa qua sử dụng)",
+            "origin_id": "question",
+            "origin_quote": "trường hợp nào bị loại trừ"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2627.822,
+      "usage": {
+        "input_tokens": 255,
+        "output_tokens": 183,
+        "thought_tokens": 0,
+        "total_tokens": 658,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_020_road_user_definition",
+      "prompt_sha256": "131019b3184bc7db3c9acea2902f74ce6a05178c77eab217184bb3cf19982fab",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định người được chở trên xe và người dẫn dắt vật nuôi trên đường có được xem là người tham gia giao thông đường bộ hay không",
+            "origin_id": "question",
+            "origin_quote": "Người được chở trên xe và người dẫn dắt vật nuôi trên đường có được xem là người tham gia giao thông đường bộ không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2220.177,
+      "usage": {
+        "input_tokens": 257,
+        "output_tokens": 123,
+        "thought_tokens": 0,
+        "total_tokens": 659,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_021_existing_expressway_transition",
+      "prompt_sha256": "5e33abb073538d8d806a1dafb0dc99d73454d7c7f8bd2d400e7f3e1e15f59a77",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Lộ trình xử lý đối với đường cao tốc đã khai thác trước ngày Luật Đường bộ 2024 có hiệu lực nhưng chưa đáp ứng quy định tại khoản 1 Điều 45 và khoản 2 Điều 47",
+            "origin_id": "question",
+            "origin_quote": "Cao tốc đã khai thác trước ngày Luật Đường bộ 2024 có hiệu lực nhưng chưa đáp ứng khoản 1 Điều 45 và khoản 2 Điều 47 thì xử lý theo lộ trình nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2449.301,
+      "usage": {
+        "input_tokens": 275,
+        "output_tokens": 159,
+        "thought_tokens": 0,
+        "total_tokens": 726,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_022_registration_fee_payment",
+      "prompt_sha256": "919f668134ff21b85163c5f74809210cfb43f1e87f799a04a248e4e1dab1b582",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Identify the permissible methods and channels for paying vehicle registration fees (lệ phí đăng ký xe)",
+            "origin_id": "question",
+            "origin_quote": "Lệ phí đăng ký xe có thể nộp bằng những cách nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2277.883,
+      "usage": {
+        "input_tokens": 245,
+        "output_tokens": 99,
+        "thought_tokens": 0,
+        "total_tokens": 570,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_023_infrastructure_planning_period",
+      "prompt_sha256": "165b6e73fcf8ddd79f2a6deec0a33f5373c35b2aad2d968d2805b9310790e946",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định thời kỳ của quy hoạch kết cấu hạ tầng đường bộ kéo dài bao lâu",
+            "origin_id": "question",
+            "origin_quote": "Quy hoạch kết cấu hạ tầng đường bộ có thời kỳ và tầm nhìn bao lâu"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định tầm nhìn của quy hoạch kết cấu hạ tầng đường bộ là bao lâu",
+            "origin_id": "question",
+            "origin_quote": "tầm nhìn bao lâu"
+          },
+          {
+            "id": "o3",
+            "kind": "legal",
+            "request": "Xác định định kỳ bao nhiêu năm thì thực hiện rà soát quy hoạch kết cấu hạ tầng đường bộ",
+            "origin_id": "question",
+            "origin_quote": "định kỳ mấy năm rà soát?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3791.073,
+      "usage": {
+        "input_tokens": 256,
+        "output_tokens": 252,
+        "thought_tokens": 0,
+        "total_tokens": 1326,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_024_expired_license_one_year_fine",
+      "prompt_sha256": "ee007c36d2cb8aedf58fd1de61387a88aa1d09319513fe84ea210749701a12ca",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định mức phạt tiền đối với người điều khiển xe ô tô chạy quá tốc độ quy định từ 10 km/h đến 20 km/h theo Nghị định 168/2024/NĐ-CP",
+            "origin_id": "question",
+            "origin_quote": "Người điều khiển ô tô chạy quá tốc độ quy định từ 10 km/h đến 20 km/h bị phạt tiền bao nhiêu theo Nghị định 168/2024/NĐ-CP?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2097.688,
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 165,
+        "thought_tokens": 0,
+        "total_tokens": 713,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_025_who_may_take_recovery_test",
+      "prompt_sha256": "e1fbbd36d8969dbc6543f4a068a8ec496e2206038b7620ae66b6a450c0b6a603",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Determine whether an individual whose driving license (GPLX) points have not been completely deducted is eligible to take a knowledge test to restore points pursuant to Circular 65/2024/TT-BCA.",
+            "origin_id": "question",
+            "origin_quote": "Người chưa bị trừ hết điểm GPLX có được tham gia kiểm tra kiến thức để phục hồi điểm theo Thông tư 65/2024/TT-BCA không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1822.263,
+      "usage": {
+        "input_tokens": 268,
+        "output_tokens": 148,
+        "thought_tokens": 0,
+        "total_tokens": 762,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_026_road_law_early_effective_provisions",
+      "prompt_sha256": "bfaf6527baee553179d55cd154c0f44a7beebb2ce01236c4ebdd02108384a821",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Identify the specific provisions of the Road Law 2024 (Luật Đường bộ 2024) that take early effect from October 1, 2024 (01/10/2024)",
+            "origin_id": "question",
+            "origin_quote": "Những quy định nào của Luật Đường bộ 2024 có hiệu lực sớm từ ngày 01/10/2024?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1535.312,
+      "usage": {
+        "input_tokens": 261,
+        "output_tokens": 146,
+        "thought_tokens": 0,
+        "total_tokens": 671,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_new_dev_027_self_drive_rental_and_road_eligibility",
+      "prompt_sha256": "ce23e931f9cb63684440be486701f6274b546a607d6d83e280f4d15e0a464acf",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định các điều kiện về giấy phép lái xe (GPLX) ràng buộc doanh nghiệp cho thuê xe ô tô tự lái khi bàn giao xe và bảo đảm khách hàng đủ điều kiện lái xe tham gia giao thông.",
+            "origin_id": "question",
+            "origin_quote": "Khi doanh nghiệp giao ô tô tự lái cho khách, điều kiện GPLX nào vừa ràng buộc bên cho thuê vừa bảo đảm khách đủ điều kiện lái xe tham gia giao thông?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1994.27,
+      "usage": {
+        "input_tokens": 266,
+        "output_tokens": 147,
+        "thought_tokens": 0,
+        "total_tokens": 685,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_028_effective_action_roads",
+      "prompt_sha256": "818ec290642f945ea1a81318fd24f22e784aef65a011796cc757de1209d5327d",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Compare the time condition requirements between the case where a vehicle license plate auction winner dies before being issued a confirmation decision versus when they die after being issued the confirmation decision but have not yet registered the vehicle.",
+            "origin_id": "question",
+            "origin_quote": "Nếu người trúng đấu giá biển số xe chết trước khi được cấp quyết định xác nhận và nếu họ chết sau khi đã được cấp quyết định nhưng chưa đăng ký xe thì điều kiện thời gian và cách xử lý tiền đã nộp khác nhau thế nào?"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Compare the handling and refund/settlement of paid auction money between the case where a vehicle license plate auction winner dies before being issued a confirmation decision versus when they die after being issued the confirmation decision but have not yet registered the vehicle.",
+            "origin_id": "question",
+            "origin_quote": "Nếu người trúng đấu giá biển số xe chết trước khi được cấp quyết định xác nhận và nếu họ chết sau khi đã được cấp quyết định nhưng chưa đăng ký xe thì điều kiện thời gian và cách xử lý tiền đã nộp khác nhau thế nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 5004.128,
+      "usage": {
+        "input_tokens": 282,
+        "output_tokens": 303,
+        "thought_tokens": 0,
+        "total_tokens": 1500,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_029_license_validity_idp",
+      "prompt_sha256": "0e787195e600bcc74fa90170e671e10af286dfbc5458691cafcfe56980e47626",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định thời hạn tối đa của giấy phép lái xe quốc tế do quốc gia thành viên Công ước Viên cấp khi sử dụng để lái xe tại Việt Nam",
+            "origin_id": "question",
+            "origin_quote": "giấy phép quốc tế được có thời hạn tối đa bao lâu"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định các giấy tờ bắt buộc phải mang kèm theo khi lái xe tại Việt Nam đối với người có giấy phép lái xe quốc tế do quốc gia thành viên Công ước Viên cấp",
+            "origin_id": "question",
+            "origin_quote": "phải mang kèm giấy tờ gì"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2361.997,
+      "usage": {
+        "input_tokens": 275,
+        "output_tokens": 140,
+        "thought_tokens": 0,
+        "total_tokens": 747,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_030_roads_repeal_exception",
+      "prompt_sha256": "cf6b31667b194f4978205f9008acf0ed4ff30c1fa2550704980771e7ee3b1bf5",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định hiệu lực và cách xử lý đối với Thông tư 08/2023/TT-BGTVT và Điều 2 Thông tư 42/2018/TT-BGTVT kể từ ngày Thông tư 47/2024/TT-BGTVT có hiệu lực thi hành",
+            "origin_id": "question",
+            "origin_quote": "Từ ngày Thông tư 47/2024/TT-BGTVT có hiệu lực, Thông tư 08/2023/TT-BGTVT và Điều 2 Thông tư 42/2018/TT-BGTVT được xử lý thế nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4411.111,
+      "usage": {
+        "input_tokens": 294,
+        "output_tokens": 201,
+        "thought_tokens": 0,
+        "total_tokens": 1294,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_031_inspection_rules_replacement",
+      "prompt_sha256": "cba43744976869da0d596aaeef4a9be104ee78df5bd671bf1f7e95f1e0766b04",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định ngày/thời điểm Thông tư 47/2024/TT-BGTVT có hiệu lực để thay thế các quy định về kiểm định tại Thông tư 16/2021 và văn bản sửa đổi là Thông tư 02/2023",
+            "origin_id": "question",
+            "origin_quote": "Từ ngày nào Thông tư 47/2024/TT-BGTVT thay thế các quy định về kiểm định tại Thông tư 16/2021 và văn bản sửa đổi là Thông tư 02/2023?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2121.392,
+      "usage": {
+        "input_tokens": 285,
+        "output_tokens": 184,
+        "thought_tokens": 0,
+        "total_tokens": 886,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_032_offsite_inspection_conditions",
+      "prompt_sha256": "bb6a6d968b6fb72ca427352727e7dcb697191f5e541957fab23ebf52d9e4be70",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định liệu xe cơ giới quá khổ vượt khả năng mặt bằng, thiết bị của dây chuyền đăng kiểm có được phép kiểm định ngoài cơ sở đăng kiểm hay không",
+            "origin_id": "question",
+            "origin_quote": "Xe cơ giới quá khổ vượt khả năng mặt bằng, thiết bị của dây chuyền đăng kiểm có thể được kiểm định ngoài cơ sở đăng kiểm không"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định cơ sở đăng kiểm phải bảo đảm điều kiện về trang thiết bị gì khi thực hiện kiểm định",
+            "origin_id": "question",
+            "origin_quote": "cơ sở đăng kiểm phải bảo đảm điều kiện thiết bị gì?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3653.013,
+      "usage": {
+        "input_tokens": 275,
+        "output_tokens": 216,
+        "thought_tokens": 0,
+        "total_tokens": 996,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_033_overtaking_signal_decision",
+      "prompt_sha256": "9e6538292feadc5dff100ed522865c4271bba9c283d44df542105c87b422b8e1",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định cách xe phía trước phải báo hiệu/xử lý khi xe phía sau xin vượt trong trường hợp an toàn",
+            "origin_id": "question",
+            "origin_quote": "xe phía trước phải báo hiệu thế nào trong trường hợp an toàn"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định cách xe phía trước phải báo hiệu/xử lý khi xe phía sau xin vượt trong trường hợp không an toàn",
+            "origin_id": "question",
+            "origin_quote": "và không an toàn"
+          },
+          {
+            "id": "o3",
+            "kind": "legal",
+            "request": "Xác định các điều kiện cơ bản cần đáp ứng để xe phía sau được phép vượt",
+            "origin_id": "question",
+            "origin_quote": "xe sau chỉ được vượt khi những điều kiện cơ bản nào được đáp ứng?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 4388.105,
+      "usage": {
+        "input_tokens": 272,
+        "output_tokens": 266,
+        "thought_tokens": 0,
+        "total_tokens": 1355,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_034_old_b1_transition_exchange",
+      "prompt_sha256": "92e42bfbc6ca64244257ede4c6ac49123b7f838baa15311538553505b260314a",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định các loại xe được phép điều khiển bằng giấy phép lái xe (GPLX) hạng C cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực nếu chưa thực hiện đổi",
+            "origin_id": "question",
+            "origin_quote": "GPLX hạng C cấp trước khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực được dùng cho những xe nào nếu chưa đổi"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định quy định xử lý đối với giấy phép lái xe và chứng chỉ khi người có giấy phép yêu cầu đổi hoặc cấp lại",
+            "origin_id": "question",
+            "origin_quote": "khi người có giấy phép yêu cầu đổi hoặc cấp lại thì giấy phép và chứng chỉ được xử lý ra sao?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3454.745,
+      "usage": {
+        "input_tokens": 290,
+        "output_tokens": 251,
+        "thought_tokens": 0,
+        "total_tokens": 1126,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_035_online_registration_vehicle_check",
+      "prompt_sha256": "5fc27567aeffa47cd3b613e301d2e4872875b03d42d9c7bca0ec16d7073ad049",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định quy định ngoại lệ (về việc đưa xe đến cơ quan đăng ký để kiểm tra thực tế) đối với công dân Việt Nam thực hiện đăng ký xe trực tuyến toàn trình cho xe sản xuất, lắp ráp trong nước hoặc xe nhập khẩu.",
+            "origin_id": "question",
+            "origin_quote": "công dân Việt Nam đăng ký trực tuyến toàn trình cho xe sản xuất, lắp ráp hoặc nhập khẩu có ngoại lệ gì"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định các giấy tờ, chứng từ hoặc thành phần phải nộp lại cho cơ quan đăng ký xe khi nhận kết quả đăng ký xe trực tuyến toàn trình.",
+            "origin_id": "question",
+            "origin_quote": "khi nhận kết quả phải nộp gì?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2675.557,
+      "usage": {
+        "input_tokens": 283,
+        "output_tokens": 235,
+        "thought_tokens": 0,
+        "total_tokens": 850,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_036_roadwork_no_permit_safety",
+      "prompt_sha256": "38df482ac6cb745f1e1c14f1c15b9078b8240b8dd13c38cd1c69c4c7b62b5d36",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định điều kiện để việc bảo hành, sửa chữa cấp bách do thiên tai và việc sửa chữa, thay thế thiết bị thuộc các trường hợp thi công trên đường đang khai thác không phải cấp giấy phép thi công",
+            "origin_id": "question",
+            "origin_quote": "Bảo hành, sửa chữa cấp bách do thiên tai và việc sửa chữa, thay thế thiết bị trong điều kiện nào thuộc các trường hợp thi công trên đường đang khai thác không phải cấp giấy phép?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2458.474,
+      "usage": {
+        "input_tokens": 272,
+        "output_tokens": 153,
+        "thought_tokens": 0,
+        "total_tokens": 658,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_037_alcohol_car_penalty_levels",
+      "prompt_sha256": "540cbe3b7ddebb0f52c1d2c385e89118dd7420942438ac232f86f0abd155a915",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Determine whether the law prohibits driving when blood alcohol concentration is detected but has not exceeded 50 mg/100 ml of blood.",
+            "origin_id": "question",
+            "origin_quote": "Luật có cấm lái xe khi chỉ phát hiện nồng độ cồn nhưng chưa vượt 50 mg/100 ml máu không"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Compare the monetary fine for car drivers at the lower threshold (alcohol concentration detected up to 50 mg/100 ml of blood) versus exceeding 80 mg/100 ml of blood.",
+            "origin_id": "question",
+            "origin_quote": "với người lái ô tô thì mức phạt tiền ở ngưỡng thấp này khác ngưỡng vượt 80 mg/100 ml máu thế nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2854.771,
+      "usage": {
+        "input_tokens": 291,
+        "output_tokens": 243,
+        "thought_tokens": 0,
+        "total_tokens": 886,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_038_zero_points_recovery_process",
+      "prompt_sha256": "84314facc4795dfd41014d230c9f0f5a81a389e1996c6df8d5582541966fa874",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Thời gian người bị trừ hết điểm giấy phép lái xe phải chờ trước khi được tham gia kiểm tra lại kiến thức pháp luật về trật tự, an toàn giao thông đường bộ",
+            "origin_id": "question",
+            "origin_quote": "Người bị trừ hết điểm giấy phép lái xe phải chờ bao lâu mới được kiểm tra"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Điều kiện để người bị trừ hết điểm giấy phép lái xe được phục hồi đủ 12 điểm",
+            "origin_id": "question",
+            "origin_quote": "điều kiện nào để phục hồi đủ 12 điểm"
+          },
+          {
+            "id": "o3",
+            "kind": "legal",
+            "request": "Quy định về cách thức cập nhật dữ liệu điểm giấy phép lái xe vào hệ thống cơ sở dữ liệu sau khi đạt yêu cầu kiểm tra",
+            "origin_id": "question",
+            "origin_quote": "dữ liệu được cập nhật ra sao"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2919.746,
+      "usage": {
+        "input_tokens": 268,
+        "output_tokens": 287,
+        "thought_tokens": 0,
+        "total_tokens": 1016,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_039_effective_dates_law_exception",
+      "prompt_sha256": "0f941e56af4c52cd5e753c286d11a87970877214c6468f5d3094f81c9f3362dd",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định ngày có hiệu lực chung của Luật Trật tự, an toàn giao thông đường bộ 2024",
+            "origin_id": "question",
+            "origin_quote": "Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực chung từ ngày nào"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định quy định tại khoản 3 Điều 10 của Luật Trật tự, an toàn giao thông đường bộ 2024 có cùng ngày hiệu lực với hiệu lực chung hay không",
+            "origin_id": "question",
+            "origin_quote": "quy định tại khoản 3 Điều 10 có cùng ngày hiệu lực không"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1978.26,
+      "usage": {
+        "input_tokens": 273,
+        "output_tokens": 222,
+        "thought_tokens": 0,
+        "total_tokens": 833,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_040_rental_driver_license_requirements",
+      "prompt_sha256": "39128106332e7848ecb14fd042757181e61a4ae7ba4ec3e9375c53d32c1de62d",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định điểm giấy phép lái xe bị trừ vào phần nào (phần không thời hạn cho mô tô hay có thời hạn cho ô tô) đối với giấy phép lái xe tích hợp khi người lái xe vi phạm bằng từng loại xe",
+            "origin_id": "question",
+            "origin_quote": "Với giấy phép lái xe tích hợp cả phần không thời hạn cho mô tô và phần có thời hạn cho ô tô, điểm bị trừ vào phần nào khi vi phạm bằng từng loại xe"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định có bị trừ điểm giấy phép lái xe hay không trong trường hợp phần giấy phép lái xe đó đang bị áp dụng hình thức tước quyền sử dụng",
+            "origin_id": "question",
+            "origin_quote": "có trừ điểm khi phần giấy phép đó đang bị tước quyền sử dụng không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2523.144,
+      "usage": {
+        "input_tokens": 286,
+        "output_tokens": 185,
+        "thought_tokens": 0,
+        "total_tokens": 957,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_041_old_a1_optional_exchange",
+      "prompt_sha256": "e695be3c0c68bafb17f59d26f074270a0dd0a6b7f0067d131b77b6ea73406375",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Determine from what point the 30-day timeline is calculated for changing vehicle information or modifying a vehicle, as well as for transferring vehicle ownership",
+            "origin_id": "question",
+            "origin_quote": "Hai mốc 30 ngày đối với việc thay đổi thông tin hoặc cải tạo xe và việc chuyển quyền sở hữu xe được tính từ đâu"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Identify what procedures the vehicle owner must carry out in each respective case (changing information/modifying vehicle vs. ownership transfer)",
+            "origin_id": "question",
+            "origin_quote": "chủ xe phải thực hiện thủ tục gì trong từng trường hợp?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3316.374,
+      "usage": {
+        "input_tokens": 274,
+        "output_tokens": 147,
+        "thought_tokens": 0,
+        "total_tokens": 1201,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_042_license_expired_or_withdrawn",
+      "prompt_sha256": "8131a3a3e006e23afa40833c12a35374eb1028bb90d653e221c8ae221c574c57",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định giấy phép lái xe hết hạn hoặc bị thu hồi có còn hiệu lực hay không.",
+            "origin_id": "question",
+            "origin_quote": "Giấy phép lái xe hết hạn hoặc bị thu hồi còn hiệu lực không"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Xác định người lái xe tham gia giao thông có được phép sử dụng giấy phép lái xe đã hết hạn hoặc bị thu hồi chỉ vì giấy phép đó vẫn còn điểm hay không.",
+            "origin_id": "question",
+            "origin_quote": "người lái xe tham gia giao thông có được dùng một trong các giấy phép đó chỉ vì vẫn còn điểm không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3182.158,
+      "usage": {
+        "input_tokens": 270,
+        "output_tokens": 209,
+        "thought_tokens": 0,
+        "total_tokens": 751,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_043_repeal_and_road_transition",
+      "prompt_sha256": "c0725ea7fe8285595fb9251d467931797fec44b85cac296ab5dbaaee01f566c0",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định các ngoại lệ chuyển tiếp khi Luật Giao thông đường bộ 2008 và Nghị quyết 73/2022/QH15 hết hiệu lực theo thời điểm có hiệu lực của Luật Trật tự, an toàn giao thông đường bộ 2024",
+            "origin_id": "question",
+            "origin_quote": "Khi Luật Trật tự, an toàn giao thông đường bộ 2024 có hiệu lực, Luật Giao thông đường bộ 2008 và Nghị quyết 73/2022/QH15 hết hiệu lực với những ngoại lệ chuyển tiếp nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2918.133,
+      "usage": {
+        "input_tokens": 288,
+        "output_tokens": 185,
+        "thought_tokens": 0,
+        "total_tokens": 909,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_044_tt47_replacement_date",
+      "prompt_sha256": "b0c0e300f377e592282b485e185946e9041bd747f594418e28eede0cc0423e36",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Determine whether on 20/12/2024, Circular 47/2024 had replaced the amended inspection regulations in Circular 30/2024",
+            "origin_id": "question",
+            "origin_quote": "Ngày 20/12/2024, Thông tư 47/2024 đã thay thế quy định sửa đổi về kiểm định tại Thông tư 30/2024 chưa"
+          },
+          {
+            "id": "o2",
+            "kind": "legal",
+            "request": "Determine from what point in time the replacement takes effect/occurs",
+            "origin_id": "question",
+            "origin_quote": "từ thời điểm nào việc thay thế xảy ra?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 5779.262,
+      "usage": {
+        "input_tokens": 286,
+        "output_tokens": 223,
+        "thought_tokens": 0,
+        "total_tokens": 1028,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_045_clean_vehicle_inspection_transition",
+      "prompt_sha256": "75d5dc878448552a612ddef379137c07ed816c3cb34f923b101dae0269ff3aa3",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định liệu tem kiểm định của xe sử dụng năng lượng sạch được cấp trước ngày 01/01/2025 có bị mất giá trị ngay khi Thông tư 47/2024 có hiệu lực thi hành hay không",
+            "origin_id": "question",
+            "origin_quote": "Tem kiểm định của xe sử dụng năng lượng sạch được cấp trước 01/01/2025 có mất giá trị ngay khi Thông tư 47/2024 có hiệu lực không?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 2013.547,
+      "usage": {
+        "input_tokens": 275,
+        "output_tokens": 164,
+        "thought_tokens": 0,
+        "total_tokens": 646,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_046_delayed_traffic_rule",
+      "prompt_sha256": "32b8308dca94cb6d9eb7a91ddddb7afa02e95e7b419ad847866e95b25df082bc",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định xem tại thời điểm ngày 01/06/2025, khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 đã có hiệu lực thi hành để có thể viện dẫn hay chưa",
+            "origin_id": "question",
+            "origin_quote": "Tại ngày 01/06/2025, có thể viện dẫn khoản 3 Điều 10 Luật Trật tự, an toàn giao thông đường bộ 2024 như một quy định đã có hiệu lực hay chưa?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 3060.474,
+      "usage": {
+        "input_tokens": 282,
+        "output_tokens": 174,
+        "thought_tokens": 0,
+        "total_tokens": 833,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "id": "gqv2_val_047_old_training_transition",
+      "prompt_sha256": "c599be1404a90caed99fd84c381bfc35e0d4c3bd38a992f6fc22570b35cc8838",
+      "ok": true,
+      "response": {
+        "obligations": [
+          {
+            "id": "o1",
+            "kind": "legal",
+            "request": "Xác định quy định chuyển tiếp và phương án xử lý đối với người đã được đào tạo lái xe trước ngày 01/01/2025 nhưng chưa sát hạch khi Luật mới có hiệu lực (liệu có phải học lại từ đầu theo phân hạng giấy phép lái xe mới hay được bảo lưu, sát hạch theo quy định chuyển tiếp nào).",
+            "origin_id": "question",
+            "origin_quote": "Người đã được đào tạo lái xe trước 01/01/2025 nhưng đến ngày Luật mới có hiệu lực vẫn chưa sát hạch thì phải học lại từ đầu theo hạng mới hay được xử lý chuyển tiếp thế nào?"
+          }
+        ]
+      },
+      "error_class": null,
+      "elapsed_ms": 1935.077,
+      "usage": {
+        "input_tokens": 280,
+        "output_tokens": 193,
+        "thought_tokens": 0,
+        "total_tokens": 720,
+        "cached_tokens": 0
+      }
+    }
+  ]
+}

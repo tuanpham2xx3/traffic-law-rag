@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3499,
+    "completion_tokens": 489,
+    "total_tokens": 3988
+  },
+  "response": {
+    "reviews": [
+      {
+        "id": "s500_0095",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true,
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Cơ sở đăng kiểm",
+            "quote": "Cơ sở đăng kiểm"
+          }
+        ],
+        "facts_concrete": [
+          true,
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asks for the defects that cause a registration center to corner-cut the inspection certificate. The positive_visible text explicitly lists 'khiếm khuyết, hư hỏng quan trọng (MaD); khiếm khuyết, hư hỏng nguy hiểm (DD)'. Both facts are fully and concretely supported with exact quotes.",
+        "negatives": []
+      },
+      {
+        "id": "s500_0131",
+        "answerable": true,
+        "complete": true,
+        "facts_supported": [
+          true
+        ],
+        "scope_correct": true,
+        "conditions_correct": true,
+        "no_external_context": true,
+        "subject_scope_supported": true,
+        "subject_evidence": [
+          {
+            "subject": "Điều khiển giao thông đường bộ",
+            "quote": "Điều khiển giao thông đường bộ"
+          }
+        ],
+        "facts_concrete": [
+          true
+        ],
+        "complete_enumeration": true,
+        "reason": "The query asks how road traffic control is defined. The positive_visible text states 'Điều khiển giao thông đường bộ là hoạt động trực tiếp hướng dẫn giao thông đường bộ bảo đảm trật tự, an toàn, thông suốt...'. The fact is concrete, accurate, and fully supported.",
+        "negatives": []
+      }
+    ]
+  },
+  "seconds": 2.53
+}

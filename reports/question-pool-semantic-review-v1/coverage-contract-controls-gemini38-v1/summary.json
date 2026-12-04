@@ -1,0 +1,31 @@
+{
+  "model": "ag/gemini-3.8-flash-high",
+  "controls_attempted": 3,
+  "valid_controls": 1,
+  "validation_errors_by_control": {
+    "LAW-DUONGBO-2024::dieu_39::coverage_batch_1": [
+      "body_disposition_set_mismatch"
+    ],
+    "LAW-DUONGBO-2024::dieu_40::coverage_batch_1": [],
+    "TT-17-2026-BXD::dieu_8::coverage_batch_1": [
+      "invalid_body_disposition"
+    ]
+  },
+  "exact_quote_count": 28,
+  "unit_count": 28,
+  "root_semantic_scope_review_pending": true,
+  "whole_denominator_certified": false,
+  "train_admitted": false,
+  "bulk_execution_permitted": false,
+  "usage": {
+    "prompt_tokens": 29959,
+    "completion_tokens": 8829,
+    "total_tokens": 38788
+  },
+  "shared_budget_after": {
+    "requests": 286,
+    "reserved_tokens": 6249800,
+    "request_limit": 500,
+    "token_limit": 15000000
+  }
+}

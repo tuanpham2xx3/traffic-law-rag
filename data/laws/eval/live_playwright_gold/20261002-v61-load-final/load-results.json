@@ -1,0 +1,95 @@
+{
+  "baseline": {
+    "accepted": true,
+    "controlledRejection": false,
+    "httpStatus": 202,
+    "requestId": "d2d00342-d547-46bb-84cd-428912b0bb08",
+    "status": "completed",
+    "terminal": true,
+    "elapsedMs": 5054
+  },
+  "concurrency2": [
+    {
+      "accepted": true,
+      "controlledRejection": false,
+      "httpStatus": 202,
+      "requestId": "bb01c0c3-10c8-45c8-879d-badbc67bdca4",
+      "status": "completed",
+      "terminal": true,
+      "elapsedMs": 4775
+    },
+    {
+      "accepted": true,
+      "controlledRejection": false,
+      "httpStatus": 202,
+      "requestId": "615aa845-dfa3-40d7-a755-3c17a6c439d9",
+      "status": "completed",
+      "terminal": true,
+      "elapsedMs": 7647
+    }
+  ],
+  "concurrency5": [
+    {
+      "accepted": true,
+      "controlledRejection": false,
+      "httpStatus": 202,
+      "requestId": "5c83d9cd-e1dc-47b9-9ede-03e1a3a8e8de",
+      "status": "completed",
+      "terminal": true,
+      "elapsedMs": 5122
+    },
+    {
+      "accepted": true,
+      "controlledRejection": false,
+      "httpStatus": 202,
+      "requestId": "0e893660-e897-4086-b34e-79326643e6dc",
+      "status": "completed",
+      "terminal": true,
+      "elapsedMs": 8759
+    },
+    {
+      "accepted": false,
+      "controlledRejection": false,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+      "elapsedMs": 33296
+    },
+    {
+      "accepted": true,
+      "controlledRejection": false,
+      "httpStatus": 202,
+      "requestId": "6edfada8-96ff-4948-a7ec-edf5a1ac647c",
+      "status": "completed",
+      "terminal": true,
+      "elapsedMs": 4883
+    },
+    {
+      "accepted": true,
+      "controlledRejection": false,
+      "httpStatus": 202,
+      "requestId": "5aad602a-ff1a-4421-b4a1-2349a5cc8ed8",
+      "status": "completed",
+      "terminal": true,
+      "elapsedMs": 3738
+    }
+  ],
+  "recovery": {
+    "accepted": true,
+    "controlledRejection": false,
+    "httpStatus": 202,
+    "requestId": "e55d4df0-d2cb-4496-9c2a-874efe85f577",
+    "status": "completed",
+    "terminal": true,
+    "elapsedMs": 5642
+  },
+  "postBurstHealthStatus": 200,
+  "duplicateRequestIds": [],
+  "failures": [
+    {
+      "accepted": false,
+      "controlledRejection": false,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+      "elapsedMs": 33296
+    }
+  ],
+  "note": "Controlled 429 responses are capacity signals, not transport failures."
+}

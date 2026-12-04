@@ -66,8 +66,10 @@ def test_rf15_kill_switch_preserves_existing_router() -> None:
     assert route.decision == "fallback_safe_router"
 
 
-def test_historical_or_transition_question_fails_closed_without_validity_evidence() -> None:
-    assert plan_situation("vuot toc do truoc nam 2025 phat sao").action == "refuse_insufficient_source"
+def test_historical_or_transition_question_reaches_evidence_route() -> None:
+    plan = plan_situation("vuot toc do truoc nam 2025 phat sao")
+    assert plan.action == "proceed_with_caveat"
+    assert plan.reason_codes == ("validity_evidence_required",)
 
 
 def test_exact_legal_location_bypasses_rf15() -> None:
@@ -139,3 +141,43 @@ def test_alcohol_threshold_comparison_is_not_misclassified_as_speeding() -> None
     )
     assert situation.violation_type == "alcohol"
     assert situation.speed_excess_kmh is None
+
+
+def test_official_alcohol_threshold_words_ignore_decree_number_and_keep_unit() -> None:
+    plan = plan_situation(
+        "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô có nồng độ cồn "
+        "vượt quá 80 miligam/100 mililít máu hoặc vượt quá 0,4 miligam/1 lít khí thở "
+        "bị phạt tiền bao nhiêu?"
+    )
+    assert plan.action == "proceed_with_caveat"
+    assert plan.situation.violation_type == "alcohol"
+    assert plan.situation.vehicle_type == "car"
+    assert plan.situation.alcohol_value == 80
+    assert plan.situation.alcohol_unit == "blood_mg_100ml"
+
+
+def test_refusing_alcohol_test_does_not_require_a_measurement() -> None:
+    plan = plan_situation(
+        "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô không chấp hành "
+        "yêu cầu kiểm tra nồng độ cồn của người thi hành công vụ bị phạt bao nhiêu?"
+    )
+    assert plan.action == "proceed_with_caveat"
+    assert plan.situation.violation_type == "alcohol"
+    assert plan.situation.vehicle_type == "car"
+
+
+def test_non_speed_license_limit_wording_is_not_a_speeding_case() -> None:
+    plan = plan_situation(
+        "GPLX hạng A1 cấp trước ngày Luật mới có hiệu lực khi đổi, cấp lại sẽ thành "
+        "hạng nào và bị giới hạn ra sao?"
+    )
+    assert plan.action == "proceed_with_caveat"
+    assert plan.situation.violation_type != "speeding"
+
+
+def test_qua_toc_do_dung_value_is_extracted() -> None:
+    plan = plan_situation(
+        "Nếu ô tô chạy quá tốc độ đúng 20 km/h thì áp dụng mức nào?"
+    )
+    assert plan.action == "proceed_with_caveat"
+    assert plan.situation.speed_excess_kmh == 20

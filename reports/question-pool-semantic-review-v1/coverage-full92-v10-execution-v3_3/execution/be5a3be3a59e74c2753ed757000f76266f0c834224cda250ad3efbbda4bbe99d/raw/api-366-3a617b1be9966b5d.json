@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 7775,
+    "completion_tokens": 1341,
+    "total_tokens": 9116,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4380
+    }
+  },
+  "response": {
+    "id": "job_7ed632ea05f5835f",
+    "source_hash": "0166f1b2793a63ac41be47f70be924de0d8b8947c8dc50a41eb709fc412de950",
+    "units": [
+      {
+        "id": "p1",
+        "fact": "Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định, cơ quan có thẩm quyền thực hiện gia hạn thời gian lưu hành tại Việt Nam cho phương tiện của Trung Quốc bằng văn bản và trả lại Giấy phép vận tải đường bộ quốc tế giữa Việt Nam và Trung Quốc cho tổ chức, đơn vị kinh doanh vận tải.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "amendment",
+        "subject": "cơ quan có thẩm quyền",
+        "vehicle": "phương tiện của Trung Quốc",
+        "action": "thực hiện gia hạn thời gian lưu hành tại Việt Nam bằng văn bản và trả lại Giấy phép vận tải đường bộ quốc tế giữa Việt Nam và Trung Quốc cho tổ chức, đơn vị kinh doanh vận tải",
+        "conditions": [
+          "kể từ khi nhận đủ hồ sơ hợp lệ theo quy định"
+        ],
+        "thresholds": [
+          "01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ"
+        ],
+        "exceptions": [],
+        "topic": "Gia hạn thời gian lưu hành tại Việt Nam cho phương tiện của Trung Quốc"
+      },
+      {
+        "id": "p2",
+        "fact": "Trong thời hạn 01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ theo quy định, trường hợp không gia hạn thời gian lưu hành tại Việt Nam cho phương tiện của Trung Quốc, cơ quan có thẩm quyền phải trả lời bằng văn bản nêu rõ lý do.",
+        "source_unit_id": "b1",
+        "road_domain": true,
+        "classification": "amendment",
+        "subject": "cơ quan có thẩm quyền",
+        "vehicle": "phương tiện của Trung Quốc",
+        "action": "trả lời bằng văn bản nêu rõ lý do trong trường hợp không gia hạn",
+        "conditions": [
+          "kể từ khi nhận đủ hồ sơ hợp lệ theo quy định",
+          "trường hợp không gia hạn"
+        ],
+        "thresholds": [
+          "01 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ"
+        ],
+        "exceptions": [],
+        "topic": "Từ chối gia hạn thời gian lưu hành tại Việt Nam cho phương tiện của Trung Quốc"
+      },
+      {
+        "id": "p3",
+        "fact": "Cơ quan có thẩm quyền [ngữ cảnh nguồn] thực hiện trả kết quả thủ tục gia hạn thời gian lưu hành cho đơn vị kinh doanh vận tải bằng hình thức bản điện tử hợp lệ trên VNeID hoặc Hệ thống công nghệ thông tin tập trung của Bộ Xây dựng.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "amendment",
+        "subject": "cơ quan có thẩm quyền [ngữ cảnh nguồn]",
+        "vehicle": "phương tiện của Trung Quốc [ngữ cảnh nguồn]",
+        "action": "trả kết quả cho đơn vị kinh doanh vận tải bằng hình thức bản điện tử hợp lệ trên VNeID hoặc Hệ thống công nghệ thông tin tập trung của Bộ Xây dựng",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Hình thức trả kết quả điện tử gia hạn thời gian lưu hành phương tiện"
+      },
+      {
+        "id": "p4",
+        "fact": "Cơ quan có thẩm quyền [ngữ cảnh nguồn] thực hiện trả kết quả thủ tục gia hạn thời gian lưu hành cho đơn vị kinh doanh vận tải bằng hình thức bản giấy văn bản gia hạn (nếu có) và Giấy phép vận tải đường bộ quốc tế giữa Việt Nam và Trung Quốc tại Trung tâm phục vụ hành chính công hoặc gửi qua dịch vụ bưu chính.",
+        "source_unit_id": "b2",
+        "road_domain": true,
+        "classification": "amendment",
+        "subject": "cơ quan có thẩm quyền [ngữ cảnh nguồn]",
+        "vehicle": "phương tiện của Trung Quốc [ngữ cảnh nguồn]",
+        "action": "trả kết quả cho đơn vị kinh doanh vận tải bằng bản giấy văn bản gia hạn (nếu có) và Giấy phép vận tải đường bộ quốc tế giữa Việt Nam và Trung Quốc tại Trung tâm phục vụ hành chính công hoặc gửi qua dịch vụ bưu chính",
+        "conditions": [],
+        "thresholds": [],
+        "exceptions": [],
+        "topic": "Hình thức trả kết quả bản giấy gia hạn thời gian lưu hành phương tiện"
+      }
+    ],
+    "unresolved_scope": [],
+    "completeness_notes": "Trích xuất đầy đủ 4 nhánh hành vi độc lập từ 2 target bodies b1 và b2, tách bạch giữa gia hạn với từ chối gia hạn, và giữa phương thức trả kết quả điện tử với bản giấy.",
+    "body_dispositions": [
+      {
+        "source_unit_id": "b1",
+        "status": "extracted",
+        "reason": "Quy định thời hạn và nghĩa vụ gia hạn hoặc từ chối gia hạn bằng văn bản đối với phương tiện của Trung Quốc."
+      },
+      {
+        "source_unit_id": "b2",
+        "status": "extracted",
+        "reason": "Quy định các hình thức trả kết quả bản điện tử và bản giấy cho đơn vị kinh doanh vận tải."
+      }
+    ]
+  },
+  "seconds": 41.38,
+  "timeout_seconds": 300,
+  "request_model": "ag/gemini-3.8-flash-high",
+  "actual_model": "gemini-3.8-flash-n",
+  "provider_identity": {
+    "expected_model": "ag/gemini-3.8-flash-high",
+    "request_model": "ag/gemini-3.8-flash-high",
+    "reported_model": "ag/gemini-3.8-flash-high",
+    "actual_response_model": "gemini-3.8-flash-n",
+    "approved_response_models": [
+      "gemini-3.8-flash-n"
+    ],
+    "request_model_match": true,
+    "reported_model_match": true,
+    "response_alias_approved": true,
+    "raw_success": true,
+    "valid": true
+  },
+  "identity_status": "valid"
+}

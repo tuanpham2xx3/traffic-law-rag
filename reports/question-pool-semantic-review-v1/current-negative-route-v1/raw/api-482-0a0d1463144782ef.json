@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "model": "ag/gemini-3.8-flash-high",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3935,
+    "completion_tokens": 440,
+    "total_tokens": 4375,
+    "completion_tokens_details": {
+      "reasoning_tokens": 615
+    }
+  },
+  "response": {
+    "verdicts": [
+      {
+        "id": "amendment-wave-001::historical-rejudge::0",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về việc chấm dứt hợp đồng bảo hiểm khi chuyển quyền sở hữu xe cơ giới, hoàn toàn không liên quan đến việc từ chối cấp lại chứng chỉ hay việc cơ sở bồi dưỡng/Sở Xây dựng phản hồi bằng văn bản.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không chứa thông tin về việc trả lời bằng văn bản và nêu rõ lý do khi không cấp lại chứng chỉ."
+          }
+        ]
+      },
+      {
+        "id": "amendment-wave-001::historical-rejudge::1",
+        "support": "none",
+        "supported_fact_indices": [],
+        "uncertain": false,
+        "needs_external_context": false,
+        "evidence_quotes": [],
+        "reason": "Đoạn trích quy định về điều chỉnh tăng, giảm phí bảo hiểm xe cơ giới của doanh nghiệp bảo hiểm, hoàn toàn không liên quan đến quy định từ chối cấp lại chứng chỉ của cơ sở bồi dưỡng hoặc Sở Xây dựng.",
+        "per_fact_support": [
+          {
+            "fact_index": 0,
+            "support": "none",
+            "quotes": [],
+            "reason": "Đoạn trích không đề cập đến việc từ chối cấp lại chứng chỉ hay yêu cầu trả lời bằng văn bản nêu rõ lý do."
+          }
+        ]
+      }
+    ]
+  },
+  "seconds": 11.52,
+  "timeout_seconds": 90,
+  "actual_model": "gemini-3.8-flash-n",
+  "requested_model": "ag/gemini-3.8-flash-high"
+}

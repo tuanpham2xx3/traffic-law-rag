@@ -1,0 +1,22 @@
+{
+  "canonical_required_facts_hash_matches": 138,
+  "controller_admission": false,
+  "existing_codex_reviewed_replacements_rebound": 96,
+  "historical_raw_packet_reviews_verified": 173,
+  "legacy_fact_hash_mismatches_recomputed_from_exact_required_facts": 138,
+  "legacy_missing_raw_packet_reviews_rejudged_by_codex": 10,
+  "negative_count_distribution": {
+    "2": 135,
+    "3": 3
+  },
+  "negative_source_group_and_family_independence_audited": false,
+  "provider_calls": 0,
+  "questions": 138,
+  "questions_below_two_negative_candidate_count": 0,
+  "schema": "question-pool-negative-fact-rebind-v66-codex",
+  "source_rebind_fact_lists_exact": 138,
+  "status": "PASS_FACT_HASH_AND_NEGATIVE_PROVENANCE_ONLY; INDEPENDENT_NEGATIVE_DIVERSITY_PENDING",
+  "train_admitted": false,
+  "train_positive_rows_with_two_independent_negatives": null,
+  "warning": "The count of two candidates per question does not verify independent source-group/family diversity. This revision only repairs fact-hash binding and negative evidence provenance; positive-source admission, split/Gold gates, independent negative diversity, pair384, controller admission and TRAIN readiness remain separate gates."
+}

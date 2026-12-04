@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-WobkaoOuCfnL2roPx-DQ2QY",
+  "object": "chat.completion",
+  "created": 1793361510,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"wave-b-05::historical-rejudge::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ quy định về hiệu lực thi hành của Nghị định kể từ ngày 01 tháng 01 năm 2025, không chứa bất kỳ thông tin nào về các loại biển số xe được đưa ra đấu giá.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không đề cập đến việc loại biển số xe nào được đưa ra đấu giá.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"wave-b-07::historical-rejudge::0\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"evidence_quotes\": [],\n      \"reason\": \"Đoạn trích chỉ đề cập đến việc thăm hỏi, hỗ trợ nạn nhân tai nạn giao thông, hoàn toàn không có thông tin về bước giá đấu giá biển số ô tô hay xe máy.\",\n      \"per_fact_support\": [\n        {\n          \"fact_index\": 0,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không nhắc đến bước giá biển số ô tô.\"\n        },\n        {\n          \"fact_index\": 1,\n          \"support\": \"none\",\n          \"quotes\": [],\n          \"reason\": \"Đoạn trích không nhắc đến bước giá biển số mô tô, xe gắn máy.\"\n        }\n      ]\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4149,
+    "completion_tokens": 452,
+    "total_tokens": 4601,
+    "completion_tokens_details": {
+      "reasoning_tokens": 914
+    }
+  }
+}

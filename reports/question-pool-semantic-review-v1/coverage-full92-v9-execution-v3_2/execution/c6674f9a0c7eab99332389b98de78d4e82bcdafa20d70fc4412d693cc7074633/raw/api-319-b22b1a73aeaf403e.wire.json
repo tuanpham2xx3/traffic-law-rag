@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-S03katnZEqbs2roPkOzPoAg",
+  "object": "chat.completion",
+  "created": 1793346927,
+  "model": "gemini-3.8-flash-n",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"id\": \"job_ff6834723c75ec46\",\n  \"source_hash\": \"2020c877b9d8d646ad29d7517fd61a4516dd817a99eb600425ec8ca566104665\",\n  \"units\": [\n    {\n      \"id\": \"p1\",\n      \"fact\": \"Bộ Công an ký hợp đồng dịch vụ đấu giá biển số xe với tổ chức hành nghề đấu giá tài sản để thực hiện đấu giá biển số xe; hợp đồng phải được lập thành văn bản, thực hiện theo quy định của pháp luật dân sự và pháp luật về đấu giá tài sản.\",\n      \"source_unit_id\": \"b2\",\n      \"road_domain\": true,\n      \"classification\": \"normative\",\n      \"subject\": \"Bộ Công an\",\n      \"vehicle\": \"biển số xe\",\n      \"action\": \"ký hợp đồng dịch vụ đấu giá biển số xe với tổ chức hành nghề đấu giá tài sản\",\n      \"conditions\": [\n        \"để thực hiện đấu giá biển số xe\",\n        \"hợp đồng dịch vụ đấu giá biển số xe phải được lập thành văn bản\",\n        \"thực hiện theo quy định của pháp luật dân sự và pháp luật về đấu giá tài sản\"\n      ],\n      \"thresholds\": [],\n      \"exceptions\": [],\n      \"topic\": \"hợp đồng dịch vụ đấu giá biển số xe\"\n    },\n    {\n      \"id\": \"p2\",\n      \"fact\": \"Đối với mỗi biển số xe đấu giá thành, giá dịch vụ đấu giá thanh toán cho tổ chức hành nghề đấu giá tài sản được tính bằng 8% giá khởi điểm quy định tại khoản 1 và khoản 2 Điều 6 Nghị định này, chưa bao gồm thuế giá trị gia tăng và chi phí đấu giá.\",\n      \"source_unit_id\": \"b3\",\n      \"road_domain\": true,\n      \"classification\": \"normative\",\n      \"subject\": \"tổ chức hành nghề đấu giá tài sản\",\n      \"vehicle\": \"biển số xe\",\n      \"action\": \"được thanh toán giá dịch vụ đấu giá tính bằng 8% giá khởi điểm\",\n      \"conditions\": [\n        \"đối với mỗi biển số xe đấu giá thành\",\n        \"giá khởi điểm quy định tại khoản 1 và khoản 2 Điều 6 Nghị định số 156/2024/NĐ-CP\"\n      ],\n      \"thresholds\": [\n        \"8% giá khởi điểm quy định tại khoản 1 và khoản 2 Điều 6 Nghị định số 156/2024/NĐ-CP\"\n      ],\n      \"exceptions\": [\n        \"chưa bao gồm thuế giá trị gia tăng và chi phí đấu giá\"\n      ],\n      \"topic\": \"giá dịch vụ đấu giá biển số xe\"\n    },\n    {\n      \"id\": \"p3\",\n      \"fact\": \"Chi phí đấu giá thanh toán cho tổ chức hành nghề đấu giá tài sản là 10 nghìn đồng trên một biển số xe ô tô đưa ra đấu giá và 2 nghìn đồng trên một biển số xe mô tô, xe gắn máy đưa ra đấu giá.\",\n      \"source_unit_id\": \"b4\",\n      \"road_domain\": true,\n      \"classification\": \"normative\",\n      \"subject\": \"tổ chức hành nghề đấu giá tài sản\",\n      \"vehicle\": \"xe ô tô, xe mô tô, xe gắn máy\",\n      \"action\": \"được thanh toán chi phí đấu giá trên mỗi biển số xe đưa ra đấu giá\",\n      \"conditions\": [\n        \"tính trên mỗi biển số xe đưa ra đấu giá\"\n      ],\n      \"thresholds\": [\n        \"10.000 đồng/biển số xe ô tô đưa ra đấu giá\",\n        \"2.000 đồng/biển số xe mô tô, xe gắn máy đưa ra đấu giá\"\n      ],\n      \"exceptions\": [],\n      \"topic\": \"chi phí đấu giá biển số xe\"\n    }\n  ],\n  \"unresolved_scope\": [],\n  \"completeness_notes\": \"Trích xuất đầy đủ các quy định về hợp đồng dịch vụ đấu giá, mức giá dịch vụ đấu giá và mức chi phí đấu giá thanh toán cho tổ chức hành nghề đấu giá tài sản tại Điều 10 Nghị định số 156/2024/NĐ-CP.\",\n  \"body_dispositions\": [\n    {\n      \"source_unit_id\": \"b1\",\n      \"status\": \"heading_locator\",\n      \"reason\": \"Tiêu đề Điều 10 về hợp đồng dịch vụ đấu giá, giá dịch vụ đấu giá, chi phí đấu giá thanh toán cho tổ chức hành nghề đấu giá tài sản\"\n    },\n    {\n      \"source_unit_id\": \"b2\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định về việc Bộ Công an ký hợp đồng dịch vụ đấu giá biển số xe với tổ chức hành nghề đấu giá tài sản\"\n    },\n    {\n      \"source_unit_id\": \"b3\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định về giá dịch vụ đấu giá thanh toán cho tổ chức hành nghề đấu giá tài sản đối với biển số xe đấu giá thành\"\n    },\n    {\n      \"source_unit_id\": \"b4\",\n      \"status\": \"extracted\",\n      \"reason\": \"Quy định về định mức chi phí đấu giá thanh toán cho tổ chức hành nghề đấu giá tài sản theo từng loại biển số xe đưa ra đấu giá\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7030,
+    "completion_tokens": 1300,
+    "total_tokens": 8330,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3515
+    }
+  }
+}

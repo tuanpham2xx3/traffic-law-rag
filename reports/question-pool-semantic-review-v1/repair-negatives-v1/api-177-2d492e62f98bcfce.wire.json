@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-Kw_kapm8N43Uz7sP0b6MsQw",
+  "object": "chat.completion",
+  "created": 1793330988,
+  "model": "gemini-3-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"authoring-wave-10::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage is about duties of traffic police in urgent situations (Article 38 of some other law or context), whereas the query asks about auction license plates exception in the 2024 Road Traffic Order and Safety Law.\"\n    },\n    {\n      \"id\": \"authoring-wave-10::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage deals with insurance scope under Decree 67/2023, completely unrelated to auction license plate exceptions.\"\n    },\n    {\n      \"id\": \"authoring-wave-13::repair-negative::1\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage details procedures for issuing vehicle circulation permits, whereas the query asks about the repeal of Decree 39/2023/NĐ-CP in Decree 156/2024/NĐ-CP.\"\n    },\n    {\n      \"id\": \"authoring-wave-13::repair-negative::2\",\n      \"support\": \"none\",\n      \"supported_fact_indices\": [],\n      \"uncertain\": false,\n      \"needs_external_context\": false,\n      \"reason\": \"Candidate passage covers insurance liability under Decree 67/2023, completely unrelated to the repeal of Decree 39/2023/NĐ-CP.\"\n    }\n  ]\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4143,
+    "completion_tokens": 447,
+    "total_tokens": 4590
+  }
+}
