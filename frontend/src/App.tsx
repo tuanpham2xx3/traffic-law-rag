@@ -111,6 +111,7 @@ function App() {
   const [analyticsConsent, setAnalyticsConsentState] = useState(() => getAnalyticsConsent())
   const activeRequestCleanup = useRef<(() => void) | null>(null)
   const activeRequestTarget = useRef<{ conversationId: string; messageId: string } | null>(null)
+  const activeRequestToken = useRef<symbol | null>(null)
   const requestInFlight = useRef(false)
   const timelineRef = useRef<HTMLDivElement | null>(null)
   const sidebarResizeRef = useRef<{ pointerId: number; startX: number; startWidth: number } | null>(null)
@@ -187,6 +188,12 @@ function App() {
         if (cancelled) return
         const recovery = userFacingErrorState(error)
         setOperationError(`Chưa tải được lịch sử hội thoại: ${recovery.message}`)
+        setConversations((current) => {
+          if (current.length > 0) return current
+          const fallback = createConversation()
+          setActiveId(fallback.id)
+          return [fallback]
+        })
         if (recovery.requiresSessionRecovery) setSession({ status: 'missing', message: recovery.message })
       })
       .finally(() => {
@@ -251,6 +258,16 @@ function App() {
       window.removeEventListener('focus', reconnectNow)
     }
   }, [session.status])
+
+  useEffect(() => {
+    return () => {
+      activeRequestToken.current = null
+      activeRequestCleanup.current?.()
+      activeRequestCleanup.current = null
+      activeRequestTarget.current = null
+      requestInFlight.current = false
+    }
+  }, [])
 
   useEffect(() => {
     try {
@@ -394,6 +411,9 @@ function App() {
       setOperationError(`Chưa xóa được hội thoại: ${userFacingError(error)}`)
       return
     }
+    if (activeRequestTarget.current?.conversationId === id) {
+      cancelActiveRequest()
+    }
     const remaining = conversations.filter((item) => item.id !== id)
     if (remaining.length === 0) {
       const next = createConversation()
@@ -457,6 +477,8 @@ function App() {
       return
     }
 
+    const requestToken = Symbol('request')
+    activeRequestToken.current = requestToken
     requestInFlight.current = true
     setIsSending(true)
     setComposer('')
@@ -505,6 +527,7 @@ function App() {
         clarificationId: clarification?.id,
         clarificationAction: clarification?.action,
       })
+      if (activeRequestToken.current !== requestToken) return
       trackQuestionSubmitted()
       const resolvedConversationId = accepted.conversationId
       admittedConversationId = resolvedConversationId
@@ -521,29 +544,42 @@ function App() {
       let cancelled = false
       let pollingStarted = false
       const startPolling = (connectionError: string) => {
-        if (pollingStarted) return
+        if (pollingStarted || cancelled || activeRequestToken.current !== requestToken) return
         pollingStarted = true
         updateAssistant(resolvedConversationId, assistantMessage.id, {
           errorClass: 'Kết nối trực tiếp bị gián đoạn. Đang tiếp tục chờ kết quả.',
         })
         void pollRequestStatus(accepted.requestId, {
-          onStage: (stage) => updateAssistant(resolvedConversationId, assistantMessage.id, { stage }),
-          shouldStop: () => cancelled,
+          onStage: (stage) => {
+            if (cancelled || activeRequestToken.current !== requestToken) return
+            updateAssistant(resolvedConversationId, assistantMessage.id, { stage })
+          },
+          shouldStop: () => cancelled || activeRequestToken.current !== requestToken,
         })
-          .then((payload) => completeAssistant(resolvedConversationId, assistantMessage.id, payload))
+          .then((payload) => {
+            if (cancelled || activeRequestToken.current !== requestToken) return
+            completeAssistant(resolvedConversationId, assistantMessage.id, payload, requestToken)
+          })
           .catch((pollError) => {
+            if (cancelled || activeRequestToken.current !== requestToken) return
             const recovery = userFacingErrorState(pollError)
             if (recovery.requiresSessionRecovery) {
               setSession({ status: 'missing', message: recovery.message })
             }
-            failAssistant(resolvedConversationId, assistantMessage.id, `${connectionError} ${recovery.message}`)
+            failAssistant(resolvedConversationId, assistantMessage.id, `${connectionError} ${recovery.message}`, requestToken)
           })
       }
       let cleanup: () => void
       try {
         cleanup = subscribeToRequest(accepted.eventUrl, {
-          onStage: (stage) => updateAssistant(resolvedConversationId, assistantMessage.id, { stage }),
-          onCompleted: (payload) => completeAssistant(resolvedConversationId, assistantMessage.id, payload),
+          onStage: (stage) => {
+            if (cancelled || activeRequestToken.current !== requestToken) return
+            updateAssistant(resolvedConversationId, assistantMessage.id, { stage })
+          },
+          onCompleted: (payload) => {
+            if (cancelled || activeRequestToken.current !== requestToken) return
+            completeAssistant(resolvedConversationId, assistantMessage.id, payload, requestToken)
+          },
           onError: startPolling,
         })
       } catch (error) {
@@ -551,18 +587,24 @@ function App() {
         startPolling(error instanceof Error ? error.message : 'Không mở được kết nối trực tiếp.')
       }
       const target = activeRequestTarget.current
-      if (target?.conversationId === resolvedConversationId && target.messageId === assistantMessage.id) {
+      if (
+        activeRequestToken.current === requestToken &&
+        target?.conversationId === resolvedConversationId &&
+        target.messageId === assistantMessage.id
+      ) {
         activeRequestCleanup.current = () => {
           cancelled = true
           cleanup()
         }
       } else {
+        cancelled = true
         cleanup()
       }
     } catch (error) {
+      if (activeRequestToken.current !== requestToken) return
       const recovery = userFacingErrorState(error)
       if (admittedConversationId) {
-        failAssistant(admittedConversationId, assistantMessage.id, recovery.message)
+        failAssistant(admittedConversationId, assistantMessage.id, recovery.message, requestToken)
         return
       }
       setComposer(message)
@@ -584,9 +626,7 @@ function App() {
           message: recovery.message,
         })
       }
-      requestInFlight.current = false
-      activeRequestTarget.current = null
-      setIsSending(false)
+      cancelActiveRequest()
     }
   }
 
@@ -598,9 +638,8 @@ function App() {
     }))
   }
 
-  function finishRequest(conversationId: string, messageId: string) {
-    const target = activeRequestTarget.current
-    if (!target || target.conversationId !== conversationId || target.messageId !== messageId) return
+  function cancelActiveRequest() {
+    activeRequestToken.current = null
     activeRequestCleanup.current?.()
     activeRequestCleanup.current = null
     activeRequestTarget.current = null
@@ -608,61 +647,75 @@ function App() {
     setIsSending(false)
   }
 
-  function completeAssistant(conversationId: string, id: string, payload: AnswerPayload) {
-    const terminalStage = terminalStageFromPayload(payload)
-    const needsClarification =
-      payload.stage === 'needs_clarification' ||
-      payload.status === 'clarification_pending' ||
-      payload.status === 'needs_clarification'
-    if (needsClarification && !payload.clarification) {
-      failAssistant(conversationId, id, 'Hệ thống yêu cầu làm rõ nhưng thiếu nội dung câu hỏi. Vui lòng thử lại.')
-      return
-    }
-    if (needsClarification && payload.clarification) {
-      updateAssistant(conversationId, id, {
-        content: payload.clarification.question,
-        requestId: payload.request_id,
-        clarification: payload.clarification,
-        citations: [],
-        backendMessageId: undefined,
-        traceId: undefined,
-        errorClass: undefined,
-        stage: 'needs_clarification',
-      })
-      setSelectedCitation(null)
-      finishRequest(conversationId, id)
-      return
-    }
-    const citations = normalizeCitations(payload)
-    const finalStage = terminalStage === 'refused' ? 'refused' : payload.ok === false ? 'failed' : terminalStage
-    updateAssistant(conversationId, id, {
-      content: answerTextFromPayload(payload),
-      citations,
-      requestId: payload.request_id,
-      backendMessageId: payload.assistant_message_id ?? payload.message_id,
-      traceId: payload.safe_trace_id ?? payload.request_id,
-      errorClass: payload.error?.class,
-      outcome: payload.outcome,
-      animateResponse: true,
-      stage: finalStage,
-    })
-    trackAnswerCompleted({
-      status: finalStage,
-      modelId: typeof payload.meta?.gemini === 'object' && payload.meta.gemini ? String((payload.meta.gemini as Record<string, unknown>).model_id ?? '') : undefined,
-      cacheHit: Boolean(payload.meta?.cache_hit),
-    })
-    setSelectedCitation(payload.status === 'completed' ? citations[0] ?? null : null)
-    finishRequest(conversationId, id)
+  function finishRequest(conversationId: string, messageId: string, requestToken?: symbol) {
+    if (requestToken && activeRequestToken.current !== requestToken) return
+    const target = activeRequestTarget.current
+    if (!target || target.conversationId !== conversationId || target.messageId !== messageId) return
+    cancelActiveRequest()
   }
 
-  function failAssistant(conversationId: string, id: string, error: string) {
-    updateAssistant(conversationId, id, {
-      content: error,
-      stage: 'failed',
-      errorClass: error,
-      citations: [],
-    })
-    finishRequest(conversationId, id)
+  function completeAssistant(conversationId: string, id: string, payload: AnswerPayload, requestToken?: symbol) {
+    if (requestToken && activeRequestToken.current !== requestToken) return
+    try {
+      const terminalStage = terminalStageFromPayload(payload)
+      const needsClarification =
+        payload.stage === 'needs_clarification' ||
+        payload.status === 'clarification_pending' ||
+        payload.status === 'needs_clarification'
+      if (needsClarification && !payload.clarification) {
+        failAssistant(conversationId, id, 'Hệ thống yêu cầu làm rõ nhưng thiếu nội dung câu hỏi. Vui lòng thử lại.', requestToken)
+        return
+      }
+      if (needsClarification && payload.clarification) {
+        updateAssistant(conversationId, id, {
+          content: payload.clarification.question,
+          requestId: payload.request_id,
+          clarification: payload.clarification,
+          citations: [],
+          backendMessageId: undefined,
+          traceId: undefined,
+          errorClass: undefined,
+          stage: 'needs_clarification',
+        })
+        setSelectedCitation(null)
+        return
+      }
+      const citations = normalizeCitations(payload)
+      const finalStage = terminalStage === 'refused' ? 'refused' : payload.ok === false ? 'failed' : terminalStage
+      updateAssistant(conversationId, id, {
+        content: answerTextFromPayload(payload),
+        citations,
+        requestId: payload.request_id,
+        backendMessageId: payload.assistant_message_id ?? payload.message_id,
+        traceId: payload.safe_trace_id ?? payload.request_id,
+        errorClass: payload.error?.class,
+        outcome: payload.outcome,
+        animateResponse: true,
+        stage: finalStage,
+      })
+      trackAnswerCompleted({
+        status: finalStage,
+        modelId: typeof payload.meta?.gemini === 'object' && payload.meta.gemini ? String((payload.meta.gemini as Record<string, unknown>).model_id ?? '') : undefined,
+        cacheHit: Boolean(payload.meta?.cache_hit),
+      })
+      setSelectedCitation(payload.status === 'completed' ? citations[0] ?? null : null)
+    } finally {
+      finishRequest(conversationId, id, requestToken)
+    }
+  }
+
+  function failAssistant(conversationId: string, id: string, error: string, requestToken?: symbol) {
+    if (requestToken && activeRequestToken.current !== requestToken) return
+    try {
+      updateAssistant(conversationId, id, {
+        content: error,
+        stage: 'failed',
+        errorClass: error,
+        citations: [],
+      })
+    } finally {
+      finishRequest(conversationId, id, requestToken)
+    }
   }
 
   function terminalStageFromPayload(payload: AnswerPayload): RequestStage {
@@ -673,11 +726,7 @@ function App() {
 
   function stopRequest() {
     const target = activeRequestTarget.current
-    activeRequestCleanup.current?.()
-    activeRequestCleanup.current = null
-    activeRequestTarget.current = null
-    requestInFlight.current = false
-    setIsSending(false)
+    cancelActiveRequest()
     if (target) {
       updateAssistant(target.conversationId, target.messageId, {
         content: 'Đã dừng chờ kết quả trên thiết bị này.',

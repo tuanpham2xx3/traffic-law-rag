@@ -13,7 +13,8 @@ def numeric_values(text):
 
 def reference_audit(answer, cited_chunks):
     folded=normalize_text(answer)
-    baseline=folded
+    answer_without_list_ordinals=re.sub(r'(?m)^\s*\d+[.)]\s+',' ',str(answer or ''))
+    baseline=normalize_text(answer_without_list_ordinals)
     # Match the legacy guard's existing labelled symbol/location treatment.
     for c in cited_chunks:
         symbol=normalize_text(str(c.get('official_symbol') or ''))

@@ -6,7 +6,7 @@ import re
 from .rf15_planner import CAR_LABEL, MOTORCYCLE_LABEL, extract_situation
 from .rf15_schema import AnswerCase, LegalAnswerPlan, PlannedIssue, TrafficSituation
 from .legal_evidence_profiles import profile_intent_for_action, profile_intent_for_v2_intent
-from .parser_v2.schema import ParseResultV2
+from .parser_v2.schema import Intent, ParseResultV2
 from .rf15_leaf_policy import resolve_leaf_policy
 from .scenario_schema import QUERY_EXACT_CITATION, QUERY_VALIDITY, ScenarioParseResult
 from .situation_parser import parse_situation
@@ -96,14 +96,21 @@ def build_legal_answer_plan(
     if len(parsed.issues) > MAX_ISSUES:
         return LegalAnswerPlan("clarify", reason_codes=("issue_cap_exceeded",))
     v2_by_id = {issue.issue_id: issue for issue in v2_result.issues} if v2_result is not None else {}
+    query_folded = strip_vietnamese_accents(query)
     issues_list = []
     for issue in parsed.issues:
         typed_issue = v2_by_id.get(issue.issue_id)
-        profile_intent = (
-            profile_intent_for_v2_intent(typed_issue.intent)
-            if typed_issue is not None
-            else profile_intent_for_action(issue.action)
-        )
+        if typed_issue is not None:
+            profile_intent = profile_intent_for_v2_intent(typed_issue.intent)
+            if typed_issue.intent == Intent.DRIVER_LICENSE:
+                if any(term in query_folded for term in ("con hieu luc", "het hieu luc", "mat hieu luc")) and not any(
+                    term in query_folded for term in ("bi phat", "xu phat", "phat tien", "muc phat")
+                ):
+                    profile_intent = None
+                elif "het han" in query_folded:
+                    profile_intent = "expired_driver_license"
+        else:
+            profile_intent = profile_intent_for_action(issue.action)
         issues_list.append(PlannedIssue(
             issue.issue_id,
             issue.action,
@@ -164,6 +171,8 @@ def build_legal_answer_plan(
         parsed_by_id = {issue.issue_id: issue for issue in parsed.issues}
         def case_issue(issue: PlannedIssue, *, label: str, vehicle: str) -> PlannedIssue:
             focused_query = _focused_leaf_query(label=label, issue=parsed_by_id[issue.issue_id])
+            if issue.profile_intent == "expired_driver_license" and re.search(r"\bduoi\s+(?:0?1|mot)\s+nam\b", query_folded):
+                focused_query = f"{focused_query} giay phep lai xe het han duoi 01 nam"
             if issue.profile_intent == "speeding" and root_situation.speed_excess_kmh is not None:
                 focused_query = f"{focused_query} vuot toc do {root_situation.speed_excess_kmh:g} km/h"
             elif (

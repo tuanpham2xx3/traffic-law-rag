@@ -338,7 +338,10 @@ def verify_legal_candidate_answer(
     if answer_terms and overlap_ratio < 0.45:
         issues.append({"code": "legal_candidate_answer_low_support", "severity": "error", "message": "answer wording is insufficiently supported by cited evidence"})
 
-    numeric_answer = answer_folded
+    # Strip line-leading list ordinals (e.g. "1. ", "2) ") so markdown/numbered
+    # structure is never misread as an invented legal fine or quantity.
+    answer_without_list_ordinals = re.sub(r"(?m)^\s*\d+[.)]\s+", " ", str(answer or ""))
+    numeric_answer = normalize_text(answer_without_list_ordinals)
     for chunk in cited_chunks:
         symbol = normalize_text(str(chunk.get("official_symbol") or ""))
         if symbol:

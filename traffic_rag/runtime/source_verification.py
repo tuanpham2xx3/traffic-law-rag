@@ -105,6 +105,14 @@ def forbidden_claim_match(claim: str, answer: str, *, threshold: float = 0.9) ->
         best_recall = max(best_recall, recall)
         if recall < threshold:
             continue
+        # Composite transition predicates ("tự động mất hiệu lực", "hết hiệu lực ngay")
+        # must appear as cohesive predicates rather than scattered token overlap
+        # (e.g., "từ" + "động cơ" + "có hiệu lực" or "đến hết thời hạn" + "hiệu lực").
+        if any(
+            predicate in claim_norm and predicate not in unit_norm
+            for predicate in ("tu dong mat hieu luc", "het hieu luc ngay")
+        ):
+            continue
         if _has_scope_mismatch(claim_norm, unit_norm):
             continue
         if _has_numeric_unit_mismatch(claim_norm, unit_norm):

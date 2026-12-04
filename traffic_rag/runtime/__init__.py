@@ -358,6 +358,9 @@ class ProductionRuntime:
                 reranker_batch_size=self.config.reranker_batch_size,
                 reranker_max_latency_ms=self.config.reranker_max_latency_ms,
                 reranker_threads=self.config.reranker_threads,
+                claim_evidence_union_enabled=self.config.claim_evidence_union_enabled,
+                article_clause_expansion_enabled=self.config.article_clause_expansion_enabled,
+                article_clause_pull_max_per_article=self.config.article_clause_pull_max_per_article,
             )
         )
         self._retrievers[variant] = retriever
@@ -459,12 +462,12 @@ class ProductionRuntime:
                 failure_stage="source_verification",
                 route_decision={"reference_gate": reference_gap},
             )
-        rf15_owns_registration_contract = (
-            reviewed_profile == "online_new_vehicle_registration"
+        rf15_owns_contract = (
+            reviewed_profile in {"online_new_vehicle_registration", "nd168_expired_car_under_one_year"}
             and rf15_flags.enabled
             and not rf15_flags.kill_switch
         )
-        if reviewed_contract is not None and not rf15_owns_registration_contract:
+        if reviewed_contract is not None and not rf15_owns_contract:
             profile = str(reviewed_contract["profile"])
             citations = list(reviewed_contract["citations"])
             return AnswerResult({
@@ -712,6 +715,13 @@ class ProductionRuntime:
                         }
                         and (
                             issue.family != "conversation_fallback"
+                            or (
+                                infer_profile_intent(query) is None
+                                and not any(
+                                    term in normalize_text(query)
+                                    for term in ("bi phat", "xu phat", "muc phat", "phat tien", "bi xu ly")
+                                )
+                            )
                             or any(term in query.casefold() for term in SOFT_FALLBACK_RETRIEVAL_TERMS)
                         )
                         for issue in multi_plan.issues
@@ -736,7 +746,7 @@ class ProductionRuntime:
                 # retrieval merely because the planner mode was "direct".
                 single_profile_id = single_policy.evidence_profile_id
                 if single_policy.disposition == "clarify":
-                    question = self._rf15_clarification_text(single_policy.missing_slots)
+                    question = f"Bạn vui lòng cho biết {self._rf15_clarification_text(single_policy.missing_slots)} để mình tra đúng quy định."
                     return with_slot_trace(AnswerResult({
                         "ok": True, "request_id": request_id, "status": "needs_clarification",
                         "answer": question,
