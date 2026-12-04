@@ -358,6 +358,9 @@ class ProductionRuntime:
                 reranker_batch_size=self.config.reranker_batch_size,
                 reranker_max_latency_ms=self.config.reranker_max_latency_ms,
                 reranker_threads=self.config.reranker_threads,
+                claim_evidence_union_enabled=self.config.claim_evidence_union_enabled,
+                article_clause_expansion_enabled=self.config.article_clause_expansion_enabled,
+                article_clause_pull_max_per_article=self.config.article_clause_pull_max_per_article,
             )
         )
         self._retrievers[variant] = retriever
