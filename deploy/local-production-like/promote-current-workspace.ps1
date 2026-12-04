@@ -1,7 +1,7 @@
 param(
     [string]$Root = "/home/tuan/traffic-rag-local",
-    [string]$ExpectedRuntimeVersion = "traffic-rag-production-runtime-v4",
-    [string]$ExpectedRetrieverConfigVersion = "r2-runtime-adapter-v2",
+    [string]$ExpectedRuntimeVersion = "traffic-rag-production-runtime-v5",
+    [string]$ExpectedRetrieverConfigVersion = "r2-runtime-adapter-v3-reference-anchors",
     [string]$ExpectedApiHost = "local-apihoidapgiaothong.example.test",
     [string]$ReleaseId = "",
     [switch]$VerifyOnly,
