@@ -505,6 +505,17 @@ def _assess_claim(
     facet_bonus = _answer_facet_bonus(claim.normalized_text, body) if covers else 0.0
     if facet_bonus:
         reason_codes.append("direct_answer_facet")
+    is_form_template = (
+        "can dien thong tin" in body
+        or (body.count("mau so ") >= 2 and len(body) > 3000)
+    )
+    query_requests_form = any(
+        marker in claim.normalized_text
+        for marker in ("mau so", "bieu mau", "so bao cao", "phoi ")
+    )
+    form_template_penalty = -500.0 if (is_form_template and not query_requests_form) else 0.0
+    if form_template_penalty:
+        reason_codes.append("blank_form_template_penalized")
     score = (
         24.0 * overlap_count
         + 18.0 * overlap_ratio
@@ -517,6 +528,7 @@ def _assess_claim(
         + (180.0 if method_support else 0.0)
         + (700.0 if location_contrast_support else 0.0)
         + facet_bonus
+        + form_template_penalty
         + 10.0 * _rank_score(chunk_id, rank_by_id, score_by_id)
         + (4.0 if location_match else 0.0)
         + (4.0 if polarity_match else 0.0)

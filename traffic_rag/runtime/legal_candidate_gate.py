@@ -246,6 +246,16 @@ def evaluate_legal_candidate_gate(
             if max_retrieval_score > 0.0
             else 0.0
         )
+        is_form_template = (
+            "can dien thong tin" in folded
+            or (folded.count("mau so ") >= 2 and len(folded) > 3000)
+        )
+        query_folded = normalize_text(query)
+        query_requests_form = any(
+            marker in query_folded
+            for marker in ("mau so", "bieu mau", "so bao cao", "phoi ")
+        )
+        form_template_penalty = -500.0 if (is_form_template and not query_requests_form) else 0.0
         ranking_score = (
             (4.0 * normalized_retrieval_score)
             + (24.0 * overlap)
@@ -254,6 +264,7 @@ def evaluate_legal_candidate_gate(
             + (12.0 * trigram_hits)
             + (4.0 if rank_by_id.get(chunk_id, 10_000) <= 10 else 0.0)
             + (100.0 if targeted else 0.0)
+            + form_template_penalty
         )
         # For an explicit multi-part legal-unit target, preserve the complete
         # reviewed set before neighbouring chunks; otherwise a three-chunk cap

@@ -2168,6 +2168,13 @@ def _prompt(
             "do not answer a sibling action, and cite only evidence for this leaf. "
             f"Required action: {json.dumps(str(rf15_leaf_contract.get('required_action') or ''), ensure_ascii=False)}."
         )
+        if not legal_candidate and len(allowed_citations) > 1:
+            leaf_mapping = {"citations": list(allowed_citations)}
+            leaf_instruction += (
+                " Every allowed citation is required to cover all legal provisions of this leaf. "
+                "Required output mapping JSON: "
+                f"{json.dumps(leaf_mapping, ensure_ascii=False, sort_keys=True)}."
+            )
     candidate_instruction = ""
     if legal_candidate:
         candidate_instruction = (

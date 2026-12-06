@@ -73,6 +73,26 @@ def extract_quantities(value: str | NormalizedText) -> tuple[QuantityV2, ...]:
         )
         occupied.append((source.start, source.end))
 
+    open_lower_re = re.compile(
+        rf"(?:qua|vuot)\s+toc\s+do(?:\s+quy\s+dinh)?\s+(?P<lower_word>tren|hon)\s+(?P<lower>{_NUM})\s*(?P<unit>{_SPEED_UNIT})\b"
+    )
+    for match in open_lower_re.finditer(text):
+        source = _span(normalized, match)
+        if _overlaps(source, occupied):
+            continue
+        found.append(
+            QuantityV2(
+                kind=QuantityKind.SPEED_EXCESS,
+                lower=_number(match.group("lower")),
+                upper=None,
+                lower_inclusive=False,
+                upper_inclusive=None,
+                unit="km/h",
+                source_span=source,
+            )
+        )
+        occupied.append((source.start, source.end))
+
     speed_re = re.compile(rf"(?P<num>{_NUM})\s*(?P<unit>{_SPEED_UNIT})\b")
     speed_matches: list[tuple[re.Match[str], QuantityKind]] = []
     for match in speed_re.finditer(text):

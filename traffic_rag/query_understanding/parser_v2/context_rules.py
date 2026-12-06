@@ -103,8 +103,19 @@ def classify_assertion_evidence(
     before_start = max(segment.normalized_start, candidate.normalized_start - 28)
     before = normalized.text[before_start : candidate.normalized_start]
     whole = segment.text
+    rule_question = re.search(
+        r"\b(?:quy dinh|quy tac|co duoc|co bi phat|muc phat|phat the nao|ap dung muc nao|la gi|nhu the nao|ra sao|bao lau|o dau|(?:phai|can)\s+(?:\w+\s+){0,3}gi)\b",
+        whole,
+    )
+    first_person_actor = re.search(r"\b(?:toi|minh|em|anh|chi)\b", whole)
     hypothetical = re.search(r"\b(?:neu|gia su|gia nhu|truong hop neu)\b", whole)
-    if hypothetical:
+    is_third_person_conditional_rule = bool(
+        hypothetical
+        and hypothetical.group(0) == "neu"
+        and rule_question is not None
+        and first_person_actor is None
+    )
+    if hypothetical and not is_third_person_conditional_rule:
         return AssertionEvidenceV2(
             assertion=Assertion.HYPOTHETICAL,
             source_span=normalized.original_span(
@@ -120,9 +131,9 @@ def classify_assertion_evidence(
             assertion=Assertion.DENIED,
             source_span=normalized.original_span(before_start + denied.start(), denied_end),
         )
-    rule_question = re.search(r"\b(?:quy dinh|quy tac|co duoc|co bi phat|muc phat|phat the nao|la gi|nhu the nao)\b", whole)
-    if rule_question and not re.search(
-        r"\b(?:toi|minh|em|anh|chi|tai xe|nguoi dieu khien)\b", whole
+    if rule_question and (
+        is_third_person_conditional_rule
+        or not re.search(r"\b(?:toi|minh|em|anh|chi|tai xe|nguoi dieu khien)\b", whole)
     ):
         return AssertionEvidenceV2(
             assertion=Assertion.RULE_QUESTION,
