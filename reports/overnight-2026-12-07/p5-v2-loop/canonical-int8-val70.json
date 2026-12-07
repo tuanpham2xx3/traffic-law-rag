@@ -1,0 +1,157 @@
+{
+  "run_id": "canonical-int8",
+  "gate1_pass": false,
+  "role_group_decision": "RETAIN_BASELINE",
+  "role_group_drops": [
+    {
+      "dimension": "diagnostic_role",
+      "label": "actor_vehicle_scope",
+      "n": 50,
+      "base_ndcg10": 0.8815642915923272,
+      "cand_ndcg10": 0.8116442632742714,
+      "delta": -0.06992002831805577
+    },
+    {
+      "dimension": "diagnostic_role",
+      "label": "condition_exception_polarity",
+      "n": 22,
+      "base_ndcg10": 0.8822058984160428,
+      "cand_ndcg10": 0.8346670665507349,
+      "delta": -0.04753883186530794
+    },
+    {
+      "dimension": "diagnostic_role",
+      "label": "cross_reference_relation",
+      "n": 8,
+      "base_ndcg10": 0.8531458989335535,
+      "cand_ndcg10": 0.8090162321493615,
+      "delta": -0.044129666784192056
+    },
+    {
+      "dimension": "diagnostic_role",
+      "label": "multi_fact_completeness",
+      "n": 12,
+      "base_ndcg10": 0.9371406529823233,
+      "cand_ndcg10": 0.9022385968508913,
+      "delta": -0.03490205613143205
+    },
+    {
+      "dimension": "diagnostic_role",
+      "label": "natural_language_robustness",
+      "n": 19,
+      "base_ndcg10": 0.9157328232452252,
+      "cand_ndcg10": 0.8713930859980853,
+      "delta": -0.04433973724713991
+    },
+    {
+      "dimension": "diagnostic_role",
+      "label": "numeric_or_threshold",
+      "n": 28,
+      "base_ndcg10": 0.8969848941272134,
+      "cand_ndcg10": 0.833810391694411,
+      "delta": -0.06317450243280243
+    },
+    {
+      "dimension": "difficulty",
+      "label": "D2",
+      "n": 46,
+      "base_ndcg10": 0.8809559538919667,
+      "cand_ndcg10": 0.8351959107461618,
+      "delta": -0.04576004314580484
+    },
+    {
+      "dimension": "difficulty",
+      "label": "D3",
+      "n": 22,
+      "base_ndcg10": 0.9024172906104942,
+      "cand_ndcg10": 0.8142794481792555,
+      "delta": -0.08813784243123879
+    },
+    {
+      "dimension": "risk",
+      "label": "R2",
+      "n": 32,
+      "base_ndcg10": 0.8961359366339748,
+      "cand_ndcg10": 0.8608611994610141,
+      "delta": -0.0352747371729607
+    },
+    {
+      "dimension": "risk",
+      "label": "R3",
+      "n": 38,
+      "base_ndcg10": 0.8868632710572144,
+      "cand_ndcg10": 0.8057596593109526,
+      "delta": -0.0811036117462618
+    },
+    {
+      "dimension": "style",
+      "label": "direct",
+      "n": 43,
+      "base_ndcg10": 0.8685418808658281,
+      "cand_ndcg10": 0.8104208673363283,
+      "delta": -0.05812101352949972
+    },
+    {
+      "dimension": "style",
+      "label": "resolved_followup",
+      "n": 6,
+      "base_ndcg10": 0.9531303490873999,
+      "cand_ndcg10": 0.89125511429048,
+      "delta": -0.06187523479691992
+    },
+    {
+      "dimension": "style",
+      "label": "scenario",
+      "n": 8,
+      "base_ndcg10": 0.9104248834785722,
+      "cand_ndcg10": 0.8607184239500272,
+      "delta": -0.04970645952854502
+    },
+    {
+      "dimension": "topic",
+      "label": "sanctions_violations",
+      "n": 39,
+      "base_ndcg10": 0.8885619632039491,
+      "cand_ndcg10": 0.7934961208730961,
+      "delta": -0.09506584233085302
+    },
+    {
+      "dimension": "topic",
+      "label": "traffic_rules_safety",
+      "n": 18,
+      "base_ndcg10": 0.9124882090502943,
+      "cand_ndcg10": 0.8906824048239176,
+      "delta": -0.02180580422637668
+    }
+  ],
+  "guarded_group_count": 17,
+  "macro": {
+    "ndcg10": 0.8309489348081236,
+    "mrr10": 0.7727551020408163,
+    "all_fact_coverage10": 0.9857142857142858,
+    "fact_recall10": 0.9857142857142858,
+    "fact_recall20": 1.0,
+    "document_mismatch10": 0.014285714285714285
+  },
+  "delta_ndcg10_ci95": {
+    "mean_delta": -0.06015326908418127,
+    "ci95_low": -0.10530676822766896,
+    "ci95_high": -0.01677618771403509
+  },
+  "diag_ranks": {
+    "v3-val-007": {
+      "1": 1,
+      "0": 7
+    },
+    "v3-val-026": {
+      "1": 1,
+      "0": 2
+    }
+  },
+  "locked_test_read": false,
+  "model_promoted": false,
+  "cpu_latency_50cands_ms": {
+    "p50": 3880.85,
+    "p95": 5112.39
+  }
+}
