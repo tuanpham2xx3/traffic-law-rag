@@ -74,14 +74,21 @@ def _speed_excess_band(text: str) -> tuple[float | None, float | None, bool | No
         r"(?P<upper_word>den|toi|duoi)\s*(?P<upper>\d+(?:[,.]\d+)?)\s*km\s*/?\s*h",
         text,
     )
-    if not match:
-        return None, None, None, None
-    return (
-        float(match.group("lower").replace(",", ".")),
-        float(match.group("upper").replace(",", ".")),
-        match.group("lower_word") != "tren",
-        match.group("upper_word") != "duoi",
+    if match:
+        return (
+            float(match.group("lower").replace(",", ".")),
+            float(match.group("upper").replace(",", ".")),
+            match.group("lower_word") != "tren",
+            match.group("upper_word") != "duoi",
+        )
+    open_lower = re.search(
+        r"(?:qua\s+toc\s+do(?:\s+quy\s+dinh)?|vuot\s+toc\s+do(?:\s+quy\s+dinh)?|toc\s+do\s+quy\s+dinh)\s+"
+        r"(?:tren|hon)\s*(\d+(?:[,.]\d+)?)\s*km\s*/?\s*h(?!\s*(?:den|toi|duoi|-))\b",
+        text,
     )
+    if open_lower:
+        return float(open_lower.group(1).replace(",", ".")), None, False, None
+    return None, None, None, None
 
 
 def _alcohol_measurement(text: str) -> tuple[float | None, str | None]:
@@ -153,10 +160,17 @@ def _vehicle_scenarios(situation: TrafficSituation, query: str) -> tuple[Scenari
         else:
             lower = situation.speed_excess_lower_kmh
             upper = situation.speed_excess_upper_kmh
-            speed_key = f"range_{lower:g}_{upper:g}" if lower is not None and upper is not None else "range"
             lower_word = "tu" if situation.speed_excess_lower_inclusive else "tren"
-            upper_word = "den" if situation.speed_excess_upper_inclusive else "duoi"
-            speed_query = f"vuot toc do {lower_word} {lower:g} km/h {upper_word} {upper:g} km/h"
+            if lower is not None and upper is not None:
+                speed_key = f"range_{lower:g}_{upper:g}"
+                upper_word = "den" if situation.speed_excess_upper_inclusive else "duoi"
+                speed_query = f"vuot toc do {lower_word} {lower:g} km/h {upper_word} {upper:g} km/h"
+            elif lower is not None:
+                speed_key = f"over_{lower:g}"
+                speed_query = f"vuot toc do {lower_word} {lower:g} km/h"
+            else:
+                speed_key = "range"
+                speed_query = "vuot toc do"
         return tuple(
             Scenario(
                 f"speeding_{kind}_{speed_key}", label, order,
@@ -251,8 +265,15 @@ def plan_situation(query: str, *, max_scenarios: int = 2, situation_override: Tr
             "ask_clarification", situation, tuple(missing),
             clarification_question="Bạn điều khiển ô tô hay xe máy? Vui lòng cho biết nồng độ cồn đo được và đơn vị đo (mg/L khí thở hoặc mg/100mL máu).",
         )
-    if situation.violation_type == "speeding" and situation.speed_excess_kmh is None and (
-        situation.speed_excess_lower_kmh is None or situation.speed_excess_upper_kmh is None
+    has_open_speed_profile = (
+        situation.violation_type == "speeding"
+        and situation.speed_excess_lower_kmh is not None
+        and situation.speed_excess_upper_kmh is None
+        and situation.vehicle_type is not None
+        and resolve_evidence_profile("speeding", situation.vehicle_type, query, situation=situation) is not None
+    )
+    if situation.violation_type == "speeding" and situation.speed_excess_kmh is None and not (
+        situation.speed_excess_lower_kmh is not None and (situation.speed_excess_upper_kmh is not None or has_open_speed_profile)
     ):
         return SituationPlan("ask_clarification", situation, ("speed_excess_missing",), clarification_question="Ban vuot qua toc do cho phep bao nhieu km/h?")
     if situation.vehicle_type is None and situation.violation_type in {"speeding", "red_light", "alcohol", "vehicle_law"}:

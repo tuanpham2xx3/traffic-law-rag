@@ -71,6 +71,7 @@ _CHUNK_KHOAN_RE = re.compile(r"::khoan_(\d+[a-z]?)", re.IGNORECASE)
 _CHUNK_PHULUC_RE = re.compile(r"::phu_luc_([a-z0-9_]+)", re.IGNORECASE)
 
 ScorerFn = Callable[[str, Sequence[str]], Sequence[float]]
+PairScorerFn = Callable[[Sequence[tuple[str, str]]], Sequence[float]]
 
 
 @dataclass(frozen=True)
@@ -328,6 +329,7 @@ def run_claim_evidence_union(
     scorer: ScorerFn,
     *,
     config: UnionConfig | None = None,
+    pair_scorer: PairScorerFn | None = None,
 ) -> EvidenceUnionResult:
     """Score and order candidates via claim-wise decomposition and budgeted evidence union."""
     cfg = config or UnionConfig()
@@ -347,14 +349,12 @@ def run_claim_evidence_union(
     cids = [str(c["chunk_id"]) for c in candidates]
     locations = {str(c["chunk_id"]): extract_legal_location(c) for c in candidates}
 
-    global_raw = [float(s) for s in scorer(decomposition.original_query, passages)]
-    if len(global_raw) != len(candidates):
-        raise ValueError("scorer returned mismatched score count")
-    global_scores = dict(zip(cids, global_raw, strict=True))
-    global_order = sorted(cids, key=lambda cid: (-global_scores[cid], cid))
-    global_ranks = {cid: rank for rank, cid in enumerate(global_order, start=1)}
-
     if not decomposition.is_multi_claim:
+        global_raw = [float(s) for s in scorer(decomposition.original_query, passages)]
+        if len(global_raw) != len(candidates):
+            raise ValueError("scorer returned mismatched score count")
+        global_scores = dict(zip(cids, global_raw, strict=True))
+        global_order = sorted(cids, key=lambda cid: (-global_scores[cid], cid))
         n = len(global_order)
         synthetic = {cid: float(n - idx) for idx, cid in enumerate(global_order)}
         traces = tuple(
@@ -382,14 +382,61 @@ def run_claim_evidence_union(
             stats={"is_multi_claim": False, "scorer_calls": 1, "pool_size": n},
         )
 
+    effective_pair_scorer = pair_scorer
+    if effective_pair_scorer is None:
+        bound_self = getattr(scorer, "__self__", None)
+        candidate_fn = getattr(bound_self, "score_pairs", None)
+        if callable(candidate_fn):
+            effective_pair_scorer = candidate_fn
+
+    queries_to_score = [decomposition.original_query, *(claim.retrieval_query for claim in decomposition.claims)]
+    batched_pair_scoring = effective_pair_scorer is not None
+    scores_by_query: dict[str, list[float]] = {}
+    unique_pairs_count = 0
+    total_pairs_count = len(queries_to_score) * len(passages)
+
+    if effective_pair_scorer is not None:
+        pair_to_idx: dict[tuple[str, str], int] = {}
+        unique_pairs: list[tuple[str, str]] = []
+        for q_text in queries_to_score:
+            for passage in passages:
+                pair = (q_text, passage)
+                if pair not in pair_to_idx:
+                    pair_to_idx[pair] = len(unique_pairs)
+                    unique_pairs.append(pair)
+        unique_pairs_count = len(unique_pairs)
+        raw_pair_scores = [float(s) for s in effective_pair_scorer(unique_pairs)]
+        if len(raw_pair_scores) != len(unique_pairs):
+            raise ValueError("pair_scorer returned mismatched score count")
+        for q_text in queries_to_score:
+            if q_text not in scores_by_query:
+                scores_by_query[q_text] = [raw_pair_scores[pair_to_idx[(q_text, p)]] for p in passages]
+        scorer_calls = 1
+    else:
+        for q_text in queries_to_score:
+            if q_text in scores_by_query:
+                continue
+            q_scores = [float(s) for s in scorer(q_text, passages)]
+            if len(q_scores) != len(candidates):
+                raise ValueError(
+                    "scorer returned mismatched score count"
+                    if q_text == decomposition.original_query
+                    else "scorer returned mismatched claim score count"
+                )
+            scores_by_query[q_text] = q_scores
+        scorer_calls = len(scores_by_query)
+
+    global_raw = scores_by_query[decomposition.original_query]
+    global_scores = dict(zip(cids, global_raw, strict=True))
+    global_order = sorted(cids, key=lambda cid: (-global_scores[cid], cid))
+    global_ranks = {cid: rank for rank, cid in enumerate(global_order, start=1)}
+
     claim_scores_map: dict[str, dict[str, float]] = {}
     claim_orders: dict[str, list[str]] = {}
     claim_ranks_map: dict[str, dict[str, int]] = {}
     claim_top_scores: dict[str, float] = {}
     for claim in decomposition.claims:
-        scores_seq = [float(s) for s in scorer(claim.retrieval_query, passages)]
-        if len(scores_seq) != len(candidates):
-            raise ValueError("scorer returned mismatched claim score count")
+        scores_seq = scores_by_query[claim.retrieval_query]
         sc = dict(zip(cids, scores_seq, strict=True))
         order = sorted(cids, key=lambda cid: (-sc[cid], cid))
         claim_scores_map[claim.claim_id] = sc
@@ -526,7 +573,10 @@ def run_claim_evidence_union(
         stats={
             "is_multi_claim": True,
             "claim_count": len(decomposition.claims),
-            "scorer_calls": 1 + len(decomposition.claims),
+            "scorer_calls": scorer_calls,
+            "batched_pair_scoring": batched_pair_scoring,
+            "total_pairs": total_pairs_count,
+            "unique_pairs": unique_pairs_count if batched_pair_scoring else total_pairs_count,
             "pool_size": n,
             "sibling_slots_used": sum(1 for cid in ordered[:top_k] if reasons[cid] == "article_clause_sibling"),
         },
@@ -540,6 +590,8 @@ __all__ = [
     "EvidenceUnionResult",
     "GOLD_FORBIDDEN_FIELDS",
     "MAX_ATOMIC_CLAIMS",
+    "PairScorerFn",
+    "ScorerFn",
     "UnionConfig",
     "VERSION",
     "decompose_query_claims",

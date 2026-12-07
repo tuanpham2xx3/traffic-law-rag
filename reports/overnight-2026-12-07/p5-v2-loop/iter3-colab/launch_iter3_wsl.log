@@ -1,0 +1,82 @@
+=== [iter3] CU BEFORE ===
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+Current balance: 2482.71 compute units
+Usage rate: 9.59/hr
+Active assignments: 1
+[iter3] Trying GPU=A100 (timeout 90s)...
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[colab] Creating session 'p5-iter3'...
+[iter3] GPU=A100 failed/timed out (rc=124), cleaning up and trying next...
+[iter3] Trying GPU=L4 (timeout 90s)...
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[colab] Creating session 'p5-iter3'...
+[colab] Session READY.
+[iter3] Provisioned p5-iter3 on GPU=L4
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[p5-iter3] gpu-l4-s-usw4a0-39glfqrr5bw1q | Hardware: L4 | Shape: Standard | Variant: GPU | Status: IDLE
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+VM_KERNEL_READY
+[iter3] Uploading lite payload parts...
+Lite upload files: 8 (skipping 0 existing)
+Uploaded 1/8: p5_iter3_lite.part000 (2048.0 KB) in 1.6s
+Uploaded 2/8: p5_iter3_lite.part001 (2048.0 KB) in 3.4s
+Uploaded 3/8: p5_iter3_lite.part002 (2048.0 KB) in 5.2s
+Uploaded 4/8: p5_iter3_lite.part003 (2048.0 KB) in 6.0s
+Uploaded 5/8: p5_iter3_lite.part004 (2048.0 KB) in 6.8s
+Uploaded 6/8: p5_iter3_lite.part005 (2048.0 KB) in 7.5s
+Uploaded 7/8: p5_iter3_lite.part006 (218.6 KB) in 7.8s
+Uploaded 8/8: p5_iter3_lite.parts.json (0.3 KB) in 8.0s
+ALL_LITE_UPLOADS_DONE
+[iter3] Uploading p5_iter3_eval.zip and driver scripts...
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[colab] Uploaded '/mnt/c/PROJECT/GP/reports/overnight-2026-12-07/p5-v2-loop/iter3-colab/upload_parts/p5_iter3_eval.zip' to '/content/p5_iter3_eval.zip'
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[colab] Uploaded '/mnt/c/PROJECT/GP/reports/overnight-2026-12-07/p5-v2-loop/iter3-colab/colab_iter3_score_replay.py' to '/content/colab_iter3_score_replay.py'
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[colab] Uploaded '/mnt/c/PROJECT/GP/reports/overnight-2026-12-07/p5-v2-loop/iter3-colab/colab_iter3_train.py' to '/content/colab_iter3_train.py'
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[colab] Uploaded '/mnt/c/PROJECT/GP/reports/overnight-2026-12-07/p5-v2-loop/iter3-colab/colab_iter3_driver.py' to '/content/colab_iter3_driver.py'
+[iter3] Launching colab_iter3_driver.py detached on Colab VM...
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+DETACHED_PID 618
+[iter3] Detached launch complete. Kernel remains IDLE and safe to poll.

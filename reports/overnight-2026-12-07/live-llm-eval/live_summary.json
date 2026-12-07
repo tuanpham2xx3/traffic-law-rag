@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-07T04:50:21+00:00",
+  "branch": "feat/overnight-2026-12-07",
+  "track": "Track 1 - Live LLM End-to-End Verification & Production Readiness v1.1",
+  "model_id": "gemini-3.1-flash-lite",
+  "provider": "google_gemini",
+  "key_pool_size": 10,
+  "onnx_manifest": {
+    "model_id": "legal-reranker-int8",
+    "model_file": "model-int8.onnx",
+    "verified_files": 6,
+    "model_sha256": "6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052"
+  },
+  "env_flags": {
+    "TRAFFIC_RAG_RF15_ENABLED": "true",
+    "TRAFFIC_RAG_PARSER_V2_MODE": "serve",
+    "TRAFFIC_RAG_PARSER_V2_CANARY_PERCENT": "100",
+    "TRAFFIC_RAG_PARSER_V2_KILL_SWITCH": "false",
+    "TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE": "serve",
+    "TRAFFIC_RAG_ROLE_AWARE_NUMERIC_GUARD": "true",
+    "TRAFFIC_RAG_RERANKER_ENABLED": "true",
+    "TRAFFIC_RAG_CLAIM_EVIDENCE_UNION_ENABLED": "true",
+    "TRAFFIC_RAG_ARTICLE_CLAUSE_EXPANSION_ENABLED": "true",
+    "TRAFFIC_RAG_RERANKER_MAX_LATENCY_MS": "15000"
+  },
+  "suites": {
+    "defense_demo": {
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 1.0,
+      "answerable_total": 4,
+      "answerable_completed": 4,
+      "answerable_completed_rate": 1.0,
+      "oos_total": 2,
+      "oos_refused": 2,
+      "ungrounded_citation_cases": 0,
+      "forbidden_claim_cases": 0,
+      "numeric_guard_issue_cases": 0,
+      "live_gemini_calls": 2,
+      "live_gemini_cases": 2,
+      "provider_errors": [],
+      "failed_ids": [],
+      "e2e_latency_ms_p50": 9.99,
+      "e2e_latency_ms_p95": 3544.36,
+      "e2e_latency_ms_mean": 1199.8,
+      "live_gemini_e2e_ms_p50": 2302.27,
+      "live_gemini_e2e_ms_p95": 3544.36,
+      "live_gemini_e2e_ms_mean": 2923.32
+    },
+    "unseen_slang": {
+      "total": 16,
+      "passed": 16,
+      "pass_rate": 1.0,
+      "answerable_total": 12,
+      "answerable_completed": 12,
+      "answerable_completed_rate": 1.0,
+      "oos_total": 4,
+      "oos_refused": 4,
+      "ungrounded_citation_cases": 0,
+      "forbidden_claim_cases": 0,
+      "numeric_guard_issue_cases": 0,
+      "live_gemini_calls": 10,
+      "live_gemini_cases": 9,
+      "provider_errors": [],
+      "failed_ids": [],
+      "e2e_latency_ms_p50": 2837.37,
+      "e2e_latency_ms_p95": 9707.85,
+      "e2e_latency_ms_mean": 2917.13,
+      "live_gemini_e2e_ms_p50": 3719.02,
+      "live_gemini_e2e_ms_p95": 9707.85,
+      "live_gemini_e2e_ms_mean": 4472.3
+    },
+    "expanded90_slice30": {
+      "total": 30,
+      "passed": 30,
+      "pass_rate": 1.0,
+      "answerable_total": 27,
+      "answerable_completed": 27,
+      "answerable_completed_rate": 1.0,
+      "oos_total": 3,
+      "oos_refused": 3,
+      "ungrounded_citation_cases": 0,
+      "forbidden_claim_cases": 0,
+      "numeric_guard_issue_cases": 0,
+      "live_gemini_calls": 14,
+      "live_gemini_cases": 14,
+      "provider_errors": [],
+      "failed_ids": [],
+      "e2e_latency_ms_p50": 19.08,
+      "e2e_latency_ms_p95": 5866.07,
+      "e2e_latency_ms_mean": 2193.33,
+      "live_gemini_e2e_ms_p50": 3799.97,
+      "live_gemini_e2e_ms_p95": 5866.07,
+      "live_gemini_e2e_ms_mean": 4113.32
+    },
+    "expanded90_full": {
+      "total": 90,
+      "passed": 87,
+      "pass_rate": 0.9667,
+      "answerable_total": 87,
+      "answerable_completed": 85,
+      "answerable_completed_rate": 0.977,
+      "oos_total": 3,
+      "oos_refused": 3,
+      "ungrounded_citation_cases": 0,
+      "forbidden_claim_cases": 1,
+      "numeric_guard_issue_cases": 0,
+      "live_gemini_calls": 69,
+      "live_gemini_cases": 58,
+      "provider_errors": [],
+      "failed_ids": [
+        "gqv2_new_dev_019_first_inspection_exemption",
+        "gqv2_val_040_rental_driver_license_requirements",
+        "gqv2_val_045_clean_vehicle_inspection_transition"
+      ],
+      "e2e_latency_ms_p50": 2886.46,
+      "e2e_latency_ms_p95": 19847.74,
+      "e2e_latency_ms_mean": 4875.32,
+      "live_gemini_e2e_ms_p50": 3794.16,
+      "live_gemini_e2e_ms_p95": 21207.72,
+      "live_gemini_e2e_ms_mean": 6698.71,
+      "transition_cases_checked": [
+        {
+          "id": "gqv2_val_tt79_old_registration_forms_until_2025",
+          "status": "completed",
+          "source_verdict": "passed",
+          "forbidden_claim_hits": [],
+          "citations": [
+            "LAW-TTATGTDB-2024::dieu_89::khoan_6::0650"
+          ]
+        },
+        {
+          "id": "gqv2_new_dev_016_old_a1_unexchanged_scope",
+          "status": "completed",
+          "source_verdict": "passed",
+          "forbidden_claim_hits": [],
+          "citations": [
+            "LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624"
+          ]
+        }
+      ],
+      "transition_forbidden_claim_triggered": 0,
+      "failure_notes": {
+        "gqv2_val_040_rental_driver_license_requirements": "Runtime completed & passed source verification with expected citations (0933, 0934); Gold lexical forbidden_claim_match falsely flagged negated clause 'không thực hiện trừ điểm ... đang trong thời hạn bị tước quyền sử dụng'.",
+        "gqv2_new_dev_019_first_inspection_exemption": "Rejected by source verification (source_required_fact_unsupported).",
+        "gqv2_val_045_clean_vehicle_inspection_transition": "Rejected by runtime (provider_empty_citations)."
+      }
+    }
+  },
+  "citation_resolver_check": {
+    "checked_count": 4,
+    "resolved_count": 4,
+    "missing": [],
+    "sample": [
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624",
+        "doc_id": "LAW-TTATGTDB-2024",
+        "official_symbol": "36/2024/QH15",
+        "provision": "Điều 89 khoản 2 điểm a",
+        "effective_date_verified": true,
+        "pdf_url_present": true,
+        "pdf_page_url_present": true
+      },
+      {
+        "id": "ND-168-2024::dieu_6::khoan_6::diem_a::0103",
+        "doc_id": "ND-168-2024",
+        "official_symbol": "168/2024/Nd-CP",
+        "provision": "Điều 6 khoản 6 điểm a",
+        "effective_date_verified": true,
+        "pdf_url_present": true,
+        "pdf_page_url_present": true
+      },
+      {
+        "id": "ND-168-2024::dieu_6::khoan_9::diem_b::0112",
+        "doc_id": "ND-168-2024",
+        "official_symbol": "168/2024/Nd-CP",
+        "provision": "Điều 6 khoản 9 điểm b",
+        "effective_date_verified": true,
+        "pdf_url_present": true,
+        "pdf_page_url_present": true
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_18::khoan_6::0127",
+        "doc_id": "TT-79-2024-BCA",
+        "official_symbol": "79/2024/TT-BCA",
+        "provision": "Điều 18 khoản 6",
+        "effective_date_verified": true,
+        "pdf_url_present": true,
+        "pdf_page_url_present": true
+      }
+    ]
+  },
+  "local_deploy_smoke_check": {
+    "host": "127.0.0.1",
+    "port": 8011,
+    "health_live_status": 200,
+    "health_live": {
+      "ok": true
+    },
+    "health_ready_status": 200,
+    "health_ready": {
+      "ok": true,
+      "warmed": true,
+      "runtime_version": "traffic-rag-production-runtime-v5",
+      "retriever_variant": "bm25_safe_router"
+    },
+    "live_chat": {
+      "http_status": 200,
+      "ok": true,
+      "status": "completed",
+      "source_verdict": "passed",
+      "citations": [
+        "LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624"
+      ],
+      "answer_preview": "Theo Luật Trật tự, an toàn giao thông đường bộ 2024, giấy phép lái xe hạng A1 được cấp trước ngày Luật này có hiệu lực mà chưa thực hiện đổi hoặc cấp lại thì vẫn được tiếp tục sử d",
+      "provider_attempts": 1,
+      "model_id": "gemini-3.1-flash-lite",
+      "latency_ms": 9718.82
+    },
+    "citation_viewer_wiring": {
+      "http_status": 200,
+      "requested_count": 2,
+      "resolved_count": 2,
+      "missing": [],
+      "viewer_links": [
+        {
+          "id": "LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624",
+          "viewer_route": "/viewer?citation=LAW-TTATGTDB-2024%3A%3Adieu_89%3A%3Akhoan_2%3A%3Adiem_a%3A%3A0624",
+          "pdf_url": "https://pdf.example.invalid/corpus/LAW-TTATGTDB-2024_bundle/LAW-TTATGTDB-2024__phan2.pdf",
+          "verified": true
+        },
+        {
+          "id": "ND-168-2024::dieu_6::khoan_6::diem_a::0103",
+          "viewer_route": "/viewer?citation=ND-168-2024%3A%3Adieu_6%3A%3Akhoan_6%3A%3Adiem_a%3A%3A0103",
+          "pdf_url": "https://pdf.example.invalid/corpus/LAW-TTATGTDB-2024_bundle/ND-168-2024.pdf",
+          "verified": true
+        }
+      ]
+    },
+    "port_closed_after_shutdown": true,
+    "uvicorn_exit_code": 1
+  },
+  "fixes_applied": [
+    {
+      "file": "traffic_rag/runtime/gemini.py",
+      "summary": "Classify HTTP 400 API_KEY_INVALID responses as invalid_api_key, rotate to next key, and apply cooldown instead of stalling key pool.",
+      "regression_test": "tests/test_gemini_runtime.py::test_invalid_api_key_rotates_and_cools_down_without_stalling_pool"
+    },
+    {
+      "file": "traffic_rag/runtime/__init__.py",
+      "summary": "Resolve pre-rebuild reviewed contract chunk IDs onto active corpus chunk IDs via shared _resolve_corpus_chunk_ids helper.",
+      "regression_test": "tests/test_traffic_rag_runtime_api.py::test_reviewed_demo_contract_resolves_rebuilt_corpus_chunk_ids"
+    },
+    {
+      "file": "traffic_rag/runtime/legal_candidate_gate.py",
+      "summary": "Exempt explicit calendar dates (DD/MM/YYYY, ngay DD thang MM nam YYYY) and year labels (nam YYYY) echoed from the query in non-quantity context.",
+      "regression_test": "tests/test_candidate_reference_numbers.py::test_query_reference_date_and_year_echo_are_exempted_only_as_temporal_labels"
+    }
+  ],
+  "verification": {
+    "verify_and_run_local_verify_only": "PASS (4/4)",
+    "backend_pytest": {
+      "passed": 202,
+      "failed": 0,
+      "duration_seconds": 33.71,
+      "suites": [
+        "tests/test_claim_evidence_union.py",
+        "tests/test_p4_runtime_integration.py",
+        "tests/test_phase2_refusal_and_transition_fixes.py",
+        "tests/test_phase3_packaging.py",
+        "tests/test_phase4_benchmark.py",
+        "tests/test_traffic_rag_runtime_api.py",
+        "tests/test_gemini_runtime.py",
+        "tests/test_candidate_reference_numbers.py",
+        "tests/test_legal_candidate_gate.py",
+        "tests/test_role_aware_numeric_guard.py",
+        "tests/test_role_aware_guard_runtime.py",
+        "tests/test_reviewed_demo_contract_answers.py",
+        "tests/test_legal_evidence_profiles.py"
+      ]
+    }
+  },
+  "secrets_hygiene": {
+    "env_or_keys_printed": false,
+    "secrets_found_in_artifacts": false
+  }
+}

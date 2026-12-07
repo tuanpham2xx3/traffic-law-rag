@@ -17,7 +17,17 @@ ACTION_ANCHORS: dict[str, tuple[str, ...]] = {
     # separate turn-signal offence and previously caused a valid wrong-lane
     # leaf to reject itself as cross-action evidence.
     "missing_turn_signal_penalty": ("xi nhan", "tin hieu bao re", "khong co tin hieu bao re"),
-    "no_driver_license": ("giay phep lai xe", "gplx", "bang lai"),
+    "no_driver_license": (
+        "khong co giay phep lai xe",
+        "khong co gplx",
+        "khong co bang lai",
+        "chua co giay phep lai xe",
+        "chua co gplx",
+        "chua co bang lai",
+        "khong mang giay phep lai xe",
+        "khong mang gplx",
+        "khong mang bang lai",
+    ),
     "expired_driver_license": ("het han", "het han su dung"),
     "speeding": ("toc do", "vuot toc", "qua toc"),
     "alcohol_violation": ("nong do con", "ruou", "bia"),

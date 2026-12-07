@@ -1,0 +1,36 @@
+{
+  "run_id": "c4-R1-lam035-matmul",
+  "gate1_pass": true,
+  "role_group_decision": "SELECT_VALIDATION_WINNER",
+  "role_group_drops": [],
+  "guarded_group_count": 17,
+  "macro": {
+    "ndcg10": 0.9059694926437815,
+    "mrr10": 0.8714285714285714,
+    "all_fact_coverage10": 1,
+    "fact_recall10": 1.0,
+    "fact_recall20": 1.0,
+    "document_mismatch10": 0
+  },
+  "delta_ndcg10_ci95": {
+    "mean_delta": 0.014867288751476545,
+    "ci95_low": 0.0008832607731077564,
+    "ci95_high": 0.03142601657148332
+  },
+  "diag_ranks": {
+    "v3-val-007": {
+      "1": 1,
+      "0": 4
+    },
+    "v3-val-026": {
+      "1": 1,
+      "0": 3
+    }
+  },
+  "locked_test_read": false,
+  "model_promoted": false,
+  "cpu_latency_50cands_ms": {
+    "p50": 2849.71,
+    "p95": 3952.01
+  }
+}

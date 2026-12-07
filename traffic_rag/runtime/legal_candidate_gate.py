@@ -246,6 +246,16 @@ def evaluate_legal_candidate_gate(
             if max_retrieval_score > 0.0
             else 0.0
         )
+        is_form_template = (
+            "can dien thong tin" in folded
+            or (folded.count("mau so ") >= 2 and len(folded) > 3000)
+        )
+        query_folded = normalize_text(query)
+        query_requests_form = any(
+            marker in query_folded
+            for marker in ("mau so", "bieu mau", "so bao cao", "phoi ")
+        )
+        form_template_penalty = -500.0 if (is_form_template and not query_requests_form) else 0.0
         ranking_score = (
             (4.0 * normalized_retrieval_score)
             + (24.0 * overlap)
@@ -254,6 +264,7 @@ def evaluate_legal_candidate_gate(
             + (12.0 * trigram_hits)
             + (4.0 if rank_by_id.get(chunk_id, 10_000) <= 10 else 0.0)
             + (100.0 if targeted else 0.0)
+            + form_template_penalty
         )
         # For an explicit multi-part legal-unit target, preserve the complete
         # reviewed set before neighbouring chunks; otherwise a three-chunk cap
@@ -342,6 +353,25 @@ def verify_legal_candidate_answer(
     # structure is never misread as an invented legal fine or quantity.
     answer_without_list_ordinals = re.sub(r"(?m)^\s*\d+[.)]\s+", " ", str(answer or ""))
     numeric_answer = normalize_text(answer_without_list_ordinals)
+    unit_suffix = r"(?!\s+(?:dong|vnd|trieu|ty|diem|phut|gio|tuoi|km|mg|nguoi|phan tram)\b)"
+    raw_query = str(query or "")
+    for day, month, year in re.findall(r"\b(0?[1-9]|[12]\d|3[01])[/-](0?[1-9]|1[0-2])[/-]((?:19|20)\d{2})\b", raw_query):
+        numeric_answer = re.sub(
+            rf"\b(?:ngay\s+)?0?{int(day)}\s+(?:thang\s+)?0?{int(month)}\s+(?:nam\s+)?{year}\b{unit_suffix}",
+            " ",
+            numeric_answer,
+        )
+    for day, month, year in re.findall(
+        r"(?i)\bng[aà]y\s+(0?[1-9]|[12]\d|3[01])\s+th[aá]ng\s+(0?[1-9]|1[0-2])\s+n[aă]m\s+((?:19|20)\d{2})\b",
+        raw_query,
+    ):
+        numeric_answer = re.sub(
+            rf"\b(?:ngay\s+)?0?{int(day)}\s+(?:thang\s+)?0?{int(month)}\s+(?:nam\s+)?{year}\b{unit_suffix}",
+            " ",
+            numeric_answer,
+        )
+    for year in re.findall(r"(?i)\bn[aă]m\s+((?:19|20)\d{2})\b", raw_query):
+        numeric_answer = re.sub(rf"\bnam\s+{year}\b{unit_suffix}", " ", numeric_answer)
     for chunk in cited_chunks:
         symbol = normalize_text(str(chunk.get("official_symbol") or ""))
         if symbol:

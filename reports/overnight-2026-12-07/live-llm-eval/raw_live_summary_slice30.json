@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-07T02:55:43+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "provider": "google_gemini",
+  "key_pool_size": 10,
+  "onnx_manifest": {
+    "model_id": "legal-reranker-int8",
+    "model_file": "model-int8.onnx",
+    "verified_files": 6,
+    "model_sha256": "6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052"
+  },
+  "env_flags": {
+    "TRAFFIC_RAG_RF15_ENABLED": "true",
+    "TRAFFIC_RAG_PARSER_V2_MODE": "serve",
+    "TRAFFIC_RAG_PARSER_V2_CANARY_PERCENT": "100",
+    "TRAFFIC_RAG_PARSER_V2_KILL_SWITCH": "false",
+    "TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE": "serve",
+    "TRAFFIC_RAG_ROLE_AWARE_NUMERIC_GUARD": "true",
+    "TRAFFIC_RAG_RERANKER_ENABLED": "true",
+    "TRAFFIC_RAG_CLAIM_EVIDENCE_UNION_ENABLED": "true",
+    "TRAFFIC_RAG_ARTICLE_CLAUSE_EXPANSION_ENABLED": "true",
+    "TRAFFIC_RAG_RERANKER_MAX_LATENCY_MS": "15000"
+  },
+  "suites": {
+    "defense_demo": {
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 1.0,
+      "answerable_total": 4,
+      "answerable_completed": 4,
+      "answerable_completed_rate": 1.0,
+      "oos_total": 2,
+      "oos_refused": 2,
+      "ungrounded_citation_cases": 0,
+      "forbidden_claim_cases": 0,
+      "numeric_guard_issue_cases": 0,
+      "live_gemini_calls": 2,
+      "live_gemini_cases": 2,
+      "provider_errors": [],
+      "failed_ids": [],
+      "e2e_latency_ms_p50": 9.99,
+      "e2e_latency_ms_p95": 3544.36,
+      "e2e_latency_ms_mean": 1199.8,
+      "live_gemini_e2e_ms_p50": 2302.27,
+      "live_gemini_e2e_ms_p95": 3544.36,
+      "live_gemini_e2e_ms_mean": 2923.32
+    },
+    "unseen_slang": {
+      "total": 16,
+      "passed": 16,
+      "pass_rate": 1.0,
+      "answerable_total": 12,
+      "answerable_completed": 12,
+      "answerable_completed_rate": 1.0,
+      "oos_total": 4,
+      "oos_refused": 4,
+      "ungrounded_citation_cases": 0,
+      "forbidden_claim_cases": 0,
+      "numeric_guard_issue_cases": 0,
+      "live_gemini_calls": 10,
+      "live_gemini_cases": 9,
+      "provider_errors": [],
+      "failed_ids": [],
+      "e2e_latency_ms_p50": 2837.37,
+      "e2e_latency_ms_p95": 9707.85,
+      "e2e_latency_ms_mean": 2917.13,
+      "live_gemini_e2e_ms_p50": 3719.02,
+      "live_gemini_e2e_ms_p95": 9707.85,
+      "live_gemini_e2e_ms_mean": 4472.3
+    },
+    "expanded90_slice30": {
+      "total": 30,
+      "passed": 30,
+      "pass_rate": 1.0,
+      "answerable_total": 27,
+      "answerable_completed": 27,
+      "answerable_completed_rate": 1.0,
+      "oos_total": 3,
+      "oos_refused": 3,
+      "ungrounded_citation_cases": 0,
+      "forbidden_claim_cases": 0,
+      "numeric_guard_issue_cases": 0,
+      "live_gemini_calls": 14,
+      "live_gemini_cases": 14,
+      "provider_errors": [],
+      "failed_ids": [],
+      "e2e_latency_ms_p50": 19.08,
+      "e2e_latency_ms_p95": 5866.07,
+      "e2e_latency_ms_mean": 2193.33,
+      "live_gemini_e2e_ms_p50": 3799.97,
+      "live_gemini_e2e_ms_p95": 5866.07,
+      "live_gemini_e2e_ms_mean": 4113.32
+    }
+  },
+  "citation_resolver_check": {
+    "checked_count": 4,
+    "resolved_count": 4,
+    "missing": [],
+    "sample": [
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624",
+        "doc_id": "LAW-TTATGTDB-2024",
+        "official_symbol": "36/2024/QH15",
+        "provision": "Điều 89 khoản 2 điểm a",
+        "effective_date_verified": true,
+        "pdf_url_present": true,
+        "pdf_page_url_present": true
+      },
+      {
+        "id": "ND-168-2024::dieu_6::khoan_6::diem_a::0103",
+        "doc_id": "ND-168-2024",
+        "official_symbol": "168/2024/Nd-CP",
+        "provision": "Điều 6 khoản 6 điểm a",
+        "effective_date_verified": true,
+        "pdf_url_present": true,
+        "pdf_page_url_present": true
+      },
+      {
+        "id": "ND-168-2024::dieu_6::khoan_9::diem_b::0112",
+        "doc_id": "ND-168-2024",
+        "official_symbol": "168/2024/Nd-CP",
+        "provision": "Điều 6 khoản 9 điểm b",
+        "effective_date_verified": true,
+        "pdf_url_present": true,
+        "pdf_page_url_present": true
+      },
+      {
+        "id": "TT-79-2024-BCA::dieu_18::khoan_6::0127",
+        "doc_id": "TT-79-2024-BCA",
+        "official_symbol": "79/2024/TT-BCA",
+        "provision": "Điều 18 khoản 6",
+        "effective_date_verified": true,
+        "pdf_url_present": true,
+        "pdf_page_url_present": true
+      }
+    ]
+  },
+  "usage_status_after": [
+    {
+      "project_id": "key_sha256:81255c0c539e",
+      "model_id": "gemini-3.1-flash-lite",
+      "limits": {
+        "rpm": 12,
+        "rpd": 450,
+        "tpm": 225000
+      },
+      "usage": {
+        "rpm": 2,
+        "rpd": 10,
+        "input_tpm": 3145,
+        "daily_input_tokens": 35101,
+        "daily_output_tokens": 2145,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 37246
+      },
+      "utilization": {
+        "rpm": 0.1667,
+        "rpd": 0.0222,
+        "tpm": 0.014
+      },
+      "alert_level": "normal",
+      "minute_reset_at": 1796612160,
+      "daily_reset_at": 1796630400
+    },
+    {
+      "project_id": "key_sha256:bd5456ce0834",
+      "model_id": "gemini-3.1-flash-lite",
+      "limits": {
+        "rpm": 12,
+        "rpd": 450,
+        "tpm": 225000
+      },
+      "usage": {
+        "rpm": 1,
+        "rpd": 10,
+        "input_tpm": 2280,
+        "daily_input_tokens": 26012,
+        "daily_output_tokens": 2538,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 28550
+      },
+      "utilization": {
+        "rpm": 0.0833,
+        "rpd": 0.0222,
+        "tpm": 0.0101
+      },
+      "alert_level": "normal",
+      "minute_reset_at": 1796612160,
+      "daily_reset_at": 1796630400
+    },
+    {
+      "project_id": "key_sha256:d6391c232000",
+      "model_id": "gemini-3.1-flash-lite",
+      "limits": {
+        "rpm": 12,
+        "rpd": 450,
+        "tpm": 225000
+      },
+      "usage": {
+        "rpm": 1,
+        "rpd": 9,
+        "input_tpm": 3472,
+        "daily_input_tokens": 33704,
+        "daily_output_tokens": 2006,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 35710
+      },
+      "utilization": {
+        "rpm": 0.0833,
+        "rpd": 0.02,
+        "tpm": 0.0154
+      },
+      "alert_level": "normal",
+      "minute_reset_at": 1796612160,
+      "daily_reset_at": 1796630400
+    },
+    {
+      "project_id": "key_sha256:f0410da2717a",
+      "model_id": "gemini-3.1-flash-lite",
+      "limits": {
+        "rpm": 12,
+        "rpd": 450,
+        "tpm": 225000
+      },
+      "usage": {
+        "rpm": 0,
+        "rpd": 11,
+        "input_tpm": 0,
+        "daily_input_tokens": 34505,
+        "daily_output_tokens": 0,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 34505
+      },
+      "utilization": {
+        "rpm": 0.0,
+        "rpd": 0.0244,
+        "tpm": 0.0
+      },
+      "alert_level": "normal",
+      "minute_reset_at": 1796612160,
+      "daily_reset_at": 1796630400
+    },
+    {
+      "project_id": "key_sha256:2dc8169b0ae1",
+      "model_id": "gemini-3.1-flash-lite",
+      "limits": {
+        "rpm": 12,
+        "rpd": 450,
+        "tpm": 225000
+      },
+      "usage": {
+        "rpm": 1,
+        "rpd": 6,
+        "input_tpm": 1617,
+        "daily_input_tokens": 13173,
+        "daily_output_tokens": 1747,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 14920
+      },
+      "utilization": {
+        "rpm": 0.0833,
+        "rpd": 0.0133,
+        "tpm": 0.0072
+      },
+      "alert_level": "normal",
+      "minute_reset_at": 1796612160,
+      "daily_reset_at": 1796630400
+    },
+    {
+      "project_id": "key_sha256:9408308b8bc4",
+      "model_id": "gemini-3.1-flash-lite",
+      "limits": {
+        "rpm": 12,
+        "rpd": 450,
+        "tpm": 225000
+      },
+      "usage": {
+        "rpm": 1,
+        "rpd": 6,
+        "input_tpm": 756,
+        "daily_input_tokens": 10791,
+        "daily_output_tokens": 1470,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 12261
+      },
+      "utilization": {
+        "rpm": 0.0833,
+        "rpd": 0.0133,
+        "tpm": 0.0034
+      },
+      "alert_level": "normal",
+      "minute_reset_at": 1796612160,
+      "daily_reset_at": 1796630400
+    },
+    {
+      "project_id": "key_sha256:10ab2c4cb305",
+      "model_id": "gemini-3.1-flash-lite",
+      "limits": {
+        "rpm": 12,
+        "rpd": 450,
+        "tpm": 225000
+      },
+      "usage": {
+        "rpm": 1,
+        "rpd": 6,
+        "input_tpm": 2900,
+        "daily_input_tokens": 16204,
+        "daily_output_tokens": 1173,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 17377
+      },
+      "utilization": {
+        "rpm": 0.0833,
+        "rpd": 0.0133,
+        "tpm": 0.0129
+      },
+      "alert_level": "normal",
+      "minute_reset_at": 1796612160,
+      "daily_reset_at": 1796630400
+    },
+    {
+      "project_id": "key_sha256:9f480e3a58dc",
+      "model_id": "gemini-3.1-flash-lite",
+      "limits": {
+        "rpm": 12,
+        "rpd": 450,
+        "tpm": 225000
+      },
+      "usage": {
+        "rpm": 1,
+        "rpd": 6,
+        "input_tpm": 1791,
+        "daily_input_tokens": 13277,
+        "daily_output_tokens": 1931,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 15208
+      },
+      "utilization": {
+        "rpm": 0.0833,
+        "rpd": 0.0133,
+        "tpm": 0.008
+      },
+      "alert_level": "normal",
+      "minute_reset_at": 1796612160,
+      "daily_reset_at": 1796630400
+    },
+    {
+      "project_id": "key_sha256:8a870d9f8d8a",
+      "model_id": "gemini-3.1-flash-lite",
+      "limits": {
+        "rpm": 12,
+        "rpd": 450,
+        "tpm": 225000
+      },
+      "usage": {
+        "rpm": 1,
+        "rpd": 6,
+        "input_tpm": 1791,
+        "daily_input_tokens": 16446,
+        "daily_output_tokens": 1631,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 18077
+      },
+      "utilization": {
+        "rpm": 0.0833,
+        "rpd": 0.0133,
+        "tpm": 0.008
+      },
+      "alert_level": "normal",
+      "minute_reset_at": 1796612160,
+      "daily_reset_at": 1796630400
+    },
+    {
+      "project_id": "key_sha256:dd42e7ddf179",
+      "model_id": "gemini-3.1-flash-lite",
+      "limits": {
+        "rpm": 12,
+        "rpd": 450,
+        "tpm": 225000
+      },
+      "usage": {
+        "rpm": 2,
+        "rpd": 6,
+        "input_tpm": 6833,
+        "daily_input_tokens": 13640,
+        "daily_output_tokens": 1772,
+        "daily_thought_tokens": 0,
+        "daily_total_tokens": 15412
+      },
+      "utilization": {
+        "rpm": 0.1667,
+        "rpd": 0.0133,
+        "tpm": 0.0304
+      },
+      "alert_level": "normal",
+      "minute_reset_at": 1796612160,
+      "daily_reset_at": 1796630400
+    }
+  ]
+}

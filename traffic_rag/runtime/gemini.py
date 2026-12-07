@@ -27,6 +27,7 @@ DEFAULT_ENV_PATH = Path("config/gemini.keys.env")
 DEFAULT_MODEL_ID = "gemini-3.1-flash-lite"
 CONFIG_VERSION = "phase7-gemini-runtime-v1"
 RATE_LIMIT_ERRORS = {"rate_limit", "quota_exceeded"}
+KEY_COOLDOWN_ERRORS = {"rate_limit", "quota_exceeded", "invalid_api_key"}
 GEMMA4_MODELS = {"gemma-4-26b-a4b-it", "gemma-4-31b-it"}
 
 
@@ -244,6 +245,23 @@ class GeminiProviderResponse(dict[str, Any]):
         self.usage = dict(usage or {})
 
 
+def _http_error_class(exc: urllib.error.HTTPError) -> str:
+    """Classify HTTP errors without leaking raw API keys or response bodies."""
+    if exc.code == 429:
+        return "rate_limit"
+    if exc.code in {401, 403}:
+        return "quota_exceeded"
+    if exc.code == 400:
+        try:
+            raw = exc.read(4096).decode("utf-8", errors="replace")
+        except Exception:
+            raw = ""
+        lowered = raw.casefold()
+        if "api_key_invalid" in lowered or "api key not valid" in lowered or "api key expired" in lowered:
+            return "invalid_api_key"
+    return "provider_error"
+
+
 class UrlLibGeminiProvider:
     endpoint_template = "https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
 
@@ -284,12 +302,7 @@ class UrlLibGeminiProvider:
             with urllib.request.urlopen(request, timeout=timeout_seconds) as response:
                 body = json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
-            error_class = "provider_error"
-            if exc.code == 429:
-                error_class = "rate_limit"
-            elif exc.code in {401, 403}:
-                error_class = "quota_exceeded"
-            raise GeminiRuntimeError(error_class) from exc
+            raise GeminiRuntimeError(_http_error_class(exc)) from exc
         except TimeoutError as exc:
             raise GeminiRuntimeError("timeout") from exc
         except OSError as exc:
@@ -566,7 +579,7 @@ class GeminiRuntime:
                             model_id=selected_model_id,
                             task_role=task_role,
                         )
-                    if exc.error_class in RATE_LIMIT_ERRORS:
+                    if exc.error_class in KEY_COOLDOWN_ERRORS:
                         self._mark_key_cooldown(api_key, exc.error_class)
                     break
             if key_index < len(ordered_keys) - 1:
@@ -590,7 +603,7 @@ class GeminiRuntime:
     def _should_rotate(self, error_class: str) -> bool:
         if error_class == "rate_limit":
             return self.config.rotate_on_rate_limit
-        if error_class == "quota_exceeded":
+        if error_class in {"quota_exceeded", "invalid_api_key"}:
             return self.config.rotate_on_quota_exceeded
         return False
 

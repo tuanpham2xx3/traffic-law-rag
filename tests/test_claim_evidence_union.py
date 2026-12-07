@@ -220,3 +220,69 @@ def test_extract_legal_location_falls_back_to_chunk_id() -> None:
     assert art == "ND-168-2024::dieu 25"
     assert cl == "ND-168-2024::dieu 25::khoan_2"
     assert app is None
+
+
+def test_multi_claim_batched_pair_scorer_parity_and_dedup() -> None:
+    q = "Lái xe vi phạm thì bị phạt tiền và trừ điểm bằng lái thế nào?"
+    cands = [
+        _cand("d25_k1", "Dieu 25 khoan 1 phat tien 2 den 3 trieu", doc_id="ND-168-2024", article="Điều 25", clause="1"),
+        _cand("d25_k2", "Dieu 25 khoan 2 tru 02 diem gplx", doc_id="ND-168-2024", article="Điều 25", clause="2"),
+        # Duplicate passage text verifies pair deduplication across candidates
+        _cand("d25_k2_dup", "Dieu 25 khoan 2 tru 02 diem gplx", doc_id="ND-168-2024", article="Điều 25", clause="2"),
+        _cand("other_1", "Dieu 99 khoan 1 noi dung khac", doc_id="ND-168-2024", article="Điều 99", clause="1"),
+    ]
+
+    def score_pair(query_text: str, passage_text: str) -> float:
+        ql = query_text.lower()
+        pl = passage_text.lower()
+        if "trừ điểm" in ql and "phạt tiền" not in ql:
+            return 9.0 if "tru 02 diem" in pl else 1.0
+        if "phạt tiền" in ql and "trừ điểm" not in ql:
+            return 9.5 if "phat tien" in pl else 1.5
+        return 8.0 if "phat tien" in pl else (6.0 if "tru 02 diem" in pl else 2.0)
+
+    seq_calls: list[str] = []
+
+    def seq_scorer(query_text: str, passages):
+        seq_calls.append(query_text)
+        return [score_pair(query_text, p) for p in passages]
+
+    pair_calls: list[list[tuple[str, str]]] = []
+
+    def batch_pair_scorer(pairs):
+        batch = list(pairs)
+        pair_calls.append(batch)
+        return [score_pair(a, b) for a, b in batch]
+
+    cfg = UnionConfig(top_k=4, anchor_global_k=1, per_claim_slots=1, enable_article_clause_expansion=True)
+    res_seq = run_claim_evidence_union(q, cands, seq_scorer, config=cfg)
+    res_batched = run_claim_evidence_union(q, cands, seq_scorer, config=cfg, pair_scorer=batch_pair_scorer)
+
+    assert len(seq_calls) == 3  # original + 2 claims
+    assert len(pair_calls) == 1  # single batched call
+    # 3 queries * 4 candidates = 12 total pairs, but 2 candidates share text -> 3 * 3 = 9 unique pairs
+    assert res_batched.stats["scorer_calls"] == 1
+    assert res_batched.stats["batched_pair_scoring"] is True
+    assert res_batched.stats["total_pairs"] == 12
+    assert res_batched.stats["unique_pairs"] == 9
+    assert len(pair_calls[0]) == 9
+
+    assert res_batched.ordered_chunk_ids == res_seq.ordered_chunk_ids
+    assert res_batched.synthetic_scores == res_seq.synthetic_scores
+    assert res_batched.claim_to_citations == res_seq.claim_to_citations
+    assert res_batched.traces == res_seq.traces
+
+
+def test_multi_claim_pair_scorer_mismatched_count_raises() -> None:
+    q = "Lái xe vi phạm thì bị phạt tiền và trừ điểm bằng lái thế nào?"
+    cands = [
+        _cand("c1", "Phạt tiền 1 triệu", article="Điều 1", clause="1"),
+        _cand("c2", "Trừ 2 điểm", article="Điều 1", clause="2"),
+    ]
+    with pytest.raises(ValueError, match="pair_scorer returned mismatched score count"):
+        run_claim_evidence_union(
+            q,
+            cands,
+            lambda _q, ps: [0.0] * len(ps),
+            pair_scorer=lambda _pairs: [1.0],
+        )

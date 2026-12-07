@@ -4,10 +4,14 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 import time
 
+import numpy as np
+import pytest
+
 from traffic_rag.config import ProductionConfig
-from traffic_rag.runtime.onnx_reranker import rerank_with_claim_union_fallback
+from traffic_rag.runtime.onnx_reranker import OnnxCrossEncoderReranker, rerank_with_claim_union_fallback
 from traffic_rag.runtime.retriever import RuntimeRetriever, RuntimeRetrieverConfig, config_from_env
 
 
@@ -289,3 +293,152 @@ def test_rerank_with_claim_union_fallback_handles_timeout_and_exception() -> Non
     assert meta2["applied"] is False
     assert meta2["fallback"] == "latency_budget_exceeded"
     assert union_meta2["fallback"] == "latency_budget_exceeded"
+
+
+def test_onnx_reranker_score_pairs_dedup_and_dynamic_length_batching() -> None:
+    class _FakeTokenizer:
+        def __init__(self) -> None:
+            self.calls: list[list[tuple[str, str]]] = []
+
+        def encode_batch(self, pairs: list[tuple[str, str]]) -> list[SimpleNamespace]:
+            self.calls.append(list(pairs))
+            encs = []
+            for a, b in pairs:
+                n = max(1, len(f"{a} {b}".split()))
+                encs.append(
+                    SimpleNamespace(
+                        ids=list(range(10, 10 + n)),
+                        attention_mask=[1] * n,
+                        type_ids=[0] * n,
+                    )
+                )
+            return encs
+
+    class _FakeSession:
+        def __init__(self) -> None:
+            self.batch_shapes: list[tuple[int, int]] = []
+
+        def get_inputs(self) -> list[SimpleNamespace]:
+            return [SimpleNamespace(name="input_ids"), SimpleNamespace(name="attention_mask")]
+
+        def run(self, _outputs, feed: dict[str, np.ndarray]) -> list[np.ndarray]:
+            ids = feed["input_ids"]
+            mask = feed["attention_mask"]
+            self.batch_shapes.append(tuple(ids.shape))
+            # Score deterministically from unpadded token sum and effective length
+            # (invariant to dynamic batch padding).
+            scores = np.array([float(np.sum(ids[i] * mask[i])) for i in range(ids.shape[0])], dtype=np.float32)
+            return [scores[:, None]]
+
+    fake_tok = _FakeTokenizer()
+    fake_sess = _FakeSession()
+    reranker = OnnxCrossEncoderReranker(
+        Path("fake.onnx"),
+        batch_size=2,
+        pad_id=1,
+        tokenizer=fake_tok,
+        session=fake_sess,
+    )
+
+    pairs = [
+        ("q1", "a b c d e f g h i j"),  # len 11
+        ("q1", "short"),                # len 2
+        ("q1", "short"),                # duplicate -> deduped
+        ("q2", "x"),                    # len 2
+        ("q2", "1 2 3 4 5 6 7 8 9"),    # len 10
+    ]
+    scores = reranker.score_pairs(pairs, sort_by_length=True)
+    assert len(scores) == 5
+    assert scores[1] == scores[2]
+    assert len(fake_tok.calls) == 1
+    assert len(fake_tok.calls[0]) == 4  # 5 pairs -> 4 unique pairs
+    # Length-sorted batches of size 2: [(len 2, len 2), (len 10, len 11)] -> max lens 2 and 11
+    assert fake_sess.batch_shapes == [(2, 2), (2, 11)]
+
+    # Unsorted score_pairs matches score() with exact order preservation
+    single_texts = ["a b c d e f g h i j", "short", "x y z"]
+    assert reranker.score("q1", single_texts) == reranker.score_pairs(
+        [("q1", t) for t in single_texts],
+        sort_by_length=False,
+    )
+
+
+def test_onnx_reranker_real_model_batched_pair_parity_and_speedup() -> None:
+    model_path = Path("models/legal-reranker-int8/model-int8.onnx")
+    if not model_path.is_file():
+        pytest.skip("canonical ONNX model not present")
+
+    reranker = OnnxCrossEncoderReranker(model_path, batch_size=4, intra_op_threads=2)
+    query = (
+        "Muốn dùng xe bốn bánh có gắn động cơ kinh doanh chở hàng, "
+        "giấy phép kinh doanh vận tải của đơn vị phải có nội dung gì? Xe phải dán phù hiệu nào?"
+    )
+    passages = [
+        "Điều 10 khoản 1 Nghị định 158/2024/NĐ-CP quy định giấy phép kinh doanh vận tải bằng xe bốn bánh có gắn động cơ phải ghi rõ loại hình kinh doanh chở hàng.",
+        "Điều 10 khoản 4 Nghị định 158/2024/NĐ-CP quy định xe bốn bánh có gắn động cơ kinh doanh chở hàng phải niêm yết phù hiệu XE CHỞ HÀNG theo mẫu quy định.",
+        *[
+            (
+                f"Điều {20 + i} Nghị định 158/2024/NĐ-CP quy định chung về hoạt động vận tải đường bộ số {i}. "
+                + ("Quy định bổ sung về quản lý hồ sơ, lưu trữ dữ liệu hành trình, kiểm tra điều kiện an toàn kỹ thuật đối với phương tiện tham gia giao thông trên các tuyến đường được phép hoạt động. " * ((i % 4) + 1))
+            )
+            for i in range(18)
+        ],
+    ]
+    rows = [
+        {"chunk_id": f"ND-158-2024::dieu_10::khoan_1::0001", "doc_id": "ND-158-2024"},
+        {"chunk_id": f"ND-158-2024::dieu_10::khoan_4::0004", "doc_id": "ND-158-2024"},
+        *[{"chunk_id": f"ND-158-2024::dieu_{20 + i}::00{i:02d}", "doc_id": "ND-158-2024"} for i in range(18)],
+    ]
+    chunks_by_id = {row["chunk_id"]: {"chunk_id": row["chunk_id"], "doc_id": row["doc_id"], "text": p} for row, p in zip(rows, passages, strict=True)}
+
+    # Warm up ORT session
+    reranker.score("khởi động", ["văn bản mẫu"])
+
+    # Unsorted score_pairs must match sequential score() bit-for-bit
+    seq_scores = reranker.score(query, passages)
+    unsorted_pair_scores = reranker.score_pairs([(query, p) for p in passages], sort_by_length=False)
+    assert max(abs(a - b) for a, b in zip(seq_scores, unsorted_pair_scores, strict=True)) == pytest.approx(0.0, abs=1e-6)
+
+    # Measure sequential per-claim scoring vs batched claim union
+    class _SequentialOnlyWrapper:
+        def score(self, q_text: str, texts: list[str]) -> list[float]:
+            return reranker.score(q_text, texts)
+
+        def rerank(self, q_text: str, r: list[dict], c: dict[str, dict], *, top_k: int) -> list[dict]:
+            return reranker.rerank(q_text, r, c, top_k=top_k)
+
+    t0 = time.perf_counter()
+    ranked_seq, meta_seq, union_seq = rerank_with_claim_union_fallback(
+        query=query,
+        rows=rows,
+        chunks_by_id=chunks_by_id,
+        reranker=_SequentialOnlyWrapper(),
+        top_k=10,
+        max_latency_ms=15000.0,
+        enable_article_clause_expansion=True,
+    )
+    seq_ms = (time.perf_counter() - t0) * 1000.0
+
+    t1 = time.perf_counter()
+    ranked_bat, meta_bat, union_bat = rerank_with_claim_union_fallback(
+        query=query,
+        rows=rows,
+        chunks_by_id=chunks_by_id,
+        reranker=reranker,
+        top_k=10,
+        max_latency_ms=15000.0,
+        enable_article_clause_expansion=True,
+    )
+    bat_ms = (time.perf_counter() - t1) * 1000.0
+
+    assert meta_seq["applied"] is True and meta_seq["fallback"] is None
+    assert meta_bat["applied"] is True and meta_bat["fallback"] is None
+    assert union_bat["stats"]["scorer_calls"] == 1
+    assert union_bat["stats"]["batched_pair_scoring"] is True
+    assert union_seq["stats"]["scorer_calls"] == 3
+
+    top2_seq = {row["chunk_id"] for row in ranked_seq[:2]}
+    top2_bat = {row["chunk_id"] for row in ranked_bat[:2]}
+    assert top2_bat == {"ND-158-2024::dieu_10::khoan_1::0001", "ND-158-2024::dieu_10::khoan_4::0004"}
+    assert top2_seq == top2_bat
+    assert bat_ms < seq_ms

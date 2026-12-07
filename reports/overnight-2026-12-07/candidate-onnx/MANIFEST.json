@@ -1,0 +1,51 @@
+{
+  "schema_version": "model-manifest-v1",
+  "model_id": "legal-reranker-p5-a1-3-epoch1-int8",
+  "created_at": "2026-12-06T21:18:47Z",
+  "model_file": "model-int8.onnx",
+  "quantization": "dynamic_qint8_per_channel_matmul_gather_pre_processed",
+  "source_checkpoint": "reports/overnight-2026-12-07/colab-p5/checkpoints/A1_3_sharper_distill-epoch1",
+  "teacher_model": "BAAI/bge-reranker-v2-m3 (TRAIN431-only teacher logits)",
+  "locked_test_read": false,
+  "model_promoted": false,
+  "test_open_authorized": false,
+  "tokenizer_files": [
+    "config.json",
+    "sentencepiece.bpe.model",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json"
+  ],
+  "files": [
+    {
+      "path": "config.json",
+      "sha256": "ea22e7b0fe0b6d834c877fcb08c0fcaeedf1d172adf677acf6dcb637e5c08d76",
+      "size_bytes": 731
+    },
+    {
+      "path": "model-int8.onnx",
+      "sha256": "91fa9a48afcafa6049302e35fbd1fbf085f9932a79a4d8214115adfcdb43c452",
+      "size_bytes": 118444496
+    },
+    {
+      "path": "sentencepiece.bpe.model",
+      "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "size_bytes": 5069051
+    },
+    {
+      "path": "special_tokens_map.json",
+      "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+      "size_bytes": 964
+    },
+    {
+      "path": "tokenizer.json",
+      "sha256": "344e3feb078b84a4c30158f5b85f3dbaeee7a1d2689e0a0a9ebb8a0d63a8faf7",
+      "size_bytes": 17082987
+    },
+    {
+      "path": "tokenizer_config.json",
+      "sha256": "bfddaa60569bab52082555c6a5526825cf2c974a23cb64f66c6028c17b1237d8",
+      "size_bytes": 1369
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "host": "127.0.0.1",
+  "port": 8011,
+  "health_live_status": 200,
+  "health_live": {
+    "ok": true
+  },
+  "health_ready_status": 200,
+  "health_ready": {
+    "ok": true,
+    "warmed": true,
+    "runtime_version": "traffic-rag-production-runtime-v5",
+    "retriever_variant": "bm25_safe_router"
+  },
+  "live_chat": {
+    "http_status": 200,
+    "ok": true,
+    "status": "completed",
+    "source_verdict": "passed",
+    "citations": [
+      "LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624"
+    ],
+    "answer_preview": "Theo Luật Trật tự, an toàn giao thông đường bộ 2024, giấy phép lái xe hạng A1 được cấp trước ngày Luật này có hiệu lực mà chưa thực hiện đổi hoặc cấp lại thì vẫn được tiếp tục sử d",
+    "provider_attempts": 1,
+    "model_id": "gemini-3.1-flash-lite",
+    "latency_ms": 9718.82
+  },
+  "citation_viewer_wiring": {
+    "http_status": 200,
+    "requested_count": 2,
+    "resolved_count": 2,
+    "missing": [],
+    "viewer_links": [
+      {
+        "id": "LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624",
+        "viewer_route": "/viewer?citation=LAW-TTATGTDB-2024%3A%3Adieu_89%3A%3Akhoan_2%3A%3Adiem_a%3A%3A0624",
+        "pdf_url": "https://pdf.example.invalid/corpus/LAW-TTATGTDB-2024_bundle/LAW-TTATGTDB-2024__phan2.pdf",
+        "verified": true
+      },
+      {
+        "id": "ND-168-2024::dieu_6::khoan_6::diem_a::0103",
+        "viewer_route": "/viewer?citation=ND-168-2024%3A%3Adieu_6%3A%3Akhoan_6%3A%3Adiem_a%3A%3A0103",
+        "pdf_url": "https://pdf.example.invalid/corpus/LAW-TTATGTDB-2024_bundle/ND-168-2024.pdf",
+        "verified": true
+      }
+    ]
+  },
+  "port_closed_after_shutdown": true,
+  "uvicorn_exit_code": 1
+}
