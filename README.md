@@ -4,6 +4,7 @@
 
 > [!NOTE]
 > Full Vietnamese thesis & defense documentation lives in [`docs/09-thesis-demo/`](docs/09-thesis-demo/README.md), including the [6-query defense demo script](docs/09-thesis-demo/06-defense-demo-script.md).
+> Production deployment & release bundling runbook: [`deploy/DEPLOY_V1_1.md`](deploy/DEPLOY_V1_1.md).
 
 ---
 
