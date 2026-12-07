@@ -1,6 +1,6 @@
 # 04. Triển khai Cục bộ, Cấu hình Môi trường & Benchmark Vận hành
 
-Tài liệu này mô tả cách khởi chạy Traffic-RAG v1.0 trên máy cục bộ, bộ cờ cấu hình môi trường (Phase 2–4) và các chỉ số vận hành đã đo kiểm trong Phase 4.
+Tài liệu này mô tả cách khởi chạy Traffic-RAG trên máy cục bộ, bộ cờ cấu hình môi trường (Phase 2–4) và các chỉ số vận hành. **Hướng dẫn đóng gói & deploy Production v1.1 (Daytona VPS + Vercel + Rollback) xem tại [`deploy/DEPLOY_V1_1.md`](../../deploy/DEPLOY_V1_1.md).**
 
 ## 1. Khởi chạy Demo Cục bộ (One-Command Local Launch)
 
