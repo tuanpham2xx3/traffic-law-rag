@@ -1,8 +1,0 @@
-{
-  "model": "ag/claude-sonnet-4-6",
-  "prompt": "{\"task\": \"Return JSON only key sender_code containing ONLYdef make_sender(folder,config=None,post=None). No otherfunctions. Exacttransportcontract below, do not guess.\", \"post_return\": {\"ok\": true, \"model\": \"REQUESTEDMODEL\", \"response\": {\"verdicts\": []}, \"finish_reason\": \"stop\", \"usage\": {}}, \"wire_saved_at\": \"folder/(name+\\\".wire.json\\\")\", \"wire_example\": {\"model\": \"ACTUALALIAS\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"content\": \"{\\\"verdicts\\\":[]}\"}}]}, \"rules\": [\"cfg=load_config() ifconfigisNoneelseconfig; folderPath; postdefaultlazyimportv32._post_router.\", \"send invokes result=post(folder,prompt,name,model=cfg[model],timeout_seconds=cfg[timeout_seconds]); readwirefromFILEwithjson.loads(Path.read_text), DO NOTreadmodel/choicesfromresult.\", \"require result.ok isTrue; wiremodel in cfgactual_models; lenchoices1; finishstop. Onanyerrorcopyresultifdictelse{},remove response,setokFalse,error=model_route_unverified,detailstrerror,returndict. Mustnotraise onmissingwire soBoundedClient persistsfailure.\", \"Verifiedreturncopyresult withactual_model=wiremodel,requested_model=cfgmodel; preserve response/usage. Do notchangeokTrueifpostokfalse.\", \"NohelperAPIexceptload_config,Path,json andlazy_post_router. Max45lines.\"]}",
-  "prompt_sha256": "6d5f8d1e59a40fba828cdda3c2b805c1c5504378fcb5bfc812d395177e4017bd",
-  "probe": false,
-  "reservation": 9263,
-  "state": "reserved_before_send"
-}

@@ -1,10 +1,10 @@
-# Hướng dẫn Triển khai Production — Traffic-RAG v1.1 (`v1.1.1`)
+# Hướng dẫn Triển khai Production — Traffic-RAG (`v1.2.0`)
 
 Tài liệu này mô tả đầy đủ quy trình đóng gói và triển khai **Traffic-RAG v1.1** lên VPS (Daytona + Supervisor + Cloudflare Tunnel HTTP/2), Frontend trên Vercel (tách riêng FE/BE), hoặc chạy demo cục bộ một lệnh.
 
 > [!IMPORTANT]
 > **Bản chốt sản phẩm `v1.1`:**
-> - **Reranker production:** [`models/legal-reranker-int8/model-int8.onnx`](../models/legal-reranker-int8/model-int8.onnx) (`118.235.028` bytes ≈ `112,76 MB`, `sha256=6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052`) — giữ nguyên từ v1.0; ứng viên P5 `Case2A` (`388,14 MB`) giữ trạng thái `RESEARCH_ONLY` sau locked-test 100 câu (`RESEARCH_ONLY` — không thay thế model production).
+> - **Reranker production:** `models/legal-reranker-int8/model-int8.onnx` (`118.235.028` bytes ≈ `112,76 MB`, `sha256=6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052`, xem [`MANIFEST.json`](../models/legal-reranker-int8/MANIFEST.json)) — giữ nguyên từ v1.0; ứng viên P5 `Case2A` (`388,14 MB`) giữ trạng thái `RESEARCH_ONLY` sau locked-test 100 câu (không thay thế model production).
 > - **Runtime v1.1:** Batched & deduplicated CPU ONNX P4 (`Expanded90` P95 `2827,30 ms`, `0/87` vượt 5s), xử lý 4 ca biên (`87/87` `Expanded90`, `16/16` `Unseen Slang`), và 3 bản vá runtime Gemini live (`90/90` E2E với `gemini-3.1-flash-lite`, `0` trích dẫn bịa, `0` lỗi provider).
 > - **Corpus runtime:** `corpus-v1-validity-candidate-20260704-v8` (`12` `doc_id`, `14` file, `4.825` chunks) tại [`data/laws/runtime/corpus/current/`](../data/laws/runtime/corpus/current/).
 
@@ -15,19 +15,18 @@ Tài liệu này mô tả đầy đủ quy trình đóng gói và triển khai *
 Trước khi build tarball, đảm bảo đã build xong frontend (`frontend/dist/`):
 
 ```powershell
-# Trên Windows PowerShell 5.1 (hoặc chạy npm run build trong frontend/)
-$env:PATH = "C:\Users\phamt\AppData\Local\nvm\v22.17.0;$env:PATH"
+# Trên Windows PowerShell (Node 22+ và npm đã nằm trong PATH)
 Set-Location frontend; npm.cmd run build; Set-Location ..
 
-# Đóng gói bản deploy gọn vào output/deploy-v1.1/
-py -3.12 -B -m tools.deploy.build_v1_1_release_bundle --output-dir output/deploy-v1.1 --release-version v1.1.1
+# Đóng gói bản deploy gọn vào output/deploy-v1.2/
+py -3.12 -B -m tools.deploy.build_v1_1_release_bundle --output-dir output/deploy-v1.2 --release-version v1.2.0
 ```
 
 Script [`tools/deploy/build_v1_1_release_bundle.py`](../tools/deploy/build_v1_1_release_bundle.py) tự động:
 1. Kiểm tra tính toàn vẹn corpus (`traffic_rag.corpus_release.validate_release`) và **SHA-256 + byte size** cho cả 6 file trong [`models/legal-reranker-int8/MANIFEST.json`](../models/legal-reranker-int8/MANIFEST.json).
 2. Chỉ gom nhóm runtime thiết yếu: `traffic_rag/`, `traffic_corpus/`, các script ops/transition runtime thuộc `tools/`, `config/` allowlist (không chứa `*.keys.env` hay `*.test.env`), `deploy/`, `supabase/migrations/`, `data/laws/runtime/corpus/current/`, `models/legal-reranker-int8/`, và `frontend/dist/`.
 3. Chặn tuyệt đối (fail-closed) mọi file nhạy cảm hoặc dư thừa (`.env`, `*.keys.env`, `*.test.env`, `production.env`, `*.pem`, `*.key`, `*.sqlite3`, `.git`, `.wrangler`, `node_modules`, `locked-test*`).
-4. Xuất gói **`output/deploy-v1.1/traffic-rag-v1.1-deploy.tar.gz`** kèm **`output/deploy-v1.1/RELEASE_MANIFEST.json`** ghi nhận `tarball_sha256`, `tarball_bytes`, `staged_file_count`, fingerprint corpus và SHA-256 model ONNX.
+4. Xuất gói **`output/deploy-v1.2/traffic-rag-v1.1-deploy.tar.gz`** kèm **`output/deploy-v1.2/RELEASE_MANIFEST.json`** ghi nhận `tarball_sha256`, `tarball_bytes`, `staged_file_count`, fingerprint corpus và SHA-256 model ONNX.
 
 ---
 
@@ -39,7 +38,7 @@ Cấu trúc chuẩn trên VPS (Daytona / Debian, user `daytona`, thư mục gố
 
 ```bash
 export ROOT=/home/daytona/traffic-rag
-export RELEASE_ID=v1.1.1
+export RELEASE_ID=v1.2.0
 mkdir -p "$ROOT/app/releases/$RELEASE_ID"
 
 # Sao chép traffic-rag-v1.1-deploy.tar.gz lên VPS (scp / rclone / R2) rồi kiểm tra SHA-256 khớp RELEASE_MANIFEST.json
@@ -55,9 +54,9 @@ TRAFFIC_RAG_REPO="$ROOT/app/releases/$RELEASE_ID" \
 "$ROOT/app/releases/$RELEASE_ID/deploy/daytona/bootstrap.sh"
 
 # Đặt corpus runtime & model ONNX INT8 chuẩn vào vị trí ngoài release app
-mkdir -p "$ROOT/corpus/releases/v1.1.1" "$ROOT/models/legal-reranker-int8"
-cp -a "$ROOT/app/releases/$RELEASE_ID/data/laws/runtime/corpus/current/." "$ROOT/corpus/releases/v1.1.1/"
-ln -sfn "$ROOT/corpus/releases/v1.1.1" "$ROOT/corpus/current"
+mkdir -p "$ROOT/corpus/releases/v1.2.0" "$ROOT/models/legal-reranker-int8"
+cp -a "$ROOT/app/releases/$RELEASE_ID/data/laws/runtime/corpus/current/." "$ROOT/corpus/releases/v1.2.0/"
+ln -sfn "$ROOT/corpus/releases/v1.2.0" "$ROOT/corpus/current"
 cp -a "$ROOT/app/releases/$RELEASE_ID/models/legal-reranker-int8/." "$ROOT/models/legal-reranker-int8/"
 ```
 
@@ -149,11 +148,8 @@ Backend mặc định chạy tại `http://127.0.0.1:8000` và Frontend Vite t�
 
 ---
 
-## 6. Đẩy Mã nguồn & Release Tag lên GitHub (Thủ công)
+## 6. Quy trình Đẩy Nhánh & Tag Phát hành
 
-Repo có remote chính thuộc tài khoản `tuanpham2xx3` (`https://github.com/tuanpham2xx3/GP_TRAFFIC_RAG_PHAMQUANGTUAN.git`). Chuyển account GitHub CLI rồi push các nhánh và tag phát hành:
-
-```powershell
-gh auth switch --user tuanpham2xx3
-git push origin develop main --tags
+```bash
+git push origin main develop --tags
 ```

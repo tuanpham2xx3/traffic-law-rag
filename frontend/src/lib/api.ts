@@ -344,7 +344,7 @@ export async function createCheckout(
   if (MOCK_API) {
     return {
       status: 'not_available',
-      message: 'Tinh nang thanh toan se duoc mo sau.',
+      message: 'Tính năng thanh toán sẽ được mở sau.',
       checkout_id: idempotencyKey ? `mock-${idempotencyKey}` : 'mock-checkout',
       idempotency_replayed: false,
     }

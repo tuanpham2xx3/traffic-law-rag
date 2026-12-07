@@ -1,8 +1,0 @@
-{
-  "model": "ag/gemini-3.8-flash-high",
-  "prompt": "Design a minimal fail-closed Python adapter for normalizing a model JSON response body_dispositions list. Raw v1 variants observed: (A) {\"unit_id\":\"b1\",\"disposition\":\"extracted\",\"reason\":\"...\"}; (B) {\"source_unit_id\":\"b1\",\"status\":\"extracted\",\"reason\":\"...\"}; (C) {\"source_unit_id\":\"b1\",\"disposition\":\"extracted\",\"reason\":\"...\"}. Input also gives ordered target_aliases, e.g. [\"sourcebody:hashA\", \"sourcebody:hashB\"] and each legacy bN means exactly the Nth target alias. Return canonical entries exactly {\"source_unit_id\": hashed_alias, \"status\": enum, \"reason\": unchanged}. Allowed status values: extracted, reference_dependency, heading_locator, out_of_domain, uncertain. Requirements: preserve raw immutable; accept only one of the exact key variants above, reject conflicting/mixed keys; aliases must match b1..bN exactly once, no duplicates/missing/extra; list length must equal ordered_target_aliases length; reasons nonempty strings; status enum allowed; deterministic ordered mapping; no edits to propositions/quotes/facts; raise a clear error on any violation. Output only concise Python function code and a short invariant list. This is an adapter proposal, no legal semantic judgment.",
-  "prompt_sha256": "a5876faf12bd1ccfac5b7c7aa942f3d284359f0c857d85fb66090c25fc2a5a0a",
-  "probe": false,
-  "reservation": 9220,
-  "state": "reserved_before_send"
-}

@@ -1878,6 +1878,10 @@ def create_app(
         allow_headers=["Authorization", "X-CSRF-Token", "X-Tab-ID", "Content-Type"],
     )
 
+    @app.exception_handler(json.JSONDecodeError)
+    async def invalid_json_handler(request: Request, exc: json.JSONDecodeError):
+        return JSONResponse({"detail": "invalid json"}, status_code=400)
+
     @app.middleware("http")
     async def host_and_size_guard(request: Request, call_next):
         try:
@@ -1892,8 +1896,24 @@ def create_app(
         if zone == "ops" and request.url.path.startswith("/v1"):
             return JSONResponse({"detail": "not found"}, status_code=404)
         content_length = request.headers.get("content-length")
-        if content_length and int(content_length) > config.max_body_bytes:
-            return JSONResponse({"detail": "request too large"}, status_code=413)
+        if content_length is not None:
+            try:
+                parsed_length = int(content_length)
+            except ValueError:
+                return JSONResponse({"detail": "invalid content-length"}, status_code=400)
+            if parsed_length < 0:
+                return JSONResponse({"detail": "invalid content-length"}, status_code=400)
+            if parsed_length > config.max_body_bytes:
+                return JSONResponse({"detail": "request too large"}, status_code=413)
+        elif request.method in {"POST", "PUT", "PATCH"}:
+            total = 0
+            chunks: list[bytes] = []
+            async for chunk in request.stream():
+                total += len(chunk)
+                if total > config.max_body_bytes:
+                    return JSONResponse({"detail": "request too large"}, status_code=413)
+                chunks.append(chunk)
+            request._body = b"".join(chunks)
         return await call_next(request)
 
     @app.middleware("http")

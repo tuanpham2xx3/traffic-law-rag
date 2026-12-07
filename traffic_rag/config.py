@@ -269,10 +269,6 @@ class ProductionConfig:
         return (self.allowed_origin,)
 
     @property
-    def allowed_cors_origins(self) -> tuple[str, ...]:
-        return (self.allowed_origin,)
-
-    @property
     def effective_sqlite_path(self) -> Path:
         return self.state_db_path or self.sqlite_path
 

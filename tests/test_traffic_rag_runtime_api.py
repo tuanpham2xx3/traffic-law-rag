@@ -477,7 +477,7 @@ def test_rf15_red_light_default_branches_keep_car_and_motorcycle_evidence_separa
     retriever = RuntimeRetriever(
         RuntimeRetrieverConfig(
             variant=RETRIEVER_BM25_SAFE_ROUTER,
-            chunks_path=Path("data/laws/chunks/corpus_v1_chunks.jsonl"),
+            chunks_path=Path("data/laws/runtime/corpus/current/corpus_v1_chunks.jsonl"),
             top_k=5,
         )
     )
@@ -653,7 +653,7 @@ def test_rf15_reviewed_speed_10_to_20_uses_exact_profile(tmp_path, monkeypatch):
     monkeypatch.setenv("TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE", "serve")
     retriever = RuntimeRetriever(RuntimeRetrieverConfig(
         variant=RETRIEVER_BM25_SAFE_ROUTER,
-        chunks_path=Path("data/laws/chunks/corpus_v1_chunks.jsonl"),
+        chunks_path=Path("data/laws/runtime/corpus/current/corpus_v1_chunks.jsonl"),
         top_k=10,
     ))
     answer = "Ô tô chạy quá tốc độ từ 10 km/h đến 20 km/h bị phạt từ 4.000.000 đồng đến 6.000.000 đồng."
@@ -669,7 +669,7 @@ def test_rf15_reviewed_expired_license_under_year_uses_exact_profile(tmp_path, m
     monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
     retriever = RuntimeRetriever(RuntimeRetrieverConfig(
         variant=RETRIEVER_BM25_SAFE_ROUTER,
-        chunks_path=Path("data/laws/chunks/corpus_v1_chunks.jsonl"),
+        chunks_path=Path("data/laws/runtime/corpus/current/corpus_v1_chunks.jsonl"),
         top_k=10,
     ))
     answer = "Lái ô tô với GPLX hết hạn dưới một năm bị phạt từ 8.000.000 đồng đến 10.000.000 đồng."
@@ -1020,7 +1020,7 @@ def test_rf15_reviewed_leaf_recovers_only_its_allowed_profile_citation(tmp_path,
     retriever = RuntimeRetriever(
         RuntimeRetrieverConfig(
             variant=RETRIEVER_BM25_SAFE_ROUTER,
-            chunks_path=Path("data/laws/chunks/corpus_v1_chunks.jsonl"),
+            chunks_path=Path("data/laws/runtime/corpus/current/corpus_v1_chunks.jsonl"),
             top_k=10,
         )
     )
@@ -1108,7 +1108,7 @@ def test_runtime_uses_deterministic_red_light_answer_before_empty_provider_citat
     retriever = RuntimeRetriever(
         RuntimeRetrieverConfig(
             variant=RETRIEVER_BM25_SAFE_ROUTER,
-            chunks_path=Path("data/laws/chunks/corpus_v1_chunks.jsonl"),
+            chunks_path=Path("data/laws/runtime/corpus/current/corpus_v1_chunks.jsonl"),
             top_k=5,
         )
     )
@@ -1337,3 +1337,44 @@ def test_reviewed_demo_contract_resolves_rebuilt_corpus_chunk_ids(tmp_path):
     assert result["ok"] is True
     assert result["status"] == "completed"
     assert result["citations"] == [live_id]
+
+
+def test_fastapi_body_size_and_json_error_guards(tmp_path):
+    from dataclasses import replace
+
+    runtime = _runtime(tmp_path, MockGeminiProvider(responses=[{"answer": "Verified", "citations": ["chunk-1"]}]))
+    tight_config = replace(runtime.config, max_body_bytes=64)
+    app = create_app(
+        config=tight_config,
+        store=SQLiteStore(tight_config.sqlite_path),
+        runtime=runtime,
+        access=AccessVerifier(owner_email="owner@example.com", audience="aud", issuer="iss", test_secret="access-secret"),
+        session_secret="x" * 40,
+    )
+
+    with TestClient(app) as client:
+        bad_len = client.post(
+            "/api/chat",
+            headers={"host": "apihoidapgiaothong.pqt69.site", "content-length": "not-an-int"},
+            content=b"{}",
+        )
+        negative_len = client.post(
+            "/api/chat",
+            headers={"host": "apihoidapgiaothong.pqt69.site", "content-length": "-5"},
+            content=b"{}",
+        )
+        bad_json = client.post(
+            "/api/chat",
+            headers={"host": "apihoidapgiaothong.pqt69.site", "content-type": "application/json"},
+            content=b"{invalid",
+        )
+        oversized_chunked = client.post(
+            "/api/chat",
+            headers={"host": "apihoidapgiaothong.pqt69.site", "transfer-encoding": "chunked"},
+            content=(b"x" for _ in range(80)),
+        )
+
+    assert bad_len.status_code == 400
+    assert negative_len.status_code == 400
+    assert bad_json.status_code == 400
+    assert oversized_chunked.status_code == 413

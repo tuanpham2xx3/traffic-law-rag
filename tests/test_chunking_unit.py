@@ -79,10 +79,10 @@ def test_chunker_strips_page_marker_and_sets_page_span(tmp_path):
         tmp_path,
         "pages.md",
         """<!-- tc_page: 3 method: pdfplumber -->
-## Äiá»u 6. Xá»­ pháº¡t
-1. Khoáº£n má»™t.
+## Điều 6. Xử phạt
+1. Khoản một.
 <!-- tc_page: 4 method: pdfplumber -->
-2. Khoáº£n hai.
+2. Khoản hai.
 """,
     )
     chunks, warnings, articles = chunk_markdown_file(md)
@@ -118,20 +118,20 @@ def test_chunker_page_marker_does_not_split_table(tmp_path):
         tmp_path,
         "table_page.md",
         """<!-- tc_page: 5 method: pdfplumber -->
-## Äiá»u 7. Báº£ng thá»­
-1. Ná»™i dung trÆ°á»›c báº£ng.
-**Báº£ng 1**
+## Điều 7. Bảng thử
+1. Nội dung trước bảng.
+**Bảng 1**
 <!-- tc_page: 6 method: pdfplumber -->
 | A | B |
 | --- | --- |
 | X | Y |
 
-> Diá»…n giáº£i Báº£ng 1: X cÃ³ B=Y.
+> Diễn giải Bảng 1: X có B=Y.
 """,
     )
     chunks, warnings, _ = chunk_markdown_file(md)
     assert warnings == []
-    table_chunks = [c for c in chunks if "Báº£ng 1" in c.text]
+    table_chunks = [c for c in chunks if "Bảng 1" in c.text]
     assert table_chunks
     assert "tc_page" not in table_chunks[0].text
     assert "| A | B |" in table_chunks[0].text

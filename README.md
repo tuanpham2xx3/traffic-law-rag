@@ -1,124 +1,147 @@
-# Traffic-RAG v1.1 — Vietnamese Road Traffic Law Q&A
+# Traffic-RAG — Source-Verified Vietnamese Road Traffic Law Q&A
 
-**Traffic-RAG** is a source-verified retrieval-augmented generation system for Vietnamese road traffic law, combining a structured statutory corpus, a CPU-packaged ONNX INT8 cross-encoder reranker, label-blind **P4 Claim-Wise Evidence Union** (with batched & deduplicated ONNX scoring), and deterministic refusal/numeric/transition verification guards.
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)](traffic_rag/api/app.py)
+[![React + TypeScript](https://img.shields.io/badge/Frontend-React%20%2B%20TS%20%2B%20Vite-61DAFB?logo=react&logoColor=black)](frontend/package.json)
+[![ONNX INT8](https://img.shields.io/badge/Reranker-ONNX%20INT8%20CPU-005CED)](models/legal-reranker-int8/MANIFEST.json)
+[![CI Workflow](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**Traffic-RAG** is a production-hardened, citation-verified Retrieval-Augmented Generation system for Vietnamese road traffic law (**Luật Trật tự, an toàn giao thông đường bộ 2024**, **Nghị định 168/2024/NĐ-CP**, and implementing circulars).
+
+It pairs deterministic Vietnamese legal query planning (**Parser V2 + RF15**), a quantized **CPU ONNX INT8 cross-encoder reranker** (`112.76 MB`), **P4 batched/deduplicated Claim-Wise Evidence Union**, and strict **refusal / numeric / transition / grounding verification guards** with a React + TypeScript web interface and PDF clause viewer.
 
 > [!NOTE]
-> Full Vietnamese thesis & defense documentation lives in [`docs/09-thesis-demo/`](docs/09-thesis-demo/README.md), including the [6-query defense demo script](docs/09-thesis-demo/06-defense-demo-script.md).
-> Production deployment & release bundling runbook: [`deploy/DEPLOY_V1_1.md`](deploy/DEPLOY_V1_1.md).
+> **Production Branch (`main`):** Historical OCR curation artifacts, exploratory experiments, and raw training logs are archived on branch **`archive/research-full`**, keeping `main` focused on production code, deployment tooling, automated tests, and verified evaluation reports.
 
 ---
 
-## Quickstart (Local Verify & Run)
+## Verified Key Results (`v1.0 → v1.1`)
 
-Prerequisites:
-- **Python 3.12** (`py -3.12`) with `fastapi`, `onnxruntime`, `pytest`, `tokenizers`, `uvicorn`
-- **Node.js & npm** with dependencies installed in [`frontend/`](frontend/) (`npm ci`)
-- Validated runtime corpus at [`data/laws/runtime/corpus/current/`](data/laws/runtime/corpus/current/) and canonical ONNX model at [`models/legal-reranker-int8/`](models/legal-reranker-int8/)
+All metrics below are backed directly by checked-in evaluation receipts in [`reports/v1.1/`](reports/v1.1/FINAL_E2E_REPORT.md):
 
-### 1. Verify Environment, Corpus & ONNX SHA-256
+| Area | `v1.0` Baseline | `v1.1` Production (`main`) | Impact / Receipt |
+|---|---:|---:|---|
+| **Multi-Claim CPU Latency (`Expanded90`, `n=87`)** | `P95 = 5691.18 ms` (`6/87 > 5s`) | **`P95 = 2827.30 ms`** (**`0/87 > 5s`**) | **`-50.32%` P95 latency** via batched/dedup ONNX ([`expanded90_v1_1_summary.json`](reports/v1.1/expanded90_v1_1_summary.json)) |
+| **Retrieval Quality (`Expanded90` + P4, `n=87`)** | `Unit Recall@10 = 0.9061`, `MRR@10 = 0.8682` | `Unit Recall@10 = 0.9061`, **`MRR@10 = 0.8797`** | **`+0.0115` MRR@10**, `0` reranker fallbacks |
+| **Offline Gate Completion (`n=90` / `Unseen Slang 16`)** | `85/87` (`97.70%`) / `14/16` (`87.50%`) | **`87/87` (`100%`)** / **`16/16` (`100%`)** | `3/3` OOS refusals, `0/2` transition violations |
+| **Live Gemini E2E (`gemini-3.1-flash-lite`)** | *(offline only)* | Demo **`6/6`**, Slang **`16/16`**, Full **`85/87` (`97.70%`)** | **`0` ungrounded citations**, **`0` provider errors** ([`live_gemini_summary.json`](reports/v1.1/live_gemini_summary.json)) |
+| **Concurrent Load (`1 / 5 / 10` workers)** | `1.167 req/s` (`10w`), `P95 = 12.07s` | **`1.502 req/s`** (`10w`), **`P95 = 8.23s`**, `0` errors | **`+28.7%` peak throughput**, `1.72 GB` Peak RSS |
+| **VPS P6 Resource Benchmark (`CPU t=2 / t=4`)** | — | `112.76 MB` model, **`479–480 MB` Peak RSS**, **`493.5 / 299.0 ms` P95** | Passes P6 budget (`<=500 MB`, `<=2 GB`, `<=2s`) ([`p6_vps_benchmark.json`](reports/v1.1/p6_vps_benchmark.json)) |
+| **Model Selection Discipline (Locked Test `n=100`)** | Locked test sealed | P5 `Case2A` kept **`RESEARCH_ONLY`** | Beats Canonical (`0.8828` vs `0.8167` nDCG@10) but fails vs PyTorch base on 2 doc groups ([`locked_test_receipt.json`](reports/v1.1/locked_test_receipt.json)) |
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\verify_and_run_local.ps1 -VerifyOnly
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    U["User Query"] --> FE["React + Vite Web UI (frontend/)"]
+    FE -->|"POST /v1/ask (SSE / Poll)"| API["FastAPI App (traffic_rag/api/)"]
+    API --> PL["Parser V2 + RF15 Planner & OOS Refusal Guard"]
+    PL --> BM25["BM25 Safe Router (4,825 verified chunks)"]
+    BM25 --> ONNX["CPU ONNX INT8 Cross-Encoder (112.76 MB)"]
+    BM25 --> P4["P4 Batched & Dedup Claim-Wise Union + Clause Expansion"]
+    P4 --> ONNX
+    ONNX --> LLM["Gemini Key-Pooled Generator + Fallback Rotation"]
+    LLM --> VG["Deterministic Verification (Grounding, Role Numeric & Transition Guards)"]
+    VG -->|"Verified Answer + PDF Citations"| FE
 ```
 
-This verifies Python 3.12 dependencies, Node/npm + `frontend/node_modules`, `traffic_rag.corpus_release validate`, and byte sizes + SHA-256 checksums for all 6 files in [`models/legal-reranker-int8/MANIFEST.json`](models/legal-reranker-int8/MANIFEST.json) (including `model-int8.onnx`: `6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052`).
+---
 
-### 2. Configure `.env` & Launch Local BE + FE
+## Repository Layout (`main`)
+
+```text
+├── .github/workflows/ci.yml      # GitHub Actions CI (Backend Python 3.12 + Frontend Node 22)
+├── LICENSE                       # MIT License
+├── traffic_rag/                  # Core FastAPI backend, RF15 planner, P4 union, ONNX reranker, guards
+├── traffic_corpus/               # Corpus chunking, schema & BM25 indexing runtime
+├── traffic_eval/                 # Production Phase 7/10 rollout & cache gate modules
+├── frontend/                     # React + TypeScript + Vite web app & PDF clause viewer
+├── data/laws/runtime/corpus/     # Verified runtime corpus release (12 doc_ids, 4,825 chunks)
+├── models/legal-reranker-int8/   # Canonical ONNX INT8 reranker manifest & metadata (SHA-256 verified)
+├── config/                       # Non-secret YAML/JSON configs & *.env.example templates
+├── deploy/                       # Production VPS/Daytona/Cloudflare scripts & DEPLOY_V1_1.md runbook
+├── supabase/migrations/          # PostgreSQL schema migrations for encrypted chat history
+├── tools/deploy/                 # Clean release bundle builder (build_v1_1_release_bundle.py)
+├── tools/ops/                    # Release validation, smoke, and backup scripts
+├── scripts/                      # Local Windows PowerShell verify & launch scripts
+├── docs/                         # Curated engineering documentation & defense demo script
+├── reports/v1.1/                 # Curated evaluation summaries, locked-test & VPS P6 receipts
+└── tests/                        # Focused pytest verification suite
+```
+
+> [!IMPORTANT]
+> **Canonical ONNX Weights:** Large binary artifacts under `models/legal-reranker-int8/` (`model-int8.onnx` at `112.76 MB` and `tokenizer.json` at `17.1 MB`) are excluded from git via `.gitignore` and pinned by exact size + SHA-256 in [`MANIFEST.json`](models/legal-reranker-int8/MANIFEST.json). CI and fresh checkouts verify the manifest, tracked metadata files, and runtime code while skipping weight-execution tests when the `.onnx` binary is absent; full local/production deployments verify all 6 files (`require_weights=True`).
+
+---
+
+## Quickstart
+
+### Cross-Platform (Linux / macOS / CI)
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[production,dev]"
+
+# Validate runtime legal corpus & ONNX manifest metadata
+python -m traffic_rag.corpus_release validate data/laws/runtime/corpus/current
+python -m pytest -q
+
+# Start backend locally (defaults to BM25 safe router unless model-int8.onnx is placed under models/legal-reranker-int8/)
+cp .env.example .env  # Add GEMINI_API_KEYS for live generation
+uvicorn traffic_rag.api.local_main:app --host 127.0.0.1 --port 8000
+```
+
+### Windows PowerShell (One-Command Local Verify & Launch)
 
 ```powershell
+# Verify Python 3.12, Node/npm, corpus, and ONNX SHA-256 manifest
+powershell -ExecutionPolicy Bypass -File scripts\verify_and_run_local.ps1 -VerifyOnly
+
+# Launch Backend (127.0.0.1:8000) + Frontend Vite Dev Server (127.0.0.1:5173)
 Copy-Item .env.example .env
-# Edit .env to add your LLM provider key if running live generation
 powershell -ExecutionPolicy Bypass -File scripts\verify_and_run_local.ps1 -EnableReranker
 ```
 
-Defaults:
-- Backend (`traffic_rag.api.local_main:app`): `http://127.0.0.1:8000`
-- Frontend (Vite dev server from `frontend/`): `http://127.0.0.1:5173`
-- Flags: `-SkipFrontend`, `-BackendPort <port>`, `-FrontendPort <port>`, `-VerifyOnly`, `-EnableReranker`
+---
+
+## Production Deployment (`v1.1`)
+
+See [`deploy/DEPLOY_V1_1.md`](deploy/DEPLOY_V1_1.md) for full instructions covering:
+1. **Clean Secret-Free Release Tarball (`tools/deploy/build_v1_1_release_bundle.py`):** Stages runtime sources, corpus, verified 6-file ONNX INT8 model, and built `frontend/dist/` while fail-closed blocking `.env`, keys, and raw research artifacts.
+2. **VPS / Daytona + Supervisor + Cloudflare Tunnel (`HTTP/2`):** Includes [`deploy/daytona/preflight.sh`](deploy/daytona/preflight.sh) and instant symlink rollback (`rollback-app.sh` / `rollback-corpus.sh`).
+3. **Frontend on Vercel:** Standalone SPA deployment (`frontend/vercel.json`) connecting to the tunneled API.
 
 ---
 
-## P4 & Runtime Feature Flags
+## Curated Engineering Documentation & Reports
 
-Configured via environment variables (see [`.env.example`](.env.example) and [`traffic_rag/runtime/retriever.py`](traffic_rag/runtime/retriever.py)):
-
-| Variable | Default | Description |
-|---|---|---|
-| `RETRIEVER_VARIANT` | `bm25_safe_router` | Safe-routed BM25 first-stage retriever |
-| `TRAFFIC_RAG_RF15_ENABLED` | `true` | RF15 situation planner and scope/leaf policy |
-| `TRAFFIC_RAG_PARSER_V2_MODE` | `serve` | Parser V2 (`TRAFFIC_RAG_PARSER_V2_CANARY_PERCENT=100`, `KILL_SWITCH=false`) |
-| `TRAFFIC_RAG_RF15_LEGAL_CANDIDATE_MODE` | `serve` | Evidence-candidate retrieval path for non-profile reference queries |
-| `TRAFFIC_RAG_ROLE_AWARE_NUMERIC_GUARD` | `true` | Role-aware numeric verification (strips list ordinals `1.`, `2)`) |
-| `TRAFFIC_RAG_RERANKER_ENABLED` | `false` | Enable CPU ONNX INT8 cross-encoder reranker (`-EnableReranker` sets `true`) |
-| `TRAFFIC_RAG_RERANKER_MODEL_PATH` | `models/legal-reranker-int8/model-int8.onnx` | Canonical ONNX INT8 model path |
-| `TRAFFIC_RAG_RERANKER_CANDIDATE_K` | `20` | First-stage candidates passed to reranker |
-| `TRAFFIC_RAG_RERANKER_MAX_LATENCY_MS` | `5000` | CPU reranker timeout budget in ms (use `15000` for CPU P4 multi-claim) |
-| `TRAFFIC_RAG_CLAIM_EVIDENCE_UNION_ENABLED` | `false` | **Opt-in P4:** Label-blind atomic claim decomposition & budgeted evidence union |
-| `TRAFFIC_RAG_ARTICLE_CLAUSE_EXPANSION_ENABLED` | `false` | **Opt-in P4:** Pull sibling clauses/points from the same cited article |
-| `TRAFFIC_RAG_ARTICLE_CLAUSE_PULL_MAX` | `3` | Max sibling clauses pulled per article (`1..10`) |
-| `TRAFFIC_RAG_PDF_BASE_URL` | `""` | Base URL for public PDF assets used by `/viewer?citation=...` |
+| Document | Focus |
+|---|---|
+| [`docs/README.md`](docs/README.md) | Documentation index |
+| [`docs/01-system-overview.md`](docs/01-system-overview.md) | System architecture, corpus, ONNX INT8 & UI overview |
+| [`docs/02-research-journey.md`](docs/02-research-journey.md) | Retrieval & reranker experimentation journey |
+| [`docs/03-e2e-evaluation-report.md`](docs/03-e2e-evaluation-report.md) | Consolidated `v1.0 → v1.1` E2E benchmarks & locked-test findings |
+| [`docs/04-deployment-production.md`](docs/04-deployment-production.md) | Local flags, unseen slang & concurrent load benchmarks |
+| [`docs/05-limitations-and-next-work.md`](docs/05-limitations-and-next-work.md) | Honest limitations, PDF coordinate status & roadmap |
+| [`docs/06-defense-demo-script.md`](docs/06-defense-demo-script.md) | 6-query structured system walkthrough |
+| [`reports/v1.1/FINAL_E2E_REPORT.md`](reports/v1.1/FINAL_E2E_REPORT.md) | Full Vietnamese E2E engineering sign-off report |
 
 ---
 
-## Git Flow Workflow
+## Verification & Release Bundle Commands
 
-This repository follows **Git Flow**:
-- `main`: Protected release branch (tagged releases such as `v1.0`).
-- `develop`: Integration branch where validated phases and feature PRs merge (`main` ← `develop` ← `feat/*` / `fix/*` / `chore/*`).
-- Work is developed on scoped feature branches (e.g. `feat/p4-claim-evidence-union`, `feat/p4-runtime-integration`, `fix/expanded90-refusal-and-ui`, `chore/runtime-packaging-and-cleanup`, `feat/final-acceptance-benchmark`, `docs/v1-release-and-defense-script`) and merged into `develop` only after passing the pre-release test gates.
+```bash
+# 1. Corpus & backend test suite
+python -m traffic_rag.corpus_release validate data/laws/runtime/corpus/current
+python -m pytest -q
 
----
+# 2. Frontend unit/integration tests, lint & production build
+cd frontend && npm test && npm run lint && npm run build && cd ..
 
-## Verified v1.0 → v1.1 Metrics
-
-All metrics below are directly sourced from the committed reports on `develop`:
-
-| Area | Metric / Decision | Source |
-|---|---|---|
-| **Corpus & Packaging** | `37` unified source files / `33` instruments ([`unified37/v1`](data/laws/unified37/v1/README.md)); runtime corpus [`corpus-v1-validity-candidate-20260704-v8`](data/laws/runtime/corpus/current/corpus-manifest.json) (`12` `doc_id`s, `14` files, `4,825` chunks); canonical ONNX INT8 `model-int8.onnx` (`112.76 MB`, `sha256=6e40bc00...`) | [`MANIFEST.json`](models/legal-reranker-int8/MANIFEST.json), [`corpus_v1_stats.json`](data/laws/runtime/corpus/current/corpus_v1_stats.json) |
-| **Reranker Selection (`TRAIN431` & `v1.1` P5 Locked Test)** | Canonical baseline (`112.76 MB`) retained for v1.1 production (`RESEARCH_ONLY` on P5 replacement). Distilled `Case2A` INT8 (`388.14 MB`) cleared `validation70` (`70/70`, `MRR=0.8690`, `nDCG=0.9072`, `0/17` drops) and `Expanded90+P4` (`Unit MRR=0.9036`, `Recall=0.9061`), and beat Canonical on the 100-query locked test (`nDCG=0.8828` vs `0.8167`, `100/100` vs `98/100`), but triggered 2 `source_edition` group drops vs `bundle-v5/base-model` (`ND-166-2024`, `TT-155-2025-BTC`) | [`COLAB_RESULT_2026-12-04.md`](reports/train431-learning-curve-v1/anchoring-v1/COLAB_RESULT_2026-12-04.md), [`locked_test_receipt.json`](reports/overnight-2026-12-07/final-locked-test/locked_test_receipt.json) |
-| **v1.1 P4 CPU Latency & `Expanded90` (`n=87`, Canonical INT8)** | `exceeded_5000ms_count`: **`6/87 → 0/87`**; `Retrieval+Rerank P95`: **`5691.18 → 2827.30 ms`** (multi-claim `P95=3499.92 ms`); `Unit Recall@10`: **`0.9061`**, `All-Required-Unit Hit@10`: **`0.8506` (`74/87`)**, `Unit MRR@10`: **`0.8682 → 0.8797`**, `0` fallbacks | [`BENCHMARK_REPORT.md`](reports/overnight-2026-12-07/integrated-benchmark/BENCHMARK_REPORT.md), [`summary.json`](reports/overnight-2026-12-07/integrated-benchmark/summary.json) |
-| **v1.1 Phase 2 Gates & Unseen Slang (`n=90` / `n=16`)** | `Expanded90` `answerable_completed`: **`85/87 → 87/87 (100.00%)`** (`0` false refusal, `0` over-clarification, `3/3` OOS, `0/2` transition forbidden); `Unseen Slang`: **`14/16 → 16/16 (100.00%)`**; Load (`1/5/10` workers): **`0` errors** (`P95 = 2403 / 4715 / 8235 ms`) | [`summary.json`](reports/overnight-2026-12-07/integrated-benchmark/summary.json) |
-| **v1.1 Live Gemini E2E (`gemini-3.1-flash-lite`)** | Defense Demo: **`6/6 (100%)`**; Unseen Slang: **`16/16 (100%)`**; Full `Expanded90` (`90/90`): **`85/87 (97.70%)`** answerable completed, **`3/3`** OOS, **`0/2`** transition forbidden, **`0`** ungrounded citations, **`0`** provider errors | [`LIVE_PROD_REPORT.md`](reports/overnight-2026-12-07/live-llm-eval/LIVE_PROD_REPORT.md), [`FINAL_E2E_REPORT.md`](reports/overnight-2026-12-07/FINAL_E2E_REPORT.md) |
-
----
-
-## Pre-Release Verification Commands
-
-```powershell
-# 1. Local environment, corpus & ONNX SHA-256 check
-powershell -ExecutionPolicy Bypass -File scripts\verify_and_run_local.ps1 -VerifyOnly
-
-# 2. TRAIN431 role-aware selection contract
-py -3.12 -B -m tools.eval.verify_train431_learning_curve `
-  --bundle reports/train431-learning-curve-v1/01-harness-preflight/bundle-v5 `
-  --cpu-fixture reports/train431-learning-curve-v1/01-harness-preflight/cpu-fixture-v5.json
-
-# 3. Backend focused acceptance suite
-py -3.12 -B -m pytest `
-  tests/test_claim_evidence_union.py `
-  tests/test_p4_runtime_integration.py `
-  tests/test_phase2_refusal_and_transition_fixes.py `
-  tests/test_phase3_packaging.py `
-  tests/test_phase4_benchmark.py `
-  tests/test_traffic_rag_runtime_api.py `
-  tests/test_gemini_runtime.py `
-  tests/test_candidate_reference_numbers.py -q
-
-# 4. Frontend tests, lint & production build
-Set-Location frontend
-npm test
-npm run lint
-npm run build
-```
-
----
-
-## Ingestion & Embedding Tools (Historical Stage 2 Utilities)
-
-For offline PDF ingestion (`traffic_corpus.ingestion`) and local `intfloat/multilingual-e5-base` index experiments (`embedding.embed_index`), see [`pyproject.toml`](pyproject.toml) and [`docs/03-corpus-data/`](docs/03-corpus-data/ingestion-readme.md):
-
-```powershell
-py -3.12 -m traffic_corpus.ingestion --manifest data/laws/corpus_v1_manifest.yaml --dry-run
-py -3.12 -m embedding.embed_index --device cpu
+# 3. Build self-contained secret-free deploy tarball (requires all 6 canonical ONNX files on disk)
+python -m tools.deploy.build_v1_1_release_bundle --output-dir output/deploy-v1.2 --release-version v1.2.0
 ```

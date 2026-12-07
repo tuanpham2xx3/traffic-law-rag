@@ -19,58 +19,11 @@
 *.pdf binary
 *.woff binary
 *.woff2 binary
+*.onnx binary
+*.model binary
 
-# Reviewed temporal artifacts are pinned by exact byte SHA256; preserve CRLF/LF.
-reports/validity-current-v1/**/*.json -text whitespace=cr-at-eol
-reports/validity-current-v1/*.json -text whitespace=cr-at-eol
-reports/current-law-v1/**/*.json -text whitespace=cr-at-eol
-reports/current-law-v1/*.json -text whitespace=cr-at-eol
-reports/current-law-v1/**/*.jsonl -text whitespace=cr-at-eol
-reports/current-law-v1/*.jsonl -text whitespace=cr-at-eol
-
-# Reranker audit/campaign artifacts are frozen by byte SHA256, including API receipts.
-reports/reranker-ready-20261025/semantic-audit-v1/** -text whitespace=cr-at-eol
-reports/reranker-coverage-20261026/** -text whitespace=cr-at-eol
-reports/reranker-source-correction-20261027/** -text whitespace=cr-at-eol
-reports/reranker-rejudge-20261027/** -text whitespace=cr-at-eol
-reports/reranker-expansion-20261028/** -text whitespace=cr-at-eol
-reports/reranker-balanced-v1/** -text whitespace=cr-at-eol
-reports/question-pool-reconciliation-v*/** -text whitespace=cr-at-eol
-reports/question-pool-source-rebind-v*/** -text whitespace=cr-at-eol
-reports/question-pool-semantic-review-v*/** -text whitespace=cr-at-eol
-reports/question-pool-coverage-inventory-v*/** -text whitespace=cr-at-eol
-reports/question-pool-source-stage-v*/** -text whitespace=cr-at-eol
-reports/question-pool-duplicate-audit-v*/** -text whitespace=cr-at-eol
-reports/question-pool-*/** -text whitespace=cr-at-eol
-reports/synthetic-500-20261025/split-manifest.json -text whitespace=cr-at-eol
-reports/synthetic-500-20261025/citation-links.json -text whitespace=cr-at-eol
-
-# Coverage receipt manifests pin implementation bytes; preserve source line endings.
-tools/data/question_pool_coverage_execution_v2.py -text whitespace=cr-at-eol
-tools/data/question_pool_coverage_execution_v3_2.py -text whitespace=cr-at-eol
-tools/data/question_pool_coverage_execution_v3_3.py -text whitespace=cr-at-eol
-tools/data/question_pool_coverage_execution_v3_4.py -text whitespace=cr-at-eol
-tools/data/question_pool_coverage_receipt_ledger.py -text whitespace=cr-at-eol
-tools/data/question_pool_gemini_repair_worker.py -text whitespace=cr-at-eol
-tools/data/question_pool_historical_negative_deficit_v2.py -text whitespace=cr-at-eol
-tools/data/question_pool_negative_review.py -text whitespace=cr-at-eol
-tools/data/question_pool_proposition_pilot.py -text whitespace=cr-at-eol
-tools/data/question_pool_proposition_pilot_v2.py -text whitespace=cr-at-eol
-
-# Current worker route proof pins exact source/config example bytes.
-tools/data/question_pool_worker_route.py -text whitespace=cr-at-eol
-tests/test_question_pool_worker_route.py -text whitespace=cr-at-eol
 .env.example -text whitespace=cr-at-eol
-docs/question-pool-worker-route.md -text whitespace=cr-at-eol
 
-# Unified37 reconciliation receipts are byte-pinned by their manifests.
-reports/unified37-question-reconciliation-166-*/** -text whitespace=cr-at-eol
-reports/unified37-question-source-unit-proposals-*/** -text whitespace=cr-at-eol
-reports/unified37-question-unit-rejudge-*/** -text whitespace=cr-at-eol
-reports/unified37-question-lineage-audit-*/** -text whitespace=cr-at-eol
-reports/unified37-nd156-appendix-family-*/** -text whitespace=cr-at-eol
-
-# Source-relative next50 receipts pin the exact implementation bytes.
-tools/data/revise_source_relative_next50_followon_v5.py -text !eol whitespace=cr-at-eol
-tools/data/admit_source_relative_next50_followon_v2.py -text !eol whitespace=cr-at-eol
-tools/data/combine_source_relative_next50_followon_v5_negative_receipts.py -text !eol whitespace=cr-at-eol
+# SHA-256 pinned runtime release artifacts must preserve exact bytes across Windows/Linux/CI
+data/laws/runtime/corpus/current/** -text
+models/legal-reranker-int8/** -text

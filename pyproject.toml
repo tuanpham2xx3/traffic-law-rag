@@ -1,19 +1,21 @@
 [project]
-name = "gp-traffic-laws-ingest"
-version = "0.1.0"
-description = "Offline PDF to Markdown ingestion for Traffic-RAG corpus (stage 2 pipeline)."
+name = "traffic-rag"
+version = "1.2.0"
+description = "Traffic-RAG: Source-verified Vietnamese road traffic law Q&A system with CPU ONNX INT8 reranker and P4 claim-wise evidence union."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "pdfplumber>=0.11.0",
     "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "psutil>=5.9"]
+ingestion = [
+    "pdfplumber>=0.11.0",
     "pymupdf>=1.27.0",
     "pytesseract>=0.3.13",
     "pillow>=10.0",
 ]
-
-[project.optional-dependencies]
-dev = ["pytest>=8.0"]
 ocr-v2 = [
     "beautifulsoup4>=4.12",
     "lxml>=5.0",
@@ -49,10 +51,7 @@ research = [
 ]
 
 [project.scripts]
-laws-ingest = "traffic_corpus.ingestion.cli:main"
 laws-chunk = "traffic_corpus.chunking.__main__:main"
-laws-ocr-v2 = "traffic_corpus.ingestion.ocr_v2:main"
-laws-ocr-score = "traffic_corpus.ingestion.ocr_gold_score:main"
 
 [build-system]
 requires = ["setuptools>=61"]
@@ -60,7 +59,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["embedding*", "traffic_rag*", "traffic_eval*", "traffic_corpus*", "tools*"]
+include = ["traffic_rag*", "traffic_eval*", "traffic_corpus*", "tools*"]
 namespaces = false
 
 [tool.pytest.ini_options]
