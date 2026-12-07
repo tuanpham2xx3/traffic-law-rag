@@ -2,10 +2,10 @@
 
 P10.14 light-theme chat frontend for the Traffic RAG production slice.
 
-## Project Location
+## Project Directory
 
 ```text
-C:\PROJECT\GP\frontend
+frontend/
 ```
 
 ## Handoff Docs
@@ -34,10 +34,10 @@ npm run build
 npm run preview -- --host 0.0.0.0 --port 4173
 ```
 
-and open the app through Cloudflare Tunnel at:
+and open the app through your preview tunnel URL (for example `https://<preview-host>`):
 
 ```text
-https://local-hoidapgiaothong.pqt69.site
+https://<your-preview-tunnel-domain>
 ```
 
 Do not use direct `http://localhost:4173` for session/ask smoke, because the

@@ -1,9 +1,0 @@
-﻿import ast,hashlib,json
-from pathlib import Path
-p=Path('reports/question-pool-semantic-review-v1/coverage-ledger-authoring-sonnet-module-v3'); s=(p/'proposal-working.py').read_text(encoding='utf-8'); tree=ast.parse(s)
-want={'_verify_ordinary','validate_dispositions','verify_attempt'}
-funcs={n.name:'\n'.join(s.splitlines()[n.lineno-1:n.end_lineno]) for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in want}
-assert set(funcs)==want
-job={'task':'Return only JSON {"replacements": {function_name: full Python function source}} for exactly the three supplied functions. Keep output compact (<1500 tokens total), no tests or prose.','requirements':['Use v32.verify_attempt(packet,attempt) and v32.parse_json_response(content_string), not wire dict. Verify exact raw/request/wire hashes and approved WIRE_MODEL; fail closed on parse/identity/validation errors.','Body disposition key is source_unit_id (b1..bN), never unit_id. Enforce bijection with packet bodies, no duplicates/unknowns, legal status values, and reason present; explicit null allowed only for extracted per v3.4 adapter, missing remains invalid.','For ordinary receipt, compare request/model/prompt/hash and raw/wire/model identity using existing v32 verifier; validate normalized extracted-reason schema through v34.validation or _schema_adapter with restoration in finally. Return existing result dict contract with errors.','Attempt flag recovered_from_wire is boolean True for api293 (not string); ordinary false. The API293 verifier is separate. No source/semantic judgment.'], 'function_sources':funcs}
-(p/'worker-job-call404.json').write_text(json.dumps(job,ensure_ascii=False,indent=2),encoding='utf-8')
-print('job_sha',hashlib.sha256((p/'worker-job-call404.json').read_bytes()).hexdigest(),'srcchars',sum(map(len,funcs.values())))

@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  backend:
+    name: Backend & Release Integrity (Python 3.12)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install production and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[production,dev]"
+
+      - name: Validate runtime legal corpus & canonical ONNX SHA-256
+        run: |
+          python -m traffic_rag.corpus_release validate data/laws/runtime/corpus/current
+          python -c "from pathlib import Path; from tools.deploy.build_v1_1_release_bundle import verify_onnx_manifest; info = verify_onnx_manifest(Path('models/legal-reranker-int8'), require_weights=False); print('verified_onnx:', info['model_file'], f'{info[\"verified_count\"]}/{info[\"file_count\"]}', info['model_sha256'], 'weights_present=', info['weights_present'])"
+
+      - name: Run backend test suite
+        run: python -m pytest -q
+
+  frontend:
+    name: Frontend Test, Lint & Build (Node 22)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Vitest unit & integration suite
+        run: npm test
+
+      - name: Run oxlint
+        run: npm run lint
+
+      - name: Type-check and build production bundle
+        run: npm run build

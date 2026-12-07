@@ -60,8 +60,13 @@ def is_forbidden_path(rel_posix: str) -> str | None:
     return None
 
 
-def verify_onnx_manifest(model_dir: Path) -> dict[str, Any]:
-    """Validate all files listed in models/legal-reranker-int8/MANIFEST.json."""
+def verify_onnx_manifest(model_dir: Path, *, require_weights: bool = True) -> dict[str, Any]:
+    """Validate files listed in models/legal-reranker-int8/MANIFEST.json.
+
+    When ``require_weights=False``, tracked metadata files and ``MANIFEST.json``
+    checksums are strictly verified, while gitignored large weight/tokenizer
+    artifacts (``*.onnx``, ``tokenizer.json``) are verified if present on disk.
+    """
     manifest_path = model_dir / "MANIFEST.json"
     if not manifest_path.is_file():
         raise FileNotFoundError(f"Missing ONNX manifest: {manifest_path}")
@@ -74,24 +79,34 @@ def verify_onnx_manifest(model_dir: Path) -> dict[str, Any]:
     model_file = str(manifest.get("model_file") or "model-int8.onnx")
     model_sha256 = ""
     model_size_bytes = 0
+    weights_present = True
+    optional_weight_names = {model_file, "tokenizer.json"}
 
     for entry in files:
         rel = str(entry["path"])
         target = model_dir / rel
-        if not target.is_file():
-            raise FileNotFoundError(f"Missing ONNX package file: {target}")
-        actual_size = target.stat().st_size
         expected_size = int(entry["size_bytes"])
+        expected_sha = str(entry["sha256"])
+        if rel == model_file:
+            model_sha256 = expected_sha
+            model_size_bytes = expected_size
+
+        is_optional_weight = (not require_weights) and (
+            rel in optional_weight_names or rel.lower().endswith(".onnx")
+        )
+        if not target.is_file():
+            if is_optional_weight:
+                weights_present = False
+                continue
+            raise FileNotFoundError(f"Missing ONNX package file: {target}")
+
+        actual_size = target.stat().st_size
         if actual_size != expected_size:
             raise ValueError(f"Size mismatch for {rel}: {actual_size} != {expected_size}")
         actual_sha = sha256_file(target)
-        expected_sha = str(entry["sha256"])
         if actual_sha.lower() != expected_sha.lower():
             raise ValueError(f"SHA-256 mismatch for {rel}: {actual_sha} != {expected_sha}")
         verified_files.append({"path": rel, "size_bytes": actual_size, "sha256": actual_sha})
-        if rel == model_file:
-            model_sha256 = actual_sha
-            model_size_bytes = actual_size
 
     if not model_sha256:
         raise ValueError(f"Model file '{model_file}' missing from {manifest_path}")
@@ -102,7 +117,9 @@ def verify_onnx_manifest(model_dir: Path) -> dict[str, Any]:
         "model_file": model_file,
         "model_sha256": model_sha256,
         "model_size_bytes": model_size_bytes,
-        "file_count": len(verified_files),
+        "file_count": len(files),
+        "verified_count": len(verified_files),
+        "weights_present": weights_present,
         "files": verified_files,
     }
 

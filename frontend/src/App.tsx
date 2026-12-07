@@ -63,18 +63,21 @@ import type {
 const TERMINAL_STAGES = new Set<RequestStage>(['completed', 'refused', 'failed', 'expired', 'cancelled', 'rejected'])
 const SESSION_RETRY_INITIAL_MS = 1000
 const SESSION_RETRY_MAX_MS = 10000
-const QUICK_TAGS = [
-  { value: 'driver_points', label: 'Điểm lái xe' },
+const VEHICLE_TAGS = [
   { value: 'motorbike', label: 'Xe máy' },
   { value: 'car', label: 'Ô tô' },
-  { value: 'payment', label: 'Nộp phạt' },
+  { value: 'truck', label: 'Xe tải' },
+] as const
+
+const TOPIC_TAGS = [
   { value: 'fine', label: 'Mức phạt' },
+  { value: 'driver_points', label: 'Điểm GPLX' },
+  { value: 'alcohol', label: 'Nồng độ cồn' },
   { value: 'vehicle_docs', label: 'Giấy tờ xe' },
   { value: 'inspection', label: 'Đăng kiểm' },
-  { value: 'alcohol', label: 'Nồng độ cồn' },
-  { value: 'speeding', label: 'Tốc độ' },
-  { value: 'red_light', label: 'Đèn đỏ' },
 ] as const
+
+const VEHICLE_TAG_VALUES = new Set<string>(VEHICLE_TAGS.map((tag) => tag.value))
 
 function createConversation(): Conversation {
   const now = Date.now()
@@ -464,6 +467,7 @@ function App() {
   async function sendMessage(
     text = composer,
     clarification?: { id: string; action: ClarificationAction; sourceMessageId?: string },
+    options?: { ignoreTags?: boolean },
   ) {
     const message = text.trim()
     const readySession = session.status === 'ready' ? session : undefined
@@ -477,11 +481,13 @@ function App() {
       return
     }
 
+    const effectiveTags = options?.ignoreTags ? [] : selectedTags
     const requestToken = Symbol('request')
     activeRequestToken.current = requestToken
     requestInFlight.current = true
     setIsSending(true)
     setComposer('')
+    setSelectedTags([])
     setSelectedCitation(null)
     setSourceOpen(false)
     setSourceDrawerOpen(false)
@@ -523,7 +529,7 @@ function App() {
         conversationId: conversationIdForAsk(active.id),
         idempotencyKey: userMessage.id,
         message,
-        clientTags: selectedTags,
+        clientTags: effectiveTags,
         clarificationId: clarification?.id,
         clarificationAction: clarification?.action,
       })
@@ -833,11 +839,15 @@ function App() {
   }
 
   function toggleTag(tag: string) {
-    setSelectedTags((current) =>
-      current.includes(tag)
-        ? current.filter((item) => item !== tag)
-        : [...current, tag],
-    )
+    setSelectedTags((current) => {
+      if (current.includes(tag)) {
+        return current.filter((item) => item !== tag)
+      }
+      if (VEHICLE_TAG_VALUES.has(tag)) {
+        return [...current.filter((item) => !VEHICLE_TAG_VALUES.has(item)), tag]
+      }
+      return [...current, tag]
+    })
   }
 
   const ready = session.status === 'ready'
@@ -1013,7 +1023,7 @@ function App() {
                 {route.surface === 'not_found' ? (
                   <RouteFallback path={route.path} onBackToChat={() => navigate(chatPath(), { replace: true })} />
                 ) : (active?.messages.length ?? 0) === 0 ? (
-                  <EmptyState onPick={sendMessage} />
+                  <EmptyState onPick={(text) => sendMessage(text, undefined, { ignoreTags: true })} />
                 ) : (
                   active?.messages.map((message) => (
                     <MessageBubble
@@ -1035,20 +1045,44 @@ function App() {
               {showChatRoute ? (
                 <>
                   <div className="quick-tags" aria-label="Ngữ cảnh câu hỏi">
-                    <span>Ngữ cảnh:</span>
-                    {QUICK_TAGS.map((tag) => (
-                      <button
-                        key={tag.value}
-                        type="button"
-                        data-active={selectedTags.includes(tag.value)}
-                        onClick={() => toggleTag(tag.value)}
-                      >
-                        {tag.label}
-                      </button>
-                    ))}
+                    <div className="tag-group" role="group" aria-label="Loại phương tiện">
+                      <span className="tag-group-label">Phương tiện:</span>
+                      {VEHICLE_TAGS.map((tag) => {
+                        const activeTag = selectedTags.includes(tag.value)
+                        return (
+                          <button
+                            key={tag.value}
+                            type="button"
+                            data-active={activeTag}
+                            aria-pressed={activeTag}
+                            onClick={() => toggleTag(tag.value)}
+                          >
+                            {tag.label}
+                          </button>
+                        )
+                      })}
+                    </div>
+                    <span className="tag-divider" aria-hidden="true" />
+                    <div className="tag-group" role="group" aria-label="Chủ đề tra cứu">
+                      <span className="tag-group-label">Chủ đề:</span>
+                      {TOPIC_TAGS.map((tag) => {
+                        const activeTag = selectedTags.includes(tag.value)
+                        return (
+                          <button
+                            key={tag.value}
+                            type="button"
+                            data-active={activeTag}
+                            aria-pressed={activeTag}
+                            onClick={() => toggleTag(tag.value)}
+                          >
+                            {tag.label}
+                          </button>
+                        )
+                      })}
+                    </div>
                     {selectedTags.length ? (
                       <button type="button" className="clear-tags" onClick={() => setSelectedTags([])}>
-                        Xóa tag
+                        Xóa chọn ({selectedTags.length})
                       </button>
                     ) : null}
                   </div>

@@ -71,7 +71,13 @@ def test_daytona_production_env_example_validates_v1_1_reranker_and_p4() -> None
 
 
 def test_canonical_onnx_manifest_verifies_sha256() -> None:
-    info = verify_onnx_manifest(REPO_ROOT / "models" / "legal-reranker-int8")
+    model_dir = REPO_ROOT / "models" / "legal-reranker-int8"
+    info = verify_onnx_manifest(model_dir, require_weights=False)
     assert info["file_count"] == 6
+    assert info["verified_count"] >= 4
     assert info["model_file"] == "model-int8.onnx"
     assert info["model_sha256"] == "6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052"
+    if (model_dir / "model-int8.onnx").is_file() and (model_dir / "tokenizer.json").is_file():
+        full_info = verify_onnx_manifest(model_dir, require_weights=True)
+        assert full_info["weights_present"] is True
+        assert full_info["verified_count"] == 6

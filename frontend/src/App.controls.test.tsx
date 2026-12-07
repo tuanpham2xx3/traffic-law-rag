@@ -561,4 +561,54 @@ describe('App request controls never get stuck', () => {
 
     await waitFor(() => expectControlsIdle())
   })
+
+  it('keeps vehicle context tags mutually exclusive and resets selected tags after sending', async () => {
+    const user = userEvent.setup()
+    let handlers: SubscribeHandlers | undefined
+    apiMocks.ask.mockResolvedValue({
+      requestId: 'req-tags',
+      eventUrl: '/v1/requests/req-tags/events',
+      conversationId: 'conv-tags',
+    })
+    apiMocks.subscribeToRequest.mockImplementation((_url: string, nextHandlers: SubscribeHandlers) => {
+      handlers = nextHandlers
+      return vi.fn()
+    })
+
+    render(<App />)
+
+    const composer = await screen.findByLabelText('Nhập câu hỏi')
+    await waitFor(() => expect((composer as HTMLTextAreaElement).disabled).toBe(false))
+
+    const motorbikeBtn = screen.getByRole('button', { name: 'Xe máy' })
+    const carBtn = screen.getByRole('button', { name: 'Ô tô' })
+    const fineBtn = screen.getByRole('button', { name: 'Mức phạt' })
+
+    await user.click(motorbikeBtn)
+    await user.click(fineBtn)
+    expect(motorbikeBtn.getAttribute('aria-pressed')).toBe('true')
+    expect(fineBtn.getAttribute('aria-pressed')).toBe('true')
+
+    await user.click(carBtn)
+    expect(carBtn.getAttribute('aria-pressed')).toBe('true')
+    expect(motorbikeBtn.getAttribute('aria-pressed')).toBe('false')
+
+    await submitQuestion(user, composer, 'Vượt đèn đỏ bị phạt sao?')
+
+    await waitFor(() => expect(apiMocks.ask).toHaveBeenCalledTimes(1))
+    expect(apiMocks.ask.mock.calls[0][1].clientTags).toEqual(['fine', 'car'])
+    expect(carBtn.getAttribute('aria-pressed')).toBe('false')
+    expect(fineBtn.getAttribute('aria-pressed')).toBe('false')
+
+    act(() => {
+      handlers!.onCompleted({
+        ok: true,
+        request_id: 'req-tags',
+        status: 'completed',
+        stage: 'completed',
+        answer: 'Đã trả lời.',
+      })
+    })
+    await waitFor(() => expectControlsIdle())
+  })
 })

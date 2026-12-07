@@ -68,8 +68,8 @@ class _StubGemini:
 
 def _runtime(tmp_path: Path, *, retriever=None, gemini=None) -> ProductionRuntime:
     cfg = ProductionConfig(
-        chunks_path=Path("data/laws/chunks/corpus_v1_chunks.jsonl"),
-        corpus_dir=Path("data/laws/chunks"),
+        chunks_path=Path("data/laws/runtime/corpus/current/corpus_v1_chunks.jsonl"),
+        corpus_dir=Path("data/laws/runtime/corpus/current"),
         default_retriever="bm25_safe_router",
         candidate_retriever="bm25_safe_router",
         rollback_retriever="bm25_safe_router",
