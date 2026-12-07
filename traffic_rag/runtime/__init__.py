@@ -190,17 +190,20 @@ def sha256_text(value: str) -> str:
     return hashlib.sha256(str(value).encode("utf-8")).hexdigest()
 
 
-def _pin_reviewed_profile_targets(
-    retrieval: dict[str, Any],
+def _resolve_corpus_chunk_ids(
+    target_chunk_ids: tuple[str, ...] | list[str],
     *,
-    retriever: Any,
-    target_chunk_ids: tuple[str, ...],
-) -> dict[str, Any]:
-    """Put registry-owned evidence first for a closed RF15 leaf contract."""
-
-    chunks_by_id = getattr(retriever, "chunks_by_id", {}) or {}
+    chunks_by_id: dict[str, Any],
+    keep_unresolved: bool = False,
+) -> list[str]:
+    """Map reviewed chunk IDs onto active corpus IDs when sequence numbers changed."""
+    if not chunks_by_id:
+        return list(dict.fromkeys(str(item) for item in target_chunk_ids if str(item))) if keep_unresolved else []
     available: list[str] = []
-    for target_chunk_id in target_chunk_ids:
+    for raw_id in target_chunk_ids:
+        target_chunk_id = str(raw_id)
+        if not target_chunk_id:
+            continue
         if target_chunk_id in chunks_by_id:
             available.append(target_chunk_id)
             continue
@@ -213,9 +216,34 @@ def _pin_reviewed_profile_targets(
             ),
             None,
         )
+        if rebuilt_match is None:
+            normalized_unit = re.sub(r"-P[12](?=::)", "", target_unit)
+            if normalized_unit != target_unit:
+                rebuilt_match = next(
+                    (
+                        str(chunk_id)
+                        for chunk_id in chunks_by_id
+                        if legal_unit_id(str(chunk_id)) == normalized_unit
+                    ),
+                    None,
+                )
         if rebuilt_match:
             available.append(rebuilt_match)
-    available = list(dict.fromkeys(available))
+        elif keep_unresolved:
+            available.append(target_chunk_id)
+    return list(dict.fromkeys(available))
+
+
+def _pin_reviewed_profile_targets(
+    retrieval: dict[str, Any],
+    *,
+    retriever: Any,
+    target_chunk_ids: tuple[str, ...],
+) -> dict[str, Any]:
+    """Put registry-owned evidence first for a closed RF15 leaf contract."""
+
+    chunks_by_id = getattr(retriever, "chunks_by_id", {}) or {}
+    available = _resolve_corpus_chunk_ids(target_chunk_ids, chunks_by_id=chunks_by_id, keep_unresolved=False)
     if not available:
         return retrieval
     existing_ids = [str(item) for item in retrieval.get("retrieved_chunk_ids") or ()]
@@ -469,7 +497,12 @@ class ProductionRuntime:
         )
         if reviewed_contract is not None and not rf15_owns_contract:
             profile = str(reviewed_contract["profile"])
-            citations = list(reviewed_contract["citations"])
+            chunks_by_id = getattr(self.retriever, "chunks_by_id", {}) or {}
+            citations = _resolve_corpus_chunk_ids(
+                reviewed_contract["citations"],
+                chunks_by_id=chunks_by_id,
+                keep_unresolved=True,
+            )
             return AnswerResult({
                 "ok": True,
                 "request_id": request_id,

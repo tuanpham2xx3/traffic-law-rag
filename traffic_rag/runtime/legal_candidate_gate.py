@@ -353,6 +353,25 @@ def verify_legal_candidate_answer(
     # structure is never misread as an invented legal fine or quantity.
     answer_without_list_ordinals = re.sub(r"(?m)^\s*\d+[.)]\s+", " ", str(answer or ""))
     numeric_answer = normalize_text(answer_without_list_ordinals)
+    unit_suffix = r"(?!\s+(?:dong|vnd|trieu|ty|diem|phut|gio|tuoi|km|mg|nguoi|phan tram)\b)"
+    raw_query = str(query or "")
+    for day, month, year in re.findall(r"\b(0?[1-9]|[12]\d|3[01])[/-](0?[1-9]|1[0-2])[/-]((?:19|20)\d{2})\b", raw_query):
+        numeric_answer = re.sub(
+            rf"\b(?:ngay\s+)?0?{int(day)}\s+(?:thang\s+)?0?{int(month)}\s+(?:nam\s+)?{year}\b{unit_suffix}",
+            " ",
+            numeric_answer,
+        )
+    for day, month, year in re.findall(
+        r"(?i)\bng[aà]y\s+(0?[1-9]|[12]\d|3[01])\s+th[aá]ng\s+(0?[1-9]|1[0-2])\s+n[aă]m\s+((?:19|20)\d{2})\b",
+        raw_query,
+    ):
+        numeric_answer = re.sub(
+            rf"\b(?:ngay\s+)?0?{int(day)}\s+(?:thang\s+)?0?{int(month)}\s+(?:nam\s+)?{year}\b{unit_suffix}",
+            " ",
+            numeric_answer,
+        )
+    for year in re.findall(r"(?i)\bn[aă]m\s+((?:19|20)\d{2})\b", raw_query):
+        numeric_answer = re.sub(rf"\bnam\s+{year}\b{unit_suffix}", " ", numeric_answer)
     for chunk in cited_chunks:
         symbol = normalize_text(str(chunk.get("official_symbol") or ""))
         if symbol:
