@@ -1,0 +1,514 @@
+{
+  "schema": "train431-p5-step0-v1",
+  "device": "Tesla T4",
+  "teacher_model": "BAAI/bge-reranker-v2-m3",
+  "optimizer_steps": 0,
+  "locked_test_read": false,
+  "bundle_manifest_sha256": "2aa09b3e92d0010551c5b0eac52740e54819bba96eb730bc58c4ed7a3033c23a",
+  "train_cache_sha256": "0578f4c7c8b6d093d356ef564437c9c317671636d922a44e459088fd2af7d95d",
+  "train_queries": 431,
+  "train_pairs_scored": 6521,
+  "train_logit_stats": {
+    "base_mean": -2.674760742540737,
+    "base_std": 4.158586267034633,
+    "teacher_mean": -2.6202081517379097,
+    "teacher_std": 4.293107860978701,
+    "scale_ratio_base_over_teacher": 0.968665685023483
+  },
+  "baseline_macro": {
+    "ndcg10": 0.8911022038923049,
+    "mrr10": 0.8642857142857143,
+    "all_fact_coverage10": 1,
+    "fact_recall10": 1.0,
+    "fact_recall20": 1.0,
+    "document_mismatch10": 0
+  },
+  "baseline_diag": {
+    "v3-val-007": {
+      "fact_first_ranks": {
+        "1": 1,
+        "0": 6
+      },
+      "top15": [
+        {
+          "rank": 1,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_10::khoan_4::0106",
+          "score": 6.837978839874268,
+          "verdict": "SUPPORTS_PARTIAL",
+          "full_facts": [
+            1
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_19::khoan_1::diem_a::0198",
+          "score": 6.1024675369262695,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_9::khoan_4::0101",
+          "score": 6.09076452255249,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_74::khoan_3::diem_d::0739",
+          "score": 3.8904149532318115,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "context-v3::ND-218-2026-PART1::dieu_10::khoan_7::diem_d::0069",
+          "score": 3.66035795211792,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 6,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_10::khoan_1::0103",
+          "score": 3.5639748573303223,
+          "verdict": "SUPPORTS_PARTIAL",
+          "full_facts": [
+            0
+          ]
+        },
+        {
+          "rank": 7,
+          "chunk_id": "context-v3::ND-158-2024-PART1::phu_luc_xiii::1734",
+          "score": 3.455479383468628,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 8,
+          "chunk_id": "context-v3::ND-158-2024-PART1::phu_luc_xiii::1769",
+          "score": 3.3314266204833984,
+          "verdict": "SUPPORTS_PARTIAL",
+          "full_facts": []
+        },
+        {
+          "rank": 9,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_10::khoan_2::0104",
+          "score": 3.2291157245635986,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 10,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_9::khoan_1::0098",
+          "score": 3.075687885284424,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 11,
+          "chunk_id": "context-v3::ND-158-2024-PART1::phu_luc_ii::0787",
+          "score": 2.864891767501831,
+          "verdict": "SUPPORTS_PARTIAL",
+          "full_facts": []
+        },
+        {
+          "rank": 12,
+          "chunk_id": "context-v3::ND-158-2024-PART1::phu_luc_xiii::1764",
+          "score": 2.7786035537719727,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 13,
+          "chunk_id": "context-v3::ND-158-2024-PART1::phu_luc_xiii::1771",
+          "score": 2.7713844776153564,
+          "verdict": "SUPPORTS_PARTIAL",
+          "full_facts": []
+        },
+        {
+          "rank": 14,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_9::khoan_2::0099",
+          "score": 2.5493288040161133,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 15,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_23::khoan_12::diem_b::0288",
+          "score": 2.5407819747924805,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        }
+      ]
+    },
+    "v3-val-026": {
+      "fact_first_ranks": {
+        "1": 1,
+        "0": 4
+      },
+      "top15": [
+        {
+          "rank": 1,
+          "chunk_id": "context-v3::ND-168-2024::dieu_25::khoan_1::0569",
+          "score": 9.248871803283691,
+          "verdict": "SUPPORTS_PARTIAL",
+          "full_facts": [
+            1
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "context-v3::ND-168-2024::dieu_17::khoan_1::0430",
+          "score": 4.68912410736084,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "context-v3::ND-168-2024::dieu_21::khoan_6::diem_d::0524",
+          "score": 3.6328811645507812,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "context-v3::ND-168-2024::dieu_25::khoan_2::0570",
+          "score": 3.550086259841919,
+          "verdict": "SUPPORTS_PARTIAL",
+          "full_facts": [
+            0
+          ]
+        },
+        {
+          "rank": 5,
+          "chunk_id": "context-v3::ND-168-2024::dieu_17::khoan_3::0433",
+          "score": 2.6640031337738037,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 6,
+          "chunk_id": "context-v3::ND-168-2024::dieu_32::khoan_18::diem_c::0724",
+          "score": 2.294255256652832,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 7,
+          "chunk_id": "context-v3::ND-168-2024::dieu_25::0568",
+          "score": 2.139164686203003,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 8,
+          "chunk_id": "context-v3::ND-168-2024::dieu_32::khoan_19::diem_dd::0731",
+          "score": 1.6151928901672363,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 9,
+          "chunk_id": "context-v3::ND-168-2024::dieu_17::khoan_4::0434",
+          "score": 1.6094812154769897,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 10,
+          "chunk_id": "context-v3::ND-168-2024::dieu_17::khoan_2::diem_a::0431",
+          "score": 1.3412922620773315,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 11,
+          "chunk_id": "context-v3::ND-168-2024::dieu_20::khoan_3::diem_c::0472",
+          "score": 1.2019630670547485,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 12,
+          "chunk_id": "context-v3::ND-168-2024::dieu_32::khoan_20::0738",
+          "score": 1.1414159536361694,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 13,
+          "chunk_id": "context-v3::ND-168-2024::dieu_17::khoan_2::diem_b::0432",
+          "score": 0.9616746306419373,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 14,
+          "chunk_id": "context-v3::ND-168-2024::dieu_17::0429",
+          "score": 0.7923183441162109,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 15,
+          "chunk_id": "context-v3::ND-168-2024::dieu_17::khoan_5::0435",
+          "score": 0.4516773223876953,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        }
+      ]
+    }
+  },
+  "teacher_val70_macro": {
+    "ndcg10": 0.9323188885158175,
+    "mrr10": 0.8861904761904762,
+    "all_fact_coverage10": 1,
+    "fact_recall10": 1.0,
+    "fact_recall20": 1.0,
+    "document_mismatch10": 0
+  },
+  "teacher_val70_selection_check": {
+    "decision": "RETAIN_BASELINE",
+    "eligible": [],
+    "reason": "No candidate passed full-validation and adequately sized role-group gates.",
+    "guarded_group_count": 17,
+    "minimum_group_n": 5
+  },
+  "teacher_diag": {
+    "v3-val-007": {
+      "fact_first_ranks": {
+        "1": 1,
+        "0": 4
+      },
+      "top15": [
+        {
+          "rank": 1,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_10::khoan_4::0106",
+          "score": 7.0625,
+          "verdict": "SUPPORTS_PARTIAL",
+          "full_facts": [
+            1
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_9::khoan_4::0101",
+          "score": 6.5,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_19::khoan_1::diem_a::0198",
+          "score": 6.0625,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_10::khoan_1::0103",
+          "score": 5.28125,
+          "verdict": "SUPPORTS_PARTIAL",
+          "full_facts": [
+            0
+          ]
+        },
+        {
+          "rank": 5,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_9::khoan_1::0098",
+          "score": 4.84375,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 6,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_16::khoan_1::0178",
+          "score": 4.1875,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 7,
+          "chunk_id": "context-v3::ND-158-2024-PART1::phu_luc_ii::0787",
+          "score": 4.1875,
+          "verdict": "SUPPORTS_PARTIAL",
+          "full_facts": []
+        },
+        {
+          "rank": 8,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_23::khoan_12::diem_b::0288",
+          "score": 3.953125,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 9,
+          "chunk_id": "context-v3::ND-168-2024::dieu_28::khoan_2::0630",
+          "score": 3.875,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 10,
+          "chunk_id": "context-v3::ND-218-2026-PART1::dieu_10::khoan_7::diem_d::0069",
+          "score": 3.859375,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 11,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_15::khoan_1::0175",
+          "score": 3.40625,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 12,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_10::khoan_2::0104",
+          "score": 3.390625,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 13,
+          "chunk_id": "context-v3::ND-158-2024-PART1::dieu_74::khoan_2::0735",
+          "score": 3.328125,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 14,
+          "chunk_id": "context-v3::ND-158-2024-PART1::phu_luc_xiii::1769",
+          "score": 3.265625,
+          "verdict": "SUPPORTS_PARTIAL",
+          "full_facts": []
+        },
+        {
+          "rank": 15,
+          "chunk_id": "context-v3::ND-158-2024-PART1::phu_luc_xiii::1771",
+          "score": 3.234375,
+          "verdict": "SUPPORTS_PARTIAL",
+          "full_facts": []
+        }
+      ]
+    },
+    "v3-val-026": {
+      "fact_first_ranks": {
+        "1": 1,
+        "0": 2
+      },
+      "top15": [
+        {
+          "rank": 1,
+          "chunk_id": "context-v3::ND-168-2024::dieu_25::khoan_1::0569",
+          "score": 7.375,
+          "verdict": "SUPPORTS_PARTIAL",
+          "full_facts": [
+            1
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "context-v3::ND-168-2024::dieu_25::khoan_2::0570",
+          "score": 4.6875,
+          "verdict": "SUPPORTS_PARTIAL",
+          "full_facts": [
+            0
+          ]
+        },
+        {
+          "rank": 3,
+          "chunk_id": "context-v3::ND-168-2024::dieu_17::khoan_1::0430",
+          "score": 4.6875,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": "context-v3::ND-168-2024::dieu_25::0568",
+          "score": 3.78125,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": "context-v3::ND-168-2024::dieu_21::khoan_6::diem_d::0524",
+          "score": 2.75,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 6,
+          "chunk_id": "context-v3::ND-168-2024::dieu_17::khoan_3::0433",
+          "score": 2.09375,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 7,
+          "chunk_id": "context-v3::ND-168-2024::dieu_17::khoan_2::diem_a::0431",
+          "score": 1.421875,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 8,
+          "chunk_id": "context-v3::ND-168-2024::dieu_17::khoan_2::diem_b::0432",
+          "score": 1.203125,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 9,
+          "chunk_id": "context-v3::ND-168-2024::dieu_17::khoan_4::0434",
+          "score": 1.1796875,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 10,
+          "chunk_id": "context-v3::ND-168-2024::dieu_17::khoan_5::0435",
+          "score": 0.98828125,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 11,
+          "chunk_id": "context-v3::ND-168-2024::dieu_17::0429",
+          "score": 0.7265625,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 12,
+          "chunk_id": "context-v3::ND-168-2024::dieu_24::khoan_2::0566",
+          "score": 0.62109375,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 13,
+          "chunk_id": "context-v3::ND-168-2024::dieu_32::khoan_18::diem_c::0724",
+          "score": 0.53515625,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 14,
+          "chunk_id": "context-v3::ND-168-2024::dieu_20::khoan_3::diem_c::0472",
+          "score": 0.466796875,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        },
+        {
+          "rank": 15,
+          "chunk_id": "context-v3::ND-168-2024::dieu_32::khoan_20::0738",
+          "score": -0.0810546875,
+          "verdict": "ZERO_FACT",
+          "full_facts": []
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 897.1583432419998
+}

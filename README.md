@@ -1,6 +1,6 @@
-# Traffic-RAG v1.0 — Vietnamese Road Traffic Law Q&A
+# Traffic-RAG v1.1 — Vietnamese Road Traffic Law Q&A
 
-**Traffic-RAG** is a source-verified retrieval-augmented generation system for Vietnamese road traffic law, combining a structured statutory corpus, a CPU-packaged ONNX INT8 cross-encoder reranker, label-blind **P4 Claim-Wise Evidence Union**, and deterministic refusal/numeric/transition verification guards.
+**Traffic-RAG** is a source-verified retrieval-augmented generation system for Vietnamese road traffic law, combining a structured statutory corpus, a CPU-packaged ONNX INT8 cross-encoder reranker, label-blind **P4 Claim-Wise Evidence Union** (with batched & deduplicated ONNX scoring), and deterministic refusal/numeric/transition verification guards.
 
 > [!NOTE]
 > Full Vietnamese thesis & defense documentation lives in [`docs/09-thesis-demo/`](docs/09-thesis-demo/README.md), including the [6-query defense demo script](docs/09-thesis-demo/06-defense-demo-script.md).
@@ -68,18 +68,17 @@ This repository follows **Git Flow**:
 
 ---
 
-## Verified v1.0 Metrics
+## Verified v1.0 → v1.1 Metrics
 
 All metrics below are directly sourced from the committed reports on `develop`:
 
 | Area | Metric / Decision | Source |
 |---|---|---|
-| **Corpus & Packaging** | `37` unified source files / `33` instruments ([`unified37/v1`](data/laws/unified37/v1/README.md)); runtime corpus [`corpus-v1-validity-candidate-20260704-v8`](data/laws/runtime/corpus/current/corpus-manifest.json) (`12` `doc_id`s, `14` files, `4,825` chunks); ONNX INT8 `model-int8.onnx` (`sha256=6e40bc00...`) | [`MANIFEST.json`](models/legal-reranker-int8/MANIFEST.json), [`corpus_v1_stats.json`](data/laws/runtime/corpus/current/corpus_v1_stats.json) |
-| **Reranker Selection (`TRAIN431` & `anchoring-v1`)** | `RETAIN_BASELINE` → `RETAIN_BASELINE_FINAL` (`locked_test_read=false`, `model_promoted=false`). Anchoring recovered `v3-val-026` (`12→4`) and moved `v3-val-007` (`23→11`), keeping frozen Base (`70/70` `All-fact@10`) as canonical | [`COLAB_RESULT_2026-12-04.md`](reports/train431-learning-curve-v1/anchoring-v1/COLAB_RESULT_2026-12-04.md) |
-| **P4 on `validation70`** | Multi-claim slice (`5/70`): `All-fact@5` **`80.00% → 100.00%`**, `All-fact@3` **`60.00% → 80.00%`**, `Fact recall@5` **`90.00% → 100.00%`** (`v3-val-007` rank `6→4`, `v3-val-026` rank `4→3`) | [`comparison.md`](reports/p4-claim-evidence-union-v1/comparison.md) |
-| **P4 on `Expanded90` (`n=87` answerable, offline extractive)** | `Unit Recall@10`: **`0.8889 → 0.9061`** (`+0.0172`); `All-Required-Unit Hit@10`: **`0.8391 → 0.8506`** (`+0.0115`); `Unit MRR@10`: **`0.8510 → 0.8682`**; `0` reranker fallbacks (`6/87` multi-claim queries >5s on CPU) | [`BENCHMARK_REPORT.md`](reports/phase4-final-acceptance/BENCHMARK_REPORT.md), [`summary.json`](reports/phase4-final-acceptance/summary.json) |
-| **Phase 2 Refusal / Transition / UI Gates (`n=90`)** | `answerable_completed`: **`85/87` (`97.70%`)** (`1` false refusal + `1` over-clarification remaining); `3/3` OOS refusals preserved; `transition_forbidden_claim_triggered`: **`0/2`**; single `frontend/` with `request_controls_stuck` fixed | [`AUDIT.md`](reports/phase2-refusal-audit/AUDIT.md), [`summary.json`](reports/phase4-final-acceptance/summary.json) |
-| **Phase 4 Unseen Slang & Load (`1/5/10` workers)** | Unseen suite: **`14/16` (`87.50%`)** pass (`11/12` answerable, `4/4` OOS); Concurrent load (`10/15/20` requests): **`0` errors**, Peak RSS **`733.09 / 1157.32 / 1696.19 MB`** | [`BENCHMARK_REPORT.md`](reports/phase4-final-acceptance/BENCHMARK_REPORT.md), [`load_test.json`](reports/phase4-final-acceptance/load_test.json) |
+| **Corpus & Packaging** | `37` unified source files / `33` instruments ([`unified37/v1`](data/laws/unified37/v1/README.md)); runtime corpus [`corpus-v1-validity-candidate-20260704-v8`](data/laws/runtime/corpus/current/corpus-manifest.json) (`12` `doc_id`s, `14` files, `4,825` chunks); canonical ONNX INT8 `model-int8.onnx` (`112.76 MB`, `sha256=6e40bc00...`) | [`MANIFEST.json`](models/legal-reranker-int8/MANIFEST.json), [`corpus_v1_stats.json`](data/laws/runtime/corpus/current/corpus_v1_stats.json) |
+| **Reranker Selection (`TRAIN431` & `v1.1` P5 Locked Test)** | Canonical baseline (`112.76 MB`) retained for v1.1 production (`RESEARCH_ONLY` on P5 replacement). Distilled `Case2A` INT8 (`388.14 MB`) cleared `validation70` (`70/70`, `MRR=0.8690`, `nDCG=0.9072`, `0/17` drops) and `Expanded90+P4` (`Unit MRR=0.9036`, `Recall=0.9061`), and beat Canonical on the 100-query locked test (`nDCG=0.8828` vs `0.8167`, `100/100` vs `98/100`), but triggered 2 `source_edition` group drops vs `bundle-v5/base-model` (`ND-166-2024`, `TT-155-2025-BTC`) | [`COLAB_RESULT_2026-12-04.md`](reports/train431-learning-curve-v1/anchoring-v1/COLAB_RESULT_2026-12-04.md), [`locked_test_receipt.json`](reports/overnight-2026-12-07/final-locked-test/locked_test_receipt.json) |
+| **v1.1 P4 CPU Latency & `Expanded90` (`n=87`, Canonical INT8)** | `exceeded_5000ms_count`: **`6/87 → 0/87`**; `Retrieval+Rerank P95`: **`5691.18 → 2827.30 ms`** (multi-claim `P95=3499.92 ms`); `Unit Recall@10`: **`0.9061`**, `All-Required-Unit Hit@10`: **`0.8506` (`74/87`)**, `Unit MRR@10`: **`0.8682 → 0.8797`**, `0` fallbacks | [`BENCHMARK_REPORT.md`](reports/overnight-2026-12-07/integrated-benchmark/BENCHMARK_REPORT.md), [`summary.json`](reports/overnight-2026-12-07/integrated-benchmark/summary.json) |
+| **v1.1 Phase 2 Gates & Unseen Slang (`n=90` / `n=16`)** | `Expanded90` `answerable_completed`: **`85/87 → 87/87 (100.00%)`** (`0` false refusal, `0` over-clarification, `3/3` OOS, `0/2` transition forbidden); `Unseen Slang`: **`14/16 → 16/16 (100.00%)`**; Load (`1/5/10` workers): **`0` errors** (`P95 = 2403 / 4715 / 8235 ms`) | [`summary.json`](reports/overnight-2026-12-07/integrated-benchmark/summary.json) |
+| **v1.1 Live Gemini E2E (`gemini-3.1-flash-lite`)** | Defense Demo: **`6/6 (100%)`**; Unseen Slang: **`16/16 (100%)`**; Full `Expanded90` (`90/90`): **`85/87 (97.70%)`** answerable completed, **`3/3`** OOS, **`0/2`** transition forbidden, **`0`** ungrounded citations, **`0`** provider errors | [`LIVE_PROD_REPORT.md`](reports/overnight-2026-12-07/live-llm-eval/LIVE_PROD_REPORT.md), [`FINAL_E2E_REPORT.md`](reports/overnight-2026-12-07/FINAL_E2E_REPORT.md) |
 
 ---
 
@@ -101,7 +100,9 @@ py -3.12 -B -m pytest `
   tests/test_phase2_refusal_and_transition_fixes.py `
   tests/test_phase3_packaging.py `
   tests/test_phase4_benchmark.py `
-  tests/test_traffic_rag_runtime_api.py -q
+  tests/test_traffic_rag_runtime_api.py `
+  tests/test_gemini_runtime.py `
+  tests/test_candidate_reference_numbers.py -q
 
 # 4. Frontend tests, lint & production build
 Set-Location frontend

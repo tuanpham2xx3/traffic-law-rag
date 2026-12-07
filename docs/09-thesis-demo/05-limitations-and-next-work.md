@@ -2,7 +2,14 @@
 
 Báo cáo nghiệm thu v1.0 công bố đầy đủ các giới hạn kỹ thuật quan sát được từ dữ liệu đo kiểm thực tế, không che giấu hoặc phóng đại phạm vi kiểm chứng.
 
-## 1. Giới hạn về Phương pháp Đánh giá (Offline Extractive vs Live LLM)
+## 1. Cập nhật Khắc phục ở `v1.1` (sau mốc `v1.0.0-final`)
+
+Từ nhánh nâng cấp `v1.1` ([`FINAL_E2E_REPORT.md`](../../reports/overnight-2026-12-07/FINAL_E2E_REPORT.md)), ba giới hạn kỹ thuật của `v1.0` đã được xử lý và kiểm chứng:
+- **Độ trễ CPU của P4:** Batch hóa và khử trùng lặp các cặp `(claim_i, candidate_j)` trong `claim_evidence_union` + `onnx_reranker` đã đưa `exceeded_5000ms_count` trên `Expanded90` từ `6/87 → 0/87` và giảm `Retrieval+Rerank P95` từ `5691.18 ms → 2827.30 ms` (nhóm đa mệnh đề `P95 = 3499.92 ms`).
+- **4 ca biên `Expanded90` & `Unseen Slang`:** Đã xử lý tổng quát toàn bộ 4 ca (`gqv2_val_037`, `gqv2_rag_tt47`, `slang_04`, `multi_01`), nâng `Expanded90` từ `85/87 → 87/87 (100%)` và `Unseen Slang` từ `14/16 → 16/16 (100%)`.
+- **Kiểm chứng Live LLM & mở Locked Test 1 lần:** Đã chạy đầy đủ `Live Gemini` (`gemini-3.1-flash-lite`) trên Defense Demo (`6/6`), Unseen Slang (`16/16`) và toàn bộ `Expanded90` (`90/90`: `85/87 = 97.70%`, `3/3` OOS, `0` trích dẫn bịa). Locked Test `100` câu (`test_open_count=1`) cho bản P5 `Case2A` INT8 đạt `0.8828` nDCG@10 (vượt `Canonical INT8` `0.8167`), nhưng có 2 group drop (`ND-166-2024`, `TT-155-2025-BTC`) so với `bundle-v5/base-model` (`0.8803`) nên giữ `RESEARCH_ONLY` và tiếp tục dùng `Canonical INT8` cho production.
+
+## 2. Giới hạn về Phương pháp Đánh giá (Mốc `v1.0` Lịch sử)
 
 - Benchmark Phase 4 trên `Expanded90` (`90` câu) và bộ `Unseen Slang` (`16` câu) được chạy ở chế độ **offline deterministic extractive generator** (`0` lời gọi API LLM trả phí, `offline_generator_calls=70` ghi nhận trong [`summary.json`](../../reports/phase4-final-acceptance/summary.json)), kết hợp với `RuntimeRetriever`, CPU `OnnxCrossEncoderReranker`, P4 `claim_evidence_union` và toàn bộ các cổng kiểm chứng Phase 2 thật.
 - **Hệ quả:** Các chỉ số truy hồi (`Unit Recall@10 = 0.9061`, `All-Required-Unit Hit@10 = 0.8506`) và cổng trạng thái (`85/87 = 97.70%`) phản ánh chính xác hành vi của bộ truy hồi, P4 và các gate lập kế hoạch/xác minh, nhưng **không thay thế** đánh giá tổng hợp văn phong tự nhiên của LLM live ở quy mô lớn (nơi chất lượng phụ thuộc thêm vào prompt, model sinh câu trả lời và độ trễ mạng nhà cung cấp).

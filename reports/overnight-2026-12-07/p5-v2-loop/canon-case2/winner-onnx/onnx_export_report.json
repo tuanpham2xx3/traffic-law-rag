@@ -1,0 +1,89 @@
+{
+  "run_id": "case2-Case2A_HighAnchor_2xS431-ep2-lam100",
+  "checkpoint": "/content/canon2/runs/Case2A_HighAnchor_2xS431/Case2A_HighAnchor_2xS431-epoch2/checkpoint",
+  "fp32_onnx_sha256": "9264a87d56a79d20f46d04805cfaba657f64dd387c061955ce1380dfa5b2fa4c",
+  "pytorch": null,
+  "fp32_onnx": null,
+  "int8_variants": {
+    "matmul": {
+      "run_id": "case2-Case2A_HighAnchor_2xS431-ep2-lam100-int8-matmul",
+      "gate1_pass": true,
+      "role_group_decision": "SELECT_VALIDATION_WINNER",
+      "role_group_drops": [],
+      "guarded_group_count": 17,
+      "macro": {
+        "ndcg10": 0.9072472505393464,
+        "mrr10": 0.8690476190476191,
+        "all_fact_coverage10": 1,
+        "fact_recall10": 1.0,
+        "fact_recall20": 1.0,
+        "document_mismatch10": 0
+      },
+      "delta_ndcg10_ci95": {
+        "mean_delta": 0.01614504664704151,
+        "ci95_low": 0.0027247158161070604,
+        "ci95_high": 0.03309611421655559
+      },
+      "diag_ranks": {
+        "v3-val-007": {
+          "1": 1,
+          "0": 4
+        },
+        "v3-val-026": {
+          "1": 1,
+          "0": 2
+        }
+      },
+      "locked_test_read": false,
+      "model_promoted": false,
+      "cpu_latency_50cands_ms": {
+        "p50": 10663.2,
+        "p95": 13430.39
+      },
+      "size_mb": 388.14,
+      "onnx_path": "/content/canon2/eval_onnx/case2-Case2A_HighAnchor_2xS431-ep2-lam100/onnx/model-int8-matmul.onnx",
+      "sha256": "879af97d7b2ceb68c2894848bfa65643a4ed154ab2cfea7b7c38f79f59f0fd4b"
+    },
+    "matmul_gather": {
+      "run_id": "case2-Case2A_HighAnchor_2xS431-ep2-lam100-int8-matmul_gather",
+      "gate1_pass": false,
+      "role_group_decision": "RETAIN_BASELINE",
+      "role_group_drops": [],
+      "guarded_group_count": 17,
+      "macro": {
+        "ndcg10": 0.8986926385263314,
+        "mrr10": 0.8583333333333333,
+        "all_fact_coverage10": 1,
+        "fact_recall10": 1.0,
+        "fact_recall20": 1.0,
+        "document_mismatch10": 0
+      },
+      "delta_ndcg10_ci95": {
+        "mean_delta": 0.007590434634026543,
+        "ci95_low": -0.01025575733855753,
+        "ci95_high": 0.025021858398118373
+      },
+      "diag_ranks": {
+        "v3-val-007": {
+          "1": 1,
+          "0": 4
+        },
+        "v3-val-026": {
+          "1": 1,
+          "0": 2
+        }
+      },
+      "locked_test_read": false,
+      "model_promoted": false,
+      "cpu_latency_50cands_ms": {
+        "p50": 10780.46,
+        "p95": 13658.63
+      },
+      "size_mb": 112.91,
+      "onnx_path": "/content/canon2/eval_onnx/case2-Case2A_HighAnchor_2xS431-ep2-lam100/onnx/model-int8-mg.onnx",
+      "sha256": "e6e1a6fb5b4a303bc2c6695871492c714ff4675ee38972b7a244af07e0a87464"
+    }
+  },
+  "locked_test_read": false,
+  "model_promoted": false
+}

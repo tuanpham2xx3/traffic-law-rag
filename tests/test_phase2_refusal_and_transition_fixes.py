@@ -9,13 +9,16 @@ import pytest
 
 from traffic_rag.config import ProductionConfig
 from traffic_rag.query_understanding.legal_evidence_profiles import resolve_evidence_profile
+from traffic_rag.query_understanding.parser_v2 import Assertion, parse_query
 from traffic_rag.query_understanding.parser_v2.quantities import extract_quantities
 from traffic_rag.query_understanding.parser_v2.schema import QuantityKind
 from traffic_rag.query_understanding.rf15_leaf_policy import resolve_leaf_policy
+from traffic_rag.query_understanding.rf15_leaf_verifier import verify_leaf_action_evidence
 from traffic_rag.query_understanding.rf15_multi_planner import build_legal_answer_plan
 from traffic_rag.query_understanding.rf15_planner import plan_situation
 from traffic_rag.runtime import ProductionRuntime
 from traffic_rag.runtime.legal_candidate_gate import verify_legal_candidate_answer
+from traffic_rag.runtime.legal_candidate_selector import select_claim_aware_evidence
 from traffic_rag.runtime.role_aware_numeric_guard_v2 import apply_numeric_roles
 from traffic_rag.runtime.source_verification import forbidden_claim_match, verify_sources
 
@@ -313,3 +316,197 @@ def test_runtime_forbidden_claim_match_handles_transition_cases_without_false_po
         ],
     )
     assert report["verdict"] == "passed"
+
+
+def test_multi_target_alcohol_comparison_leaf_emits_required_mapping_for_all_provisions(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import json
+    import re
+
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_PARSER_V2_MODE", "serve")
+    monkeypatch.setenv("TRAFFIC_RAG_PARSER_V2_CANARY_PERCENT", "100")
+
+    chunks = {
+        "LAW-TTATGTDB-2024::dieu_9::khoan_2::0069": {
+            "chunk_id": "LAW-TTATGTDB-2024::dieu_9::khoan_2::0069",
+            "doc_id": "LAW-TTATGTDB-2024",
+            "title": "Luat TTATGTDB 2024",
+            "text": "2. Điều khiển phương tiện tham gia giao thông đường bộ mà trong máu hoặc hơi thở có nồng độ cồn.",
+            "validity": {"effective_date": "2025-01-01", "effective_date_verified": True},
+        },
+        "ND-168-2024::dieu_6::khoan_6::diem_c::0105": {
+            "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_c::0105",
+            "doc_id": "ND-168-2024",
+            "title": "Nghi dinh 168",
+            "text": "6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe có nồng độ cồn chưa vượt quá 50 miligam/100 mililít máu.",
+            "validity": {"effective_date": "2025-01-01", "effective_date_verified": True},
+        },
+        "ND-168-2024::dieu_6::khoan_11::diem_a::0115": {
+            "chunk_id": "ND-168-2024::dieu_6::khoan_11::diem_a::0115",
+            "doc_id": "ND-168-2024",
+            "title": "Nghi dinh 168",
+            "text": "11. Phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng đối với người điều khiển xe có nồng độ cồn vượt quá 80 miligam/100 mililít máu.",
+            "validity": {"effective_date": "2025-01-01", "effective_date_verified": True},
+        },
+    }
+
+    class _MultiTargetRetriever:
+        def __init__(self) -> None:
+            self.config = SimpleNamespace(variant="bm25_safe_router", config_version="test")
+            self.chunks_by_id = chunks
+
+        def retrieve(self, query: str, *, request_id: str | None = None, **kwargs):
+            ids = list(chunks)
+            return {
+                "retriever_variant": "bm25_safe_router",
+                "config_version": "test",
+                "top_k": 10,
+                "retrieved_chunk_ids": ids,
+                "ranked_chunks": [{"rank": idx, "chunk_id": cid, "score": 10.0 - idx} for idx, cid in enumerate(ids, 1)],
+                "filters": {},
+                "error": None,
+            }
+
+    class _MappingAwareGenerator:
+        def generate(self, **kwargs):
+            prompt = str(kwargs.get("prompt") or "")
+            m = re.search(r"Required output mapping JSON:\s*(.*?)\.\s*Allowed citation ids:", prompt, flags=re.DOTALL)
+            assert m is not None
+            citations = json.loads(m.group(1))["citations"]
+            return {
+                "ok": True,
+                "answer": "\n".join(chunks[cid]["text"] for cid in citations),
+                "citations": citations,
+                "meta": {"provider_attempts": 1, "model_id": "mock"},
+            }
+
+    runtime = _runtime(tmp_path, retriever=_MultiTargetRetriever(), gemini=_MappingAwareGenerator())
+    result = runtime.answer({
+        "request_id": "b2-alcohol-comparison",
+        "query": (
+            "Luật có cấm lái xe khi chỉ phát hiện nồng độ cồn nhưng chưa vượt 50 mg/100 ml máu không, "
+            "và với người lái ô tô thì mức phạt tiền ở ngưỡng thấp này khác ngưỡng vượt 80 mg/100 ml máu thế nào?"
+        ),
+    })
+
+    assert result["ok"] is True, result
+    assert result["status"] == "completed"
+    assert set(result["citations"]) == set(chunks)
+
+
+def test_third_person_conditional_emission_question_reaches_retrieval_without_over_clarification(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    query = (
+        "Nếu chủ xe mô tô trên 05 năm nộp hồ sơ kiểm định khí thải qua hệ thống trực tuyến, "
+        "cơ sở đăng kiểm phải phản hồi gì trước khi chủ xe đưa xe đến?"
+    )
+    parsed = parse_query(query)
+    assert parsed.issues
+    assert all(issue.assertion == Assertion.RULE_QUESTION for issue in parsed.issues)
+    assert parse_query("Nếu tôi vượt đèn đỏ thì sao?").issues[0].assertion == Assertion.HYPOTHETICAL
+
+    monkeypatch.setenv("TRAFFIC_RAG_RF15_ENABLED", "true")
+    monkeypatch.setenv("TRAFFIC_RAG_PARSER_V2_MODE", "serve")
+    monkeypatch.setenv("TRAFFIC_RAG_PARSER_V2_CANARY_PERCENT", "100")
+
+    chunk_id = "TT-47-2024-BGTVT::dieu_27::khoan_2::diem_b::0228"
+    retriever = _StubRetriever(chunk_id=chunk_id)
+    gemini = _StubGemini(chunk_id=chunk_id)
+    runtime = _runtime(tmp_path, retriever=retriever, gemini=gemini)
+
+    result = runtime.answer({"request_id": "b2-tt47-conditional", "query": query})
+
+    assert result["ok"] is True, result
+    assert result["status"] == "completed"
+    assert retriever.retrieve_calls == 1
+
+
+def test_low_breath_alcohol_car_selects_nd168_profile_and_avoids_blank_form_hijack() -> None:
+    query = "lái ô tô uống xíu bia thổi ra 0,2 mg/l khí thở thì ăn phạt bn củ với trừ mấy điểm?"
+    plan = plan_situation(query)
+    profile = resolve_evidence_profile("alcohol_violation", "car", query, situation=plan.situation)
+    assert profile is not None
+    assert profile.profile_id == "alcohol_car_low_points"
+    assert profile.target_chunk_ids == (
+        "ND-168-2024::dieu_6::khoan_6::diem_c::0105",
+        "ND-168-2024::dieu_6::khoan_16::diem_b::0125",
+    )
+
+    # Boundary guards: comparative thresholds and blood alcohol must not hit low-breath profile.
+    assert resolve_evidence_profile("alcohol_violation", "car", "o to nong do con 0.5 mg/100mL mau") is None
+    assert resolve_evidence_profile("alcohol_violation", "car", "o to nong do con duoi 0,25 mg/l khi tho") is None
+
+    # Point-deduction phrasing must not trigger false no_driver_license cross-action rejection.
+    verdict = verify_leaf_action_evidence(
+        profile_intent="alcohol_violation",
+        profile_id="alcohol_car_low_points",
+        answer="Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng và bị trừ điểm giấy phép lái xe 04 điểm.",
+        citations=profile.target_chunk_ids,
+    )
+    assert verdict["passed"] is True, verdict
+
+    # Blank appendix form templates must not outrank substantive statutory rules in claim-aware selection.
+    form_chunk = {
+        "chunk_id": "TT-13-2025-BCA::dieu_14::khoan_4::0242",
+        "doc_id": "TT-13-2025-BCA",
+        "content_hash": "h1",
+        "text": ("Mẫu số 03A/69 [Cần điền thông tin] ô tô xe máy bia trừ điểm phạt " + ("Mẫu số 03B/69 [Cần điền thông tin] " * 120)),
+    }
+    law_chunk = {
+        "chunk_id": "ND-168-2024::dieu_6::khoan_6::diem_c::0105",
+        "doc_id": "ND-168-2024",
+        "content_hash": "h2",
+        "text": "Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với người điều khiển xe có nồng độ cồn chưa vượt quá 0,25 miligam/1 lít khí thở.",
+    }
+    selection = select_claim_aware_evidence(
+        "o to 0,2 mg/l khi tho bi phat bao nhieu",
+        {"ranked_chunks": [
+            {"rank": 1, "chunk_id": law_chunk["chunk_id"], "score": 50.0},
+            {"rank": 35, "chunk_id": form_chunk["chunk_id"], "score": 20.0},
+        ]},
+        [law_chunk, form_chunk],
+    )
+    assert selection.passed is True
+    assert selection.admitted_chunk_ids[0] == law_chunk["chunk_id"]
+
+
+def test_motorbike_speed_over_20_resolves_fine_and_points_without_over_clarification() -> None:
+    query = "Xe mô tô chạy quá tốc độ trên 20 km/h bị phạt tiền mức nào và trừ bao nhiêu điểm giấy phép lái xe?"
+    quantities = [q for q in extract_quantities(query) if q.kind == QuantityKind.SPEED_EXCESS]
+    assert len(quantities) == 1
+    assert quantities[0].lower == 20.0
+    assert quantities[0].upper is None
+    assert quantities[0].lower_inclusive is False
+
+    plan = plan_situation(query)
+    assert plan.action == "proceed_with_caveat"
+    assert plan.situation.vehicle_type == "motorcycle"
+    assert plan.situation.speed_excess_lower_kmh == 20.0
+    assert plan.situation.speed_excess_lower_inclusive is False
+
+    decision = resolve_leaf_policy(
+        intent="speeding",
+        vehicle_type="motorcycle",
+        query=query,
+        situation=plan.situation,
+    )
+    assert decision.disposition == "answer"
+    assert decision.evidence_profile_id == "speeding_motorcycle_over_20_points"
+
+    verdict = verify_leaf_action_evidence(
+        profile_intent="speeding",
+        profile_id="speeding_motorcycle_over_20_points",
+        answer="Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng; bị trừ điểm giấy phép lái xe 04 điểm.",
+        citations=(
+            "ND-168-2024::dieu_7::khoan_8::diem_a::0167",
+            "ND-168-2024::dieu_7::khoan_13::diem_b::0185",
+        ),
+    )
+    assert verdict["passed"] is True, verdict
+
+    # Cars have two bands above 20 km/h (20-35 and >35), so open "trên 20 km/h" must still clarify for cars.
+    car_plan = plan_situation("Xe ô tô chạy quá tốc độ trên 20 km/h bị phạt bao nhiêu?")
+    assert car_plan.action == "ask_clarification"

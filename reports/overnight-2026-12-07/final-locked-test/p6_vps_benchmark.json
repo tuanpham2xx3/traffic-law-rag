@@ -1,0 +1,82 @@
+{
+  "schema": "train431-p6-vps-resource-benchmark-v1",
+  "executed_at_utc": "2026-12-07T12:31:34Z",
+  "results": [
+    {
+      "model_path": "models/legal-reranker-int8/model-int8.onnx",
+      "artifact_mb": 112.76,
+      "threads": 2,
+      "batch_size": 4,
+      "warmup": 5,
+      "iterations": 100,
+      "peak_rss_mb": 479.32,
+      "latency_ms_p50": 456.97,
+      "latency_ms_p95": 493.54,
+      "latency_ms_mean": 457.05,
+      "latency_ms_max": 503.97,
+      "p6_gates": {
+        "artifact_le_500mb": true,
+        "peak_rss_le_2048mb": true,
+        "top20_p95_le_2000ms": true,
+        "all_p6_pass": true
+      }
+    },
+    {
+      "model_path": "models/legal-reranker-int8/model-int8.onnx",
+      "artifact_mb": 112.76,
+      "threads": 4,
+      "batch_size": 4,
+      "warmup": 5,
+      "iterations": 100,
+      "peak_rss_mb": 480.23,
+      "latency_ms_p50": 277.72,
+      "latency_ms_p95": 298.99,
+      "latency_ms_mean": 278.65,
+      "latency_ms_max": 362.55,
+      "p6_gates": {
+        "artifact_le_500mb": true,
+        "peak_rss_le_2048mb": true,
+        "top20_p95_le_2000ms": true,
+        "all_p6_pass": true
+      }
+    },
+    {
+      "model_path": "reports/overnight-2026-12-07/candidate-onnx-v2/model-int8.onnx",
+      "artifact_mb": 388.14,
+      "threads": 2,
+      "batch_size": 4,
+      "warmup": 5,
+      "iterations": 100,
+      "peak_rss_mb": 777.71,
+      "latency_ms_p50": 628.33,
+      "latency_ms_p95": 658.55,
+      "latency_ms_mean": 624.11,
+      "latency_ms_max": 671.92,
+      "p6_gates": {
+        "artifact_le_500mb": true,
+        "peak_rss_le_2048mb": true,
+        "top20_p95_le_2000ms": true,
+        "all_p6_pass": true
+      }
+    },
+    {
+      "model_path": "reports/overnight-2026-12-07/candidate-onnx-v2/model-int8.onnx",
+      "artifact_mb": 388.14,
+      "threads": 4,
+      "batch_size": 4,
+      "warmup": 5,
+      "iterations": 100,
+      "peak_rss_mb": 779.24,
+      "latency_ms_p50": 436.28,
+      "latency_ms_p95": 463.67,
+      "latency_ms_mean": 437.65,
+      "latency_ms_max": 511.53,
+      "p6_gates": {
+        "artifact_le_500mb": true,
+        "peak_rss_le_2048mb": true,
+        "top20_p95_le_2000ms": true,
+        "all_p6_pass": true
+      }
+    }
+  ]
+}

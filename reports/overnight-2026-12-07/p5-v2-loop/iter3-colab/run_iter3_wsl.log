@@ -1,0 +1,234 @@
+=== [iter3] CU BEFORE ===
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+Current balance: 2485.31 compute units
+Usage rate: 9.59/hr
+Active assignments: 1
+[iter3] Trying GPU=A100 (timeout 90s)...
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[colab] Creating session 'p5-iter3'...
+[iter3] GPU=A100 failed/timed out (rc=124), cleaning up and trying next...
+[iter3] Trying GPU=L4 (timeout 90s)...
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[colab] Creating session 'p5-iter3'...
+[colab] Session READY.
+[iter3] Provisioned p5-iter3 on GPU=L4
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[p5-iter3] gpu-l4-s-ass1a0-2rklokcjuzpxh | Hardware: L4 | Shape: Standard | Variant: GPU | Status: IDLE
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+VM_KERNEL_READY
+[iter3] Uploading lite payload parts...
+Lite upload files: 8 (skipping 0 existing)
+Uploaded 1/8: p5_iter3_lite.part000 (2048.0 KB) in 1.1s
+Uploaded 2/8: p5_iter3_lite.part001 (2048.0 KB) in 1.7s
+Uploaded 3/8: p5_iter3_lite.part002 (2048.0 KB) in 2.0s
+Uploaded 4/8: p5_iter3_lite.part003 (2048.0 KB) in 2.4s
+Uploaded 5/8: p5_iter3_lite.part004 (2048.0 KB) in 2.7s
+Uploaded 6/8: p5_iter3_lite.part005 (2048.0 KB) in 3.1s
+Uploaded 7/8: p5_iter3_lite.part006 (218.6 KB) in 22.8s
+Uploaded 8/8: p5_iter3_lite.parts.json (0.3 KB) in 22.9s
+ALL_LITE_UPLOADS_DONE
+[iter3] Uploading p5_iter3_eval.zip and driver helper scripts...
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[colab] Uploaded '/mnt/c/PROJECT/GP/reports/overnight-2026-12-07/p5-v2-loop/iter3-colab/upload_parts/p5_iter3_eval.zip' to '/content/p5_iter3_eval.zip'
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[colab] Uploaded '/mnt/c/PROJECT/GP/reports/overnight-2026-12-07/p5-v2-loop/iter3-colab/colab_iter3_score_replay.py' to '/content/colab_iter3_score_replay.py'
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[colab] Uploaded '/mnt/c/PROJECT/GP/reports/overnight-2026-12-07/p5-v2-loop/iter3-colab/colab_iter3_train.py' to '/content/colab_iter3_train.py'
+[iter3] Executing colab_iter3_driver.py on Colab VM...
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+RUN: /usr/bin/python3 -m pip install -q onnx onnxruntime onnxscript rank-bm25
+Unpacked lite payload to /content/iter3
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:138: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+model.safetensors: reconstructing file:   0%|          |  0.00B /  471MB        
+model.safetensors: downloading bytes:           |  0.00B            
+Fetched & SHA-verified base-model/model.safetensors on Colab
+RUN: /usr/bin/python3 -B /content/iter3/scripts/colab_iter2_train.py --run-name R1_teacher_replay --bundle /content/iter3/bundle-v5 --s431-cache /content/iter3/data/train431_teacher_cache.jsonl --s431-summary /content/iter3/data/step0_summary.json --replay-cache /content/iter3/data/iter2_runtime_replay_scored.jsonl --replay-summary /content/iter3/data/iter2_replay_step0_summary.json --output /content/iter3/r1_warmstart_run --epochs 2 --lr 2e-5 --freeze-layers 0 --s431-anch 0.05 --replay-anch 0.05 --replay-teacher-mix 0.95 --runtime-s431-weight 1.2
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 4596.74it/s]
+  [R1_teacher_replay ep1] 200/851 loss=2.8172
+  [R1_teacher_replay ep1] 400/851 loss=1.6004
+  [R1_teacher_replay ep1] 600/851 loss=1.4789
+  [R1_teacher_replay ep1] 800/851 loss=1.3590
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.72it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.72it/s]
+[R1_teacher_replay-epoch1] MRR=0.8810 nDCG=0.9145 AllFact=1.0000 Gate=RETAIN_BASELINE Drops=1 Strict=False 007={1: 1, 0: 4} 026={1: 1, 0: 4}
+  [R1_teacher_replay ep2] 200/851 loss=1.2231
+  [R1_teacher_replay ep2] 400/851 loss=1.0336
+  [R1_teacher_replay ep2] 600/851 loss=1.1041
+  [R1_teacher_replay ep2] 800/851 loss=1.1409
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.74it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.74it/s]
+[R1_teacher_replay-epoch2] MRR=0.8881 nDCG=0.9207 AllFact=1.0000 Gate=SELECT_VALIDATION_WINNER Drops=0 Strict=True 007={1: 1, 0: 4} 026={1: 1, 0: 4}
+Prepared r1_warmstart on Colab: /content/iter3/r1_warmstart
+Patched Colab copy of quantize_onnx.py with dynamo=False
+Unpacked lightweight eval repo to /content/iter3/repo
+RUN: /usr/bin/python3 -B /content/iter3/bundle-v5/train431_learning_curve.py --bundle /content/iter3/bundle-v5 --output /content/iter3/gpu-preflight.json --action gpu-preflight
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 4028.67it/s]
+{
+  "schema": "train431-colab-gpu-preflight-v1",
+  "gate": "PASS_COLAB_GPU_PREFLIGHT",
+  "bundle_manifest_sha256": "2aa09b3e92d0010551c5b0eac52740e54819bba96eb730bc58c4ed7a3033c23a",
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.0",
+  "tokenizers": "0.23.3",
+  "safetensors": "0.8.0",
+  "device": "NVIDIA L4",
+  "cuda_version": "13.0",
+  "gpu_memory_bytes": 23659151360,
+  "tokenizer_id_parity": true,
+  "forward_shape": [
+    2
+  ],
+  "finite_bce_loss": 0.11926346272230148,
+  "finite_gradients": true,
+  "optimizer_steps": 0,
+  "model_trained": false,
+  "test_labels_exported": false
+}
+RUN: /usr/bin/python3 -B /content/colab_iter3_score_replay.py --bundle /content/iter3/bundle-v5 --replay /content/iter3/data/runtime_replay_920_canon.jsonl --out-cache /content/iter3/step0_replay/runtime_replay_920_scored.jsonl --out-summary /content/iter3/step0_replay/replay_step0_summary.json
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 6049.82it/s]
+  scored 50/920 groups
+  scored 100/920 groups
+  scored 150/920 groups
+  scored 200/920 groups
+  scored 250/920 groups
+  scored 300/920 groups
+  scored 350/920 groups
+  scored 400/920 groups
+  scored 450/920 groups
+  scored 500/920 groups
+  scored 550/920 groups
+  scored 600/920 groups
+  scored 650/920 groups
+  scored 700/920 groups
+  scored 750/920 groups
+  scored 800/920 groups
+  scored 850/920 groups
+  scored 900/920 groups
+  scored 920/920 groups
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights:   2%|▏         | 9/393 [00:00<00:04, 84.59it/s]
+Loading weights: 100%|██████████| 393/393 [00:00<00:00, 2339.67it/s]
+  scored 50/920 groups
+  scored 100/920 groups
+  scored 150/920 groups
+  scored 200/920 groups
+  scored 250/920 groups
+  scored 300/920 groups
+  scored 350/920 groups
+  scored 400/920 groups
+  scored 450/920 groups
+  scored 500/920 groups
+  scored 550/920 groups
+  scored 600/920 groups
+  scored 650/920 groups
+  scored 700/920 groups
+  scored 750/920 groups
+  scored 800/920 groups
+  scored 850/920 groups
+  scored 900/920 groups
+  scored 920/920 groups
+{
+  "schema": "runtime-replay-dual-teacher-step0-v1",
+  "query_count": 920,
+  "total_candidates": 13800,
+  "teacher_model": "BAAI/bge-reranker-v2-m3",
+  "canon_model": "models/legal-reranker-int8/model-int8.onnx",
+  "gpu": "NVIDIA L4",
+  "elapsed_seconds": 139.68,
+  "base_mean": 0.5185274864260134,
+  "base_std": 3.366660187936234,
+  "teacher_mean": 1.3680084525027136,
+  "teacher_std": 3.109078153885006,
+  "canon_mean": -3.7869317372222566,
+  "canon_std": 2.797453522677795,
+  "scale_ratio_base_over_teacher": 1.0828483625377388,
+  "scale_ratio_base_over_canon": 1.2034731446453415,
+  "cache_sha256": "2ae1ce92a0dbb0f2365803de68e9d66d3162d69c1b554cb84f8b5d70657fe6f8",
+  "locked_test_read": false
+}
+RUN: /usr/bin/python3 -B /content/colab_iter3_train.py --run-name I3A_base_dual50 --bundle /content/iter3/bundle-v5 --init-model /content/iter3/bundle-v5/base-model --s431-cache /content/iter3/data/train431_teacher_cache.jsonl --s431-summary /content/iter3/data/step0_summary.json --replay-cache /content/iter3/step0_replay/runtime_replay_920_scored.jsonl --replay-summary /content/iter3/step0_replay/replay_step0_summary.json --output /content/iter3/runs/I3A_base_dual50 --epochs 3 --lr 2e-5 --freeze-layers 0 --s431-anch 0.05 --replay-anch 0.02 --canon-weight 0.50 --replay-weight 1.0 --runtime-s431-weight 1.3 --target-std-mode blend
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 6073.84it/s]
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 3858.78it/s]
+=== [iter3] Stopping Colab VM p5-iter3 ===
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[colab] Stopping session 'p5-iter3'...
+[colab] Session terminated.
+/mnt/c/PROJECT/GP/reports/overnight-2026-12-07/p5-v2-loop/iter3-colab/run_iter3_wsl.sh: line 14:   638 Hangup                  colab --config "$CFG" exec -s "$SESS" --timeout 1800 -f "$BASE/colab_iter3_driver.py"
+=== [iter3] Sessions after stop ===
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+[?] gpu-a100-s-ass1b0-2qb77yr6jp9ku | Hardware: A100 | Shape: Standard | Variant: GPU
+=== [iter3] CU AFTER ===
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+Current balance: 2483.52 compute units
+Usage rate: 9.59/hr
+Active assignments: 1

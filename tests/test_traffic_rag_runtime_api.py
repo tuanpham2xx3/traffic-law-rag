@@ -1316,3 +1316,24 @@ def test_fastapi_chat_endpoint_and_sse_send_verified_final_only(tmp_path):
     assert chat.json()["ok"] is True
     assert "event: answer" in stream.text
     assert "Verified" in stream.text
+
+
+def test_reviewed_demo_contract_resolves_rebuilt_corpus_chunk_ids(tmp_path):
+    live_id = "ND-168-2024::dieu_6::khoan_6::diem_a::0103"
+    retriever = StubRetriever()
+    retriever._chunks = [
+        {"chunk_id": live_id, "doc_id": "ND-168-2024", "text": "6. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng"}
+    ]
+    retriever._chunks_by_id = {live_id: retriever._chunks[0]}
+    runtime = _runtime(tmp_path, MockGeminiProvider(), retriever=retriever)
+
+    result = runtime.answer(
+        {
+            "request_id": "req-reviewed-rebuild",
+            "query": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt tiền bao nhiêu?",
+        }
+    )
+
+    assert result["ok"] is True
+    assert result["status"] == "completed"
+    assert result["citations"] == [live_id]

@@ -286,3 +286,59 @@ def test_all_keys_in_cooldown_fail_without_provider_call():
     assert second["error"]["class"] == "all_keys_exhausted"
     assert second["meta"]["provider_attempts"] == 0
     assert len(provider.calls) == 2
+
+
+def test_invalid_api_key_rotates_and_cools_down_without_stalling_pool(monkeypatch):
+    import io
+    import urllib.error
+    from traffic_rag.runtime.gemini import UrlLibGeminiProvider
+
+    seen_keys: list[str] = []
+
+    class FakeResp:
+        def __init__(self, body: bytes):
+            self._body = body
+
+        def read(self) -> bytes:
+            return self._body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    def fake_urlopen(request, timeout=30.0):
+        url = request.full_url
+        if "key=bad-key" in url:
+            seen_keys.append("bad-key")
+            err_body = io.BytesIO(
+                b'{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.","status":"INVALID_ARGUMENT","details":[{"reason":"API_KEY_INVALID"}]}}'
+            )
+            raise urllib.error.HTTPError(url, 400, "Bad Request", {}, err_body)
+        seen_keys.append("good-key")
+        return FakeResp(b'{"candidates":[{"content":{"parts":[{"text":"{\\"answer\\":\\"ok\\",\\"citations\\":[]}"}]}}]}')
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    clock = [100.0]
+    runtime = GeminiRuntime(
+        GeminiRuntimeConfig(
+            provider="google_gemini",
+            api_keys=("bad-key", "good-key"),
+            max_retries_per_key=2,
+            quota_cooldown_seconds=1000,
+            usage_tracking_enabled=False,
+        ),
+        provider=UrlLibGeminiProvider(),
+        monotonic=lambda: clock[0],
+    )
+
+    first = runtime.generate(prompt="one", query="one")
+    second = runtime.generate(prompt="two", query="two")
+
+    assert first["ok"] is True
+    assert first["meta"]["key_rotation_count"] == 1
+    assert second["ok"] is True
+    assert seen_keys == ["bad-key", "good-key", "good-key"]
+    assert "bad-key" not in str(first)
+    assert "API key not valid" not in str(first)

@@ -38,3 +38,39 @@ def test_zero_padded_template_number_matches_its_integer_rendering():
              'text': 'Chứng nhận kiểm định khí thải theo mẫu số 04.'}
     report = verify_legal_candidate_answer(answer='Chứng nhận kiểm định khí thải theo mẫu số 4.', citations=[chunk['chunk_id']], admitted_chunks=[chunk])
     assert report['verdict'] == 'passed'
+
+
+def test_query_reference_date_and_year_echo_are_exempted_only_as_temporal_labels():
+    chunk = {
+        'chunk_id': 'TT-47-2024-BGTVT::dieu_35::khoan_1::diem_d::0268',
+        'official_symbol': '47/2024/TT-BGTVT',
+        'text': 'Thông tư 47/2024/TT-BGTVT có hiệu lực từ ngày 01 tháng 01 năm 2025 và thay thế Thông tư số 30/2024/TT-BGTVT.',
+    }
+    query = 'Ngày 20/12/2024, Thông tư 47/2024 đã thay thế Thông tư 30/2024 chưa?'
+    ok_report = verify_legal_candidate_answer(
+        query=query,
+        answer='Tính đến ngày 20/12/2024, Thông tư 47/2024/TT-BGTVT chưa thay thế Thông tư 30/2024/TT-BGTVT; việc thay thế xảy ra từ ngày 01/01/2025.',
+        citations=[chunk['chunk_id']],
+        admitted_chunks=[chunk],
+    )
+    assert ok_report['verdict'] == 'passed'
+
+    bad_report = verify_legal_candidate_answer(
+        query=query,
+        answer='Ngày 20/12/2024, mức phạt là 20 triệu đồng.',
+        citations=[chunk['chunk_id']],
+        admitted_chunks=[chunk],
+    )
+    assert 'legal_candidate_number_unsupported' in {i['code'] for i in bad_report['issues']}
+
+    year_chunk = {
+        'chunk_id': 'LAW-TTATGTDB-2024::dieu_89::khoan_2::diem_a::0624',
+        'text': 'Giấy phép lái xe hạng A1 được tiếp tục điều khiển xe mô tô hai bánh có dung tích xi-lanh từ 50 cm3 đến dưới 175 cm3.',
+    }
+    year_report = verify_legal_candidate_answer(
+        query='Bằng lái xe hạng A1 cấp từ năm 2020 chưa đổi thì sang năm 2025 chạy được xe bao nhiêu phân khối?',
+        answer='GPLX hạng A1 cấp từ năm 2020 khi sang năm 2025 vẫn được tiếp tục điều khiển xe từ 50 cm3 đến dưới 175 cm3.',
+        citations=[year_chunk['chunk_id']],
+        admitted_chunks=[year_chunk],
+    )
+    assert year_report['verdict'] == 'passed'

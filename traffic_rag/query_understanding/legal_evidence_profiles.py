@@ -51,6 +51,7 @@ PROFILES: tuple[LegalEvidenceProfile, ...] = (
     LegalEvidenceProfile("rental_driver_license_conditions", "rental_driver_license", None, ("LAW-DUONGBO-2024::dieu_78::khoan_2::diem_a::0708",), ()),
     LegalEvidenceProfile("speeding_car_10_to_20", "speeding", "car", ("ND-168-2024::dieu_6::khoan_5::diem_dd::0109",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=10.0, maximum_speed_excess_kmh=20.0, minimum_speed_excess_inclusive=True, requires_speed_interval=True),
     LegalEvidenceProfile("speeding_car_over_20_to_35", "speeding", "car", ("ND-168-2024::dieu_6::khoan_6::diem_a::0121",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=20.0, maximum_speed_excess_kmh=35.0),
+    LegalEvidenceProfile("speeding_motorcycle_over_20_points", "speeding", "motorcycle", ("ND-168-2024::dieu_7::khoan_8::diem_a::0167", "ND-168-2024::dieu_7::khoan_13::diem_b::0185"), ("vehicle_type", "speed_excess_kmh"), query_terms=("diem",), minimum_speed_excess_kmh=20.0),
     LegalEvidenceProfile("speeding_motorcycle_over_20", "speeding", "motorcycle", ("ND-168-2024::dieu_7::khoan_8::diem_a::0167",), ("vehicle_type", "speed_excess_kmh"), minimum_speed_excess_kmh=20.0),
     LegalEvidenceProfile(
         "alcohol_car_low_high_comparison",
@@ -63,6 +64,23 @@ PROFILES: tuple[LegalEvidenceProfile, ...] = (
         ),
         ("vehicle_type",),
         query_terms=("50", "80", "mau"),
+    ),
+    LegalEvidenceProfile(
+        "alcohol_car_low_points",
+        "alcohol_violation",
+        "car",
+        ("ND-168-2024::dieu_6::khoan_6::diem_c::0105", "ND-168-2024::dieu_6::khoan_16::diem_b::0125"),
+        ("vehicle_type", "alcohol_value", "alcohol_unit"),
+        query_terms=("diem",),
+        minimum_alcohol_value=0.0,
+    ),
+    LegalEvidenceProfile(
+        "alcohol_car_low",
+        "alcohol_violation",
+        "car",
+        ("ND-168-2024::dieu_6::khoan_6::diem_c::0105",),
+        ("vehicle_type", "alcohol_value", "alcohol_unit"),
+        minimum_alcohol_value=0.0,
     ),
     LegalEvidenceProfile("alcohol_car_high", "alcohol_violation", "car", ("ND-168-2024::dieu_6::khoan_11::diem_a::0115",), ("vehicle_type", "alcohol_value", "alcohol_unit"), query_terms=("mg/l",), minimum_alcohol_value=0.4),
     LegalEvidenceProfile("alcohol_car_test_refusal", "alcohol_violation", "car", ("ND-168-2024::dieu_6::khoan_11::diem_b::0116",), ("vehicle_type",)),
@@ -275,12 +293,41 @@ def resolve_evidence_profile(
                     continue
             else:
                 match = re.search(r"(?:vuot|qua)\s+toc do\s+(\d+(?:[,.]\d+)?)", folded)
-                if not match or float(match.group(1).replace(",", ".")) <= profile.minimum_speed_excess_kmh:
-                    continue
+                if match:
+                    if float(match.group(1).replace(",", ".")) <= profile.minimum_speed_excess_kmh:
+                        continue
+                else:
+                    open_lower = re.search(
+                        r"(?:vuot|qua)\s+toc do(?:\s+quy dinh)?\s+(?:tren|hon)\s+(\d+(?:[,.]\d+)?)\s*km\s*/?\s*h(?!\s*(?:den|toi|duoi|-))\b",
+                        folded,
+                    )
+                    if (
+                        not open_lower
+                        or profile.maximum_speed_excess_kmh is not None
+                        or float(open_lower.group(1).replace(",", ".")) < profile.minimum_speed_excess_kmh
+                    ):
+                        continue
         if profile.minimum_alcohol_value is not None:
-            match = re.search(r"(?:nong do con|con)\s*(\d+(?:[,.]\d+)?)", folded)
-            if not match or float(match.group(1).replace(",", ".")) <= profile.minimum_alcohol_value:
-                continue
+            if profile.profile_id in {"alcohol_car_low", "alcohol_car_low_points"}:
+                breath_val: float | None = None
+                if situation is not None and situation.alcohol_unit == "breath_mg_l" and situation.alcohol_value is not None:
+                    breath_val = situation.alcohol_value
+                else:
+                    breath_match = re.search(
+                        r"(?P<val>\d+(?:[,.]\d+)?)\s*(?:mg|miligam)\s*/\s*(?:1\s*)?(?:l|lit)\b",
+                        folded,
+                    )
+                    if breath_match and not re.search(
+                        r"(?:duoi|chua\s+vuot(?:\s+qua)?|khong\s+vuot(?:\s+qua)?|vuot(?:\s+qua)?|tren|bang)\s*$",
+                        folded[:breath_match.start()],
+                    ):
+                        breath_val = float(breath_match.group("val").replace(",", "."))
+                if breath_val is None or breath_val <= 0.0 or breath_val > 0.25:
+                    continue
+            else:
+                match = re.search(r"(?:nong do con|con)\s*(\d+(?:[,.]\d+)?)", folded)
+                if not match or float(match.group(1).replace(",", ".")) <= profile.minimum_alcohol_value:
+                    continue
         return profile
     return None
 

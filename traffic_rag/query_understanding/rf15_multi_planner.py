@@ -187,6 +187,15 @@ def build_legal_answer_plan(
                     f"{root_situation.speed_excess_lower_kmh:g} km/h {upper_word} "
                     f"{root_situation.speed_excess_upper_kmh:g} km/h"
                 )
+            elif (
+                issue.profile_intent == "speeding"
+                and root_situation.speed_excess_lower_kmh is not None
+            ):
+                lower_word = "tu" if root_situation.speed_excess_lower_inclusive else "tren"
+                focused_query = (
+                    f"{focused_query} vuot toc do {lower_word} "
+                    f"{root_situation.speed_excess_lower_kmh:g} km/h"
+                )
             policy = resolve_leaf_policy(
                 intent=issue.profile_intent,
                 vehicle_type=vehicle,

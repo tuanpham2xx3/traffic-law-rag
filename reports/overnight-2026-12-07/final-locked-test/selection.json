@@ -1,0 +1,33 @@
+{
+  "schema": "train431-locked-test-selection-v1",
+  "frozen_at_local": "2026-12-07T19:15:00+07:00",
+  "selected_run_id": "Case2A_HighAnchor_2xS431-ep2-lam100",
+  "candidate_onnx_path": "reports/overnight-2026-12-07/candidate-onnx-v2/model-int8.onnx",
+  "candidate_onnx_sha256": "879af97d7b2ceb68c2894848bfa65643a4ed154ab2cfea7b7c38f79f59f0fd4b",
+  "canonical_onnx_path": "models/legal-reranker-int8/model-int8.onnx",
+  "canonical_onnx_sha256": "6e40bc00744e654b3b2fb9aa83200f35c82d548bfc8ffc510d69d453482e0052",
+  "bundle_base_model_path": "reports/train431-learning-curve-v1/01-harness-preflight/bundle-v5/base-model",
+  "validation70_metrics": {
+    "gate1_pass": true,
+    "decision": "SELECT_VALIDATION_WINNER",
+    "mrr10": 0.869048,
+    "ndcg10": 0.907247,
+    "all_fact_coverage10": 1.0,
+    "document_mismatch10": 0.0,
+    "role_group_drops": 0,
+    "guarded_group_count": 17,
+    "ci95_delta_ndcg10_vs_base": [0.002725, 0.033096]
+  },
+  "expanded90_p4_metrics": {
+    "unit_recall_at_10": 0.906130,
+    "unit_all_hit_at_10": 0.850575,
+    "unit_mrr_at_10": 0.903576,
+    "unit_ndcg_at_10": 0.871670,
+    "answerable_completed": 87,
+    "answerable_total": 87,
+    "unseen_slang_passed": 16,
+    "unseen_slang_total": 16
+  },
+  "test_open_authorized": true,
+  "test_open_count_before": 0
+}
