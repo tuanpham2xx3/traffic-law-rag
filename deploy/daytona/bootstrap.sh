@@ -4,10 +4,21 @@ set -euo pipefail
 ROOT="${TRAFFIC_RAG_ROOT:-/home/daytona/traffic-rag}"
 REPO="${TRAFFIC_RAG_REPO:-$ROOT/app/current}"
 
-mkdir -p "$ROOT"/{app/releases,corpus/releases,secrets,state,logs,supervisor,tmp}
+mkdir -p "$ROOT"/{app/releases,corpus/releases,models,secrets,state,logs,supervisor,tmp}
+
+PYTHON_BIN="${TRAFFIC_RAG_PYTHON:-}"
+if [ -z "$PYTHON_BIN" ]; then
+  if command -v python3.12 >/dev/null 2>&1; then
+    PYTHON_BIN="python3.12"
+  elif command -v python3.11 >/dev/null 2>&1; then
+    PYTHON_BIN="python3.11"
+  else
+    PYTHON_BIN="python3"
+  fi
+fi
 
 if [ ! -d "$ROOT/venv" ]; then
-  python3.11 -m venv "$ROOT/venv"
+  "$PYTHON_BIN" -m venv "$ROOT/venv"
 fi
 
 "$ROOT/venv/bin/python" -m pip install --upgrade pip
