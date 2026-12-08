@@ -1,7 +1,12 @@
+export type PolicySection = 'disclaimer' | 'privacy' | 'terms'
+
 export type PublicRoute =
   | { surface: 'home' }
   | { surface: 'chat'; conversationId?: string; citationId?: string }
+  | { surface: 'policy'; section: PolicySection }
   | { surface: 'not_found'; path: string }
+
+const POLICY_SECTIONS = new Set<string>(['disclaimer', 'privacy', 'terms'])
 
 export const DEFAULT_OPS_HOST = 'opshoidapgiaothong.pqt69.site'
 
@@ -18,6 +23,9 @@ export function parsePublicRoute(pathname: string): PublicRoute {
   }
 
   if (segments.length === 0) return { surface: 'home' }
+  if (segments.length === 1 && POLICY_SECTIONS.has(segments[0])) {
+    return { surface: 'policy', section: segments[0] as PolicySection }
+  }
   if (segments.length === 1 && segments[0] === 'chat') return { surface: 'chat' }
   if (segments[0] === 'chat' && segments.length === 2 && segments[1]) {
     return { surface: 'chat', conversationId: segments[1] }
@@ -42,6 +50,10 @@ export function chatPath(conversationId?: string): string {
 
 export function homePath(): string {
   return '/'
+}
+
+export function policyPath(section: PolicySection): string {
+  return `/${section}`
 }
 
 export function sourcePath(conversationId: string, citationId: string): string {

@@ -3431,7 +3431,7 @@ def create_app(
             deadline = asyncio.get_running_loop().time() + config.sse_max_seconds
             last_fingerprint = ""
             last_heartbeat = asyncio.get_running_loop().time()
-            terminal = {"completed", "refused", "failed", "expired", "cancelled", "rejected"}
+            terminal = {"completed", "clarification_pending", "refused", "failed", "expired", "cancelled", "rejected"}
             try:
                 while asyncio.get_running_loop().time() < deadline:
                     if await request.is_disconnected():

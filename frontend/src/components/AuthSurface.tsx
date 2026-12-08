@@ -1,13 +1,17 @@
 import { ArrowRight, CalendarDays, FileCheck2, History, ShieldCheck } from 'lucide-react'
+import type { PolicySection } from '../lib/routes'
+import { LegalFooterBar } from './LegalPolicyView'
 
 export function AuthSurface({
   securityReady,
   securityControl,
   onStartChat,
+  onOpenPolicy,
 }: {
   securityReady: boolean
   securityControl?: React.ReactNode
   onStartChat?: () => void
+  onOpenPolicy?: (section: PolicySection) => void
 }) {
   const startDisabled = !securityReady || !onStartChat
 
@@ -87,7 +91,7 @@ export function AuthSurface({
       </main>
 
       <footer className="home-footer">
-        Thông tin chỉ để tham khảo. Luôn đối chiếu văn bản chính thức và ngày hiệu lực trước khi áp dụng.
+        <LegalFooterBar onOpenPolicy={onOpenPolicy} className="home-legal-footer" />
       </footer>
     </div>
   )

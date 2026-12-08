@@ -80,9 +80,22 @@ export function MessageBubble({
   const feedbackBusy = message.feedbackState === 'sending' || message.feedbackState === 'detail_sending'
   const feedbackDisabled =
     message.stage !== 'completed' || (!message.backendMessageId && !message.requestId) || feedbackSubmitted || feedbackBusy || Boolean(message.feedbackDetailOpen)
+  const messageState = !assistant
+    ? 'sent'
+    : clarification
+      ? 'clarification_pending'
+      : message.stage === 'failed' || message.stage === 'expired' || message.stage === 'cancelled' || message.stage === 'rejected'
+        ? 'error'
+        : message.stage === 'refused'
+          ? 'refused'
+          : finalAnswer
+            ? revealComplete
+              ? 'completed'
+              : 'revealing'
+            : 'loading'
 
   return (
-    <article className="message" data-role={message.role}>
+    <article className="message" data-role={message.role} data-testid="message-bubble" data-state={messageState}>
       <div className="message-body">
         {assistant && message.stage && message.stage !== 'completed' ? <ProgressStrip stage={message.stage} outcomeType={message.outcome?.type} /> : null}
         {message.content ? <p aria-live={revealEnabled ? undefined : 'polite'}>{visibleContent}</p> : assistant ? <SkeletonAnswer /> : null}
@@ -97,6 +110,7 @@ export function MessageBubble({
                 <button
                   type="button"
                   key={citation.id}
+                  data-testid="citation-chip"
                   title={display.raw}
                   aria-label={`Mở nguồn ${index + 1}: ${display.compact}`}
                   onClick={() => onCitation(citation)}
@@ -109,32 +123,34 @@ export function MessageBubble({
           </div>
         ) : null}
       </div>
-      <div className="message-actions" aria-label="Hành động tin nhắn">
-        <IconButton label="Sao chép" onClick={onCopy}>
-          <Copy size={15} />
-        </IconButton>
-        {finalAnswer ? (
-          <>
-            <IconButton label="Thử lại" onClick={onRetry}>
-              <RotateCcw size={15} />
-            </IconButton>
-            <IconButton
-              label={message.feedbackState === 'liked' ? 'Đã ghi nhận hữu ích' : 'Đánh dấu hữu ích'}
-              onClick={() => onFeedback('like')}
-              disabled={feedbackDisabled}
-            >
-              <ThumbsUp size={15} />
-            </IconButton>
-            <IconButton
-              label={message.feedbackState === 'disliked' ? 'Đã gửi báo cáo' : 'Báo cáo câu trả lời'}
-              onClick={() => onFeedback('dislike')}
-              disabled={feedbackDisabled}
-            >
-              <ThumbsDown size={15} />
-            </IconButton>
-          </>
-        ) : null}
-      </div>
+      {!assistant || Boolean(message.content) ? (
+        <div className="message-actions" aria-label="Hành động tin nhắn">
+          <IconButton label="Sao chép" onClick={onCopy}>
+            <Copy size={15} />
+          </IconButton>
+          {finalAnswer ? (
+            <>
+              <IconButton label="Thử lại" onClick={onRetry}>
+                <RotateCcw size={15} />
+              </IconButton>
+              <IconButton
+                label={message.feedbackState === 'liked' ? 'Đã ghi nhận hữu ích' : 'Đánh dấu hữu ích'}
+                onClick={() => onFeedback('like')}
+                disabled={feedbackDisabled}
+              >
+                <ThumbsUp size={15} />
+              </IconButton>
+              <IconButton
+                label={message.feedbackState === 'disliked' ? 'Đã gửi báo cáo' : 'Báo cáo câu trả lời'}
+                onClick={() => onFeedback('dislike')}
+                disabled={feedbackDisabled}
+              >
+                <ThumbsDown size={15} />
+              </IconButton>
+            </>
+          ) : null}
+        </div>
+      ) : null}
       {message.feedbackState === 'sending' ? <small className="feedback-note">Đang gửi phản hồi...</small> : null}
       {message.feedbackState === 'detail_sending' ? <small className="feedback-note">Đang gửi lý do...</small> : null}
       {message.feedbackState === 'failed' ? <small className="feedback-note">Chưa gửi được phản hồi.</small> : null}
@@ -210,7 +226,7 @@ function ClarificationPrompt({
   const unknownChoice = choices.find((choice) => choice.value === 'unknown')
 
   return (
-    <section className="clarification-box" aria-live="polite" aria-label="Cần làm rõ câu hỏi">
+    <section className="clarification-box" data-testid="clarification-box" aria-live="polite" aria-label="Cần làm rõ câu hỏi">
       {choices.length > 0 ? (
         <div className="clarification-choice-grid">
           {choices.map((choice, index) => (

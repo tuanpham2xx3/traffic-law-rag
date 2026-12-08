@@ -119,6 +119,9 @@ function SourceDetail({ citation }: { citation: Citation }) {
       {citation.sourceUnavailable ? (
         <p>Chưa tải được chi tiết nguồn. Bạn có thể thử mở lại sau.</p>
       ) : null}
+      <p className="source-legal-note" data-testid="source-legal-note">
+        Nội dung trích dẫn phục vụ đối chiếu tham khảo. Luôn kiểm tra văn bản gốc và tình trạng hiệu lực hiện hành.
+      </p>
       {citation.fullText ?? citation.text ?? citation.excerpt ? (
         <pre className="source-full-text">{citation.fullText ?? citation.text ?? citation.excerpt}</pre>
       ) : null}

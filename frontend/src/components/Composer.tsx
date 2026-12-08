@@ -68,6 +68,7 @@ export function Composer({
       <textarea
         ref={textareaRef}
         id="composer"
+        data-testid="composer-input"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={(event) => {
@@ -81,12 +82,12 @@ export function Composer({
         disabled={!ready}
       />
       {isSending ? (
-        <button type="button" className="send-button secondary" onClick={onStop}>
+        <button type="button" className="send-button secondary" data-testid="composer-submit" onClick={onStop}>
           <Square size={16} />
           <span>Dừng</span>
         </button>
       ) : (
-        <button type="submit" className="send-button" disabled={!canSend}>
+        <button type="submit" className="send-button" data-testid="composer-submit" disabled={!canSend}>
           <Send size={16} />
           <span>Gửi</span>
         </button>

@@ -6,6 +6,7 @@ import {
   DEFAULT_OPS_HOST,
   isOpsSurface,
   parsePublicRoute,
+  policyPath,
   sourcePath,
   type PublicRoute,
 } from './routes'
@@ -20,6 +21,9 @@ describe('parsePublicRoute', () => {
 
   it.each([
     ['/', { surface: 'home' }],
+    ['/disclaimer', { surface: 'policy', section: 'disclaimer' }],
+    ['/privacy', { surface: 'policy', section: 'privacy' }],
+    ['/terms', { surface: 'policy', section: 'terms' }],
     ['/chat', { surface: 'chat' }],
     ['/chat/', { surface: 'chat' }],
     ['/chat?utm=ignored#top', { surface: 'chat' }],
@@ -63,8 +67,11 @@ describe('parsePublicRoute', () => {
 })
 
 describe('route builders', () => {
-  it('builds chat and source paths with encoded opaque IDs', () => {
+  it('builds chat, policy, and source paths with encoded opaque IDs', () => {
     expect(chatPath()).toBe('/chat')
+    expect(policyPath('disclaimer')).toBe('/disclaimer')
+    expect(policyPath('privacy')).toBe('/privacy')
+    expect(policyPath('terms')).toBe('/terms')
     expect(chatPath('conversation 1')).toBe('/chat/conversation%201')
     expect(sourcePath('conversation 1', 'LAW-1::chunk/1')).toBe('/chat/conversation%201/sources/LAW-1%3A%3Achunk%2F1')
   })

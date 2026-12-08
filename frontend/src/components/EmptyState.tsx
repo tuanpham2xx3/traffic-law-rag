@@ -48,6 +48,7 @@ export function EmptyState({ onPick }: { onPick: (text: string) => void | Promis
             type="button"
             key={sample.question}
             className="sample-card"
+            data-testid="sample-card"
             aria-label={sample.question}
             onClick={() => void onPick(sample.question)}
           >

@@ -429,6 +429,8 @@ export async function getApiUsage(): Promise<ApiUsageStatus[]> {
   return Array.isArray(payload.models) ? payload.models : []
 }
 
+let inflightSession: Promise<SessionState> | null = null
+
 export async function createSession(): Promise<SessionState> {
   if (MOCK_API) {
     return {
@@ -446,32 +448,40 @@ export async function createSession(): Promise<SessionState> {
     }
   }
 
-  try {
-    const response = await fetch(`${API_BASE}/v1/session`, {
-      method: 'POST',
-      credentials: 'include',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ action: 'chat_session' }),
-    })
-    if (!response.ok) {
-      return { status: 'error', message: `Không tạo được phiên bảo mật (${response.status}).` }
+  if (inflightSession) return inflightSession
+
+  inflightSession = (async (): Promise<SessionState> => {
+    try {
+      const response = await fetch(`${API_BASE}/v1/session`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action: 'chat_session' }),
+      })
+      if (!response.ok) {
+        return { status: 'error', message: `Không tạo được phiên bảo mật (${response.status}).` }
+      }
+      const payload = (await response.json()) as { csrf_token: string; expires_at: number }
+      return {
+        status: 'ready',
+        csrfToken: payload.csrf_token,
+        expiresAt: payload.expires_at,
+        mock: false,
+      }
+    } catch (error) {
+      return {
+        status: 'error',
+        message:
+          error instanceof TypeError
+            ? 'Không kết nối được máy chủ. Kiểm tra kết nối hoặc thử lại sau.'
+            : 'Không tạo được phiên bảo mật. Vui lòng thử lại.',
+      }
+    } finally {
+      inflightSession = null
     }
-    const payload = (await response.json()) as { csrf_token: string; expires_at: number }
-    return {
-      status: 'ready',
-      csrfToken: payload.csrf_token,
-      expiresAt: payload.expires_at,
-      mock: false,
-    }
-  } catch (error) {
-    return {
-      status: 'error',
-      message:
-        error instanceof TypeError
-          ? 'Không kết nối được máy chủ. Kiểm tra kết nối hoặc thử lại sau.'
-          : 'Không tạo được phiên bảo mật. Vui lòng thử lại.',
-    }
-  }
+  })()
+
+  return inflightSession
 }
 
 export async function ask(session: Extract<SessionState, { status: 'ready' }> | undefined, request: AskRequest): Promise<AskAccepted> {

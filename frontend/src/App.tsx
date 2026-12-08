@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react'
 import {
+  ApiRequestError,
   answerTextFromPayload,
   ask,
   createSession,
@@ -46,9 +47,10 @@ import { AssistantThreadRoot } from './lib/assistantUi'
 import { AuthSurface } from './components/AuthSurface'
 import { Composer } from './components/Composer'
 import { EmptyState } from './components/EmptyState'
+import { LegalFooterBar, LegalPolicyDialog, LegalPolicyPage } from './components/LegalPolicyView'
 import { MessageBubble } from './components/MessageBubble'
 import { SourcePanel } from './components/SourcePanel'
-import { chatPath, parsePublicRoute, sourcePath, type PublicRoute } from './lib/routes'
+import { chatPath, homePath, parsePublicRoute, policyPath, sourcePath, type PolicySection, type PublicRoute } from './lib/routes'
 import type {
   AnswerPayload,
   ChatMessage,
@@ -107,9 +109,11 @@ function App() {
   const [sourceDrawerOpen, setSourceDrawerOpen] = useState(false)
   const [isSending, setIsSending] = useState(false)
   const [historyReady, setHistoryReady] = useState(false)
+  const [historyDisabled, setHistoryDisabled] = useState(false)
   const [composer, setComposer] = useState('')
   const [renamingId, setRenamingId] = useState<string | null>(null)
   const [operationError, setOperationError] = useState('')
+  const [policyModalSection, setPolicyModalSection] = useState<PolicySection | null>(null)
   const [selectedTags, setSelectedTags] = useState<string[]>([])
   const [analyticsConsent, setAnalyticsConsentState] = useState(() => getAnalyticsConsent())
   const activeRequestCleanup = useRef<(() => void) | null>(null)
@@ -167,7 +171,13 @@ function App() {
   }
 
   useEffect(() => {
-    void createSession().then(setSession)
+    let cancelled = false
+    void createSession().then((next) => {
+      if (!cancelled) setSession(next)
+    })
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   useEffect(() => {
@@ -178,6 +188,7 @@ function App() {
     void loadConversations()
       .then((stored) => {
         if (cancelled) return
+        setHistoryDisabled(false)
         if (stored.length > 0) {
           setConversations(stored)
           setActiveId(stored[0].id)
@@ -190,7 +201,15 @@ function App() {
       .catch((error) => {
         if (cancelled) return
         const recovery = userFacingErrorState(error)
-        setOperationError(`Chưa tải được lịch sử hội thoại: ${recovery.message}`)
+        const historyUnavailable =
+          (error instanceof ApiRequestError &&
+            (error as ApiRequestError & { kind?: string }).kind === 'history_unavailable') ||
+          recovery.message.startsWith('Lịch sử hội thoại chưa được bật')
+        if (historyUnavailable) {
+          setHistoryDisabled(true)
+        } else {
+          setOperationError(`Chưa tải được lịch sử hội thoại: ${recovery.message}`)
+        }
         setConversations((current) => {
           if (current.length > 0) return current
           const fallback = createConversation()
@@ -856,17 +875,36 @@ function App() {
   const sourceAvailable = sourceCitations.length > 0
   const showSourcePanel = showChatRoute && sourceOpen && sourceAvailable
 
+  if (route.surface === 'policy') {
+    return (
+      <LegalPolicyPage
+        section={route.section}
+        onSelectSection={(nextSection) => navigate(policyPath(nextSection))}
+        onBackToChat={() => navigate(chatPath())}
+        onBackHome={() => navigate(homePath())}
+      />
+    )
+  }
+
   if (route.surface === 'home') {
     return (
-      <AuthSurface
-        securityReady={session.status === 'ready' && !isSessionExpired(session)}
-        securityControl={
-          <div className="home-security" data-status={session.status} aria-live="polite">
-            <SessionStatus session={session} />
-          </div>
-        }
-        onStartChat={newChat}
-      />
+      <>
+        <AuthSurface
+          securityReady={session.status === 'ready' && !isSessionExpired(session)}
+          securityControl={
+            <div className="home-security" data-status={session.status} aria-live="polite">
+              <SessionStatus session={session} />
+            </div>
+          }
+          onStartChat={newChat}
+          onOpenPolicy={setPolicyModalSection}
+        />
+        <LegalPolicyDialog
+          section={policyModalSection}
+          onSelectSection={setPolicyModalSection}
+          onClose={() => setPolicyModalSection(null)}
+        />
+      </>
     )
   }
 
@@ -890,6 +928,7 @@ function App() {
           <SidebarContent
             conversations={filtered}
             activeId={activeId}
+            historyDisabled={historyDisabled}
             search={search}
             setSearch={setSearch}
             renamingId={renamingId}
@@ -937,6 +976,7 @@ function App() {
               <SidebarContent
                 conversations={filtered}
                 activeId={activeId}
+                historyDisabled={historyDisabled}
                 search={search}
                 setSearch={setSearch}
                 renamingId={renamingId}
@@ -1044,7 +1084,7 @@ function App() {
 
               {showChatRoute ? (
                 <>
-                  <div className="quick-tags" aria-label="Ngữ cảnh câu hỏi">
+                  <div className="quick-tags" data-testid="quick-tags" aria-label="Ngữ cảnh câu hỏi">
                     <div className="tag-group" role="group" aria-label="Loại phương tiện">
                       <span className="tag-group-label">Phương tiện:</span>
                       {VEHICLE_TAGS.map((tag) => {
@@ -1095,14 +1135,12 @@ function App() {
                     onSubmit={() => void sendMessage()}
                     onStop={stopRequest}
                   />
-                  <p className="disclaimer">
-                    Thông tin chỉ để tham khảo. Luôn đối chiếu văn bản chính thức và ngày hiệu lực trước khi áp dụng.
-                  </p>
+                  <LegalFooterBar onOpenPolicy={setPolicyModalSection} />
                 </>
               ) : null}
             </AssistantThreadRoot>
 
-            <aside className="source-panel" data-open={sourceOpen} aria-label="Nguồn và trích dẫn">
+            <aside className="source-panel" data-testid="source-panel" data-open={sourceOpen} aria-label="Nguồn và trích dẫn">
               <div
                 className="source-resizer"
                 role="separator"
@@ -1144,6 +1182,11 @@ function App() {
 
         </main>
       </div>
+      <LegalPolicyDialog
+        section={policyModalSection}
+        onSelectSection={setPolicyModalSection}
+        onClose={() => setPolicyModalSection(null)}
+      />
     </Tooltip.Provider>
   )
 }
@@ -1200,6 +1243,7 @@ function hasSourceDetail(citation: Citation): boolean {
 function SidebarContent({
   conversations,
   activeId,
+  historyDisabled = false,
   search,
   setSearch,
   renamingId,
@@ -1211,6 +1255,7 @@ function SidebarContent({
 }: {
   conversations: Conversation[]
   activeId: string
+  historyDisabled?: boolean
   search: string
   setSearch: (value: string) => void
   renamingId: string | null
@@ -1235,6 +1280,11 @@ function SidebarContent({
           <SquarePen size={18} />
           Đoạn chat mới
         </button>
+        {historyDisabled ? (
+          <p className="sidebar-history-note" data-testid="sidebar-history-note">
+            Phiên khách: hội thoại hiện tại chỉ lưu tạm trên trình duyệt này.
+          </p>
+        ) : null}
         {showHistory ? (
           <label className="search-box">
             <Search size={16} />
